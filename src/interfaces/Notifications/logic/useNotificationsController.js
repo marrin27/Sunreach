@@ -11,7 +11,7 @@ import useSeenNotifications from "../hooks/useSeenNotifications";
 import useNotificationsDerivedData from "./useNotificationsDerivedData";
 import useNotificationsDetailActions from "./useNotificationsDetailActions";
 import useNotificationsNavigation from "./useNotificationsNavigation";
-import { buildNotificacionesTabPath } from "../../../app/routes/viewRouteHelpers";
+import { buildNotificacionesTabPath } from "../../../shared/routing/helpers/viewRouteHelpers";
 import { normalizeNotificationsTab } from "../feature-data/notifications.repository";
 
 function logNotificationsControllerDebug() {}

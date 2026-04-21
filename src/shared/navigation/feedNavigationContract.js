@@ -1,21 +1,17 @@
 import { createFeedSelection, normalizeFeedSelection } from "./feedSelection";
 import {
-  buildPathFromLegacyOrigin,
-  normalizeLegacyOriginViewKey,
-  normalizeLegacyPath,
-  resolveLegacyOriginViewKey,
-  sanitizeLegacySegment,
-} from "./legacyFeedNavigation";
-import { buildFeedEntityPath, buildFeedMediaViewerPath } from "../../app/routes/feedRouteHelpers";
+  buildPathFromOrigin,
+  normalizeOriginViewKey,
+  normalizeRoutePath,
+  resolveOriginViewKey,
+  sanitizeRouteSegment,
+} from "./feedRouteState";
+import { buildFeedEntityPath, buildFeedMediaViewerPath } from "../routing/helpers/feedRouteHelpers";
 import { resolveFeedRouteContext } from "./feedRouteContext";
-import {
-  buildLegacyDetailOriginFields,
-  buildLegacySelectionPayload,
-  readLegacySelection,
-} from "./feedNavigationLegacyCompat";
 import { resolveFeedEntity } from "../repositories/feedEntityRepository";
 
 function logFeedDebug() {}
+
 function readHistoryDebugInfo() {
   if (typeof window === "undefined") {
     return { historyLength: null, currentPath: null };
@@ -35,15 +31,57 @@ function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
 
+function readSelectionFromDetailOrigin(source = {}) {
+  const input = asObject(source);
+
+  const newsId = sanitizeRouteSegment(input.newsId ?? input.selectedNewsId);
+  if (newsId) {
+    return createFeedSelection({ type: "news", id: newsId });
+  }
+
+  const opinionId = sanitizeRouteSegment(input.opinionId ?? input.selectedOpinionId);
+  if (opinionId) {
+    return createFeedSelection({ type: "opinion", id: opinionId });
+  }
+
+  return null;
+}
+
+function buildSelectionStatePayload(selection) {
+  const normalized = normalizeFeedSelection(selection);
+  if (!normalized) {
+    return {
+      selectedFeedEntity: null,
+      feedSelection: null,
+    };
+  }
+
+  return {
+    selectedFeedEntity: normalized,
+    feedSelection: normalized,
+  };
+}
+
+function buildDetailOriginEntityFields(selection) {
+  const normalized = normalizeFeedSelection(selection);
+  if (!normalized) return {};
+
+  if (normalized.type === "news") {
+    return { newsId: normalized.id };
+  }
+
+  if (normalized.type === "opinion") {
+    return { opinionId: normalized.id };
+  }
+
+  return {};
+}
+
 function resolveFeedEntityId(entityType, entity) {
   const normalizedEntity = asObject(entity);
-  const idCandidate =
-    normalizedEntity.id ??
-    normalizedEntity.newsId ??
-    normalizedEntity.opinionId ??
-    normalizedEntity.newsId;
+  const idCandidate = normalizedEntity.id ?? normalizedEntity.newsId ?? normalizedEntity.opinionId ?? null;
 
-  return sanitizeLegacySegment(idCandidate);
+  return sanitizeRouteSegment(idCandidate);
 }
 
 export function normalizeDetailOrigin(detailOrigin, options = {}) {
@@ -51,48 +89,32 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
   const feedSelection = normalizeFeedSelection(
     options.feedSelection ??
       base.feedSelection ??
-      readLegacySelection({
+      readSelectionFromDetailOrigin({
         newsId: options.newsId ?? base.newsId,
         opinionId: options.opinionId ?? base.opinionId,
       }),
     {
       type: options.entityType ?? base.entityType,
-      id:
-        options.entityId ??
-        base.entityId ??
-        options.newsId ??
-        base.newsId ??
-        options.opinionId ??
-        base.opinionId ??
-        options.newsId ??
-        base.newsId,
+      id: options.entityId ?? base.entityId ?? options.newsId ?? base.newsId ?? options.opinionId ?? base.opinionId,
       ownerViewKey:
-        options.originViewKey ??
-        base.originViewKey ??
-        base.feedSelection?.ownerViewKey ??
-        base.feedSelection?.origin,
+        options.originViewKey ?? base.originViewKey ?? base.feedSelection?.ownerViewKey ?? base.feedSelection?.origin,
       originPath: options.originPath ?? base.originPath,
       snapshot: options.originSnapshot ?? base.originSnapshot,
       mediaId: options.mediaId ?? base.mediaId,
     }
   );
-  const normalizedOriginViewKey = normalizeLegacyOriginViewKey(
-    options.originViewKey ??
-      base.originViewKey ??
-      feedSelection?.ownerViewKey ??
-      feedSelection?.origin
+  const normalizedOriginViewKey = normalizeOriginViewKey(
+    options.originViewKey ?? base.originViewKey ?? feedSelection?.ownerViewKey ?? feedSelection?.origin
   );
 
   if (!normalizedOriginViewKey && !feedSelection) {
     return null;
   }
 
-  const entityType = sanitizeLegacySegment(options.entityType ?? base.entityType);
-  const newsId = sanitizeLegacySegment(options.newsId ?? base.newsId);
-  const opinionId = sanitizeLegacySegment(options.opinionId ?? base.opinionId);
+  const entityType = sanitizeRouteSegment(options.entityType ?? base.entityType);
   const rawOriginPath = options.originPath ?? base.originPath;
-  const originPath = rawOriginPath ? normalizeLegacyPath(rawOriginPath, "/home") : "";
-  const mediaId = sanitizeLegacySegment(options.mediaId ?? base.mediaId);
+  const originPath = rawOriginPath ? normalizeRoutePath(rawOriginPath, "/home") : "";
+  const mediaId = sanitizeRouteSegment(options.mediaId ?? base.mediaId);
   const normalizedFeedSelection = feedSelection
     ? normalizeFeedSelection(feedSelection, {
         ownerViewKey: normalizedOriginViewKey,
@@ -102,8 +124,6 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
       })
     : null;
 
-  const legacyDetailOriginFields = buildLegacyDetailOriginFields(normalizedFeedSelection);
-
   return {
     ...(normalizedOriginViewKey ? { originViewKey: normalizedOriginViewKey } : {}),
     originSnapshot: asObject(options.originSnapshot ?? base.originSnapshot),
@@ -111,11 +131,8 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
     ...(normalizedFeedSelection?.type ? { entityType: normalizedFeedSelection.type } : {}),
     ...(normalizedFeedSelection?.id ? { entityId: normalizedFeedSelection.id } : {}),
     ...(originPath ? { originPath } : {}),
-    ...legacyDetailOriginFields,
+    ...buildDetailOriginEntityFields(normalizedFeedSelection),
     ...(entityType && !normalizedFeedSelection ? { entityType } : {}),
-    ...(newsId && !normalizedFeedSelection ? { newsId } : {}),
-    ...(opinionId && !normalizedFeedSelection ? { opinionId } : {}),
-    ...(newsId && !normalizedFeedSelection ? { newsId } : {}),
     ...(mediaId ? { mediaId } : {}),
   };
 }
@@ -123,29 +140,27 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
 export function resolveFeedReturnPath(detailOrigin, fallbackPath = "/home") {
   const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
   if (!normalizedOrigin) {
-    return normalizeLegacyPath(fallbackPath, "/home");
+    return normalizeRoutePath(fallbackPath, "/home");
   }
 
   if (isNonEmptyString(normalizedOrigin.originPath)) {
-    return normalizeLegacyPath(normalizedOrigin.originPath, "/home");
+    return normalizeRoutePath(normalizedOrigin.originPath, "/home");
   }
 
   const ownerViewKey =
-    normalizeLegacyOriginViewKey(normalizedOrigin.feedSelection?.ownerViewKey) ||
-    normalizeLegacyOriginViewKey(normalizedOrigin.originViewKey);
+    normalizeOriginViewKey(normalizedOrigin.feedSelection?.ownerViewKey) ||
+    normalizeOriginViewKey(normalizedOrigin.originViewKey);
   const feedSelectionSnapshot = asObject(normalizedOrigin.feedSelection?.snapshot);
   const ownerSnapshot =
-    Object.keys(feedSelectionSnapshot).length > 0
-      ? feedSelectionSnapshot
-      : asObject(normalizedOrigin.originSnapshot);
-  const reconstructedPath = buildPathFromLegacyOrigin(ownerViewKey, ownerSnapshot);
+    Object.keys(feedSelectionSnapshot).length > 0 ? feedSelectionSnapshot : asObject(normalizedOrigin.originSnapshot);
+  const reconstructedPath = buildPathFromOrigin(ownerViewKey, ownerSnapshot);
   if (reconstructedPath) {
     return reconstructedPath;
   }
 
-  const ownerFallbackPath = buildPathFromLegacyOrigin(ownerViewKey, {});
+  const ownerFallbackPath = buildPathFromOrigin(ownerViewKey, {});
 
-  return normalizeLegacyPath(fallbackPath, ownerFallbackPath || "/home");
+  return normalizeRoutePath(fallbackPath, ownerFallbackPath || "/home");
 }
 
 function createDisabledFeedNavigationResult() {
@@ -173,36 +188,18 @@ export function createFeedNavigationContract({
   }
 
   const openFeedDetail = ({ entityType, entity, options = {} } = {}) => {
-    const normalizedEntityType = sanitizeLegacySegment(entityType);
+    const normalizedEntityType = sanitizeRouteSegment(entityType);
     const entityId = resolveFeedEntityId(normalizedEntityType, entity || options.entity);
 
-    logFeedDebug("openFeedDetail:input", {
-      entityType,
-      normalizedEntityType,
-      entityId,
-      hasEntity: Boolean(entity || options.entity),
-      options,
-    });
-
     if (!normalizedEntityType || !entityId) {
-      logFeedDebug("openFeedDetail:aborted-invalid-entity", {
-        entityType,
-        normalizedEntityType,
-        entityId,
-      });
       return null;
     }
 
-    const originViewKey = resolveLegacyOriginViewKey(activeSection, activeProfileHandle, activeTrendId);
-    const originSnapshot =
-      typeof getViewState === "function" ? asObject(getViewState(originViewKey, {})) : {};
-    const mediaId = sanitizeLegacySegment(options.mediaId);
-    const originPath = normalizeLegacyPath(
-      options.originPath ??
-        options.currentPath ??
-        options.fromPath ??
-        buildPathFromLegacyOrigin(originViewKey, originSnapshot) ??
-        "/home",
+    const originViewKey = resolveOriginViewKey(activeSection, activeProfileHandle, activeTrendId);
+    const originSnapshot = typeof getViewState === "function" ? asObject(getViewState(originViewKey, {})) : {};
+    const mediaId = sanitizeRouteSegment(options.mediaId);
+    const originPath = normalizeRoutePath(
+      options.originPath ?? options.currentPath ?? options.fromPath ?? buildPathFromOrigin(originViewKey, originSnapshot) ?? "/home",
       "/home"
     );
     const feedSelection = createFeedSelection({
@@ -223,34 +220,18 @@ export function createFeedNavigationContract({
       mediaId,
     });
 
-    logFeedDebug("openFeedDetail:resolved", {
-      targetType: normalizedEntityType,
-      entityId,
-      originViewKey,
-      originPath,
-      mediaId,
-      feedSelection,
-      detailOrigin,
-    });
-
     if (typeof rememberViewState === "function") {
       rememberViewState(originViewKey, {
         ...originSnapshot,
-        // @deprecated Compat temporal para vistas legacy que aún leen selectedNewsId/selectedOpinionId/selectedNewsId.
-        ...buildLegacySelectionPayload(feedSelection),
+        ...buildSelectionStatePayload(feedSelection),
       });
     }
 
     const requestedFeedEntity = asObject(entity || options.entity);
-    const canonicalFeedEntity =
-      resolveFeedEntity(normalizedEntityType, entityId) ?? requestedFeedEntity;
+    const canonicalFeedEntity = resolveFeedEntity(normalizedEntityType, entityId) ?? requestedFeedEntity;
     const feedEntity = asObject(canonicalFeedEntity);
 
     if (!feedEntity?.id) {
-      logFeedDebug("openFeedDetail:missing-canonical-entity", {
-        targetType: normalizedEntityType,
-        entityId,
-      });
       return null;
     }
 
@@ -264,20 +245,8 @@ export function createFeedNavigationContract({
       ? buildFeedMediaViewerPath(detailPath, mediaId, options.mediaType ?? "photo")
       : detailPath;
     if (!targetPath) {
-      logFeedDebug("openFeedDetail:missing-target-path", {
-        targetType: normalizedEntityType,
-        entityId,
-        mediaId,
-      });
       return null;
     }
-    logFeedDebug("openFeedDetail:navigate", {
-      targetPath,
-      state: {
-        detailOrigin,
-        feedEntity,
-      },
-    });
 
     navigateToPath(targetPath, {
       state: {
@@ -300,20 +269,12 @@ export function createFeedNavigationContract({
     });
 
     if (!normalizedOrigin) {
-      const safeFallbackPath = normalizeLegacyPath(fallbackPath, "/home");
-      logFeedDebug("closeFeedSelection:navigate-fallback", {
-        safeFallbackPath,
-        ...historyDebugInfo,
-      });
+      const safeFallbackPath = normalizeRoutePath(fallbackPath, "/home");
       navigateToPath(safeFallbackPath, { replace: true });
       return safeFallbackPath;
     }
 
     const targetPath = resolveFeedReturnPath(normalizedOrigin, fallbackPath);
-    logFeedDebug("closeFeedSelection:navigate-resolved", {
-      targetPath,
-      ...historyDebugInfo,
-    });
     navigateToPath(targetPath, { replace: true });
     return targetPath;
   };

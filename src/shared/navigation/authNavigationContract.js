@@ -17,9 +17,9 @@ export function resolveAuthFromPath({ search = "", stateFrom = null, fallbackPat
     return queryFrom;
   }
 
-  const legacyStateFrom = resolveSafeReturnPath(normalizeStateFrom(stateFrom), "");
-  if (legacyStateFrom) {
-    return legacyStateFrom;
+  const stateReturnPath = resolveSafeReturnPath(normalizeStateFrom(stateFrom), "");
+  if (stateReturnPath) {
+    return stateReturnPath;
   }
 
   return resolveSafeReturnPath(fallbackPath, "/home");

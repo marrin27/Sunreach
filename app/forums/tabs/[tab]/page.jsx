@@ -1,7 +1,7 @@
 "use client";
 
-import { ForumsPageRouteStandalone } from "@/app/pages/ForumsPageRoute";
-import RoutePageShell from "@/app/next/RoutePageShell";
+import { ForumsPageRouteStandalone } from "@/shared/routing/pages/ForumsPageRoute";
+import RoutePageShell from "@/shared/routing/next/RoutePageShell";
 
 export default function ForumsTabRoutePage({ params }) {
   const tab = params?.tab;
