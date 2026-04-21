@@ -332,12 +332,15 @@ export function useFeedDetailController({
 
   replyTargetSelectHandlerRef.current = handleReplyTargetSelect;
 
-  const handleBackClick = useCallback(() => {
-    persistScrollPosition();
-    if (typeof onBack === "function") return onBack(currentNews);
-    if (window.history.length > 1) return window.history.back();
-    window.location.assign("/");
-  }, [currentNews, onBack, persistScrollPosition]);
+ const handleBackClick = useCallback(() => {
+  persistScrollPosition();
+
+  if (typeof onBack === "function") {
+    return onBack(currentNews);
+  }
+
+  window.location.assign("/home");
+}, [currentNews, onBack, persistScrollPosition]);
 
   const handleConversationModeToggle = useCallback(() => {
     if (!resolvedAllowDiscussion) return;

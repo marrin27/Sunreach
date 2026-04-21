@@ -7,15 +7,16 @@ export function canNavigateBack() {
 }
 
 export function navigateBackOrPush(router, fallbackPath = "/home") {
+  if (fallbackPath) {
+    router.replace(fallbackPath);
+    return fallbackPath;
+  }
+
   if (canNavigateBack()) {
     router.back();
     return "back";
   }
 
-  if (fallbackPath) {
-    router.push(fallbackPath);
-    return fallbackPath;
-  }
-
-  return null;
+  router.replace("/home");
+  return "/home";
 }
