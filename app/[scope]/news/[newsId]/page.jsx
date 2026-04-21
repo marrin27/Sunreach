@@ -14,6 +14,7 @@ export default async function ScopedNewsDetailPage({ params, searchParams }) {
     params,
     searchParams,
   });
+
   const scopeContext = resolveScopeContext(resolvedParams?.scope);
   const newsId = resolvedParams?.newsId;
   const entity = resolveFeedEntity("news", newsId);
@@ -25,5 +26,22 @@ export default async function ScopedNewsDetailPage({ params, searchParams }) {
   const scopedFallbackPath = buildScopedDetailBackPath(scopeContext, "news", newsId);
   const fallbackBackPath = resolveDetailBackPathFromSearchParams(resolvedSearchParams, scopedFallbackPath);
 
-  return <FeedEntityNextPage entityType="news" entity={entity} fallbackBackPath={fallbackBackPath} />;
+  const fallbackBackPath = resolveSafeReturnPath(
+    resolvedSearchParams?.returnTo,
+    scopedFallbackPath
+  );
+
+  const nonMediaReturnTo = resolveSafeReturnPath(
+    resolvedSearchParams?.nonMediaReturnTo,
+    fallbackBackPath
+  );
+
+  return (
+    <FeedEntityNextPage
+      entityType="news"
+      entity={entity}
+      fallbackBackPath={fallbackBackPath}
+      nonMediaReturnTo={nonMediaReturnTo}
+    />
+  );
 }
