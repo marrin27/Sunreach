@@ -5,6 +5,9 @@ const HISTORY_PATCH_FLAG = "__appClientRouterHistoryPatched__";
 const SERVER_LOCATION_SNAPSHOT = { pathname: "/", search: "", state: null };
 let cachedClientSnapshot = null;
 let isLocationEventQueued = false;
+const scheduleNavigation = (callback) => {
+  setTimeout(callback, 0);
+};
 
 function readClientLocation() {
   if (typeof window === "undefined") {
@@ -112,13 +115,15 @@ export function useClientNavigate() {
     const nextState = options?.state ?? window.history.state ?? null;
 
     if (isSameOrigin) {
-      patchHistoryEvents();
-      if (options?.replace) {
-        window.history.replaceState(nextState, "", relativeTarget);
-        return;
-      }
+      scheduleNavigation(() => {
+        patchHistoryEvents();
+        if (options?.replace) {
+          window.history.replaceState(nextState, "", relativeTarget);
+          return;
+        }
 
-      window.history.pushState(nextState, "", relativeTarget);
+        window.history.pushState(nextState, "", relativeTarget);
+      });
       return;
     }
 
