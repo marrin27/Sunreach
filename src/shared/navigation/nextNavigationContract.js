@@ -1,5 +1,3 @@
-export const LEGACY_BRIDGE_QUERY_KEY = "legacyBridge";
-
 function normalizeCandidatePath(value) {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();
@@ -57,13 +55,4 @@ export function readNavigationContext({ search = "", state = null } = {}) {
     returnTo: queryReturnTo ?? stateReturnTo ?? null,
     nonMediaReturnTo: queryNonMediaReturnTo ?? stateNonMediaReturnTo ?? null,
   };
-}
-
-export function shouldBypassLegacyBridge(search = "") {
-  const params = new URLSearchParams(String(search ?? "").replace(/^\?/, ""));
-  return params.get(LEGACY_BRIDGE_QUERY_KEY) === "1";
-}
-
-export function buildLegacyBridgePath(path) {
-  return buildPathWithQuery(path, { [LEGACY_BRIDGE_QUERY_KEY]: "1" });
 }

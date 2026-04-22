@@ -1,7 +1,7 @@
 "use client";
 
-import { ExplorePageRouteStandalone } from "@/app/pages/ExplorePageRoute";
-import RoutePageShell from "@/app/next/RoutePageShell";
+import { ExplorePageRouteStandalone } from "@/shared/routing/pages/ExplorePageRoute";
+import RoutePageShell from "@/shared/routing/next/RoutePageShell";
 
 export default function ExploreRoutePage() {
   return (

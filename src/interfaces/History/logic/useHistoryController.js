@@ -10,7 +10,7 @@ import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionCont
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../shared/repositories/historyRepository";
-import { buildHistorialTabPath } from "../../../app/routes/viewRouteHelpers";
+import { buildHistorialTabPath } from "../../../shared/routing/helpers/viewRouteHelpers";
 import { createHistorySnapshot, persistHistorySnapshot } from "../historyController.helpers";
 
 const HISTORY_TAB_IDS = {

@@ -1,4 +1,4 @@
-import { buildFeedEntityPath, parseDetailRoute } from "../../app/routes/feedRouteHelpers";
+import { buildFeedEntityPath, parseDetailRoute } from "../routing/helpers/feedRouteHelpers";
 import { buildPathWithQuery, resolveSafeReturnPath } from "./nextNavigationContract";
 import { logFeedDebug } from "./feedDebug";
 

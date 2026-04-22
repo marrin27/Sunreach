@@ -5,7 +5,7 @@ import useHomeComposer from "./useHomeComposer";
 import useHomeFeedState from "./useHomeFeedState";
 import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
-import { buildHomeFeedPath } from "../../../app/routes/viewRouteHelpers";
+import { buildHomeFeedPath } from "../../../shared/routing/helpers/viewRouteHelpers";
 
 export default function useHomeController({
   shouldOpenComposer = false,

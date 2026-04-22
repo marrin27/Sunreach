@@ -70,35 +70,3 @@ export function isSameFeedEntity(a, b) {
   if (!left || !right) return false;
   return left.type === right.type && left.id === right.id;
 }
-
-export function toLegacySelectionFields(selection) {
-  const normalized = normalizeFeedSelection(selection);
-  if (!normalized) {
-    return {
-      selectedNewsId: null,
-      selectedOpinionId: null,
-    };
-  }
-
-  return {
-    selectedNewsId: normalized.type === "news" ? normalized.id : null,
-    selectedOpinionId: normalized.type === "opinion" ? normalized.id : null,
-  };
-}
-
-export function fromLegacySelectionFields(source = {}) {
-  const input = asObject(source);
-  if (sanitizeSegment(input.selectedNewsId)) {
-    return createFeedSelection({ type: "news", id: input.selectedNewsId });
-  }
-
-  if (sanitizeSegment(input.selectedOpinionId)) {
-    return createFeedSelection({ type: "opinion", id: input.selectedOpinionId });
-  }
-
-  if (sanitizeSegment(input.selectedNewsId)) {
-    return createFeedSelection({ type: "news", id: input.selectedNewsId });
-  }
-
-  return null;
-}

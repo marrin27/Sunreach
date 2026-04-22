@@ -1,7 +1,7 @@
 "use client";
 
-import { SearchPageRouteStandalone } from "@/app/pages/SearchPageRoute";
-import RoutePageShell from "@/app/next/RoutePageShell";
+import { SearchPageRouteStandalone } from "@/shared/routing/pages/SearchPageRoute";
+import RoutePageShell from "@/shared/routing/next/RoutePageShell";
 
 export default function ExploreSearchRoutePage() {
   return (
