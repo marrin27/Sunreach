@@ -19,6 +19,7 @@ const debugRouteBridge = (step, payload) =>
 export default function useFeedRouteBridge({
   selectedNewsId,
   selectedEntityType = "news",
+  routeContext = null,
   scrollContainerRef,
   latestScrollTopRef,
   fallbackDetailPath,
@@ -40,6 +41,21 @@ export default function useFeedRouteBridge({
   const nonMediaReturnTo = navigationContext.nonMediaReturnTo;
 
   const currentParsedDetailRoute = useMemo(() => parseDetailRoute(currentPath), [currentPath]);
+  const activeRouteContext = useMemo(() => {
+    if (routeContext) return routeContext;
+
+    const scopedSegment = currentParsedDetailRoute?.params?.scope;
+    if (!scopedSegment) return null;
+
+    const decodedScope = decodeURIComponent(String(scopedSegment));
+    if (!decodedScope) return null;
+
+    if (decodedScope.startsWith("@")) {
+      return { handle: decodedScope, scopeType: "handle" };
+    }
+
+    return { forum: decodedScope, scopeType: "forum" };
+  }, [currentParsedDetailRoute?.params?.scope, routeContext]);
   const isCurrentPathMediaViewerRoute = useMemo(() => {
     if (currentPath.includes("/video/") || currentPath.includes("/photo/") || currentPath.includes("?media=")) {
       return true;
@@ -49,6 +65,10 @@ export default function useFeedRouteBridge({
   }, [currentParsedDetailRoute?.params?.mediaId, currentParsedDetailRoute?.params?.mediaType, currentPath]);
 
   const activeRouteEntityType = currentParsedDetailRoute?.type ?? selectedEntityType;
+  const resolvedDetailPath = useCallback(
+    (entityType, entityId) => buildFeedEntityPath(entityType, entityId, activeRouteContext),
+    [activeRouteContext]
+  );
   const sanitizedNonMediaReturnPath = useMemo(
     () =>
       sanitizeNonMediaReturnPath({
@@ -56,8 +76,9 @@ export default function useFeedRouteBridge({
         fallbackPath: "",
         entityType: activeRouteEntityType,
         entityId: selectedNewsId,
+        routeContext: activeRouteContext,
       }),
-    [activeRouteEntityType, nonMediaReturnTo, selectedNewsId]
+    [activeRouteContext, activeRouteEntityType, nonMediaReturnTo, selectedNewsId]
   );
 
   const routeMediaId = useMemo(() => {
@@ -177,16 +198,17 @@ export default function useFeedRouteBridge({
 
       const basePath = isCurrentDetailEntity
         ? currentPath.split("?")[0]
-        : buildFeedEntityPath(selectedEntityType, selectedNewsId);
+        : resolvedDetailPath(selectedEntityType, selectedNewsId);
 
       const nextPath = buildFeedMediaViewerPath(basePath, mediaId, mediaType);
       const effectiveNonMediaReturnPath =
         sanitizedNonMediaReturnPath ||
         sanitizeNonMediaReturnPath({
           candidatePath: currentPath,
-          fallbackPath: buildFeedEntityPath(selectedEntityType, selectedNewsId),
+          fallbackPath: resolvedDetailPath(selectedEntityType, selectedNewsId),
           entityType: selectedEntityType,
           entityId: selectedNewsId,
+          routeContext: activeRouteContext,
         });
       const nextPathWithQuery = buildPathWithQuery(nextPath, {
         nonMediaReturnTo: effectiveNonMediaReturnPath,
@@ -199,7 +221,17 @@ export default function useFeedRouteBridge({
         nextPath: nextPathWithQuery,
       });
     },
-    [captureRouteBeforeMediaOpen, currentParsedDetailRoute, currentPath, navigate, sanitizedNonMediaReturnPath, selectedEntityType, selectedNewsId]
+    [
+      activeRouteContext,
+      captureRouteBeforeMediaOpen,
+      currentParsedDetailRoute,
+      currentPath,
+      navigate,
+      resolvedDetailPath,
+      sanitizedNonMediaReturnPath,
+      selectedEntityType,
+      selectedNewsId,
+    ]
   );
 
   const handleMediaViewerRouteClose = useCallback(() => {
@@ -261,9 +293,10 @@ export default function useFeedRouteBridge({
         candidatePath: currentPath,
         fallbackPath:
           (typeof fallbackDetailPath === "function" ? fallbackDetailPath(selectedNewsId) : fallbackDetailPath) ??
-          buildFeedEntityPath(activeRouteEntityType, selectedNewsId),
+          resolvedDetailPath(activeRouteEntityType, selectedNewsId),
         entityType: activeRouteEntityType,
         entityId: selectedNewsId,
+        routeContext: activeRouteContext,
       });
 
     const resolvedFallbackPath = fallbackPath;
@@ -302,9 +335,11 @@ export default function useFeedRouteBridge({
     }
   }, [
     closeFeedMedia,
+    activeRouteContext,
     currentPath,
     fallbackDetailPath,
     navigate,
+    resolvedDetailPath,
     sanitizedNonMediaReturnPath,
     restoreCapturedScroll,
     activeRouteEntityType,

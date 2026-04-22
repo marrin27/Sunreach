@@ -1,4 +1,3 @@
-import { buildProfilePath } from "../helpers/viewRouteHelpers";
 import { getForoByRouteId } from "../../repositories/forum";
 import { normalizeProfileHandle } from "../../repositories/profile/normalizers";
 import { hasProfileHandle } from "../../repositories/profile/selectors";
@@ -101,12 +100,9 @@ export function buildScopedEntityDetailPath(scopeContext, entityType, entityId) 
 }
 
 export function buildScopedDetailBackPath(scopeContext, entityType, entityId) {
-  if (scopeContext?.scopeType === "profile") {
-    return buildProfilePath(scopeContext.handle);
-  }
-
-  if (scopeContext?.scopeType === "forum") {
-    return `/forums/${scopeContext.scopeSegment}`;
+  const scopedEntityPath = buildScopedEntityDetailPath(scopeContext, entityType, entityId);
+  if (scopedEntityPath) {
+    return scopedEntityPath;
   }
 
   return entityType === "opinion"
