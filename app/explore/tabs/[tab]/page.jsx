@@ -1,12 +1,14 @@
 "use client";
 
+import { use } from "react";
 import { useRouter } from "next/navigation";
 import { ExplorePageRouteStandalone } from "@/shared/routing/pages/ExplorePageRoute";
 import NextRouteHost from "@/shared/routing/next/NextRouteHost";
 
 export default function ExploreTabRoutePage({ params }) {
   const router = useRouter();
-  const tab = params?.tab;
+  const routeParams = use(params);
+  const tab = routeParams?.tab;
 
   return (
     <NextRouteHost>

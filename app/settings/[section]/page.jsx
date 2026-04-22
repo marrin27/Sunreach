@@ -1,12 +1,14 @@
 "use client";
 
+import { use } from "react";
 import { useRouter } from "next/navigation";
 import { SettingsPageRouteStandalone } from "@/shared/routing/pages/SettingsPageRoute";
 import NextRouteHost from "@/shared/routing/next/NextRouteHost";
 
 export default function SettingsSectionRoutePage({ params }) {
   const router = useRouter();
-  const section = params?.section;
+  const routeParams = use(params);
+  const section = routeParams?.section;
 
   return (
     <NextRouteHost>

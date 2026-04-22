@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { use, useEffect } from "react";
 import { getForoByRouteOrId } from "@/shared/repositories/forum";
 import { useRouter } from "next/navigation";
 import { ForumsPageRouteStandalone } from "@/shared/routing/pages/ForumsPageRoute";
@@ -14,7 +14,8 @@ function logForumRoutePageDebug(step, payload) {
 
 function ForumDetailRoutePageContent({ params }) {
   const router = useRouter();
-  const forumId = params?.forumId;
+  const routeParams = use(params);
+  const forumId = routeParams?.forumId;
   const resolvedForum = forumId ? getForoByRouteOrId(forumId) : null;
   const normalizedForumRouteId = resolvedForum?.routeId ?? null;
   const isInvalidForumRoute = Boolean(forumId) && !resolvedForum;
