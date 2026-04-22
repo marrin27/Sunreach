@@ -129,7 +129,7 @@ export default function useHomeInteractions({
     const currentPath = `${location.pathname}${location.search ?? ""}`;
     const detailReturnSnapshot = detailReturnSnapshotRef.current;
 
-    const targetPath = closeFeedDetail?.({ detailOrigin: location.state?.detailOrigin ?? null }) ?? "/home";
+    const targetPath = closeFeedDetail?.({ detailOrigin: null }) ?? "/home";
     closeDetail();
 
     if (!detailReturnSnapshot) {
@@ -165,7 +165,6 @@ export default function useHomeInteractions({
     latestScrollTopRef,
     location.pathname,
     location.search,
-    location.state,
     closeFeedDetail,
     scrollContainerRef,
   ]);
