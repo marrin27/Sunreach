@@ -1,53 +1,22 @@
 "use client";
 
-import { use, useEffect } from "react";
-import { getForoByRouteOrId } from "@/shared/repositories/forum";
-import { useRouter } from "next/navigation";
-import { ForumsPageRouteStandalone } from "@/shared/routing/pages/ForumsPageRoute";
-import RoutePageShell from "@/shared/routing/next/RoutePageShell";
+import ForumRoutePageShell from "../../../_ForumRoutePageShell";
 
-function logForumTabRoutePageDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  // eslint-disable-next-line no-console
-  console.log(`[viewport-debug][forums-tab-route-page] ${step}`, payload);
-}
-
-function ForumDetailTabRoutePageContent({ params }) {
-  const router = useRouter();
-  const routeParams = use(params);
-  const forumId = routeParams?.forumId;
-  const resolvedForum = forumId ? getForoByRouteOrId(forumId) : null;
-  const normalizedForumRouteId = resolvedForum?.routeId ?? null;
-  const tab = routeParams?.tab;
-  const isInvalidForumRoute = Boolean(forumId) && !resolvedForum;
-  logForumTabRoutePageDebug("resolve", {
-    forumId: forumId ?? null,
-    tab: tab ?? null,
-    resolvedForumId: resolvedForum?.id ?? null,
-    resolvedForumRouteId: normalizedForumRouteId,
-    isInvalidForumRoute,
-  });
-
-  useEffect(() => {
-    if (!isInvalidForumRoute) return;
-    logForumTabRoutePageDebug("redirect-invalid-forum", {
-      forumId,
-      tab,
-      targetPath: "/forums",
-    });
-    router.replace("/forums");
-  }, [forumId, isInvalidForumRoute, router, tab]);
-
-  if (isInvalidForumRoute) return null;
-
+export default function ForumDetailTabRoutePage(props) {
   return (
-    <NextRouteHost>
-      <ForumsPageRouteStandalone
-        pathname={normalizedForumRouteId && tab ? `/forums/${normalizedForumRouteId}/tabs/${tab}` : "/forums"}
-        forumId={normalizedForumRouteId}
-        forumTab={tab}
-        onNavigatePath={(targetPath) => router.push(targetPath)}
-      />
-    </NextRouteHost>
+    <ForumRoutePageShell
+      {...props}
+      debugTag="forums-tab-route-page"
+      getPathname={({ normalizedForumRouteId, routeParams }) => {
+        const tab = routeParams?.tab;
+        return normalizedForumRouteId && tab ? `/forums/${normalizedForumRouteId}/tabs/${tab}` : "/forums";
+      }}
+      getStandaloneProps={({ routeParams }) => ({
+        forumTab: routeParams?.tab,
+      })}
+      getRedirectPayload={({ routeParams }) => ({
+        tab: routeParams?.tab ?? null,
+      })}
+    />
   );
 }

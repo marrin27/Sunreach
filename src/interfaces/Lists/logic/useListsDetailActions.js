@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import useConfirmAction from "../../../shared/hooks/useConfirmAction";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 import { getListDisplayName } from "../../../shared/utils/listLocalization";
+import { buildListPath } from "../../../shared/routing/helpers/viewRouteHelpers";
 
 export default function useListsDetailActions({
   activeList,
@@ -16,6 +17,7 @@ export default function useListsDetailActions({
   isCreatingList,
   openDetail,
   openDiscussion,
+  onNavigatePath,
   removeList,
   rememberSnapshot,
   selectedListIds,
@@ -45,6 +47,7 @@ export default function useListsDetailActions({
 
   const handleBackToOverview = useCallback(() => {
     closeListMenu();
+    onNavigatePath?.(buildListPath());
     setActiveListId(null);
     setSelectedNewsId(null);
     setLocalAddingNewsForList(null);
@@ -52,7 +55,7 @@ export default function useListsDetailActions({
     setAddingNewsForList?.(null);
     setSelectedAddNewsNews?.(null);
     rememberSnapshot({ activeListId: null, selectedNewsId: null, addingNewsForList: null });
-  }, [closeListMenu, rememberSnapshot, setActiveListId, setAddingNewsForList, setSelectedAddNewsNews, setSelectedNewsId]);
+  }, [closeListMenu, onNavigatePath, rememberSnapshot, setActiveListId, setAddingNewsForList, setSelectedAddNewsNews, setSelectedNewsId]);
 
   const handleAddNewsToList = useCallback(
     (list) => {

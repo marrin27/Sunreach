@@ -3,6 +3,7 @@ import { buildMockNews } from "./news/selectors";
 import { getOpinionById } from "./opinion/selectors";
 import { getListsOverview } from "./listRepository";
 import { getNotificationNews } from "./notificationRepository";
+import { getHistoryNews } from "./historyRepository";
 import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "./forum";
 import { getAllProfiles } from "./profile/selectors";
 
@@ -16,6 +17,7 @@ export function getCanonicalNewsEntities() {
   return [
     ...buildMockNews(),
     ...getNotificationNews(),
+    ...getHistoryNews(),
     ...getProfileTimelineNews(),
   ];
 }

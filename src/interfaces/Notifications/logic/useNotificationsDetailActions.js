@@ -11,19 +11,22 @@ export default function useNotificationsDetailActions({
   selectedFeedSelection,
   setActiveTab,
 }) {
-  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { closeFeedDetail, openNewsDetail } = useFeedInteraction();
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [selectedNewsIdFallback, setSelectedNewsIdFallback] = useState(null);
-  const selectedNewsId = selectedFeedSelection?.id ?? selectedNewsIdFallback ?? null;
   const selectedEntityType = selectedFeedSelection?.type ?? null;
+  const selectedNewsId =
+    selectedEntityType === "news"
+      ? selectedFeedSelection?.id ?? null
+      : selectedNewsIdFallback ?? null;
 
   const selectedNews = useMemo(() => {
-    if (!selectedNewsId || !["news", "news"].includes(selectedEntityType)) {
+    if (!selectedNewsId) {
       return null;
     }
 
     return newsById.get(String(selectedNewsId)) ?? null;
-  }, [newsById, selectedEntityType, selectedNewsId]);
+  }, [newsById, selectedNewsId]);
 
   const handleOpenNotification = useCallback(
     (notification) => {
@@ -51,13 +54,11 @@ export default function useNotificationsDetailActions({
         targetCommentId: notification.targetCommentId ?? null,
         entityType: "news",
       });
-      if (typeof openFeedDetail === "function" && notification?.targetMediaId) {
-        openFeedDetail({ entityType: "news", entity: news, options: { mediaId: notification.targetMediaId } });
-      }
+      openNewsDetail?.(news, notification?.targetMediaId ? { mediaId: notification.targetMediaId } : {});
       setSelectedNewsIdFallback(newsId);
       setSelectedCommentId(notification.targetCommentId ?? null);
     },
-    [openFeedDetail, newsById, rememberSnapshot]
+    [newsById, openNewsDetail, rememberSnapshot]
   );
 
   const handleNotificationKeyDown = useCallback(

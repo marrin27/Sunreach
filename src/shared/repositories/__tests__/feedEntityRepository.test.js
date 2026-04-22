@@ -2,6 +2,7 @@ import { resolveFeedEntity } from "../feedEntityRepository";
 import { getOpinionById } from "../opinion/selectors";
 import { buildMockNews } from "../../repositories/news/selectors";
 import { getForosForTab, getForoNewsItems, getForoOpinionItems } from "../forum";
+import { getHistoryNews } from "../historyRepository";
 
 describe("feedEntityRepository", () => {
   it("resolves a news by id", () => {
@@ -45,5 +46,13 @@ describe("feedEntityRepository", () => {
   it("returns null for unknown type or id", () => {
     expect(resolveFeedEntity("invalid", "x")).toBeNull();
     expect(resolveFeedEntity("news", "nonexistent-id")).toBeNull();
+  });
+
+  it("resolves history news by id", () => {
+    const historyNews = getHistoryNews()[0];
+    expect(historyNews).toBeTruthy();
+
+    const result = resolveFeedEntity("news", historyNews.id);
+    expect(result).toEqual(historyNews);
   });
 });
