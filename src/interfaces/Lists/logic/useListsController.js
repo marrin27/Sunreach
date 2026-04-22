@@ -107,6 +107,7 @@ export default function useListsController({ onNavigatePath } = {}) {
     isCreatingList,
     openDetail,
     openDiscussion,
+    onNavigatePath,
     removeList,
     rememberSnapshot,
     selectedListIds,
