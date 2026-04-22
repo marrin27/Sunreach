@@ -88,6 +88,10 @@ describe("feedNavigationContract cross-view regression", () => {
         }),
       })
     );
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("returnTo=%2Fhome"),
+      expect.any(Object)
+    );
   });
 
   it("resuelve rutas canónicas para opinion y news", () => {
@@ -98,12 +102,12 @@ describe("feedNavigationContract cross-view regression", () => {
 
     expect(navigateToPath).toHaveBeenNthCalledWith(
       1,
-      "/opinion/op-9",
+      expect.stringContaining("/opinion/op-9"),
       expect.objectContaining({ state: expect.any(Object) })
     );
     expect(navigateToPath).toHaveBeenNthCalledWith(
       2,
-      "/news/news-7",
+      expect.stringContaining("/news/news-7"),
       expect.objectContaining({ state: expect.any(Object) })
     );
   });

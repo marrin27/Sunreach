@@ -9,6 +9,7 @@ import {
 import { buildFeedEntityPath, buildFeedMediaViewerPath } from "../routing/helpers/feedRouteHelpers";
 import { resolveFeedRouteContext } from "./feedRouteContext";
 import { resolveFeedEntity } from "../repositories/feedEntityRepository";
+import { appendReturnToQuery } from "./nextNavigationContract";
 
 function logFeedDebug() {}
 
@@ -82,6 +83,17 @@ function resolveFeedEntityId(entityType, entity) {
   const idCandidate = normalizedEntity.id ?? normalizedEntity.newsId ?? normalizedEntity.opinionId ?? null;
 
   return sanitizeRouteSegment(idCandidate);
+}
+
+function resolveBrowserCurrentPath() {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  const pathname = window.location?.pathname ?? "";
+  const search = window.location?.search ?? "";
+  const browserPath = `${pathname}${search}`;
+  return normalizeRoutePath(browserPath, "");
 }
 
 export function normalizeDetailOrigin(detailOrigin, options = {}) {
@@ -198,8 +210,12 @@ export function createFeedNavigationContract({
     const originViewKey = resolveOriginViewKey(activeSection, activeProfileHandle, activeTrendId);
     const originSnapshot = typeof getViewState === "function" ? asObject(getViewState(originViewKey, {})) : {};
     const mediaId = sanitizeRouteSegment(options.mediaId);
+    const currentPath = normalizeRoutePath(
+      options.currentPath ?? options.fromPath ?? resolveBrowserCurrentPath(),
+      ""
+    );
     const originPath = normalizeRoutePath(
-      options.originPath ?? options.currentPath ?? options.fromPath ?? buildPathFromOrigin(originViewKey, originSnapshot) ?? "/home",
+      options.originPath ?? currentPath ?? buildPathFromOrigin(originViewKey, originSnapshot) ?? "/home",
       "/home"
     );
     const feedSelection = createFeedSelection({
@@ -241,9 +257,10 @@ export function createFeedNavigationContract({
       routeContext: options.routeContext ?? null,
     });
     const detailPath = buildFeedEntityPath(normalizedEntityType, entityId, routeContext);
-    const targetPath = mediaId
+    const rawTargetPath = mediaId
       ? buildFeedMediaViewerPath(detailPath, mediaId, options.mediaType ?? "photo")
       : detailPath;
+    const targetPath = appendReturnToQuery(rawTargetPath, originPath);
     if (!targetPath) {
       return null;
     }
