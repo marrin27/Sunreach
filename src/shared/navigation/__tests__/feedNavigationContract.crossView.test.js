@@ -6,10 +6,10 @@ import {
 
 describe("feedNavigationContract cross-view regression", () => {
   const baseSnapshot = {
-    home: { scrollTop: 180, selectedNewsId: null },
-    foros: { activeTab: "inicio", scrollTop: 120, selectedNewsId: null },
-    lists: { activeListId: "lista-1", scrollTop: 340, selectedNewsId: null },
-    "profile:@tu_redaccion": { activeTab: "news", scrollTop: 260, selectedNewsId: null },
+    home: { scrollTop: 180 },
+    foros: { activeTab: "all", scrollTop: 120 },
+    lists: { activeListId: "lista-1", scrollTop: 340 },
+    "profile:@tu_redaccion": { activeTab: "news", scrollTop: 260 },
   };
 
   const setup = (activeSection, activeProfileHandle = null) => {
@@ -54,7 +54,6 @@ describe("feedNavigationContract cross-view regression", () => {
         expectedOriginKey,
         expect.objectContaining({
           selectedFeedEntity: expect.objectContaining({ type: "news", id: "news-1" }),
-          selectedNewsId: "news-1",
         })
       );
       expect(navigateToPath).toHaveBeenCalledWith(
@@ -144,9 +143,9 @@ describe("feedNavigationContract cross-view regression", () => {
 
   it.each([
     ["home", "/home"],
-    ["foros", "/foros/tab/inicio"],
-    ["lists", "/listas/lista-1"],
-    ["profile:@tu_redaccion", "/@tu_redaccion/tab/news"],
+    ["foros", "/forums/tabs/all"],
+    ["lists", "/lists/lista-1"],
+    ["profile:@tu_redaccion", "/@tu_redaccion/tabs/news"],
   ])("%s: cierre de media/detail retorna al origen correcto", (originViewKey, expectedPath) => {
     const detailOrigin = normalizeDetailOrigin({
       originViewKey,
@@ -163,7 +162,7 @@ describe("feedNavigationContract cross-view regression", () => {
     const { contract, navigateToPath } = setup("Inicio");
     const detailOrigin = normalizeDetailOrigin({
       originViewKey: "foros",
-      originPath: "/historial/tab/news",
+      originPath: "/history/tabs/news",
       feedSelection: { type: "news", id: "news-1", ownerViewKey: "foros", snapshot: { activeTab: "inicio" } },
     });
 
@@ -172,8 +171,8 @@ describe("feedNavigationContract cross-view regression", () => {
 
     const targetPath = contract.closeFeedSelection({ detailOrigin, fallbackPath: "/home" });
 
-    expect(targetPath).toBe("/historial/tab/news");
-    expect(navigateToPath).toHaveBeenCalledWith("/historial/tab/news");
+    expect(targetPath).toBe("/history/tabs/news");
+    expect(navigateToPath).toHaveBeenCalledWith("/history/tabs/news", { replace: true });
   });
 
   it("resolveFeedReturnPath reconstruye por snapshot/owner y luego usa fallback explícito", () => {
@@ -186,7 +185,7 @@ describe("feedNavigationContract cross-view regression", () => {
       },
     });
 
-    expect(reconstructed).toBe("/notificaciones/tab/menciones");
+    expect(reconstructed).toBe("/notifications/tabs/menciones");
 
     const fallbackToOwnerSection = resolveFeedReturnPath(
       {
@@ -200,7 +199,7 @@ describe("feedNavigationContract cross-view regression", () => {
       ""
     );
 
-    expect(fallbackToOwnerSection).toBe("/notificaciones/tab/todos");
+    expect(fallbackToOwnerSection).toBe("/notifications/tabs/all");
   });
   it("closeFeedDetail sin detailOrigin navega al fallback", () => {
     const { contract, navigateToPath } = setup("Inicio");
@@ -208,6 +207,6 @@ describe("feedNavigationContract cross-view regression", () => {
     const targetPath = contract.closeFeedDetail();
 
     expect(targetPath).toBe("/home");
-    expect(navigateToPath).toHaveBeenCalledWith("/home");
+    expect(navigateToPath).toHaveBeenCalledWith("/home", { replace: true });
   });
 });

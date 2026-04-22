@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ExplorePageRouteStandalone } from "@/app/pages/ExplorePageRoute";
-import NextRouteHost from "@/app/next/NextRouteHost";
+import { ExplorePageRouteStandalone } from "@/shared/routing/pages/ExplorePageRoute";
+import NextRouteHost from "@/shared/routing/next/NextRouteHost";
 
 export default function ExploreTabRoutePage({ params }) {
   const router = useRouter();

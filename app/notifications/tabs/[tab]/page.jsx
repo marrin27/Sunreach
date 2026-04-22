@@ -1,7 +1,7 @@
 "use client";
 
-import { NotificationsPageRouteStandalone } from "@/app/pages/NotificationsPageRoute";
-import NextRouteHost from "@/app/next/NextRouteHost";
+import { NotificationsPageRouteStandalone } from "@/shared/routing/pages/NotificationsPageRoute";
+import NextRouteHost from "@/shared/routing/next/NextRouteHost";
 
 export default function NotificationsTabRoutePage({ params }) {
   const tab = params?.tab;

@@ -1,7 +1,7 @@
 "use client";
 
-import { HomePageRouteStandalone } from "@/app/pages/HomePageRoute";
-import NextRouteHost from "@/app/next/NextRouteHost";
+import { HomePageRouteStandalone } from "@/shared/routing/pages/HomePageRoute";
+import NextRouteHost from "@/shared/routing/next/NextRouteHost";
 
 export default function HomeTabRoutePage({ params }) {
   const tab = params?.tab;

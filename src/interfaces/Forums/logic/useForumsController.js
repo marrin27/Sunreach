@@ -29,7 +29,7 @@ import {
   buildForosTabPath,
   buildForumPath,
   buildForumsSearchPath,
-} from "../../../app/routes/viewRouteHelpers";
+} from "../../../shared/routing/helpers/viewRouteHelpers";
 import { appendReturnToQuery } from "../../../shared/navigation/nextNavigationContract";
 
 function logForosDebug(step, payload) {
