@@ -31,7 +31,6 @@ export default async function ScopedNewsDetailPage({ params, searchParams }) {
       entityType="news"
       entity={entity}
       fallbackBackPath={fallbackBackPath}
-      nonMediaReturnTo={nonMediaReturnTo}
     />
   );
 }
