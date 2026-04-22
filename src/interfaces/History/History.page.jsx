@@ -35,6 +35,7 @@ export default function HistorialPage({ onNavigatePath } = {}) {
     handleTabChange,
     scrollContainerRef,
     selectedNews,
+    selectedCommentId,
     topExploreTrends,
   } = useHistorialController({ onNavigatePath });
 
@@ -71,6 +72,7 @@ export default function HistorialPage({ onNavigatePath } = {}) {
                     onEditNews={handleEditNews}
                     visibilityRootRef={contentRegionRef}
                     initialConversationMode={detailConversationMode}
+                    initialSelectedCommentId={selectedCommentId}
                     autoFocusComposer={detailConversationMode === "discursion"}
                   />
                 ) : (
