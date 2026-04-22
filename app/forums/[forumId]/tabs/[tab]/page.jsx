@@ -4,7 +4,7 @@ import { use, useEffect } from "react";
 import { getForoByRouteOrId } from "@/shared/repositories/forum";
 import { useRouter } from "next/navigation";
 import { ForumsPageRouteStandalone } from "@/shared/routing/pages/ForumsPageRoute";
-import RoutePageShell from "@/shared/routing/next/RoutePageShell";
+import NextRouteHost from "@/shared/routing/next/NextRouteHost";
 
 function logForumTabRoutePageDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -12,7 +12,7 @@ function logForumTabRoutePageDebug(step, payload) {
   console.log(`[viewport-debug][forums-tab-route-page] ${step}`, payload);
 }
 
-function ForumDetailTabRoutePageContent({ params }) {
+export default function ForumDetailTabRoutePage({ params }) {
   const router = useRouter();
   const routeParams = use(params);
   const forumId = routeParams?.forumId;
@@ -20,6 +20,7 @@ function ForumDetailTabRoutePageContent({ params }) {
   const normalizedForumRouteId = resolvedForum?.routeId ?? null;
   const tab = routeParams?.tab;
   const isInvalidForumRoute = Boolean(forumId) && !resolvedForum;
+
   logForumTabRoutePageDebug("resolve", {
     forumId: forumId ?? null,
     tab: tab ?? null,
