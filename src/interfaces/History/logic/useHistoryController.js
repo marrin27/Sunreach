@@ -45,6 +45,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
 
   const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   const [selectedNewsId, setSelectedNewsId] = useState(resolvedInitialSelectedNewsId);
+  const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
 
   const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
@@ -155,6 +156,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     const nextTabId = normalizeHistoryTab(tabId);
     setActiveTab(nextTabId);
     setSelectedNewsId(null);
+    setSelectedCommentId(null);
     onNavigatePath?.(buildHistorialTabPath(nextTabId));
 
     const node = scrollContainerRef.current;
@@ -249,11 +251,10 @@ export default function useHistorialController({ onNavigatePath } = {}) {
       return;
     }
 
-    if (typeof openFeedDetail !== "function") {
-      setSelectedNewsId(news.id);
-    }
+    setSelectedNewsId(news.id);
+    setSelectedCommentId(options.initialSelectedCommentId ?? options.commentId ?? null);
     openFeedDetail?.({ entityType: "news", entity: news, options });
-    setDetailConversationMode("comentarios");
+    setDetailConversationMode(options.conversationMode === "discursion" ? "discursion" : "comentarios");
   }, [openFeedDetail]);
 
   useEffect(() => {
@@ -270,9 +271,8 @@ export default function useHistorialController({ onNavigatePath } = {}) {
       return;
     }
 
-    if (typeof openFeedDetail !== "function") {
-      setSelectedNewsId(news.id);
-    }
+    setSelectedNewsId(news.id);
+    setSelectedCommentId(null);
     openFeedDetail?.({
       entityType: "news",
       entity: news,
@@ -302,6 +302,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
 
   const handleCloseNewsDetail = () => {
     setSelectedNewsId(null);
+    setSelectedCommentId(null);
     closeFeedDetail?.();
     setDetailConversationMode("comentarios");
   };
@@ -325,6 +326,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     handleTabChange,
     scrollContainerRef,
     selectedNews,
+    selectedCommentId,
     topExploreTrends,
   };
 }
