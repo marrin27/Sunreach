@@ -1,7 +1,7 @@
 "use client";
 
-import { FollowingPageRouteStandalone } from "@/shared/routing/pages/FollowingPageRoute";
-import NextRouteHost from "@/shared/routing/next/NextRouteHost";
+import { FollowingPageRouteStandalone } from "@/app/next/routing/pages/FollowingPageRoute";
+import NextRouteHost from "@/app/next/routing/next/NextRouteHost";
 
 export default function FollowingRoutePage() {
   return (

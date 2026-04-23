@@ -1,5 +1,5 @@
 import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
-import { normalizeProfileHandle } from "../profile/normalizers";
+import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
 import { MAX_FORUM_RULES } from "../../../interfaces/Forums/forums.constants";
 import { FOROS_BY_TAB, FOROS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./seed";
 

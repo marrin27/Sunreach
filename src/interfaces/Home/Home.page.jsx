@@ -15,7 +15,7 @@ import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { useI18n } from "../../shared/contexts/I18nContext";
-import { HOME_FEED_TABS, normalizeHomeFeedTab } from "../../shared/navigation/homeFeedTabs";
+import { HOME_FEED_TABS, normalizeHomeFeedTab } from "../../app/next/navigation/homeFeedTabs";
 import {
   CURRENT_USER,
   HOME_SOURCES,

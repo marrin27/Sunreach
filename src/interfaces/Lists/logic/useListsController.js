@@ -16,7 +16,7 @@ import useListSelection from "../hooks/useListSelection";
 import useListsDerivedData from "./useListsDerivedData";
 import useListsDetailActions from "./useListsDetailActions";
 import useListsNavigation from "./useListsNavigation";
-import { buildListPath } from "../../../shared/routing/helpers/viewRouteHelpers";
+import { buildListPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
 
 export default function useListsController({ onNavigatePath } = {}) {
   const { activeSection, onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =

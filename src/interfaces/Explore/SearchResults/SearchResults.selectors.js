@@ -1,4 +1,4 @@
-import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "../../../shared/repositories/searchRepository";
+import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "../../../features/search/repositories/searchRepository";
 
 export const searchResultTabs = [
   { id: "top", label: "Top" },

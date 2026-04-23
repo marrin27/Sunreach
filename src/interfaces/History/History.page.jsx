@@ -5,7 +5,7 @@ import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../components/
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
-import { HISTORY_SOURCES, HISTORY_TABS_DATA } from "../../shared/repositories/historyRepository";
+import { HISTORY_SOURCES, HISTORY_TABS_DATA } from "../../features/history/repositories/historyRepository";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";

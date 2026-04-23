@@ -2,7 +2,7 @@ import styles from "./Notifications.module.css";
 import { useMemo } from "react";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { NewsDetailPanel } from "../../components/feeds";
-import { NOTIFICATION_TABS as notificationsTabs } from "../../shared/repositories/notificationRepository";
+import { NOTIFICATION_TABS as notificationsTabs } from "../../features/notifications/repositories/notificationRepository";
 import { useI18n } from "../../shared/contexts/I18nContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
