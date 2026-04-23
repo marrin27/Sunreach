@@ -24,7 +24,7 @@ describe("routeHelpers scoped feed routing", () => {
       buildFeedEntityPath("opinion", "op-1", {
         forum: "Alertas urbanas en tiempo real",
       })
-    ).toBe("/alertas+urbanas+en+tiempo+real/opinion/op-1");
+    ).toBe("/alertas-urbanas-en-tiempo-real/opinion/op-1");
   });
 
   it("prioriza el nombre del foro cuando routeContext indica scopeType forum", () => {
@@ -34,7 +34,7 @@ describe("routeHelpers scoped feed routing", () => {
         forum: "Alertas urbanas en tiempo real",
         scopeType: "forum",
       })
-    ).toBe("/alertas+urbanas+en+tiempo+real/news/news-99");
+    ).toBe("/alertas-urbanas-en-tiempo-real/news/news-99");
   });
 
   it("buildFeedMediaViewerPath genera segmentos /video|/photo para rutas scoped y directas", () => {
@@ -64,16 +64,16 @@ describe("routeHelpers scoped feed routing", () => {
       },
     });
 
-    expect(parseDetailRoute("/alertas+urbanas/opinion/op-1/photo/media-9")).toEqual({
+    expect(parseDetailRoute("/alertas-urbanas/opinion/op-1/photo/media-9")).toEqual({
       type: "opinion",
       params: {
         opinionId: "op-1",
         mediaId: "media-9",
         mediaType: "photo",
-        scope: "alertas+urbanas",
+        scope: "alertas-urbanas",
       },
     });
-
+  
     expect(parseDetailRoute("/news/news-3/video/media-22")).toEqual({
       type: "news",
       params: {

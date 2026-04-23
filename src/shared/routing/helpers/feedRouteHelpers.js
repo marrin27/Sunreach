@@ -3,6 +3,7 @@
  */
 import { ROUTE_PATHS } from "./routePaths";
 import { buildRouteTextToken } from "../../navigation/routeText";
+import { normalizeForumScope, parseScopeSegment } from "./scopeContext";
 
 function normalizeMediaType(value) {
   return String(value).toLowerCase() === "video" ? "video" : "photo";
@@ -40,7 +41,7 @@ function normalizeHandleSegment(value) {
 
 function resolveScopeSegment(base = {}) {
   const normalizedHandle = normalizeHandleSegment(base?.handle);
-  const normalizedForum = base?.forum ? normalizeScopedSegment(base.forum, { lowercase: true }) : null;
+  const normalizedForum = base?.forum ? normalizeForumScope(base.forum) : null;
 
   if (base?.scopeType === "forum") {
     return normalizedForum ?? normalizedHandle;
@@ -107,10 +108,12 @@ export function buildFeedMediaViewerPath(basePath, mediaId, mediaType = "photo")
   const scopedMatch = String(path).match(/^\/([^/]+)\/(news|opinion)\/([^/?#]+)/);
   if (scopedMatch) {
     const [, scope, type, entityId] = scopedMatch;
-    const decodedScope = decodeURIComponent(scope);
-    const scopeContext = decodedScope.startsWith("@")
-      ? { handle: decodedScope, scopeType: "handle" }
-      : { forum: decodedScope, scopeType: "forum" };
+    const parsedScope = parseScopeSegment(scope);
+    const scopeContext = parsedScope?.scopeType === "handle"
+      ? { handle: parsedScope.handle, scopeType: "handle" }
+      : parsedScope?.scopeType === "forum"
+        ? { forum: parsedScope.scopeSegment, scopeType: "forum" }
+        : null;
     const scoped = buildScopedMediaPath(scopeContext, type, entityId, mediaId, normalizedMediaType);
     if (scoped) return scoped;
   }

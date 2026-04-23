@@ -1,15 +1,15 @@
 import { buildFeedEntityPath, parseDetailRoute } from "../routing/helpers/feedRouteHelpers";
 import { buildPathWithQuery, resolveSafeReturnPath } from "./nextNavigationContract";
 import { logFeedDebug } from "./feedDebug";
+import { parseScopeSegment } from "../routing/helpers/scopeContext";
 
 function resolveRouteContextFromScope(scope) {
-  if (!scope) return null;
-  const decodedScope = decodeURIComponent(String(scope));
-  if (!decodedScope) return null;
-  if (decodedScope.startsWith("@")) {
-    return { handle: decodedScope, scopeType: "handle" };
+  const parsedScope = parseScopeSegment(scope);
+  if (!parsedScope) return null;
+  if (parsedScope.scopeType === "handle") {
+    return { handle: parsedScope.handle, scopeType: "handle" };
   }
-  return { forum: decodedScope, scopeType: "forum" };
+  return { forum: parsedScope.scopeSegment, scopeType: "forum" };
 }
 
 function resolveEntityIdFromRoute(parsedRoute, fallbackEntityId) {
