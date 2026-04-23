@@ -1,6 +1,6 @@
 import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
-import { getProfileByHandle } from "../profile/selectors";
-import { normalizeProfileHandle } from "../profile/normalizers";
+import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
+import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
 import {
   buildForumRules,
   getEligibleAdminReplacement,

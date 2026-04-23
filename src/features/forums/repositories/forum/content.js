@@ -1,5 +1,5 @@
 import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
-import { getProfileByHandle } from "../profile/selectors";
+import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
 import { getOpinionsByForumId } from "../opinion/selectors";
 import {
   annotateOpinionWithRole,

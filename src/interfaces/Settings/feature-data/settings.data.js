@@ -1,5 +1,5 @@
-import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
-import { LISTS_FEATURED_SOURCES } from "../../../shared/repositories/listRepository";
+import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
+import { LISTS_FEATURED_SOURCES } from "../../../features/lists/repositories/listRepository";
 
 export const SETTINGS_MENU = [
   { id: "account", labelKey: "settings.menu.account", icon: "fa-regular fa-user" },

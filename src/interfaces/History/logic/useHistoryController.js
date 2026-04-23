@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
+import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import { LIMITS } from "../../../shared/constants/constants";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
@@ -9,8 +9,8 @@ import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
-import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../shared/repositories/historyRepository";
-import { buildHistorialTabPath } from "../../../shared/routing/helpers/viewRouteHelpers";
+import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
+import { buildHistorialTabPath } from "../../../platform/next/routing/helpers/viewRouteHelpers";
 import { createHistorySnapshot, persistHistorySnapshot } from "../historyController.helpers";
 
 const HISTORY_TAB_IDS = {

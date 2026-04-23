@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { LIMITS } from "../../../shared/constants/constants";
 import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
-import { FOLLOWING_PROFILES } from "../../../shared/repositories/followingRepository";
-import { buildForumHomeFeedData } from "../../../shared/repositories/forum";
+import { FOLLOWING_PROFILES } from "../../../features/following/repositories/followingRepository";
+import { buildForumHomeFeedData } from "../../../features/forums/repositories/forum";
 import { normalizeProfileHandle } from "../../../shared/repositories/profile/normalizers";
-import { normalizeHomeFeedTab } from "../../../shared/navigation/homeFeedTabs";
+import { normalizeHomeFeedTab } from "../../../platform/next/navigation/homeFeedTabs";
 import {
   buildFollowingProfileIndex,
   buildSubscriptions,

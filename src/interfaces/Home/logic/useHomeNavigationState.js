@@ -6,7 +6,7 @@ import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
 import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
-import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
+import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import { CURRENT_USER } from "../feature-data";
 import {
   navigateWithHomeSnapshot,

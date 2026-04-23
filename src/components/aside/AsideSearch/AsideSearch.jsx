@@ -9,7 +9,7 @@ import styles from "./AsideSearch.module.css";
 import {
   SEARCH_SUGGESTION_PROFILES,
   SEARCH_SUGGESTION_QUICK_ACTIONS,
-} from "../../../shared/repositories/searchRepository";
+} from "../../../features/search/repositories/searchRepository";
 import { getInitials } from "../../../shared/utils/trends";
 import { buildSearchSuggestionEntries } from "../../../shared/utils/searchSuggestions";
 import { LIMITS } from "../../../shared/constants/constants";

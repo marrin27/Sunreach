@@ -1,7 +1,7 @@
 "use client";
 
-import { ForumsPageRouteStandalone } from "@/shared/routing/pages/ForumsPageRoute";
-import RoutePageShell from "@/shared/routing/next/RoutePageShell";
+import { ForumsPageRouteStandalone } from "@/platform/next/routing/pages/ForumsPageRoute";
+import RoutePageShell from "@/platform/next/routing/next/RoutePageShell";
 
 export default function ForumsRoutePage() {
   return (

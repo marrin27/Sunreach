@@ -1,5 +1,5 @@
 import { formatRelativeTime } from "../../../shared/utils/date";
-import { normalizeForumsTab } from "../../../shared/navigation/forumsTabs";
+import { normalizeForumsTab } from "../../../platform/next/navigation/forumsTabs";
 
 export const normalizeForosTab = (tabId) => normalizeForumsTab(tabId);
 

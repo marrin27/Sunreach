@@ -2,9 +2,9 @@
 
 import { use, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { getForoByRouteOrId } from "@/shared/repositories/forum";
-import { ForumsPageRouteStandalone } from "@/shared/routing/pages/ForumsPageRoute";
-import NextRouteHost from "@/shared/routing/next/NextRouteHost";
+import { getForoByRouteOrId } from "@/features/forums/repositories/forum";
+import { ForumsPageRouteStandalone } from "@/platform/next/routing/pages/ForumsPageRoute";
+import NextRouteHost from "@/platform/next/routing/next/NextRouteHost";
 
 function logForumRoutePageDebug(tag, step, payload) {
   if (process.env.NODE_ENV === "production") return;

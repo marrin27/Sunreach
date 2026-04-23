@@ -23,7 +23,7 @@ Además:
 ## Limpieza de acoplamientos residuales
 
 Se sustituyeron los últimos usos de router legacy por navegación cliente simple compartida en:
-- `src/shared/navigation/clientRouter.js`
+- `src/platform/next/navigation/clientRouter.js`
 
 Y se migraron consumidores residuales:
 - `src/interfaces/Home/logic/useHomeController.js`

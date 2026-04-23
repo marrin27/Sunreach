@@ -5,7 +5,7 @@ import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionC
 import { useUserLists } from "../../../../shared/contexts/UserListsContext";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
 import useDetailSelection from "../../../../shared/hooks/useDetailSelection";
-import { LISTS_OVERVIEW } from "../../../../shared/repositories/listRepository";
+import { LISTS_OVERVIEW } from "../../../../features/lists/repositories/listRepository";
 import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
 import { getOpinionsByProfileHandle } from "../../../../shared/repositories/opinion/selectors";
 import { getListDisplayName } from "../../../../shared/utils/listLocalization";

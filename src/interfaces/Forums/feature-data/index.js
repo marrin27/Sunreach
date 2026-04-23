@@ -1,1 +1,1 @@
-export * from "../../../shared/repositories/forum";
+export * from "../../../features/forums/repositories/forum";

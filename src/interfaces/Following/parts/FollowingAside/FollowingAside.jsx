@@ -1,7 +1,7 @@
 import AsideSearch from "../../../../components/aside/AsideSearch";
 import { TrendPanel } from "../../../../components/aside/TrendPanel";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
-import { FOLLOWING_SUGGESTIONS } from "../../../../shared/repositories/followingRepository";
+import { FOLLOWING_SUGGESTIONS } from "../../../../features/following/repositories/followingRepository";
 import styles from "./FollowingAside.module.css";
 
 export default function FollowingAside({

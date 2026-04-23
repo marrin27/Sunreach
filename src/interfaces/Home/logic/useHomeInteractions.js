@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useClientLocation } from "../../../shared/navigation/clientRouter";
+import { useClientLocation } from "../../../platform/next/navigation/clientRouter";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
@@ -9,8 +9,8 @@ import {
   shouldRestoreFeedScroll,
 } from "../../../shared/hooks/feedRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
-import { parseDetailRoute } from "../../../shared/routing/helpers/feedRouteHelpers";
-import openFeedDetailIfAvailable from "../../../shared/navigation/openFeedDetailIfAvailable";
+import { parseDetailRoute } from "../../../platform/next/routing/helpers/feedRouteHelpers";
+import openFeedDetailIfAvailable from "../../../platform/next/navigation/openFeedDetailIfAvailable";
 
 export default function useHomeInteractions({
   initialSelectedNewsId,
