@@ -18,6 +18,31 @@ import {
 } from "./seed";
 import { getForoById, getForumRoleForHandle } from "./selectors";
 
+function buildForumScopeMetadata(forum = null, fallbackForumId = null) {
+  const resolvedForumId = forum?.id ?? fallbackForumId ?? null;
+
+  return {
+    forumId: resolvedForumId,
+    forumName: forum?.title ?? null,
+    forumTitle: forum?.title ?? null,
+    forum: {
+      id: resolvedForumId,
+      routeId: forum?.routeId ?? resolvedForumId,
+      title: forum?.title ?? null,
+      name: forum?.title ?? null,
+    },
+  };
+}
+
+function withForumScopeMetadata(entity, forum = null, fallbackForumId = null) {
+  if (!entity) return entity;
+
+  return {
+    ...entity,
+    ...buildForumScopeMetadata(forum, fallbackForumId),
+  };
+}
+
 export const publishForoDraftPublication = ({ forumId, news, forumOnly = false } = {}) => {
   if (!forumId || !news?.id) {
     return null;
@@ -67,12 +92,16 @@ export const getForoPublications = (forumId) => {
       }
       publicationsIndex.set(
         news.id,
-        annotateNewsWithRole(
-          {
-            ...news,
-            forumId,
-          },
-          roleMap
+        withForumScopeMetadata(
+          annotateNewsWithRole(
+            {
+              ...news,
+              forumId,
+            },
+            roleMap
+          ),
+          forum,
+          forumId
         )
       );
     });
@@ -82,7 +111,10 @@ export const getForoPublications = (forumId) => {
     if (!entry?.id || publicationsIndex.has(entry.id)) {
       return;
     }
-    publicationsIndex.set(entry.id, annotateNewsWithRole(entry, roleMap));
+    publicationsIndex.set(
+      entry.id,
+      withForumScopeMetadata(annotateNewsWithRole(entry, roleMap), forum, forumId)
+    );
   });
 
   return Array.from(publicationsIndex.values()).sort(sortByPostedAtDesc);
@@ -94,6 +126,7 @@ const buildForoNewsItems = (forumId, publications = []) => {
   }
 
   const items = [];
+  const forum = getForoById(forumId);
   for (let index = 0; index < publications.length; index += FORO_NEWS_GROUP_SIZE) {
     const news = publications.slice(index, index + FORO_NEWS_GROUP_SIZE);
     if (!news.length) {
@@ -101,14 +134,20 @@ const buildForoNewsItems = (forumId, publications = []) => {
     }
 
     const headline = news[0]?.text ?? "";
-    items.push({
-      id: `${forumId}-news-${index + 1}`,
-      title: headline,
-      news,
-      newsCount: news.length,
-      relativeDateLabel: annotateRelativeDate(news[0]?.postedAt),
-      forumOnly: news.every((news) => news.forumOnly),
-    });
+    items.push(
+      withForumScopeMetadata(
+        {
+          id: `${forumId}-news-${index + 1}`,
+          title: headline,
+          news,
+          newsCount: news.length,
+          relativeDateLabel: annotateRelativeDate(news[0]?.postedAt),
+          forumOnly: news.every((news) => news.forumOnly),
+        },
+        forum,
+        forumId
+      )
+    );
   }
 
   return items;
@@ -120,20 +159,27 @@ const buildForoOpinionItems = (forumId, opinions = []) => {
   }
 
   const items = [];
+  const forum = getForoById(forumId);
   for (let index = 0; index < opinions.length; index += FORO_NEWS_GROUP_SIZE) {
     const groupedOpinions = opinions.slice(index, index + FORO_NEWS_GROUP_SIZE);
     if (!groupedOpinions.length) {
       continue;
     }
 
-    items.push({
-      id: `${forumId}-opinion-${index + 1}`,
-      title: groupedOpinions[0]?.context ?? "",
-      opinions: groupedOpinions,
-      opinionCount: groupedOpinions.length,
-      relativeDateLabel: annotateRelativeDate(groupedOpinions[0]?.postedAt),
-      forumOnly: groupedOpinions.every((opinion) => opinion.forumOnly),
-    });
+    items.push(
+      withForumScopeMetadata(
+        {
+          id: `${forumId}-opinion-${index + 1}`,
+          title: groupedOpinions[0]?.context ?? "",
+          opinions: groupedOpinions,
+          opinionCount: groupedOpinions.length,
+          relativeDateLabel: annotateRelativeDate(groupedOpinions[0]?.postedAt),
+          forumOnly: groupedOpinions.every((opinion) => opinion.forumOnly),
+        },
+        forum,
+        forumId
+      )
+    );
   }
 
   return items;

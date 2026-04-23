@@ -1,7 +1,7 @@
 import { resolveFeedEntity } from "../feedEntityRepository";
 import { getOpinionById } from "../opinion/selectors";
 import { buildMockNews } from "../../repositories/news/selectors";
-import { getForosForTab, getForoNewsItems, getForoOpinionItems } from "../forum";
+import { getForosForTab, getForoById, getForoNewsItems, getForoOpinionItems, getForoPublications } from "../forum";
 import { getHistoryNews } from "../historyRepository";
 
 describe("feedEntityRepository", () => {
@@ -41,6 +41,30 @@ describe("feedEntityRepository", () => {
 
     const result = resolveFeedEntity("news", newsGroup.id);
     expect(result).toEqual(newsGroup);
+  });
+
+  it("resolves scoped forum news id with forum metadata", () => {
+    const foroId = "alertas-urbanas-en-tiempo-real";
+    const forum = getForoById(foroId);
+    expect(forum).toBeTruthy();
+
+    const publication = (getForoPublications(foroId) ?? []).find((item) => item.id === "ab-002");
+    expect(publication).toBeTruthy();
+
+    const result = resolveFeedEntity("news", publication.id, {
+      scopeContext: {
+        scopeType: "forum",
+        scopeSegment: forum.routeId,
+      },
+    });
+
+    expect(result).toBeTruthy();
+    expect(result.id).toBe("ab-002");
+    expect(result.forumId).toBe(foroId);
+    expect(result.forum?.id).toBe(foroId);
+    expect(result.forum?.routeId).toBe(forum.routeId);
+    expect(result.forumName).toBe(forum.title);
+    expect(result.forumTitle).toBe(forum.title);
   });
 
   it("returns null for unknown type or id", () => {

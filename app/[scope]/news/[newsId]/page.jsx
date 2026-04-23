@@ -17,7 +17,7 @@ export default async function ScopedNewsDetailPage({ params, searchParams }) {
 
   const scopeContext = resolveScopeContext(resolvedParams?.scope);
   const newsId = resolvedParams?.newsId;
-  const entity = resolveFeedEntity("news", newsId);
+  const entity = resolveFeedEntity("news", newsId, { scopeContext });
 
   if (!scopeContext || !newsId || !entity || !isEntityInsideScope(scopeContext, entity)) {
     notFound();

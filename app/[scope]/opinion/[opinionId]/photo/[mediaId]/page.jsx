@@ -18,7 +18,7 @@ export default async function ScopedOpinionMediaPhotoPage({ params, searchParams
   const scopeContext = resolveScopeContext(resolvedParams?.scope);
   const opinionId = resolvedParams?.opinionId;
   const mediaId = resolvedParams?.mediaId;
-  const entity = resolveFeedEntity("opinion", opinionId);
+  const entity = resolveFeedEntity("opinion", opinionId, { scopeContext });
 
   if (!scopeContext || !opinionId || !mediaId || !entity || !isEntityInsideScope(scopeContext, entity)) {
     notFound();

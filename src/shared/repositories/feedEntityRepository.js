@@ -4,8 +4,33 @@ import { getOpinionById } from "./opinion/selectors";
 import { getListsOverview } from "./listRepository";
 import { getNotificationNews } from "./notificationRepository";
 import { getHistoryNews } from "./historyRepository";
-import { getForoNewsItems, getForoOpinionItems, getForosForTab } from "./forum";
+import {
+  getAllForos,
+  getForoByRouteOrId,
+  getForoNewsItems,
+  getForoOpinionItems,
+  getForoPublications,
+} from "./forum";
 import { getAllProfiles } from "./profile/selectors";
+
+function resolveScopeForumId(scopeContext = null) {
+  if (!scopeContext || scopeContext.scopeType !== "forum") return null;
+
+  const forumCandidates = [
+    scopeContext?.forum?.id,
+    scopeContext?.forum?.routeId,
+    scopeContext?.forumId,
+    scopeContext?.scopeSegment,
+    scopeContext?.forum,
+  ].filter(Boolean);
+
+  for (const candidate of forumCandidates) {
+    const forum = getForoByRouteOrId(candidate);
+    if (forum?.id) return forum.id;
+  }
+
+  return null;
+}
 
 function getProfileTimelineNews() {
   return getAllProfiles().flatMap((profile) =>
@@ -47,31 +72,36 @@ function findNewsById(newsId) {
   return null;
 }
 
-function findForumNewsGroupById(newsId) {
+function findForumNewsById(newsId, options = {}) {
   if (!newsId) return null;
 
-  const forumTabs = ["inicio", "mis-foros", "sugeridos"];
-  const forumIds = new Set(
-    forumTabs
-      .flatMap((tabId) => (getForosForTab(tabId) ?? []).map((forum) => forum?.id).filter(Boolean))
-  );
+  const scopeForumId = resolveScopeForumId(options.scopeContext ?? options.routeContext);
+  const forumIds = scopeForumId
+    ? [scopeForumId]
+    : getAllForos()
+        .map((forum) => forum?.id)
+        .filter(Boolean);
 
   for (const forumId of forumIds) {
-    const match = (getForoNewsItems(forumId) ?? []).find((item) => String(item.id) === String(newsId));
-    if (match) return match;
+    const publicationMatch = (getForoPublications(forumId) ?? []).find((item) => String(item.id) === String(newsId));
+    if (publicationMatch) return publicationMatch;
+
+    const groupMatch = (getForoNewsItems(forumId) ?? []).find((item) => String(item.id) === String(newsId));
+    if (groupMatch) return groupMatch;
   }
 
   return null;
 }
 
-function findForumOpinionGroupById(opinionId) {
+function findForumOpinionGroupById(opinionId, options = {}) {
   if (!opinionId) return null;
 
-  const forumTabs = ["inicio", "mis-foros", "sugeridos"];
-  const forumIds = new Set(
-    forumTabs
-      .flatMap((tabId) => (getForosForTab(tabId) ?? []).map((forum) => forum?.id).filter(Boolean))
-  );
+  const scopeForumId = resolveScopeForumId(options.scopeContext ?? options.routeContext);
+  const forumIds = scopeForumId
+    ? [scopeForumId]
+    : getAllForos()
+        .map((forum) => forum?.id)
+        .filter(Boolean);
 
   for (const forumId of forumIds) {
     const match = (getForoOpinionItems(forumId) ?? []).find((item) => String(item.id) === String(opinionId));
@@ -81,15 +111,15 @@ function findForumOpinionGroupById(opinionId) {
   return null;
 }
 
-export function resolveFeedEntity(type, id) {
+export function resolveFeedEntity(type, id, options = {}) {
   if (!type || !id) return null;
 
   if (type === "news") {
-    return findNewsById(id) ?? findForumNewsGroupById(id);
+    return findForumNewsById(id, options) ?? findNewsById(id);
   }
 
   if (type === "opinion") {
-    return getOpinionById(id) ?? findForumOpinionGroupById(id);
+    return getOpinionById(id) ?? findForumOpinionGroupById(id, options);
   }
 
   return null;

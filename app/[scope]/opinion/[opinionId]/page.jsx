@@ -16,7 +16,7 @@ export default async function ScopedOpinionDetailPage({ params, searchParams }) 
   });
   const scopeContext = resolveScopeContext(resolvedParams?.scope);
   const opinionId = resolvedParams?.opinionId;
-  const entity = resolveFeedEntity("opinion", opinionId);
+  const entity = resolveFeedEntity("opinion", opinionId, { scopeContext });
 
   if (!scopeContext || !opinionId || !entity || !isEntityInsideScope(scopeContext, entity)) {
     notFound();
