@@ -244,7 +244,9 @@ export function createFeedNavigationContract({
     }
 
     const requestedFeedEntity = asObject(entity || options.entity);
-    const canonicalFeedEntity = resolveFeedEntity(normalizedEntityType, entityId) ?? requestedFeedEntity;
+    const canonicalFeedEntity =
+      resolveFeedEntity(normalizedEntityType, entityId, { routeContext: options.routeContext ?? null }) ??
+      requestedFeedEntity;
     const feedEntity = asObject(canonicalFeedEntity);
 
     if (!feedEntity?.id) {

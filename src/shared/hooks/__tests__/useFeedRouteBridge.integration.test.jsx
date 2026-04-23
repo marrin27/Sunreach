@@ -128,4 +128,24 @@ describe("useFeedRouteBridge integración por vista", () => {
       state: { nonMediaReturnTo: "/@radardeportivo/news/news-1" },
     });
   });
+
+  it("normaliza scope de foro con '+' al cerrar media", () => {
+    mockLocation = { pathname: "/alertas+urbanas+en+tiempo+real/news/news-1", search: "" };
+
+    const { result } = renderHook(() =>
+      useFeedRouteBridge({
+        selectedNewsId: "news-1",
+        selectedEntityType: "news",
+      })
+    );
+
+    act(() => {
+      result.current.handleMediaViewerRouteClose();
+    });
+
+    expect(mockNavigate).toHaveBeenLastCalledWith("/alertas-urbanas-en-tiempo-real/news/news-1", {
+      replace: true,
+      state: { nonMediaReturnTo: "/alertas-urbanas-en-tiempo-real/news/news-1" },
+    });
+  });
 });

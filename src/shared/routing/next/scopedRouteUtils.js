@@ -2,6 +2,7 @@ import { getForoByRouteId } from "../../repositories/forum";
 import { normalizeProfileHandle } from "../../repositories/profile/normalizers";
 import { hasProfileHandle } from "../../repositories/profile/selectors";
 import { buildFeedEntityPath } from "../helpers/feedRouteHelpers";
+import { normalizeForumScope, parseScopeSegment } from "../helpers/scopeContext";
 import {
   normalizeReservedScopeSegment,
   resolveReservedScopePath,
@@ -9,7 +10,7 @@ import {
 } from "../helpers/reservedRouteScopes";
 
 function normalizeForumScopeSegment(value) {
-  return normalizeReservedScopeSegment(value);
+  return normalizeForumScope(value) ?? normalizeReservedScopeSegment(value);
 }
 
 function normalizeEntityForumScope(entity = {}) {
@@ -49,11 +50,11 @@ function toRouteContext(scopeContext) {
 }
 
 export function resolveScopeContext(scopeParam) {
-  const decodedScope = decodeURIComponent(scopeParam ?? "").trim();
-  if (!decodedScope) return null;
+  const parsedScope = parseScopeSegment(scopeParam);
+  if (!parsedScope) return null;
 
-  if (decodedScope.startsWith("@")) {
-    const normalizedHandle = normalizeProfileHandle(decodedScope);
+  if (parsedScope.scopeType === "handle") {
+    const normalizedHandle = normalizeProfileHandle(parsedScope.handle);
     if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
       return null;
     }
@@ -65,7 +66,7 @@ export function resolveScopeContext(scopeParam) {
     };
   }
 
-  const normalizedForumScope = normalizeForumScopeSegment(decodedScope);
+  const normalizedForumScope = normalizeForumScopeSegment(parsedScope.scopeSegment);
   if (!normalizedForumScope) return null;
 
   const forum = getForoByRouteId(normalizedForumScope);

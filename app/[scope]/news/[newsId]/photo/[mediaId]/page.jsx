@@ -18,7 +18,7 @@ export default async function ScopedNewsMediaPhotoPage({ params, searchParams })
   const scopeContext = resolveScopeContext(resolvedParams?.scope);
   const newsId = resolvedParams?.newsId;
   const mediaId = resolvedParams?.mediaId;
-  const entity = resolveFeedEntity("news", newsId);
+  const entity = resolveFeedEntity("news", newsId, { scopeContext });
 
   if (!scopeContext || !newsId || !mediaId || !entity || !isEntityInsideScope(scopeContext, entity)) {
     notFound();

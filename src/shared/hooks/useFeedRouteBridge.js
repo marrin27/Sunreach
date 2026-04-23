@@ -12,6 +12,7 @@ import {
 import { buildPathWithQuery, readNavigationContext } from "../navigation/nextNavigationContract";
 import { sanitizeNonMediaReturnPath } from "../navigation/nonMediaReturnPath";
 import { logFeedDebug } from "../navigation/feedDebug";
+import { parseScopeSegment } from "../routing/helpers/scopeContext";
 
 const debugRouteBridge = (step, payload) =>
   logFeedDebug("route-bridge", step, payload);
@@ -47,14 +48,14 @@ export default function useFeedRouteBridge({
     const scopedSegment = currentParsedDetailRoute?.params?.scope;
     if (!scopedSegment) return null;
 
-    const decodedScope = decodeURIComponent(String(scopedSegment));
-    if (!decodedScope) return null;
+    const parsedScope = parseScopeSegment(scopedSegment);
+    if (!parsedScope) return null;
 
-    if (decodedScope.startsWith("@")) {
-      return { handle: decodedScope, scopeType: "handle" };
+    if (parsedScope.scopeType === "handle") {
+      return { handle: parsedScope.handle, scopeType: "handle" };
     }
 
-    return { forum: decodedScope, scopeType: "forum" };
+    return { forum: parsedScope.scopeSegment, scopeType: "forum" };
   }, [currentParsedDetailRoute?.params?.scope, routeContext]);
   const isCurrentPathMediaViewerRoute = useMemo(() => {
     if (currentPath.includes("/video/") || currentPath.includes("/photo/") || currentPath.includes("?media=")) {

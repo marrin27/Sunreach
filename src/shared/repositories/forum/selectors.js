@@ -18,6 +18,8 @@ export const getForosForTab = (tabId) => {
   return Array.from(FOROS_INDEX.values());
 };
 
+export const getAllForos = () => Array.from(FOROS_INDEX.values());
+
 export const getForoById = (forumId) => {
   if (!forumId) {
     return null;
