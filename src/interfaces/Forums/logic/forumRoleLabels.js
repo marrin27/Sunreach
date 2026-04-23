@@ -1,4 +1,4 @@
-import { FORUM_ROLE } from "../../../shared/repositories/forum";
+import { FORUM_ROLE } from "../../../features/forums/repositories/forum";
 
 const ROLE_LABEL_KEY_BY_ROLE = {
   [FORUM_ROLE.ADMIN]: "forums.roles.admin",

@@ -35,13 +35,13 @@ Además existían restos explícitos de convivencia con CRA/legacy:
 - `src/app/BrowserAppRoot.jsx`
 - `src/app/README.md`
 - `src/app/routes/useLegacyRouteHandoff.js`
-- `src/shared/navigation/legacyFeedNavigation.js`
-- `src/shared/navigation/feedNavigationLegacyCompat.js`
-- `src/shared/navigation/__tests__/legacyFeedNavigation.test.js`
-- `src/shared/navigation/__tests__/feedNavigationLegacyCompat.test.js`
-- `src/shared/routing/helpers/openFeedEntity.js`
-- `src/shared/routing/__tests__/helpers/openFeedEntity.test.js`
-- `src/shared/routing/__tests__/navigation/openFeedEntity.test.js`
+- `src/app/next/navigation/legacyFeedNavigation.js`
+- `src/app/next/navigation/feedNavigationLegacyCompat.js`
+- `src/app/next/navigation/__tests__/legacyFeedNavigation.test.js`
+- `src/app/next/navigation/__tests__/feedNavigationLegacyCompat.test.js`
+- `src/app/next/routing/helpers/openFeedEntity.js`
+- `src/app/next/routing/__tests__/helpers/openFeedEntity.test.js`
+- `src/app/next/routing/__tests__/navigation/openFeedEntity.test.js`
 
 ## 4) Archivos movidos/renombrados
 
@@ -51,22 +51,22 @@ Además existían restos explícitos de convivencia con CRA/legacy:
 - `src/app/state/pageMemoryStore.js` → `src/shared/state/pageMemoryStore.js`
 - `src/app/state/uiStore.js` → `src/shared/state/uiStore.js`
 - `src/app/state/usePageMemory.js` → `src/shared/state/usePageMemory.js`
-- `src/app/routes/*` → `src/shared/routing/helpers/*`
-- `src/app/next/*` → `src/shared/routing/next/*`
-- `src/app/pages/*` → `src/shared/routing/pages/*`
-- `src/app/state/createScopedPageRoute.js` → `src/shared/routing/state/createScopedPageRoute.js`
-- `src/app/state/createDynamicScopedPageRoute.js` → `src/shared/routing/state/createDynamicScopedPageRoute.js`
-- `src/app/state/PageViewStateScope.jsx` → `src/shared/routing/state/PageViewStateScope.jsx`
-- `src/app/__tests__/...` → `src/shared/routing/__tests__/...`
+- `src/app/routes/*` → `src/app/next/routing/helpers/*`
+- `src/app/next/*` → `src/app/next/routing/next/*`
+- `src/app/pages/*` → `src/app/next/routing/pages/*`
+- `src/app/state/createScopedPageRoute.js` → `src/app/next/routing/state/createScopedPageRoute.js`
+- `src/app/state/createDynamicScopedPageRoute.js` → `src/app/next/routing/state/createDynamicScopedPageRoute.js`
+- `src/app/state/PageViewStateScope.jsx` → `src/app/next/routing/state/PageViewStateScope.jsx`
+- `src/app/__tests__/...` → `src/app/next/routing/__tests__/...`
 
 ## 5) Archivos modificados (flujo activo)
 
-- Rutas Next `app/**` para consumir `@/shared/routing/*` y `@/shared/state/*`.
+- Rutas Next `app/**` para consumir `@/app/next/routing/*` y `@/shared/state/*`.
 - `app/providers.jsx` para consumir `@/shared/providers/AppProviders`.
 - Interfaces/controladores que importaban `app/routes/*` ahora apuntan a `shared/routing/helpers/*`.
-- `src/shared/navigation/feedNavigationContract.js` reescrito contra `src/shared/navigation/feedRouteState.js` (nuevo) para mantener un contrato único basado en rutas Next.
-- `src/shared/navigation/feedSelection.js` simplificado eliminando adaptadores de campos legacy.
-- `src/shared/navigation/nonMediaReturnPath.js`, `nextNavigationContract.js`, `authNavigationContract.js` y hooks de navegación ajustados al contrato limpio.
+- `src/app/next/navigation/feedNavigationContract.js` reescrito contra `src/app/next/navigation/feedRouteState.js` (nuevo) para mantener un contrato único basado en rutas Next.
+- `src/app/next/navigation/feedSelection.js` simplificado eliminando adaptadores de campos legacy.
+- `src/app/next/navigation/nonMediaReturnPath.js`, `nextNavigationContract.js`, `authNavigationContract.js` y hooks de navegación ajustados al contrato limpio.
 
 ## 6) Estado final
 

@@ -1,6 +1,6 @@
-import { getForoById } from "../../../shared/repositories/forum";
+import { getForoById } from "../../../features/forums/repositories/forum";
 import { useCallback, useEffect } from "react";
-import openFeedDetailIfAvailable from "../../../shared/navigation/openFeedDetailIfAvailable";
+import openFeedDetailIfAvailable from "../../../app/next/navigation/openFeedDetailIfAvailable";
 
 function logForosFeedDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;

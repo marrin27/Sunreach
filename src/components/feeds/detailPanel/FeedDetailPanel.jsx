@@ -19,7 +19,7 @@ import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsC
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
-import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
+import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 
