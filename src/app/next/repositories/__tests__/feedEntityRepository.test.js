@@ -1,8 +1,8 @@
 import { resolveFeedEntity } from "../feedEntityRepository";
-import { getOpinionById } from "../opinion/selectors";
-import { buildMockNews } from "../../repositories/news/selectors";
-import { getForosForTab, getForoById, getForoNewsItems, getForoOpinionItems, getForoPublications } from "../forum";
-import { getHistoryNews } from "../historyRepository";
+import { getOpinionById } from "../../../../shared/repositories/opinion/selectors";
+import { buildMockNews } from "../../../../shared/repositories/news/selectors";
+import { getForosForTab, getForoById, getForoNewsItems, getForoOpinionItems, getForoPublications } from "../../../../features/forums/repositories/forum";
+import { getHistoryNews } from "../../../../features/history/repositories/historyRepository";
 
 describe("feedEntityRepository", () => {
   it("resolves a news by id", () => {

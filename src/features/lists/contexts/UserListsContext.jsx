@@ -1,9 +1,9 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
-import { LIMITS } from "../constants/constants";
+import { LIMITS } from "../../../shared/constants/constants";
 import { LISTS_OVERVIEW } from "../repositories/listRepository";
-import { CURRENT_PROFILE_HANDLE } from "../domain/profiles";
-import { getProfileByHandle } from "../repositories/profile/selectors";
+import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
+import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 
 const UserListsContext = createContext();
 

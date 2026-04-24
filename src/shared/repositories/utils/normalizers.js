@@ -38,6 +38,7 @@ function normalizeAttachments(attachments = {}) {
 
 export function normalizeCommentShape(comment = {}) {
   const safeComment = toObject(comment);
+  const normalizedNewsedAt = safeComment.newsedAt ?? safeComment.postedAt ?? null;
   const normalized = {
     ...safeComment,
     id: String(safeComment.id ?? ""),
@@ -46,7 +47,8 @@ export function normalizeCommentShape(comment = {}) {
     initials: safeComment.initials ?? "",
     avatarUrl: safeComment.avatarUrl ?? null,
     text: safeComment.text ?? "",
-    postedAt: safeComment.postedAt ?? null,
+    postedAt: normalizedNewsedAt,
+    newsedAt: normalizedNewsedAt,
     likes: Number(safeComment.likes ?? 0),
     dislikes: Number(safeComment.dislikes ?? 0),
     replies: toArray(safeComment.replies).map(normalizeCommentShape),
@@ -64,6 +66,7 @@ export function normalizeCommentShape(comment = {}) {
 
 export function normalizeNewsShape(news = {}) {
   const safeNews = withoutLegacyNewsFields(toObject(news));
+  const normalizedNewsedAt = safeNews.newsedAt ?? safeNews.postedAt ?? null;
   return {
     ...safeNews,
     id: String(safeNews.id ?? ""),
@@ -73,7 +76,8 @@ export function normalizeNewsShape(news = {}) {
     avatarUrl: safeNews.avatarUrl ?? null,
     tone: safeNews.tone ?? "",
     text: safeNews.text ?? "",
-    postedAt: safeNews.postedAt ?? null,
+    postedAt: normalizedNewsedAt,
+    newsedAt: normalizedNewsedAt,
     media: safeNews.media ?? null,
     stats: normalizeNewsStats(safeNews.stats),
     comments: toArray(safeNews.comments).map(normalizeCommentShape),
@@ -127,12 +131,14 @@ export function normalizeListShape(list = {}) {
 
 export function normalizeNotificationShape(notification = {}) {
   const safeNotification = toObject(notification);
+  const normalizedNewsedAt = safeNotification.newsedAt ?? safeNotification.postedAt ?? null;
   return {
     ...safeNotification,
     id: String(safeNotification.id ?? ""),
     type: safeNotification.type ?? "all",
     handle: safeNotification.handle ?? "",
-    postedAt: safeNotification.postedAt ?? null,
+    postedAt: normalizedNewsedAt,
+    newsedAt: normalizedNewsedAt,
     eventText: safeNotification.eventText ?? "",
     contentText: safeNotification.contentText ?? "",
     targetNewsId: safeNotification.targetNewsId ?? null,

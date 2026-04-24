@@ -88,7 +88,7 @@ export default function useFeedRouteBridge({
     if (!detailRoute?.type) return null;
 
     const routeEntityId =
-      detailRoute?.params?.newsId ?? detailRoute?.params?.opinionId ?? detailRoute?.params?.newsId ?? null;
+      detailRoute?.params?.newsId ?? detailRoute?.params?.opinionId ?? null;
 
     if (String(routeEntityId) !== String(selectedNewsId)) return null;
     return detailRoute?.params?.mediaId ?? null;
@@ -191,7 +191,6 @@ export default function useFeedRouteBridge({
       const currentEntityId =
         currentDetailRoute?.params?.newsId ??
         currentDetailRoute?.params?.opinionId ??
-        currentDetailRoute?.params?.newsId ??
         null;
 
       const isCurrentDetailEntity =

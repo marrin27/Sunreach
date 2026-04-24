@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo } from "react";
 
 import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
 import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
-import { useUserLists } from "../../../../shared/contexts/UserListsContext";
+import { useUserLists } from "../../../../features/lists/contexts/UserListsContext";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
 import useDetailSelection from "../../../../shared/hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "../../../../features/lists/repositories/listRepository";

@@ -6,7 +6,7 @@ import {
   resolveScopeContext,
 } from "@/platform/next/routing/next/scopedRouteUtils";
 import { resolveServerRouteProps } from "@/platform/next/routing/next/resolveServerRouteProps";
-import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
+import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
 import { resolveDetailBackPathFromSearchParams } from "@/platform/next/routing/next/feedNavigationPaths";
 
 export default async function ScopedNewsDetailPage({ params, searchParams }) {
