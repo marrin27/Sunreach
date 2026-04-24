@@ -1,6 +1,6 @@
-import { getForoByRouteId } from "../../repositories/forum";
-import { normalizeProfileHandle } from "../../repositories/profile/normalizers";
-import { hasProfileHandle } from "../../repositories/profile/selectors";
+import { getForoByRouteId } from "../../../../features/forums/repositories/forum";
+import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
+import { hasProfileHandle } from "../../../../shared/repositories/profile/selectors";
 import { buildFeedEntityPath } from "../helpers/feedRouteHelpers";
 import { normalizeForumScope, parseScopeSegment } from "../helpers/scopeContext";
 import {

@@ -1,6 +1,6 @@
-import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
 import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
-import { getOpinionsByForumId } from "../opinion/selectors";
+import { getOpinionsByForumId } from "../../../../shared/repositories/opinion/selectors";
 import {
   annotateOpinionWithRole,
   annotateNewsWithRole,

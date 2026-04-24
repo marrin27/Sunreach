@@ -1,4 +1,4 @@
-import { formatRelativeTime } from "../../utils/date";
+import { formatRelativeTime } from "../../../../shared/utils/date";
 import { getForosByMemberHandle } from "./selectors";
 import { getForoPublications } from "./content";
 

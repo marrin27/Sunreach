@@ -1,7 +1,7 @@
 /**
  * @file Ruta de aplicación para HistoryPage.
  */
-import HistorialPage from "../../../interfaces/History";
+import HistorialPage from "../../../../interfaces/History";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 
 export function HistoryPageRouteView({ pathname, tab, onNavigatePath } = {}) {
