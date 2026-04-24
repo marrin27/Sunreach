@@ -44,10 +44,10 @@ export function NavigationSidebar({
     <aside className={containerClassName}>
       <div className={styles.brand}>
         <i className="fa-solid fa-newspaper" aria-hidden="true"></i>
-        <span>{t("app.brand", {}, "Noticias 24/7")}</span>
+        <span>{t("app.brand")}</span>
       </div>
 
-      <nav aria-label={t("nav.ariaLabel", {}, "Secciones principales")}>
+      <nav aria-label={t("nav.ariaLabel")}>
         <ul className={styles.navList}>
           {navItems.map((item) => {
             // El botón de perfil solo debe aparecer activo cuando se está
@@ -68,8 +68,8 @@ export function NavigationSidebar({
                   }`.trim()}
                   onClick={() => resolvedOnNavigate?.(item.destinationId)}
                   aria-current={isActive ? "page" : undefined}
-                  aria-label={t(`nav.items.${item.destinationId}`, {}, item.label)}
-                  title={t(`nav.items.${item.destinationId}`, {}, item.label)}
+                  aria-label={t(`nav.items.${item.destinationId}`)}
+                  title={t(`nav.items.${item.destinationId}`)}
                 >
                   <span className={styles.navIcon} aria-hidden="true">
                     <i className={item.icon}></i>
@@ -80,7 +80,7 @@ export function NavigationSidebar({
                       <span className={styles.navBadge}>{formattedUnreadCount}</span>
                     ) : null}
                   </span>
-                  <span className={styles.navLabel}>{t(`nav.items.${item.destinationId}`, {}, item.label)}</span>
+                  <span className={styles.navLabel}>{t(`nav.items.${item.destinationId}`)}</span>
                 </button>
               </li>
             );
@@ -92,21 +92,21 @@ export function NavigationSidebar({
         type="button"
         className={styles.newsButton}
         onClick={() => resolvedOnAddNews?.()}
-        aria-label={t("nav.addNews", {}, "Añadir noticia")}
-        title={t("nav.addNews", {}, "Añadir noticia")}
+        aria-label={t("nav.addNews")}
+        title={t("nav.addNews")}
       >
         <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-        <span className={styles.navLabel}>{t("nav.addNews", {}, "Añadir noticia")}</span>
+        <span className={styles.navLabel}>{t("nav.addNews")}</span>
       </button>
       <button
         type="button"
         className={`${styles.navItem} ${styles.logoutButton}`.trim()}
         onClick={() => resolvedOnLogout?.()}
-        aria-label={t("nav.logout", {}, "Cerrar sesión")}
-        title={t("nav.logout", {}, "Cerrar sesión")}
+        aria-label={t("nav.logout")}
+        title={t("nav.logout")}
       >
         <i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
-        <span className={styles.navLabel}>{t("nav.logout", {}, "Cerrar sesión")}</span>
+        <span className={styles.navLabel}>{t("nav.logout")}</span>
       </button>
     </aside>
   );

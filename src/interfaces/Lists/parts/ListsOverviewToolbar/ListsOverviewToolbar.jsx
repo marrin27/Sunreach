@@ -15,15 +15,15 @@ export default function ListsOverviewToolbar({
   const { t } = useI18n();
   return (
     <div className={styles.listsSearchRow}>
-      <button type="button" className={styles.listsFilterButton} aria-label={t("lists.openFilters", {}, "Abrir filtros de listas")}>
+      <button type="button" className={styles.listsFilterButton} aria-label={t("lists.openFilters")}>
         <i className="fa-solid fa-sliders" aria-hidden="true"></i>
       </button>
       <label className={styles.listsSearch}>
         <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <input
           type="search"
-          placeholder={t("lists.searchSaved", {}, "Buscar listas guardadas")}
-          aria-label={t("lists.searchSaved", {}, "Buscar listas guardadas")}
+          placeholder={t("lists.searchSaved")}
+          aria-label={t("lists.searchSaved")}
           value={listSearchValue}
           maxLength={LIMITS.searchMaxLength}
           onChange={(event) => onChangeSearch(event.target.value)}
@@ -35,7 +35,7 @@ export default function ListsOverviewToolbar({
             <button
               type="button"
               className={styles.listsActionButton}
-              aria-label={t("lists.cancelSelection", {}, "Cancelar selección")}
+              aria-label={t("lists.cancelSelection")}
               onClick={onCancelBulkDelete}
             >
               <i className="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -43,7 +43,7 @@ export default function ListsOverviewToolbar({
             <button
               type="button"
               className={styles.listsActionButton}
-              aria-label={t("lists.confirmSelection", {}, "Confirmar selección")}
+              aria-label={t("lists.confirmSelection")}
               onClick={onConfirmBulkDelete}
               disabled={selectedCount === 0}
             >
@@ -55,7 +55,7 @@ export default function ListsOverviewToolbar({
             <button
               type="button"
               className={styles.listsActionButton}
-              aria-label={t("lists.createNew", {}, "Crear nueva lista")}
+              aria-label={t("lists.createNew")}
               onClick={onOpenCreateList}
             >
               <i className="fa-solid fa-plus" aria-hidden="true"></i>
@@ -63,7 +63,7 @@ export default function ListsOverviewToolbar({
             <button
               type="button"
               className={styles.listsActionButton}
-              aria-label={t("lists.deleteLists", {}, "Eliminar listas")}
+              aria-label={t("lists.deleteLists")}
               onClick={onStartBulkDelete}
             >
               <i className="fa-solid fa-trash" aria-hidden="true"></i>

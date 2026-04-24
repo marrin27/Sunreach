@@ -27,8 +27,8 @@ export default function AsideSearch({
   onSubmit,
 }) {
   const { t } = useI18n();
-  const resolvedPlaceholder = placeholder ?? t("aside.searchPlaceholder", {}, "Buscar noticias");
-  const resolvedAriaLabel = ariaLabel ?? t("aside.searchAria", {}, "Buscar noticias");
+  const resolvedPlaceholder = placeholder ?? t("aside.searchPlaceholder");
+  const resolvedAriaLabel = ariaLabel ?? t("aside.searchAria");
   // Valor controlado del campo de búsqueda. Se mantiene en el componente para
   // que cada interfaz conserve su estado de forma independiente.
   const [searchValue, setSearchValue] = useState("");
@@ -50,7 +50,7 @@ export default function AsideSearch({
       actions: SEARCH_SUGGESTION_QUICK_ACTIONS,
       profiles: SEARCH_SUGGESTION_PROFILES,
       t,
-      fallbackQueryLabel: t("aside.searchFallbackQuery", {}, "tu búsqueda"),
+      fallbackQueryLabel: t("aside.searchFallbackQuery"),
     });
   }, [searchValue, t]);
 
@@ -201,7 +201,7 @@ export default function AsideSearch({
                             {suggestion.displayLabel}
                           </span>
                           <span className={styles.suggestionMeta}>
-                            {t("aside.searchRelated", {}, "Explora resultados relacionados")}
+                            {t("aside.searchRelated")}
                           </span>
                         </>
                       )}
