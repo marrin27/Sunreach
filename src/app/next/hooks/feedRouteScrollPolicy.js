@@ -8,8 +8,8 @@ export function getFeedRouteEntityId(path) {
   const normalizedPath = normalizePath(path);
   const detailRoute = parseDetailRoute(normalizedPath);
 
-  if (detailRoute?.type === "news" || detailRoute?.type === "news" || detailRoute?.type === "opinion") {
-    const entityId = detailRoute?.params?.newsId ?? detailRoute?.params?.newsId ?? detailRoute?.params?.opinionId ?? "";
+  if (detailRoute?.type === "news" || detailRoute?.type === "opinion") {
+    const entityId = detailRoute?.params?.newsId ?? detailRoute?.params?.opinionId ?? "";
     return `${detailRoute.type}:${entityId}`;
   }
 
@@ -38,11 +38,11 @@ export function shouldRestoreFeedScroll({
 
   const fromDetailRoute = parseDetailRoute(normalizedFromPath);
 
-  if (!fromDetailRoute?.type || !["news", "news", "opinion"].includes(fromDetailRoute.type)) {
+  if (!fromDetailRoute?.type || !["news", "opinion"].includes(fromDetailRoute.type)) {
     return false;
   }
 
-  const fromEntityId = fromDetailRoute?.params?.newsId ?? fromDetailRoute?.params?.newsId ?? fromDetailRoute?.params?.opinionId ?? "";
+  const fromEntityId = fromDetailRoute?.params?.newsId ?? fromDetailRoute?.params?.opinionId ?? "";
 
   if (
     expectedNewsId &&
@@ -55,4 +55,3 @@ export function shouldRestoreFeedScroll({
     ? Boolean(shouldRestoreScroll(normalizedToPath))
     : true;
 }
-

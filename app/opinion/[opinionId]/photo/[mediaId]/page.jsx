@@ -6,7 +6,7 @@ import {
 } from "@/platform/next/routing/next/feedMediaRouteUtils";
 import { resolveServerRouteProps } from "@/platform/next/routing/next/resolveServerRouteProps";
 import { resolveNonMediaReturnTo } from "@/platform/next/routing/next/feedNavigationPaths";
-import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
+import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
 
 export default async function OpinionMediaPhotoPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({

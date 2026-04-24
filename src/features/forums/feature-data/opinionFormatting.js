@@ -1,4 +1,4 @@
-import { formatNumber } from "../utils/numbers";
+import { formatNumber } from "../../../shared/utils/numbers";
 
 export const formatOpinionStatus = ({ status, participantCount }, t) => {
   if (status === "active") {
@@ -24,7 +24,7 @@ export const formatOpinionFormat = (format, t) => {
     case "poll":
       return t ? t("feed.opinionTypes.poll", {}, "Encuesta") : "Encuesta";
     case "ama":
-      return "AMA";
+      return t ? t("feed.opinionTypes.ama", {}, "AMA") : "AMA";
     case "debate":
       return t ? t("feed.opinionTypes.debate", {}, "Debate") : "Debate";
     default:

@@ -21,7 +21,7 @@ import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
 import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
 import { useMediaPlayback } from "../../../../shared/contexts/MediaPlaybackContext";
 import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
-import useFeedRouteBridge from "../../../../shared/hooks/useFeedRouteBridge";
+import useFeedRouteBridge from "../../../../app/next/hooks/useFeedRouteBridge";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 const CURRENT_USER_INITIALS = "TU";

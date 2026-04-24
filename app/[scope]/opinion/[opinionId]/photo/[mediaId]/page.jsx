@@ -8,7 +8,7 @@ import {
   isEntityInsideScope,
   resolveScopeContext,
 } from "@/platform/next/routing/next/scopedRouteUtils";
-import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
+import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
 
 export default async function ScopedOpinionMediaPhotoPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({

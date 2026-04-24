@@ -1,17 +1,17 @@
 // Resolución transversal de entidades del feed a partir de repositorios de dominio.
-import { buildMockNews } from "./news/selectors";
-import { getOpinionById } from "./opinion/selectors";
-import { getListsOverview } from "./listRepository";
-import { getNotificationNews } from "./notificationRepository";
-import { getHistoryNews } from "./historyRepository";
+import { buildMockNews } from "../../../shared/repositories/news/selectors";
+import { getOpinionById } from "../../../shared/repositories/opinion/selectors";
+import { getListsOverview } from "../../../features/lists/repositories/listRepository";
+import { getNotificationNews } from "../../../features/notifications/repositories/notificationRepository";
+import { getHistoryNews } from "../../../features/history/repositories/historyRepository";
 import {
   getAllForos,
   getForoByRouteOrId,
   getForoNewsItems,
   getForoOpinionItems,
   getForoPublications,
-} from "./forum";
-import { getAllProfiles } from "./profile/selectors";
+} from "../../../features/forums/repositories/forum";
+import { getAllProfiles } from "../../../shared/repositories/profile/selectors";
 
 function resolveScopeForumId(scopeContext = null) {
   if (!scopeContext || scopeContext.scopeType !== "forum") return null;
