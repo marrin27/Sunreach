@@ -3,6 +3,7 @@
  * Consolidadas desde notificationsController.js (raíz).
  */
 import { formatRelativeTime } from "../../../shared/utils/date";
+import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
 
 const MAX_PREVIEW_LENGTH = 160;
 const NOTIFICATIONS_TAB_ALIASES = {
@@ -39,7 +40,7 @@ export function getPreviewText(value) {
 export function buildNotifications(items, now) {
   return items.map((notification) => ({
     ...notification,
-    time: formatRelativeTime(notification.postedAt, { now }),
+    time: formatRelativeTime(resolveNewsedAt(notification), { now }),
     previewText: getPreviewText(notification.contentText),
   }));
 }

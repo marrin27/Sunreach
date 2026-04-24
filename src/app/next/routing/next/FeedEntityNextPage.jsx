@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { FeedDetailPanel, OpinionDetailPanel } from "../../../components/feeds";
+import { FeedDetailPanel, OpinionDetailPanel } from "../../../../components/feeds";
 import { buildProfilePath } from "../helpers/viewRouteHelpers";
 import NextRouteHost from "./NextRouteHost";
 

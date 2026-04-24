@@ -5,11 +5,7 @@ import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { FOLLOWING_PROFILES } from "../../../features/following/repositories/followingRepository";
 import { buildForumHomeFeedData } from "../../../features/forums/repositories/forum";
 import { normalizeProfileHandle } from "../../../shared/repositories/profile/normalizers";
-<<<<<<< HEAD
-import { normalizeHomeFeedTab } from "../../../platform/next/navigation/homeFeedTabs";
-=======
 import { normalizeHomeFeedTab } from "../../../app/next/navigation/homeFeedTabs";
->>>>>>> improving_ui
 import {
   buildFollowingProfileIndex,
   buildSubscriptions,

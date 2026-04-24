@@ -13,11 +13,11 @@ import {
 } from "../../../features/explore/repositories/exploreRepository";
 import {
   buildTrendDetailNarrative,
-  buildTrendNews,
   findTrendById,
   getInitials,
   getTrendSinceLabelKey,
 } from "../../../shared/utils/trends";
+import { buildTrendNews } from "./trendNews";
 import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { LIMITS } from "../../../shared/constants/constants";
@@ -30,15 +30,12 @@ import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useI18n } from "../../../shared/contexts/I18nContext";
-<<<<<<< HEAD
-import openFeedDetailIfAvailable from "../../../platform/next/navigation/openFeedDetailIfAvailable";
-=======
 import openFeedDetailIfAvailable from "../../../app/next/navigation/openFeedDetailIfAvailable";
->>>>>>> improving_ui
+import { translateStatic } from "../../../shared/i18n/translateStatic";
 
 export const conversationTabs = [
-  { id: "top", label: "Top" },
-  { id: "recent", label: "Recientes" },
+  { id: "top", label: translateStatic("tabs.top", {}, "Top") },
+  { id: "recent", label: translateStatic("tabs.recent", {}, "Recientes") },
 ];
 
 export default function useTrendDetailController({

@@ -1,6 +1,6 @@
 "use client";
 
-import AppProviders from "@/shared/providers/AppProviders";
+import AppProviders from "@/app/providers/AppProviders";
 
 export default function Providers({ children }) {
   return <AppProviders>{children}</AppProviders>;

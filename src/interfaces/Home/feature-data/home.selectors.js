@@ -1,13 +1,14 @@
 import { formatRelativeTime } from "../../../shared/utils/date";
 import { normalizeProfileHandle as normalizeProfileHandleFromDataset } from "../../../shared/repositories/profile/normalizers";
+import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
 
 export function decorateComment(comment, currentNow) {
   return {
     ...comment,
-    time: formatRelativeTime(comment.postedAt, { now: currentNow }),
+    time: formatRelativeTime(resolveNewsedAt(comment), { now: currentNow }),
     replies: (comment.replies ?? []).map((reply) => ({
       ...reply,
-      time: formatRelativeTime(reply.postedAt, { now: currentNow }),
+      time: formatRelativeTime(resolveNewsedAt(reply), { now: currentNow }),
     })),
   };
 }
@@ -15,7 +16,7 @@ export function decorateComment(comment, currentNow) {
 export function decorateNews(news, currentNow) {
   return {
     ...news,
-    time: formatRelativeTime(news.postedAt, { now: currentNow }),
+    time: formatRelativeTime(resolveNewsedAt(news), { now: currentNow }),
     comments: (news.comments ?? []).map((comment) =>
       decorateComment(comment, currentNow)
     ),

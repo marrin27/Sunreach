@@ -1,7 +1,7 @@
 /**
  * @file Ruta de aplicación para LoginPage.
  */
-import LoginPage from "../../../interfaces/Login";
+import LoginPage from "../../../../interfaces/Login";
 import { useUiStore } from "../../state/uiStore";
 import { resolveAuthFromPath } from "../../navigation/authNavigationContract";
 

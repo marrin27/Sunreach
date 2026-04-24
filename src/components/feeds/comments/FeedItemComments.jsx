@@ -306,7 +306,7 @@ function FeedItemCommentsContent({
                     />
                   </button>
                   <div className={styles.commentBody}>
-                    {renderCommentMeta(comment, resolvedOpenProfile)}
+                    {renderCommentMeta(comment, resolvedOpenProfile, t)}
                     <p className={styles.commentText}>{comment.text}</p>
                     {renderCommentMedia(mediaItems)}
                     {renderCommentLink(comment, mediaItems)}
@@ -370,7 +370,7 @@ function FeedItemCommentsContent({
                     threadSentinelRef={threadSentinelRef}
                     onOpenProfile={resolvedOpenProfile}
                     renderAvatar={(avatarProps) => <CommentAvatar {...avatarProps} />}
-                    renderMeta={(entry) => renderCommentMeta(entry, resolvedOpenProfile)}
+                    renderMeta={(entry) => renderCommentMeta(entry, resolvedOpenProfile, t)}
                     renderMedia={renderCommentMedia}
                     renderLink={renderCommentLink}
                     renderReplyActions={renderReplyActions}

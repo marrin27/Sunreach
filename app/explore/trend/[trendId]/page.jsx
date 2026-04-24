@@ -1,8 +1,8 @@
 "use client";
 
 import { use } from "react";
-import { TrendPageRouteStandalone } from "@/platform/next/routing/pages/TrendPageRoute";
-import RoutePageShell from "@/platform/next/routing/next/RoutePageShell";
+import { TrendPageRouteStandalone } from "@/app/next/routing/pages/TrendPageRoute";
+import RoutePageShell from "@/app/next/routing/next/RoutePageShell";
 
 export default function ExploreTrendRoutePage({ params }) {
   const routeParams = use(params);

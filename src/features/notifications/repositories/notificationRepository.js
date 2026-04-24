@@ -1,14 +1,15 @@
 // Capa de acceso a dominio para notificaciones.
-import { buildMockNews } from "./news/selectors";
+import { buildMockNews } from "../../../shared/repositories/news/selectors";
 import {
   NOTIFICATION_NEWS_SEED_DATE,
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TABS,
   NOTIFICATION_TEMPLATES,
-} from "../domain/notifications";
-import { hydrateProfileCollection } from "./utils/hydration";
-import { normalizeNotificationShape } from "./utils/normalizers";
-import { getProfileByHandle, hydrateProfileEntry } from "./profile/selectors";
+} from "../../../shared/domain/notifications";
+import { hydrateProfileCollection } from "../../../shared/repositories/utils/hydration";
+import { normalizeNotificationShape } from "../../../shared/repositories/utils/normalizers";
+import { getProfileByHandle, hydrateProfileEntry } from "../../../shared/repositories/profile/selectors";
+import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
 
 function findNews(news, newsId) {
   if (!newsId) {
@@ -45,7 +46,7 @@ function resolveNotificationPayload(template, news) {
       id: template.id,
       type: template.type,
       handle: sourceReply?.handle,
-      postedAt: sourceReply?.postedAt,
+      newsedAt: resolveNewsedAt(sourceReply),
       eventText: template.eventText,
       contentText: sourceReply?.text,
       targetNewsId: sourceNews?.id,
@@ -58,7 +59,7 @@ function resolveNotificationPayload(template, news) {
       id: template.id,
       type: template.type,
       ...template.actor,
-      postedAt: sourceNews?.postedAt,
+      newsedAt: resolveNewsedAt(sourceNews),
       eventText: template.eventText,
       contentText: sourceNews?.text,
       targetNewsId: null,
@@ -69,7 +70,7 @@ function resolveNotificationPayload(template, news) {
     id: template.id,
     type: template.type,
     handle: sourceNews?.handle,
-    postedAt: sourceNews?.postedAt,
+    newsedAt: resolveNewsedAt(sourceNews),
     eventText: template.eventText,
     contentText: sourceNews?.text,
     targetNewsId: sourceNews?.id,

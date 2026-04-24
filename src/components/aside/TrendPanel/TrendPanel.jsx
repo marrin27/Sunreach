@@ -17,7 +17,7 @@ export default function TrendPanel({
   ariaLabel,
 }) {
   const { t } = useI18n();
-  const resolvedActionLabel = actionLabel ?? t("aside.trendAction", {}, "Ver más");
+  const resolvedActionLabel = actionLabel ?? t("aside.trendAction");
   const sectionClassName = [styles.trendPanel, className].filter(Boolean).join(" ");
   const resolvedAriaLabel = titleId ? undefined : ariaLabel ?? title;
   const resolvedTitleId = titleId || undefined;
@@ -51,7 +51,7 @@ export default function TrendPanel({
           ))
         ) : (
           <li className={styles.trendItem}>
-            <span className={styles.trendTopic}>{t("aside.noTrends", {}, "Sin tendencias disponibles")}</span>
+            <span className={styles.trendTopic}>{t("aside.noTrends")}</span>
           </li>
         )}
       </ol>

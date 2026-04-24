@@ -1,7 +1,7 @@
 import {
   buildViewStateScopeValue,
   resolveViewStateScopeInitials,
-} from "../viewStateScope.helpers";
+} from "../viewStateScope.helpers.js";
 
 describe("resolveViewStateScopeInitials", () => {
   it("prioritizes scoped values over fallback initials when they exist", () => {

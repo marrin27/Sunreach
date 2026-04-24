@@ -1,4 +1,4 @@
-import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
 import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
 import {
@@ -7,7 +7,7 @@ import {
   normalizeForumId,
   nowIso,
 } from "./helpers";
-import { MAX_FORUM_RULES } from "../../../interfaces/Forums/forums.constants";
+import { MAX_FORUM_RULES } from "../../../../interfaces/Forums/forums.constants.js";
 import {
   FOROS_BY_TAB,
   FOROS_INDEX,
