@@ -204,7 +204,7 @@ export default function HomePage({
                 setActiveForumFeedId={setActiveForumFeedId}
                 homeFeedNews={homeFeedNews}
                 onOpenProfile={handleProfileOpen}
-                emptyMessage="Aún no hay noticias en tus foros."
+                emptyMessage={t("home.emptyForumNews", {}, "Aún no hay noticias en tus foros.")}
               />
             )}
           </div>

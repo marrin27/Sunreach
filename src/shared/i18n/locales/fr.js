@@ -329,6 +329,7 @@ const fr = {
     directsHistoryLabel: "Historique des émissions en direct",
     emptyNews: "Vous n'avez pas encore enregistré de publications ici.",
     emptyDirect: "Les directs seront bientôt disponibles dans cette section.",
+    emptyPeopleRecent: "Aucun suivi récent de personnes.",
     followedTrendsTitle: "Tendances que vous suivez",
     sourcesTitle: "Sources vous tenant à jour",
   },
@@ -711,6 +712,7 @@ const fr = {
     openImageLabel: "Ouvrir l'image agrandie",
     previousContent: "Contenu précédent",
     nextContent: "Contenu suivant",
+    detailCommentsAria: "Détail et commentaires de la publication",
     videoProgressBar: "Barre de progression de la vidéo",
     noGraphicContent: "Aucun contenu graphique disponible.",
     resetCropLabel: "Réinitialiser le recadrage",
@@ -769,6 +771,7 @@ const fr = {
     empty: "Aucun commentaire pour l'instant",
     sortLabel: "Trier les commentaires",
     replyComposerLabel: "Répondre au commentaire",
+    verifiedAccount: "Compte vérifié",
   },
   following: {
     followedProfiles: "Profils que vous suivez",
@@ -785,6 +788,8 @@ const fr = {
     follow: "Suivre",
     unfollow: "Ne plus suivre",
     relatedTrendsTitle: "Tendances connexes",
+    suggestionsTitle: "Suggestions à suivre",
+    exploreSources: "Explorer les sources",
   },
   home: {
     feedSectionLabel: "Dernières news",
@@ -799,6 +804,7 @@ const fr = {
     removeFilterAria: "Retirer le filtre de news",
     noRecentNews: "Aucune news récente de cet abonnement.",
     noNewsAvailable: "Aucune news disponible pour l'instant.",
+    emptyForumNews: "Il n'y a pas encore de news dans vos forums.",
   },
   trends: {
     conversationTitle: "Conversation",
