@@ -1,9 +1,9 @@
 /**
  * @file Ruta de aplicación para HomePage.
  */
-import HomePage from "../../../interfaces/Home";
+import HomePage from "../../../../interfaces/Home";
 import ScopedPageRoute from "../state/createScopedPageRoute";
-import usePageMemory from "../../state/usePageMemory";
+import usePageMemory from "../../../../shared/state/usePageMemory";
 import { normalizeHomeFeedTab } from "../../navigation/homeFeedTabs";
 
 export function HomePageRouteView({ pathname, tab }) {

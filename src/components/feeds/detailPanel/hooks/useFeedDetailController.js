@@ -415,10 +415,12 @@ export function useFeedDetailController({
         });
       }
       if (!newComment) {
+        const nowIso = new Date().toISOString();
         newComment = {
           id: `local-comment-${Date.now()}`,
           text: trimmedValue,
-          postedAt: new Date().toISOString(),
+          newsedAt: nowIso,
+          postedAt: nowIso,
           mode: nextMode,
           intent: isDiscussion ? intentPayload : undefined,
           attachments: isDiscussion ? attachmentPayload : undefined,

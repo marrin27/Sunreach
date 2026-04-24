@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { FeedMediaViewer } from "../../../components/feeds/media/FeedMediaViewer";
-import NewsDetailPanel from "../../../components/feeds/news/NewsDetailPanel";
-import OpinionDetailPanel from "../../../components/feeds/opinion/detailPanel/OpinionDetailPanel";
+import { FeedMediaViewer } from "../../../../components/feeds/media/FeedMediaViewer";
+import NewsDetailPanel from "../../../../components/feeds/news/NewsDetailPanel";
+import OpinionDetailPanel from "../../../../components/feeds/opinion/detailPanel/OpinionDetailPanel";
 import { buildProfilePath } from "../helpers/viewRouteHelpers";
 import { buildFeedMediaViewerPath, parseDetailRoute } from "../helpers/feedRouteHelpers";
 import { logFeedDebug } from "../../navigation/feedDebug";

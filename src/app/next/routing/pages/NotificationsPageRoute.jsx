@@ -1,7 +1,7 @@
 /**
  * @file Ruta de aplicación para NotificationsPage.
  */
-import NotificacionesPage from "../../../interfaces/Notifications";
+import NotificacionesPage from "../../../../interfaces/Notifications";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 
 export function NotificationsPageRouteView({ pathname, tab }) {

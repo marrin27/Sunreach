@@ -1,5 +1,5 @@
-import { buildAggregatedViewerMediaItems } from "../../../components/feeds/detailPanel/utils/inlineMediaViewer";
-import { normalizeMediaCollection } from "../../../components/feeds/shared/media/normalizeMediaItem";
+import { buildAggregatedViewerMediaItems } from "../../../../components/feeds/detailPanel/utils/inlineMediaViewer";
+import { normalizeMediaCollection } from "../../../../components/feeds/shared/media/normalizeMediaItem";
 import { sanitizeNonMediaReturnPath } from "../../navigation/nonMediaReturnPath";
 import { logFeedDebug } from "../../navigation/feedDebug";
 

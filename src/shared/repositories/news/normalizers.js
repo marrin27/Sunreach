@@ -1,4 +1,5 @@
 import { NEWS_REFERENCE_DATE } from "../../domain/feed/news";
+import { resolveNewsedAt } from "../utils/dateContract";
 
 export const NEWS_REPUTATION_STATES = ["veraz", "no-verificada", "dudosa", "falsa"];
 
@@ -39,7 +40,7 @@ function shiftIsoDate(value, offsetMs) {
 }
 
 function shiftComment(comment = {}, offsetMs = 0) {
-  const shiftedDate = shiftIsoDate(comment.newsedAt ?? comment.postedAt, offsetMs);
+  const shiftedDate = shiftIsoDate(resolveNewsedAt(comment), offsetMs);
   return {
     ...comment,
     postedAt: shiftedDate,
@@ -51,7 +52,7 @@ function shiftComment(comment = {}, offsetMs = 0) {
 }
 
 function shiftPage(page = {}, offsetMs = 0) {
-  const shiftedDate = shiftIsoDate(page.newsedAt ?? page.postedAt, offsetMs);
+  const shiftedDate = shiftIsoDate(resolveNewsedAt(page), offsetMs);
   return {
     ...page,
     postedAt: shiftedDate,
@@ -63,7 +64,7 @@ function shiftPage(page = {}, offsetMs = 0) {
 }
 
 export function shiftNewsDates(news = {}, offsetMs = 0) {
-  const shiftedDate = shiftIsoDate(news.newsedAt ?? news.postedAt, offsetMs);
+  const shiftedDate = shiftIsoDate(resolveNewsedAt(news), offsetMs);
   return {
     ...news,
     postedAt: shiftedDate,

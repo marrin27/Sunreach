@@ -29,13 +29,8 @@ import {
   buildForosTabPath,
   buildForumPath,
   buildForumsSearchPath,
-<<<<<<< HEAD
-} from "../../../platform/next/routing/helpers/viewRouteHelpers";
-import { appendReturnToQuery } from "../../../platform/next/navigation/nextNavigationContract";
-=======
 } from "../../../app/next/routing/helpers/viewRouteHelpers";
 import { appendReturnToQuery } from "../../../app/next/navigation/nextNavigationContract";
->>>>>>> improving_ui
 
 function logForosDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;

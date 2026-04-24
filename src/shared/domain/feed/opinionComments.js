@@ -2,7 +2,7 @@ export const OPINION_COMMENT_BLUEPRINTS = [
   {
     "id": "comment-1",
     "text": "Podemos agregar un canal dedicado para consolidar evidencias y evitar duplicidades. Propongo etiquetar cada aporte con la fuente principal.",
-    "postedAt": "2024-10-07T09:10:00.000Z",
+    "newsedAt": "2024-10-07T09:10:00.000Z",
     "likes": 18,
     "dislikes": 1,
     "positionId": "a-favor",
@@ -22,7 +22,7 @@ export const OPINION_COMMENT_BLUEPRINTS = [
       {
         "id": "reply-1",
         "text": "De acuerdo, podríamos empezar con un formulario único y un protocolo rápido de validación antes de publicar.",
-        "postedAt": "2024-10-07T10:02:00.000Z",
+        "newsedAt": "2024-10-07T10:02:00.000Z",
         "likes": 6,
         "dislikes": 0,
         "positionId": "a-favor",
@@ -46,7 +46,7 @@ export const OPINION_COMMENT_BLUEPRINTS = [
   {
     "id": "comment-2",
     "text": "Necesitamos priorizar zonas con mayor densidad y definir responsables por turno para evitar huecos.",
-    "postedAt": "2024-10-06T18:25:00.000Z",
+    "newsedAt": "2024-10-06T18:25:00.000Z",
     "likes": 9,
     "dislikes": 0,
     "positionId": "en-contra",
@@ -67,7 +67,7 @@ export const OPINION_COMMENT_BLUEPRINTS = [
   {
     "id": "comment-3",
     "text": "Si acordamos un checklist mínimo, podemos reducir falsas alarmas sin frenar reportes urgentes.",
-    "postedAt": "2024-10-05T07:15:00.000Z",
+    "newsedAt": "2024-10-05T07:15:00.000Z",
     "likes": 12,
     "dislikes": 2,
     "positionId": "neutral",
@@ -95,7 +95,7 @@ export const OPINION_COMMENT_BLUEPRINTS = [
       {
         "id": "reply-2",
         "text": "Me apunto a redactar el primer borrador del checklist con ejemplos reales.",
-        "postedAt": "2024-10-05T08:00:00.000Z",
+        "newsedAt": "2024-10-05T08:00:00.000Z",
         "likes": 4,
         "dislikes": 0,
         "positionId": "neutral",
@@ -119,7 +119,7 @@ export const POLL_COMMENT_BLUEPRINTS = [
   {
     "id": "comment-1",
     "text": "Yo votaría por mantener el resumen diario, porque ayuda a consolidar lo urgente.",
-    "postedAt": "2024-10-08T09:10:00.000Z",
+    "newsedAt": "2024-10-08T09:10:00.000Z",
     "likes": 14,
     "dislikes": 1,
     "replies": [],
@@ -128,7 +128,7 @@ export const POLL_COMMENT_BLUEPRINTS = [
   {
     "id": "comment-2",
     "text": "Me inclino por la opción semanal, así podemos validar mejor los datos antes de publicar.",
-    "postedAt": "2024-10-08T08:30:00.000Z",
+    "newsedAt": "2024-10-08T08:30:00.000Z",
     "likes": 9,
     "dislikes": 0,
     "replies": [],
@@ -137,7 +137,7 @@ export const POLL_COMMENT_BLUEPRINTS = [
   {
     "id": "comment-3",
     "text": "La opción mixta permitiría reaccionar rápido sin saturar a la audiencia.",
-    "postedAt": "2024-10-08T07:55:00.000Z",
+    "newsedAt": "2024-10-08T07:55:00.000Z",
     "likes": 6,
     "dislikes": 0,
     "replies": [],
@@ -149,7 +149,7 @@ export const AMA_COMMENT_BLUEPRINTS = [
   {
     "id": "question-1",
     "text": "¿Qué protocolo vas a usar para validar reportes en tiempo real sin duplicar alertas?",
-    "postedAt": "2024-10-09T08:20:00.000Z",
+    "newsedAt": "2024-10-09T08:20:00.000Z",
     "likes": 26,
     "dislikes": 1,
     "replies": [],
@@ -158,7 +158,7 @@ export const AMA_COMMENT_BLUEPRINTS = [
   {
     "id": "question-2",
     "text": "¿Cómo coordinarás los turnos nocturnos cuando haya incidencias simultáneas?",
-    "postedAt": "2024-10-09T08:42:00.000Z",
+    "newsedAt": "2024-10-09T08:42:00.000Z",
     "likes": 18,
     "dislikes": 0,
     "replies": [],
@@ -167,7 +167,7 @@ export const AMA_COMMENT_BLUEPRINTS = [
   {
     "id": "question-3",
     "text": "¿Puedes compartir un ejemplo de flujo ideal para publicar una alerta verificada?",
-    "postedAt": "2024-10-09T09:05:00.000Z",
+    "newsedAt": "2024-10-09T09:05:00.000Z",
     "likes": 32,
     "dislikes": 2,
     "replies": [],
@@ -176,7 +176,7 @@ export const AMA_COMMENT_BLUEPRINTS = [
   {
     "id": "question-4",
     "text": "¿Qué herramientas recomiendas para mapear fuentes locales sin perder calidad?",
-    "postedAt": "2024-10-09T09:15:00.000Z",
+    "newsedAt": "2024-10-09T09:15:00.000Z",
     "likes": 14,
     "dislikes": 1,
     "replies": [],

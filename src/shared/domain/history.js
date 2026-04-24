@@ -16,7 +16,7 @@ export const HISTORY_NEWS_DATASET = [
       "Actualizamos el mapa interactivo con los desvíos confirmados para el operativo de esta noche. Revisa tu barrio y planifica el regreso a casa.",
     media:
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=600&q=80",
-    postedAt: "2024-06-11T19:40:00-03:00",
+    newsedAt: "2024-06-11T19:40:00-03:00",
     comments: [
       {
         id: "historial-news-1-comment-1",
@@ -26,7 +26,7 @@ export const HISTORY_NEWS_DATASET = [
         avatarUrl: null,
         text:
           "Gracias por aclarar los desvíos calle por calle. Ayer fue imposible coordinar el regreso del equipo.",
-        postedAt: "2024-06-11T19:52:00-03:00",
+        newsedAt: "2024-06-11T19:52:00-03:00",
         likes: 28,
         dislikes: 0,
         replies: [
@@ -38,7 +38,7 @@ export const HISTORY_NEWS_DATASET = [
             avatarUrl: null,
             text:
               "Actualizamos la capa cada 15 minutos. Si detectan un nuevo corte avisen por DM para sumarlo.",
-            postedAt: "2024-06-11T19:55:00-03:00",
+            newsedAt: "2024-06-11T19:55:00-03:00",
             likes: 6,
             dislikes: 0,
           },
@@ -52,7 +52,7 @@ export const HISTORY_NEWS_DATASET = [
         avatarUrl: null,
         text:
           "Coordinamos con tránsito liberar una mano adicional sobre la Av. Costanera entre las 20:00 y 22:00.",
-        postedAt: "2024-06-11T19:47:00-03:00",
+        newsedAt: "2024-06-11T19:47:00-03:00",
         likes: 15,
         dislikes: 1,
         replies: [
@@ -63,7 +63,7 @@ export const HISTORY_NEWS_DATASET = [
             initials: "JM",
             avatarUrl: null,
             text: "¿La guardia urbana va a señalizar el desvío alternativo hacia el bajo?",
-            postedAt: "2024-06-11T19:50:00-03:00",
+            newsedAt: "2024-06-11T19:50:00-03:00",
             likes: 3,
             dislikes: 0,
           },
@@ -87,7 +87,7 @@ export const HISTORY_NEWS_DATASET = [
     tone: "Boletín en vivo",
     text:
       "El cuerpo de bomberos confirma que el incendio de depósito está controlado. Mantendrán una guardia preventiva hasta las 2:00.",
-    postedAt: "2024-06-11T19:15:00-03:00",
+    newsedAt: "2024-06-11T19:15:00-03:00",
     comments: [
       {
         id: "historial-news-2-comment-1",
@@ -97,7 +97,7 @@ export const HISTORY_NEWS_DATASET = [
         avatarUrl: null,
         text:
           "En el perímetro aún se percibe humo bajo. ¿Se mantiene la recomendación de cerrar ventanas?",
-        postedAt: "2024-06-11T19:28:00-03:00",
+        newsedAt: "2024-06-11T19:28:00-03:00",
         likes: 21,
         dislikes: 0,
         replies: [
@@ -109,7 +109,7 @@ export const HISTORY_NEWS_DATASET = [
             avatarUrl: null,
             text:
               "Sí, hasta que terminen de ventilar. Defensa Civil avisará cuando se levante la alerta.",
-            postedAt: "2024-06-11T19:30:00-03:00",
+            newsedAt: "2024-06-11T19:30:00-03:00",
             likes: 5,
             dislikes: 0,
           },
@@ -123,7 +123,7 @@ export const HISTORY_NEWS_DATASET = [
         avatarUrl: null,
         text:
           "Reforzamos el monitoreo en los depósitos linderos por precaución. Sin novedades por ahora.",
-        postedAt: "2024-06-11T19:22:00-03:00",
+        newsedAt: "2024-06-11T19:22:00-03:00",
         likes: 12,
         dislikes: 0,
         replies: [],
@@ -146,7 +146,7 @@ export const HISTORY_NEWS_DATASET = [
     tone: "Seguimiento en ruta",
     text:
       "Los carriles reversibles del corredor norte quedan habilitados desde las 19:00. Personal de tránsito acompaña el operativo para agilizar el egreso.",
-    postedAt: "2024-06-11T18:45:00-03:00",
+    newsedAt: "2024-06-11T18:45:00-03:00",
     comments: [
       {
         id: "historial-news-3-comment-1",
@@ -156,7 +156,7 @@ export const HISTORY_NEWS_DATASET = [
         avatarUrl: null,
         text:
           "Compartimos en los grupos barriales el mapa con los accesos peatonales habilitados.",
-        postedAt: "2024-06-11T18:58:00-03:00",
+        newsedAt: "2024-06-11T18:58:00-03:00",
         likes: 18,
         dislikes: 0,
         replies: [
@@ -168,7 +168,7 @@ export const HISTORY_NEWS_DATASET = [
             avatarUrl: null,
             text:
               "Excelente. Si detectan congestión en alguna bajada avisen para redirigir personal.",
-            postedAt: "2024-06-11T19:02:00-03:00",
+            newsedAt: "2024-06-11T19:02:00-03:00",
             likes: 4,
             dislikes: 0,
           },
@@ -182,7 +182,7 @@ export const HISTORY_NEWS_DATASET = [
         avatarUrl: null,
         text:
           "¿Se mantiene la frecuencia reforzada del subte hasta el cierre del operativo?",
-        postedAt: "2024-06-11T18:52:00-03:00",
+        newsedAt: "2024-06-11T18:52:00-03:00",
         likes: 9,
         dislikes: 0,
         replies: [
@@ -193,7 +193,7 @@ export const HISTORY_NEWS_DATASET = [
             initials: "MH",
             avatarUrl: null,
             text: "Sí, confirmaron intervalos de 8 minutos hasta las 23:30.",
-            postedAt: "2024-06-11T18:55:00-03:00",
+            newsedAt: "2024-06-11T18:55:00-03:00",
             likes: 3,
             dislikes: 0,
           },

@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
-import FeedMediaNextPage from "@/platform/next/routing/next/FeedMediaNextPage";
-import { resolveMediaReturnPath, resolveMediaSelection } from "@/platform/next/routing/next/feedMediaRouteUtils";
-import { resolveServerRouteProps } from "@/platform/next/routing/next/resolveServerRouteProps";
-import { resolveNonMediaReturnTo } from "@/platform/next/routing/next/feedNavigationPaths";
+import FeedMediaNextPage from "@/app/next/routing/next/FeedMediaNextPage";
+import { resolveMediaReturnPath, resolveMediaSelection } from "@/app/next/routing/next/feedMediaRouteUtils";
+import { resolveServerRouteProps } from "@/app/next/routing/next/resolveServerRouteProps";
+import { resolveNonMediaReturnTo } from "@/app/next/routing/next/feedNavigationPaths";
 import {
   buildScopedEntityDetailPath,
   isEntityInsideScope,
   resolveScopeContext,
-} from "@/platform/next/routing/next/scopedRouteUtils";
+} from "@/app/next/routing/next/scopedRouteUtils";
 import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
 
 export default async function ScopedOpinionMediaPhotoPage({ params, searchParams }) {
