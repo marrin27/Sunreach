@@ -360,7 +360,7 @@ export function FeedMediaViewer({
         {resolvedShowComments && DetailPanel && (
           <aside
             className={styles.commentsColumn}
-            aria-label="Detalle y comentarios de la publicación"
+            aria-label={t("media.detailCommentsAria", {}, "Detalle y comentarios de la publicación")}
           >
             <NewsProfileProvider onOpenProfile={handleOpenProfile}>
               <OpinionProfileProvider onOpenProfile={handleOpenProfile}>

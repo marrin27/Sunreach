@@ -1,5 +1,5 @@
 import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
-import { MAX_FORUM_RULES } from "../../../interfaces/Forums/forums.constants";
+import { MAX_FORUM_RULES } from "../../../../interfaces/Forums/forums.constants.js";
 import { buildForumRouteId, buildForumRules, hydrateForumMember, nowIso } from "./helpers";
 
 export const FORUM_MEMBER_LIMIT = 20;
@@ -331,7 +331,7 @@ export const FORO_DRAFT_COMMUNICATIONS = [
     id: "alertas-urbanas-en-tiempo-real-communication-seed-1",
     context:
       "Comunicado de moderación: durante la alerta de tráfico priorizaremos incidencias verificadas con ubicación exacta para evitar duplicados.",
-    postedAt: "2026-01-12T08:30:00.000Z",
+    newsedAt: "2026-01-12T08:30:00.000Z",
     status: "active",
     format: "default",
     createdBy: getProfileByHandle("@BilbaoVigilante"),
@@ -348,7 +348,7 @@ export const FORO_DRAFT_COMMUNICATIONS = [
     id: "economia-cotidiana-y-consumo-communication-seed-1",
     context:
       "Comunicado oficial: el hilo de tarifas energéticas se centraliza en una sola publicación para consolidar fuentes y actualizaciones horarias.",
-    postedAt: "2026-01-11T16:10:00.000Z",
+    newsedAt: "2026-01-11T16:10:00.000Z",
     status: "active",
     format: "default",
     createdBy: getProfileByHandle("@agenciaglobal"),
@@ -365,7 +365,7 @@ export const FORO_DRAFT_COMMUNICATIONS = [
     id: "clima-extremo-y-emergencias-communication-seed-1",
     context:
       "Comunicación de moderación: en episodios de viento fuerte marcad si la vía está cortada o solo parcialmente afectada para mejorar el mapa compartido.",
-    postedAt: "2026-01-10T11:45:00.000Z",
+    newsedAt: "2026-01-10T11:45:00.000Z",
     status: "active",
     format: "default",
     createdBy: getProfileByHandle("@tu_redaccion"),

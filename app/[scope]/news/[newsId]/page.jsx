@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
-import FeedEntityNextPage from "@/platform/next/routing/next/FeedEntityNextPage";
+import FeedEntityNextPage from "@/app/next/routing/next/FeedEntityNextPage";
 import {
   buildScopedDetailBackPath,
   isEntityInsideScope,
   resolveScopeContext,
-} from "@/platform/next/routing/next/scopedRouteUtils";
-import { resolveServerRouteProps } from "@/platform/next/routing/next/resolveServerRouteProps";
-import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
-import { resolveDetailBackPathFromSearchParams } from "@/platform/next/routing/next/feedNavigationPaths";
+} from "@/app/next/routing/next/scopedRouteUtils";
+import { resolveServerRouteProps } from "@/app/next/routing/next/resolveServerRouteProps";
+import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
+import { resolveDetailBackPathFromSearchParams } from "@/app/next/routing/next/feedNavigationPaths";
 
 export default async function ScopedNewsDetailPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({

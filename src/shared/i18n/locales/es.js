@@ -329,6 +329,7 @@ const es = {
     directsHistoryLabel: "Historial de directos",
     emptyNews: "Todavía no guardaste publicaciones aquí.",
     emptyDirect: "Los directos estarán disponibles próximamente en esta sección.",
+    emptyPeopleRecent: "Sin seguimientos recientes de personas.",
     followedTrendsTitle: "Tendencias que sigues",
     sourcesTitle: "Fuentes que te mantienen al día",
   },
@@ -664,6 +665,11 @@ const es = {
     addOptionLabel: "Añadir opción",
     attachMediaLabel: "Adjuntar multimedia",
     addLinkLabel: "Añadir enlace",
+    crop: {
+      square: "Recorte cuadrado (1:1)",
+      portrait: "Recorte vertical (4:5)",
+      landscape: "Recorte horizontal (16:9)",
+    },
     opinionTypes: {
       default: "Sin formato",
       ama: "AMA",
@@ -686,11 +692,52 @@ const es = {
     11: "diciembre",
   },
   login: {
+    brandSubtitle: "Mantente informado con las historias más relevantes del día.",
+    featuredUsersToday: "Usuarios destacados hoy",
+    featuredTags: {
+      analysts: "Analistas",
+      reporters: "Reporteros",
+      curators: "Curadores",
+      producers: "Productores",
+    },
+    heroTitle: "Lo que está pasando ahora",
+    heroSubtitle: "Ingresa para personalizar tu experiencia de noticias.",
+    emailLabel: "Correo electrónico",
+    passwordLabel: "Contraseña",
+    showPasswordAria: "Mostrar contraseña",
+    hidePasswordAria: "Ocultar contraseña",
+    showPassword: "Mostrar",
+    hidePassword: "Ocultar",
+    rememberMe: "Recordarme en este dispositivo",
+    signingIn: "Entrando…",
+    signIn: "Iniciar sesión",
+    legalPrefix: "Al continuar, aceptas nuestros",
+    legalConnector: "y la",
+    terms: "Términos",
+    privacyPolicy: "Política de privacidad",
+    highlights: {
+      immediacy: {
+        title: "Actualidad inmediata",
+        description:
+          "Recibe actualizaciones minuto a minuto sobre política, deportes y entretenimiento en un solo panel.",
+      },
+      reliableAnalysis: {
+        title: "Análisis confiable",
+        description:
+          "Historias respaldadas por periodistas especializados y verificadas antes de llegar a tu pantalla.",
+      },
+      globalCoverage: {
+        title: "Cobertura global",
+        description:
+          "Perspectivas locales e internacionales para entender cómo los acontecimientos impactan a tu región.",
+      },
+    },
     emailPlaceholder: "tu@correo.com",
     passwordPlaceholder: "********",
     errors: {
       emptyFields: "Completa email y contraseña",
       invalidCredentials: "Credenciales incorrectas",
+      auth: "Error de autenticación",
     },
   },
   ui: {
@@ -711,6 +758,7 @@ const es = {
     openImageLabel: "Abrir imagen ampliada",
     previousContent: "Contenido anterior",
     nextContent: "Contenido siguiente",
+    detailCommentsAria: "Detalle y comentarios de la publicación",
     videoProgressBar: "Barra de progreso del video",
     noGraphicContent: "No hay contenido gráfico disponible.",
     resetCropLabel: "Restablecer recorte",
@@ -769,6 +817,7 @@ const es = {
     empty: "No hay comentarios aún",
     sortLabel: "Ordenar comentarios",
     replyComposerLabel: "Responder comentario",
+    verifiedAccount: "Cuenta verificada",
   },
   following: {
     followedProfiles: "Perfiles que sigues",
@@ -785,6 +834,8 @@ const es = {
     follow: "Seguir",
     unfollow: "Dejar de seguir",
     relatedTrendsTitle: "Tendencias relacionadas",
+    suggestionsTitle: "Sugerencias para seguir",
+    exploreSources: "Explorar fuentes",
   },
   home: {
     feedSectionLabel: "Noticias más recientes",
@@ -799,6 +850,7 @@ const es = {
     removeFilterAria: "Quitar filtro de noticias",
     noRecentNews: "No hay noticias recientes de esta suscripción.",
     noNewsAvailable: "Aún no hay noticias disponibles.",
+    emptyForumNews: "Aún no hay noticias en tus foros.",
   },
   trends: {
     conversationTitle: "Conversación",

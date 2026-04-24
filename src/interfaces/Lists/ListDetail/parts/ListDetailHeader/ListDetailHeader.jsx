@@ -23,7 +23,7 @@ export default function ListDetailHeader({
       <IconButton
         className={styles.backButton}
         icon="fa-solid fa-arrow-left"
-        label={t("lists.backToLists", {}, "Volver a tus listas")}
+        label={t("lists.backToLists")}
         onClick={onBack}
       />
       <div className={styles.headerContent}>
@@ -37,7 +37,7 @@ export default function ListDetailHeader({
             <button
               type="button"
               className={styles.listEntryMenuButton}
-              aria-label={t("common.moreOptions", {}, "Abrir menú de opciones")}
+              aria-label={t("common.moreOptions")}
               aria-expanded={isMenuOpen}
               onClick={(event) => {
                 event.stopPropagation();

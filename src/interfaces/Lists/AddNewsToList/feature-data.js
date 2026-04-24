@@ -2,6 +2,7 @@ import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { getProfileByHandle, hydrateProfileEntry } from "../../../shared/repositories/profile/selectors";
 import { buildMockNews } from "../../../shared/repositories/news/selectors";
 import { LIMITS } from "../../../shared/constants/constants";
+import { toNewsTimestamp } from "../../../shared/repositories/utils/dateContract";
 
 export const addNewsTabs = [
   { id: "top", labelKey: "tabs.top", fallbackLabel: "Top" },
@@ -43,9 +44,7 @@ const hydrateNewsEntry = (news) => ({
 });
 
 function sortByRecency(news) {
-  return [...news].sort(
-    (a, b) => new Date(b.postedAt ?? 0) - new Date(a.postedAt ?? 0)
-  );
+  return [...news].sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
 }
 
 export function buildUserDefaultDataset() {

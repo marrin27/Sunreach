@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import FeedEntityNextPage from "@/platform/next/routing/next/FeedEntityNextPage";
-import { resolveServerRouteProps } from "@/platform/next/routing/next/resolveServerRouteProps";
-import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
-import { resolveDetailBackPathFromSearchParams } from "@/platform/next/routing/next/feedNavigationPaths";
+import FeedEntityNextPage from "@/app/next/routing/next/FeedEntityNextPage";
+import { resolveServerRouteProps } from "@/app/next/routing/next/resolveServerRouteProps";
+import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
+import { resolveDetailBackPathFromSearchParams } from "@/app/next/routing/next/feedNavigationPaths";
 
 export default async function OpinionDetailPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({

@@ -329,6 +329,7 @@ const en = {
     directsHistoryLabel: "Live history",
     emptyNews: "You have not saved posts here yet.",
     emptyDirect: "Live streams will be available in this section soon.",
+    emptyPeopleRecent: "No recent people follows.",
     followedTrendsTitle: "Trends you follow",
     sourcesTitle: "Sources keeping you updated",
   },
@@ -664,6 +665,11 @@ const en = {
     addOptionLabel: "Add option",
     attachMediaLabel: "Attach media",
     addLinkLabel: "Add link",
+    crop: {
+      square: "Square crop (1:1)",
+      portrait: "Vertical crop (4:5)",
+      landscape: "Horizontal crop (16:9)",
+    },
     opinionTypes: {
       default: "No format",
       ama: "AMA",
@@ -686,11 +692,52 @@ const en = {
     11: "December",
   },
   login: {
+    brandSubtitle: "Stay informed with the most relevant stories of the day.",
+    featuredUsersToday: "Featured users today",
+    featuredTags: {
+      analysts: "Analysts",
+      reporters: "Reporters",
+      curators: "Curators",
+      producers: "Producers",
+    },
+    heroTitle: "What is happening now",
+    heroSubtitle: "Sign in to personalize your news experience.",
+    emailLabel: "Email",
+    passwordLabel: "Password",
+    showPasswordAria: "Show password",
+    hidePasswordAria: "Hide password",
+    showPassword: "Show",
+    hidePassword: "Hide",
+    rememberMe: "Remember me on this device",
+    signingIn: "Signing in…",
+    signIn: "Sign in",
+    legalPrefix: "By continuing, you accept our",
+    legalConnector: "and",
+    terms: "Terms",
+    privacyPolicy: "Privacy policy",
+    highlights: {
+      immediacy: {
+        title: "Immediate updates",
+        description:
+          "Get minute-by-minute updates on politics, sports, and entertainment in one panel.",
+      },
+      reliableAnalysis: {
+        title: "Reliable analysis",
+        description:
+          "Stories backed by specialized journalists and verified before reaching your screen.",
+      },
+      globalCoverage: {
+        title: "Global coverage",
+        description:
+          "Local and international perspectives to understand how events impact your region.",
+      },
+    },
     emailPlaceholder: "you@email.com",
     passwordPlaceholder: "********",
     errors: {
       emptyFields: "Fill in email and password",
       invalidCredentials: "Invalid credentials",
+      auth: "Authentication error",
     },
   },
   ui: {
@@ -711,6 +758,7 @@ const en = {
     openImageLabel: "Open enlarged image",
     previousContent: "Previous content",
     nextContent: "Next content",
+    detailCommentsAria: "Post detail and comments",
     videoProgressBar: "Video progress bar",
     noGraphicContent: "No graphic content available.",
     resetCropLabel: "Reset crop",
@@ -769,6 +817,7 @@ const en = {
     empty: "No comments yet",
     sortLabel: "Sort comments",
     replyComposerLabel: "Reply comment",
+    verifiedAccount: "Verified account",
   },
   following: {
     followedProfiles: "Profiles you follow",
@@ -785,6 +834,8 @@ const en = {
     follow: "Follow",
     unfollow: "Unfollow",
     relatedTrendsTitle: "Related trends",
+    suggestionsTitle: "Suggestions to follow",
+    exploreSources: "Explore sources",
   },
   home: {
     feedSectionLabel: "Latest news",
@@ -799,6 +850,7 @@ const en = {
     removeFilterAria: "Remove news filter",
     noRecentNews: "No recent news from this subscription.",
     noNewsAvailable: "No news available yet.",
+    emptyForumNews: "There is no news in your forums yet.",
   },
   trends: {
     conversationTitle: "Conversation",

@@ -1,6 +1,6 @@
-import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
 import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
-import { MAX_FORUM_RULES } from "../../../interfaces/Forums/forums.constants";
+import { MAX_FORUM_RULES } from "../../../../interfaces/Forums/forums.constants.js";
 import { FOROS_BY_TAB, FOROS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./seed";
 
 function normalizeForumRouteToken(value) {

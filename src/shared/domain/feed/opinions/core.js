@@ -4,7 +4,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "alertas-urbanas-en-tiempo-real",
     "context": "Se propone coordinar la instalación de sensores en semáforos para reducir tiempos de espera durante emergencias. Compartamos reportes de congestión y datos de tiempos actuales para ajustar la propuesta.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-10-05T08:45:00.000Z",
+    "newsedAt": "2024-10-05T08:45:00.000Z",
     "status": "active",
     "participantCount": 186
   },
@@ -13,7 +13,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "alertas-urbanas-en-tiempo-real",
     "context": "Necesitamos definir mensajes coordinados cuando haya cortes inesperados. Propongo un repositorio de avisos verificados y un canal único de alertas vecinales.",
     "createdBy": "@BilbaoVigilante",
-    "postedAt": "2024-09-26T13:10:00.000Z",
+    "newsedAt": "2024-09-26T13:10:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -22,7 +22,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "alertas-urbanas-en-tiempo-real",
     "context": "El mapa actual no refleja reportes de madrugada. Compartamos patrones y puntos críticos para reforzar cobertura y verificación.",
     "createdBy": "@SevillaMueve",
-    "postedAt": "2024-10-01T06:20:00.000Z",
+    "newsedAt": "2024-10-01T06:20:00.000Z",
     "status": "active",
     "participantCount": 94
   },
@@ -31,7 +31,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "alertas-urbanas-en-tiempo-real",
     "context": "Necesitamos acordar un criterio único para decidir qué alertas salen primero en el canal principal.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-10-08T12:05:00.000Z",
+    "newsedAt": "2024-10-08T12:05:00.000Z",
     "status": "active",
     "participantCount": 128,
     "poll": {
@@ -61,7 +61,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "alertas-urbanas-en-tiempo-real",
     "context": "Hoy respondo preguntas sobre cómo estamos organizando las coberturas simultáneas y la verificación de alertas en tiempo real.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-10-09T11:45:00.000Z",
+    "newsedAt": "2024-10-09T11:45:00.000Z",
     "status": "active",
     "participantCount": 214,
     "format": "ama",
@@ -70,7 +70,7 @@ export const OPINIONS_CORE_DATASET = [
         "id": "question-1",
         "answer": {
           "text": "Estamos priorizando un checklist único con verificación cruzada y un tablero compartido para evitar duplicidades antes de publicar.",
-          "postedAt": "2024-10-09T12:30:00.000Z",
+          "newsedAt": "2024-10-09T12:30:00.000Z",
           "attachments": {
             "links": [
               {
@@ -92,7 +92,7 @@ export const OPINIONS_CORE_DATASET = [
         "id": "question-3",
         "answer": {
           "text": "El flujo ideal parte de un reporte ciudadano, validación rápida con una fuente oficial y publicación con un hilo de seguimiento visible.",
-          "postedAt": "2024-10-09T12:55:00.000Z",
+          "newsedAt": "2024-10-09T12:55:00.000Z",
           "attachments": {
             "media": [
               {
@@ -110,7 +110,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "alertas-urbanas-en-tiempo-real",
     "context": "Centralizamos actualizaciones rápidas sobre incidencias menores para evitar duplicidades en el canal principal.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-10-09T13:10:00.000Z",
+    "newsedAt": "2024-10-09T13:10:00.000Z",
     "status": "active",
     "participantCount": 73,
     "format": "default"
@@ -120,7 +120,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "alertas-urbanas-en-tiempo-real",
     "context": "Se han registrado retrasos sin confirmación oficial. ¿Cómo unificar fuentes para confirmar y evitar duplicados?",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-09-18T17:40:00.000Z",
+    "newsedAt": "2024-09-18T17:40:00.000Z",
     "status": "active",
     "participantCount": 132
   },
@@ -129,7 +129,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "alertas-urbanas-en-tiempo-real",
     "context": "Se sugiere un checklist rápido antes de publicar una alerta. Revisemos criterios para no saturar el canal.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-12T09:05:00.000Z",
+    "newsedAt": "2024-09-12T09:05:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -138,7 +138,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "alertas-urbanas-en-tiempo-real",
     "context": "Las alertas llegan tarde en zonas periféricas. Compartan turnos y recursos para cubrir estas áreas con mayor rapidez.",
     "createdBy": "@BilbaoVigilante",
-    "postedAt": "2024-10-08T11:30:00.000Z",
+    "newsedAt": "2024-10-08T11:30:00.000Z",
     "status": "active",
     "participantCount": 201
   },
@@ -147,7 +147,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "economia-cotidiana-y-consumo",
     "context": "Reunamos datos de facturas para entender la variación de tarifas. Solo compartiremos rangos para respetar la privacidad.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-10-03T14:15:00.000Z",
+    "newsedAt": "2024-10-03T14:15:00.000Z",
     "status": "active",
     "participantCount": 158
   },
@@ -156,7 +156,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "economia-cotidiana-y-consumo",
     "context": "Necesitamos un tablero común para registrar cambios de precio en productos básicos. Propongo una lista de 12 productos y rotación semanal.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-09-29T10:20:00.000Z",
+    "newsedAt": "2024-09-29T10:20:00.000Z",
     "status": "active",
     "participantCount": 92
   },
@@ -165,7 +165,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "economia-cotidiana-y-consumo",
     "context": "Analicemos el impacto del transporte en el gasto familiar. Recojamos datos anónimos y estrategias de ahorro.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-15T19:05:00.000Z",
+    "newsedAt": "2024-09-15T19:05:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -174,7 +174,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "economia-cotidiana-y-consumo",
     "context": "Se propone un kit de compras básicas para comedores escolares. Compartamos proveedores locales y métricas de ahorro.",
     "createdBy": "@SevillaMueve",
-    "postedAt": "2024-10-07T12:45:00.000Z",
+    "newsedAt": "2024-10-07T12:45:00.000Z",
     "status": "active",
     "participantCount": 77
   },
@@ -183,7 +183,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "economia-cotidiana-y-consumo",
     "context": "Tenemos discrepancias entre provincias. Centralicemos comprobaciones y fuentes para mantener transparencia.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-10-02T08:10:00.000Z",
+    "newsedAt": "2024-10-02T08:10:00.000Z",
     "status": "active",
     "participantCount": 134
   },
@@ -192,7 +192,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "economia-cotidiana-y-consumo",
     "context": "Se propone un formato de encuesta de 4 preguntas para identificar prioridades de ahorro en hogares vulnerables.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-09-20T16:00:00.000Z",
+    "newsedAt": "2024-09-20T16:00:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -201,7 +201,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "clima-extremo-y-emergencias",
     "context": "Necesitamos mapear rutas peatonales seguras para lluvias severas. Compartan fotos y puntos de evacuación usados.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-10-06T07:35:00.000Z",
+    "newsedAt": "2024-10-06T07:35:00.000Z",
     "status": "active",
     "participantCount": 213
   },
@@ -210,7 +210,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "clima-extremo-y-emergencias",
     "context": "Se requiere un inventario actualizado de refugios disponibles y su capacidad real durante emergencias.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-30T18:50:00.000Z",
+    "newsedAt": "2024-09-30T18:50:00.000Z",
     "status": "active",
     "participantCount": 129
   },
@@ -219,7 +219,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "clima-extremo-y-emergencias",
     "context": "Necesitamos recopilar reportes estructurados de daños tras tormentas para acelerar las reparaciones.",
     "createdBy": "@BilbaoVigilante",
-    "postedAt": "2024-09-22T15:15:00.000Z",
+    "newsedAt": "2024-09-22T15:15:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -228,7 +228,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "clima-extremo-y-emergencias",
     "context": "¿Podemos coordinar sensores de viento comunitarios? Compartamos modelos de bajo coste y protocolos de reporte.",
     "createdBy": "@SevillaMueve",
-    "postedAt": "2024-10-04T09:00:00.000Z",
+    "newsedAt": "2024-10-04T09:00:00.000Z",
     "status": "active",
     "participantCount": 87
   },
@@ -237,7 +237,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "clima-extremo-y-emergencias",
     "context": "Proponemos un formato estándar para reportes en apps comunitarias. Necesitamos consensuar etiquetas comunes.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-10-08T19:40:00.000Z",
+    "newsedAt": "2024-10-08T19:40:00.000Z",
     "status": "active",
     "participantCount": 166
   },
@@ -246,7 +246,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "clima-extremo-y-emergencias",
     "context": "Recopilemos niveles de cauce y puntos críticos antes de cada episodio de lluvia intensa.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-27T05:55:00.000Z",
+    "newsedAt": "2024-09-27T05:55:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -255,7 +255,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "movilidad-urbana-y-transporte",
     "context": "Se evalúa habilitar carriles temporales para buses en las avenidas principales. Necesitamos datos de flujo por tramo.",
     "createdBy": "@SevillaMueve",
-    "postedAt": "2024-10-02T07:25:00.000Z",
+    "newsedAt": "2024-10-02T07:25:00.000Z",
     "status": "active",
     "participantCount": 142
   },
@@ -264,7 +264,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "movilidad-urbana-y-transporte",
     "context": "Compilamos ubicaciones de paradas con poca accesibilidad. Necesitamos fotos y tiempos estimados de intervención.",
     "createdBy": "@BilbaoVigilante",
-    "postedAt": "2024-09-24T11:10:00.000Z",
+    "newsedAt": "2024-09-24T11:10:00.000Z",
     "status": "active",
     "participantCount": 68
   },
@@ -273,7 +273,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "movilidad-urbana-y-transporte",
     "context": "¿Cómo conectar estaciones de bicicleta pública con nodos de metro? Compartamos datos de demanda.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-16T13:35:00.000Z",
+    "newsedAt": "2024-09-16T13:35:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -282,7 +282,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "movilidad-urbana-y-transporte",
     "context": "Se reconfigurarán tres calles principales. Necesitamos validar alternativas y señalizaciones temporales.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-10-09T08:05:00.000Z",
+    "newsedAt": "2024-10-09T08:05:00.000Z",
     "status": "active",
     "participantCount": 115
   },
@@ -291,7 +291,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "movilidad-urbana-y-transporte",
     "context": "Propuesta de rutas seguras para centros educativos. Compartamos puntos críticos y recomendaciones.",
     "createdBy": "@SevillaMueve",
-    "postedAt": "2024-10-01T12:00:00.000Z",
+    "newsedAt": "2024-10-01T12:00:00.000Z",
     "status": "active",
     "participantCount": 81
   },
@@ -300,7 +300,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "movilidad-urbana-y-transporte",
     "context": "Necesitamos correlacionar datos de tráfico con mediciones de calidad del aire. Se buscan estaciones ciudadanas.",
     "createdBy": "@BilbaoVigilante",
-    "postedAt": "2024-09-19T18:30:00.000Z",
+    "newsedAt": "2024-09-19T18:30:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -309,7 +309,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "escala-internacional",
     "context": "Compartamos resúmenes verificables de los acuerdos internacionales recientes y sus implicaciones locales.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-10-06T10:45:00.000Z",
+    "newsedAt": "2024-10-06T10:45:00.000Z",
     "status": "active",
     "participantCount": 173
   },
@@ -318,7 +318,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "escala-internacional",
     "context": "Necesitamos un tablero de cronogramas y compromisos de las próximas cumbres multilaterales.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-09-23T14:25:00.000Z",
+    "newsedAt": "2024-09-23T14:25:00.000Z",
     "status": "active",
     "participantCount": 96
   },
@@ -327,7 +327,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "escala-internacional",
     "context": "Lista compartida de fuentes fiables para validar datos geopolíticos en tiempo real.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-14T09:50:00.000Z",
+    "newsedAt": "2024-09-14T09:50:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -336,7 +336,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "escala-internacional",
     "context": "Necesitamos un protocolo de alerta rápida para crisis humanitarias. Compartamos contactos y criterios.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-10-07T18:05:00.000Z",
+    "newsedAt": "2024-10-07T18:05:00.000Z",
     "status": "active",
     "participantCount": 142
   },
@@ -345,7 +345,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "escala-internacional",
     "context": "Se requiere un calendario actualizado con hitos electorales relevantes en Europa y LATAM.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-10-01T07:10:00.000Z",
+    "newsedAt": "2024-10-01T07:10:00.000Z",
     "status": "active",
     "participantCount": 88
   },
@@ -354,7 +354,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "escala-internacional",
     "context": "Debatamos impactos en comercio local tras nuevas regulaciones internacionales. Necesitamos cifras y casos.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-21T12:00:00.000Z",
+    "newsedAt": "2024-09-21T12:00:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -363,7 +363,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "barrios-seguros",
     "context": "Propongo un calendario común para patrullajes voluntarios y coordinación con fuerzas de seguridad.",
     "createdBy": "@BilbaoVigilante",
-    "postedAt": "2024-10-05T21:00:00.000Z",
+    "newsedAt": "2024-10-05T21:00:00.000Z",
     "status": "active",
     "participantCount": 103
   },
@@ -372,7 +372,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "barrios-seguros",
     "context": "Necesitamos definir canales de alerta específicos para personas mayores que viven solas.",
     "createdBy": "@SevillaMueve",
-    "postedAt": "2024-09-28T08:25:00.000Z",
+    "newsedAt": "2024-09-28T08:25:00.000Z",
     "status": "active",
     "participantCount": 76
   },
@@ -381,7 +381,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "barrios-seguros",
     "context": "Identifiquemos parques con iluminación deficiente y definamos prioridades de intervención.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-17T20:15:00.000Z",
+    "newsedAt": "2024-09-17T20:15:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -390,7 +390,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "barrios-seguros",
     "context": "Se buscan rutas alternativas y bien iluminadas para bicicletas por la noche.",
     "createdBy": "@BilbaoVigilante",
-    "postedAt": "2024-10-03T06:40:00.000Z",
+    "newsedAt": "2024-10-03T06:40:00.000Z",
     "status": "active",
     "participantCount": 89
   },
@@ -399,7 +399,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "barrios-seguros",
     "context": "Listado de comercios que ofrecen apoyo a vecinos en situaciones de emergencia.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-10-08T13:30:00.000Z",
+    "newsedAt": "2024-10-08T13:30:00.000Z",
     "status": "active",
     "participantCount": 112
   },
@@ -408,7 +408,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "barrios-seguros",
     "context": "Analicemos herramientas de mensajería segura para alertas comunitarias.",
     "createdBy": "@SevillaMueve",
-    "postedAt": "2024-09-13T09:10:00.000Z",
+    "newsedAt": "2024-09-13T09:10:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -417,7 +417,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "cultura-local-y-agendas",
     "context": "Construyamos un tablero semanal con horarios verificados para eventos culturales locales.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-10-04T15:05:00.000Z",
+    "newsedAt": "2024-10-04T15:05:00.000Z",
     "status": "active",
     "participantCount": 91
   },
@@ -426,7 +426,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "cultura-local-y-agendas",
     "context": "Necesitamos definir criterios para cubrir festivales locales y validar asistencia real.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-25T18:10:00.000Z",
+    "newsedAt": "2024-09-25T18:10:00.000Z",
     "status": "active",
     "participantCount": 67
   },
@@ -435,7 +435,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "cultura-local-y-agendas",
     "context": "Recojamos información sobre exposiciones itinerantes para evitar duplicidades.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-09-19T11:45:00.000Z",
+    "newsedAt": "2024-09-19T11:45:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -444,7 +444,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "cultura-local-y-agendas",
     "context": "Se requiere una lista de contactos de salas para verificar aforos antes de publicar.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-10-06T09:20:00.000Z",
+    "newsedAt": "2024-10-06T09:20:00.000Z",
     "status": "active",
     "participantCount": 84
   },
@@ -453,7 +453,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "cultura-local-y-agendas",
     "context": "Generemos un directorio básico de artistas locales para entrevistas comunitarias.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-10-01T10:55:00.000Z",
+    "newsedAt": "2024-10-01T10:55:00.000Z",
     "status": "active",
     "participantCount": 72
   },
@@ -462,7 +462,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "cultura-local-y-agendas",
     "context": "Mapear ferias editoriales con fechas confirmadas y contactos de prensa.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-09-12T13:25:00.000Z",
+    "newsedAt": "2024-09-12T13:25:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -471,7 +471,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "deporte-comunitario",
     "context": "Necesitamos un calendario unificado con horarios confirmados de ligas locales.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-10-05T08:15:00.000Z",
+    "newsedAt": "2024-10-05T08:15:00.000Z",
     "status": "active",
     "participantCount": 110
   },
@@ -480,7 +480,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "deporte-comunitario",
     "context": "Coordinar equipos para cubrir torneos escolares sin solapamientos.",
     "createdBy": "@SevillaMueve",
-    "postedAt": "2024-09-27T17:35:00.000Z",
+    "newsedAt": "2024-09-27T17:35:00.000Z",
     "status": "active",
     "participantCount": 69
   },
@@ -489,7 +489,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "deporte-comunitario",
     "context": "Listado de instalaciones con horarios, tarifas y accesibilidad.",
     "createdBy": "@BilbaoVigilante",
-    "postedAt": "2024-09-18T12:10:00.000Z",
+    "newsedAt": "2024-09-18T12:10:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -498,7 +498,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "deporte-comunitario",
     "context": "Actualizar protocolos de seguridad para eventos deportivos comunitarios.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-10-09T10:20:00.000Z",
+    "newsedAt": "2024-10-09T10:20:00.000Z",
     "status": "active",
     "participantCount": 83
   },
@@ -507,7 +507,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "deporte-comunitario",
     "context": "Reunamos información sobre becas deportivas para jóvenes en barrios con menos recursos.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-10-02T09:40:00.000Z",
+    "newsedAt": "2024-10-02T09:40:00.000Z",
     "status": "active",
     "participantCount": 58
   },
@@ -516,7 +516,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "deporte-comunitario",
     "context": "Necesitamos más visibilidad para equipos femeninos. Propuesta de cobertura semanal.",
     "createdBy": "@SevillaMueve",
-    "postedAt": "2024-09-11T16:05:00.000Z",
+    "newsedAt": "2024-09-11T16:05:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -525,7 +525,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "investigacion-publica",
     "context": "Organizar un repositorio con documentos abiertos para investigaciones públicas en curso.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-10-03T09:30:00.000Z",
+    "newsedAt": "2024-10-03T09:30:00.000Z",
     "status": "active",
     "participantCount": 121
   },
@@ -534,7 +534,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "investigacion-publica",
     "context": "Definamos un checklist para validación de datos públicos antes de publicar.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-09-26T13:50:00.000Z",
+    "newsedAt": "2024-09-26T13:50:00.000Z",
     "status": "active",
     "participantCount": 95
   },
@@ -543,7 +543,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "investigacion-publica",
     "context": "Necesitamos un tablero de seguimiento de contrataciones públicas recientes y enlaces oficiales.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-20T18:40:00.000Z",
+    "newsedAt": "2024-09-20T18:40:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -552,7 +552,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "investigacion-publica",
     "context": "Compartamos fuentes municipales que tengan datos abiertos actualizados.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-10-07T07:55:00.000Z",
+    "newsedAt": "2024-10-07T07:55:00.000Z",
     "status": "active",
     "participantCount": 104
   },
@@ -561,7 +561,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "investigacion-publica",
     "context": "Debatamos prácticas para proteger fuentes ciudadanas en investigaciones sensibles.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-10-02T17:20:00.000Z",
+    "newsedAt": "2024-10-02T17:20:00.000Z",
     "status": "active",
     "participantCount": 73
   },
@@ -570,7 +570,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "investigacion-publica",
     "context": "Consolidemos solicitudes de transparencia en curso para evitar duplicidades.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-15T10:45:00.000Z",
+    "newsedAt": "2024-09-15T10:45:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -579,7 +579,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "vivienda-y-ciudad",
     "context": "Se propone un mapa con rangos de alquiler por distrito. Compartamos datos verificados y fuentes oficiales.",
     "createdBy": "@BilbaoVigilante",
-    "postedAt": "2024-10-04T12:40:00.000Z",
+    "newsedAt": "2024-10-04T12:40:00.000Z",
     "status": "active",
     "participantCount": 118
   },
@@ -588,7 +588,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "vivienda-y-ciudad",
     "context": "Se necesita un registro de promociones públicas con fechas de inscripción.",
     "createdBy": "@SevillaMueve",
-    "postedAt": "2024-09-27T09:15:00.000Z",
+    "newsedAt": "2024-09-27T09:15:00.000Z",
     "status": "active",
     "participantCount": 76
   },
@@ -597,7 +597,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "vivienda-y-ciudad",
     "context": "Revisemos protocolos de acompañamiento en casos de desalojo.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-18T16:10:00.000Z",
+    "newsedAt": "2024-09-18T16:10:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -606,7 +606,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "vivienda-y-ciudad",
     "context": "Compartamos experiencias de vivienda cooperativa y contactos clave.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-10-06T18:55:00.000Z",
+    "newsedAt": "2024-10-06T18:55:00.000Z",
     "status": "active",
     "participantCount": 88
   },
@@ -615,7 +615,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "vivienda-y-ciudad",
     "context": "Necesitamos datos de impacto de vivienda turística en barrios céntricos.",
     "createdBy": "@BilbaoVigilante",
-    "postedAt": "2024-10-01T07:30:00.000Z",
+    "newsedAt": "2024-10-01T07:30:00.000Z",
     "status": "active",
     "participantCount": 64
   },
@@ -624,7 +624,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "vivienda-y-ciudad",
     "context": "Debatamos mecanismos de mediación para conflictos vecinales en comunidades.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-12T12:15:00.000Z",
+    "newsedAt": "2024-09-12T12:15:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -633,7 +633,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "salud-publica-y-bienestar",
     "context": "Centralicemos alertas tempranas sobre brotes locales con datos verificados.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-10-05T06:25:00.000Z",
+    "newsedAt": "2024-10-05T06:25:00.000Z",
     "status": "active",
     "participantCount": 143
   },
@@ -642,7 +642,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "salud-publica-y-bienestar",
     "context": "Necesitamos mapear canales de atención primaria con horarios y contactos.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-09-29T09:45:00.000Z",
+    "newsedAt": "2024-09-29T09:45:00.000Z",
     "status": "active",
     "participantCount": 88
   },
@@ -651,7 +651,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "salud-publica-y-bienestar",
     "context": "Definamos una red de voluntariado sanitario con protocolos de actuación.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-21T14:35:00.000Z",
+    "newsedAt": "2024-09-21T14:35:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -660,7 +660,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "salud-publica-y-bienestar",
     "context": "Listado de recursos comunitarios de bienestar y salud mental.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-10-08T08:10:00.000Z",
+    "newsedAt": "2024-10-08T08:10:00.000Z",
     "status": "active",
     "participantCount": 97
   },
@@ -669,7 +669,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "salud-publica-y-bienestar",
     "context": "Coordinar centros de apoyo para emergencias con capacidad y ubicación.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-10-02T11:55:00.000Z",
+    "newsedAt": "2024-10-02T11:55:00.000Z",
     "status": "active",
     "participantCount": 73
   },
@@ -678,7 +678,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "salud-publica-y-bienestar",
     "context": "Compartamos datos de campañas de vacunación y cobertura en barrios.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-16T07:05:00.000Z",
+    "newsedAt": "2024-09-16T07:05:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -687,7 +687,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "innovacion-local",
     "context": "Consolidemos pilotos tecnológicos en barrios y criterios de evaluación.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-10-04T10:15:00.000Z",
+    "newsedAt": "2024-10-04T10:15:00.000Z",
     "status": "active",
     "participantCount": 102
   },
@@ -696,7 +696,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "innovacion-local",
     "context": "Definamos un calendario de laboratorios ciudadanos con objetivos claros.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-09-30T12:50:00.000Z",
+    "newsedAt": "2024-09-30T12:50:00.000Z",
     "status": "active",
     "participantCount": 85
   },
@@ -705,7 +705,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "innovacion-local",
     "context": "Listado de mentores disponibles para proyectos cívicos innovadores.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-09-21T09:10:00.000Z",
+    "newsedAt": "2024-09-21T09:10:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -714,7 +714,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "innovacion-local",
     "context": "Se propone un ciclo de eventos de prototipado rápido para soluciones cívicas.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-10-08T11:30:00.000Z",
+    "newsedAt": "2024-10-08T11:30:00.000Z",
     "status": "active",
     "participantCount": 91
   },
@@ -723,7 +723,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "innovacion-local",
     "context": "Compartamos casos de éxito de innovación local para inspirar nuevos proyectos.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-10-01T15:40:00.000Z",
+    "newsedAt": "2024-10-01T15:40:00.000Z",
     "status": "active",
     "participantCount": 74
   },
@@ -732,7 +732,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "innovacion-local",
     "context": "Identifiquemos necesidades tecnológicas prioritarias en comunidades locales.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-09-12T08:20:00.000Z",
+    "newsedAt": "2024-09-12T08:20:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -741,7 +741,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "deportes-de-elite",
     "context": "Necesitamos un calendario con competencias internacionales y responsables de cobertura.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-10-05T09:25:00.000Z",
+    "newsedAt": "2024-10-05T09:25:00.000Z",
     "status": "active",
     "participantCount": 128
   },
@@ -750,7 +750,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "deportes-de-elite",
     "context": "Compartamos métricas públicas de rendimiento para análisis comparativos.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-09-28T12:00:00.000Z",
+    "newsedAt": "2024-09-28T12:00:00.000Z",
     "status": "active",
     "participantCount": 93
   },
@@ -759,7 +759,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "deportes-de-elite",
     "context": "Identifiquemos partidos clave para cobertura en tiempo real.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-09-19T19:10:00.000Z",
+    "newsedAt": "2024-09-19T19:10:00.000Z",
     "status": "inactive",
     "participantCount": 0
   },
@@ -768,7 +768,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "deportes-de-elite",
     "context": "Debatamos protocolos de prensa para acceso a competiciones internacionales.",
     "createdBy": "@agenciaglobal",
-    "postedAt": "2024-10-08T07:50:00.000Z",
+    "newsedAt": "2024-10-08T07:50:00.000Z",
     "status": "active",
     "participantCount": 111
   },
@@ -777,7 +777,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "deportes-de-elite",
     "context": "Necesitamos mayor cobertura de deportes emergentes en circuitos internacionales.",
     "createdBy": "@tu_redaccion",
-    "postedAt": "2024-10-02T11:10:00.000Z",
+    "newsedAt": "2024-10-02T11:10:00.000Z",
     "status": "active",
     "participantCount": 82
   },
@@ -786,7 +786,7 @@ export const OPINIONS_CORE_DATASET = [
     "forumId": "deportes-de-elite",
     "context": "Propuesta para coordinar entrevistas con atletas tras eventos clave.",
     "createdBy": "@RadioCosta",
-    "postedAt": "2024-09-15T13:40:00.000Z",
+    "newsedAt": "2024-09-15T13:40:00.000Z",
     "status": "inactive",
     "participantCount": 0
   }

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
-import { useUserLists } from "../../../shared/contexts/UserListsContext";
+import { useUserLists } from "../../../features/lists/contexts/UserListsContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
@@ -16,11 +16,7 @@ import useListSelection from "../hooks/useListSelection";
 import useListsDerivedData from "./useListsDerivedData";
 import useListsDetailActions from "./useListsDetailActions";
 import useListsNavigation from "./useListsNavigation";
-<<<<<<< HEAD
-import { buildListPath } from "../../../platform/next/routing/helpers/viewRouteHelpers";
-=======
 import { buildListPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
->>>>>>> improving_ui
 
 export default function useListsController({ onNavigatePath } = {}) {
   const { activeSection, onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =

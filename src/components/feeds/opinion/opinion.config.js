@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { formatNewsRelativeTimeLabel } from "../../../shared/utils/date";
-import { formatOpinionFormat, formatOpinionStatus } from "../../../shared/feature-data/opinionFormatting";
+import { formatOpinionFormat, formatOpinionStatus } from "../../../features/forums/feature-data/opinionFormatting";
 import {
   buildPollInfoLabel,
   getPollPercentages,
@@ -13,6 +13,7 @@ import styles from "./card/OpinionCard.module.css";
 import feedCardStyles from "../feedCard/FeedItemCard.module.css";
 import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
 import { useI18n } from "../../../shared/contexts/I18nContext";
+import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
 
 
 export function buildOpinionFeedItem(opinion = {}) {
@@ -26,7 +27,7 @@ export function buildOpinionFeedItem(opinion = {}) {
       avatarUrl: createdByProfile.avatarUrl ?? opinion.avatarUrl,
       avatarColor: createdByProfile.avatarColor ?? opinion.avatarColor,
     },
-    createdAt: opinion.postedAt,
+    createdAt: resolveNewsedAt(opinion),
     text: opinion.context,
     media: Array.isArray(opinion.media) ? opinion.media.filter(Boolean) : [],
     links: Array.isArray(opinion.links) ? opinion.links.filter(Boolean) : [],

@@ -1,19 +1,20 @@
-import { formatRelativeTime } from "../../utils/date";
+import { formatRelativeTime } from "../../../../shared/utils/date";
+import { resolveNewsedAt, toNewsTimestamp } from "../../../../shared/repositories/utils/dateContract";
 import { getForosByMemberHandle } from "./selectors";
 import { getForoPublications } from "./content";
 
 export const decorateForumComment = (comment, nowRef) => ({
   ...comment,
-  time: formatRelativeTime(comment.postedAt, { now: nowRef }),
+  time: formatRelativeTime(resolveNewsedAt(comment), { now: nowRef }),
   replies: (comment.replies ?? []).map((reply) => ({
     ...reply,
-    time: formatRelativeTime(reply.postedAt, { now: nowRef }),
+    time: formatRelativeTime(resolveNewsedAt(reply), { now: nowRef }),
   })),
 });
 
 export const decorateForumNewsForFeed = (news, nowRef) => ({
   ...news,
-  time: formatRelativeTime(news.postedAt, { now: nowRef }),
+  time: formatRelativeTime(resolveNewsedAt(news), { now: nowRef }),
   comments: (news.comments ?? []).map((comment) => decorateForumComment(comment, nowRef)),
 });
 
@@ -49,9 +50,7 @@ export function buildForumHomeFeedData({ currentUserHandle, activeForumFeedId = 
     });
   });
 
-  const homeFeedNews = Array.from(index.values()).sort(
-    (a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime()
-  );
+  const homeFeedNews = Array.from(index.values()).sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
 
   return {
     forosHomeForums,

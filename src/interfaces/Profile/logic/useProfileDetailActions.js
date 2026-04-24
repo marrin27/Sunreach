@@ -97,7 +97,7 @@ export default function useProfileDetailActions({
       avatarUrl: profile.avatarUrl ?? null,
       avatarColor: profile.avatarColor ?? null,
       text: "",
-      postedAt: profile.joined ?? "",
+      newsedAt: profile.joined ?? "",
       media: null,
       attachments: { media: [], links: [] },
       comments: [],

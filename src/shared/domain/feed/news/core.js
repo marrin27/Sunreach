@@ -6,7 +6,7 @@ export const NEWS_CORE_DATASET = [
     "initials": "AG",
     "avatarUrl": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
     "tone": "Última hora",
-    "postedAt": "2024-10-18T08:40:00.000Z",
+    "newsedAt": "2024-10-18T08:40:00.000Z",
     "text": "🚨 Actualización | La cumbre energética en Bruselas termina con un preacuerdo para limitar el precio del gas destinado a generación eléctrica. Los negociadores aseguran que habrá revisión trimestral y cláusula de emergencia para invierno.",
     "media": null,
     "stats": {
@@ -24,7 +24,7 @@ export const NEWS_CORE_DATASET = [
         "initials": "AG",
         "avatarUrl": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
         "tone": "Página",
-        "postedAt": "2024-10-18T08:43:00.000Z",
+        "newsedAt": "2024-10-18T08:43:00.000Z",
         "text": "Página 1 | Contexto adicional del acuerdo: el texto preliminar deja fuera a las plantas de respaldo y abre un tramo especial para importaciones críticas.",
         "media": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80",
         "stats": {
@@ -47,7 +47,7 @@ export const NEWS_CORE_DATASET = [
         "initials": "AG",
         "avatarUrl": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
         "tone": "Página",
-        "postedAt": "2024-10-18T08:47:00.000Z",
+        "newsedAt": "2024-10-18T08:47:00.000Z",
         "text": "Página 2 | Los negociadores señalan que el mecanismo se activará con un índice mixto y exige auditorías semestrales en producción.",
         "media": null,
         "stats": {
@@ -77,7 +77,7 @@ export const NEWS_CORE_DATASET = [
         "initials": "AG",
         "avatarUrl": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
         "tone": "Página",
-        "postedAt": "2024-10-18T08:51:00.000Z",
+        "newsedAt": "2024-10-18T08:51:00.000Z",
         "text": "Página 3 | Fuentes diplomáticas anticipan que el documento final incluirá un anexo con el calendario de inversión en almacenamiento y metas por región.",
         "media": null,
         "stats": {
@@ -102,7 +102,7 @@ export const NEWS_CORE_DATASET = [
     "initials": "RD",
     "avatarUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
     "tone": "Deportes",
-    "postedAt": "2024-10-18T06:15:00.000Z",
+    "newsedAt": "2024-10-18T06:15:00.000Z",
     "text": "McLaren confirma que mantendrá la especificación aerodinámica de Singapur para Austin. Norris dijo en conferencia que prefieren sacrificar recta por estabilidad en curvas medias. El box ya prueba nuevo piso con sensores de presión.",
     "media": "https://images.unsplash.com/photo-1615309662473-4e7f1d7c1589?auto=format&fit=crop&w=1200&q=80",
     "stats": {
@@ -119,7 +119,7 @@ export const NEWS_CORE_DATASET = [
     "handle": "@investigacionciudadana",
     "initials": "IC",
     "tone": "Contexto",
-    "postedAt": "2024-10-18T02:45:00.000Z",
+    "newsedAt": "2024-10-18T02:45:00.000Z",
     "text": "Publicamos el especial sobre el negocio de la vivienda turística: 30 entrevistas, 12 bases de datos cruzadas y visualizaciones interactivas para entender cómo cambió el alquiler en el centro en cinco años.",
     "stats": {
       "replies": 211,
@@ -135,7 +135,7 @@ export const NEWS_CORE_DATASET = [
     "handle": "@clima_directo",
     "initials": "CD",
     "tone": "Tiempo real",
-    "postedAt": "2024-10-18T09:40:00.000Z",
+    "newsedAt": "2024-10-18T09:40:00.000Z",
     "text": "Radar actualizado: el frente frío deja precipitaciones intensas en Galicia y desplazará las tormentas hacia León durante la madrugada. Protección Civil pide evitar desplazamientos en carreteras secundarias.",
     "media": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
     "stats": {
@@ -152,7 +152,7 @@ export const NEWS_CORE_DATASET = [
     "handle": "@tecnofiles",
     "initials": "TF",
     "tone": "Tecnología",
-    "postedAt": "2024-10-17T10:15:00.000Z",
+    "newsedAt": "2024-10-17T10:15:00.000Z",
     "text": "Meta adelantó en exclusiva que probará etiquetas obligatorias para contenidos generados por IA en Stories. El test inicial cubre 12 países y tendrá revisión en vivo con moderadores regionales.",
     "stats": {
       "replies": 178,
@@ -168,7 +168,7 @@ export const NEWS_CORE_DATASET = [
     "handle": "@culturaurbana",
     "initials": "CU",
     "tone": "Cultura",
-    "postedAt": "2024-10-17T23:45:00.000Z",
+    "newsedAt": "2024-10-17T23:45:00.000Z",
     "text": "El festival Sonidos del Barrio suma a Trueno, Villano Antillano y Ana Tijoux para el cierre del domingo. Habrá streaming multicámara y acceso libre a archivo de sesiones anteriores.",
     "media": "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=1200&q=80",
     "stats": {
@@ -185,7 +185,7 @@ export const NEWS_CORE_DATASET = [
     "handle": "@agenciaglobal",
     "initials": "AG",
     "tone": "Cobertura",
-    "postedAt": "2024-10-18T04:03:00.000Z",
+    "newsedAt": "2024-10-18T04:03:00.000Z",
     "text": "Arrancamos pruebas de directos híbridos desde la sala de prensa central. Compartimos el montaje con operadores remotos y el feed limpio para sindicaciones locales.",
     "stats": {
       "replies": 68,
