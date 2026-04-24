@@ -1,5 +1,6 @@
 import { formatRelativeTime } from "../../../../shared/utils/date";
 import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
+import { resolveNewsedAt } from "../../../../shared/repositories/utils/dateContract";
 
 export const CURRENT_USER_INITIALS = "TU";
 export const CURRENT_USER_AVATAR_URL = "";
@@ -87,7 +88,7 @@ export function resolveRelativeTimestamp(entry) {
     return { relativeTime: "", time: "" };
   }
 
-  const sourceDate = entry.postedAt ?? entry.time;
+  const sourceDate = resolveNewsedAt(entry) ?? entry.time;
   const computedRelative = sourceDate ? formatRelativeTime(sourceDate) : "";
   const normalizedRelative = computedRelative || entry.relativeTime || "";
   const normalizedTime = normalizedRelative || entry.time || entry.relativeTime || "";

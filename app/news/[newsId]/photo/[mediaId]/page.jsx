@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import FeedMediaNextPage from "@/platform/next/routing/next/FeedMediaNextPage";
+import FeedMediaNextPage from "@/app/next/routing/next/FeedMediaNextPage";
 import {
   resolveMediaSelection,
   resolveMediaReturnPath,
-} from "@/platform/next/routing/next/feedMediaRouteUtils";
-import { resolveServerRouteProps } from "@/platform/next/routing/next/resolveServerRouteProps";
-import { resolveNonMediaReturnTo } from "@/platform/next/routing/next/feedNavigationPaths";
-import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
+} from "@/app/next/routing/next/feedMediaRouteUtils";
+import { resolveServerRouteProps } from "@/app/next/routing/next/resolveServerRouteProps";
+import { resolveNonMediaReturnTo } from "@/app/next/routing/next/feedNavigationPaths";
+import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
 
 export default async function NewsMediaPhotoPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({

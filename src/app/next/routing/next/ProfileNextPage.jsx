@@ -1,6 +1,6 @@
 "use client";
 
-import ProfilePage from "../../../interfaces/Profile";
+import ProfilePage from "../../../../interfaces/Profile";
 import NextRouteHost from "./NextRouteHost";
 
 export default function ProfileNextPage({ profileHandle, initialActiveTab = "news" }) {

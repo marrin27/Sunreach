@@ -1,7 +1,7 @@
 /**
  * @file Ruta de aplicación para SettingsPage.
  */
-import SettingsPage from "../../../interfaces/Settings";
+import SettingsPage from "../../../../interfaces/Settings";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 
 export function SettingsPageRouteView({ pathname, section, onNavigatePath } = {}) {

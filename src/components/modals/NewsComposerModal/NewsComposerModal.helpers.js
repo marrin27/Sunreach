@@ -1,3 +1,5 @@
+import { translateStatic } from "../../../shared/i18n/translateStatic";
+
 export const createComposerEntry = () => ({
   contentValue: "",
   contentError: false,
@@ -132,19 +134,19 @@ export const resolvePollOptionsFromPresetNews = (presetNews) => {
 export const CROP_RATIO_OPTIONS = [
   {
     id: "square",
-    label: "Recorte cuadrado (1:1)",
+    label: translateStatic("composer.crop.square", {}, "Recorte cuadrado (1:1)"),
     aspectLabel: "1 / 1",
     ratio: 1,
   },
   {
     id: "portrait",
-    label: "Recorte vertical (4:5)",
+    label: translateStatic("composer.crop.portrait", {}, "Recorte vertical (4:5)"),
     aspectLabel: "4 / 5",
     ratio: 4 / 5,
   },
   {
     id: "landscape",
-    label: "Recorte horizontal (16:9)",
+    label: translateStatic("composer.crop.landscape", {}, "Recorte horizontal (16:9)"),
     aspectLabel: "16 / 9",
     ratio: 16 / 9,
   },

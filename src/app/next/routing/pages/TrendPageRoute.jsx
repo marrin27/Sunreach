@@ -1,7 +1,7 @@
 /**
  * @file Ruta de aplicación para TrendPage.
  */
-import TrendDetailPage from "../../../interfaces/Explore/TrendDetail";
+import TrendDetailPage from "../../../../interfaces/Explore/TrendDetail";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 import { readNavigationContext, resolveSafeReturnPath } from "../../navigation/nextNavigationContract";
 

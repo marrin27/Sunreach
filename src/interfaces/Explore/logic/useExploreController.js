@@ -5,11 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
-<<<<<<< HEAD
-import { useClientNavigate } from "../../../platform/next/navigation/clientRouter";
-=======
 import { useClientNavigate } from "../../../app/next/navigation/clientRouter";
->>>>>>> improving_ui
 
 import { LIMITS } from "../../../shared/constants/constants";
 import useRememberState from "../../../shared/hooks/useRememberState";
@@ -20,11 +16,7 @@ import {
   SEARCH_SUGGESTION_PROFILES as searchSuggestionProfiles,
   SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions,
 } from "../../../features/search/repositories/searchRepository";
-<<<<<<< HEAD
-import { buildExploreTabPath, buildSearchResultsPath } from "../../../platform/next/routing/helpers/viewRouteHelpers";
-=======
 import { buildExploreTabPath, buildSearchResultsPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
->>>>>>> improving_ui
 import { buildSearchSuggestionEntries } from "../../../shared/utils/searchSuggestions";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;

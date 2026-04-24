@@ -1,8 +1,8 @@
 "use client";
 
 import { use } from "react";
-import { ForumsPageRouteStandalone } from "@/platform/next/routing/pages/ForumsPageRoute";
-import RoutePageShell from "@/platform/next/routing/next/RoutePageShell";
+import { ForumsPageRouteStandalone } from "@/app/next/routing/pages/ForumsPageRoute";
+import RoutePageShell from "@/app/next/routing/next/RoutePageShell";
 
 export default function ForumsTabRoutePage({ params }) {
   const routeParams = use(params);

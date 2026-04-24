@@ -1,4 +1,5 @@
 import { NEWS_REFERENCE_DATE } from "../../domain/feed/news";
+import { resolveNewsedAt } from "../utils/dateContract";
 
 export const NEWS_REPUTATION_STATES = ["veraz", "no-verificada", "dudosa", "falsa"];
 
@@ -39,9 +40,11 @@ function shiftIsoDate(value, offsetMs) {
 }
 
 function shiftComment(comment = {}, offsetMs = 0) {
+  const shiftedDate = shiftIsoDate(resolveNewsedAt(comment), offsetMs);
   return {
     ...comment,
-    postedAt: shiftIsoDate(comment.postedAt, offsetMs),
+    postedAt: shiftedDate,
+    newsedAt: shiftedDate,
     replies: Array.isArray(comment.replies)
       ? comment.replies.map((reply) => shiftComment(reply, offsetMs))
       : [],
@@ -49,9 +52,11 @@ function shiftComment(comment = {}, offsetMs = 0) {
 }
 
 function shiftPage(page = {}, offsetMs = 0) {
+  const shiftedDate = shiftIsoDate(resolveNewsedAt(page), offsetMs);
   return {
     ...page,
-    postedAt: shiftIsoDate(page.postedAt, offsetMs),
+    postedAt: shiftedDate,
+    newsedAt: shiftedDate,
     comments: Array.isArray(page.comments)
       ? page.comments.map((comment) => shiftComment(comment, offsetMs))
       : [],
@@ -59,9 +64,11 @@ function shiftPage(page = {}, offsetMs = 0) {
 }
 
 export function shiftNewsDates(news = {}, offsetMs = 0) {
+  const shiftedDate = shiftIsoDate(resolveNewsedAt(news), offsetMs);
   return {
     ...news,
-    postedAt: shiftIsoDate(news.postedAt, offsetMs),
+    postedAt: shiftedDate,
+    newsedAt: shiftedDate,
     comments: Array.isArray(news.comments)
       ? news.comments.map((comment) => shiftComment(comment, offsetMs))
       : [],

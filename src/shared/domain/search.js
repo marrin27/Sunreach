@@ -55,7 +55,7 @@ export const SEARCH_NEWS_RESULTS_DATASET = [
     handle: "@AlbaNovoa",
     initials: "AN",
     tone: "Editora en Horizonte Diario",
-    postedAt: "2025-11-21T22:14:22.248558Z",
+    newsedAt: "2025-11-21T22:14:22.248558Z",
     text:
       "Coordinamos con movilidad la nueva señalización temporal para mantener despejada la vía principal durante la cumbre.",
     media:
@@ -78,7 +78,7 @@ export const SEARCH_NEWS_RESULTS_DATASET = [
     handle: "@RescarzaTV",
     initials: "RE",
     tone: "Corresponsal en Ruta Internacional",
-    postedAt: "2025-11-21T22:10:22.248558Z",
+    newsedAt: "2025-11-21T22:10:22.248558Z",
     text:
       "Desde la sala de prensa confirman que las delegaciones coordinan traslados sostenibles para minimizar los cortes urbanos.",
     reputation: {
@@ -99,7 +99,7 @@ export const SEARCH_NEWS_RESULTS_DATASET = [
     handle: "@InesOviedo_",
     initials: "IO",
     tone: "Reportera de campo en Red Andina",
-    postedAt: "2025-11-21T22:02:22.248558Z",
+    newsedAt: "2025-11-21T22:02:22.248558Z",
     text:
       "Mapeamos puntos de embarque para que vecindarios puedan anticipar desvíos y servicios especiales esta tarde.",
     reputation: {
@@ -120,7 +120,7 @@ export const SEARCH_NEWS_RESULTS_DATASET = [
     handle: "@LauraSantiso",
     initials: "LS",
     tone: "Analista de datos en Radar Público",
-    postedAt: "2025-11-21T21:48:22.248558Z",
+    newsedAt: "2025-11-21T21:48:22.248558Z",
     text:
       "Publicamos tablero con tiempos de viaje estimados y capas de transporte compartido para planificar recorridos.",
     reputation: {
