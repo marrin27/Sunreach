@@ -3,7 +3,11 @@ import { useCallback, useMemo, useState } from "react";
 import useConfirmAction from "../../../shared/hooks/useConfirmAction";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 import { getListDisplayName } from "../../../shared/utils/listLocalization";
+<<<<<<< HEAD
 import { buildListPath } from "../../../platform/next/routing/helpers/viewRouteHelpers";
+=======
+import { buildListPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
+>>>>>>> improving_ui
 
 export default function useListsDetailActions({
   activeList,

@@ -1,11 +1,19 @@
 import { useCallback } from "react";
+<<<<<<< HEAD
 import { useClientNavigate } from "../../../platform/next/navigation/clientRouter";
+=======
+import { useClientNavigate } from "../../../app/next/navigation/clientRouter";
+>>>>>>> improving_ui
 
 import useHomeComposer from "./useHomeComposer";
 import useHomeFeedState from "./useHomeFeedState";
 import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
+<<<<<<< HEAD
 import { buildHomeFeedPath } from "../../../platform/next/routing/helpers/viewRouteHelpers";
+=======
+import { buildHomeFeedPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
+>>>>>>> improving_ui
 
 export default function useHomeController({
   shouldOpenComposer = false,

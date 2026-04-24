@@ -3,7 +3,11 @@ import { loginWithEmail } from "./login.api";
 import styles from "./Login.module.css";
 import { highlights } from "./feature-data";
 import { useI18n } from "../../shared/contexts/I18nContext";
+<<<<<<< HEAD
 import { persistClientAuthToken } from "../../platform/next/navigation/authNavigationContract";
+=======
+import { persistClientAuthToken } from "../../app/next/navigation/authNavigationContract";
+>>>>>>> improving_ui
 
 export default function LoginPage({ onLogin } = {}) {
   const { t } = useI18n();

@@ -1,7 +1,11 @@
 import { formatRelativeTime } from "../../../../shared/utils/date";
 import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
+<<<<<<< HEAD
 import { buildRouteTextToken } from "../../../../platform/next/navigation/routeText";
+=======
+import { buildRouteTextToken } from "../../../../app/next/navigation/routeText";
+>>>>>>> improving_ui
 
 export const nowIso = () => new Date().toISOString();
 

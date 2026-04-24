@@ -3,7 +3,11 @@ import { useMemo, useRef, useState, useEffect } from "react";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
+<<<<<<< HEAD
 import { buildSettingsPath } from "../../../platform/next/routing/helpers/viewRouteHelpers";
+=======
+import { buildSettingsPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
+>>>>>>> improving_ui
 import { useI18n } from "../../../shared/contexts/I18nContext";
 import { useUiStore } from "../../../shared/state/uiStore";
 import { logFontSizeDebug, readFontSizeDomSnapshot } from "../../../shared/utils/debug/fontSizeDebug";

@@ -1,5 +1,9 @@
 import { useContext } from "react";
+<<<<<<< HEAD
 import { NAV_ITEMS, resolveNavigationId } from "../../../platform/next/routing/helpers/navigationRegistry";
+=======
+import { NAV_ITEMS, resolveNavigationId } from "../../../app/next/routing/helpers/navigationRegistry";
+>>>>>>> improving_ui
 import AppShellContext from "../../../shared/contexts/AppShellContext";
 import { useSidebarActions } from "../../../shared/contexts/SidebarActionsContext";
 import { useI18n } from "../../../shared/contexts/I18nContext";
