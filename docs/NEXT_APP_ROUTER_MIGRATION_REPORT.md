@@ -5,7 +5,7 @@
 La capa activa de Next (`app/**`) todavía dependía de `src/app/**` para:
 
 - wrappers de página (`src/app/pages/*`) usados por prácticamente todas las rutas en `app/**`;
-- host de navegación y shell (`src/app/next/*`), incluyendo contratos de apertura/cierre de detalle y media;
+- host de navegación y shell (`src/platform/next/*`), incluyendo contratos de apertura/cierre de detalle y media;
 - helpers de rutas (`src/app/routes/*`) consumidos por interfaces y hooks de navegación;
 - estado global de UI y memoria de vistas (`src/app/state/*`);
 - providers globales (`src/app/AppProviders.jsx`) puenteando el árbol nuevo con estructura legacy.
@@ -35,13 +35,13 @@ Además existían restos explícitos de convivencia con CRA/legacy:
 - `src/app/BrowserAppRoot.jsx`
 - `src/app/README.md`
 - `src/app/routes/useLegacyRouteHandoff.js`
-- `src/app/next/navigation/legacyFeedNavigation.js`
-- `src/app/next/navigation/feedNavigationLegacyCompat.js`
-- `src/app/next/navigation/__tests__/legacyFeedNavigation.test.js`
-- `src/app/next/navigation/__tests__/feedNavigationLegacyCompat.test.js`
-- `src/app/next/routing/helpers/openFeedEntity.js`
-- `src/app/next/routing/__tests__/helpers/openFeedEntity.test.js`
-- `src/app/next/routing/__tests__/navigation/openFeedEntity.test.js`
+- `src/platform/next/navigation/legacyFeedNavigation.js`
+- `src/platform/next/navigation/feedNavigationLegacyCompat.js`
+- `src/platform/next/navigation/__tests__/legacyFeedNavigation.test.js`
+- `src/platform/next/navigation/__tests__/feedNavigationLegacyCompat.test.js`
+- `src/platform/next/routing/helpers/openFeedEntity.js`
+- `src/platform/next/routing/__tests__/helpers/openFeedEntity.test.js`
+- `src/platform/next/routing/__tests__/navigation/openFeedEntity.test.js`
 
 ## 4) Archivos movidos/renombrados
 
@@ -51,22 +51,22 @@ Además existían restos explícitos de convivencia con CRA/legacy:
 - `src/app/state/pageMemoryStore.js` → `src/shared/state/pageMemoryStore.js`
 - `src/app/state/uiStore.js` → `src/shared/state/uiStore.js`
 - `src/app/state/usePageMemory.js` → `src/shared/state/usePageMemory.js`
-- `src/app/routes/*` → `src/app/next/routing/helpers/*`
-- `src/app/next/*` → `src/app/next/routing/next/*`
-- `src/app/pages/*` → `src/app/next/routing/pages/*`
-- `src/app/state/createScopedPageRoute.js` → `src/app/next/routing/state/createScopedPageRoute.js`
-- `src/app/state/createDynamicScopedPageRoute.js` → `src/app/next/routing/state/createDynamicScopedPageRoute.js`
-- `src/app/state/PageViewStateScope.jsx` → `src/app/next/routing/state/PageViewStateScope.jsx`
-- `src/app/__tests__/...` → `src/app/next/routing/__tests__/...`
+- `src/app/routes/*` → `src/platform/next/routing/helpers/*`
+- `src/platform/next/*` → `src/platform/next/routing/next/*`
+- `src/app/pages/*` → `src/platform/next/routing/pages/*`
+- `src/app/state/createScopedPageRoute.js` → `src/platform/next/routing/state/createScopedPageRoute.js`
+- `src/app/state/createDynamicScopedPageRoute.js` → `src/platform/next/routing/state/createDynamicScopedPageRoute.js`
+- `src/app/state/PageViewStateScope.jsx` → `src/platform/next/routing/state/PageViewStateScope.jsx`
+- `src/app/__tests__/...` → `src/platform/next/routing/__tests__/...`
 
 ## 5) Archivos modificados (flujo activo)
 
-- Rutas Next `app/**` para consumir `@/app/next/routing/*` y `@/shared/state/*`.
+- Rutas Next `app/**` para consumir `@/platform/next/routing/*` y `@/shared/state/*`.
 - `app/providers.jsx` para consumir `@/shared/providers/AppProviders`.
 - Interfaces/controladores que importaban `app/routes/*` ahora apuntan a `shared/routing/helpers/*`.
-- `src/app/next/navigation/feedNavigationContract.js` reescrito contra `src/app/next/navigation/feedRouteState.js` (nuevo) para mantener un contrato único basado en rutas Next.
-- `src/app/next/navigation/feedSelection.js` simplificado eliminando adaptadores de campos legacy.
-- `src/app/next/navigation/nonMediaReturnPath.js`, `nextNavigationContract.js`, `authNavigationContract.js` y hooks de navegación ajustados al contrato limpio.
+- `src/platform/next/navigation/feedNavigationContract.js` reescrito contra `src/platform/next/navigation/feedRouteState.js` (nuevo) para mantener un contrato único basado en rutas Next.
+- `src/platform/next/navigation/feedSelection.js` simplificado eliminando adaptadores de campos legacy.
+- `src/platform/next/navigation/nonMediaReturnPath.js`, `nextNavigationContract.js`, `authNavigationContract.js` y hooks de navegación ajustados al contrato limpio.
 
 ## 6) Estado final
 

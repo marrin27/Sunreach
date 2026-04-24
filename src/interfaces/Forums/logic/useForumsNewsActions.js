@@ -1,6 +1,10 @@
 import { getForoById } from "../../../features/forums/repositories/forum";
 import { useCallback, useEffect } from "react";
+<<<<<<< HEAD
+import openFeedDetailIfAvailable from "../../../platform/next/navigation/openFeedDetailIfAvailable";
+=======
 import openFeedDetailIfAvailable from "../../../app/next/navigation/openFeedDetailIfAvailable";
+>>>>>>> improving_ui
 
 function logForosFeedDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;

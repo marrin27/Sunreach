@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { SettingsPageRouteStandalone } from "@/app/next/routing/pages/SettingsPageRoute";
-import NextRouteHost from "@/app/next/routing/next/NextRouteHost";
+import { SettingsPageRouteStandalone } from "@/platform/next/routing/pages/SettingsPageRoute";
+import NextRouteHost from "@/platform/next/routing/next/NextRouteHost";
 
 export default function SettingsRoutePage() {
   const router = useRouter();

@@ -1,7 +1,7 @@
 "use client";
 
-import { HomePageRouteStandalone } from "@/app/next/routing/pages/HomePageRoute";
-import NextRouteHost from "@/app/next/routing/next/NextRouteHost";
+import { HomePageRouteStandalone } from "@/platform/next/routing/pages/HomePageRoute";
+import NextRouteHost from "@/platform/next/routing/next/NextRouteHost";
 
 export default function HomeRoutePage() {
   return (

@@ -4,56 +4,56 @@
 
 | File | Action | Destination / Notes |
 |---|---|---|
-| `src/shared/routing/__tests__/helpers/reservedRouteScopes.test.js` | MOVE | `src/app/next/routing/__tests__/helpers/reservedRouteScopes.test.js` |
-| `src/shared/routing/__tests__/helpers/routeHelpers.test.js` | MOVE | `src/app/next/routing/__tests__/helpers/routeHelpers.test.js` |
-| `src/shared/routing/__tests__/next/feedMediaRouteUtils.test.js` | MOVE | `src/app/next/routing/__tests__/next/feedMediaRouteUtils.test.js` |
-| `src/shared/routing/__tests__/next/scopedRouteUtils.test.js` | MOVE | `src/app/next/routing/__tests__/next/scopedRouteUtils.test.js` |
-| `src/shared/routing/helpers/feedRouteHelpers.js` | MOVE | `src/app/next/routing/helpers/feedRouteHelpers.js` |
-| `src/shared/routing/helpers/navigationRegistry.js` | MOVE | `src/app/next/routing/helpers/navigationRegistry.js` |
-| `src/shared/routing/helpers/reservedRouteScopes.js` | MOVE | `src/app/next/routing/helpers/reservedRouteScopes.js` |
-| `src/shared/routing/helpers/routePaths.js` | MOVE | `src/app/next/routing/helpers/routePaths.js` |
-| `src/shared/routing/helpers/scopeContext.js` | MOVE | `src/app/next/routing/helpers/scopeContext.js` |
-| `src/shared/routing/helpers/viewRouteHelpers.js` | MOVE | `src/app/next/routing/helpers/viewRouteHelpers.js` |
-| `src/shared/routing/next/FeedEntityNextPage.jsx` | MOVE | `src/app/next/routing/next/FeedEntityNextPage.jsx` |
-| `src/shared/routing/next/FeedMediaNextPage.jsx` | MOVE | `src/app/next/routing/next/FeedMediaNextPage.jsx` |
-| `src/shared/routing/next/NextRouteHost.jsx` | MOVE | `src/app/next/routing/next/NextRouteHost.jsx` |
-| `src/shared/routing/next/ProfileNextPage.jsx` | MOVE | `src/app/next/routing/next/ProfileNextPage.jsx` |
-| `src/shared/routing/next/RoutePageShell.jsx` | MOVE | `src/app/next/routing/next/RoutePageShell.jsx` |
-| `src/shared/routing/next/feedMediaRouteUtils.js` | MOVE | `src/app/next/routing/next/feedMediaRouteUtils.js` |
-| `src/shared/routing/next/feedNavigationPaths.js` | MOVE | `src/app/next/routing/next/feedNavigationPaths.js` |
-| `src/shared/routing/next/profileRouteUtils.js` | MOVE | `src/app/next/routing/next/profileRouteUtils.js` |
-| `src/shared/routing/next/resolveServerRouteProps.js` | MOVE | `src/app/next/routing/next/resolveServerRouteProps.js` |
-| `src/shared/routing/next/scopedRouteUtils.js` | MOVE | `src/app/next/routing/next/scopedRouteUtils.js` |
-| `src/shared/routing/pages/ExplorePageRoute.jsx` | MOVE | `src/app/next/routing/pages/ExplorePageRoute.jsx` |
-| `src/shared/routing/pages/FollowingPageRoute.jsx` | MOVE | `src/app/next/routing/pages/FollowingPageRoute.jsx` |
-| `src/shared/routing/pages/ForumsPageRoute.jsx` | MOVE | `src/app/next/routing/pages/ForumsPageRoute.jsx` |
-| `src/shared/routing/pages/HistoryPageRoute.jsx` | MOVE | `src/app/next/routing/pages/HistoryPageRoute.jsx` |
-| `src/shared/routing/pages/HomePageRoute.jsx` | MOVE | `src/app/next/routing/pages/HomePageRoute.jsx` |
-| `src/shared/routing/pages/ListsPageRoute.jsx` | MOVE | `src/app/next/routing/pages/ListsPageRoute.jsx` |
-| `src/shared/routing/pages/LoginPageRoute.jsx` | MOVE | `src/app/next/routing/pages/LoginPageRoute.jsx` |
-| `src/shared/routing/pages/NotificationsPageRoute.jsx` | MOVE | `src/app/next/routing/pages/NotificationsPageRoute.jsx` |
-| `src/shared/routing/pages/SearchPageRoute.jsx` | MOVE | `src/app/next/routing/pages/SearchPageRoute.jsx` |
-| `src/shared/routing/pages/SettingsPageRoute.jsx` | MOVE | `src/app/next/routing/pages/SettingsPageRoute.jsx` |
-| `src/shared/routing/pages/TrendPageRoute.jsx` | MOVE | `src/app/next/routing/pages/TrendPageRoute.jsx` |
-| `src/shared/routing/state/PageViewStateScope.jsx` | MOVE | `src/app/next/routing/state/PageViewStateScope.jsx` |
-| `src/shared/routing/state/createDynamicScopedPageRoute.js` | MOVE | `src/app/next/routing/state/createDynamicScopedPageRoute.js` |
-| `src/shared/routing/state/createScopedPageRoute.js` | MOVE | `src/app/next/routing/state/createScopedPageRoute.js` |
-| `src/shared/navigation/__tests__/feedNavigationContract.crossView.test.js` | MOVE | `src/app/next/navigation/__tests__/feedNavigationContract.crossView.test.js` |
-| `src/shared/navigation/__tests__/nonMediaReturnPath.test.js` | MOVE | `src/app/next/navigation/__tests__/nonMediaReturnPath.test.js` |
-| `src/shared/navigation/authNavigationContract.js` | MOVE | `src/app/next/navigation/authNavigationContract.js` |
-| `src/shared/navigation/clientRouter.js` | MOVE | `src/app/next/navigation/clientRouter.js` |
-| `src/shared/navigation/feedDebug.js` | MOVE | `src/app/next/navigation/feedDebug.js` |
-| `src/shared/navigation/feedNavigationContract.js` | MOVE | `src/app/next/navigation/feedNavigationContract.js` |
-| `src/shared/navigation/feedRouteContext.js` | MOVE | `src/app/next/navigation/feedRouteContext.js` |
-| `src/shared/navigation/feedRouteState.js` | MOVE | `src/app/next/navigation/feedRouteState.js` |
-| `src/shared/navigation/feedSelection.js` | MOVE | `src/app/next/navigation/feedSelection.js` |
-| `src/shared/navigation/forumsTabs.js` | MOVE | `src/app/next/navigation/forumsTabs.js` |
-| `src/shared/navigation/homeFeedTabs.js` | MOVE | `src/app/next/navigation/homeFeedTabs.js` |
-| `src/shared/navigation/nextNavigationContract.js` | MOVE | `src/app/next/navigation/nextNavigationContract.js` |
-| `src/shared/navigation/nonMediaReturnPath.js` | MOVE | `src/app/next/navigation/nonMediaReturnPath.js` |
-| `src/shared/navigation/openFeedDetailIfAvailable.js` | MOVE | `src/app/next/navigation/openFeedDetailIfAvailable.js` |
-| `src/shared/navigation/routeText.js` | MOVE | `src/app/next/navigation/routeText.js` |
-| `src/shared/shell/resolveActiveSection.js` | MOVE | `src/app/next/navigation/resolveActiveSection.js` |
+| `src/shared/routing/__tests__/helpers/reservedRouteScopes.test.js` | MOVE | `src/platform/next/routing/__tests__/helpers/reservedRouteScopes.test.js` |
+| `src/shared/routing/__tests__/helpers/routeHelpers.test.js` | MOVE | `src/platform/next/routing/__tests__/helpers/routeHelpers.test.js` |
+| `src/shared/routing/__tests__/next/feedMediaRouteUtils.test.js` | MOVE | `src/platform/next/routing/__tests__/next/feedMediaRouteUtils.test.js` |
+| `src/shared/routing/__tests__/next/scopedRouteUtils.test.js` | MOVE | `src/platform/next/routing/__tests__/next/scopedRouteUtils.test.js` |
+| `src/shared/routing/helpers/feedRouteHelpers.js` | MOVE | `src/platform/next/routing/helpers/feedRouteHelpers.js` |
+| `src/shared/routing/helpers/navigationRegistry.js` | MOVE | `src/platform/next/routing/helpers/navigationRegistry.js` |
+| `src/shared/routing/helpers/reservedRouteScopes.js` | MOVE | `src/platform/next/routing/helpers/reservedRouteScopes.js` |
+| `src/shared/routing/helpers/routePaths.js` | MOVE | `src/platform/next/routing/helpers/routePaths.js` |
+| `src/shared/routing/helpers/scopeContext.js` | MOVE | `src/platform/next/routing/helpers/scopeContext.js` |
+| `src/shared/routing/helpers/viewRouteHelpers.js` | MOVE | `src/platform/next/routing/helpers/viewRouteHelpers.js` |
+| `src/shared/routing/next/FeedEntityNextPage.jsx` | MOVE | `src/platform/next/routing/next/FeedEntityNextPage.jsx` |
+| `src/shared/routing/next/FeedMediaNextPage.jsx` | MOVE | `src/platform/next/routing/next/FeedMediaNextPage.jsx` |
+| `src/shared/routing/next/NextRouteHost.jsx` | MOVE | `src/platform/next/routing/next/NextRouteHost.jsx` |
+| `src/shared/routing/next/ProfileNextPage.jsx` | MOVE | `src/platform/next/routing/next/ProfileNextPage.jsx` |
+| `src/shared/routing/next/RoutePageShell.jsx` | MOVE | `src/platform/next/routing/next/RoutePageShell.jsx` |
+| `src/shared/routing/next/feedMediaRouteUtils.js` | MOVE | `src/platform/next/routing/next/feedMediaRouteUtils.js` |
+| `src/shared/routing/next/feedNavigationPaths.js` | MOVE | `src/platform/next/routing/next/feedNavigationPaths.js` |
+| `src/shared/routing/next/profileRouteUtils.js` | MOVE | `src/platform/next/routing/next/profileRouteUtils.js` |
+| `src/shared/routing/next/resolveServerRouteProps.js` | MOVE | `src/platform/next/routing/next/resolveServerRouteProps.js` |
+| `src/shared/routing/next/scopedRouteUtils.js` | MOVE | `src/platform/next/routing/next/scopedRouteUtils.js` |
+| `src/shared/routing/pages/ExplorePageRoute.jsx` | MOVE | `src/platform/next/routing/pages/ExplorePageRoute.jsx` |
+| `src/shared/routing/pages/FollowingPageRoute.jsx` | MOVE | `src/platform/next/routing/pages/FollowingPageRoute.jsx` |
+| `src/shared/routing/pages/ForumsPageRoute.jsx` | MOVE | `src/platform/next/routing/pages/ForumsPageRoute.jsx` |
+| `src/shared/routing/pages/HistoryPageRoute.jsx` | MOVE | `src/platform/next/routing/pages/HistoryPageRoute.jsx` |
+| `src/shared/routing/pages/HomePageRoute.jsx` | MOVE | `src/platform/next/routing/pages/HomePageRoute.jsx` |
+| `src/shared/routing/pages/ListsPageRoute.jsx` | MOVE | `src/platform/next/routing/pages/ListsPageRoute.jsx` |
+| `src/shared/routing/pages/LoginPageRoute.jsx` | MOVE | `src/platform/next/routing/pages/LoginPageRoute.jsx` |
+| `src/shared/routing/pages/NotificationsPageRoute.jsx` | MOVE | `src/platform/next/routing/pages/NotificationsPageRoute.jsx` |
+| `src/shared/routing/pages/SearchPageRoute.jsx` | MOVE | `src/platform/next/routing/pages/SearchPageRoute.jsx` |
+| `src/shared/routing/pages/SettingsPageRoute.jsx` | MOVE | `src/platform/next/routing/pages/SettingsPageRoute.jsx` |
+| `src/shared/routing/pages/TrendPageRoute.jsx` | MOVE | `src/platform/next/routing/pages/TrendPageRoute.jsx` |
+| `src/shared/routing/state/PageViewStateScope.jsx` | MOVE | `src/platform/next/routing/state/PageViewStateScope.jsx` |
+| `src/shared/routing/state/createDynamicScopedPageRoute.js` | MOVE | `src/platform/next/routing/state/createDynamicScopedPageRoute.js` |
+| `src/shared/routing/state/createScopedPageRoute.js` | MOVE | `src/platform/next/routing/state/createScopedPageRoute.js` |
+| `src/shared/navigation/__tests__/feedNavigationContract.crossView.test.js` | MOVE | `src/platform/next/navigation/__tests__/feedNavigationContract.crossView.test.js` |
+| `src/shared/navigation/__tests__/nonMediaReturnPath.test.js` | MOVE | `src/platform/next/navigation/__tests__/nonMediaReturnPath.test.js` |
+| `src/shared/navigation/authNavigationContract.js` | MOVE | `src/platform/next/navigation/authNavigationContract.js` |
+| `src/shared/navigation/clientRouter.js` | MOVE | `src/platform/next/navigation/clientRouter.js` |
+| `src/shared/navigation/feedDebug.js` | MOVE | `src/platform/next/navigation/feedDebug.js` |
+| `src/shared/navigation/feedNavigationContract.js` | MOVE | `src/platform/next/navigation/feedNavigationContract.js` |
+| `src/shared/navigation/feedRouteContext.js` | MOVE | `src/platform/next/navigation/feedRouteContext.js` |
+| `src/shared/navigation/feedRouteState.js` | MOVE | `src/platform/next/navigation/feedRouteState.js` |
+| `src/shared/navigation/feedSelection.js` | MOVE | `src/platform/next/navigation/feedSelection.js` |
+| `src/shared/navigation/forumsTabs.js` | MOVE | `src/platform/next/navigation/forumsTabs.js` |
+| `src/shared/navigation/homeFeedTabs.js` | MOVE | `src/platform/next/navigation/homeFeedTabs.js` |
+| `src/shared/navigation/nextNavigationContract.js` | MOVE | `src/platform/next/navigation/nextNavigationContract.js` |
+| `src/shared/navigation/nonMediaReturnPath.js` | MOVE | `src/platform/next/navigation/nonMediaReturnPath.js` |
+| `src/shared/navigation/openFeedDetailIfAvailable.js` | MOVE | `src/platform/next/navigation/openFeedDetailIfAvailable.js` |
+| `src/shared/navigation/routeText.js` | MOVE | `src/platform/next/navigation/routeText.js` |
+| `src/shared/shell/resolveActiveSection.js` | MOVE | `src/platform/next/navigation/resolveActiveSection.js` |
 | `src/shared/repositories/forum/content.js` | MOVE | `src/features/forums/repositories/forum/content.js` |
 | `src/shared/repositories/forum/helpers.js` | MOVE | `src/features/forums/repositories/forum/helpers.js` |
 | `src/shared/repositories/forum/homeFeed.js` | MOVE | `src/features/forums/repositories/forum/homeFeed.js` |
@@ -183,12 +183,12 @@
 | `src/shared/utils/useParallelAsideScroll.js` | KEEP | Transversal/shared responsibility retained |
 
 ## Structural smells handled
-- Routing and navigation logic was removed from `shared/` and centralized under `src/app/next/` to avoid framework coupling inside shared code.
+- Routing and navigation logic was removed from `shared/` and centralized under `src/platform/next/` to avoid framework coupling inside shared code.
 - Feature repositories with concrete business ownership were moved out of `shared/` into `src/features/*/repositories/`.
 - Path-only bridge modules were avoided; imports were updated to direct new ownership paths.
 
 ## Summary of applied structure
-- `src/app/next/navigation/*` for router and navigation contracts.
-- `src/app/next/routing/*` for Next route builders, pages, helpers and route state adapters.
+- `src/platform/next/navigation/*` for router and navigation contracts.
+- `src/platform/next/routing/*` for Next route builders, pages, helpers and route state adapters.
 - `src/features/{forums,following,history,lists,explore,search,notifications}/repositories/*` for feature-owned repository logic.
 - `src/shared/*` now retains generic utilities, global contexts/providers, domain datasets, agnostic hooks/layout/styles/config/state.
