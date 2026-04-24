@@ -420,7 +420,6 @@ export function useFeedDetailController({
           id: `local-comment-${Date.now()}`,
           text: trimmedValue,
           newsedAt: nowIso,
-          postedAt: nowIso,
           mode: nextMode,
           intent: isDiscussion ? intentPayload : undefined,
           attachments: isDiscussion ? attachmentPayload : undefined,

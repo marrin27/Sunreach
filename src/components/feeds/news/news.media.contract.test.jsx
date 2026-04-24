@@ -13,7 +13,7 @@ const baseNews = {
   initials: "AP",
   avatarUrl: "",
   avatarColor: "#2563eb",
-  postedAt: "2026-01-20T10:00:00.000Z",
+  newsedAt: "2026-01-20T10:00:00.000Z",
   text: "News de prueba para contrato de media",
   media: null,
   attachments: {

@@ -33,7 +33,6 @@ export async function publishHomeComposerDraft(payload, deps = {}) {
       avatarColor: currentUser.avatarColor,
       context: payload?.text ?? "",
       newsedAt,
-      postedAt: newsedAt,
       format: payload?.opinion?.type ?? "default",
       status: "active",
       participantCount: 0,

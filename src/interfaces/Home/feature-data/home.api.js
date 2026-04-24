@@ -59,7 +59,6 @@ export async function createNews(payload) {
     tone: payload?.topic ?? null,
     text: payload?.text ?? "",
     newsedAt,
-    postedAt: newsedAt,
     media: null,
     stats: {
       replies: 0,
@@ -83,7 +82,6 @@ export async function createNews(payload) {
           tone: page?.topic ?? null,
           text: page?.text ?? "",
           newsedAt,
-          postedAt: newsedAt,
           media: null,
           stats: {
             replies: 0,
@@ -129,7 +127,6 @@ export async function createNewsComment(newsId, payload) {
     avatarUrl: CURRENT_USER.avatarUrl,
     text: payload?.text ?? "",
     newsedAt,
-    postedAt: newsedAt,
     intent: payload?.intent,
     mode: payload?.mode ?? "comentarios",
     likes: 0,

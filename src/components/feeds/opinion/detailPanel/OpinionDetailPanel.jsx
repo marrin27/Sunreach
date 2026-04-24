@@ -192,7 +192,6 @@ export default function OpinionDetailPanel({
     avatarColor: createdByProfile.avatarColor ?? opinion.avatarColor ?? null,
     text: safeOpinion.context,
     newsedAt: resolveNewsedAt(safeOpinion),
-    postedAt: resolveNewsedAt(safeOpinion),
     media: primaryMedia ?? null,
     attachments: {
       media: attachmentMedia,

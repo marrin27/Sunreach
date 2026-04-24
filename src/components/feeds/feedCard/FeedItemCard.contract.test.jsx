@@ -12,7 +12,7 @@ const baseNews = {
   initials: "AP",
   avatarUrl: "",
   avatarColor: "#2563eb",
-  postedAt: "2026-01-20T10:00:00.000Z",
+  newsedAt: "2026-01-20T10:00:00.000Z",
   text: "News de prueba para contrato de estilos",
   media: null,
   attachments: {
@@ -30,7 +30,7 @@ const baseNews = {
 
 const baseOpinion = {
   id: "opinion-contract-1",
-  postedAt: "2026-01-20T10:00:00.000Z",
+  newsedAt: "2026-01-20T10:00:00.000Z",
   context: "Opinión de prueba para validar header y card",
   status: "active",
   participantCount: 12,
@@ -93,7 +93,7 @@ describe("Feed styles contract", () => {
           initials: "MR",
           avatarUrl: "",
           text: "Hay contexto adicional validado por lectores.",
-          postedAt: "2026-01-20T11:00:00.000Z",
+          newsedAt: "2026-01-20T11:00:00.000Z",
           likes: 10,
           dislikes: 1,
           mode: "discursion",
