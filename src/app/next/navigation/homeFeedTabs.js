@@ -1,11 +1,13 @@
+import { translateStatic } from "../../../shared/i18n/translateStatic";
+
 export const HOME_FEED_TAB_IDS = {
   following: "following",
   forums: "forums",
 };
 
 export const HOME_FEED_TABS = [
-  { id: HOME_FEED_TAB_IDS.following, label: "Siguiendo" },
-  { id: HOME_FEED_TAB_IDS.forums, label: "Foros" },
+  { id: HOME_FEED_TAB_IDS.following, label: translateStatic("tabs.following", {}, "Siguiendo") },
+  { id: HOME_FEED_TAB_IDS.forums, label: translateStatic("tabs.forums", {}, "Foros") },
 ];
 
 export function normalizeHomeFeedTab(tabId) {

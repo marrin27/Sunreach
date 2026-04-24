@@ -31,7 +31,7 @@ export default function LoginPage({ onLogin } = {}) {
         onLogin(res.user);
       }
     } catch (err) {
-      setError(err.message || "Error de autenticación");
+      setError(err.message || t("login.errors.auth", {}, "Error de autenticación"));
     } finally {
       setLoading(false);
     }
@@ -56,9 +56,9 @@ export default function LoginPage({ onLogin } = {}) {
                   <i className="fa-solid fa-newspaper fa-2x" aria-hidden="true"></i>
                 </span>
                 <div>
-                  <p className="h2 fw-semibold mb-1 text-dark">Noticias 24/7</p>
+                  <p className="h2 fw-semibold mb-1 text-dark">{t("app.brand", {}, "Noticias 24/7")}</p>
                   <p className="mb-0 text-secondary">
-                    Mantente informado con las historias más relevantes del día.
+                    {t("login.brandSubtitle", {}, "Mantente informado con las historias más relevantes del día.")}
                   </p>
                 </div>
               </div>
@@ -90,10 +90,15 @@ export default function LoginPage({ onLogin } = {}) {
 
               <div className="mt-4">
                 <p className="fw-semibold text-uppercase text-secondary small mb-2">
-                  Usuarios destacados hoy
+                  {t("login.featuredUsersToday", {}, "Usuarios destacados hoy")}
                 </p>
                 <div className="d-flex flex-wrap gap-2">
-                  {["Analistas", "Reporteros", "Curadores", "Productores"].map((tag) => (
+                  {[
+                    t("login.featuredTags.analysts", {}, "Analistas"),
+                    t("login.featuredTags.reporters", {}, "Reporteros"),
+                    t("login.featuredTags.curators", {}, "Curadores"),
+                    t("login.featuredTags.producers", {}, "Productores"),
+                  ].map((tag) => (
                     <span
                       key={tag}
                       className="badge rounded-pill"
@@ -126,16 +131,16 @@ export default function LoginPage({ onLogin } = {}) {
                     >
                       <i className="fa-solid fa-user-lock fa-lg" aria-hidden="true"></i>
                     </span>
-                    <h1 className="h3 fw-bold text-dark mb-1">Lo que está pasando ahora</h1>
+                    <h1 className="h3 fw-bold text-dark mb-1">{t("login.heroTitle", {}, "Lo que está pasando ahora")}</h1>
                     <p className="text-secondary mb-0">
-                      Ingresa para personalizar tu experiencia de noticias.
+                      {t("login.heroSubtitle", {}, "Ingresa para personalizar tu experiencia de noticias.")}
                     </p>
                   </div>
 
                   <form className="d-flex flex-column gap-3" onSubmit={handleSubmit} noValidate>
                     <div>
                       <label htmlFor="email" className="form-label text-secondary fw-semibold">
-                        Correo electrónico
+                        {t("login.emailLabel", {}, "Correo electrónico")}
                       </label>
                       <input
                         id="email"
@@ -151,7 +156,7 @@ export default function LoginPage({ onLogin } = {}) {
 
                     <div>
                       <label htmlFor="password" className="form-label text-secondary fw-semibold">
-                        Contraseña
+                        {t("login.passwordLabel", {}, "Contraseña")}
                       </label>
                       <div className="position-relative">
                         <input
@@ -168,9 +173,13 @@ export default function LoginPage({ onLogin } = {}) {
                           type="button"
                           className="btn text-decoration-none position-absolute top-50 translate-middle-y end-0 me-2"
                           onClick={() => setShowPassword((prev) => !prev)}
-                          aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                          aria-label={
+                            showPassword
+                              ? t("login.hidePasswordAria", {}, "Ocultar contraseña")
+                              : t("login.showPasswordAria", {}, "Mostrar contraseña")
+                          }
                         >
-                          {showPassword ? "Ocultar" : "Mostrar"}
+                          {showPassword ? t("login.hidePassword", {}, "Ocultar") : t("login.showPassword", {}, "Mostrar")}
                         </button>
                       </div>
                     </div>
@@ -184,7 +193,7 @@ export default function LoginPage({ onLogin } = {}) {
                         onChange={(e) => setRememberMe(e.target.checked)}
                       />
                       <label className="form-check-label text-secondary" htmlFor="remember">
-                        Recordarme en este dispositivo
+                        {t("login.rememberMe", {}, "Recordarme en este dispositivo")}
                       </label>
                     </div>
 
@@ -200,12 +209,12 @@ export default function LoginPage({ onLogin } = {}) {
                             role="status"
                             aria-hidden="true"
                           ></span>
-                          <span>Entrando…</span>
+                          <span>{t("login.signingIn", {}, "Entrando…")}</span>
                         </>
                       ) : (
                         <>
                           <i aria-hidden="true"></i>
-                          <span>Iniciar sesión</span>
+                          <span>{t("login.signIn", {}, "Iniciar sesión")}</span>
                         </>
                       )}
                     </button>
@@ -218,8 +227,10 @@ export default function LoginPage({ onLogin } = {}) {
                     )}
 
                     <p className="form-text text-center text-secondary">
-                      Al continuar, aceptas nuestros <span className="text-dark fw-semibold">Términos</span> y la
-                      <span className="text-dark fw-semibold"> Política de privacidad</span>.
+                      {t("login.legalPrefix", {}, "Al continuar, aceptas nuestros")}{" "}
+                      <span className="text-dark fw-semibold">{t("login.terms", {}, "Términos")}</span>{" "}
+                      {t("login.legalConnector", {}, "y la")}{" "}
+                      <span className="text-dark fw-semibold">{t("login.privacyPolicy", {}, "Política de privacidad")}</span>.
                     </p>
                   </form>
                 </div>

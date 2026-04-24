@@ -31,10 +31,11 @@ import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionCont
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 import openFeedDetailIfAvailable from "../../../app/next/navigation/openFeedDetailIfAvailable";
+import { translateStatic } from "../../../shared/i18n/translateStatic";
 
 export const conversationTabs = [
-  { id: "top", label: "Top" },
-  { id: "recent", label: "Recientes" },
+  { id: "top", label: translateStatic("tabs.top", {}, "Top") },
+  { id: "recent", label: translateStatic("tabs.recent", {}, "Recientes") },
 ];
 
 export default function useTrendDetailController({

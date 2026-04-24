@@ -1,10 +1,11 @@
 import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "../../../features/search/repositories/searchRepository";
 import { toNewsTimestamp } from "../../../shared/repositories/utils/dateContract";
+import { translateStatic } from "../../../shared/i18n/translateStatic";
 
 export const searchResultTabs = [
-  { id: "top", label: "Top" },
-  { id: "recent", label: "Recientes" },
-  { id: "people", label: "Personas" },
+  { id: "top", label: translateStatic("tabs.top", {}, "Top") },
+  { id: "recent", label: translateStatic("tabs.recent", {}, "Recientes") },
+  { id: "people", label: translateStatic("tabs.people", {}, "Personas") },
 ];
 
 export function buildSearchResultDataset({

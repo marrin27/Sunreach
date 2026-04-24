@@ -1,21 +1,31 @@
+import { translateStatic } from "../../shared/i18n/translateStatic";
+
 export const highlights = [
   {
     icon: "fa-bolt",
-    title: "Actualidad inmediata",
-    description:
-      "Recibe actualizaciones minuto a minuto sobre política, deportes y entretenimiento en un solo panel.",
+    title: translateStatic("login.highlights.immediacy.title", {}, "Actualidad inmediata"),
+    description: translateStatic(
+      "login.highlights.immediacy.description",
+      {},
+      "Recibe actualizaciones minuto a minuto sobre política, deportes y entretenimiento en un solo panel."
+    ),
   },
   {
     icon: "fa-chart-line",
-    title: "Análisis confiable",
-    description:
-      "Historias respaldadas por periodistas especializados y verificadas antes de llegar a tu pantalla.",
+    title: translateStatic("login.highlights.reliableAnalysis.title", {}, "Análisis confiable"),
+    description: translateStatic(
+      "login.highlights.reliableAnalysis.description",
+      {},
+      "Historias respaldadas por periodistas especializados y verificadas antes de llegar a tu pantalla."
+    ),
   },
   {
     icon: "fa-earth-americas",
-    title: "Cobertura global",
-    description:
-      "Perspectivas locales e internacionales para entender cómo los acontecimientos impactan a tu región.",
+    title: translateStatic("login.highlights.globalCoverage.title", {}, "Cobertura global"),
+    description: translateStatic(
+      "login.highlights.globalCoverage.description",
+      {},
+      "Perspectivas locales e internacionales para entender cómo los acontecimientos impactan a tu región."
+    ),
   },
 ];
-
