@@ -2,9 +2,9 @@
  * @file Ruta de aplicación para ExplorePage.
  */
 import { useMemo } from "react";
-import ExplorePage from "../../../interfaces/Explore";
+import ExplorePage from "../../../../interfaces/Explore";
 import ScopedPageRoute from "../state/createScopedPageRoute";
-import usePageMemory from "../../state/usePageMemory";
+import usePageMemory from "../../../../shared/state/usePageMemory";
 import { appendReturnToQuery } from "../../navigation/nextNavigationContract";
 
 function logExploreRouteDebug() {}

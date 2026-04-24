@@ -2,13 +2,13 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AppShellProvider } from "../../contexts/AppShellContext";
-import { FeedInteractionProvider } from "../../contexts/FeedInteractionContext";
+import { AppShellProvider } from "../../../../shared/contexts/AppShellContext";
+import { FeedInteractionProvider } from "../../../../shared/contexts/FeedInteractionContext";
 import { createFeedNavigationContract } from "../../navigation/feedNavigationContract";
-import resolveActiveSection from "../../shell/resolveActiveSection";
+import resolveActiveSection from "../../navigation/resolveActiveSection";
 import { resolveSafeReturnPath } from "../../navigation/nextNavigationContract";
 import { buildProfilePath, getPathForSection } from "../helpers/viewRouteHelpers";
-import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
 import {
   buildLoginPath,
   clearClientAuthSession,

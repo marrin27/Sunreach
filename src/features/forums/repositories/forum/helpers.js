@@ -1,11 +1,8 @@
 import { formatRelativeTime } from "../../../../shared/utils/date";
 import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
-<<<<<<< HEAD
-import { buildRouteTextToken } from "../../../../platform/next/navigation/routeText";
-=======
 import { buildRouteTextToken } from "../../../../app/next/navigation/routeText";
->>>>>>> improving_ui
+import { resolveNewsedAt, toNewsTimestamp } from "../../../../shared/repositories/utils/dateContract";
 
 export const nowIso = () => new Date().toISOString();
 
@@ -71,9 +68,10 @@ export const annotateOpinionWithRole = (opinion, roleMap) => {
 };
 
 export const sortByPostedAtDesc = (a, b) =>
-  new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime();
+  toNewsTimestamp(b) - toNewsTimestamp(a);
 
-export const annotateRelativeDate = (postedAt) => formatRelativeTime(postedAt) || "";
+export const annotateRelativeDate = (entryOrDate) =>
+  formatRelativeTime(resolveNewsedAt(entryOrDate) ?? entryOrDate) || "";
 
 export const buildForumRouteId = (title = "") =>
   buildRouteTextToken(title, {

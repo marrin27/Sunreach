@@ -3,8 +3,8 @@ import {
   HISTORY_NEWS_DATASET,
   HISTORY_SOURCES_DATASET,
   HISTORY_TABS,
-} from "../domain/history";
-import { hydrateProfileEntry } from "./profile/selectors";
+} from "../../../shared/domain/history";
+import { hydrateProfileEntry } from "../../../shared/repositories/profile/selectors";
 
 function hydrateThreadEntry(entry) {
   return {

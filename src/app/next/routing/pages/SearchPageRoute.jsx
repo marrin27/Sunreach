@@ -2,10 +2,10 @@
  * @file Ruta de aplicación para SearchPage.
  */
 import { useEffect, useMemo, useState } from "react";
-import SearchResultsView from "../../../interfaces/Explore/SearchResults";
-import { ExploreSearchProvider } from "../../contexts/ExploreSearchContext";
+import SearchResultsView from "../../../../interfaces/Explore/SearchResults";
+import { ExploreSearchProvider } from "../../../../shared/contexts/ExploreSearchContext";
 import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
-import usePageMemory from "../../state/usePageMemory";
+import usePageMemory from "../../../../shared/state/usePageMemory";
 import { buildForumsSearchPath, buildSearchResultsPath } from "../helpers/viewRouteHelpers";
 import { parseRouteTextToken } from "../../navigation/routeText";
 
