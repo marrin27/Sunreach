@@ -329,6 +329,7 @@ const en = {
     directsHistoryLabel: "Live history",
     emptyNews: "You have not saved posts here yet.",
     emptyDirect: "Live streams will be available in this section soon.",
+    emptyPeopleRecent: "No recent people follows.",
     followedTrendsTitle: "Trends you follow",
     sourcesTitle: "Sources keeping you updated",
   },
@@ -711,6 +712,7 @@ const en = {
     openImageLabel: "Open enlarged image",
     previousContent: "Previous content",
     nextContent: "Next content",
+    detailCommentsAria: "Post detail and comments",
     videoProgressBar: "Video progress bar",
     noGraphicContent: "No graphic content available.",
     resetCropLabel: "Reset crop",
@@ -769,6 +771,7 @@ const en = {
     empty: "No comments yet",
     sortLabel: "Sort comments",
     replyComposerLabel: "Reply comment",
+    verifiedAccount: "Verified account",
   },
   following: {
     followedProfiles: "Profiles you follow",
@@ -785,6 +788,8 @@ const en = {
     follow: "Follow",
     unfollow: "Unfollow",
     relatedTrendsTitle: "Related trends",
+    suggestionsTitle: "Suggestions to follow",
+    exploreSources: "Explore sources",
   },
   home: {
     feedSectionLabel: "Latest news",
@@ -799,6 +804,7 @@ const en = {
     removeFilterAria: "Remove news filter",
     noRecentNews: "No recent news from this subscription.",
     noNewsAvailable: "No news available yet.",
+    emptyForumNews: "There is no news in your forums yet.",
   },
   trends: {
     conversationTitle: "Conversation",

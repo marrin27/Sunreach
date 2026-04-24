@@ -61,10 +61,11 @@ export function renderCommentLink(comment, mediaItems = []) {
   );
 }
 
-export function renderCommentMeta(comment, resolvedOpenProfile) {
+export function renderCommentMeta(comment, resolvedOpenProfile, t) {
   const commentProfile = resolveProfileForEntry(comment);
   const resolvedHandle = commentProfile?.handle || comment.handle || formatMention(comment.handle, comment.displayName);
   const resolvedTime = comment.relativeTime || comment.time;
+  const profileName = commentProfile?.displayName ?? comment.displayName;
 
   return (
     <div className={styles.commentMeta}>
@@ -75,11 +76,16 @@ export function renderCommentMeta(comment, resolvedOpenProfile) {
           event.stopPropagation();
           resolvedOpenProfile?.(commentProfile ?? comment);
         }}
-        aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
+        aria-label={t("aside.openProfileAria", { name: profileName }, `Abrir perfil de ${profileName}`)}
       >
         <span className={styles.commentDisplayName}>{commentProfile?.displayName ?? comment.displayName}</span>
       </button>
-      {comment.isVerified ? <i className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`} aria-label="Cuenta verificada"></i> : null}
+      {comment.isVerified ? (
+        <i
+          className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
+          aria-label={t("comments.verifiedAccount", {}, "Cuenta verificada")}
+        ></i>
+      ) : null}
       <button
         type="button"
         className={styles.commentHandleButton}
@@ -87,7 +93,7 @@ export function renderCommentMeta(comment, resolvedOpenProfile) {
           event.stopPropagation();
           resolvedOpenProfile?.(commentProfile ?? comment);
         }}
-        aria-label={`Abrir perfil de ${commentProfile?.displayName ?? comment.displayName}`}
+        aria-label={t("aside.openProfileAria", { name: profileName }, `Abrir perfil de ${profileName}`)}
       >
         <span className={styles.commentHandle}>{resolvedHandle}</span>
       </button>

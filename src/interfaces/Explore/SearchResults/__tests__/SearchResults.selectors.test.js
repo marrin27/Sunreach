@@ -8,15 +8,15 @@ import {
 describe("SearchResults.selectors", () => {
   it("devuelve dataset por tab para top, recientes y personas", () => {
     const people = [
-      { id: "person-1", postedAt: "2025-01-01T10:00:00.000Z" },
-      { id: "person-2", postedAt: "2025-01-01T11:00:00.000Z" },
-      { id: "person-3", postedAt: "2025-01-01T12:00:00.000Z" },
-      { id: "person-4", postedAt: "2025-01-01T13:00:00.000Z" },
+      { id: "person-1", newsedAt: "2025-01-01T10:00:00.000Z" },
+      { id: "person-2", newsedAt: "2025-01-01T11:00:00.000Z" },
+      { id: "person-3", newsedAt: "2025-01-01T12:00:00.000Z" },
+      { id: "person-4", newsedAt: "2025-01-01T13:00:00.000Z" },
     ];
     const news = [
-      { id: "news-1", postedAt: "2025-01-01T11:00:00.000Z" },
-      { id: "news-2", postedAt: "2025-01-01T09:00:00.000Z" },
-      { id: "news-3", postedAt: "2025-01-01T12:00:00.000Z" },
+      { id: "news-1", newsedAt: "2025-01-01T11:00:00.000Z" },
+      { id: "news-2", newsedAt: "2025-01-01T09:00:00.000Z" },
+      { id: "news-3", newsedAt: "2025-01-01T12:00:00.000Z" },
     ];
 
     const dataset = buildSearchResultDataset({ people, news });
@@ -25,9 +25,9 @@ describe("SearchResults.selectors", () => {
     expect(dataset.top.news).toEqual(news);
     expect(dataset.recientes.people).toEqual([]);
     expect(dataset.recientes.news.map((news) => news.id)).toEqual([
-      "news-2",
-      "news-1",
       "news-3",
+      "news-1",
+      "news-2",
     ]);
     expect(dataset.personas.people).toEqual(people);
     expect(dataset.personas.news).toEqual([]);

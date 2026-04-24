@@ -1,6 +1,6 @@
 import { parseRouteTextToken, buildRouteTextToken } from "../../navigation/routeText";
-import { normalizeProfileHandle } from "../../repositories/profile/normalizers";
-import { getForoByRouteOrId } from "../../repositories/forum";
+import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
+import { getForoByRouteOrId } from "../../../../features/forums/repositories/forum";
 
 function toNormalizedText(value) {
   return parseRouteTextToken(String(value ?? "")).trim();

@@ -1,7 +1,7 @@
 /**
  * @file Ruta de aplicación para ListsPage.
  */
-import ListasPage from "../../../interfaces/Lists";
+import ListasPage from "../../../../interfaces/Lists";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 
 export function ListsPageRouteView({ pathname, listId, onNavigatePath } = {}) {

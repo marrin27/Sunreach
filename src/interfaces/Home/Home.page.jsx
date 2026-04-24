@@ -15,11 +15,7 @@ import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { useI18n } from "../../shared/contexts/I18nContext";
-<<<<<<< HEAD
-import { HOME_FEED_TABS, normalizeHomeFeedTab } from "../../platform/next/navigation/homeFeedTabs";
-=======
 import { HOME_FEED_TABS, normalizeHomeFeedTab } from "../../app/next/navigation/homeFeedTabs";
->>>>>>> improving_ui
 import {
   CURRENT_USER,
   HOME_SOURCES,
@@ -208,7 +204,7 @@ export default function HomePage({
                 setActiveForumFeedId={setActiveForumFeedId}
                 homeFeedNews={homeFeedNews}
                 onOpenProfile={handleProfileOpen}
-                emptyMessage="Aún no hay noticias en tus foros."
+                emptyMessage={t("home.emptyForumNews", {}, "Aún no hay noticias en tus foros.")}
               />
             )}
           </div>

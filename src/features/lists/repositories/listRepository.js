@@ -2,10 +2,10 @@
 import {
   LISTS_FEATURED_SOURCES_DATASET,
   LISTS_OVERVIEW_DATASET,
-} from "../domain/lists";
-import { hydrateNewsCollection, hydrateProfileCollection } from "./utils/hydration";
-import { normalizeListShape } from "./utils/normalizers";
-import { hydrateProfileEntry } from "./profile/selectors";
+} from "../../../shared/domain/lists";
+import { hydrateNewsCollection, hydrateProfileCollection } from "../../../shared/repositories/utils/hydration";
+import { normalizeListShape } from "../../../shared/repositories/utils/normalizers";
+import { hydrateProfileEntry } from "../../../shared/repositories/profile/selectors";
 
 function hydrateListEntry(list) {
   const hydratedList = {

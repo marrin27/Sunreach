@@ -6,6 +6,7 @@ import { formatRelativeTime } from "../../../shared/utils/date";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
 import { useI18n } from "../../../shared/contexts/I18nContext";
+import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
@@ -94,7 +95,8 @@ export default function ReplyModal({
   const newsAuthor = resolvedProfile?.displayName || news?.displayName || news?.handle || "Autor";
   const newsHandle = resolvedProfile?.handle || news?.handle || "";
   const newsAvatar = resolvedProfile?.avatarUrl ?? news?.avatarUrl;
-  const newsTime = news?.relativeTime ?? (news?.postedAt ? formatRelativeTime(news.postedAt) : "");
+  const newsedAt = resolveNewsedAt(news);
+  const newsTime = news?.relativeTime ?? (newsedAt ? formatRelativeTime(newsedAt) : "");
   const composerClassName = `${styles.replyComposer} ${isComposerFocused ? styles.replyComposerFocused : ""}`.trim();
   const isDiscussionMode = allowDiscussion && mode === "discursion";
   const hasStanceOptions = stanceSelectOptions.length > 0;
