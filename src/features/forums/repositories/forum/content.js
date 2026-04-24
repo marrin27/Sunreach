@@ -1,6 +1,6 @@
-import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
 import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
-import { getOpinionsByForumId } from "../opinion/selectors";
+import { getOpinionsByForumId } from "../../../../shared/repositories/opinion/selectors";
 import {
   annotateOpinionWithRole,
   annotateNewsWithRole,
@@ -141,7 +141,7 @@ const buildForoNewsItems = (forumId, publications = []) => {
           title: headline,
           news,
           newsCount: news.length,
-          relativeDateLabel: annotateRelativeDate(news[0]?.postedAt),
+          relativeDateLabel: annotateRelativeDate(news[0]),
           forumOnly: news.every((news) => news.forumOnly),
         },
         forum,
@@ -173,7 +173,7 @@ const buildForoOpinionItems = (forumId, opinions = []) => {
           title: groupedOpinions[0]?.context ?? "",
           opinions: groupedOpinions,
           opinionCount: groupedOpinions.length,
-          relativeDateLabel: annotateRelativeDate(groupedOpinions[0]?.postedAt),
+          relativeDateLabel: annotateRelativeDate(groupedOpinions[0]),
           forumOnly: groupedOpinions.every((opinion) => opinion.forumOnly),
         },
         forum,
@@ -206,7 +206,7 @@ export const publishForoCommunication = ({ forumId, actorHandle = CURRENT_PROFIL
   const entry = {
     id: `${forumId}-communication-${Date.now()}`,
     context: context?.trim() || `Comunicación oficial de ${forum.title}.`,
-    postedAt: nowIso(),
+    newsedAt: nowIso(),
     status: "active",
     format: "default",
     createdBy: author,

@@ -9,6 +9,7 @@ import { buildInitials } from "./feature-data";
 import buildOpinionDetailConfig from "../opinion.config";
 import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
 import { buildOpinionAfterNews, buildPollOptionToggler } from "../parts/buildOpinionAfterNews";
+import { resolveNewsedAt } from "../../../../shared/repositories/utils/dateContract";
 
 export default function OpinionDetailPanel({
   opinion,
@@ -190,7 +191,8 @@ export default function OpinionDetailPanel({
     avatarUrl: createdByProfile.avatarUrl ?? opinion.avatarUrl ?? null,
     avatarColor: createdByProfile.avatarColor ?? opinion.avatarColor ?? null,
     text: safeOpinion.context,
-    postedAt: safeOpinion.postedAt,
+    newsedAt: resolveNewsedAt(safeOpinion),
+    postedAt: resolveNewsedAt(safeOpinion),
     media: primaryMedia ?? null,
     attachments: {
       media: attachmentMedia,

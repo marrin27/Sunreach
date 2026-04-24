@@ -9,6 +9,7 @@ import FeedItemSecondaryMenu from "../../../feedCard/parts/FeedItemSecondaryMenu
 import { formatAbsoluteTime, formatRelativeTime } from "../../../../../shared/utils/date";
 import { getProfileByHandle } from "../../../../../shared/repositories/profile/selectors";
 import { getReputationState } from "../../../../../shared/utils/reputation";
+import { resolveNewsedAt } from "../../../../../shared/repositories/utils/dateContract";
 import NewsStatusLabel from "../../../shared/NewsStatusLabel";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";
 import cardStyles from "../../../feedCard/FeedItemCard.module.css";
@@ -149,8 +150,9 @@ export default function FeedDetailMiniNewsSection({
   const avatarUrl = news.avatarUrl ?? news.avatar ?? news.author?.avatarUrl ?? news.author?.avatar ?? "";
   const resolvedProfile = getProfileByHandle(handle, news);
   const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
-  const timestampLabel = news?.postedAt ? formatRelativeTime(news.postedAt) : "";
-  const absoluteTimestampLabel = news?.postedAt ? formatAbsoluteTime(news.postedAt) : "";
+  const newsedAt = resolveNewsedAt(news);
+  const timestampLabel = newsedAt ? formatRelativeTime(newsedAt) : "";
+  const absoluteTimestampLabel = newsedAt ? formatAbsoluteTime(newsedAt) : "";
   const mediaItems = buildInlineMediaItems(news, entryIndex);
   const links = Array.isArray(news?.attachments?.links) ? news.attachments.links : [];
   const totalPages = Array.isArray(news.pages) ? news.pages.length + 1 : 0;
@@ -197,7 +199,7 @@ export default function FeedDetailMiniNewsSection({
               <span className={styles.miniNewsDisplayName}>{displayName}</span>
               {normalizedHandle ? <span className={styles.miniNewsHandle}>{normalizedHandle}</span> : null}
             </button>
-            {timestampLabel ? <time className={styles.miniNewsTime} dateTime={news.postedAt}>· {timestampLabel}</time> : null}
+            {timestampLabel ? <time className={styles.miniNewsTime} dateTime={newsedAt ?? undefined}>· {timestampLabel}</time> : null}
           </div>
           {defaultSecondaryMeta ? (
             <div className={styles.miniNewsSecondaryMetaRow}>{defaultSecondaryMeta}</div>
@@ -243,7 +245,7 @@ export default function FeedDetailMiniNewsSection({
         onOpenContribution={onOpenContributionSection}
       />
       {absoluteTimestampLabel ? (
-        <time className={styles.miniNewsAbsoluteTime} dateTime={news.postedAt}>{absoluteTimestampLabel}</time>
+        <time className={styles.miniNewsAbsoluteTime} dateTime={newsedAt ?? undefined}>{absoluteTimestampLabel}</time>
       ) : null}
 
       {showActions ? (

@@ -49,7 +49,7 @@ export async function createNews(payload) {
     }
   }
 
-  const createdAt = new Date().toISOString();
+  const newsedAt = new Date().toISOString();
   const mockNews = {
     id: `mock-news-${Date.now()}`,
     displayName: CURRENT_USER.displayName,
@@ -58,7 +58,8 @@ export async function createNews(payload) {
     avatarUrl: CURRENT_USER.avatarUrl,
     tone: payload?.topic ?? null,
     text: payload?.text ?? "",
-    postedAt: createdAt,
+    newsedAt,
+    postedAt: newsedAt,
     media: null,
     stats: {
       replies: 0,
@@ -81,7 +82,8 @@ export async function createNews(payload) {
           avatarUrl: CURRENT_USER.avatarUrl,
           tone: page?.topic ?? null,
           text: page?.text ?? "",
-          postedAt: createdAt,
+          newsedAt,
+          postedAt: newsedAt,
           media: null,
           stats: {
             replies: 0,
@@ -118,7 +120,7 @@ export async function createNewsComment(newsId, payload) {
     }
   }
 
-  const createdAt = new Date().toISOString();
+  const newsedAt = new Date().toISOString();
   const mockComment = {
     id: `mock-comment-${Date.now()}`,
     displayName: CURRENT_USER.displayName,
@@ -126,7 +128,8 @@ export async function createNewsComment(newsId, payload) {
     initials: CURRENT_USER.initials,
     avatarUrl: CURRENT_USER.avatarUrl,
     text: payload?.text ?? "",
-    postedAt: createdAt,
+    newsedAt,
+    postedAt: newsedAt,
     intent: payload?.intent,
     mode: payload?.mode ?? "comentarios",
     likes: 0,

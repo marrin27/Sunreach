@@ -21,7 +21,7 @@ import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
 import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
 import { useMediaPlayback } from "../../../../shared/contexts/MediaPlaybackContext";
 import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
-import useFeedRouteBridge from "../../../../shared/hooks/useFeedRouteBridge";
+import useFeedRouteBridge from "../../../../app/next/hooks/useFeedRouteBridge";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 const CURRENT_USER_INITIALS = "TU";
@@ -415,10 +415,12 @@ export function useFeedDetailController({
         });
       }
       if (!newComment) {
+        const nowIso = new Date().toISOString();
         newComment = {
           id: `local-comment-${Date.now()}`,
           text: trimmedValue,
-          postedAt: new Date().toISOString(),
+          newsedAt: nowIso,
+          postedAt: nowIso,
           mode: nextMode,
           intent: isDiscussion ? intentPayload : undefined,
           attachments: isDiscussion ? attachmentPayload : undefined,

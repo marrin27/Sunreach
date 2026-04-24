@@ -1,6 +1,7 @@
 import { OPINIONS_DATASET } from "../../domain/feed/opinions";
 import { normalizeProfileHandle } from "../profile/normalizers";
 import { hydrateOpinion } from "./hydration";
+import { toNewsTimestamp } from "../utils/dateContract";
 
 const OPINIONS_INDEX = new Map(
   OPINIONS_DATASET.map((opinion) => [opinion.id, hydrateOpinion(opinion)])
@@ -13,7 +14,7 @@ export function getOpinionsByForumId(forumId) {
 
   return Array.from(OPINIONS_INDEX.values())
     .filter((opinion) => opinion.forumId === forumId)
-    .sort((a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime());
+    .sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
 }
 
 export function getOpinionsByProfileHandle(profileHandle) {
@@ -31,7 +32,7 @@ export function getOpinionsByProfileHandle(profileHandle) {
       );
       return opinionHandle === normalizedHandle;
     })
-    .sort((a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime());
+    .sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
 }
 
 export function getOpinionById(opinionId) {

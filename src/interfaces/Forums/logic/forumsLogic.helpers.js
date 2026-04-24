@@ -1,24 +1,21 @@
 import { formatRelativeTime } from "../../../shared/utils/date";
-<<<<<<< HEAD
-import { normalizeForumsTab } from "../../../platform/next/navigation/forumsTabs";
-=======
 import { normalizeForumsTab } from "../../../app/next/navigation/forumsTabs";
->>>>>>> improving_ui
+import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
 
 export const normalizeForosTab = (tabId) => normalizeForumsTab(tabId);
 
 export const decorateComment = (comment, nowRef) => ({
   ...comment,
-  time: formatRelativeTime(comment.postedAt, { now: nowRef }),
+  time: formatRelativeTime(resolveNewsedAt(comment), { now: nowRef }),
   replies: (comment.replies ?? []).map((reply) => ({
     ...reply,
-    time: formatRelativeTime(reply.postedAt, { now: nowRef }),
+    time: formatRelativeTime(resolveNewsedAt(reply), { now: nowRef }),
   })),
 });
 
 export const decorateNews = (news, nowRef) => ({
   ...news,
-  time: formatRelativeTime(news.postedAt, { now: nowRef }),
+  time: formatRelativeTime(resolveNewsedAt(news), { now: nowRef }),
   comments: (news.comments ?? []).map((comment) => decorateComment(comment, nowRef)),
 });
 

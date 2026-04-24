@@ -1,4 +1,5 @@
 import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "../../../features/search/repositories/searchRepository";
+import { toNewsTimestamp } from "../../../shared/repositories/utils/dateContract";
 
 export const searchResultTabs = [
   { id: "top", label: "Top" },
@@ -11,8 +12,7 @@ export function buildSearchResultDataset({
   news = SEARCH_NEWS_RESULTS,
 } = {}) {
   const recentNews = [...news].sort(
-    (firstNews, secondNews) =>
-      new Date(firstNews.postedAt) - new Date(secondNews.postedAt)
+    (firstNews, secondNews) => toNewsTimestamp(secondNews) - toNewsTimestamp(firstNews)
   );
 
   return {
