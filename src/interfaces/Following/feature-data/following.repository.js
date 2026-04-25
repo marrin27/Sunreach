@@ -1,6 +1,5 @@
 /**
  * Utilidades puras de transformación para Following.
- * Consolidadas desde followingController.js (raíz).
  */
 
 export function buildInitialProfilePreferences(profiles) {

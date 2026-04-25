@@ -9,7 +9,7 @@ import { NewsComposerProvider } from "./context/NewsComposerContext";
 import useNewsComposerController from "./hooks/useNewsComposerController";
 import NewsComposerEntriesList from "./parts/NewsComposerEntriesList";
 import NewsComposerHeaderBar from "./parts/NewsComposerHeaderBar";
-import NewsComposerModalShell from "./parts/NewsComposerModalShell";
+import NewsComposerModalShell from "./parts/NewsComposerModalShell/NewsComposerModalShell";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 
 export default function NewsComposerModal({
