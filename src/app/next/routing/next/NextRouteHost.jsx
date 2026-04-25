@@ -9,6 +9,7 @@ import resolveActiveSection from "../../navigation/resolveActiveSection";
 import { resolveSafeReturnPath } from "../../navigation/nextNavigationContract";
 import { buildProfilePath, getPathForSection } from "../helpers/viewRouteHelpers";
 import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
+import { buildProfileNavigationPath } from "./profileNavigation";
 import {
   buildLoginPath,
   clearClientAuthSession,
@@ -72,9 +73,13 @@ function NextRouteHostContent({ children }) {
       onRequestAddNews: () => {},
       onOpenProfile: (profileOrEvent, maybeProfile) => {
         const resolvedProfile = resolveProfileFromOpenArgs(profileOrEvent, maybeProfile);
-        const profileHandle = resolvedProfile?.handle ?? resolvedProfile?.createdBy?.handle ?? null;
-        if (!profileHandle) return;
-        router.push(buildProfilePath(profileHandle));
+        const currentPath = `${pathname}${searchText ? `?${searchText}` : ""}`;
+        const targetProfilePath = buildProfileNavigationPath(resolvedProfile, {
+          currentPath,
+          fallbackPath: "/home",
+        });
+        if (!targetProfilePath) return;
+        router.push(targetProfilePath);
       },
       onCloseProfile: () => {
         const returnPath = resolveSafeReturnPath(returnToParam, "/home");
