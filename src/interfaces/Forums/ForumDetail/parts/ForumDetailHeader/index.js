@@ -1,1 +1,0 @@
-export { ForumDetailHeader } from "./ForumDetailHeader";

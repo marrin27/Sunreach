@@ -4,9 +4,9 @@ import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionCont
 import { useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
-import FeedItemHeader from "./parts/FeedItemHeader";
-import FeedItemBody from "./parts/FeedItemBody";
-import FeedItemSecondaryMenu from "./parts/FeedItemSecondaryMenu";
+import FeedItemHeader from "./parts/FeedItemHeader/FeedItemHeader";
+import FeedItemBody from "./parts/FeedItemBody/FeedItemBody";
+import FeedItemSecondaryMenu from "./parts/FeedItemSecondaryMenu/FeedItemSecondaryMenu";
 import ReplyModal from "../replyModal/ReplyModal";
 import { useFeedItemMediaViewer } from "./hooks/useFeedItemMediaViewer";
 import { normalizeMediaCollection, normalizeMediaItem } from "../shared/media/normalizeMediaItem";

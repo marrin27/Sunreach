@@ -1,1 +1,0 @@
-export { ForumDetailTabs } from "./ForumDetailTabs";

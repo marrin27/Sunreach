@@ -7,8 +7,8 @@ import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import { ForumProfileProvider } from "./contexts/ForumProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
-import { ForumsMainContent } from "./parts/ForumsMainContent";
-import { ForumEditorModal } from "./parts/ForumEditorModal";
+import ForumsMainContent from "./parts/ForumsMainContent/ForumsMainContent";
+import ForumEditorModal from "./parts/ForumEditorModal/ForumEditorModal";
 import { useForumsController } from "./logic";
 import { useI18n } from "../../shared/contexts/I18nContext";
 

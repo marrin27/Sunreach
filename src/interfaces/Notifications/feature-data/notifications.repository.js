@@ -1,6 +1,5 @@
 /**
  * Utilidades puras de transformación para Notifications.
- * Consolidadas desde notificationsController.js (raíz).
  */
 import { formatRelativeTime } from "../../../shared/utils/date";
 import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
