@@ -1,10 +1,45 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
 import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
-import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
+import {
+  findProfileById,
+  getAllProfiles,
+  getProfileByHandle,
+} from "../../../shared/repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../shared/repositories/profile/normalizers";
 
 const ProfileNavigationContext = createContext(null);
+
+export function resolveProfileHandleForNavigation(profileInput) {
+  if (!profileInput || typeof profileInput !== "object") {
+    return null;
+  }
+
+  const normalizedFromHandle = normalizeProfileHandle(profileInput.handle);
+  if (normalizedFromHandle) {
+    return normalizedFromHandle;
+  }
+
+  const profileFromId = findProfileById(profileInput.id);
+  const normalizedFromId = normalizeProfileHandle(profileFromId?.handle);
+  if (normalizedFromId) {
+    return normalizedFromId;
+  }
+
+  const normalizedDisplayName = String(profileInput.displayName ?? "")
+    .trim()
+    .toLowerCase();
+
+  if (!normalizedDisplayName) {
+    return null;
+  }
+
+  const profileFromDisplayName = getAllProfiles().find(
+    (profile) => String(profile?.displayName ?? "").trim().toLowerCase() === normalizedDisplayName
+  );
+
+  return normalizeProfileHandle(profileFromDisplayName?.handle);
+}
 
 export function useProfileNavigationController({
   activeSection,
@@ -56,10 +91,8 @@ export function useProfileNavigationController({
         return;
       }
 
-      const normalized = normalizeProfileHandle(
-        profileInput.handle,
-        profileInput.id ?? CURRENT_PROFILE_HANDLE
-      );
+      const normalized =
+        resolveProfileHandleForNavigation(profileInput) ?? normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
       if (!normalized) {
         return;
       }

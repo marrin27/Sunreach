@@ -5,10 +5,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { FeedMediaViewer } from "../../../../components/feeds/media/FeedMediaViewer";
 import NewsDetailPanel from "../../../../components/feeds/news/NewsDetailPanel";
 import OpinionDetailPanel from "../../../../components/feeds/opinion/detailPanel/OpinionDetailPanel";
-import { buildProfilePath } from "../helpers/viewRouteHelpers";
 import { buildFeedMediaViewerPath, parseDetailRoute } from "../helpers/feedRouteHelpers";
 import { logFeedDebug } from "../../navigation/feedDebug";
 import NextRouteHost from "./NextRouteHost";
+import { buildProfileNavigationPath } from "./profileNavigation";
 
 export default function FeedMediaNextPage({
   entityType = "news",
@@ -40,11 +40,15 @@ export default function FeedMediaNextPage({
 
   const handleOpenProfile = useCallback(
     (profile) => {
-      if (!profile?.handle) return;
-      const profilePath = buildProfilePath(String(profile.handle).replace(/^@+/, ""));
+      const currentPath = `${pathname}${searchWithPrefix}`;
+      const profilePath = buildProfileNavigationPath(profile, {
+        currentPath,
+        fallbackPath: returnPath ?? "/home",
+      });
+      if (!profilePath) return;
       router.push(profilePath);
     },
-    [router]
+    [pathname, returnPath, router, searchWithPrefix]
   );
 
   const activeMediaItem = useMemo(() => {
