@@ -3,10 +3,10 @@ import { useI18n } from "../../../shared/contexts/I18nContext";
 import { useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
 import { NewsThreadProvider, useNewsThread } from "../../../shared/contexts/NewsThreadContext";
 import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";
-import FeedItemCommentComposer from "./parts/FeedItemCommentComposer";
-import FeedItemCommentThread from "./parts/FeedItemCommentThread";
-import FeedItemCommentToolbar from "./parts/FeedItemCommentToolbar";
-import CommentAvatar from "./parts/CommentAvatar";
+import FeedItemCommentComposer from "./parts/FeedItemCommentComposer/FeedItemCommentComposer";
+import FeedItemCommentThread from "./parts/FeedItemCommentThread/FeedItemCommentThread";
+import FeedItemCommentToolbar from "./parts/FeedItemCommentToolbar/FeedItemCommentToolbar";
+import CommentAvatar from "./parts/CommentAvatar/CommentAvatar";
 import { renderCommentLink, renderCommentMedia, renderCommentMeta } from "./commentRenderers";
 import { useFeedItemComments } from "./hooks/useFeedItemComments";
 import {

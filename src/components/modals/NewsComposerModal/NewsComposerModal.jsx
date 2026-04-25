@@ -7,9 +7,9 @@ import { isOpinionPresetNews } from "./NewsComposerModal.helpers";
 import styles from "./NewsComposerModal.module.css";
 import { NewsComposerProvider } from "./context/NewsComposerContext";
 import useNewsComposerController from "./hooks/useNewsComposerController";
-import NewsComposerEntriesList from "./parts/NewsComposerEntriesList";
-import NewsComposerHeaderBar from "./parts/NewsComposerHeaderBar";
-import NewsComposerModalShell from "./parts/NewsComposerModalShell";
+import NewsComposerEntriesList from "./parts/NewsComposerEntriesList/NewsComposerEntriesList";
+import NewsComposerHeaderBar from "./parts/NewsComposerHeaderBar/NewsComposerHeaderBar";
+import NewsComposerModalShell from "./parts/NewsComposerModalShell/NewsComposerModalShell";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 
 export default function NewsComposerModal({

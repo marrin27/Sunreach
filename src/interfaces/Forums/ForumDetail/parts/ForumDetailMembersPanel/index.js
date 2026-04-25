@@ -1,1 +1,0 @@
-export { ForumDetailMembersPanel } from "./ForumDetailMembersPanel";

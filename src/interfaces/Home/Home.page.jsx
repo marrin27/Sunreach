@@ -1,12 +1,12 @@
 import styles from "./Home.module.css";
 import { FeedItemList, NewsDetailPanel } from "../../components/feeds";
-import ForumHomeFeedSection from "../../components/feeds/forumHome";
+import ForumHomeFeedSection from "../../components/feeds/forumHome/ForumHomeFeedSection";
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import NewsComposerModal from "../../components/modals/NewsComposerModal";
-import EntityFilterBar from "../../components/uiUtils/EntityFilterBar";
+import EntityFilterBar from "../../components/uiUtils/EntityFilterBar/EntityFilterBar";
 import ContextNoticeBar from "../../components/uiUtils/ContextNoticeBar";
 import { TabsNav } from "../../components/menus/TabsNav";
 import { useAppShell } from "../../shared/contexts/AppShellContext";

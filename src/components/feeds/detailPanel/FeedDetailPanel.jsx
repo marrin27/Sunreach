@@ -1,11 +1,11 @@
 import { useMemo, useRef } from "react";
 import styles from "./FeedDetailPanel.module.css";
-import FeedItemCommentActionButton from "../comments/parts/FeedItemCommentActionButton";
-import FeedDetailHeader from "./parts/FeedDetailHeader";
-import FeedDetailMeta from "./parts/FeedDetailMeta";
-import FeedDetailContentComposer from "./parts/FeedDetailContentComposer";
-import FeedDetailFooter from "./parts/FeedDetailFooter";
-import FeedDetailDiscussionToolbar from "./parts/FeedDetailDiscussionToolbar";
+import FeedItemCommentActionButton from "../comments/parts/FeedItemCommentActionButton/FeedItemCommentActionButton";
+import FeedDetailHeader from "./parts/FeedDetailHeader/FeedDetailHeader";
+import FeedDetailMeta from "./parts/FeedDetailMeta/FeedDetailMeta";
+import FeedDetailContentComposer from "./parts/FeedDetailContentComposer/FeedDetailContentComposer";
+import FeedDetailFooter from "./parts/FeedDetailFooter/FeedDetailFooter";
+import FeedDetailDiscussionToolbar from "./parts/FeedDetailDiscussionToolbar/FeedDetailDiscussionToolbar";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import { NewsProfileProvider, useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
 import { NewsThreadProvider } from "../../../shared/contexts/NewsThreadContext";

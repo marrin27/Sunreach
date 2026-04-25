@@ -1,5 +1,5 @@
 import TagChip from "../../../../../components/uiUtils/TagChip";
-import ProfileActionGroup from "../../../../../components/uiUtils/ProfileActionGroup";
+import ProfileActionGroup from "../../../../../components/uiUtils/ProfileActionGroup/ProfileActionGroup";
 import { formatCreatedMonthYear } from "../../../../../shared/utils/date";
 import { formatNumber } from "../../../../../shared/utils/numbers";
 import { useI18n } from "../../../../../shared/contexts/I18nContext";

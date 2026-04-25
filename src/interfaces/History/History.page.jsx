@@ -12,8 +12,8 @@ import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import { useI18n } from "../../shared/contexts/I18nContext";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import useHistorialController from "./logic/useHistoryController";
-import { HistoryTabs } from "./parts/HistoryTabs";
-import { HistoryPeoplePanel } from "./parts/HistoryPeoplePanel";
+import HistoryTabs from "./parts/HistoryTabs/HistoryTabs";
+import HistoryPeoplePanel from "./parts/HistoryPeoplePanel/HistoryPeoplePanel";
 
 export default function HistorialPage({ onNavigatePath } = {}) {
   const { t } = useI18n();
