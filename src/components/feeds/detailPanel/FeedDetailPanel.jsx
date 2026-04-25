@@ -1,6 +1,6 @@
 import { useMemo, useRef } from "react";
 import styles from "./FeedDetailPanel.module.css";
-import FeedItemCommentActionButton from "../comments/parts/FeedItemCommentActionButton";
+import FeedItemCommentActionButton from "../comments/parts/FeedItemCommentActionButton/FeedItemCommentActionButton";
 import FeedDetailHeader from "./parts/FeedDetailHeader/FeedDetailHeader";
 import FeedDetailMeta from "./parts/FeedDetailMeta/FeedDetailMeta";
 import FeedDetailContentComposer from "./parts/FeedDetailContentComposer/FeedDetailContentComposer";

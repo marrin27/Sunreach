@@ -1,1 +1,0 @@
-export { ForumDetailCommunicationList } from "./ForumDetailCommunicationList";

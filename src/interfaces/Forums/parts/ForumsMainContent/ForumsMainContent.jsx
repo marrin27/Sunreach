@@ -3,9 +3,9 @@ import ContextNoticeBar from "../../../../components/uiUtils/ContextNoticeBar";
 import { LIMITS } from "../../../../shared/constants/constants";
 import { ForumDetailProvider } from "../../contexts/ForumDetailContext";
 import ForumDetailView from "../../ForumDetail";
-import { ForumsHomeTab } from "../ForumsHomeTab";
-import { ForumsTopControls } from "../ForumsTopControls";
-import { ForumList } from "../ForumList";
+import ForumsHomeTab from "../ForumsHomeTab/ForumsHomeTab";
+import ForumsTopControls from "../ForumsTopControls/ForumsTopControls";
+import ForumList from "../ForumList/ForumList";
 import styles from "./ForumsMainContent.module.css";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
 
