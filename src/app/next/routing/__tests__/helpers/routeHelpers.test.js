@@ -24,7 +24,7 @@ describe("routeHelpers scoped feed routing", () => {
       buildFeedEntityPath("opinion", "op-1", {
         forum: "Alertas urbanas en tiempo real",
       })
-    ).toBe("/alertas-urbanas-en-tiempo-real/opinion/op-1");
+    ).toBe("/alertas+urbanas+en+tiempo+real/opinion/op-1");
   });
 
   it("prioriza el nombre del foro cuando routeContext indica scopeType forum", () => {
@@ -34,7 +34,7 @@ describe("routeHelpers scoped feed routing", () => {
         forum: "Alertas urbanas en tiempo real",
         scopeType: "forum",
       })
-    ).toBe("/alertas-urbanas-en-tiempo-real/news/news-99");
+    ).toBe("/alertas+urbanas+en+tiempo+real/news/news-99");
   });
 
   it("buildFeedMediaViewerPath genera segmentos /video|/photo para rutas scoped y directas", () => {

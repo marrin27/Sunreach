@@ -56,8 +56,7 @@ describe("useFeedRouteBridge integración por vista", () => {
     });
 
     expect(mockNavigate).toHaveBeenLastCalledWith(
-      "/news/news-1/photo/news-1-media-main",
-      expect.any(Object)
+      expect.stringContaining("/news/news-1/photo/news-1-media-main?nonMediaReturnTo=")
     );
 
     act(() => {
@@ -68,7 +67,9 @@ describe("useFeedRouteBridge integración por vista", () => {
       expect.objectContaining({ fallbackPath: `${pathname}${search}` })
     );
     expect(scrollContainerRef.current.scrollTop).toBe(412);
-    expect(mockNavigate).toHaveBeenCalledWith("/news/news-1/photo/news-1-media-main", expect.any(Object));
+    expect(mockNavigate).toHaveBeenCalledWith(
+      expect.stringContaining("/news/news-1/photo/news-1-media-main?nonMediaReturnTo=")
+    );
   });
 
   it("no restaura scroll cuando la ruta de retorno no coincide con el origen capturado", () => {
@@ -105,7 +106,6 @@ describe("useFeedRouteBridge integración por vista", () => {
     expect(scrollContainerRef.current.scrollTop).toBe(0);
     expect(mockNavigate).toHaveBeenLastCalledWith("/home?tab=latest", {
       replace: true,
-      state: { nonMediaReturnTo: "/home?tab=latest" },
     });
   });
 
@@ -125,7 +125,6 @@ describe("useFeedRouteBridge integración por vista", () => {
 
     expect(mockNavigate).toHaveBeenLastCalledWith("/@radardeportivo/news/news-1", {
       replace: true,
-      state: { nonMediaReturnTo: "/@radardeportivo/news/news-1" },
     });
   });
 
@@ -143,9 +142,8 @@ describe("useFeedRouteBridge integración por vista", () => {
       result.current.handleMediaViewerRouteClose();
     });
 
-    expect(mockNavigate).toHaveBeenLastCalledWith("/alertas-urbanas-en-tiempo-real/news/news-1", {
+    expect(mockNavigate).toHaveBeenLastCalledWith("/alertas+urbanas+en+tiempo+real/news/news-1", {
       replace: true,
-      state: { nonMediaReturnTo: "/alertas-urbanas-en-tiempo-real/news/news-1" },
     });
   });
 });

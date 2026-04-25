@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 
+import { I18nProvider } from "../../shared/contexts/I18nContext";
 import { FeedItemList } from "./index";
 
 jest.mock("./news/NewsCard", () => ({
@@ -13,16 +14,20 @@ jest.mock("./opinion/card/OpinionCard", () => ({
 }));
 
 describe("FeedItemList layout", () => {
+  const renderWithI18n = (ui) => render(<I18nProvider>{ui}</I18nProvider>);
+
   test("renderiza un contenedor vertical para los items", () => {
     const items = [{ id: "p1" }, { id: "p2" }];
-    const { container } = render(<FeedItemList type="news" items={items} />);
+    const { container } = renderWithI18n(<FeedItemList type="news" items={items} />);
 
     expect(container.firstChild).toHaveClass("feedItemList");
     expect(screen.getAllByTestId("news-card")).toHaveLength(2);
   });
 
   test("muestra loading con clase de estado", () => {
-    const { container } = render(<FeedItemList type="news" items={[]} isLoading loadingMessage="Cargando noticias..." />);
+    const { container } = renderWithI18n(
+      <FeedItemList type="news" items={[]} isLoading loadingMessage="Cargando noticias..." />
+    );
 
     expect(container.firstChild).toHaveClass("statusMessage");
     expect(screen.getByText("Cargando noticias...")).toBeInTheDocument();
