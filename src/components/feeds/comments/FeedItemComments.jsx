@@ -6,7 +6,7 @@ import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";
 import FeedItemCommentComposer from "./parts/FeedItemCommentComposer";
 import FeedItemCommentThread from "./parts/FeedItemCommentThread";
 import FeedItemCommentToolbar from "./parts/FeedItemCommentToolbar";
-import CommentAvatar from "./parts/CommentAvatar";
+import CommentAvatar from "./parts/CommentAvatar/CommentAvatar";
 import { renderCommentLink, renderCommentMedia, renderCommentMeta } from "./commentRenderers";
 import { useFeedItemComments } from "./hooks/useFeedItemComments";
 import {
