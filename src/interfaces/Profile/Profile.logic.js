@@ -4,11 +4,6 @@ import { useAppShell } from "../../shared/contexts/AppShellContext";
 import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
 import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
 
-// DEPRECATED: Main controller moved to logic/useProfileController.js
-// This file is kept for backwards compatibility during transition.
-
-export { default as useProfileController } from "./logic/useProfileController";
-
 export default function useProfileViewNavigation({
   normalizedHandle,
   profile,
