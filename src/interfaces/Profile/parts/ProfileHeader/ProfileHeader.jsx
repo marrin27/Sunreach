@@ -1,4 +1,4 @@
-import ProfileActionGroup from "../../../../components/uiUtils/ProfileActionGroup";
+import ProfileActionGroup from "../../../../components/uiUtils/ProfileActionGroup/ProfileActionGroup";
 import IconButton from "../../../../components/uiUtils/IconButton";
 import TagChip from "../../../../components/uiUtils/TagChip";
 import shared from "../../../../shared/styles/PageScaffold.module.css";
