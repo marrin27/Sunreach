@@ -9,5 +9,13 @@ describe("buildProfileNavigationPath", () => {
 
     expect(path).toBe("/@radardeportivo?returnTo=%2Fhistory%2Ftabs%2Fnews");
   });
-});
 
+  it("rechaza handles no registrados para evitar rutas ambiguas", () => {
+    const path = buildProfileNavigationPath(
+      { handle: "@metropolitana24h" },
+      { currentPath: "/history/tabs/news" }
+    );
+
+    expect(path).toBeNull();
+  });
+});
