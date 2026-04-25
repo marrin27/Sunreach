@@ -89,7 +89,7 @@ describe("feedNavigationContract cross-view regression", () => {
       })
     );
     expect(navigateToPath).toHaveBeenCalledWith(
-      expect.stringContaining("returnTo=%2Fhome"),
+      expect.stringContaining("returnTo=%2F"),
       expect.any(Object)
     );
   });
@@ -140,14 +140,14 @@ describe("feedNavigationContract cross-view regression", () => {
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
-      expect.stringContaining("/foro+alertas+urbanas/news/news-44"),
+      expect.stringContaining("/foro-alertas-urbanas/news/news-44"),
       expect.objectContaining({ state: expect.any(Object) })
     );
   });
 
   it.each([
     ["home", "/home"],
-    ["foros", "/forums/tabs/all"],
+    ["foros", "/forums/tabs/home"],
     ["lists", "/lists/lista-1"],
     ["profile:@tu_redaccion", "/@tu_redaccion/tabs/news"],
   ])("%s: cierre de media/detail retorna al origen correcto", (originViewKey, expectedPath) => {

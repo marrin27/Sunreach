@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 
 import { FeedbackProvider } from "../../../shared/contexts/FeedbackContext";
+import { I18nProvider } from "../../../shared/contexts/I18nContext";
 import { UserListsProvider } from "../../../features/lists/contexts/UserListsContext";
 import NewsCard from "./NewsCard";
 import { buildNewsFeedItem } from "./news.config";
@@ -31,9 +32,11 @@ const baseNews = {
 
 const renderWithProviders = (ui) =>
   render(
-    <FeedbackProvider>
-      <UserListsProvider>{ui}</UserListsProvider>
-    </FeedbackProvider>
+    <I18nProvider>
+      <FeedbackProvider>
+        <UserListsProvider>{ui}</UserListsProvider>
+      </FeedbackProvider>
+    </I18nProvider>
   );
 
 describe("Contrato de normalización de media", () => {

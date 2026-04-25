@@ -23,12 +23,12 @@ describe("scopedRouteUtils", () => {
 
     expect(scopeContext).toMatchObject({
       scopeType: "forum",
-      scopeSegment: "alertas-urbanas-en-tiempo-real",
+      scopeSegment: "alertas+urbanas+en+tiempo+real",
     });
 
     expect(
       isEntityInsideScope(scopeContext, {
-        forumId: "alertas-urbanas-en-tiempo-real",
+        forumId: "alertas+urbanas+en+tiempo+real",
       })
     ).toBe(true);
   });

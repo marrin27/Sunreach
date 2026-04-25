@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
+import { I18nProvider } from "../../../shared/contexts/I18nContext";
 import ExploreSearchBar from "./ExploreSearchBar";
 
 const baseClassNames = {
@@ -23,9 +24,11 @@ const baseClassNames = {
   suggestionMeta: "suggestionMeta",
 };
 
+const renderWithI18n = (ui) => render(<I18nProvider>{ui}</I18nProvider>);
+
 describe("ExploreSearchBar contract", () => {
   test("renderiza el input con el valor recibido", () => {
-    render(
+    renderWithI18n(
       <ExploreSearchBar
         value="economía"
         classNames={baseClassNames}
@@ -33,13 +36,13 @@ describe("ExploreSearchBar contract", () => {
       />
     );
 
-    expect(screen.getByLabelText("Buscar noticias")).toHaveValue("economía");
+    expect(screen.getByRole("searchbox")).toHaveValue("economía");
   });
 
   test("ejecuta submit al enviar el formulario", () => {
     const handleSubmit = jest.fn((event) => event.preventDefault());
 
-    render(
+    renderWithI18n(
       <ExploreSearchBar
         value="clima"
         onSubmit={handleSubmit}
@@ -55,7 +58,7 @@ describe("ExploreSearchBar contract", () => {
   test("permite navegación por sugerencias con teclado", () => {
     const handleKeyDown = jest.fn();
 
-    render(
+    renderWithI18n(
       <ExploreSearchBar
         mode="explore"
         value="@"

@@ -17,7 +17,7 @@
     "build": "next build",
     "start": "next start",
     "test": "jest --runInBand",
-    "check:profile-css-boundaries": "./scripts/check_profile_css_boundaries.sh",
+    "check:profile-css-boundaries": "node scripts/check_profile_css_boundaries.mjs",
     "test:watch": "jest --watch",
     "test:ci": "jest --runInBand --ci"
   },

@@ -66,7 +66,7 @@ export function getSearchActiveSections({ activeTab, resultSet }) {
   const hasNewsResults = (resultSet.news ?? []).length > 0;
 
   const showPeopleSection =
-    (activeTab === "top" || activeTab === "personas") && hasPeopleResults;
+    (activeTab === "top" || activeTab === "people") && hasPeopleResults;
   const showNewsSection = hasNewsResults;
 
   const sections = [];

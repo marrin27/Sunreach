@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 
 import { FeedbackProvider } from "../../../shared/contexts/FeedbackContext";
+import { I18nProvider } from "../../../shared/contexts/I18nContext";
 import { UserListsProvider } from "../../../features/lists/contexts/UserListsContext";
 import NewsCard from "../news/NewsCard";
 import OpinionCard from "../opinion/card/OpinionCard";
@@ -61,9 +62,11 @@ const baseOpinion = {
 
 const renderWithProviders = (ui) =>
   render(
-    <FeedbackProvider>
-      <UserListsProvider>{ui}</UserListsProvider>
-    </FeedbackProvider>
+    <I18nProvider>
+      <FeedbackProvider>
+        <UserListsProvider>{ui}</UserListsProvider>
+      </FeedbackProvider>
+    </I18nProvider>
   );
 
 describe("Feed styles contract", () => {
