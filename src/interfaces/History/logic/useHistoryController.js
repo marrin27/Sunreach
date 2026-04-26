@@ -41,6 +41,8 @@ export default function useHistorialController({ onNavigatePath } = {}) {
   const viewStateScope = useViewStateScope();
   const resolvedInitialActiveTab = normalizeHistoryTab(viewStateScope?.initialActiveTab);
   const resolvedInitialSelectedNewsId = viewStateScope?.initialSelectedNewsId ?? null;
+  const resolvedInitialConversationMode = viewStateScope?.initialConversationMode ?? null;
+  const resolvedInitialSelectedCommentId = viewStateScope?.initialSelectedCommentId ?? null;
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
   const resolvedRememberState = viewStateScope?.onRememberState;
   const routeIdentity = viewStateScope?.routeKey ?? "history";
@@ -68,7 +70,6 @@ export default function useHistorialController({ onNavigatePath } = {}) {
   });
 
   const hydratedRouteRef = useRef(null);
-  const didHydrateSelectedNewsRef = useRef(false);
   const snapshotSignatureRef = useRef(null);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
@@ -83,19 +84,6 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     );
     hydratedRouteRef.current = routeIdentity;
   }, [resolvedInitialActiveTab, routeIdentity]);
-
-  useEffect(() => {
-    if (didHydrateSelectedNewsRef.current) {
-      return;
-    }
-
-    if (resolvedInitialSelectedNewsId == null) {
-      return;
-    }
-
-    setSelectedNewsId((current) => (current == null ? resolvedInitialSelectedNewsId : current));
-    didHydrateSelectedNewsRef.current = true;
-  }, [resolvedInitialSelectedNewsId]);
 
   const buildHistorySnapshotPayload = useCallback(
     () => ({ activeTab, selectedNewsId }),
@@ -140,6 +128,31 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     });
     return map;
   }, [limitedHistoryNews]);
+
+  useEffect(() => {
+    if (hydratedRouteRef.current !== routeIdentity) {
+      return;
+    }
+
+    const nextSelectedNewsId =
+      resolvedInitialSelectedNewsId && newsById.has(resolvedInitialSelectedNewsId)
+        ? resolvedInitialSelectedNewsId
+        : null;
+
+    setSelectedNewsId(nextSelectedNewsId);
+    setSelectedCommentId(nextSelectedNewsId ? resolvedInitialSelectedCommentId ?? null : null);
+    setDetailConversationMode(
+      nextSelectedNewsId && resolvedInitialConversationMode === "discursion"
+        ? "discursion"
+        : "comentarios"
+    );
+  }, [
+    newsById,
+    resolvedInitialConversationMode,
+    resolvedInitialSelectedCommentId,
+    resolvedInitialSelectedNewsId,
+    routeIdentity,
+  ]);
 
   const activeNews = useMemo(
     () => (activeTab === HISTORY_TAB_IDS.NEWS ? limitedHistoryNews : []),
