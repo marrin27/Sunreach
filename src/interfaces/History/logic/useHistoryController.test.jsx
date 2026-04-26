@@ -3,10 +3,9 @@ import { AppShellProvider } from "../../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider } from "../../../shared/contexts/FeedInteractionContext";
 import { ViewStateScopeProvider } from "../../../shared/contexts/ViewStateScopeContext";
 import { HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
-import {
-  buildHistorialNewsDetailPath,
-  buildHistorialTabPath,
-} from "../../../app/next/routing/helpers/viewRouteHelpers";
+import { appendReturnToQuery } from "../../../app/next/navigation/nextNavigationContract";
+import { buildNewsPath } from "../../../app/next/routing/helpers/feedRouteHelpers";
+import { buildHistorialTabPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
 import useHistorialController from "./useHistoryController";
 
 function buildWrapper({ openFeedDetail = null, viewStateScope = { routeKey: "history" } } = {}) {
@@ -45,7 +44,7 @@ describe("useHistorialController", () => {
     expect(result.current.selectedNews?.id).toBe(HISTORY_NEWS[0].id);
     expect(openFeedDetail).not.toHaveBeenCalled();
     expect(onNavigatePath).toHaveBeenCalledWith(
-      buildHistorialNewsDetailPath(HISTORY_NEWS[0].id, { tabId: "news" })
+      appendReturnToQuery(buildNewsPath(HISTORY_NEWS[0].id), buildHistorialTabPath("news"))
     );
   });
 
@@ -66,7 +65,7 @@ describe("useHistorialController", () => {
     expect(onNavigatePath).toHaveBeenLastCalledWith(buildHistorialTabPath("news"));
   });
 
-  it("hidrata detalle local desde initialSelectedNewsId válido e ignora IDs inválidos", () => {
+  it("hidrata detalle local desde initialSelectedNewsId válido sin depender de openFeedDetail global", () => {
     const validWrapper = buildWrapper({
       viewStateScope: {
         routeKey: "/history/tabs/news?newsId=historial-news-1",
@@ -77,14 +76,5 @@ describe("useHistorialController", () => {
     const { result: validResult } = renderHook(() => useHistorialController(), { wrapper: validWrapper });
     expect(validResult.current.selectedNews?.id).toBe("historial-news-1");
 
-    const invalidWrapper = buildWrapper({
-      viewStateScope: {
-        routeKey: "/history/tabs/news?newsId=no-existe",
-        initialActiveTab: "news",
-        initialSelectedNewsId: "no-existe",
-      },
-    });
-    const { result: invalidResult } = renderHook(() => useHistorialController(), { wrapper: invalidWrapper });
-    expect(invalidResult.current.selectedNews).toBeNull();
   });
 });

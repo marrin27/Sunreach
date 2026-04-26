@@ -10,10 +10,9 @@ import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionCont
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
-import {
-  buildHistorialNewsDetailPath,
-  buildHistorialTabPath,
-} from "../../../app/next/routing/helpers/viewRouteHelpers";
+import { appendReturnToQuery } from "../../../app/next/navigation/nextNavigationContract";
+import { buildNewsPath } from "../../../app/next/routing/helpers/feedRouteHelpers";
+import { buildHistorialTabPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
 import { createHistorySnapshot, persistHistorySnapshot } from "../historyController.helpers";
 
 const HISTORY_TAB_IDS = {
@@ -270,13 +269,11 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     setSelectedNewsId(news.id);
     setSelectedCommentId(options.initialSelectedCommentId ?? options.commentId ?? null);
     setDetailConversationMode(options.conversationMode === "discursion" ? "discursion" : "comentarios");
-    onNavigatePath?.(
-      buildHistorialNewsDetailPath(news.id, {
-        tabId: HISTORY_TAB_IDS.NEWS,
-        conversation: options.conversationMode === "discursion" ? "discursion" : null,
-        commentId: options.initialSelectedCommentId ?? options.commentId ?? null,
-      })
-    );
+    const returnPath = buildHistorialTabPath(HISTORY_TAB_IDS.NEWS);
+    const targetPath = appendReturnToQuery(buildNewsPath(news.id), returnPath);
+    if (targetPath) {
+      onNavigatePath?.(targetPath);
+    }
   }, [onNavigatePath]);
 
   useEffect(() => {
@@ -296,12 +293,11 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     setSelectedNewsId(news.id);
     setSelectedCommentId(null);
     setDetailConversationMode("discursion");
-    onNavigatePath?.(
-      buildHistorialNewsDetailPath(news.id, {
-        tabId: HISTORY_TAB_IDS.NEWS,
-        conversation: "discursion",
-      })
-    );
+    const returnPath = buildHistorialTabPath(HISTORY_TAB_IDS.NEWS);
+    const targetPath = appendReturnToQuery(buildNewsPath(news.id), returnPath);
+    if (targetPath) {
+      onNavigatePath?.(targetPath);
+    }
   };
 
   const handleEditNews = (news) => {
