@@ -10,6 +10,8 @@ import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionCont
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
+import { appendReturnToQuery } from "../../../app/next/navigation/nextNavigationContract";
+import { buildNewsPath } from "../../../app/next/routing/helpers/feedRouteHelpers";
 import { buildHistorialTabPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
 import { createHistorySnapshot, persistHistorySnapshot } from "../historyController.helpers";
 
@@ -48,7 +50,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
 
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { registerInteractionHandlers, closeFeedDetail } = useFeedInteraction();
   const limitedHistoryNews = useMemo(() => HISTORY_NEWS.slice(0, LIMITS.historyMaxNews), []);
   const limitedHistoryPeople = useMemo(
     () => HISTORY_PEOPLE.slice(0, LIMITS.historyMaxPeople),
@@ -253,9 +255,13 @@ export default function useHistorialController({ onNavigatePath } = {}) {
 
     setSelectedNewsId(news.id);
     setSelectedCommentId(options.initialSelectedCommentId ?? options.commentId ?? null);
-    openFeedDetail?.({ entityType: "news", entity: news, options });
     setDetailConversationMode(options.conversationMode === "discursion" ? "discursion" : "comentarios");
-  }, [openFeedDetail]);
+    const returnPath = buildHistorialTabPath(HISTORY_TAB_IDS.NEWS);
+    const targetPath = appendReturnToQuery(buildNewsPath(news.id), returnPath);
+    if (targetPath) {
+      onNavigatePath?.(targetPath);
+    }
+  }, [onNavigatePath]);
 
   useEffect(() => {
     return registerInteractionHandlers({
@@ -273,12 +279,12 @@ export default function useHistorialController({ onNavigatePath } = {}) {
 
     setSelectedNewsId(news.id);
     setSelectedCommentId(null);
-    openFeedDetail?.({
-      entityType: "news",
-      entity: news,
-      options: { conversationMode: "discursion" },
-    });
     setDetailConversationMode("discursion");
+    const returnPath = buildHistorialTabPath(HISTORY_TAB_IDS.NEWS);
+    const targetPath = appendReturnToQuery(buildNewsPath(news.id), returnPath);
+    if (targetPath) {
+      onNavigatePath?.(targetPath);
+    }
   };
 
   const handleEditNews = (news) => {
@@ -305,6 +311,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     setSelectedCommentId(null);
     closeFeedDetail?.();
     setDetailConversationMode("comentarios");
+    onNavigatePath?.(buildHistorialTabPath(HISTORY_TAB_IDS.NEWS));
   };
 
   return {
@@ -322,6 +329,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     handleLogout,
     handleNavigate,
     handleOpenDiscussionShortcut,
+    handleSelectNews,
     handleOpenProfile,
     handleTabChange,
     scrollContainerRef,
