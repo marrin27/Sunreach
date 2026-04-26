@@ -8,6 +8,7 @@ import {
 } from "../../helpers/feedRouteHelpers";
 import {
   buildForumsSearchPath,
+  buildHistorialNewsDetailPath,
   buildSearchResultsPath,
 } from "../../helpers/viewRouteHelpers";
 
@@ -52,6 +53,18 @@ describe("routeHelpers scoped feed routing", () => {
     expect(buildForumsSearchPath("debate abierto", { queryParams: { tab: "para ti" } })).toBe(
       "/forums/search?q=debate+abierto&tab=para%20ti"
     );
+  });
+
+  it("buildHistorialNewsDetailPath sincroniza el detalle local de historial usando query params", () => {
+    expect(buildHistorialNewsDetailPath("historial-news-1")).toBe(
+      "/history/tabs/news?newsId=historial-news-1"
+    );
+    expect(
+      buildHistorialNewsDetailPath("historial-news-2", {
+        tabId: "news",
+        conversation: "discursion",
+      })
+    ).toBe("/history/tabs/news?newsId=historial-news-2&conversation=discursion");
   });
 
   it("parseDetailRoute reconoce rutas scoped y media por segmentos", () => {
