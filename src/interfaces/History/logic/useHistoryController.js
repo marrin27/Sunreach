@@ -10,7 +10,10 @@ import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionCont
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
-import { buildHistorialTabPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
+import {
+  buildHistorialNewsDetailPath,
+  buildHistorialTabPath,
+} from "../../../app/next/routing/helpers/viewRouteHelpers";
 import { createHistorySnapshot, persistHistorySnapshot } from "../historyController.helpers";
 
 const HISTORY_TAB_IDS = {
@@ -39,6 +42,8 @@ export default function useHistorialController({ onNavigatePath } = {}) {
   const viewStateScope = useViewStateScope();
   const resolvedInitialActiveTab = normalizeHistoryTab(viewStateScope?.initialActiveTab);
   const resolvedInitialSelectedNewsId = viewStateScope?.initialSelectedNewsId ?? null;
+  const resolvedInitialConversationMode = viewStateScope?.initialConversationMode ?? null;
+  const resolvedInitialSelectedCommentId = viewStateScope?.initialSelectedCommentId ?? null;
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
   const resolvedRememberState = viewStateScope?.onRememberState;
   const routeIdentity = viewStateScope?.routeKey ?? "history";
@@ -48,7 +53,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
 
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { registerInteractionHandlers, closeFeedDetail } = useFeedInteraction();
   const limitedHistoryNews = useMemo(() => HISTORY_NEWS.slice(0, LIMITS.historyMaxNews), []);
   const limitedHistoryPeople = useMemo(
     () => HISTORY_PEOPLE.slice(0, LIMITS.historyMaxPeople),
@@ -66,7 +71,6 @@ export default function useHistorialController({ onNavigatePath } = {}) {
   });
 
   const hydratedRouteRef = useRef(null);
-  const didHydrateSelectedNewsRef = useRef(false);
   const snapshotSignatureRef = useRef(null);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
@@ -81,19 +85,6 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     );
     hydratedRouteRef.current = routeIdentity;
   }, [resolvedInitialActiveTab, routeIdentity]);
-
-  useEffect(() => {
-    if (didHydrateSelectedNewsRef.current) {
-      return;
-    }
-
-    if (resolvedInitialSelectedNewsId == null) {
-      return;
-    }
-
-    setSelectedNewsId((current) => (current == null ? resolvedInitialSelectedNewsId : current));
-    didHydrateSelectedNewsRef.current = true;
-  }, [resolvedInitialSelectedNewsId]);
 
   const buildHistorySnapshotPayload = useCallback(
     () => ({ activeTab, selectedNewsId }),
@@ -138,6 +129,31 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     });
     return map;
   }, [limitedHistoryNews]);
+
+  useEffect(() => {
+    if (hydratedRouteRef.current !== routeIdentity) {
+      return;
+    }
+
+    const nextSelectedNewsId =
+      resolvedInitialSelectedNewsId && newsById.has(resolvedInitialSelectedNewsId)
+        ? resolvedInitialSelectedNewsId
+        : null;
+
+    setSelectedNewsId(nextSelectedNewsId);
+    setSelectedCommentId(nextSelectedNewsId ? resolvedInitialSelectedCommentId ?? null : null);
+    setDetailConversationMode(
+      nextSelectedNewsId && resolvedInitialConversationMode === "discursion"
+        ? "discursion"
+        : "comentarios"
+    );
+  }, [
+    newsById,
+    resolvedInitialConversationMode,
+    resolvedInitialSelectedCommentId,
+    resolvedInitialSelectedNewsId,
+    routeIdentity,
+  ]);
 
   const activeNews = useMemo(
     () => (activeTab === HISTORY_TAB_IDS.NEWS ? limitedHistoryNews : []),
@@ -253,9 +269,15 @@ export default function useHistorialController({ onNavigatePath } = {}) {
 
     setSelectedNewsId(news.id);
     setSelectedCommentId(options.initialSelectedCommentId ?? options.commentId ?? null);
-    openFeedDetail?.({ entityType: "news", entity: news, options });
     setDetailConversationMode(options.conversationMode === "discursion" ? "discursion" : "comentarios");
-  }, [openFeedDetail]);
+    onNavigatePath?.(
+      buildHistorialNewsDetailPath(news.id, {
+        tabId: HISTORY_TAB_IDS.NEWS,
+        conversation: options.conversationMode === "discursion" ? "discursion" : null,
+        commentId: options.initialSelectedCommentId ?? options.commentId ?? null,
+      })
+    );
+  }, [onNavigatePath]);
 
   useEffect(() => {
     return registerInteractionHandlers({
@@ -273,12 +295,13 @@ export default function useHistorialController({ onNavigatePath } = {}) {
 
     setSelectedNewsId(news.id);
     setSelectedCommentId(null);
-    openFeedDetail?.({
-      entityType: "news",
-      entity: news,
-      options: { conversationMode: "discursion" },
-    });
     setDetailConversationMode("discursion");
+    onNavigatePath?.(
+      buildHistorialNewsDetailPath(news.id, {
+        tabId: HISTORY_TAB_IDS.NEWS,
+        conversation: "discursion",
+      })
+    );
   };
 
   const handleEditNews = (news) => {
@@ -305,6 +328,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     setSelectedCommentId(null);
     closeFeedDetail?.();
     setDetailConversationMode("comentarios");
+    onNavigatePath?.(buildHistorialTabPath(HISTORY_TAB_IDS.NEWS));
   };
 
   return {
@@ -322,6 +346,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     handleLogout,
     handleNavigate,
     handleOpenDiscussionShortcut,
+    handleSelectNews,
     handleOpenProfile,
     handleTabChange,
     scrollContainerRef,

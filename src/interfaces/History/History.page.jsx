@@ -32,6 +32,7 @@ export default function HistorialPage({ onNavigatePath } = {}) {
     handleNavigate,
     handleOpenDiscussionShortcut,
     handleOpenProfile,
+    handleSelectNews,
     handleTabChange,
     scrollContainerRef,
     selectedNews,
@@ -95,6 +96,7 @@ export default function HistorialPage({ onNavigatePath } = {}) {
                             type={FEED_ITEM_TYPE.news}
                             items={activeNews}
                             emptyMessage={t("history.emptyNews", {}, "Todavía no guardaste publicaciones aquí.")}
+                            onSelect={handleSelectNews}
                             onOpenDiscussion={handleOpenDiscussionShortcut}
                             onEditNews={handleEditNews}
                           />

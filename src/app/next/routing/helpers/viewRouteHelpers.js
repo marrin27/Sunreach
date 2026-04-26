@@ -36,6 +36,20 @@ export function buildHistorialTabPath(tabId) {
   return tabId ? ROUTE_PATHS.historyTab(tabId) : ROUTE_PATHS.history;
 }
 
+export function buildHistorialNewsDetailPath(newsId, options = {}) {
+  const basePath = buildHistorialTabPath(options.tabId ?? "news");
+  const queryString = buildRouteQueryString(
+    {
+      newsId: newsId ?? null,
+      conversation: options.conversation ?? null,
+      commentId: options.commentId ?? null,
+    },
+    { textParamKeys: ["newsId", "conversation", "commentId"] }
+  );
+
+  return queryString ? `${basePath}?${queryString}` : basePath;
+}
+
 function buildSearchLikePath(basePath, searchId, options = {}) {
   const normalizedQuery = String(searchId ?? "").trim();
   const queryParams = options?.queryParams && typeof options.queryParams === "object"
