@@ -52,7 +52,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
 
-  const { registerInteractionHandlers, closeFeedDetail } = useFeedInteraction();
+  const { closeFeedDetail } = useFeedInteraction();
   const limitedHistoryNews = useMemo(() => HISTORY_NEWS.slice(0, LIMITS.historyMaxNews), []);
   const limitedHistoryPeople = useMemo(
     () => HISTORY_PEOPLE.slice(0, LIMITS.historyMaxPeople),
@@ -288,15 +288,6 @@ export default function useHistorialController({ onNavigatePath } = {}) {
       onNavigatePath?.(targetPath);
     }
   }, [onNavigatePath]);
-
-  useEffect(() => {
-    return registerInteractionHandlers({
-      openNewsDetail: (news, options = {}) => {
-        if (!news?.id) return;
-        handleSelectNews(news, options);
-      },
-    });
-  }, [handleSelectNews, registerInteractionHandlers]);
 
   const historyFeedBehaviorContract = useMemo(
     () =>

@@ -1,6 +1,14 @@
 import { createContext, useCallback, useContext, useMemo, useRef } from "react";
 
 const noop = () => {};
+const LEGACY_REGISTRY_DETAIL_KEYS = ["openNewsDetail", "openOpinionDetail"];
+
+function normalizeLegacyInteractionHandlers(handlers = {}) {
+  return {
+    openNewsDetail: typeof handlers?.openNewsDetail === "function" ? handlers.openNewsDetail : null,
+    openOpinionDetail: typeof handlers?.openOpinionDetail === "function" ? handlers.openOpinionDetail : null,
+  };
+}
 
 function logFeedInteractionDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -52,17 +60,39 @@ export function FeedInteractionProvider({
 
   const registerInteractionHandlers = useCallback(
     (handlers = {}) => {
+      const normalizedHandlers = normalizeLegacyInteractionHandlers(handlers);
       if (process.env.NODE_ENV !== "production") {
         // Compatibility bridge only. New FeedItemList integrations must pass a
         // feedBehaviorContract so card/media/profile semantics stay local to the
         // rendered feed tree and cannot depend on mount order.
+        const detailKeys = LEGACY_REGISTRY_DETAIL_KEYS.filter(
+          (key) => typeof handlers?.[key] === "function"
+        );
+        const ignoredKeys = Object.keys(handlers ?? {}).filter(
+          (key) => !LEGACY_REGISTRY_DETAIL_KEYS.includes(key)
+        );
+
         // eslint-disable-next-line no-console
         console.warn(
-          "registerInteractionHandlers is legacy compatibility. Prefer feedBehaviorContract/adapters for feed semantics."
+          "registerInteractionHandlers is a legacy detail bridge. Prefer URL + FeedRouteService for external opens and feedBehaviorContract/adapters for feed semantics."
         );
+
+        if (detailKeys.length) {
+          // eslint-disable-next-line no-console
+          console.warn(
+            `registerInteractionHandlers registered legacy detail handlers (${detailKeys.join(", ")}). Keep this only for mounted-view compatibility.`
+          );
+        }
+
+        if (ignoredKeys.length) {
+          // eslint-disable-next-line no-console
+          console.warn(
+            `registerInteractionHandlers ignored unsupported semantic handlers (${ignoredKeys.join(", ")}). Media/profile/card behavior must live in FeedBehaviorContract.`
+          );
+        }
       }
       const token = Symbol("news-interaction-handler");
-      handlersRegistryRef.current.set(token, handlers);
+      handlersRegistryRef.current.set(token, normalizedHandlers);
 
       return () => {
         handlersRegistryRef.current.delete(token);

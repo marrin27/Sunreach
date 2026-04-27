@@ -3,11 +3,14 @@ import { NewsProfileProvider } from "../../../../shared/contexts/NewsProfileCont
 import { buildOpinionFeedItem, useOpinionCardConfig } from "../opinion.config";
 import FeedItemCard from "../../feedCard/FeedItemCard";
 
-export default function OpinionCard({ opinion, onOpenProfile, onSelect, ...props }) {
+export default function OpinionCard({ opinion, onOpenProfile, ...props }) {
   const contextOpenProfile = useOpinionProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const feedItem = buildOpinionFeedItem(opinion);
   const config = useOpinionCardConfig(opinion);
+  const cardProps = { ...props };
+  delete cardProps.onSelect;
+  delete cardProps.onOpenDiscussion;
 
   if (!opinion) {
     return null;
@@ -20,8 +23,7 @@ export default function OpinionCard({ opinion, onOpenProfile, onSelect, ...props
         feedItem={feedItem}
         config={config}
         onOpenProfile={resolvedOpenProfile}
-        onSelect={onSelect}
-        {...props}
+        {...cardProps}
       />
     </NewsProfileProvider>
   );

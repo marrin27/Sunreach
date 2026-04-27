@@ -11,4 +11,10 @@ describe("Historial feed navigation ownership", () => {
     expect(source).not.toMatch(/navigate\(buildOpinionPath\(/);
     expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
   });
+
+  it("does not register legacy interaction handlers", () => {
+    const source = fs.readFileSync(logicPath, "utf8");
+
+    expect(source).not.toMatch(/registerInteractionHandlers/);
+  });
 });

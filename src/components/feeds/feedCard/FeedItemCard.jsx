@@ -83,7 +83,6 @@ export default function FeedItemCard({
   item,
   feedItem,
   config,
-  onSelect,
   onOpenProfile,
   onReportToForum,
   canModerateForumContent = false,
@@ -100,7 +99,6 @@ export default function FeedItemCard({
       item={item}
       feedItem={feedItem}
       config={config}
-      onSelect={onSelect}
       onOpenProfile={onOpenProfile}
       onReportToForum={onReportToForum}
       canModerateForumContent={canModerateForumContent}
@@ -115,7 +113,6 @@ function BaseFeedItemCard({
   item,
   feedItem,
   config,
-  onSelect,
   onOpenProfile,
   onReportToForum,
   canModerateForumContent,
@@ -212,12 +209,9 @@ function BaseFeedItemCard({
   const defaultSelectHandler =
     itemType === ITEM_TYPE.opinion ? openOpinionDetail : openNewsDetail;
   const handlePrimarySelect =
-    typeof onSelect === "function"
-      ? onSelect
-      : typeof defaultSelectHandler === "function"
-        ? defaultSelectHandler
-        : config.resolveSelect?.(onSelect);
-  const isInteractive = typeof handlePrimarySelect === "function";
+    typeof defaultSelectHandler === "function" ? defaultSelectHandler : null;
+  const hasContractDetailHandler = typeof feedBehaviorContract?.onOpenDetail === "function";
+  const isInteractive = hasContractDetailHandler || typeof handlePrimarySelect === "function";
   const behaviorContract = useMemo(
     () =>
       createFeedBehaviorContract({
@@ -242,7 +236,6 @@ function BaseFeedItemCard({
             : null),
         onOpenProfile: feedBehaviorContract?.onOpenProfile ?? onOpenProfile ?? config.onOpenProfile ?? contextOpenProfile,
         legacy: {
-          onSelect,
           hasRegisteredDetailHandler: typeof defaultSelectHandler === "function",
           ...(feedBehaviorContract?.legacy ?? {}),
         },
@@ -256,7 +249,6 @@ function BaseFeedItemCard({
       isInteractive,
       itemType,
       onOpenProfile,
-      onSelect,
       openFeedDetail,
       openFeedMedia,
     ]

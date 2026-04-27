@@ -209,6 +209,9 @@ export default function useHomeInteractions({
   );
 
   useEffect(() => {
+    // Legacy bridge for external shell/context requests while Home is mounted.
+    // Feed card/media/profile semantics come from homeFeedBehaviorContract above;
+    // removing this requires routing all external detail opens through URL state.
     return registerInteractionHandlers?.({
       openNewsDetail: (news, options = {}) => {
         if (!news?.id) return;

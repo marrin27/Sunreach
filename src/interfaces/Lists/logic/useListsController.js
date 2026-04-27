@@ -171,6 +171,8 @@ export default function useListsController({ onNavigatePath } = {}) {
   );
 
   useEffect(() => {
+    // Legacy bridge for external opens while ListDetail is mounted. AddNewsToList
+    // and list feeds keep their embedded/routed semantics in explicit adapters.
     return registerInteractionHandlers({
       openNewsDetail: (news, options = {}) => {
         if (!news?.id) return;

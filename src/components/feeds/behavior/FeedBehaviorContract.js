@@ -4,8 +4,8 @@ export const FEED_BEHAVIOR_MODE = {
 };
 
 // FeedBehaviorContract is the only supported semantic surface for card, media,
-// profile and action clicks. Legacy props such as onSelect are accepted only by
-// FeedItemList compatibility code and must not be used in new integrations.
+// profile and action clicks. Legacy props such as onSelect are detected by
+// FeedItemList compatibility code, ignored, and must not be used in new integrations.
 function isFunction(value) {
   return typeof value === "function";
 }

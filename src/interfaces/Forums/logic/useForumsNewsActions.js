@@ -60,6 +60,8 @@ export default function useForumsNewsActions({
     [forumOpinionFeedBehaviorContract]
   );
 
+  // Legacy bridge for external opinion opens while Forums is mounted. Forum
+  // feed rows use forumOpinionFeedBehaviorContract for their own semantics.
   useEffect(
     () =>
       registerInteractionHandlers({
@@ -88,6 +90,8 @@ export default function useForumsNewsActions({
     rememberForosState({ selectedNewsId: null });
   }, [closeFeedDetail, closeNewsDetail, rememberForosState]);
 
+  // Legacy bridge for external news opens into Forums/Home forum feeds. The
+  // actual card/media/profile behavior is declared in ForumFeedAdapter below.
   useEffect(() =>
     registerInteractionHandlers({
       openNewsDetail: (news, options = {}) => {

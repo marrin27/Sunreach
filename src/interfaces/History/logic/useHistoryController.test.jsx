@@ -1,13 +1,28 @@
-import { renderHook, act } from "@testing-library/react";
+import { useEffect } from "react";
+import { act, renderHook } from "@testing-library/react";
 import { AppShellProvider } from "../../../shared/contexts/AppShellContext";
-import { FeedInteractionProvider } from "../../../shared/contexts/FeedInteractionContext";
+import { FeedInteractionProvider, useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { ViewStateScopeProvider } from "../../../shared/contexts/ViewStateScopeContext";
 import { HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
 import FeedRouteService from "../../../app/next/routing/feedRouteService";
 import { buildHistorialTabPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
 import useHistorialController from "./useHistoryController";
 
-function buildWrapper({ openFeedDetail = null, viewStateScope = { routeKey: "history" } } = {}) {
+function InteractionBridge({ onReady }) {
+  const interaction = useFeedInteraction();
+
+  useEffect(() => {
+    onReady(interaction);
+  }, [interaction, onReady]);
+
+  return null;
+}
+
+function buildWrapper({
+  openFeedDetail = null,
+  viewStateScope = { routeKey: "history" },
+  onInteractionReady = null,
+} = {}) {
   const appShellValue = {
     onNavigateSection: jest.fn(),
     onLogout: jest.fn(),
@@ -21,6 +36,7 @@ function buildWrapper({ openFeedDetail = null, viewStateScope = { routeKey: "his
       <AppShellProvider value={appShellValue}>
         <ViewStateScopeProvider value={viewStateScope}>
           <FeedInteractionProvider openFeedDetail={openFeedDetail}>
+            {onInteractionReady ? <InteractionBridge onReady={onInteractionReady} /> : null}
             {children}
           </FeedInteractionProvider>
         </ViewStateScopeProvider>
@@ -71,7 +87,7 @@ describe("useHistorialController", () => {
     expect(onNavigatePath).toHaveBeenLastCalledWith(buildHistorialTabPath("news"));
   });
 
-  it("hidrata detalle local desde initialSelectedNewsId válido sin depender de openFeedDetail global", () => {
+  it("hidrata detalle local desde initialSelectedNewsId valido sin depender de openFeedDetail global", () => {
     const validWrapper = buildWrapper({
       viewStateScope: {
         routeKey: "/history/tabs/news?newsId=historial-news-1",
@@ -81,6 +97,31 @@ describe("useHistorialController", () => {
     });
     const { result: validResult } = renderHook(() => useHistorialController(), { wrapper: validWrapper });
     expect(validResult.current.selectedNews?.id).toBe("historial-news-1");
+  });
 
+  it("apertura externa usa openFeedDetail routed porque History ya no registra handlers legacy", () => {
+    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    let interactionApi = null;
+    const wrapper = buildWrapper({
+      openFeedDetail,
+      onInteractionReady: (api) => {
+        interactionApi = api;
+      },
+    });
+    const { result } = renderHook(() => useHistorialController({ onNavigatePath: jest.fn() }), { wrapper });
+
+    act(() => {
+      interactionApi.openNewsDetail(HISTORY_NEWS[0], {
+        mediaId: "history-media-1",
+        mediaType: "photo",
+      });
+    });
+
+    expect(openFeedDetail).toHaveBeenCalledWith({
+      entityType: "news",
+      entity: HISTORY_NEWS[0],
+      options: { mediaId: "history-media-1", mediaType: "photo" },
+    });
+    expect(result.current.selectedNews).toBeNull();
   });
 });

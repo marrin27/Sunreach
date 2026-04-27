@@ -34,7 +34,7 @@ function warnLegacyFeedProps(legacyProps) {
   // eslint-disable-next-line no-console
   console.warn(
     `FeedItemList received legacy semantic props (${keys.join(", ")}). ` +
-      "Use feedBehaviorContract/adapters instead; legacy props are ignored when a contract is present."
+      "Use feedBehaviorContract/adapters instead; legacy semantic props are ignored."
   );
 }
 
@@ -93,7 +93,6 @@ export function FeedItemList({
     onReportToForum,
     canModerateForumContent,
     feedBehaviorContract,
-    ...(!feedBehaviorContract ? legacySemanticProps : {}),
   };
 
   return (

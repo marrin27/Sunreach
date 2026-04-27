@@ -217,6 +217,8 @@ export default function useTrendDetailController({
   );
 
   useEffect(() => {
+    // Legacy bridge for external detail requests into an active trend route.
+    // Trend feed interactions are declared by trendFeedBehaviorContract.
     return registerInteractionHandlers({
       openNewsDetail: (news, options = {}) => {
         if (!news?.id) return;

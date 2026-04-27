@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { render, act } from "@testing-library/react";
+import { act, render } from "@testing-library/react";
 
 import { FeedInteractionProvider, useFeedInteraction } from "../FeedInteractionContext";
 
@@ -15,6 +15,20 @@ function MockView({ label, onNewsDetail }) {
   return <div data-testid={`view-${label}`}>{label}</div>;
 }
 
+function MockUnsupportedHandlersView({ onNewsDetail, onMedia, onProfile }) {
+  const { registerInteractionHandlers } = useFeedInteraction();
+
+  useEffect(() => {
+    return registerInteractionHandlers({
+      openNewsDetail: onNewsDetail,
+      openFeedMedia: onMedia,
+      openProfile: onProfile,
+    });
+  }, [onMedia, onNewsDetail, onProfile, registerInteractionHandlers]);
+
+  return <div data-testid="view-unsupported">unsupported</div>;
+}
+
 function InteractionBridge({ onReady }) {
   const interaction = useFeedInteraction();
 
@@ -26,7 +40,15 @@ function InteractionBridge({ onReady }) {
 }
 
 describe("NewsInteractionContext registerInteractionHandlers", () => {
-  it("mantiene activo solo el último handler registrado durante navegación", () => {
+  beforeEach(() => {
+    jest.spyOn(console, "warn").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it("mantiene activo solo el ultimo handler registrado durante navegacion", () => {
     const handlerA = jest.fn();
     const handlerB = jest.fn();
     let interactionApi = null;
@@ -58,7 +80,7 @@ describe("NewsInteractionContext registerInteractionHandlers", () => {
     expect(handlerA).not.toHaveBeenCalled();
   });
 
-  it("regresión: mount A -> mount B -> unmount B -> click no deja handler residual de B", () => {
+  it("regresion: mount A -> mount B -> unmount B -> click no deja handler residual de B", () => {
     const handlerA = jest.fn();
     const handlerB = jest.fn();
     let interactionApi = null;
@@ -130,7 +152,7 @@ describe("NewsInteractionContext registerInteractionHandlers", () => {
     expect(handlerA).not.toHaveBeenCalled();
   });
 
-  it("no ejecuta navegación global cuando existe handler local activo", () => {
+  it("no ejecuta navegacion global cuando existe handler local activo", () => {
     const openFeedDetail = jest.fn();
     const localHandler = jest.fn();
     let interactionApi = null;
@@ -150,5 +172,49 @@ describe("NewsInteractionContext registerInteractionHandlers", () => {
 
     expect(localHandler).toHaveBeenCalledTimes(1);
     expect(openFeedDetail).not.toHaveBeenCalled();
+  });
+
+  it("ignora handlers no soportados para que media/profile no dependan del registry", () => {
+    const openFeedMedia = jest.fn();
+    const registeredDetail = jest.fn();
+    const registeredMedia = jest.fn();
+    const registeredProfile = jest.fn();
+    let interactionApi = null;
+
+    render(
+      <FeedInteractionProvider openFeedMedia={openFeedMedia}>
+        <InteractionBridge onReady={(api) => {
+          interactionApi = api;
+        }} />
+        <MockUnsupportedHandlersView
+          onNewsDetail={registeredDetail}
+          onMedia={registeredMedia}
+          onProfile={registeredProfile}
+        />
+      </FeedInteractionProvider>
+    );
+
+    act(() => {
+      interactionApi.openFeedMedia({ entityType: "news", entity: { id: "news-media" } });
+    });
+
+    expect(openFeedMedia).toHaveBeenCalledWith({
+      entityType: "news",
+      entity: { id: "news-media" },
+    });
+    expect(registeredMedia).not.toHaveBeenCalled();
+    expect(registeredProfile).not.toHaveBeenCalled();
+    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("ignored unsupported semantic handlers"));
+  });
+
+  it("marca handlers de detalle registrados como puente legacy", () => {
+    render(
+      <FeedInteractionProvider>
+        <MockView label="A" onNewsDetail={jest.fn()} />
+      </FeedInteractionProvider>
+    );
+
+    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("legacy detail bridge"));
+    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("registered legacy detail handlers"));
   });
 });
