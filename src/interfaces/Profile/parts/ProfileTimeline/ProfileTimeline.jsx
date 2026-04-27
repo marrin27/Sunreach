@@ -17,6 +17,7 @@ export default function ProfileTimeline({
   onRememberState,
   profile,
   onEditNews,
+  onOpenProfile,
   onDetailVisibilityChange,
 }) {
   const { t } = useI18n();
@@ -29,9 +30,8 @@ export default function ProfileTimeline({
     profileLists,
     isOwnProfile,
     savedListIds,
-    handleSelectNews,
-    handleSelectOpinion,
-    handleOpenDiscussionShortcut,
+    profileNewsFeedBehaviorContract,
+    profileOpinionFeedBehaviorContract,
     handleCloseNewsDetail,
     handleCloseOpinionDetail,
     handleTabChange,
@@ -196,8 +196,10 @@ export default function ProfileTimeline({
               <FeedItemList
                 type={FEED_ITEM_TYPE.news}
                 items={timelineEntries}
-                onSelect={handleSelectNews}
-                onOpenDiscussion={handleOpenDiscussionShortcut}
+                feedBehaviorContract={{
+                  ...profileNewsFeedBehaviorContract,
+                  onOpenProfile,
+                }}
                 onEditNews={onEditNews}
               />
             ) : (
@@ -215,7 +217,10 @@ export default function ProfileTimeline({
               <FeedItemList
                 type={FEED_ITEM_TYPE.opinion}
                 items={profileOpinions}
-                onSelect={handleSelectOpinion}
+                feedBehaviorContract={{
+                  ...profileOpinionFeedBehaviorContract,
+                  onOpenProfile,
+                }}
                 onEditNews={onEditNews}
               />
             ) : (

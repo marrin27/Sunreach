@@ -1,10 +1,4 @@
-function resolveMediaOptions(media = {}, options = {}) {
-  return {
-    ...options,
-    mediaId: options.mediaId ?? media?.id ?? null,
-    mediaType: options.mediaType ?? (media?.type === "video" ? "video" : "photo"),
-  };
-}
+import { resolveFeedMediaOptions } from "../../../components/feeds/behavior/feedBehaviorAdapterUtils";
 
 export function createHistoryFeedBehaviorContract({
   entityType = "news",
@@ -15,6 +9,6 @@ export function createHistoryFeedBehaviorContract({
     entityType,
     onOpenDetail: (entity, options = {}) => openDetail?.(entity, options),
     onOpenMedia: (entity, media, options = {}) =>
-      openDetail?.(entity, resolveMediaOptions(media, options)),
+      openDetail?.(entity, resolveFeedMediaOptions(media, options)),
   };
 }

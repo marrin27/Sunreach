@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useFeedback } from "../../../shared/contexts/FeedbackContext";
@@ -17,6 +17,9 @@ import useListsDerivedData from "./useListsDerivedData";
 import useListsDetailActions from "./useListsDetailActions";
 import useListsNavigation from "./useListsNavigation";
 import { buildListPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
+import { createAddNewsToListFeedBehaviorContract } from "./AddNewsToListFeedAdapter";
+import { createListDetailFeedBehaviorContract } from "./ListDetailFeedAdapter";
+import { createListsFeedBehaviorContract } from "./ListsFeedAdapter";
 
 export default function useListsController({ onNavigatePath } = {}) {
   const { activeSection, onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
@@ -137,33 +140,48 @@ export default function useListsController({ onNavigatePath } = {}) {
     [detailActions, didRememberRef, onRequestAddNews]
   );
 
+  const activeListOriginPath = useMemo(
+    () =>
+      derivedData.activeList
+        ? buildListPath(derivedData.activeList.routeId ?? derivedData.activeList.id)
+        : buildListPath(activeListId),
+    [activeListId, derivedData.activeList]
+  );
+
+  const listDetailFeedBehaviorContract = useMemo(
+    () =>
+      createListDetailFeedBehaviorContract({
+        openFeedDetail,
+        originPath: activeListOriginPath,
+        onFallbackDetail: detailActions.handleSelectNews,
+        afterOpen: (news, options = {}) => {
+          detailActions.handleSelectNews(news, options);
+        },
+      }),
+    [activeListOriginPath, detailActions, openFeedDetail]
+  );
+
+  const listsFeedBehaviorContract = useMemo(
+    () =>
+      createListsFeedBehaviorContract({
+        onOpenList: (list) => handleOpenList(list?.routeId ?? list?.id),
+        onOpenProfile: navigation.handleOpenProfile,
+      }),
+    [handleOpenList, navigation.handleOpenProfile]
+  );
+
   useEffect(() => {
     return registerInteractionHandlers({
       openNewsDetail: (news, options = {}) => {
         if (!news?.id) return;
-        openFeedDetail?.({ entityType: "news", entity: news, options });
-        detailActions.handleSelectNews(news, options);
+        listDetailFeedBehaviorContract.onOpenDetail(news, options);
       },
     });
-  }, [detailActions, openFeedDetail, registerInteractionHandlers]);
+  }, [listDetailFeedBehaviorContract, registerInteractionHandlers]);
 
   const listDetailContextValue = {
     onBack: detailActions.handleBackToOverview,
-    onSelectNews: (news, options = {}) => {
-      if (!news?.id) return;
-      openFeedDetail?.({ entityType: "news", entity: news, options });
-      detailActions.handleSelectNews(news, options);
-    },
-    onOpenDiscussion: (news) => {
-      if (!news) return;
-      openFeedDetail?.({
-        entityType: "news",
-        entity: news,
-        options: { conversationMode: "discursion" },
-      });
-      detailActions.openDiscussion(news.id);
-      rememberSnapshot({ selectedNewsId: news.id });
-    },
+    feedBehaviorContract: listDetailFeedBehaviorContract,
     onEditNews: handleEditNews,
     onOpenProfile: navigation.handleOpenProfile,
     onOpenMenu: toggleListMenu,
@@ -183,6 +201,21 @@ export default function useListsController({ onNavigatePath } = {}) {
     openMenuListId,
   };
 
+  const addNewsToListFeedBehaviorContract = useMemo(
+    () =>
+      createAddNewsToListFeedBehaviorContract({
+        openFeedDetail,
+        originPath: buildListPath(detailActions.addNewsState.addingNewsForList?.routeId ?? detailActions.addNewsState.addingNewsForList?.id),
+        onPreviewNews: (news, options = {}) => {
+          detailActions.setLocalSelectedAddNewsNews(news);
+          detailActions.setLocalAddNewsConversationMode(
+            options.conversationMode === "discursion" ? "discursion" : "comentarios"
+          );
+        },
+      }),
+    [detailActions, openFeedDetail]
+  );
+
   const handleCloseSelectedNewsDetail = useCallback(() => {
     closeFeedDetail?.();
     detailActions.closeDetail();
@@ -195,16 +228,7 @@ export default function useListsController({ onNavigatePath } = {}) {
       detailActions.setLocalSelectedAddNewsNews(null);
       rememberSnapshot({ addingNewsForList: null });
     },
-    onSelectNews: (news) => {
-      if (!news) return;
-      detailActions.setLocalSelectedAddNewsNews(news);
-      detailActions.setLocalAddNewsConversationMode("comentarios");
-    },
-    onOpenDiscussion: (news) => {
-      if (!news) return;
-      detailActions.setLocalSelectedAddNewsNews(news);
-      detailActions.setLocalAddNewsConversationMode("discursion");
-    },
+    feedBehaviorContract: addNewsToListFeedBehaviorContract,
     onEditNews: handleEditNews,
     onOpenProfile: navigation.handleOpenProfile,
   };
@@ -237,6 +261,7 @@ export default function useListsController({ onNavigatePath } = {}) {
     setSelectedNewsId,
     detailConversationMode,
     rememberSnapshot,
+    listsFeedBehaviorContract,
     listDetailContextValue,
     addNewsToListContextValue,
     handleCloseSelectedNewsDetail,

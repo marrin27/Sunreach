@@ -18,8 +18,7 @@ export default function ListDetail({ list }) {
   const { t } = useI18n();
   const {
     onBack,
-    onSelectNews,
-    onOpenDiscussion,
+    feedBehaviorContract,
     onEditNews,
     onOpenMenu,
     onEditList,
@@ -116,8 +115,7 @@ export default function ListDetail({ list }) {
         news={sortedNews}
         sortMode={sortMode}
         onSortChange={setSortMode}
-        onSelectNews={onSelectNews}
-        onOpenDiscussion={onOpenDiscussion}
+        feedBehaviorContract={feedBehaviorContract}
         onEditNews={onEditNews}
       />
     </section>

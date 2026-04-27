@@ -1,12 +1,5 @@
 import openFeedDetailIfAvailable from "../../../app/next/navigation/openFeedDetailIfAvailable";
-
-function resolveMediaOptions(media = {}, options = {}) {
-  return {
-    ...options,
-    mediaId: options.mediaId ?? media?.id ?? null,
-    mediaType: options.mediaType ?? (media?.type === "video" ? "video" : "photo"),
-  };
-}
+import { resolveFeedMediaOptions } from "../../../components/feeds/behavior/feedBehaviorAdapterUtils";
 
 export function createForumFeedBehaviorContract({
   entityType,
@@ -41,6 +34,6 @@ export function createForumFeedBehaviorContract({
     scopeResolver: resolveRouteContext,
     onOpenDetail: openDetail,
     onOpenMedia: (entity, media, options = {}) =>
-      openDetail(entity, resolveMediaOptions(media, options)),
+      openDetail(entity, resolveFeedMediaOptions(media, options)),
   };
 }

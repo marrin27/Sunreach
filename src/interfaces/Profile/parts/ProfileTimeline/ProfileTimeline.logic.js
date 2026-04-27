@@ -9,6 +9,8 @@ import { LISTS_OVERVIEW } from "../../../../features/lists/repositories/listRepo
 import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
 import { getOpinionsByProfileHandle } from "../../../../shared/repositories/opinion/selectors";
 import { getListDisplayName } from "../../../../shared/utils/listLocalization";
+import { createProfileFeedBehaviorContract } from "../../logic/ProfileFeedAdapter";
+import { buildProfileTabPath } from "../../../../app/next/routing/helpers/viewRouteHelpers";
 
 export default function useProfileTimelineLogic({
   profile,
@@ -22,7 +24,6 @@ export default function useProfileTimelineLogic({
     setSelectedId: setSelectedNewsId,
     detailConversationMode,
     openDetail,
-    openDiscussion,
     closeDetail,
   } = useDetailSelection();
   const {
@@ -86,6 +87,7 @@ export default function useProfileTimelineLogic({
 
       return {
         handle: String(handleValue).replace(/^@+/, ""),
+        scopeType: "handle",
       };
     },
     [profile?.handle]
@@ -113,64 +115,30 @@ export default function useProfileTimelineLogic({
     onDetailVisibilityChange?.(isDetailOpen);
   }, [isDetailOpen, onDetailVisibilityChange]);
 
-  const handleSelectNews = useCallback(
-    (news, options = {}) => {
-      if (!news?.id) {
-        return;
-      }
-
-      onRememberState?.({ selectedNewsId: news.id, selectedOpinionId: null });
-      openFeedDetail?.({
+  const profileNewsFeedBehaviorContract = useMemo(
+    () =>
+      createProfileFeedBehaviorContract({
         entityType: "news",
-        entity: news,
-        options: {
-          ...options,
-          routeContext: buildProfileRouteContext(news),
-        },
-      });
-      openDetail(news.id);
-    },
-    [buildProfileRouteContext, onRememberState, openDetail, openFeedDetail]
+        openFeedDetail,
+        resolveRouteContext: buildProfileRouteContext,
+        originPath: buildProfileTabPath(profile?.handle, activeTab),
+        onFallbackDetail: (news, options = {}) => openDetail(news.id, options),
+        afterOpen: (news) => onRememberState?.({ selectedNewsId: news.id, selectedOpinionId: null }),
+      }),
+    [activeTab, buildProfileRouteContext, onRememberState, openDetail, openFeedDetail, profile?.handle]
   );
 
-  const handleOpenDiscussionShortcut = useCallback(
-    (news) => {
-      if (!news?.id) {
-        return;
-      }
-
-      onRememberState?.({ selectedNewsId: news.id, selectedOpinionId: null });
-      openFeedDetail?.({
-        entityType: "news",
-        entity: news,
-        options: {
-          conversationMode: "discursion",
-          routeContext: buildProfileRouteContext(news),
-        },
-      });
-      openDiscussion(news.id);
-    },
-    [buildProfileRouteContext, onRememberState, openDiscussion, openFeedDetail]
-  );
-
-  const handleSelectOpinion = useCallback(
-    (opinion, options = {}) => {
-      if (!opinion?.id) {
-        return;
-      }
-
-      onRememberState?.({ selectedOpinionId: opinion.id, selectedNewsId: null });
-      openFeedDetail?.({
+  const profileOpinionFeedBehaviorContract = useMemo(
+    () =>
+      createProfileFeedBehaviorContract({
         entityType: "opinion",
-        entity: opinion,
-        options: {
-          ...options,
-          routeContext: buildProfileRouteContext(opinion),
-        },
-      });
-      openOpinionDetail(opinion.id);
-    },
-    [buildProfileRouteContext, onRememberState, openFeedDetail, openOpinionDetail]
+        openFeedDetail,
+        resolveRouteContext: buildProfileRouteContext,
+        originPath: buildProfileTabPath(profile?.handle, activeTab),
+        onFallbackDetail: (opinion, options = {}) => openOpinionDetail(opinion.id, options),
+        afterOpen: (opinion) => onRememberState?.({ selectedOpinionId: opinion.id, selectedNewsId: null }),
+      }),
+    [activeTab, buildProfileRouteContext, onRememberState, openFeedDetail, openOpinionDetail, profile?.handle]
   );
 
   const handleCloseNewsDetail = useCallback(() => {
@@ -248,9 +216,8 @@ export default function useProfileTimelineLogic({
     profileLists,
     isOwnProfile,
     savedListIds,
-    handleSelectNews,
-    handleSelectOpinion,
-    handleOpenDiscussionShortcut,
+    profileNewsFeedBehaviorContract,
+    profileOpinionFeedBehaviorContract,
     handleCloseNewsDetail,
     handleCloseOpinionDetail,
     handleTabChange,
