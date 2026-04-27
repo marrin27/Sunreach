@@ -52,6 +52,15 @@ export function FeedInteractionProvider({
 
   const registerInteractionHandlers = useCallback(
     (handlers = {}) => {
+      if (process.env.NODE_ENV !== "production") {
+        // Compatibility bridge only. New FeedItemList integrations must pass a
+        // feedBehaviorContract so card/media/profile semantics stay local to the
+        // rendered feed tree and cannot depend on mount order.
+        // eslint-disable-next-line no-console
+        console.warn(
+          "registerInteractionHandlers is legacy compatibility. Prefer feedBehaviorContract/adapters for feed semantics."
+        );
+      }
       const token = Symbol("news-interaction-handler");
       handlersRegistryRef.current.set(token, handlers);
 

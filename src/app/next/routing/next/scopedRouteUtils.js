@@ -2,6 +2,7 @@ import { getForoByRouteId } from "../../../../features/forums/repositories/forum
 import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
 import { hasProfileHandle } from "../../../../shared/repositories/profile/selectors";
 import { buildFeedEntityPath } from "../helpers/feedRouteHelpers";
+import FeedRouteService from "../feedRouteService";
 import { normalizeForumScope, parseScopeSegment } from "../helpers/scopeContext";
 import {
   normalizeReservedScopeSegment,
@@ -110,7 +111,8 @@ export function buildScopedDetailBackPath(scopeContext, entityType, entityId) {
     return scopedEntityPath;
   }
 
-  return entityType === "opinion"
-    ? `/opinion/${encodeURIComponent(entityId)}`
-    : `/news/${encodeURIComponent(entityId)}`;
+  return FeedRouteService.buildDetailPath({
+    entityType,
+    entityId,
+  });
 }

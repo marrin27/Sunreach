@@ -7,6 +7,7 @@ import {
 import { resolveServerRouteProps } from "@/app/next/routing/next/resolveServerRouteProps";
 import { resolveNonMediaReturnTo } from "@/app/next/routing/next/feedNavigationPaths";
 import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
+import FeedRouteService from "@/app/next/routing/feedRouteService";
 
 export default async function OpinionMediaPhotoPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
@@ -31,7 +32,10 @@ export default async function OpinionMediaPhotoPage({ params, searchParams }) {
     notFound();
   }
 
-  const fallbackPath = `/opinion/${encodeURIComponent(opinionId)}`;
+  const fallbackPath = FeedRouteService.buildDetailPath({
+    entityType: "opinion",
+    entityId: opinionId,
+  });
   const returnPath = resolveMediaReturnPath({
     nonMediaReturnTo: resolveNonMediaReturnTo(resolvedSearchParams),
     fallbackPath,

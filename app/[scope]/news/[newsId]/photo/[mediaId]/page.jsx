@@ -9,6 +9,7 @@ import {
   resolveScopeContext,
 } from "@/app/next/routing/next/scopedRouteUtils";
 import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
+import FeedRouteService from "@/app/next/routing/feedRouteService";
 
 export default async function ScopedNewsMediaPhotoPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
@@ -37,7 +38,12 @@ export default async function ScopedNewsMediaPhotoPage({ params, searchParams })
   const scopedDetailPath = buildScopedEntityDetailPath(scopeContext, "news", newsId);
   const returnPath = resolveMediaReturnPath({
     nonMediaReturnTo: resolveNonMediaReturnTo(resolvedSearchParams),
-    fallbackPath: scopedDetailPath ?? `/news/${encodeURIComponent(newsId)}`,
+    fallbackPath:
+      scopedDetailPath ??
+      FeedRouteService.buildDetailPath({
+        entityType: "news",
+        entityId: newsId,
+      }),
     entityType: "news",
     entityId: newsId,
     routeContext: scopeContext,
