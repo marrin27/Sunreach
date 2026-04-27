@@ -37,7 +37,7 @@ export default function useListsController({ onNavigatePath } = {}) {
 
   const { lists, createList, updateList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
 
   const [activeListId, setActiveListId] = useState(resolvedInitialActiveListId);
   const {
@@ -170,16 +170,10 @@ export default function useListsController({ onNavigatePath } = {}) {
     [handleOpenList, navigation.handleOpenProfile]
   );
 
-  useEffect(() => {
-    // Legacy bridge for external opens while ListDetail is mounted. AddNewsToList
-    // and list feeds keep their embedded/routed semantics in explicit adapters.
-    return registerInteractionHandlers({
-      openNewsDetail: (news, options = {}) => {
-        if (!news?.id) return;
-        listDetailFeedBehaviorContract.onOpenDetail(news, options);
-      },
-    });
-  }, [listDetailFeedBehaviorContract, registerInteractionHandlers]);
+  // Note: registerInteractionHandlers removed - ListDetailFeedAdapter already
+  // handles card-click via feedBehaviorContract.onOpenDetail, and external opens
+  // fall through to openFeedDetail routed in the provider. AddNewsToList keeps
+  // embedded preview via its own adapter (AddNewsToListFeedAdapter).
 
   const listDetailContextValue = {
     onBack: detailActions.handleBackToOverview,

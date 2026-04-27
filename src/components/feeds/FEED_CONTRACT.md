@@ -66,3 +66,38 @@ Reglas:
 - TrendDetail tambien funciona sin registry: sus clicks internos usan
   `TrendDetailFeedAdapter`, conservan `originPath` de la tendencia, y las
   aperturas externas caen en `openFeedDetail` routed del provider.
+
+## Estado de migracion del registry
+
+| Vista | Registry | Clasificacion | Justificacion |
+|-------|----------|---------------|---------------|
+| History | ❌ Eliminado | A | Clicks internos via HistoryFeedAdapter; apertura externa via openFeedDetail routed |
+| TrendDetail | ❌ Eliminado | A | Clicks internos via TrendDetailFeedAdapter; apertura externa via openFeedDetail routed |
+| Home | ❌ Eliminado | A | Clicks internos via HomeFeedAdapter; apertura externa via openFeedDetail routed |
+| Lists | ❌ Eliminado (openNewsDetail) | A | ListDetailFeedAdapter maneja card-click; AddNewsToList mantiene embedded via su propio adapter |
+| Forums | ⚠️ Parcial (openOpinionDetail eliminado) | B | openOpinionDetail eliminado; openNewsDetail mantiene por flujo Forums/Home con routeContext |
+| Profile | ❌ Eliminado | A | Clicks internos via ProfileFeedAdapter; apertura externa via openFeedDetail routed |
+| SearchResults | ❌ Eliminado | A | Clicks internos via SearchResultsFeedAdapter; apertura externa via openFeedDetail routed |
+| AddNewsToList | ⚠️ Embedded | D | Preview local necesario; no forzar URL-only |
+
+### Clasificacion
+
+- **A**: Se puede eliminar registerInteractionHandlers ahora
+- **B**: Se puede migrar parcialmente
+- **C**: No se puede eliminar todavía (panel local/fallback/restauración)
+- **D**: No se puede eliminar (flujo embedded real)
+
+### Condiciones para eliminacion
+
+Para que una vista pueda eliminar su registry:
+1. Clicks internos usan adapter (feedBehaviorContract)
+2. card-click usa FeedBehaviorContract.onOpenDetail
+3. media-click usa OPEN_MEDIA
+4. profile-click usa OPEN_PROFILE
+5. Apertura externa puede caer en openFeedDetail routed del provider
+6. FeedRouteService construye la ruta
+7. returnTo se conserva
+8. originPath se conserva
+9. scope se conserva si aplica
+10. La vista hidrata desde URL
+11. Tests cubren el flujo

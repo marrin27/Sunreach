@@ -60,18 +60,9 @@ export default function useForumsNewsActions({
     [forumOpinionFeedBehaviorContract]
   );
 
-  // Legacy bridge for external opinion opens while Forums is mounted. Forum
-  // feed rows use forumOpinionFeedBehaviorContract for their own semantics.
-  useEffect(
-    () =>
-      registerInteractionHandlers({
-        openOpinionDetail: (opinion, options = {}) => {
-          if (!opinion?.id) return;
-          handleSelectOpinion(opinion, options);
-        },
-      }),
-    [handleSelectOpinion, registerInteractionHandlers]
-  );
+  // Note: openOpinionDetail handler removed - forumOpinionFeedBehaviorContract
+  // already handles card-click via onOpenDetail, and external opinion opens fall
+  // through to openFeedDetail routed in the provider.
 
   const handleSelectHomeFeedNews = useCallback(
     (news) => {
