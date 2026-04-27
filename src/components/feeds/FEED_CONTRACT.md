@@ -63,3 +63,6 @@ Reglas:
 - History es el primer piloto sin `registerInteractionHandlers`: sus clicks
   internos siguen usando `HistoryFeedAdapter`, y las aperturas externas caen en
   `openFeedDetail` routed del provider.
+- TrendDetail tambien funciona sin registry: sus clicks internos usan
+  `TrendDetailFeedAdapter`, conservan `originPath` de la tendencia, y las
+  aperturas externas caen en `openFeedDetail` routed del provider.

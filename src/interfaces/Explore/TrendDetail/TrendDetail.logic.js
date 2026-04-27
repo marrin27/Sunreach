@@ -1,5 +1,4 @@
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -61,7 +60,7 @@ export default function useTrendDetailController({
     openDetail,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedNewsId });
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
@@ -210,22 +209,6 @@ export default function useTrendDetailController({
       }),
     [openDetail, openFeedDetail, rememberTrendState, trendId]
   );
-
-  const handleSelectNews = useCallback(
-    (news, options = {}) => trendFeedBehaviorContract.onOpenDetail(news, options),
-    [trendFeedBehaviorContract]
-  );
-
-  useEffect(() => {
-    // Legacy bridge for external detail requests into an active trend route.
-    // Trend feed interactions are declared by trendFeedBehaviorContract.
-    return registerInteractionHandlers({
-      openNewsDetail: (news, options = {}) => {
-        if (!news?.id) return;
-        handleSelectNews(news, options);
-      },
-    });
-  }, [handleSelectNews, registerInteractionHandlers]);
 
   const handleEditNews = (news) => {
     if (!news) {

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { render, renderHook, act } from "@testing-library/react";
+import { act, render, renderHook } from "@testing-library/react";
 
 import { FeedInteractionProvider, useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
 import useHomeInteractions from "../useHomeInteractions";
@@ -49,12 +49,12 @@ describe("useHomeInteractions", () => {
     jest.restoreAllMocks();
   });
 
-  it("integración: Home registra openNewsDetail local y prioriza su detail panel", () => {
-    const globalOpenNewsDetail = jest.fn();
+  it("integracion: apertura externa cae en openFeedDetail routed sin registro local", () => {
+    const openFeedDetail = jest.fn(() => ({ opened: true }));
     let interactionApi = null;
 
     render(
-      <FeedInteractionProvider openNewsDetail={globalOpenNewsDetail}>
+      <FeedInteractionProvider openFeedDetail={openFeedDetail}>
         <InteractionBridge
           onReady={(api) => {
             interactionApi = api;
@@ -68,7 +68,11 @@ describe("useHomeInteractions", () => {
       interactionApi.openNewsDetail({ id: "news-1" }, { mediaId: "news-1-media-main" });
     });
 
-    expect(globalOpenNewsDetail).not.toHaveBeenCalled();
+    expect(openFeedDetail).toHaveBeenCalledWith({
+      entityType: "news",
+      entity: { id: "news-1" },
+      options: { mediaId: "news-1-media-main" },
+    });
   });
 
   it("no pisa el detail abierto cuando cambia initialSelectedNewsId sin cambiar entidad de ruta", () => {
@@ -130,7 +134,7 @@ describe("useHomeInteractions", () => {
     expect(scrollContainerRef.current.scrollTop).toBe(320);
   });
 
-  it("no usa navegación directa a rutas feed en el logic local", () => {
+  it("no usa navegacion directa a rutas feed en el logic local", () => {
     const fs = require("fs");
     const path = require("path");
     const source = fs.readFileSync(path.resolve(__dirname, "../useHomeInteractions.js"), "utf8");
@@ -138,4 +142,11 @@ describe("useHomeInteractions", () => {
     expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
   });
 
+  it("no registra handlers legacy de interaccion", () => {
+    const fs = require("fs");
+    const path = require("path");
+    const source = fs.readFileSync(path.resolve(__dirname, "../useHomeInteractions.js"), "utf8");
+
+    expect(source).not.toMatch(/registerInteractionHandlers/);
+  });
 });

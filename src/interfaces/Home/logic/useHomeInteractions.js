@@ -10,7 +10,6 @@ import {
 } from "../../../app/next/hooks/feedRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
 import { parseDetailRoute } from "../../../app/next/routing/helpers/feedRouteHelpers";
-import openFeedDetailIfAvailable from "../../../app/next/navigation/openFeedDetailIfAvailable";
 import { createHomeFeedBehaviorContract } from "./HomeFeedAdapter";
 
 export default function useHomeInteractions({
@@ -23,7 +22,7 @@ export default function useHomeInteractions({
   updateNewsInCollection,
 }) {
   const location = useClientLocation();
-  const { closeFeedDetail, openFeedDetail, registerInteractionHandlers } = useFeedInteraction();
+  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
 
   const previousRouteEntityRef = useRef(null);
   const previousRoutePathRef = useRef(null);
@@ -208,46 +207,6 @@ export default function useHomeInteractions({
     ]
   );
 
-  useEffect(() => {
-    // Legacy bridge for external shell/context requests while Home is mounted.
-    // Feed card/media/profile semantics come from homeFeedBehaviorContract above;
-    // removing this requires routing all external detail opens through URL state.
-    return registerInteractionHandlers?.({
-      openNewsDetail: (news, options = {}) => {
-        if (!news?.id) return;
-        homeFeedBehaviorContract.onOpenDetail(news, options);
-      },
-      openOpinionDetail: (opinion, options = {}) => {
-        if (!opinion?.id) return;
-        rememberHomeState();
-        detailReturnSnapshotRef.current = {
-          originPath: `${location.pathname}${location.search ?? ""}`,
-          originEntityId: getFeedRouteEntityId(`${location.pathname}${location.search ?? ""}`),
-          newsId: opinion.id,
-          scrollTop: latestScrollTopRef.current ?? 0,
-        };
-        const openedOnRoute = openFeedDetailIfAvailable({
-          openFeedDetail,
-          entityType: "opinion",
-          entity: opinion,
-          options,
-        });
-        if (openedOnRoute) return;
-
-        setSelectedNewsId(opinion.id);
-      },
-    });
-  }, [
-    homeFeedBehaviorContract,
-    latestScrollTopRef,
-    location.pathname,
-    location.search,
-    openFeedDetail,
-    registerInteractionHandlers,
-    rememberHomeState,
-    setSelectedNewsId,
-  ]);
-  
   return {
     selectedNews,
     selectedFeedEntity,

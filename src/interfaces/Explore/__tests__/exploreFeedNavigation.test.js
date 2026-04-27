@@ -10,4 +10,10 @@ describe("Explore feed navigation ownership", () => {
 
     expect(source).not.toMatch(/closeFeedDetail\(\{\s*fallbackPath/);
   });
+
+  it("TrendDetail does not register legacy interaction handlers", () => {
+    const source = fs.readFileSync(trendDetailPath, "utf8");
+
+    expect(source).not.toMatch(/registerInteractionHandlers/);
+  });
 });
