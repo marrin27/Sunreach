@@ -121,6 +121,7 @@ export default function useHomeController({
     activeComposerPreset: composer.activeComposerPreset,
     availableForumTargets: composer.availableForumTargets,
     feedItemType: interactions.feedItemType,
+    homeFeedBehaviorContract: interactions.homeFeedBehaviorContract,
     createNewsComment: interactions.createNewsComment,
     handleNavClick: navigation.handleNavClick,
     handleOpenModal,

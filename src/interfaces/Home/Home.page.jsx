@@ -75,6 +75,7 @@ export default function HomePage({
     activeComposerPreset,
     availableForumTargets,
     feedItemType,
+    homeFeedBehaviorContract,
     createNewsComment,
     handleNavClick,
     handleOpenModal,
@@ -88,7 +89,6 @@ export default function HomePage({
     handleOpenSubscriptionsPanel,
     handleOpenExplore,
     handleOpenFeaturedSourceProfile,
-    handleOpenDiscussionShortcut,
     handleAsideSearchSubmit,
     handleCloseModal,
     publishComposer,
@@ -192,7 +192,10 @@ export default function HomePage({
                       ? t("home.noRecentNews", {}, "No hay noticias recientes de esta suscripción.")
                       : t("home.noNewsAvailable", {}, "Aún no hay noticias disponibles.")
                   }
-                  onOpenDiscussion={handleOpenDiscussionShortcut}
+                  feedBehaviorContract={{
+                    ...homeFeedBehaviorContract,
+                    onOpenProfile: handleProfileOpen,
+                  }}
                   onEditNews={handleEditNews}
                 />
               </>
@@ -204,6 +207,10 @@ export default function HomePage({
                 setActiveForumFeedId={setActiveForumFeedId}
                 homeFeedNews={homeFeedNews}
                 onOpenProfile={handleProfileOpen}
+                feedBehaviorContract={{
+                  ...homeFeedBehaviorContract,
+                  onOpenProfile: handleProfileOpen,
+                }}
                 emptyMessage={t("home.emptyForumNews", {}, "Aún no hay noticias en tus foros.")}
               />
             )}

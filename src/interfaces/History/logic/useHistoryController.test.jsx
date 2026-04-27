@@ -3,8 +3,7 @@ import { AppShellProvider } from "../../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider } from "../../../shared/contexts/FeedInteractionContext";
 import { ViewStateScopeProvider } from "../../../shared/contexts/ViewStateScopeContext";
 import { HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
-import { appendReturnToQuery } from "../../../app/next/navigation/nextNavigationContract";
-import { buildNewsPath } from "../../../app/next/routing/helpers/feedRouteHelpers";
+import FeedRouteService from "../../../app/next/routing/feedRouteService";
 import { buildHistorialTabPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
 import useHistorialController from "./useHistoryController";
 
@@ -44,7 +43,14 @@ describe("useHistorialController", () => {
     expect(result.current.selectedNews?.id).toBe(HISTORY_NEWS[0].id);
     expect(openFeedDetail).not.toHaveBeenCalled();
     expect(onNavigatePath).toHaveBeenCalledWith(
-      appendReturnToQuery(buildNewsPath(HISTORY_NEWS[0].id), buildHistorialTabPath("news"))
+      FeedRouteService.appendReturnTo(
+        FeedRouteService.buildDetailPath({
+          entityType: "news",
+          entityId: HISTORY_NEWS[0].id,
+          entity: HISTORY_NEWS[0],
+        }),
+        buildHistorialTabPath("news")
+      )
     );
   });
 

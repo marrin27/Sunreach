@@ -120,13 +120,14 @@ export function FeedInteractionProvider({
       payload,
     });
     if (typeof openFeedMedia === "function") {
-      openFeedMedia(payload);
-      return;
+      return openFeedMedia(payload);
     }
 
     if (typeof openFeedDetail === "function") {
-      openFeedDetail(payload);
+      return openFeedDetail(payload);
     }
+
+    return null;
   }, [openFeedDetail, openFeedMedia]);
 
   const handleCloseFeedSelection = useCallback((payload = {}) => {

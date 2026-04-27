@@ -1,5 +1,6 @@
 import { getForoByRouteId } from "../../../../features/forums/repositories/forum";
 import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
+import { hasProfileHandle } from "../../../../shared/repositories/profile/selectors";
 import { buildFeedEntityPath } from "../helpers/feedRouteHelpers";
 import { normalizeForumScope, parseScopeSegment } from "../helpers/scopeContext";
 import {
@@ -55,6 +56,10 @@ export function resolveScopeContext(scopeParam) {
   if (parsedScope.scopeType === "handle") {
     const normalizedHandle = normalizeProfileHandle(parsedScope.handle);
     if (!normalizedHandle) {
+      return null;
+    }
+
+    if (!hasProfileHandle(normalizedHandle)) {
       return null;
     }
 

@@ -1,10 +1,6 @@
 import { useCallback, useMemo, useRef } from "react";
 import { useClientLocation, useClientNavigate } from "../navigation/clientRouter";
-import {
-  buildFeedMediaViewerPath,
-  buildFeedEntityPath,
-  parseDetailRoute,
-} from "../routing/helpers/feedRouteHelpers";
+import FeedRouteService from "../routing/feedRouteService";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
@@ -41,7 +37,7 @@ export default function useFeedRouteBridge({
   );
   const nonMediaReturnTo = navigationContext.nonMediaReturnTo;
 
-  const currentParsedDetailRoute = useMemo(() => parseDetailRoute(currentPath), [currentPath]);
+  const currentParsedDetailRoute = useMemo(() => FeedRouteService.parseDetailPath(currentPath), [currentPath]);
   const activeRouteContext = useMemo(() => {
     if (routeContext) return routeContext;
 
@@ -67,7 +63,12 @@ export default function useFeedRouteBridge({
 
   const activeRouteEntityType = currentParsedDetailRoute?.type ?? selectedEntityType;
   const resolvedDetailPath = useCallback(
-    (entityType, entityId) => buildFeedEntityPath(entityType, entityId, activeRouteContext),
+    (entityType, entityId) =>
+      FeedRouteService.buildDetailPath({
+        entityType,
+        entityId,
+        routeContext: activeRouteContext,
+      }),
     [activeRouteContext]
   );
   const sanitizedNonMediaReturnPath = useMemo(
@@ -200,7 +201,11 @@ export default function useFeedRouteBridge({
         ? currentPath.split("?")[0]
         : resolvedDetailPath(selectedEntityType, selectedNewsId);
 
-      const nextPath = buildFeedMediaViewerPath(basePath, mediaId, mediaType);
+      const nextPath = FeedRouteService.buildMediaPath({
+        basePath,
+        mediaId,
+        mediaType,
+      });
       const effectiveNonMediaReturnPath =
         sanitizedNonMediaReturnPath ||
         sanitizeNonMediaReturnPath({

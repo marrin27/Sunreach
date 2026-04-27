@@ -13,6 +13,7 @@ export default function ForumHomeFeedSection({
   homeFeedNews,
   emptyMessage,
   onOpenProfile,
+  feedBehaviorContract,
 }) {
   const { t } = useI18n();
   return (
@@ -51,6 +52,7 @@ export default function ForumHomeFeedSection({
         error={null}
         emptyMessage={emptyMessage ?? t("forums.emptyHomeNews", {}, "Aún no hay noticias en tus foros.")}
         onOpenProfile={onOpenProfile}
+        feedBehaviorContract={feedBehaviorContract}
       />
     </section>
   );

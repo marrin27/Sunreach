@@ -1,6 +1,7 @@
 import { getForoById } from "../../../features/forums/repositories/forum";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import openFeedDetailIfAvailable from "../../../app/next/navigation/openFeedDetailIfAvailable";
+import { createForumFeedBehaviorContract } from "./ForumFeedAdapter";
 
 function logForosFeedDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -33,27 +34,30 @@ export default function useForumsNewsActions({
     };
   }, [activeForum]);
 
-  const handleSelectOpinion = useCallback(
-    (opinion, options = {}) => {
-      if (!opinion) {
-        return;
-      }
-      const routeContext = buildForumRouteContext(opinion);
-      logForosFeedDebug("select-opinion", { opinionId: opinion.id, routeContext, forumId: activeForum?.id ?? null, options });
-      const openedOnRoute = openFeedDetailIfAvailable({
-        openFeedDetail,
+  const forumOpinionFeedBehaviorContract = useMemo(
+    () =>
+      createForumFeedBehaviorContract({
         entityType: "opinion",
-        entity: opinion,
-        options: { ...options, routeContext },
-      });
-
-      if (!openedOnRoute) {
-        openOpinionDetail(opinion.id);
-      }
-      setSelectedNewsId(null);
-      rememberForosState({ selectedNewsId: null, selectedOpinionId: opinion.id });
-    },
+        openFeedDetail,
+        resolveRouteContext: buildForumRouteContext,
+        onFallbackDetail: (opinion) => openOpinionDetail(opinion.id),
+        afterOpen: (opinion, options, { routeContext }) => {
+          logForosFeedDebug("select-opinion", {
+            opinionId: opinion.id,
+            routeContext,
+            forumId: activeForum?.id ?? null,
+            options,
+          });
+          setSelectedNewsId(null);
+          rememberForosState({ selectedNewsId: null, selectedOpinionId: opinion.id });
+        },
+      }),
     [activeForum?.id, buildForumRouteContext, openFeedDetail, openOpinionDetail, rememberForosState, setSelectedNewsId]
+  );
+
+  const handleSelectOpinion = useCallback(
+    (opinion, options = {}) => forumOpinionFeedBehaviorContract.onOpenDetail(opinion, options),
+    [forumOpinionFeedBehaviorContract]
   );
 
   useEffect(
@@ -61,26 +65,10 @@ export default function useForumsNewsActions({
       registerInteractionHandlers({
         openOpinionDetail: (opinion, options = {}) => {
           if (!opinion?.id) return;
-          if (options?.mediaId) {
-            const routeContext = buildForumRouteContext(opinion);
-            logForosFeedDebug("select-opinion-media", { opinionId: opinion.id, routeContext, options });
-            const openedOnRoute = openFeedDetailIfAvailable({
-              openFeedDetail,
-              entityType: "opinion",
-              entity: opinion,
-              options: { ...options, routeContext },
-            });
-            if (!openedOnRoute) {
-              openOpinionDetail(opinion.id);
-            }
-            setSelectedNewsId(null);
-            rememberForosState({ selectedNewsId: null, selectedOpinionId: opinion.id });
-            return;
-          }
-          handleSelectOpinion(opinion);
+          handleSelectOpinion(opinion, options);
         },
       }),
-    [buildForumRouteContext, handleSelectOpinion, openFeedDetail, openOpinionDetail, registerInteractionHandlers, rememberForosState, setSelectedNewsId]
+    [handleSelectOpinion, registerInteractionHandlers]
   );
 
   const handleSelectHomeFeedNews = useCallback(
@@ -137,40 +125,42 @@ export default function useForumsNewsActions({
     rememberForosState({ selectedOpinionId: null });
   }, [closeOpinionDetail, rememberForosState]);
 
+  const forumNewsFeedBehaviorContract = useMemo(
+    () =>
+      createForumFeedBehaviorContract({
+        entityType: "news",
+        openFeedDetail,
+        resolveRouteContext: buildForumRouteContext,
+        onFallbackDetail: (news) => openNewsDetail(news.id),
+        afterOpen: (news, options, { routeContext }) => {
+          logForosFeedDebug("news:select", {
+            newsId: news.id,
+            activeForumId: activeForum?.id ?? null,
+            routeContext,
+            options,
+          });
+          setSelectedOpinionId(null);
+          setSelectedNewsId(null);
+          rememberForosState({ selectedNewsId: null, selectedOpinionId: null });
+        },
+      }),
+    [
+      activeForum?.id,
+      buildForumRouteContext,
+      openFeedDetail,
+      openNewsDetail,
+      rememberForosState,
+      setSelectedNewsId,
+      setSelectedOpinionId,
+    ]
+  );
+
   const handleSelectNews = useCallback(
     (newsItem, options = {}) => {
-      if (!newsItem) {
-        return;
-      }
-
-      const previewNews = newsItem.news?.[0] ?? newsItem;
-      if (!previewNews?.id) {
-        return;
-      }
-
-      const routeContext = buildForumRouteContext(previewNews);
-      logForosFeedDebug("news:select", {
-        newsItemId: newsItem.id ?? null,
-        newsId: previewNews.id,
-        activeForumId: activeForum?.id ?? null,
-        routeContext,
-        options,
-      });
-
-      openFeedDetailIfAvailable({
-        openFeedDetail,
-        entityType: "news",
-        entity: previewNews,
-        options: {
-          ...options,
-          ...(routeContext ? { routeContext } : {}),
-        },
-      });
-      setSelectedOpinionId(null);
-      setSelectedNewsId(null);
-      rememberForosState({ selectedNewsId: null, selectedOpinionId: null });
+      const previewNews = newsItem?.news?.[0] ?? newsItem;
+      return forumNewsFeedBehaviorContract.onOpenDetail(previewNews, options);
     },
-    [activeForum?.id, buildForumRouteContext, openFeedDetail, rememberForosState, setSelectedNewsId, setSelectedOpinionId]
+    [forumNewsFeedBehaviorContract]
   );
 
   const handleCloseNewsDetail = useCallback(() => {
@@ -188,5 +178,7 @@ export default function useForumsNewsActions({
     handleCloseHomeFeedNewsDetail,
     handleSelectNews,
     handleCloseNewsDetail,
+    forumOpinionFeedBehaviorContract,
+    forumNewsFeedBehaviorContract,
   };
 }

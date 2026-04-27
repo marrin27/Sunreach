@@ -43,6 +43,8 @@ export function FeedItemList({
   return (
     <div className={styles.feedItemList}>
       {items.map((item) => (
+        // Legacy transition: cardProps is still accepted for existing views, but
+        // FeedItemCard gives priority to feedBehaviorContract for core clicks.
         <CardComponent key={item.id} {...(type === "opinion" ? { opinion: item } : { news: item })} {...cardProps} />
       ))}
     </div>

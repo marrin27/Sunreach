@@ -6,10 +6,9 @@ import {
   resolveOriginViewKey,
   sanitizeRouteSegment,
 } from "./feedRouteState";
-import { buildFeedEntityPath, buildFeedMediaViewerPath } from "../routing/helpers/feedRouteHelpers";
+import FeedRouteService from "../routing/feedRouteService";
 import { resolveFeedRouteContext } from "./feedRouteContext";
 import { resolveFeedEntity } from "../repositories/feedEntityRepository";
-import { appendReturnToQuery } from "./nextNavigationContract";
 
 function logFeedDebug() {}
 
@@ -258,11 +257,20 @@ export function createFeedNavigationContract({
       entity: feedEntity,
       routeContext: options.routeContext ?? null,
     });
-    const detailPath = buildFeedEntityPath(normalizedEntityType, entityId, routeContext);
+    const detailPath = FeedRouteService.buildDetailPath({
+      entityType: normalizedEntityType,
+      entityId,
+      routeContext,
+      entity: feedEntity,
+    });
     const rawTargetPath = mediaId
-      ? buildFeedMediaViewerPath(detailPath, mediaId, options.mediaType ?? "photo")
+      ? FeedRouteService.buildMediaPath({
+          basePath: detailPath,
+          mediaId,
+          mediaType: options.mediaType ?? "photo",
+        })
       : detailPath;
-    const targetPath = appendReturnToQuery(rawTargetPath, originPath);
+    const targetPath = FeedRouteService.appendReturnTo(rawTargetPath, originPath);
     if (!targetPath) {
       return null;
     }

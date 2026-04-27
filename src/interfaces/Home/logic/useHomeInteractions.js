@@ -11,6 +11,7 @@ import {
 import { createNewsComment } from "../feature-data";
 import { parseDetailRoute } from "../../../app/next/routing/helpers/feedRouteHelpers";
 import openFeedDetailIfAvailable from "../../../app/next/navigation/openFeedDetailIfAvailable";
+import { createHomeFeedBehaviorContract } from "./HomeFeedAdapter";
 
 export default function useHomeInteractions({
   initialSelectedNewsId,
@@ -176,29 +177,42 @@ export default function useHomeInteractions({
     [updateNewsInCollection]
   );
 
+  const captureDetailReturnSnapshot = useCallback(
+    (entity) => {
+      detailReturnSnapshotRef.current = {
+        originPath: `${location.pathname}${location.search ?? ""}`,
+        originEntityId: getFeedRouteEntityId(`${location.pathname}${location.search ?? ""}`),
+        newsId: entity?.id ?? null,
+        scrollTop: latestScrollTopRef.current ?? 0,
+      };
+    },
+    [latestScrollTopRef, location.pathname, location.search]
+  );
+
+  const homeFeedBehaviorContract = useMemo(
+    () =>
+      createHomeFeedBehaviorContract({
+        entityType: "news",
+        openFeedDetail,
+        rememberHomeState,
+        captureDetailReturnSnapshot,
+        setSelectedNewsId,
+        openDiscussion,
+      }),
+    [
+      captureDetailReturnSnapshot,
+      openDiscussion,
+      openFeedDetail,
+      rememberHomeState,
+      setSelectedNewsId,
+    ]
+  );
+
   useEffect(() => {
     return registerInteractionHandlers?.({
       openNewsDetail: (news, options = {}) => {
         if (!news?.id) return;
-        rememberHomeState();
-        detailReturnSnapshotRef.current = {
-          originPath: `${location.pathname}${location.search ?? ""}`,
-          originEntityId: getFeedRouteEntityId(`${location.pathname}${location.search ?? ""}`),
-          newsId: news.id,
-          scrollTop: latestScrollTopRef.current ?? 0,
-        };
-        const openedOnRoute = openFeedDetailIfAvailable({
-          openFeedDetail,
-          entityType: "news",
-          entity: news,
-          options,
-        });
-        if (openedOnRoute) return;
-
-        setSelectedNewsId(news.id);
-        if (options?.conversationMode === "discursion") {
-          openDiscussion(news.id);
-        }
+        homeFeedBehaviorContract.onOpenDetail(news, options);
       },
       openOpinionDetail: (opinion, options = {}) => {
         if (!opinion?.id) return;
@@ -221,10 +235,10 @@ export default function useHomeInteractions({
       },
     });
   }, [
+    homeFeedBehaviorContract,
     latestScrollTopRef,
     location.pathname,
     location.search,
-    openDiscussion,
     openFeedDetail,
     registerInteractionHandlers,
     rememberHomeState,
@@ -237,6 +251,7 @@ export default function useHomeInteractions({
     selectedFeedEntityType,
     detailConversationMode,
     feedItemType: FEED_ITEM_TYPE.news,
+    homeFeedBehaviorContract,
     createNewsComment,
     handleOpenDiscussionShortcut,
     handleCloseNewsDetail,
