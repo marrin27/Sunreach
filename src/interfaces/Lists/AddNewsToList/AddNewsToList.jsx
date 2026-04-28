@@ -27,8 +27,7 @@ export default function AddNewsToListView({
   const { t } = useI18n();
   const {
     onBack,
-    onSelectNews,
-    onOpenDiscussion,
+    feedBehaviorContract,
     onEditNews,
   } = useAddNewsToListContext();
   const [searchValue, setSearchValue] = useState("");
@@ -147,8 +146,7 @@ export default function AddNewsToListView({
                 type={FEED_ITEM_TYPE.news}
                 items={activeResultSet.news}
                 showEmptyState={false}
-                onSelect={onSelectNews}
-                onOpenDiscussion={onOpenDiscussion}
+                feedBehaviorContract={feedBehaviorContract}
                 onEditNews={onEditNews}
               />
             </section>

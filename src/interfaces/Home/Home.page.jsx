@@ -1,12 +1,12 @@
 import styles from "./Home.module.css";
 import { FeedItemList, NewsDetailPanel } from "../../components/feeds";
-import ForumHomeFeedSection from "../../components/feeds/forumHome";
+import ForumHomeFeedSection from "../../components/feeds/forumHome/ForumHomeFeedSection";
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import NewsComposerModal from "../../components/modals/NewsComposerModal";
-import EntityFilterBar from "../../components/uiUtils/EntityFilterBar";
+import EntityFilterBar from "../../components/uiUtils/EntityFilterBar/EntityFilterBar";
 import ContextNoticeBar from "../../components/uiUtils/ContextNoticeBar";
 import { TabsNav } from "../../components/menus/TabsNav";
 import { useAppShell } from "../../shared/contexts/AppShellContext";
@@ -15,7 +15,7 @@ import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { useI18n } from "../../shared/contexts/I18nContext";
-import { HOME_FEED_TABS, normalizeHomeFeedTab } from "../../shared/navigation/homeFeedTabs";
+import { HOME_FEED_TABS, normalizeHomeFeedTab } from "../../app/next/navigation/homeFeedTabs";
 import {
   CURRENT_USER,
   HOME_SOURCES,
@@ -75,6 +75,7 @@ export default function HomePage({
     activeComposerPreset,
     availableForumTargets,
     feedItemType,
+    homeFeedBehaviorContract,
     createNewsComment,
     handleNavClick,
     handleOpenModal,
@@ -88,7 +89,6 @@ export default function HomePage({
     handleOpenSubscriptionsPanel,
     handleOpenExplore,
     handleOpenFeaturedSourceProfile,
-    handleOpenDiscussionShortcut,
     handleAsideSearchSubmit,
     handleCloseModal,
     publishComposer,
@@ -192,7 +192,10 @@ export default function HomePage({
                       ? t("home.noRecentNews", {}, "No hay noticias recientes de esta suscripción.")
                       : t("home.noNewsAvailable", {}, "Aún no hay noticias disponibles.")
                   }
-                  onOpenDiscussion={handleOpenDiscussionShortcut}
+                  feedBehaviorContract={{
+                    ...homeFeedBehaviorContract,
+                    onOpenProfile: handleProfileOpen,
+                  }}
                   onEditNews={handleEditNews}
                 />
               </>
@@ -204,7 +207,11 @@ export default function HomePage({
                 setActiveForumFeedId={setActiveForumFeedId}
                 homeFeedNews={homeFeedNews}
                 onOpenProfile={handleProfileOpen}
-                emptyMessage="Aún no hay noticias en tus foros."
+                feedBehaviorContract={{
+                  ...homeFeedBehaviorContract,
+                  onOpenProfile: handleProfileOpen,
+                }}
+                emptyMessage={t("home.emptyForumNews", {}, "Aún no hay noticias en tus foros.")}
               />
             )}
           </div>

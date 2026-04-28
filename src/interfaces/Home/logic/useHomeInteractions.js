@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useClientLocation } from "../../../shared/navigation/clientRouter";
+import { useClientLocation } from "../../../app/next/navigation/clientRouter";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../shared/hooks/useDetailSelection";
@@ -7,10 +7,10 @@ import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionCont
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
-} from "../../../shared/hooks/feedRouteScrollPolicy";
+} from "../../../app/next/hooks/feedRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
-import { parseDetailRoute } from "../../../shared/routing/helpers/feedRouteHelpers";
-import openFeedDetailIfAvailable from "../../../shared/navigation/openFeedDetailIfAvailable";
+import FeedRouteService from "../../../app/next/routing/feedRouteService";
+import { createHomeFeedBehaviorContract } from "./HomeFeedAdapter";
 
 export default function useHomeInteractions({
   initialSelectedNewsId,
@@ -22,7 +22,7 @@ export default function useHomeInteractions({
   updateNewsInCollection,
 }) {
   const location = useClientLocation();
-  const { closeFeedDetail, openFeedDetail, registerInteractionHandlers } = useFeedInteraction();
+  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
 
   const previousRouteEntityRef = useRef(null);
   const previousRoutePathRef = useRef(null);
@@ -53,7 +53,7 @@ export default function useHomeInteractions({
 
   useEffect(() => {
     const currentPath = `${location.pathname}${location.search ?? ""}`;
-    const detailRoute = parseDetailRoute(currentPath);
+    const detailRoute = FeedRouteService.parseDetailPath(currentPath);
     const detailEntityId =
       detailRoute?.params?.newsId ??
       detailRoute?.params?.opinionId ??
@@ -176,67 +176,44 @@ export default function useHomeInteractions({
     [updateNewsInCollection]
   );
 
-  useEffect(() => {
-    return registerInteractionHandlers?.({
-      openNewsDetail: (news, options = {}) => {
-        if (!news?.id) return;
-        rememberHomeState();
-        detailReturnSnapshotRef.current = {
-          originPath: `${location.pathname}${location.search ?? ""}`,
-          originEntityId: getFeedRouteEntityId(`${location.pathname}${location.search ?? ""}`),
-          newsId: news.id,
-          scrollTop: latestScrollTopRef.current ?? 0,
-        };
-        const openedOnRoute = openFeedDetailIfAvailable({
-          openFeedDetail,
-          entityType: "news",
-          entity: news,
-          options,
-        });
-        if (openedOnRoute) return;
+  const captureDetailReturnSnapshot = useCallback(
+    (entity) => {
+      detailReturnSnapshotRef.current = {
+        originPath: `${location.pathname}${location.search ?? ""}`,
+        originEntityId: getFeedRouteEntityId(`${location.pathname}${location.search ?? ""}`),
+        newsId: entity?.id ?? null,
+        scrollTop: latestScrollTopRef.current ?? 0,
+      };
+    },
+    [latestScrollTopRef, location.pathname, location.search]
+  );
 
-        setSelectedNewsId(news.id);
-        if (options?.conversationMode === "discursion") {
-          openDiscussion(news.id);
-        }
-      },
-      openOpinionDetail: (opinion, options = {}) => {
-        if (!opinion?.id) return;
-        rememberHomeState();
-        detailReturnSnapshotRef.current = {
-          originPath: `${location.pathname}${location.search ?? ""}`,
-          originEntityId: getFeedRouteEntityId(`${location.pathname}${location.search ?? ""}`),
-          newsId: opinion.id,
-          scrollTop: latestScrollTopRef.current ?? 0,
-        };
-        const openedOnRoute = openFeedDetailIfAvailable({
-          openFeedDetail,
-          entityType: "opinion",
-          entity: opinion,
-          options,
-        });
-        if (openedOnRoute) return;
+  const homeFeedBehaviorContract = useMemo(
+    () =>
+      createHomeFeedBehaviorContract({
+        entityType: "news",
+        openFeedDetail,
+        rememberHomeState,
+        captureDetailReturnSnapshot,
+        setSelectedNewsId,
+        openDiscussion,
+      }),
+    [
+      captureDetailReturnSnapshot,
+      openDiscussion,
+      openFeedDetail,
+      rememberHomeState,
+      setSelectedNewsId,
+    ]
+  );
 
-        setSelectedNewsId(opinion.id);
-      },
-    });
-  }, [
-    latestScrollTopRef,
-    location.pathname,
-    location.search,
-    openDiscussion,
-    openFeedDetail,
-    registerInteractionHandlers,
-    rememberHomeState,
-    setSelectedNewsId,
-  ]);
-  
   return {
     selectedNews,
     selectedFeedEntity,
     selectedFeedEntityType,
     detailConversationMode,
     feedItemType: FEED_ITEM_TYPE.news,
+    homeFeedBehaviorContract,
     createNewsComment,
     handleOpenDiscussionShortcut,
     handleCloseNewsDetail,

@@ -1,5 +1,5 @@
 import { FEED_ITEM_TYPE, FeedItemList } from "../index";
-import EntityFilterBar from "../../uiUtils/EntityFilterBar";
+import EntityFilterBar from "../../uiUtils/EntityFilterBar/EntityFilterBar";
 import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 import styles from "./ForumHomeFeedSection.module.css";
@@ -13,6 +13,7 @@ export default function ForumHomeFeedSection({
   homeFeedNews,
   emptyMessage,
   onOpenProfile,
+  feedBehaviorContract,
 }) {
   const { t } = useI18n();
   return (
@@ -51,6 +52,7 @@ export default function ForumHomeFeedSection({
         error={null}
         emptyMessage={emptyMessage ?? t("forums.emptyHomeNews", {}, "Aún no hay noticias en tus foros.")}
         onOpenProfile={onOpenProfile}
+        feedBehaviorContract={feedBehaviorContract}
       />
     </section>
   );

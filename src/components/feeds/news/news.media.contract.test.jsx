@@ -1,7 +1,8 @@
 import { render } from "@testing-library/react";
 
 import { FeedbackProvider } from "../../../shared/contexts/FeedbackContext";
-import { UserListsProvider } from "../../../shared/contexts/UserListsContext";
+import { I18nProvider } from "../../../shared/contexts/I18nContext";
+import { UserListsProvider } from "../../../features/lists/contexts/UserListsContext";
 import NewsCard from "./NewsCard";
 import { buildNewsFeedItem } from "./news.config";
 import { buildInlineMediaItems } from "../detailPanel/utils/inlineMediaViewer";
@@ -13,7 +14,7 @@ const baseNews = {
   initials: "AP",
   avatarUrl: "",
   avatarColor: "#2563eb",
-  postedAt: "2026-01-20T10:00:00.000Z",
+  newsedAt: "2026-01-20T10:00:00.000Z",
   text: "News de prueba para contrato de media",
   media: null,
   attachments: {
@@ -31,9 +32,11 @@ const baseNews = {
 
 const renderWithProviders = (ui) =>
   render(
-    <FeedbackProvider>
-      <UserListsProvider>{ui}</UserListsProvider>
-    </FeedbackProvider>
+    <I18nProvider>
+      <FeedbackProvider>
+        <UserListsProvider>{ui}</UserListsProvider>
+      </FeedbackProvider>
+    </I18nProvider>
   );
 
 describe("Contrato de normalización de media", () => {

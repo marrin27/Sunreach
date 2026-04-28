@@ -1,7 +1,7 @@
 import styles from "./ForumDetail.module.css";
 import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel } from "../../../components/feeds";
 import { FORUM_DETAIL_TABS } from "./feature-data";
-import { reportForumContent } from "../../../shared/repositories/forum";
+import { reportForumContent } from "../../../features/forums/repositories/forum";
 import { formatNumber } from "../../../shared/utils/numbers";
 import { useForumProfileAction } from "../contexts/ForumProfileContext";
 import { useForumDetailContext } from "../contexts/ForumDetailContext";
@@ -30,8 +30,10 @@ export default function ForumDetailView({
     selectedOpinionId,
     selectedNewsId,
     onSelectOpinion,
+    opinionFeedBehaviorContract,
     onCloseOpinionDetail,
     onSelectNews,
+    newsFeedBehaviorContract,
     onCloseNewsDetail,
     visibilityRootRef,
     onToggleMembership,
@@ -109,7 +111,10 @@ export default function ForumDetailView({
           <FeedItemList
             type={FEED_ITEM_TYPE.opinion}
             items={selectedCommunicationItem.opinions}
-            onSelect={onSelectOpinion}
+            feedBehaviorContract={{
+              ...opinionFeedBehaviorContract,
+              onOpenProfile: resolvedOpenProfile,
+            }}
             onReportToForum={(opinion) =>
               reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
             }
@@ -155,7 +160,10 @@ export default function ForumDetailView({
             <FeedItemList
               type={FEED_ITEM_TYPE.opinion}
               items={opinionItems.flatMap((item) => item.opinions ?? [])}
-              onSelect={onSelectOpinion}
+              feedBehaviorContract={{
+                ...opinionFeedBehaviorContract,
+                onOpenProfile: resolvedOpenProfile,
+              }}
               onReportToForum={(opinion) =>
                 reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
               }
@@ -166,7 +174,10 @@ export default function ForumDetailView({
           <FeedItemList
             type={FEED_ITEM_TYPE.news}
             items={newsNews}
-            onSelect={onSelectNews}
+            feedBehaviorContract={{
+              ...newsFeedBehaviorContract,
+              onOpenProfile: resolvedOpenProfile,
+            }}
             onReportToForum={(news) =>
               reportForumContent({ forumId: forum.id, contentId: news.id, contentType: "noticia" })
             }

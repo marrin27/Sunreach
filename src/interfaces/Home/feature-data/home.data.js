@@ -1,5 +1,5 @@
 import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
-import { LISTS_FEATURED_SOURCES } from "../../../shared/repositories/listRepository";
+import { LISTS_FEATURED_SOURCES } from "../../../features/lists/repositories/listRepository";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 
 const FALLBACK_CURRENT_USER = {

@@ -19,7 +19,7 @@ export default function FeaturedSourcesPanel({
   className = "",
 }) {
   const { t } = useI18n();
-  const resolvedItemActionLabel = itemActionLabel ?? t("aside.viewProfile", {}, "Ver perfil");
+  const resolvedItemActionLabel = itemActionLabel ?? t("aside.viewProfile");
   const sectionClassName = [styles.panel, className].filter(Boolean).join(" ");
   const sectionAriaProps = titleId ? { "aria-labelledby": titleId } : {};
 
@@ -55,7 +55,7 @@ export default function FeaturedSourcesPanel({
               type="button"
               className={styles.item}
               onClick={() => onItemClick?.(item)}
-              aria-label={t("aside.openProfileAria", { name: item.displayName }, `Abrir perfil de ${item.displayName}`)}
+              aria-label={t("aside.openProfileAria", { name: item.displayName })}
             >
               <span
                 className={styles.avatar}

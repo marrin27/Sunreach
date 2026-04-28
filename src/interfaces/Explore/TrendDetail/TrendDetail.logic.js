@@ -1,5 +1,4 @@
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -10,14 +9,14 @@ import {
   communityVoices,
   exploreTimelines,
   exploreVoiceProfiles,
-} from "../../../shared/repositories/exploreRepository";
+} from "../../../features/explore/repositories/exploreRepository";
 import {
   buildTrendDetailNarrative,
-  buildTrendNews,
   findTrendById,
   getInitials,
   getTrendSinceLabelKey,
 } from "../../../shared/utils/trends";
+import { buildTrendNews } from "./trendNews";
 import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { LIMITS } from "../../../shared/constants/constants";
@@ -30,11 +29,13 @@ import useDetailSelection from "../../../shared/hooks/useDetailSelection";
 import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useI18n } from "../../../shared/contexts/I18nContext";
-import openFeedDetailIfAvailable from "../../../shared/navigation/openFeedDetailIfAvailable";
+import { translateStatic } from "../../../shared/i18n/translateStatic";
+import { createTrendDetailFeedBehaviorContract } from "./TrendDetailFeedAdapter";
+import { ROUTE_PATHS } from "../../../app/next/routing/helpers/routePaths";
 
 export const conversationTabs = [
-  { id: "top", label: "Top" },
-  { id: "recent", label: "Recientes" },
+  { id: "top", label: translateStatic("tabs.top", {}, "Top") },
+  { id: "recent", label: translateStatic("tabs.recent", {}, "Recientes") },
 ];
 
 export default function useTrendDetailController({
@@ -57,10 +58,9 @@ export default function useTrendDetailController({
     setSelectedId: setSelectedNewsId,
     detailConversationMode,
     openDetail,
-    openDiscussion,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedNewsId });
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
@@ -198,41 +198,17 @@ export default function useTrendDetailController({
     onCloseTrend?.();
   };
 
-  const handleSelectNews = useCallback(
-    (news, options = {}) => {
-      if (!news?.id) {
-        return;
-      }
-      rememberTrendState();
-      setInlineComposerVisible(true);
-      const openedOnRoute = openFeedDetailIfAvailable({
+  const trendFeedBehaviorContract = useMemo(
+    () =>
+      createTrendDetailFeedBehaviorContract({
         openFeedDetail,
-        entityType: "news",
-        entity: news,
-        options,
-      });
-
-      if (!openedOnRoute) {
-        openDetail(news.id, options);
-      }
-    },
-    [openDetail, openFeedDetail, rememberTrendState]
+        originPath: ROUTE_PATHS.trend(trendId),
+        rememberTrendState,
+        beforeOpen: () => setInlineComposerVisible(true),
+        onFallbackDetail: (news, options = {}) => openDetail(news.id, options),
+      }),
+    [openDetail, openFeedDetail, rememberTrendState, trendId]
   );
-
-  useEffect(() => {
-    return registerInteractionHandlers({
-      openNewsDetail: (news, options = {}) => {
-        if (!news?.id) return;
-        handleSelectNews(news, options);
-      },
-    });
-  }, [handleSelectNews, registerInteractionHandlers]);
-
-  const handleOpenDiscussionShortcut = (news) => {
-    rememberTrendState();
-    setInlineComposerVisible(true);
-    openDiscussion(news.id);
-  };
 
   const handleEditNews = (news) => {
     if (!news) {
@@ -292,7 +268,6 @@ export default function useTrendDetailController({
     handleFocusInlineComposer,
     handleLogout,
     handleNavigate,
-    handleOpenDiscussionShortcut,
     handleProfileOpen,
     inlineComposerRef,
     isInlineComposerVisible,
@@ -301,6 +276,7 @@ export default function useTrendDetailController({
     scrollAreaRef,
     selectedNews,
     setInlineComposerVisible,
+    trendFeedBehaviorContract,
     trendNews,
   };
 }

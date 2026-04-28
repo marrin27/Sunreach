@@ -1,7 +1,7 @@
 import AsideSearch from "../../../../components/aside/AsideSearch";
 import { TrendPanel } from "../../../../components/aside/TrendPanel";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
-import { FOLLOWING_SUGGESTIONS } from "../../../../shared/repositories/followingRepository";
+import { FOLLOWING_SUGGESTIONS } from "../../../../features/following/repositories/followingRepository";
 import styles from "./FollowingAside.module.css";
 
 export default function FollowingAside({
@@ -24,10 +24,10 @@ export default function FollowingAside({
       <section className={styles.insightCard} aria-labelledby="following-suggestions-title">
         <div className={styles.insightHeader}>
           <h2 id="following-suggestions-title" className={styles.insightTitle}>
-            Sugerencias para seguir
+            {t("following.suggestionsTitle", {}, "Sugerencias para seguir")}
           </h2>
           <button type="button" className={styles.insightLink} onClick={() => onNavigate("Explorar")}>
-            Explorar fuentes
+            {t("following.exploreSources", {}, "Explorar fuentes")}
             <i className="fa-solid fa-users" aria-hidden="true"></i>
           </button>
         </div>
@@ -39,7 +39,7 @@ export default function FollowingAside({
               type="button"
               className={styles.suggestionItem}
               onClick={() => onOpenProfile(suggestion)}
-              aria-label={`Abrir perfil de ${suggestion.displayName}`}
+              aria-label={t("aside.openProfileAria", { name: suggestion.displayName }, `Abrir perfil de ${suggestion.displayName}`)}
               style={{ "--avatar-color": suggestion.avatarColor }}
             >
               <span className={styles.suggestionAvatar} aria-hidden="true">
@@ -50,7 +50,7 @@ export default function FollowingAside({
                 <span className={styles.suggestionHandle}>{suggestion.handle}</span>
                 <span className={styles.suggestionReason}>{suggestion.reason}</span>
               </div>
-              <span className={styles.suggestionAction}>Abrir ficha</span>
+              <span className={styles.suggestionAction}>{t("common.openProfile", {}, "Abrir ficha")}</span>
             </button>
           ))}
         </div>

@@ -13,6 +13,31 @@ export { default as FeedMediaViewer } from "./media/FeedMediaViewer";
 export { default as FeedVideoPlayer } from "./media/FeedVideoPlayer";
 export * from "./actions/actionsFactory";
 
+const LEGACY_CARD_PROP_KEYS = new Set([
+  "onSelect",
+  "onOpenDiscussion",
+]);
+
+const PASSTHROUGH_CARD_PROP_KEYS = new Set([
+  "className",
+  "onEditNews",
+  "onOpenProfile",
+  "onReportToForum",
+  "canModerateForumContent",
+]);
+
+function warnLegacyFeedProps(legacyProps) {
+  if (process.env.NODE_ENV === "production") return;
+  const keys = Object.keys(legacyProps);
+  if (!keys.length) return;
+
+  // eslint-disable-next-line no-console
+  console.warn(
+    `FeedItemList received legacy semantic props (${keys.join(", ")}). ` +
+      "Use feedBehaviorContract/adapters instead; legacy semantic props are ignored."
+  );
+}
+
 export function FeedItemList({
   type,
   items,
@@ -20,11 +45,32 @@ export function FeedItemList({
   error = "",
   loadingMessage = "",
   emptyMessage = "",
-  ...cardProps
+  feedBehaviorContract = null,
+  className = "",
+  onEditNews,
+  onOpenProfile,
+  onReportToForum,
+  canModerateForumContent = false,
+  ...legacyCardProps
 }) {
   const { t } = useI18n();
   const resolvedLoadingMessage = loadingMessage || t("messages.loadingContent", {}, "Cargando contenido...");
   const resolvedEmptyMessage = emptyMessage || t("messages.noContent", {}, "No hay contenido disponible.");
+  const legacySemanticProps = {};
+  const passthroughProps = {};
+
+  Object.entries(legacyCardProps).forEach(([key, value]) => {
+    if (LEGACY_CARD_PROP_KEYS.has(key)) {
+      legacySemanticProps[key] = value;
+      return;
+    }
+
+    if (PASSTHROUGH_CARD_PROP_KEYS.has(key)) {
+      passthroughProps[key] = value;
+    }
+  });
+
+  warnLegacyFeedProps(legacySemanticProps);
 
   if (isLoading) {
     return <div className={styles.statusMessage}>{resolvedLoadingMessage}</div>;
@@ -39,11 +85,20 @@ export function FeedItemList({
   }
 
   const CardComponent = type === "opinion" ? OpinionCard : NewsCard;
+  const resolvedCardProps = {
+    ...passthroughProps,
+    className,
+    onEditNews,
+    onOpenProfile,
+    onReportToForum,
+    canModerateForumContent,
+    feedBehaviorContract,
+  };
 
   return (
     <div className={styles.feedItemList}>
       {items.map((item) => (
-        <CardComponent key={item.id} {...(type === "opinion" ? { opinion: item } : { news: item })} {...cardProps} />
+        <CardComponent key={item.id} {...(type === "opinion" ? { opinion: item } : { news: item })} {...resolvedCardProps} />
       ))}
     </div>
   );

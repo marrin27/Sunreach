@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
-import FeedMediaNextPage from "@/shared/routing/next/FeedMediaNextPage";
+import FeedMediaNextPage from "@/app/next/routing/next/FeedMediaNextPage";
 import {
   resolveMediaSelection,
   resolveMediaReturnPath,
-} from "@/shared/routing/next/feedMediaRouteUtils";
-import { resolveServerRouteProps } from "@/shared/routing/next/resolveServerRouteProps";
-import { resolveNonMediaReturnTo } from "@/shared/routing/next/feedNavigationPaths";
-import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
+} from "@/app/next/routing/next/feedMediaRouteUtils";
+import { resolveServerRouteProps } from "@/app/next/routing/next/resolveServerRouteProps";
+import { resolveNonMediaReturnTo } from "@/app/next/routing/next/feedNavigationPaths";
+import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
+import FeedRouteService from "@/app/next/routing/feedRouteService";
 
 export default async function NewsMediaPhotoPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
@@ -31,7 +32,10 @@ export default async function NewsMediaPhotoPage({ params, searchParams }) {
     notFound();
   }
 
-  const fallbackPath = `/news/${encodeURIComponent(newsId)}`;
+  const fallbackPath = FeedRouteService.buildDetailPath({
+    entityType: "news",
+    entityId: newsId,
+  });
   const returnPath = resolveMediaReturnPath({
     nonMediaReturnTo: resolveNonMediaReturnTo(resolvedSearchParams),
     fallbackPath,

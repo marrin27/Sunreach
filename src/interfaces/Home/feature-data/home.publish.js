@@ -23,7 +23,7 @@ export async function publishHomeComposerDraft(payload, deps = {}) {
   const forumOnly = forumVisibility?.onlyInForum === true;
 
   if (payload?.mode === "opinion") {
-    const createdAt = new Date().toISOString();
+    const newsedAt = new Date().toISOString();
     const createdOpinion = {
       id: `draft-opinion-${Date.now()}`,
       displayName: currentUser.displayName,
@@ -32,7 +32,7 @@ export async function publishHomeComposerDraft(payload, deps = {}) {
       avatarUrl: currentUser.avatarUrl,
       avatarColor: currentUser.avatarColor,
       context: payload?.text ?? "",
-      postedAt: createdAt,
+      newsedAt,
       format: payload?.opinion?.type ?? "default",
       status: "active",
       participantCount: 0,

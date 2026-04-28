@@ -1,0 +1,49 @@
+"use client";
+
+import { useCallback } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { FeedDetailPanel, OpinionDetailPanel } from "../../../../components/feeds";
+import NextRouteHost from "./NextRouteHost";
+import { buildProfileNavigationPath } from "./profileNavigation";
+
+export default function FeedEntityNextPage({ entityType, entity, fallbackBackPath = null }) {
+  const router = useRouter();
+  const pathname = usePathname() ?? "";
+  const searchParams = useSearchParams();
+
+  const handleBack = useCallback(() => {
+    router.replace(fallbackBackPath ?? "/home");
+  }, [fallbackBackPath, router]);
+
+  const handleOpenProfile = useCallback(
+    (profile) => {
+      const searchText = searchParams?.toString?.() ?? "";
+      const currentPath = `${pathname}${searchText ? `?${searchText}` : ""}`;
+      const profilePath = buildProfileNavigationPath(profile, {
+        currentPath,
+        fallbackPath: fallbackBackPath ?? "/home",
+      });
+      if (!profilePath) return;
+      router.push(profilePath);
+    },
+    [fallbackBackPath, pathname, router, searchParams]
+  );
+
+  return (
+    <NextRouteHost>
+      {entityType === "opinion" ? (
+        <OpinionDetailPanel opinion={entity} onBack={handleBack} onOpenProfile={handleOpenProfile} disableRouteShell={false} />
+      ) : (
+        <FeedDetailPanel
+          item={entity}
+          onBack={handleBack}
+          onOpenProfile={handleOpenProfile}
+          onCreateComment={() => {}}
+          onNewsUpdate={() => {}}
+          onEditNews={() => {}}
+          disableRouteShell={false}
+        />
+      )}
+    </NextRouteHost>
+  );
+}

@@ -1,7 +1,10 @@
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
+import { useEffect } from "react";
 
 import { FeedbackProvider } from "../../../shared/contexts/FeedbackContext";
-import { UserListsProvider } from "../../../shared/contexts/UserListsContext";
+import { FeedInteractionProvider, useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
+import { I18nProvider } from "../../../shared/contexts/I18nContext";
+import { UserListsProvider } from "../../../features/lists/contexts/UserListsContext";
 import NewsCard from "../news/NewsCard";
 import OpinionCard from "../opinion/card/OpinionCard";
 
@@ -12,7 +15,7 @@ const baseNews = {
   initials: "AP",
   avatarUrl: "",
   avatarColor: "#2563eb",
-  postedAt: "2026-01-20T10:00:00.000Z",
+  newsedAt: "2026-01-20T10:00:00.000Z",
   text: "News de prueba para contrato de estilos",
   media: null,
   attachments: {
@@ -30,7 +33,7 @@ const baseNews = {
 
 const baseOpinion = {
   id: "opinion-contract-1",
-  postedAt: "2026-01-20T10:00:00.000Z",
+  newsedAt: "2026-01-20T10:00:00.000Z",
   context: "Opinión de prueba para validar header y card",
   status: "active",
   participantCount: 12,
@@ -61,10 +64,37 @@ const baseOpinion = {
 
 const renderWithProviders = (ui) =>
   render(
-    <FeedbackProvider>
-      <UserListsProvider>{ui}</UserListsProvider>
-    </FeedbackProvider>
+    <I18nProvider>
+      <FeedbackProvider>
+        <UserListsProvider>{ui}</UserListsProvider>
+      </FeedbackProvider>
+    </I18nProvider>
   );
+
+const newsWithMedia = {
+  ...baseNews,
+  id: "news-contract-media",
+  media: {
+    id: "media-contract-1",
+    url: "https://cdn.example.com/news-contract-media.jpg",
+    type: "image",
+    alt: "Imagen de contrato",
+  },
+  attachments: {
+    media: [],
+    links: [],
+  },
+};
+
+function RegisterLegacyHandlers({ onNewsDetail }) {
+  const { registerInteractionHandlers } = useFeedInteraction();
+
+  useEffect(() => {
+    return registerInteractionHandlers({ openNewsDetail: onNewsDetail });
+  }, [onNewsDetail, registerInteractionHandlers]);
+
+  return null;
+}
 
 describe("Feed styles contract", () => {
   test("news usa clases new-only de card y header", () => {
@@ -93,7 +123,7 @@ describe("Feed styles contract", () => {
           initials: "MR",
           avatarUrl: "",
           text: "Hay contexto adicional validado por lectores.",
-          postedAt: "2026-01-20T11:00:00.000Z",
+          newsedAt: "2026-01-20T11:00:00.000Z",
           likes: 10,
           dislikes: 1,
           mode: "discursion",
@@ -121,5 +151,84 @@ describe("Feed styles contract", () => {
     expect(container.querySelector(".headerContainer")).toBeTruthy();
     expect(container.querySelector(".headerPrimaryRow")).toBeTruthy();
     expect(container.querySelector(".headerSecondaryRow")).toBeTruthy();
+  });
+
+  test("onSelect legacy no gobierna card-click si existe feedBehaviorContract", () => {
+    const legacySelect = jest.fn();
+    const onOpenDetail = jest.fn();
+    const { container } = renderWithProviders(
+      <NewsCard
+        news={baseNews}
+        onSelect={legacySelect}
+        feedBehaviorContract={{
+          mode: "routed",
+          entityType: "news",
+          onOpenDetail,
+        }}
+      />
+    );
+
+    fireEvent.click(container.querySelector("article"));
+
+    expect(onOpenDetail).toHaveBeenCalledWith(baseNews, {});
+    expect(legacySelect).not.toHaveBeenCalled();
+  });
+
+  test("onSelect legacy no gobierna media-click", () => {
+    const legacySelect = jest.fn();
+    const onOpenDetail = jest.fn();
+    const onOpenMedia = jest.fn();
+    const { getByRole } = renderWithProviders(
+      <NewsCard
+        news={newsWithMedia}
+        onSelect={legacySelect}
+        feedBehaviorContract={{
+          mode: "routed",
+          entityType: "news",
+          onOpenDetail,
+          onOpenMedia,
+        }}
+      />
+    );
+
+    fireEvent.click(getByRole("button", { name: /abrir imagen/i }));
+
+    expect(onOpenMedia).toHaveBeenCalledWith(
+      newsWithMedia,
+      expect.objectContaining({ id: "media-contract-1" }),
+      expect.objectContaining({ mediaId: "media-contract-1", mediaType: "photo" })
+    );
+    expect(onOpenDetail).not.toHaveBeenCalled();
+    expect(legacySelect).not.toHaveBeenCalled();
+  });
+
+  test("registerInteractionHandlers no altera media-click si existe feedBehaviorContract", () => {
+    const registeredDetail = jest.fn();
+    const onOpenMedia = jest.fn();
+    const { getByRole } = render(
+      <I18nProvider>
+        <FeedbackProvider>
+          <UserListsProvider>
+            <FeedInteractionProvider>
+              <RegisterLegacyHandlers onNewsDetail={registeredDetail} />
+              <NewsCard
+                news={newsWithMedia}
+                feedBehaviorContract={{
+                  mode: "routed",
+                  entityType: "news",
+                  onOpenDetail: jest.fn(),
+                  onOpenMedia,
+                }}
+              />
+            </FeedInteractionProvider>
+          </UserListsProvider>
+        </FeedbackProvider>
+      </I18nProvider>
+    );
+
+    fireEvent.click(getByRole("button", { name: /abrir imagen/i }));
+
+    expect(onOpenMedia).toHaveBeenCalled();
+    expect(registeredDetail).not.toHaveBeenCalled();
   });
 });

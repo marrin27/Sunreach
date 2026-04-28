@@ -1,3 +1,5 @@
+import { withLegacyPostedAtAlias } from "./dateContract";
+
 const LEGACY_NEWS_FIELDS = ["createdAt", "minutesAgo", "time"];
 
 function toObject(value) {
@@ -38,7 +40,7 @@ function normalizeAttachments(attachments = {}) {
 
 export function normalizeCommentShape(comment = {}) {
   const safeComment = toObject(comment);
-  const normalized = {
+  const normalized = withLegacyPostedAtAlias({
     ...safeComment,
     id: String(safeComment.id ?? ""),
     displayName: safeComment.displayName ?? "",
@@ -46,11 +48,10 @@ export function normalizeCommentShape(comment = {}) {
     initials: safeComment.initials ?? "",
     avatarUrl: safeComment.avatarUrl ?? null,
     text: safeComment.text ?? "",
-    postedAt: safeComment.postedAt ?? null,
     likes: Number(safeComment.likes ?? 0),
     dislikes: Number(safeComment.dislikes ?? 0),
     replies: toArray(safeComment.replies).map(normalizeCommentShape),
-  };
+  });
 
   if (safeComment.attachments) {
     normalized.attachments = {
@@ -64,7 +65,7 @@ export function normalizeCommentShape(comment = {}) {
 
 export function normalizeNewsShape(news = {}) {
   const safeNews = withoutLegacyNewsFields(toObject(news));
-  return {
+  return withLegacyPostedAtAlias({
     ...safeNews,
     id: String(safeNews.id ?? ""),
     displayName: safeNews.displayName ?? "",
@@ -73,12 +74,11 @@ export function normalizeNewsShape(news = {}) {
     avatarUrl: safeNews.avatarUrl ?? null,
     tone: safeNews.tone ?? "",
     text: safeNews.text ?? "",
-    postedAt: safeNews.postedAt ?? null,
     media: safeNews.media ?? null,
     stats: normalizeNewsStats(safeNews.stats),
     comments: toArray(safeNews.comments).map(normalizeCommentShape),
     attachments: normalizeAttachments(safeNews.attachments),
-  };
+  });
 }
 
 export function normalizeProfileShape(profile = {}) {
@@ -127,15 +127,14 @@ export function normalizeListShape(list = {}) {
 
 export function normalizeNotificationShape(notification = {}) {
   const safeNotification = toObject(notification);
-  return {
+  return withLegacyPostedAtAlias({
     ...safeNotification,
     id: String(safeNotification.id ?? ""),
     type: safeNotification.type ?? "all",
     handle: safeNotification.handle ?? "",
-    postedAt: safeNotification.postedAt ?? null,
     eventText: safeNotification.eventText ?? "",
     contentText: safeNotification.contentText ?? "",
     targetNewsId: safeNotification.targetNewsId ?? null,
     targetCommentId: safeNotification.targetCommentId ?? null,
-  };
+  });
 }

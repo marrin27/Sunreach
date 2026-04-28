@@ -1,4 +1,4 @@
-import FeedItemCommentComposer from "../FeedItemCommentComposer";
+import FeedItemCommentComposer from "../FeedItemCommentComposer/FeedItemCommentComposer";
 import { useI18n } from "../../../../../shared/contexts/I18nContext";
 import { combineClassNames, resolveProfileForEntry } from "../../hooks/threadUtils";
 import threadStyles from "./FeedItemCommentThread.module.css";

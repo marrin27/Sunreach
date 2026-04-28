@@ -42,7 +42,6 @@ export default function TrendDetailPage({
     handleFocusInlineComposer,
     handleLogout,
     handleNavigate,
-    handleOpenDiscussionShortcut,
     handleProfileOpen,
     inlineComposerRef,
     isInlineComposerVisible,
@@ -51,6 +50,7 @@ export default function TrendDetailPage({
     scrollAreaRef,
     selectedNews,
     setInlineComposerVisible,
+    trendFeedBehaviorContract,
     trendNews,
   } = useTrendDetailController({
     trendId,
@@ -120,7 +120,10 @@ export default function TrendDetailPage({
                               type={FEED_ITEM_TYPE.news}
                               items={orderedNews}
                               showEmptyState={false}
-                              onOpenDiscussion={handleOpenDiscussionShortcut}
+                              feedBehaviorContract={{
+                                ...trendFeedBehaviorContract,
+                                onOpenProfile: handleProfileOpen,
+                              }}
                               onEditNews={handleEditNews}
                             />
                           </div>

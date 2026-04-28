@@ -4,7 +4,7 @@ import styles from "./NewsResultsList.module.css";
 
 export default function NewsResultsList({
   news,
-  onOpenDiscussion,
+  feedBehaviorContract,
   onEditNews,
 }) {
   const { t } = useI18n();
@@ -15,7 +15,7 @@ export default function NewsResultsList({
         type={FEED_ITEM_TYPE.news}
         items={news}
         showEmptyState={false}
-        onOpenDiscussion={onOpenDiscussion}
+        feedBehaviorContract={feedBehaviorContract}
         onEditNews={onEditNews}
       />
     </section>

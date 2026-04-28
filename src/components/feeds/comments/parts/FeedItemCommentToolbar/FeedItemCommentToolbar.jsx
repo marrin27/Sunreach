@@ -1,4 +1,4 @@
-import FeedItemCommentActionButton from "../FeedItemCommentActionButton";
+import FeedItemCommentActionButton from "../FeedItemCommentActionButton/FeedItemCommentActionButton";
 import { useI18n } from "../../../../../shared/contexts/I18nContext";
 
 import styles from "./FeedItemCommentToolbar.module.css";

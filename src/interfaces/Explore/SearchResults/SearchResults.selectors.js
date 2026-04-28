@@ -1,9 +1,11 @@
-import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "../../../shared/repositories/searchRepository";
+import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "../../../features/search/repositories/searchRepository";
+import { toNewsTimestamp } from "../../../shared/repositories/utils/dateContract";
+import { translateStatic } from "../../../shared/i18n/translateStatic";
 
 export const searchResultTabs = [
-  { id: "top", label: "Top" },
-  { id: "recent", label: "Recientes" },
-  { id: "people", label: "Personas" },
+  { id: "top", label: translateStatic("tabs.top", {}, "Top") },
+  { id: "recent", label: translateStatic("tabs.recent", {}, "Recientes") },
+  { id: "people", label: translateStatic("tabs.people", {}, "Personas") },
 ];
 
 export function buildSearchResultDataset({
@@ -11,8 +13,7 @@ export function buildSearchResultDataset({
   news = SEARCH_NEWS_RESULTS,
 } = {}) {
   const recentNews = [...news].sort(
-    (firstNews, secondNews) =>
-      new Date(firstNews.postedAt) - new Date(secondNews.postedAt)
+    (firstNews, secondNews) => toNewsTimestamp(secondNews) - toNewsTimestamp(firstNews)
   );
 
   return {
@@ -65,7 +66,7 @@ export function getSearchActiveSections({ activeTab, resultSet }) {
   const hasNewsResults = (resultSet.news ?? []).length > 0;
 
   const showPeopleSection =
-    (activeTab === "top" || activeTab === "personas") && hasPeopleResults;
+    (activeTab === "top" || activeTab === "people") && hasPeopleResults;
   const showNewsSection = hasNewsResults;
 
   const sections = [];

@@ -1,18 +1,30 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { HistoryPageRouteStandalone } from "@/shared/routing/pages/HistoryPageRoute";
-import NextRouteHost from "@/shared/routing/next/NextRouteHost";
+import { Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { HistoryPageRouteStandalone } from "@/app/next/routing/pages/HistoryPageRoute";
+import NextRouteHost from "@/app/next/routing/next/NextRouteHost";
 
-export default function HistoryRoutePage() {
+function HistoryRoutePageContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const searchText = searchParams.toString();
+  const pathnameWithSearch = searchText ? `/history?${searchText}` : "/history";
 
   return (
     <NextRouteHost>
       <HistoryPageRouteStandalone
-        pathname="/history"
+        pathname={pathnameWithSearch}
         onNavigatePath={(targetPath) => router.push(targetPath)}
       />
     </NextRouteHost>
+  );
+}
+
+export default function HistoryRoutePage() {
+  return (
+    <Suspense fallback={null}>
+      <HistoryRoutePageContent />
+    </Suspense>
   );
 }

@@ -1,4 +1,4 @@
-import { getExploreParaTiTopTrends } from "../../../../shared/repositories/exploreRepository";
+import { getExploreParaTiTopTrends } from "../../../../features/explore/repositories/exploreRepository";
 
 export function buildProfileAsideTrends() {
   return getExploreParaTiTopTrends();

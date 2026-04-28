@@ -1,4 +1,4 @@
-import SecondaryTopicFilterBar from "../../../../components/uiUtils/SecondaryTopicFilterBar";
+import SecondaryTopicFilterBar from "../../../../components/uiUtils/SecondaryTopicFilterBar/SecondaryTopicFilterBar";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
 import styles from "./ForumsTopControls.module.css";
 

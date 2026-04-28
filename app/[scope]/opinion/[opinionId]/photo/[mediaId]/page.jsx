@@ -1,14 +1,15 @@
 import { notFound } from "next/navigation";
-import FeedMediaNextPage from "@/shared/routing/next/FeedMediaNextPage";
-import { resolveMediaReturnPath, resolveMediaSelection } from "@/shared/routing/next/feedMediaRouteUtils";
-import { resolveServerRouteProps } from "@/shared/routing/next/resolveServerRouteProps";
-import { resolveNonMediaReturnTo } from "@/shared/routing/next/feedNavigationPaths";
+import FeedMediaNextPage from "@/app/next/routing/next/FeedMediaNextPage";
+import { resolveMediaReturnPath, resolveMediaSelection } from "@/app/next/routing/next/feedMediaRouteUtils";
+import { resolveServerRouteProps } from "@/app/next/routing/next/resolveServerRouteProps";
+import { resolveNonMediaReturnTo } from "@/app/next/routing/next/feedNavigationPaths";
 import {
   buildScopedEntityDetailPath,
   isEntityInsideScope,
   resolveScopeContext,
-} from "@/shared/routing/next/scopedRouteUtils";
-import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
+} from "@/app/next/routing/next/scopedRouteUtils";
+import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
+import FeedRouteService from "@/app/next/routing/feedRouteService";
 
 export default async function ScopedOpinionMediaPhotoPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
@@ -37,7 +38,12 @@ export default async function ScopedOpinionMediaPhotoPage({ params, searchParams
   const scopedDetailPath = buildScopedEntityDetailPath(scopeContext, "opinion", opinionId);
   const returnPath = resolveMediaReturnPath({
     nonMediaReturnTo: resolveNonMediaReturnTo(resolvedSearchParams),
-    fallbackPath: scopedDetailPath ?? `/opinion/${encodeURIComponent(opinionId)}`,
+    fallbackPath:
+      scopedDetailPath ??
+      FeedRouteService.buildDetailPath({
+        entityType: "opinion",
+        entityId: opinionId,
+      }),
     entityType: "opinion",
     entityId: opinionId,
     routeContext: scopeContext,

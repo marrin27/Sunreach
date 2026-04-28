@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { canCreateOrJoinMoreForums, createForum, getForoById, getForumMemberLimit, updateForum } from "../../../shared/repositories/forum";
+import { canCreateOrJoinMoreForums, createForum, getForoById, getForumMemberLimit, updateForum } from "../../../features/forums/repositories/forum";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 import { FORUM_BANNER_ASPECTS, MAX_FORUM_RULES } from "../forums.constants";
 import { EMPTY_FORUM_DRAFT } from "./forumsLogic.helpers";

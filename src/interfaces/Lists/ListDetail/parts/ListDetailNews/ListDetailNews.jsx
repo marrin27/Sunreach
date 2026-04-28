@@ -8,8 +8,7 @@ export default function ListDetailNews({
   news,
   sortMode,
   onSortChange,
-  onSelectNews,
-  onOpenDiscussion,
+  feedBehaviorContract,
   onEditNews,
 }) {
   const { t } = useI18n();
@@ -48,8 +47,7 @@ export default function ListDetailNews({
           type={FEED_ITEM_TYPE.news}
           items={news}
           showEmptyState={false}
-          onSelect={onSelectNews}
-          onOpenDiscussion={onOpenDiscussion}
+          feedBehaviorContract={feedBehaviorContract}
           onEditNews={onEditNews}
         />
       </div>

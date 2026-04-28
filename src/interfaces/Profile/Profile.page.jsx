@@ -108,6 +108,7 @@ export default function ProfilePage({
           onRememberState={rememberProfileState}
           profile={profile}
           onEditNews={handlers.handleEditTimelineEntry}
+          onOpenProfile={navigation.handleProfileOpen}
           onDetailVisibilityChange={setIsTimelineDetailOpen}
         />
       </div>

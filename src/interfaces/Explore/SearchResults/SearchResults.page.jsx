@@ -16,7 +16,7 @@ import {
 import { NewsDetailPanel } from "../../../components/feeds";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
-import { communityVoices } from "../../../shared/repositories/exploreRepository";
+import { communityVoices } from "../../../features/explore/repositories/exploreRepository";
 import { getInitials } from "../../../shared/utils/trends";
 import { LIMITS } from "../../../shared/constants/constants";
 import ExploreSearchBar from "../../../components/uiUtils/ExploreSearchBar";
@@ -30,6 +30,7 @@ import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
 import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
 import { useExploreSearchContext } from "../../../shared/contexts/ExploreSearchContext";
+import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 import { NewsProfileProvider } from "../../../shared/contexts/NewsProfileContext";
 import useQueryHydration from "../../../shared/hooks/useQueryHydration";
@@ -39,6 +40,8 @@ import SearchResultsHeader from "./SearchResultsHeader/SearchResultsHeader";
 import PeopleResultsList from "./PeopleResultsList/PeopleResultsList";
 import NewsResultsList from "./NewsResultsList/NewsResultsList";
 import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
+import { createSearchResultsFeedBehaviorContract } from "./SearchResultsFeedAdapter";
+import { buildSearchResultsPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
 
 /**
  * Vista dedicada a mostrar resultados ficticios de búsqueda dentro de Explorar.
@@ -79,8 +82,10 @@ export default function SearchResultsView() {
     selectedId: selectedNewsId,
     setSelectedId: setSelectedNewsId,
     detailConversationMode,
+    openDetail,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
+  const { openFeedDetail } = useFeedInteraction();
 
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } = useScrollRestore({
@@ -199,6 +204,17 @@ export default function SearchResultsView() {
     persist: rememberSearchState,
   });
 
+  const searchResultsFeedBehaviorContract = useMemo(
+    () =>
+      createSearchResultsFeedBehaviorContract({
+        openFeedDetail,
+        originPath: buildSearchResultsPath(submittedQuery),
+        rememberSearchState,
+        onFallbackDetail: (news, options = {}) => openDetail(news.id, options),
+      }),
+    [openDetail, openFeedDetail, rememberSearchState, submittedQuery]
+  );
+
   const handleCloseNewsDetail = useCallback(() => {
     closeDetail();
   }, [closeDetail]);
@@ -206,11 +222,6 @@ export default function SearchResultsView() {
   const handleEditNews = useCallback((news) => {
     // Implementar edición si es necesario
   }, []);
-
-  const handleOpenDiscussionShortcut = useCallback((news) => {
-    if (!news?.id) return;
-    setSelectedNewsId(news.id);
-  }, [setSelectedNewsId]);
 
   const resultsScrollClassName = [styles.resultsScrollArea];
   if (selectedNews) {
@@ -278,7 +289,10 @@ export default function SearchResultsView() {
               {activeSections.showNewsSection ? (
                 <NewsResultsList
                   news={activeResultSet.news}
-                  onOpenDiscussion={handleOpenDiscussionShortcut}
+                  feedBehaviorContract={{
+                    ...searchResultsFeedBehaviorContract,
+                    onOpenProfile: handleProfileOpen,
+                  }}
                   onEditNews={handleEditNews}
                 />
               ) : null}

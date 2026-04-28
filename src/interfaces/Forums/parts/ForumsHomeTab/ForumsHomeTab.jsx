@@ -1,4 +1,4 @@
-import ForumHomeFeedSection from "../../../../components/feeds/forumHome";
+import ForumHomeFeedSection from "../../../../components/feeds/forumHome/ForumHomeFeedSection";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
 
 export default function ForumsHomeTab({

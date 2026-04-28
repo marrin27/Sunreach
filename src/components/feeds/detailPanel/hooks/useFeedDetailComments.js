@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { mapCommentMediaItems, resolveRelativeTimestamp } from "../../comments/hooks/threadUtils";
+import { toNewsTimestamp } from "../../../../shared/repositories/utils/dateContract";
 
 const DEFAULT_REACTION = { likes: 0, dislikes: 0, liked: false, disliked: false };
-
-const toTimestamp = (value) => new Date(value ?? 0).getTime();
 
 const buildReplyCollections = (comments = [], localReplies = {}) => {
   const collections = {};
@@ -121,10 +120,10 @@ export function useFeedDetailComments({
         const aReplies = (a.replies?.length ?? 0) + (localReplies[a.id]?.length ?? 0);
         const bReplies = (b.replies?.length ?? 0) + (localReplies[b.id]?.length ?? 0);
         if (bReplies !== aReplies) return bReplies - aReplies;
-        return toTimestamp(b.postedAt) - toTimestamp(a.postedAt);
+        return toNewsTimestamp(b) - toNewsTimestamp(a);
       });
     }
-    return base.sort((a, b) => toTimestamp(b.postedAt) - toTimestamp(a.postedAt));
+    return base.sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
   }, [commentOrder, filteredComments, localReplies]);
 
   const preparedComments = useMemo(

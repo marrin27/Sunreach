@@ -4,12 +4,18 @@ import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionCont
 import { useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
-import FeedItemHeader from "./parts/FeedItemHeader";
-import FeedItemBody from "./parts/FeedItemBody";
-import FeedItemSecondaryMenu from "./parts/FeedItemSecondaryMenu";
+import FeedItemHeader from "./parts/FeedItemHeader/FeedItemHeader";
+import FeedItemBody from "./parts/FeedItemBody/FeedItemBody";
+import FeedItemSecondaryMenu from "./parts/FeedItemSecondaryMenu/FeedItemSecondaryMenu";
 import ReplyModal from "../replyModal/ReplyModal";
 import { useFeedItemMediaViewer } from "./hooks/useFeedItemMediaViewer";
 import { normalizeMediaCollection, normalizeMediaItem } from "../shared/media/normalizeMediaItem";
+import {
+  FEED_INTERACTION_ACTION,
+  FEED_INTERACTION_RESULT,
+  resolveFeedInteraction,
+} from "../behavior/FeedInteractionRouter";
+import { createFeedBehaviorContract } from "../behavior/FeedBehaviorContract";
 
 
 
@@ -77,12 +83,12 @@ export default function FeedItemCard({
   item,
   feedItem,
   config,
-  onSelect,
   onOpenProfile,
   onReportToForum,
   canModerateForumContent = false,
   className = "",
   onEditNews,
+  feedBehaviorContract = null,
 }) {
   if (!item || !config || !feedItem) {
     return null;
@@ -93,12 +99,12 @@ export default function FeedItemCard({
       item={item}
       feedItem={feedItem}
       config={config}
-      onSelect={onSelect}
       onOpenProfile={onOpenProfile}
       onReportToForum={onReportToForum}
       canModerateForumContent={canModerateForumContent}
       className={className}
       onEditNews={onEditNews}
+      feedBehaviorContract={feedBehaviorContract}
     />
   );
 }
@@ -107,12 +113,12 @@ function BaseFeedItemCard({
   item,
   feedItem,
   config,
-  onSelect,
   onOpenProfile,
   onReportToForum,
   canModerateForumContent,
   className,
   onEditNews,
+  feedBehaviorContract,
 }) {
   const styles = config.styles;
   const itemType = config.type ?? "news";
@@ -195,7 +201,7 @@ function BaseFeedItemCard({
     return [...baseItems, ...pageItems];
   }, [item?.id, item?.pages, itemType, normalizedMediaItems]);
 
-  const { openFeedDetail, openNewsDetail, openOpinionDetail } = useFeedInteraction();
+  const { openFeedDetail, openFeedMedia, openNewsDetail, openOpinionDetail } = useFeedInteraction();
   const contextOpenProfile = useNewsProfileAction();
   const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems, item?.id);
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
@@ -203,12 +209,50 @@ function BaseFeedItemCard({
   const defaultSelectHandler =
     itemType === ITEM_TYPE.opinion ? openOpinionDetail : openNewsDetail;
   const handlePrimarySelect =
-    typeof onSelect === "function"
-      ? onSelect
-      : typeof defaultSelectHandler === "function"
-        ? defaultSelectHandler
-        : config.resolveSelect?.(onSelect);
-  const isInteractive = typeof handlePrimarySelect === "function";
+    typeof defaultSelectHandler === "function" ? defaultSelectHandler : null;
+  const hasContractDetailHandler = typeof feedBehaviorContract?.onOpenDetail === "function";
+  const isInteractive = hasContractDetailHandler || typeof handlePrimarySelect === "function";
+  const behaviorContract = useMemo(
+    () =>
+      createFeedBehaviorContract({
+        ...feedBehaviorContract,
+        entityType: feedBehaviorContract?.entityType ?? itemType,
+        onOpenDetail:
+          feedBehaviorContract?.onOpenDetail ??
+          (isInteractive ? (entity, context = {}) => handlePrimarySelect(entity, context) : null),
+        onOpenMedia:
+          feedBehaviorContract?.onOpenMedia ??
+          (typeof openFeedDetail === "function" && typeof openFeedMedia === "function"
+            ? (entity, media, context = {}) =>
+                openFeedMedia({
+                  entityType: itemType,
+                  entity,
+                  options: {
+                    ...context,
+                    mediaId: media?.id,
+                    mediaType: media?.type === "video" ? "video" : "photo",
+                  },
+                })
+            : null),
+        onOpenProfile: feedBehaviorContract?.onOpenProfile ?? onOpenProfile ?? config.onOpenProfile ?? contextOpenProfile,
+        legacy: {
+          hasRegisteredDetailHandler: typeof defaultSelectHandler === "function",
+          ...(feedBehaviorContract?.legacy ?? {}),
+        },
+      }),
+    [
+      config.onOpenProfile,
+      contextOpenProfile,
+      defaultSelectHandler,
+      feedBehaviorContract,
+      handlePrimarySelect,
+      isInteractive,
+      itemType,
+      onOpenProfile,
+      openFeedDetail,
+      openFeedMedia,
+    ]
+  );
 
   const cardClassName = [
     styles.card,
@@ -218,15 +262,28 @@ function BaseFeedItemCard({
     .filter(Boolean)
     .join(" ");
 
+  const executeDetailOpen = (context = {}) => {
+    const interaction = resolveFeedInteraction({
+      action: FEED_INTERACTION_ACTION.card,
+      entity: item,
+      contract: behaviorContract,
+      capabilities: { canOpenDetail: isInteractive },
+    });
+
+    if (interaction.type !== FEED_INTERACTION_RESULT.openDetail) {
+      return;
+    }
+
+    interaction.contract.onOpenDetail?.(item, context);
+  };
+
   const handleClick = () => {
     logFeedCardDebug("card-click", {
       itemId: item?.id ?? null,
       itemType,
       isInteractive,
     });
-    if (isInteractive) {
-      handlePrimarySelect(item);
-    }
+    executeDetailOpen();
   };
 
   const handleKeyDown = (event) => {
@@ -236,7 +293,7 @@ function BaseFeedItemCard({
 
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      handlePrimarySelect(item);
+      executeDetailOpen();
     }
   };
 
@@ -251,18 +308,26 @@ function BaseFeedItemCard({
     const profileSource =
       maybeProfile ?? (hasEventShape ? item.createdBy ?? item : eventOrProfile) ?? item.createdBy ?? item;
     const resolvedProfile = getProfileByHandle(profileSource?.handle, profileSource);
-    const openProfileAction = onOpenProfile ?? config.onOpenProfile ?? contextOpenProfile;
+    const interaction = resolveFeedInteraction({
+      action: FEED_INTERACTION_ACTION.profile,
+      entity: item,
+      profile: resolvedProfile ?? profileSource,
+      contract: behaviorContract,
+      capabilities: {
+        canOpenProfile: Boolean(onOpenProfile ?? config.onOpenProfile ?? contextOpenProfile),
+      },
+    });
 
-    if (typeof openProfileAction !== "function") {
+    if (interaction.type !== FEED_INTERACTION_RESULT.openProfile) {
       return;
     }
 
     if (hasEventShape) {
-      openProfileAction(eventOrProfile, resolvedProfile ?? profileSource);
+      interaction.contract.onOpenProfile(eventOrProfile, resolvedProfile ?? profileSource);
       return;
     }
 
-    openProfileAction(resolvedProfile ?? profileSource);
+    interaction.contract.onOpenProfile(resolvedProfile ?? profileSource);
   };
 
   const handleMediaClick = (event, index = 0) => {
@@ -278,9 +343,23 @@ function BaseFeedItemCard({
       isInteractive,
       canOpenMediaRoute,
     });
-    if (isInteractive && selectedMediaItem?.id && canOpenMediaRoute) {
+    const mediaInteraction = resolveFeedInteraction({
+      action: FEED_INTERACTION_ACTION.media,
+      entity: item,
+      media: selectedMediaItem,
+      contract: behaviorContract,
+      capabilities: { canOpenMedia: canOpenMediaRoute },
+    });
+
+    if (
+      mediaInteraction.type === FEED_INTERACTION_RESULT.openMedia &&
+      typeof mediaInteraction.contract.onOpenMedia === "function"
+    ) {
       const mediaType = selectedMediaItem?.type === "video" ? "video" : "photo";
-      handlePrimarySelect(item, { mediaId: selectedMediaItem.id, mediaType });
+      mediaInteraction.contract.onOpenMedia(item, selectedMediaItem, {
+        mediaId: selectedMediaItem.id,
+        mediaType,
+      });
       return;
     }
 
@@ -293,8 +372,7 @@ function BaseFeedItemCard({
   };
 
   const handleOpenCommunityContribution = () => {
-    if (!isInteractive) return;
-    handlePrimarySelect(item, { conversationMode: "discursion" });
+    executeDetailOpen({ conversationMode: "discursion" });
   };
 
   const handleMediaPlaybackStateChange = (mediaId, payload = {}) => {

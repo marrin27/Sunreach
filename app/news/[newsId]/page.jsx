@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import FeedEntityNextPage from "@/shared/routing/next/FeedEntityNextPage";
-import { resolveServerRouteProps } from "@/shared/routing/next/resolveServerRouteProps";
-import { resolveFeedEntity } from "@/shared/repositories/feedEntityRepository";
-import { resolveDetailBackPathFromSearchParams } from "@/shared/routing/next/feedNavigationPaths";
+import FeedEntityNextPage from "@/app/next/routing/next/FeedEntityNextPage";
+import { resolveServerRouteProps } from "@/app/next/routing/next/resolveServerRouteProps";
+import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
+import { resolveDetailBackPathFromSearchParams } from "@/app/next/routing/next/feedNavigationPaths";
 
 export default async function NewsDetailPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({

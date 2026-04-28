@@ -1,5 +1,5 @@
 // Datasets mock crudos para la experiencia de Siguiendo.
-// La hidratación/lectura vive en `shared/repositories/followingRepository`.
+// La hidratación/lectura vive en `features/following/repositories/followingRepository`.
 export const FOLLOWING_PROFILES_DATASET = [
   {
     id: "agencia-global",

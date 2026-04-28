@@ -7,6 +7,7 @@ import { useListDetailContext } from "../contexts/ListDetailContext";
 import { buildListMetaLabel, getListPermissions } from "../listActions.helpers";
 import ListDetailHeader from "./parts/ListDetailHeader/ListDetailHeader";
 import ListDetailNews from "./parts/ListDetailNews/ListDetailNews";
+import { toNewsTimestamp } from "../../../shared/repositories/utils/dateContract";
 
 /**
  * Encapsula la vista detallada de una lista reutilizando la disposición
@@ -17,8 +18,7 @@ export default function ListDetail({ list }) {
   const { t } = useI18n();
   const {
     onBack,
-    onSelectNews,
-    onOpenDiscussion,
+    feedBehaviorContract,
     onEditNews,
     onOpenMenu,
     onEditList,
@@ -53,13 +53,12 @@ export default function ListDetail({ list }) {
 
   const sortedNews = useMemo(() => {
     const base = [...limitedNews];
-    const getPostedAtTimestamp = (news) => Date.parse(news.postedAt) || 0;
 
     switch (sortMode) {
       case "recent":
-        return base.sort((a, b) => getPostedAtTimestamp(b) - getPostedAtTimestamp(a));
+        return base.sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
       case "oldest":
-        return base.sort((a, b) => getPostedAtTimestamp(a) - getPostedAtTimestamp(b));
+        return base.sort((a, b) => toNewsTimestamp(a) - toNewsTimestamp(b));
       case "added-asc":
         return base;
       case "added-desc":
@@ -116,8 +115,7 @@ export default function ListDetail({ list }) {
         news={sortedNews}
         sortMode={sortMode}
         onSortChange={setSortMode}
-        onSelectNews={onSelectNews}
-        onOpenDiscussion={onOpenDiscussion}
+        feedBehaviorContract={feedBehaviorContract}
         onEditNews={onEditNews}
       />
     </section>

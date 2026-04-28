@@ -5,15 +5,15 @@ import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../components/
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
-import { HISTORY_SOURCES, HISTORY_TABS_DATA } from "../../shared/repositories/historyRepository";
+import { HISTORY_SOURCES, HISTORY_TABS_DATA } from "../../features/history/repositories/historyRepository";
 import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
 import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
 import { useI18n } from "../../shared/contexts/I18nContext";
 import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
 import useHistorialController from "./logic/useHistoryController";
-import { HistoryTabs } from "./parts/HistoryTabs";
-import { HistoryPeoplePanel } from "./parts/HistoryPeoplePanel";
+import HistoryTabs from "./parts/HistoryTabs/HistoryTabs";
+import HistoryPeoplePanel from "./parts/HistoryPeoplePanel/HistoryPeoplePanel";
 
 export default function HistorialPage({ onNavigatePath } = {}) {
   const { t } = useI18n();
@@ -30,9 +30,9 @@ export default function HistorialPage({ onNavigatePath } = {}) {
     handleEditNews,
     handleLogout,
     handleNavigate,
-    handleOpenDiscussionShortcut,
     handleOpenProfile,
     handleTabChange,
+    historyFeedBehaviorContract,
     scrollContainerRef,
     selectedNews,
     selectedCommentId,
@@ -95,7 +95,10 @@ export default function HistorialPage({ onNavigatePath } = {}) {
                             type={FEED_ITEM_TYPE.news}
                             items={activeNews}
                             emptyMessage={t("history.emptyNews", {}, "Todavía no guardaste publicaciones aquí.")}
-                            onOpenDiscussion={handleOpenDiscussionShortcut}
+                            feedBehaviorContract={{
+                              ...historyFeedBehaviorContract,
+                              onOpenProfile: handleOpenProfile,
+                            }}
                             onEditNews={handleEditNews}
                           />
                         </section>

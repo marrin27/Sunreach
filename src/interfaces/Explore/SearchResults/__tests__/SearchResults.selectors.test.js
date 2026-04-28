@@ -6,31 +6,31 @@ import {
 } from "../SearchResults.selectors";
 
 describe("SearchResults.selectors", () => {
-  it("devuelve dataset por tab para top, recientes y personas", () => {
+  it("devuelve dataset por tab para top, recent y people", () => {
     const people = [
-      { id: "person-1", postedAt: "2025-01-01T10:00:00.000Z" },
-      { id: "person-2", postedAt: "2025-01-01T11:00:00.000Z" },
-      { id: "person-3", postedAt: "2025-01-01T12:00:00.000Z" },
-      { id: "person-4", postedAt: "2025-01-01T13:00:00.000Z" },
+      { id: "person-1", newsedAt: "2025-01-01T10:00:00.000Z" },
+      { id: "person-2", newsedAt: "2025-01-01T11:00:00.000Z" },
+      { id: "person-3", newsedAt: "2025-01-01T12:00:00.000Z" },
+      { id: "person-4", newsedAt: "2025-01-01T13:00:00.000Z" },
     ];
     const news = [
-      { id: "news-1", postedAt: "2025-01-01T11:00:00.000Z" },
-      { id: "news-2", postedAt: "2025-01-01T09:00:00.000Z" },
-      { id: "news-3", postedAt: "2025-01-01T12:00:00.000Z" },
+      { id: "news-1", newsedAt: "2025-01-01T11:00:00.000Z" },
+      { id: "news-2", newsedAt: "2025-01-01T09:00:00.000Z" },
+      { id: "news-3", newsedAt: "2025-01-01T12:00:00.000Z" },
     ];
 
     const dataset = buildSearchResultDataset({ people, news });
 
     expect(dataset.top.people).toHaveLength(3);
     expect(dataset.top.news).toEqual(news);
-    expect(dataset.recientes.people).toEqual([]);
-    expect(dataset.recientes.news.map((news) => news.id)).toEqual([
-      "news-2",
-      "news-1",
+    expect(dataset.recent.people).toEqual([]);
+    expect(dataset.recent.news.map((news) => news.id)).toEqual([
       "news-3",
+      "news-1",
+      "news-2",
     ]);
-    expect(dataset.personas.people).toEqual(people);
-    expect(dataset.personas.news).toEqual([]);
+    expect(dataset.people.people).toEqual(people);
+    expect(dataset.people.news).toEqual([]);
   });
 
   it("limita el dataset activo por tab según maxNews", () => {
@@ -55,22 +55,22 @@ describe("SearchResults.selectors", () => {
   it("calcula contadores por tab", () => {
     const dataset = {
       top: { people: [{ id: "p-1" }], news: [{ id: "news-1" }, { id: "news-2" }] },
-      recientes: { people: [], news: [{ id: "news-3" }] },
-      personas: { people: [{ id: "p-2" }, { id: "p-3" }], news: [] },
+      recent: { people: [], news: [{ id: "news-3" }] },
+      people: { people: [{ id: "p-2" }, { id: "p-3" }], news: [] },
     };
 
     const counters = getSearchTabCounters(dataset);
 
     expect(counters).toEqual({
       top: { people: 1, news: 2 },
-      recientes: { people: 0, news: 1 },
-      personas: { people: 2, news: 0 },
+      recent: { people: 0, news: 1 },
+      people: { people: 2, news: 0 },
     });
   });
 
   it("resuelve secciones activas y estado vacío", () => {
     const peopleOnlySections = getSearchActiveSections({
-      activeTab: "personas",
+      activeTab: "people",
       resultSet: { people: [{ id: "p-1" }], news: [] },
     });
     expect(peopleOnlySections.showPeopleSection).toBe(true);
@@ -78,7 +78,7 @@ describe("SearchResults.selectors", () => {
     expect(peopleOnlySections.isEmpty).toBe(false);
 
     const newsOnlySections = getSearchActiveSections({
-      activeTab: "recientes",
+      activeTab: "recent",
       resultSet: { people: [{ id: "p-1" }], news: [{ id: "news-1" }] },
     });
     expect(newsOnlySections.showPeopleSection).toBe(false);

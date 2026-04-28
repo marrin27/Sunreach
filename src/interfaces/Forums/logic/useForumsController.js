@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { FOROS_FEATURED_SOURCES, getForoById, getForoByRouteOrId } from "../../../shared/repositories/forum";
+import { FOROS_FEATURED_SOURCES, getForoById, getForoByRouteOrId } from "../../../features/forums/repositories/forum";
 import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../forums.constants";
 import { useAppShell } from "../../../shared/contexts/AppShellContext";
 import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
@@ -15,7 +15,7 @@ import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionCont
 import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
 import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../shared/repositories/profile/normalizers";
-import { getExploreParaTiTopTrends } from "../../../shared/repositories/exploreRepository";
+import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import { useI18n } from "../../../shared/contexts/I18nContext";
 import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
 import { normalizeForosTab, normalizeForumDetailTab } from "./forumsLogic.helpers";
@@ -29,8 +29,8 @@ import {
   buildForosTabPath,
   buildForumPath,
   buildForumsSearchPath,
-} from "../../../shared/routing/helpers/viewRouteHelpers";
-import { appendReturnToQuery } from "../../../shared/navigation/nextNavigationContract";
+} from "../../../app/next/routing/helpers/viewRouteHelpers";
+import { appendReturnToQuery } from "../../../app/next/navigation/nextNavigationContract";
 
 function logForosDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -53,7 +53,7 @@ export default function useForumsController({
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
   const { t } = useI18n();
   const { showFeedback } = useFeedback();
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const viewStateScope = useViewStateScope();
 
   const scopedInitials = resolveViewStateScopeInitials(viewStateScope, {
@@ -376,14 +376,14 @@ export default function useForumsController({
     handleCloseHomeFeedNewsDetail,
     handleSelectNews,
     handleCloseNewsDetail,
+    forumOpinionFeedBehaviorContract,
+    forumNewsFeedBehaviorContract,
   } = useForumsNewsActions({
     activeForum,
-    activeTab,
     closeOpinionDetail,
     closeNewsDetail,
     openOpinionDetail,
     openNewsDetail,
-    registerInteractionHandlers,
     rememberForosState,
     setSelectedNewsId,
     setSelectedOpinionId,
@@ -420,8 +420,10 @@ export default function useForumsController({
         selectedOpinionId,
         selectedNewsId,
         onSelectOpinion: handleSelectOpinion,
+        opinionFeedBehaviorContract: forumOpinionFeedBehaviorContract,
         onCloseOpinionDetail: handleCloseOpinionDetail,
         onSelectNews: handleSelectNews,
+        newsFeedBehaviorContract: forumNewsFeedBehaviorContract,
         onCloseNewsDetail: handleCloseNewsDetail,
         visibilityRootRef: scrollContainerRef,
         onToggleMembership: handleToggleForumMembership,

@@ -53,7 +53,8 @@ function expectCommentContract(comment, path, options = {}) {
     expect(typeof comment.initials).toBe("string");
   }
   expectStringField(comment, "text", path);
-  expectStringField(comment, "postedAt", path);
+  expectStringField(comment, "newsedAt", path);
+  expect(comment.postedAt).toBe(comment.newsedAt);
   expectNumberField(comment, "likes", path);
   expectNumberField(comment, "dislikes", path);
   expect(Array.isArray(comment.replies)).toBe(true);
@@ -77,7 +78,8 @@ function expectNewsContract(news, path, options = {}) {
     expect(typeof news.initials).toBe("string");
   }
   expectStringField(news, "text", path);
-  expectStringField(news, "postedAt", path);
+  expectStringField(news, "newsedAt", path);
+  expect(news.postedAt).toBe(news.newsedAt);
   expect(typeof news.tone).toBe("string");
   expect(isObject(news.stats)).toBe(true);
 

@@ -3,10 +3,10 @@ import { useI18n } from "../../../shared/contexts/I18nContext";
 import { useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
 import { NewsThreadProvider, useNewsThread } from "../../../shared/contexts/NewsThreadContext";
 import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";
-import FeedItemCommentComposer from "./parts/FeedItemCommentComposer";
-import FeedItemCommentThread from "./parts/FeedItemCommentThread";
-import FeedItemCommentToolbar from "./parts/FeedItemCommentToolbar";
-import CommentAvatar from "./parts/CommentAvatar";
+import FeedItemCommentComposer from "./parts/FeedItemCommentComposer/FeedItemCommentComposer";
+import FeedItemCommentThread from "./parts/FeedItemCommentThread/FeedItemCommentThread";
+import FeedItemCommentToolbar from "./parts/FeedItemCommentToolbar/FeedItemCommentToolbar";
+import CommentAvatar from "./parts/CommentAvatar/CommentAvatar";
 import { renderCommentLink, renderCommentMedia, renderCommentMeta } from "./commentRenderers";
 import { useFeedItemComments } from "./hooks/useFeedItemComments";
 import {
@@ -306,7 +306,7 @@ function FeedItemCommentsContent({
                     />
                   </button>
                   <div className={styles.commentBody}>
-                    {renderCommentMeta(comment, resolvedOpenProfile)}
+                    {renderCommentMeta(comment, resolvedOpenProfile, t)}
                     <p className={styles.commentText}>{comment.text}</p>
                     {renderCommentMedia(mediaItems)}
                     {renderCommentLink(comment, mediaItems)}
@@ -370,7 +370,7 @@ function FeedItemCommentsContent({
                     threadSentinelRef={threadSentinelRef}
                     onOpenProfile={resolvedOpenProfile}
                     renderAvatar={(avatarProps) => <CommentAvatar {...avatarProps} />}
-                    renderMeta={(entry) => renderCommentMeta(entry, resolvedOpenProfile)}
+                    renderMeta={(entry) => renderCommentMeta(entry, resolvedOpenProfile, t)}
                     renderMedia={renderCommentMedia}
                     renderLink={renderCommentLink}
                     renderReplyActions={renderReplyActions}
