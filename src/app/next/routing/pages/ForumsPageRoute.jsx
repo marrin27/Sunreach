@@ -6,8 +6,7 @@ import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import usePageMemory from "../../../../shared/state/usePageMemory";
 import { getForoByRouteOrId } from "../../../../features/forums/repositories/forum";
 import { readNavigationContext, resolveSafeReturnPath } from "../../navigation/nextNavigationContract";
-import { normalizeForumsTab } from "../../navigation/forumsTabs";
-import { normalizeForumDetailTab } from "../../../../interfaces/Forums/logic/forumsLogic.helpers.js";
+import { normalizeForumDetailTab, normalizeForumsTab } from "../../navigation/forumsTabs";
 
 function logForosRouteDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
