@@ -25,7 +25,7 @@ function withProfile(contract) {
 
 const routedContracts = [
   ["Home", () => createHomeFeedBehaviorContract({ openFeedDetail: jest.fn(), setSelectedNewsId: jest.fn() })],
-  ["History", () => createHistoryFeedBehaviorContract({ openDetail: jest.fn() })],
+  ["History", () => createHistoryFeedBehaviorContract({ openFeedDetail: jest.fn() })],
   [
     "Profile",
     () =>

@@ -27,6 +27,16 @@ describe("FeedRouteService cross-view route parity", () => {
     expect(paths[0]).toBe("/news/news-1");
   });
 
+  it("no crea scope de perfil con handles no registrados en entidades de historial", () => {
+    expect(
+      FeedRouteService.buildDetailPath({
+        entityType: "news",
+        entityId: "historial-news-1",
+        entity: { id: "historial-news-1", handle: "@Metropolitana24h" },
+      })
+    ).toBe("/news/historial-news-1");
+  });
+
   it("Profile usa scope de handle y ForumDetail usa scope de foro", () => {
     expect(
       FeedRouteService.buildDetailPath({

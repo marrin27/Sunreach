@@ -4,7 +4,6 @@ import { AppShellProvider } from "../../../shared/contexts/AppShellContext";
 import { FeedInteractionProvider, useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
 import { ViewStateScopeProvider } from "../../../shared/contexts/ViewStateScopeContext";
 import { HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
-import FeedRouteService from "../../../app/next/routing/feedRouteService";
 import { buildHistorialTabPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
 import useHistorialController from "./useHistoryController";
 
@@ -46,8 +45,8 @@ function buildWrapper({
 }
 
 describe("useHistorialController", () => {
-  it("abre detalle local y sincroniza URL al seleccionar news del historial sin forzar openFeedDetail global", () => {
-    const openFeedDetail = jest.fn();
+  it("abre feeds de historial mediante openFeedDetail global", () => {
+    const openFeedDetail = jest.fn(() => ({ opened: true }));
     const onNavigatePath = jest.fn();
     const wrapper = buildWrapper({ openFeedDetail });
     const { result } = renderHook(() => useHistorialController({ onNavigatePath }), { wrapper });
@@ -56,18 +55,26 @@ describe("useHistorialController", () => {
       result.current.handleSelectNews(HISTORY_NEWS[0]);
     });
 
+    expect(result.current.selectedNews).toBeNull();
+    expect(openFeedDetail).toHaveBeenCalledWith({
+      entityType: "news",
+      entity: HISTORY_NEWS[0],
+      options: {},
+    });
+    expect(onNavigatePath).not.toHaveBeenCalled();
+  });
+
+  it("usa detalle local solo como fallback si no hay openFeedDetail global", () => {
+    const onNavigatePath = jest.fn();
+    const wrapper = buildWrapper();
+    const { result } = renderHook(() => useHistorialController({ onNavigatePath }), { wrapper });
+
+    act(() => {
+      result.current.handleSelectNews(HISTORY_NEWS[0]);
+    });
+
     expect(result.current.selectedNews?.id).toBe(HISTORY_NEWS[0].id);
-    expect(openFeedDetail).not.toHaveBeenCalled();
-    expect(onNavigatePath).toHaveBeenCalledWith(
-      FeedRouteService.appendReturnTo(
-        FeedRouteService.buildDetailPath({
-          entityType: "news",
-          entityId: HISTORY_NEWS[0].id,
-          entity: HISTORY_NEWS[0],
-        }),
-        buildHistorialTabPath("news")
-      )
-    );
+    expect(onNavigatePath).not.toHaveBeenCalled();
   });
 
   it("cierra detalle local y vuelve a la URL de listado de historial", () => {

@@ -10,6 +10,8 @@ describe("Historial feed navigation ownership", () => {
     expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
     expect(source).not.toMatch(/navigate\(buildOpinionPath\(/);
     expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
+    expect(source).not.toMatch(/FeedRouteService\.buildDetailPath/);
+    expect(source).not.toMatch(/FeedRouteService\.buildMediaPath/);
   });
 
   it("does not register legacy interaction handlers", () => {

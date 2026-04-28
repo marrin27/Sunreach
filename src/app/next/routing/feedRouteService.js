@@ -2,6 +2,7 @@ import { appendReturnToQuery, resolveSafeReturnPath } from "../navigation/nextNa
 import { buildRouteTextToken } from "../navigation/routeText";
 import { ROUTE_PATHS } from "./helpers/routePaths";
 import { normalizeForumScope, parseScopeSegment } from "./helpers/scopeContext";
+import { hasProfileHandle } from "../../../shared/repositories/profile/selectors";
 
 function normalizeMediaType(value) {
   return String(value).toLowerCase() === "video" ? "video" : "photo";
@@ -50,6 +51,11 @@ function resolveEntityForum(entity = {}) {
 }
 
 function resolveEntityHandle(entity = {}) {
+  const handle = entity?.handle ?? entity?.createdBy?.handle ?? null;
+  return hasProfileHandle(handle) ? handle : null;
+}
+
+function resolveRawEntityHandle(entity = {}) {
   return entity?.handle ?? entity?.createdBy?.handle ?? null;
 }
 
@@ -77,7 +83,7 @@ export function deriveScope({ entityType, entity = null, routeContext = null } =
   if (entity?.forumOnly === true && forum) {
     return {
       forum,
-      handle,
+      handle: resolveRawEntityHandle(entity ?? {}),
       scopeType: "forum",
     };
   }
