@@ -4,6 +4,11 @@ import {
   resolveFeedInteraction,
 } from "../../../../components/feeds/behavior/FeedInteractionRouter";
 import FeedRouteService from "../../../../app/next/routing/feedRouteService";
+import {
+  expectFeedActionDoesNotOpenDetail,
+  expectFeedProfileInteraction,
+  expectOpenFeedDetailCall,
+} from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createListDetailFeedBehaviorContract } from "../ListDetailFeedAdapter";
 
 describe("ListDetailFeedAdapter", () => {
@@ -17,7 +22,7 @@ describe("ListDetailFeedAdapter", () => {
 
     contract.onOpenDetail(news);
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {
@@ -47,7 +52,7 @@ describe("ListDetailFeedAdapter", () => {
     interaction.contract.onOpenMedia(news, media);
 
     expect(interaction.type).toBe(FEED_INTERACTION_RESULT.openMedia);
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {
@@ -64,30 +69,27 @@ describe("ListDetailFeedAdapter", () => {
       originPath: "/lists/lista-1",
     });
 
-    const interaction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.action,
+    expectFeedActionDoesNotOpenDetail({
       entity: { id: "list-news-1" },
       contract,
     });
-
-    expect(interaction.type).not.toBe(FEED_INTERACTION_RESULT.openDetail);
   });
 
   it("profile-click abre perfil si el contrato lo declara", () => {
     const onOpenProfile = jest.fn();
-    const interaction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.profile,
+    const contract = {
+      ...createListDetailFeedBehaviorContract({ originPath: "/lists/lista-1" }),
+      onOpenProfile,
+    };
+
+    expectFeedProfileInteraction({
       entity: { id: "list-news-1" },
       profile: { handle: "@ana" },
-      contract: {
-        ...createListDetailFeedBehaviorContract({ originPath: "/lists/lista-1" }),
-        onOpenProfile,
-      },
+      contract,
     });
 
-    interaction.contract.onOpenProfile({ handle: "@ana" });
+    contract.onOpenProfile({ handle: "@ana" });
 
-    expect(interaction.type).toBe(FEED_INTERACTION_RESULT.openProfile);
     expect(onOpenProfile).toHaveBeenCalledWith({ handle: "@ana" });
   });
 });

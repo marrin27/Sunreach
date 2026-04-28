@@ -1,3 +1,4 @@
+import { expectOpenFeedDetailCall } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createTrendDetailFeedBehaviorContract } from "../TrendDetailFeedAdapter";
 
 describe("TrendDetailFeedAdapter", () => {
@@ -12,7 +13,7 @@ describe("TrendDetailFeedAdapter", () => {
 
     contract.onOpenDetail(news);
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {
@@ -32,7 +33,7 @@ describe("TrendDetailFeedAdapter", () => {
 
     contract.onOpenMedia(news, { id: "trend-media-1", type: "video" });
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {

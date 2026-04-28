@@ -1,3 +1,4 @@
+import { expectOpenFeedDetailCall } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createHistoryFeedBehaviorContract } from "../HistoryFeedAdapter";
 
 describe("HistoryFeedAdapter", () => {
@@ -16,7 +17,7 @@ describe("HistoryFeedAdapter", () => {
 
     expect(result).toBe(true);
     expect(rememberHistoryState).toHaveBeenCalled();
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: { conversationMode: "discursion" },
@@ -31,7 +32,7 @@ describe("HistoryFeedAdapter", () => {
 
     contract.onOpenMedia(news, { id: "historial-media-1", type: "video" });
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {

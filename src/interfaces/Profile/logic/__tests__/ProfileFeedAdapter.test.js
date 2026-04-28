@@ -4,6 +4,10 @@ import {
   resolveFeedInteraction,
 } from "../../../../components/feeds/behavior/FeedInteractionRouter";
 import FeedRouteService from "../../../../app/next/routing/feedRouteService";
+import {
+  expectFeedProfileInteraction,
+  expectOpenFeedDetailCall,
+} from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createProfileFeedBehaviorContract } from "../ProfileFeedAdapter";
 
 const routeContext = { handle: "radardeportivo", scopeType: "handle" };
@@ -21,7 +25,7 @@ describe("ProfileFeedAdapter", () => {
 
     contract.onOpenDetail(news);
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {
@@ -50,7 +54,7 @@ describe("ProfileFeedAdapter", () => {
 
     contract.onOpenDetail(opinion);
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "opinion",
       entity: opinion,
       options: {
@@ -79,7 +83,7 @@ describe("ProfileFeedAdapter", () => {
     interaction.contract.onOpenMedia(news, media);
 
     expect(interaction.type).toBe(FEED_INTERACTION_RESULT.openMedia);
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {
@@ -92,18 +96,18 @@ describe("ProfileFeedAdapter", () => {
 
   it("profile-click abre perfil desde el contrato", () => {
     const onOpenProfile = jest.fn();
-    const interaction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.profile,
+    const contract = {
+      ...createProfileFeedBehaviorContract({ entityType: "news" }),
+      onOpenProfile,
+    };
+
+    expectFeedProfileInteraction({
       entity: { id: "profile-news-1" },
       profile: { handle: "@radardeportivo" },
-      contract: {
-        ...createProfileFeedBehaviorContract({ entityType: "news" }),
-        onOpenProfile,
-      },
+      contract,
     });
 
-    interaction.contract.onOpenProfile({ handle: "@radardeportivo" });
-    expect(interaction.type).toBe(FEED_INTERACTION_RESULT.openProfile);
+    contract.onOpenProfile({ handle: "@radardeportivo" });
     expect(onOpenProfile).toHaveBeenCalledWith({ handle: "@radardeportivo" });
   });
 });

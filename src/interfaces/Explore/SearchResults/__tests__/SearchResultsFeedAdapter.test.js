@@ -1,4 +1,5 @@
 import FeedRouteService from "../../../../app/next/routing/feedRouteService";
+import { expectOpenFeedDetailCall } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createSearchResultsFeedBehaviorContract } from "../SearchResultsFeedAdapter";
 
 describe("SearchResultsFeedAdapter", () => {
@@ -13,7 +14,7 @@ describe("SearchResultsFeedAdapter", () => {
 
     contract.onOpenDetail(news);
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {
@@ -36,7 +37,7 @@ describe("SearchResultsFeedAdapter", () => {
 
     contract.onOpenMedia(news, { id: "search-media-1", type: "photo" });
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {
