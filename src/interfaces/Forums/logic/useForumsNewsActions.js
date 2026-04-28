@@ -1,6 +1,5 @@
 import { getForoById } from "../../../features/forums/repositories/forum";
-import { useCallback, useEffect, useMemo } from "react";
-import openFeedDetailIfAvailable from "../../../app/next/navigation/openFeedDetailIfAvailable";
+import { useCallback, useMemo } from "react";
 import { createForumFeedBehaviorContract } from "./ForumFeedAdapter";
 
 function logForosFeedDebug(step, payload) {
@@ -10,12 +9,10 @@ function logForosFeedDebug(step, payload) {
 
 export default function useForumsNewsActions({
   activeForum,
-  activeTab,
   closeOpinionDetail,
   closeNewsDetail,
   openOpinionDetail,
   openNewsDetail,
-  registerInteractionHandlers,
   rememberForosState,
   setSelectedNewsId,
   setSelectedOpinionId,
@@ -81,39 +78,9 @@ export default function useForumsNewsActions({
     rememberForosState({ selectedNewsId: null });
   }, [closeFeedDetail, closeNewsDetail, rememberForosState]);
 
-  // Legacy bridge for external news opens into Forums/Home forum feeds. The
-  // actual card/media/profile behavior is declared in ForumFeedAdapter below.
-  useEffect(() =>
-    registerInteractionHandlers({
-      openNewsDetail: (news, options = {}) => {
-        if (!news?.id) return;
-
-        const routeContext = activeForum ? buildForumRouteContext(news) : options?.routeContext ?? null;
-
-        const detailOptions = routeContext ? { ...options, routeContext } : options;
-        const openedOnRoute = openFeedDetailIfAvailable({
-          openFeedDetail,
-          entityType: "news",
-          entity: news,
-          options: detailOptions,
-        });
-
-        if (openedOnRoute) {
-          if (!activeForum && activeTab === "home") {
-            rememberForosState({ selectedNewsId: news.id, selectedOpinionId: null });
-          }
-          return;
-        }
-
-        if (!activeForum && activeTab === "home") {
-          handleSelectHomeFeedNews(news);
-          return;
-        }
-
-        openNewsDetail(news.id);
-      },
-    }),
-  [activeForum, activeTab, buildForumRouteContext, handleSelectHomeFeedNews, openFeedDetail, registerInteractionHandlers, rememberForosState]);
+  // External opens now fall through to the provider. feedNavigationContract
+  // derives forum routeContext from entity forum metadata while activeSection is
+  // Foros, so this hook only owns explicit in-view adapter behavior.
 
   const handleCloseOpinionDetail = useCallback(() => {
     closeOpinionDetail();

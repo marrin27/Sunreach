@@ -84,6 +84,37 @@ function resolveFeedEntityId(entityType, entity) {
   return sanitizeRouteSegment(idCandidate);
 }
 
+function resolveForumRouteContextFromEntity(entity = {}) {
+  const normalizedEntity = asObject(entity);
+  const forumCandidate =
+    normalizedEntity.forum?.routeId ??
+    normalizedEntity.forumId ??
+    normalizedEntity.forum?.id ??
+    normalizedEntity.forumName ??
+    normalizedEntity.forumTitle ??
+    normalizedEntity.forum?.title ??
+    null;
+  const forum = sanitizeRouteSegment(forumCandidate);
+
+  if (!forum) {
+    return null;
+  }
+
+  return { forum, scopeType: "forum" };
+}
+
+function resolveRoutedOpenRouteContext({ originViewKey, entity, options } = {}) {
+  if (options?.routeContext) {
+    return options.routeContext;
+  }
+
+  if (originViewKey === "foros") {
+    return resolveForumRouteContextFromEntity(entity);
+  }
+
+  return null;
+}
+
 function resolveBrowserCurrentPath() {
   if (typeof window === "undefined") {
     return null;
@@ -243,8 +274,13 @@ export function createFeedNavigationContract({
     }
 
     const requestedFeedEntity = asObject(entity || options.entity);
+    const routeContext = resolveRoutedOpenRouteContext({
+      originViewKey,
+      entity: requestedFeedEntity,
+      options,
+    });
     const canonicalFeedEntity =
-      resolveFeedEntity(normalizedEntityType, entityId, { routeContext: options.routeContext ?? null }) ??
+      resolveFeedEntity(normalizedEntityType, entityId, { routeContext }) ??
       requestedFeedEntity;
     const feedEntity = asObject(canonicalFeedEntity);
 
@@ -252,15 +288,15 @@ export function createFeedNavigationContract({
       return null;
     }
 
-    const routeContext = resolveFeedRouteContext({
+    const resolvedRouteContext = resolveFeedRouteContext({
       entityType: normalizedEntityType,
       entity: feedEntity,
-      routeContext: options.routeContext ?? null,
+      routeContext,
     });
     const detailPath = FeedRouteService.buildDetailPath({
       entityType: normalizedEntityType,
       entityId,
-      routeContext,
+      routeContext: resolvedRouteContext,
       entity: feedEntity,
     });
     const rawTargetPath = mediaId

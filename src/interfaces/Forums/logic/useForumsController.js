@@ -53,7 +53,7 @@ export default function useForumsController({
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
   const { t } = useI18n();
   const { showFeedback } = useFeedback();
-  const { registerInteractionHandlers, closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const viewStateScope = useViewStateScope();
 
   const scopedInitials = resolveViewStateScopeInitials(viewStateScope, {
@@ -380,12 +380,10 @@ export default function useForumsController({
     forumNewsFeedBehaviorContract,
   } = useForumsNewsActions({
     activeForum,
-    activeTab,
     closeOpinionDetail,
     closeNewsDetail,
     openOpinionDetail,
     openNewsDetail,
-    registerInteractionHandlers,
     rememberForosState,
     setSelectedNewsId,
     setSelectedOpinionId,

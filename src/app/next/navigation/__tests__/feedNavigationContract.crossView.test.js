@@ -145,6 +145,25 @@ describe("feedNavigationContract cross-view regression", () => {
     );
   });
 
+  it("Foros deriva routeContext de foro desde la entidad aunque la news tenga autor", () => {
+    const { contract, navigateToPath } = setup("Foros");
+
+    contract.openFeedDetail({
+      entityType: "news",
+      entity: {
+        id: "forum-news-77",
+        handle: "@tu_redaccion",
+        forumId: "foro-tech",
+        forum: { routeId: "foro-tech" },
+      },
+    });
+
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("/foro-tech/news/forum-news-77"),
+      expect.objectContaining({ state: expect.any(Object) })
+    );
+  });
+
   it.each([
     ["home", "/home"],
     ["foros", "/forums/tabs/home"],
