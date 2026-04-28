@@ -15,7 +15,7 @@ Reglas:
 - Click en card se resuelve como `OPEN_DETAIL`, salvo adapters embedded que declaren otra accion local.
 - Click en avatar se resuelve como `OPEN_PROFILE`.
 - Botones internos y enlaces no abren detalle.
-- Las rutas de detalle/media se construyen con `FeedRouteService` o wrappers que delegan en el.
+- Las rutas de detalle/media se construyen con `FeedRouteService`.
 - No usar `onSelect` ni `onOpenDiscussion` para semantica critica; son compatibilidad legacy.
 - `registerInteractionHandlers` es API legacy de compatibilidad; las vistas de feed no deben usarlo.
 

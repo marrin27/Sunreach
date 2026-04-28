@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { FeedMediaViewer } from "../../../../components/feeds/media/FeedMediaViewer";
 import NewsDetailPanel from "../../../../components/feeds/news/NewsDetailPanel";
 import OpinionDetailPanel from "../../../../components/feeds/opinion/detailPanel/OpinionDetailPanel";
-import { buildFeedMediaViewerPath, parseDetailRoute } from "../helpers/feedRouteHelpers";
+import FeedRouteService from "../feedRouteService";
 import { logFeedDebug } from "../../navigation/feedDebug";
 import NextRouteHost from "./NextRouteHost";
 import { buildProfileNavigationPath } from "./profileNavigation";
@@ -59,7 +59,7 @@ export default function FeedMediaNextPage({
   const detailPanelComponent = entityType === "opinion" ? OpinionDetailPanel : NewsDetailPanel;
   const detailPanelProps = entityType === "opinion" ? { opinion: entity } : { news: entity };
   const currentRouteMediaId = useMemo(() => {
-    const parsedRoute = parseDetailRoute(pathname || "");
+    const parsedRoute = FeedRouteService.parseDetailPath(pathname || "");
     return parsedRoute?.params?.mediaId ?? null;
   }, [pathname]);
 
@@ -67,7 +67,11 @@ export default function FeedMediaNextPage({
     (nextMediaItem) => {
       if (!nextMediaItem?.id) return;
       const currentBasePath = pathname || returnPath || "/home";
-      const nextPath = buildFeedMediaViewerPath(currentBasePath, nextMediaItem.id, nextMediaItem.type ?? "photo");
+      const nextPath = FeedRouteService.buildMediaPathFromDetailPath(
+        currentBasePath,
+        nextMediaItem.id,
+        nextMediaItem.type ?? "photo"
+      );
       const nextPathWithQuery = searchWithPrefix ? `${nextPath}${searchWithPrefix}` : nextPath;
       logFeedDebug("media-next-page", "navigateToMediaPath", {
         pathname,

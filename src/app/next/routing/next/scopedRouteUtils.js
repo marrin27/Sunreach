@@ -1,7 +1,6 @@
 import { getForoByRouteId } from "../../../../features/forums/repositories/forum";
 import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
 import { hasProfileHandle } from "../../../../shared/repositories/profile/selectors";
-import { buildFeedEntityPath } from "../helpers/feedRouteHelpers";
 import FeedRouteService from "../feedRouteService";
 import { normalizeForumScope, parseScopeSegment } from "../helpers/scopeContext";
 import {
@@ -102,7 +101,11 @@ export function isEntityInsideScope(scopeContext, entity) {
 
 export function buildScopedEntityDetailPath(scopeContext, entityType, entityId) {
   const routeContext = toRouteContext(scopeContext);
-  return buildFeedEntityPath(entityType, entityId, routeContext);
+  return FeedRouteService.buildDetailPath({
+    entityType,
+    entityId,
+    routeContext,
+  });
 }
 
 export function buildScopedDetailBackPath(scopeContext, entityType, entityId) {

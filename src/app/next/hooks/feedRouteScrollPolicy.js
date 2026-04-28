@@ -1,4 +1,4 @@
-import { parseDetailRoute } from "../routing/helpers/feedRouteHelpers";
+import FeedRouteService from "../routing/feedRouteService";
 
 function normalizePath(path = "") {
   return typeof path === "string" ? path : "";
@@ -6,7 +6,7 @@ function normalizePath(path = "") {
 
 export function getFeedRouteEntityId(path) {
   const normalizedPath = normalizePath(path);
-  const detailRoute = parseDetailRoute(normalizedPath);
+  const detailRoute = FeedRouteService.parseDetailPath(normalizedPath);
 
   if (detailRoute?.type === "news" || detailRoute?.type === "opinion") {
     const entityId = detailRoute?.params?.newsId ?? detailRoute?.params?.opinionId ?? "";
@@ -36,7 +36,7 @@ export function shouldRestoreFeedScroll({
     return false;
   }
 
-  const fromDetailRoute = parseDetailRoute(normalizedFromPath);
+  const fromDetailRoute = FeedRouteService.parseDetailPath(normalizedFromPath);
 
   if (!fromDetailRoute?.type || !["news", "opinion"].includes(fromDetailRoute.type)) {
     return false;

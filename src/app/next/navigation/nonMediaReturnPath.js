@@ -1,4 +1,4 @@
-import { buildFeedEntityPath, parseDetailRoute } from "../routing/helpers/feedRouteHelpers";
+import FeedRouteService from "../routing/feedRouteService";
 import { buildPathWithQuery, resolveSafeReturnPath } from "./nextNavigationContract";
 import { logFeedDebug } from "./feedDebug";
 import { parseScopeSegment } from "../routing/helpers/scopeContext";
@@ -45,7 +45,7 @@ export function sanitizeNonMediaReturnPath({
     return fallback;
   }
 
-  const parsedRoute = parseDetailRoute(safeCandidatePath);
+  const parsedRoute = FeedRouteService.parseDetailPath(safeCandidatePath);
   const hasMediaSegment =
     safeCandidatePath.includes("/photo/") || safeCandidatePath.includes("/video/");
   const hasMediaQuery = safeCandidatePath.includes("?media=");
@@ -55,11 +55,11 @@ export function sanitizeNonMediaReturnPath({
     const routeEntityId = resolveEntityIdFromRoute(parsedRoute, entityId);
     const scopedRouteContext =
       resolveRouteContextFromScope(parsedRoute?.params?.scope) ?? routeContext;
-    const detailPath = buildFeedEntityPath(
-      routeEntityType,
-      routeEntityId,
-      scopedRouteContext
-    );
+    const detailPath = FeedRouteService.buildDetailPath({
+      entityType: routeEntityType,
+      entityId: routeEntityId,
+      routeContext: scopedRouteContext,
+    });
     const resolvedPath = resolveSafeReturnPath(detailPath, fallbackPath);
     logFeedDebug("non-media-return", "resolved-from-media-segment", {
       safeCandidatePath,

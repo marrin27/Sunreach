@@ -9,7 +9,7 @@ import {
   shouldRestoreFeedScroll,
 } from "../../../app/next/hooks/feedRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
-import { parseDetailRoute } from "../../../app/next/routing/helpers/feedRouteHelpers";
+import FeedRouteService from "../../../app/next/routing/feedRouteService";
 import { createHomeFeedBehaviorContract } from "./HomeFeedAdapter";
 
 export default function useHomeInteractions({
@@ -53,7 +53,7 @@ export default function useHomeInteractions({
 
   useEffect(() => {
     const currentPath = `${location.pathname}${location.search ?? ""}`;
-    const detailRoute = parseDetailRoute(currentPath);
+    const detailRoute = FeedRouteService.parseDetailPath(currentPath);
     const detailEntityId =
       detailRoute?.params?.newsId ??
       detailRoute?.params?.opinionId ??

@@ -1,61 +1,72 @@
-/**
- * @file Utilidad de enrutado y contratos de rutas: routeHelpers.test.
- */
-import {
-  buildFeedEntityPath,
-  buildFeedMediaViewerPath,
-  parseDetailRoute,
-} from "../../helpers/feedRouteHelpers";
+import FeedRouteService from "../../feedRouteService";
 import {
   buildForumsSearchPath,
   buildHistorialNewsDetailPath,
   buildSearchResultsPath,
 } from "../../helpers/viewRouteHelpers";
 
-describe("routeHelpers scoped feed routing", () => {
-  it("buildFeedEntityPath usa un scope único (@handle o foro) para news/opinion", () => {
+describe("FeedRouteService and viewRouteHelpers", () => {
+  it("FeedRouteService uses one scope (@handle or forum) for news/opinion", () => {
     expect(
-      buildFeedEntityPath("news", "news-1", {
-        handle: "@tu_redaccion",
-        forum: "Alertas urbanas en tiempo real",
+      FeedRouteService.buildDetailPath({
+        entityType: "news",
+        entityId: "news-1",
+        routeContext: {
+          handle: "@tu_redaccion",
+          forum: "Alertas urbanas en tiempo real",
+        },
       })
     ).toBe("/@tu_redaccion/news/news-1");
 
     expect(
-      buildFeedEntityPath("opinion", "op-1", {
-        forum: "Alertas urbanas en tiempo real",
+      FeedRouteService.buildDetailPath({
+        entityType: "opinion",
+        entityId: "op-1",
+        routeContext: {
+          forum: "Alertas urbanas en tiempo real",
+        },
       })
     ).toBe("/alertas+urbanas+en+tiempo+real/opinion/op-1");
   });
 
-  it("prioriza el nombre del foro cuando routeContext indica scopeType forum", () => {
+  it("prioritizes forum name when routeContext sets scopeType forum", () => {
     expect(
-      buildFeedEntityPath("news", "news-99", {
-        handle: "@tu_redaccion",
-        forum: "Alertas urbanas en tiempo real",
-        scopeType: "forum",
+      FeedRouteService.buildDetailPath({
+        entityType: "news",
+        entityId: "news-99",
+        routeContext: {
+          handle: "@tu_redaccion",
+          forum: "Alertas urbanas en tiempo real",
+          scopeType: "forum",
+        },
       })
     ).toBe("/alertas+urbanas+en+tiempo+real/news/news-99");
   });
 
-  it("buildFeedMediaViewerPath genera segmentos /video|/photo para rutas scoped y directas", () => {
+  it("generates /video|/photo segments from scoped and direct routes", () => {
     expect(
-      buildFeedMediaViewerPath("/@tu_redaccion/news/news-1", "media-1", "video")
+      FeedRouteService.buildMediaPathFromDetailPath(
+        "/@tu_redaccion/news/news-1",
+        "media-1",
+        "video"
+      )
     ).toBe("/@tu_redaccion/news/news-1/video/media-1");
 
-    expect(buildFeedMediaViewerPath("/news/news-1", "media-2", "photo")).toBe(
-      "/news/news-1/photo/media-2"
-    );
+    expect(
+      FeedRouteService.buildMediaPathFromDetailPath("/news/news-1", "media-2", "photo")
+    ).toBe("/news/news-1/photo/media-2");
   });
 
-  it("serializa búsquedas con separador centralizado para espacios", () => {
-    expect(buildSearchResultsPath("alerta urbana urgente")).toBe("/explore/search?q=alerta+urbana+urgente");
+  it("serializes search routes with centralized spacing separators", () => {
+    expect(buildSearchResultsPath("alerta urbana urgente")).toBe(
+      "/explore/search?q=alerta+urbana+urgente"
+    );
     expect(buildForumsSearchPath("debate abierto", { queryParams: { tab: "para ti" } })).toBe(
       "/forums/search?q=debate+abierto&tab=para%20ti"
     );
   });
 
-  it("buildHistorialNewsDetailPath sincroniza el detalle local de historial usando query params", () => {
+  it("buildHistorialNewsDetailPath syncs local history detail through query params", () => {
     expect(buildHistorialNewsDetailPath("historial-news-1")).toBe(
       "/history/tabs/news?newsId=historial-news-1"
     );
@@ -67,8 +78,8 @@ describe("routeHelpers scoped feed routing", () => {
     ).toBe("/history/tabs/news?newsId=historial-news-2&conversation=discursion");
   });
 
-  it("parseDetailRoute reconoce rutas scoped y media por segmentos", () => {
-    expect(parseDetailRoute("/@tu_redaccion/news/news-1")).toEqual({
+  it("recognizes scoped detail and media route segments", () => {
+    expect(FeedRouteService.parseDetailPath("/@tu_redaccion/news/news-1")).toEqual({
       type: "news",
       params: {
         newsId: "news-1",
@@ -77,7 +88,7 @@ describe("routeHelpers scoped feed routing", () => {
       },
     });
 
-    expect(parseDetailRoute("/alertas-urbanas/opinion/op-1/photo/media-9")).toEqual({
+    expect(FeedRouteService.parseDetailPath("/alertas-urbanas/opinion/op-1/photo/media-9")).toEqual({
       type: "opinion",
       params: {
         opinionId: "op-1",
@@ -86,8 +97,8 @@ describe("routeHelpers scoped feed routing", () => {
         scope: "alertas-urbanas",
       },
     });
-  
-    expect(parseDetailRoute("/news/news-3/video/media-22")).toEqual({
+
+    expect(FeedRouteService.parseDetailPath("/news/news-3/video/media-22")).toEqual({
       type: "news",
       params: {
         newsId: "news-3",
