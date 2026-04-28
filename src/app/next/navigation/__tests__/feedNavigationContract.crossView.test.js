@@ -164,6 +164,23 @@ describe("feedNavigationContract cross-view regression", () => {
     );
   });
 
+  it("Foros sin metadata de foro cae en scope de autor como fallback controlado", () => {
+    const { contract, navigateToPath } = setup("Foros");
+
+    contract.openFeedDetail({
+      entityType: "news",
+      entity: {
+        id: "forum-news-without-forum",
+        handle: "@tu_redaccion",
+      },
+    });
+
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("/@tu_redaccion/news/forum-news-without-forum"),
+      expect.objectContaining({ state: expect.any(Object) })
+    );
+  });
+
   it.each([
     ["home", "/home"],
     ["foros", "/forums/tabs/home"],

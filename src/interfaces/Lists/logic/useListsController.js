@@ -170,10 +170,9 @@ export default function useListsController({ onNavigatePath } = {}) {
     [handleOpenList, navigation.handleOpenProfile]
   );
 
-  // Note: registerInteractionHandlers removed - ListDetailFeedAdapter already
-  // handles card-click via feedBehaviorContract.onOpenDetail, and external opens
-  // fall through to openFeedDetail routed in the provider. AddNewsToList keeps
-  // embedded preview via its own adapter (AddNewsToListFeedAdapter).
+  // ListDetailFeedAdapter handles card-click via feedBehaviorContract.onOpenDetail.
+  // External opens fall through to openFeedDetail routed in the provider.
+  // AddNewsToList keeps embedded preview via AddNewsToListFeedAdapter.
 
   const listDetailContextValue = {
     onBack: detailActions.handleBackToOverview,

@@ -17,7 +17,7 @@ Reglas:
 - Botones internos y enlaces no abren detalle.
 - Las rutas de detalle/media se construyen con `FeedRouteService` o wrappers que delegan en el.
 - No usar `onSelect` ni `onOpenDiscussion` para semantica critica; son compatibilidad legacy.
-- `registerInteractionHandlers` es solo puente temporal para llamadas externas, no para definir card/media/profile.
+- `registerInteractionHandlers` es API legacy de compatibilidad; las vistas de feed no deben usarlo.
 
 ## Legacy y migracion
 
@@ -29,9 +29,8 @@ Reglas:
 - `onOpenDiscussion` solo puede mantenerse como accion interna de reply/
   discursion dentro de la barra de acciones. No debe usarse como apertura
   principal de card.
-- `registerInteractionHandlers` es un puente temporal para llamadas externas
-  cuando una vista ya esta montada. No puede redefinir media-click, card-click
-  ni profile-click de un feed que tenga contrato.
+- `registerInteractionHandlers` no debe usarse en vistas de feed. No puede
+  redefinir card-click, media-click, profile-click ni openDetail de feeds.
 - Los flujos embedded deben nombrar su intencion en el adapter. Por ejemplo,
   AddNewsToList declara el preview local en `onOpenDetail` del contrato; no usa
   `onSelect` generico.
@@ -41,9 +40,8 @@ Reglas:
 
 ## Aperturas externas y registry legacy
 
-- `registerInteractionHandlers` es temporal. Solo existe para compatibilidad
-  con vistas ya montadas que aun mantienen panel local, fallback local o
-  restauracion de estado.
+- `registerInteractionHandlers` queda como API legacy de compatibilidad en
+  `FeedInteractionContext`; las vistas de feed actuales no lo usan.
 - Nuevas vistas no deben registrarse en el registry. Deben declarar un adapter
   y, para aperturas externas, navegar mediante URL.
 - Una apertura externa routed debe construir su destino con `FeedRouteService`:
@@ -54,12 +52,10 @@ Reglas:
 - Los adapters gobiernan los clicks internos: card, media, perfil y acciones.
   El registry no puede decidir media-click, profile-click ni card-click de un
   feed migrado.
-- Se permite mantener un handler registrado solo si documenta un flujo temporal:
-  panel embedded/local, preview, restauracion de scroll o integracion externa no
-  migrada.
-- Para migrar un handler registrado, mover la apertura a un punto explicito de
-  navegacion: resolver entidad/scope, llamar a `FeedRouteService`, preservar
-  `returnTo` y dejar que el route host hidrate la vista.
+- Si alguien cree necesitar el registry, primero debe justificar por que no
+  puede resolver el flujo con adapter, URL y `FeedRouteService`.
+- No debe usarse para card-click, media-click, profile-click ni openDetail de
+  feeds.
 - History es el primer piloto sin `registerInteractionHandlers`: sus clicks
   internos siguen usando `HistoryFeedAdapter`, y las aperturas externas caen en
   `openFeedDetail` routed del provider.
@@ -72,35 +68,14 @@ Reglas:
 
 ## Estado de migracion del registry
 
-| Vista | Registry | Clasificacion | Justificacion |
-|-------|----------|---------------|---------------|
-| History | Sin registry | A | Clicks internos via HistoryFeedAdapter; apertura externa via openFeedDetail routed |
-| TrendDetail | Sin registry | A | Clicks internos via TrendDetailFeedAdapter; apertura externa via openFeedDetail routed |
-| Home | Sin registry | A | Clicks internos via HomeFeedAdapter; apertura externa via openFeedDetail routed |
-| Lists/ListDetail | Sin registry | A | ListDetailFeedAdapter maneja card/media; apertura externa via openFeedDetail routed |
-| Forums | Sin registry | A | `feedNavigationContract` deriva routeContext de foro desde metadata de entidad mientras activeSection es Foros |
-| Profile | Sin registry | A | Clicks internos via ProfileFeedAdapter; apertura externa via openFeedDetail routed |
-| SearchResults | Sin registry | A | Clicks internos via SearchResultsFeedAdapter; apertura externa via openFeedDetail routed |
-| AddNewsToList | Embedded sin registry | D | Preview local via onPreviewNews en AddNewsToListFeedAdapter; no forzar URL-only |
-
-### Clasificacion
-
-- **A**: Se puede eliminar registerInteractionHandlers ahora
-- **B**: Se puede migrar parcialmente
-- **C**: No se puede eliminar todavia (panel local/fallback/restauracion)
-- **D**: No se puede eliminar (flujo embedded real)
-
-### Condiciones para eliminacion
-
-Para que una vista pueda eliminar su registry:
-1. Clicks internos usan adapter (`feedBehaviorContract`)
-2. card-click usa `FeedBehaviorContract.onOpenDetail`
-3. media-click usa `OPEN_MEDIA`
-4. profile-click usa `OPEN_PROFILE`
-5. Apertura externa puede caer en `openFeedDetail` routed del provider
-6. `FeedRouteService` construye la ruta
-7. `returnTo` se conserva
-8. `originPath` se conserva
-9. scope se conserva si aplica
-10. La vista hidrata desde URL
-11. Tests cubren el flujo
+| Vista | Estado | Justificacion |
+|-------|--------|---------------|
+| History | Sin registry | Clicks internos via HistoryFeedAdapter; apertura externa via openFeedDetail routed |
+| TrendDetail | Sin registry | Clicks internos via TrendDetailFeedAdapter; apertura externa via openFeedDetail routed |
+| Home | Sin registry | Clicks internos via HomeFeedAdapter; apertura externa via openFeedDetail routed |
+| Lists/ListDetail | Sin registry | ListDetailFeedAdapter maneja card/media; apertura externa via openFeedDetail routed |
+| Forums | Sin registry | `feedNavigationContract` deriva routeContext de foro desde metadata de entidad mientras activeSection es Foros |
+| Profile | Sin registry | Clicks internos via ProfileFeedAdapter; apertura externa via openFeedDetail routed |
+| SearchResults | Sin registry | Clicks internos via SearchResultsFeedAdapter; apertura externa via openFeedDetail routed |
+| AddNewsToList | Embedded sin registry | Preview local via onPreviewNews en AddNewsToListFeedAdapter; no forzar URL-only |
+| FeedInteractionContext | API legacy no usada por vistas | Permanece solo para compatibilidad y tests legacy |

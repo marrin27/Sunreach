@@ -7,23 +7,41 @@ function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
 }
 
+function listSourceFiles(relativeDir) {
+  const absoluteDir = path.join(root, relativeDir);
+  const entries = fs.readdirSync(absoluteDir, { withFileTypes: true });
+
+  return entries.flatMap((entry) => {
+    const absolutePath = path.join(absoluteDir, entry.name);
+    const relativePath = path.relative(root, absolutePath).replace(/\\/g, "/");
+
+    if (entry.isDirectory()) {
+      if (entry.name === "__tests__") return [];
+      return listSourceFiles(relativePath);
+    }
+
+    if (!/\.(js|jsx)$/.test(entry.name)) return [];
+    return [relativePath];
+  });
+}
+
 describe("Feed registry migration status", () => {
-  const noRegistryViews = [
-    ["History", "src/interfaces/History/logic/useHistoryController.js"],
-    ["TrendDetail", "src/interfaces/Explore/TrendDetail/TrendDetail.logic.js"],
-    ["Home", "src/interfaces/Home/logic/useHomeInteractions.js"],
-    ["Lists/ListDetail", "src/interfaces/Lists/logic/useListsController.js"],
-    ["Forums", "src/interfaces/Forums/logic/useForumsNewsActions.js"],
-    ["Forums controller", "src/interfaces/Forums/logic/useForumsController.js"],
-    ["Profile", "src/interfaces/Profile/parts/ProfileTimeline/ProfileTimeline.logic.js"],
-    ["SearchResults", "src/interfaces/Explore/SearchResults/SearchResults.page.jsx"],
-    ["AddNewsToList adapter", "src/interfaces/Lists/logic/AddNewsToListFeedAdapter.js"],
+  const feedViewDirs = [
+    ["Home", "src/interfaces/Home"],
+    ["History", "src/interfaces/History"],
+    ["TrendDetail", "src/interfaces/Explore/TrendDetail"],
+    ["Forums", "src/interfaces/Forums"],
+    ["Lists/AddNewsToList", "src/interfaces/Lists"],
+    ["Profile", "src/interfaces/Profile"],
+    ["SearchResults", "src/interfaces/Explore/SearchResults"],
   ];
 
-  test.each(noRegistryViews)("%s no registra registerInteractionHandlers", (_, relativePath) => {
-    const source = read(relativePath);
+  test.each(feedViewDirs)("%s no importa ni llama registerInteractionHandlers", (_, relativeDir) => {
+    const offenders = listSourceFiles(relativeDir).filter((relativePath) =>
+      /\bregisterInteractionHandlers\b/.test(read(relativePath))
+    );
 
-    expect(source).not.toMatch(/registerInteractionHandlers\s*\(/);
+    expect(offenders).toEqual([]);
   });
 
   it("Forums no mantiene bridges legacy de detalle", () => {
