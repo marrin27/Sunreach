@@ -1,4 +1,4 @@
-import styles from "../../FeedDetailPanel.module.css";
+import styles from "./FeedDetailPrimaryNewsBlock.module.css";
 
 export default function FeedDetailPrimaryNewsBlock({
   isActiveNews,

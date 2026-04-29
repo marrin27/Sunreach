@@ -1,4 +1,4 @@
-import styles from "../../FeedDetailPanel.module.css";
+import styles from "./FeedDetailPagesList.module.css";
 
 export default function FeedDetailPagesList({
   newsPages,
