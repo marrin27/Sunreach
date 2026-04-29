@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import styles from "./FeedVideoPlayer.module.css";
 import { useI18n } from "../../../shared/contexts/I18nContext";
+import { formatVideoTime } from "./FeedVideoPlayer.utils";
 
 export default function FeedVideoPlayer({
   source,
@@ -460,15 +461,6 @@ export default function FeedVideoPlayer({
     .filter(Boolean)
     .join(" ");
 
-  const formatTime = (timeInSeconds) => {
-    if (!Number.isFinite(timeInSeconds)) return "0:00";
-    const totalSeconds = Math.max(0, Math.floor(timeInSeconds));
-    const minutes = Math.floor(totalSeconds / 60);
-    const seconds = totalSeconds % 60;
-    const paddedSeconds = seconds < 10 ? `0${seconds}` : seconds;
-    return `${minutes}:${paddedSeconds}`;
-  };
-
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
   const displayedVolume = isMuted ? 0 : volume;
   const volumeProgress = Math.min(100, Math.max(0, displayedVolume * 100));
@@ -577,9 +569,9 @@ export default function FeedVideoPlayer({
                   aria-label={t('media.videoProgressBar', {}, 'Barra de progreso del video')}
                 />
                 <div className={styles.timeMarker}>
-                  <span className={styles.timeValue}>{formatTime(currentTime)}</span>
+                  <span className={styles.timeValue}>{formatVideoTime(currentTime)}</span>
                   <span className={styles.separator}>/</span>
-                  <span className={styles.timeValue}>{formatTime(duration || 0)}</span>
+                  <span className={styles.timeValue}>{formatVideoTime(duration || 0)}</span>
                 </div>
               </div>
             </div>

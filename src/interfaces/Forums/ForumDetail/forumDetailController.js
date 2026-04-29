@@ -133,6 +133,9 @@ export function useForumDetailController({
       return;
     }
 
+    if (tabId !== "news") {
+      onCloseNewsDetail?.();
+    }
     setActiveTab(tabId);
     onTabRouteChange?.(tabId);
   };
@@ -309,13 +312,6 @@ export function useForumDetailController({
       onCloseNewsDetail?.();
     }
   }, [newsItems, onCloseNewsDetail, selectedNewsId]);
-
-  useEffect(() => {
-    if (activeTab === "noticias" || !selectedNewsId) {
-      return;
-    }
-    onCloseNewsDetail?.();
-  }, [activeTab, onCloseNewsDetail, selectedNewsId]);
 
   useEffect(() => {
     setSelectedNewsNewsId(null);

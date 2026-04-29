@@ -4,6 +4,13 @@ import IconButton from "../../uiUtils/IconButton";
 import ConfirmationDialog from "../../uiUtils/ConfirmationDialog";
 import styles from "./MediaCropModal.module.css";
 import { useI18n } from "../../../shared/contexts/I18nContext";
+import {
+  buildCropConfirmation,
+  computeBaseContainSize,
+  computeFramePx,
+  clampPan,
+  computeMinZoom,
+} from "./mediaCropGeometry";
 
 /**
  * Cropper REAL (estilo Instagram):
@@ -13,72 +20,6 @@ import { useI18n } from "../../../shared/contexts/I18nContext";
  * - La imagen SIEMPRE cubre el frame (sin huecos).
  * - Devuelve crop en píxeles reales (cropPx) de la imagen original.
  */
-
-function computeFramePx(stageW, stageH, ratio /* width/height o null */) {
-  if (!ratio) return { x: 0, y: 0, w: stageW, h: stageH };
-
-  const stageRatio = stageW / stageH;
-  let w, h;
-
-  if (stageRatio > ratio) {
-    // limitamos por altura
-    h = stageH;
-    w = h * ratio;
-  } else {
-    // limitamos por ancho
-    w = stageW;
-    h = w / ratio;
-  }
-
-  return {
-    x: (stageW - w) / 2,
-    y: (stageH - h) / 2,
-    w,
-    h,
-  };
-}
-
-function computeBaseContainSize(stageW, stageH, naturalW, naturalH) {
-  const scale = Math.min(stageW / naturalW, stageH / naturalH);
-  return {
-    baseW: naturalW * scale,
-    baseH: naturalH * scale,
-  };
-}
-
-function clampPan({ pan, frame, stageW, stageH, baseW, baseH, zoom }) {
-  // Imagen (display) size
-  const dispW = baseW * zoom;
-  const dispH = baseH * zoom;
-
-  // Centro del stage
-  const stageCx = stageW / 2;
-  const stageCy = stageH / 2;
-
-  // Top-left de imagen si pan=0
-  // imgLeft = (centerX - dispW/2) + pan.x
-  // imgTop  = (centerY - dispH/2) + pan.y
-  //
-  // Condición "sin huecos" dentro del frame:
-  // imgLeft <= frame.x
-  // imgRight >= frame.x + frame.w
-  // => pan.x en [minX, maxX]
-  const minX = (frame.x + frame.w) - (stageCx + dispW / 2);
-  const maxX = frame.x - (stageCx - dispW / 2);
-
-  const minY = (frame.y + frame.h) - (stageCy + dispH / 2);
-  const maxY = frame.y - (stageCy - dispH / 2);
-
-  return {
-    x: Math.min(Math.max(pan.x, minX), maxX),
-    y: Math.min(Math.max(pan.y, minY), maxY),
-  };
-}
-
-function computeMinZoom({ frameW, frameH, baseW, baseH }) {
-  // Necesitamos que baseW*zoom >= frameW y baseH*zoom >= frameH
-  return Math.max(frameW / baseW, frameH / baseH, 1);
-}
 
 export default function MediaCropModal({
   isOpen,
@@ -311,40 +252,7 @@ export default function MediaCropModal({
   const handleConfirmCrop = useCallback(() => {
     if (!state) return;
 
-    const { frame, pan, zoom, stageW, stageH, img } = state;
-
-    const dispW = img.baseW * zoom;
-    const dispH = img.baseH * zoom;
-
-    const stageCx = stageW / 2;
-    const stageCy = stageH / 2;
-
-    // Top-left de imagen en stage (px)
-    const imgLeft = (stageCx - dispW / 2) + pan.x;
-    const imgTop = (stageCy - dispH / 2) + pan.y;
-
-    // Frame -> coords en "base pixels" (zoom=1)
-    const cropBaseX = (frame.x - imgLeft) / zoom;
-    const cropBaseY = (frame.y - imgTop) / zoom;
-    const cropBaseW = frame.w / zoom;
-    const cropBaseH = frame.h / zoom;
-
-    // base -> natural
-    const scale = img.naturalW / img.baseW; // uniforme (contain)
-    const cropPx = {
-      x: Math.round(cropBaseX * scale),
-      y: Math.round(cropBaseY * scale),
-      width: Math.round(cropBaseW * scale),
-      height: Math.round(cropBaseH * scale),
-    };
-
-    onConfirm?.({
-      aspectId: state.aspectId,
-      aspectRatio: state.aspectRatio,
-      zoom: state.zoom,
-      pan: state.pan,
-      cropPx, // ✅ ESTO es el recorte real en píxeles de la imagen original
-    });
+    onConfirm?.(buildCropConfirmation(state));
 
     onClose?.();
   }, [state, onConfirm, onClose]);

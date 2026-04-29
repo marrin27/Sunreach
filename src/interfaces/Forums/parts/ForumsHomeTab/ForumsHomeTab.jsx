@@ -4,6 +4,7 @@ import { useI18n } from "../../../../shared/contexts/I18nContext";
 export default function ForumsHomeTab({
   activeForumFeed,
   activeForumFeedId,
+  feedBehaviorContract,
   feedForumItems,
   handleSelectTab,
   homeFeedNews,
@@ -15,6 +16,7 @@ export default function ForumsHomeTab({
     <ForumHomeFeedSection
       activeForumFeed={activeForumFeed}
       activeForumFeedId={activeForumFeedId}
+      feedBehaviorContract={feedBehaviorContract}
       feedForumItems={feedForumItems}
       setActiveForumFeedId={setActiveForumFeedId}
       handleSelectForumsTab={handleSelectTab}

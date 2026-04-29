@@ -7,19 +7,12 @@ import {
   useState,
 } from "react";
 
-import { LIMITS } from "../../../../shared/constants/constants";
 import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
 import { useI18n } from "../../../../shared/contexts/I18nContext";
 import {
-  getMediaValidationMessage,
-  validateMediaFile,
-} from "../../../../shared/utils/mediaValidation";
-import {
-  CROP_RATIO_OPTIONS,
   buildComposerDraftFromNews,
   createComposerDraft,
   createComposerEntry,
-  findCropOptionByAspect,
   isOpinionPresetNews,
   resolveOpinionTypeFromPresetNews,
   resolvePollOptionsFromPresetNews,
@@ -32,6 +25,7 @@ import {
   markComposerDraftValidation,
 } from "../newsComposerPayload";
 import useNewsComposerDropdowns from "./useNewsComposerDropdowns";
+import useNewsComposerMedia from "./useNewsComposerMedia";
 import useNewsComposerPoll from "./useNewsComposerPoll";
 
 export function useNewsComposerController({
@@ -84,8 +78,6 @@ export function useNewsComposerController({
     setIsForumListOpen,
     setIsOpinionTypeListOpen,
   } = dropdowns.actions;
-  const [cropModalState, setCropModalState] = useState(null);
-  const fileInputRef = useRef(null);
   const linkInputRef = useRef(null);
   const topicInputRef = useRef(null);
   const composerTextareaRef = useRef(null);
@@ -98,44 +90,6 @@ export function useNewsComposerController({
       : null;
   const isComposerModeLocked = Boolean(forumContext?.lockComposerMode && forcedComposerMode) || isEditingPreset;
   const isForumAudienceLocked = Boolean(forumContext?.lockForumAudience && forumContext?.forumId) || isEditingPreset;
-
-  const resetComposerState = useCallback(
-    (nextDraft = createComposerDraft(), options = {}) => {
-      setComposerDraft(nextDraft);
-      setIsFocused(false);
-      setComposerMode(options.composerMode ?? (forcedComposerMode ?? "noticia"));
-      setOpinionType(options.opinionType ?? "default");
-      resetPollState(options);
-      setSelectedForumIds(() => (forumContext?.forumId ? [forumContext.forumId] : []));
-      closeDropdowns();
-      setCropModalState(null);
-
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
-      }
-      if (linkInputRef.current) {
-        linkInputRef.current.value = "";
-      }
-      if (composerTextareaRef.current) {
-        composerTextareaRef.current.style.height = "";
-      }
-    },
-    [closeDropdowns, forcedComposerMode, forumContext?.forumId, resetPollState]
-  );
-
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    if (forcedComposerMode) {
-      setComposerMode(forcedComposerMode);
-    }
-
-    if (forumContext?.forumId && isForumAudienceLocked) {
-      setSelectedForumIds([forumContext.forumId]);
-    }
-  }, [forcedComposerMode, forumContext?.forumId, isForumAudienceLocked, isOpen]);
 
   const opinionTypeOptions = useMemo(
     () => [
@@ -155,30 +109,6 @@ export function useNewsComposerController({
   useEffect(() => {
     clearPollError();
   }, [clearPollError, composerMode, opinionType]);
-
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    if (presetNews) {
-      const isOpinionPreset = isOpinionPresetNews(presetNews);
-      const nextOpinionType = isOpinionPreset
-        ? resolveOpinionTypeFromPresetNews(presetNews)
-        : "default";
-      resetComposerState(buildComposerDraftFromNews(presetNews), {
-        composerMode: isOpinionPreset ? "opinion" : "noticia",
-        opinionType: nextOpinionType,
-        pollOptions: nextOpinionType === "poll" ? resolvePollOptionsFromPresetNews(presetNews) : ["", ""],
-        pollAllowsMultiple: Boolean(presetNews?.poll?.allowMultiple),
-      });
-      return;
-    }
-
-    resetComposerState(createComposerDraft(), {
-      composerMode: forcedComposerMode ?? "noticia",
-    });
-  }, [forcedComposerMode, isOpen, presetNews, resetComposerState]);
 
   const updateComposerDraft = useCallback((recipe) => {
     setComposerDraft((previous) => recipe(previous));
@@ -229,6 +159,87 @@ export function useNewsComposerController({
     });
   }, []);
 
+  const {
+    cropModalState,
+    fileInputRef,
+    handleAddMediaClick,
+    handleFilesSelected,
+    handleOpenCropModal,
+    handleCloseCropModal,
+    handleConfirmCrop,
+    handleRemoveMediaItem,
+    resetMediaState,
+  } = useNewsComposerMedia({
+    showFeedback,
+    updateComposerEntry,
+    updateComposerEntryByIndex,
+  });
+
+  const resetComposerState = useCallback(
+    (nextDraft = createComposerDraft(), options = {}) => {
+      setComposerDraft(nextDraft);
+      setIsFocused(false);
+      setComposerMode(options.composerMode ?? (forcedComposerMode ?? "noticia"));
+      setOpinionType(options.opinionType ?? "default");
+      resetPollState(options);
+      setSelectedForumIds(() => (forumContext?.forumId ? [forumContext.forumId] : []));
+      closeDropdowns();
+      resetMediaState();
+
+      if (linkInputRef.current) {
+        linkInputRef.current.value = "";
+      }
+      if (composerTextareaRef.current) {
+        composerTextareaRef.current.style.height = "";
+      }
+    },
+    [
+      closeDropdowns,
+      forcedComposerMode,
+      forumContext?.forumId,
+      resetMediaState,
+      resetPollState,
+    ]
+  );
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    if (forcedComposerMode) {
+      setComposerMode(forcedComposerMode);
+    }
+
+    if (forumContext?.forumId && isForumAudienceLocked) {
+      setSelectedForumIds([forumContext.forumId]);
+    }
+  }, [forcedComposerMode, forumContext?.forumId, isForumAudienceLocked, isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    if (presetNews) {
+      const isOpinionPreset = isOpinionPresetNews(presetNews);
+      const nextOpinionType = isOpinionPreset
+        ? resolveOpinionTypeFromPresetNews(presetNews)
+        : "default";
+      resetComposerState(buildComposerDraftFromNews(presetNews), {
+        composerMode: isOpinionPreset ? "opinion" : "noticia",
+        opinionType: nextOpinionType,
+        pollOptions: nextOpinionType === "poll" ? resolvePollOptionsFromPresetNews(presetNews) : ["", ""],
+        pollAllowsMultiple: Boolean(presetNews?.poll?.allowMultiple),
+      });
+      return;
+    }
+
+    resetComposerState(createComposerDraft(), {
+      composerMode: forcedComposerMode ?? "noticia",
+    });
+  }, [forcedComposerMode, isOpen, presetNews, resetComposerState]);
+
   const resolveComposerEntry = useCallback((draft) => {
     if (draft.activePageIndex == null) {
       return draft;
@@ -268,70 +279,6 @@ export function useNewsComposerController({
       topicInputRef.current?.focus();
     }
   }, [activeEntry.isEditingTopic]);
-
-  const handleAddMediaClick = () => {
-    fileInputRef.current?.click();
-  };
-
-  const handleFilesSelected = async (event) => {
-    const files = Array.from(event.target.files || []);
-    if (!files.length) return;
-
-    const acceptedFiles = files.filter(
-      (file) => file.type.startsWith("image/") || file.type.startsWith("video/")
-    );
-
-    if (!acceptedFiles.length) {
-      event.target.value = "";
-      return;
-    }
-
-    const validationResults = await Promise.all(
-      acceptedFiles.map(async (file) => {
-        try {
-          const result = await validateMediaFile(file);
-          return { file, ...result };
-        } catch (error) {
-          console.error("No se pudo validar el archivo multimedia", error);
-          return { file, isValid: false, reason: "format" };
-        }
-      })
-    );
-
-    const validFiles = validationResults.filter((result) => result.isValid);
-    const invalidFiles = validationResults.filter((result) => !result.isValid);
-
-    if (invalidFiles.length) {
-      invalidFiles.forEach((result) => {
-        showFeedback?.({
-          message: getMediaValidationMessage(result.file, result.reason),
-        });
-      });
-    }
-
-    updateComposerEntry((draft) => {
-      const remainingSlots = Math.max(0, LIMITS.newsMediaMaxItems - draft.mediaItems.length);
-      const filesToInclude = validFiles.slice(0, remainingSlots);
-
-      return {
-        ...draft,
-        mediaItems: [
-          ...draft.mediaItems,
-          ...filesToInclude.map((result, index) => ({
-            id: `${Date.now()}-modal-${index}`,
-            name: result.file.name,
-            type: result.file.type.startsWith("video") ? "video" : "image",
-            previewUrl: URL.createObjectURL(result.file),
-            aspectRatio: result.aspectRatio ?? null,
-            objectFit: result.objectFit ?? null,
-          })),
-        ],
-        attachmentError: false,
-      };
-    });
-
-    event.target.value = "";
-  };
 
   const handleToggleLinkInput = () => {
     updateComposerEntry((draft) => ({
@@ -412,10 +359,7 @@ export function useNewsComposerController({
     }
 
     if (type === "media") {
-      updateComposerEntry((draft) => ({
-        ...draft,
-        mediaItems: draft.mediaItems.filter((item) => item.id !== id),
-      }));
+      handleRemoveMediaItem(id);
       return;
     }
 
@@ -460,52 +404,6 @@ export function useNewsComposerController({
       };
     });
   };
-
-  const handleOpenCropModal = useCallback((pageIndex, item) => {
-    if (!item || item.type !== "image") {
-      return;
-    }
-
-    const autoOption = findCropOptionByAspect(item.aspectRatio);
-
-    setCropModalState({
-      pageIndex,
-      itemId: item.id,
-      previewUrl: item.previewUrl,
-      name: item.name,
-      aspectOptions: CROP_RATIO_OPTIONS,
-      autoOption,
-      initialCrop: item.crop ? { ...item.crop } : null,
-    });
-  }, []);
-
-  const handleCloseCropModal = useCallback(() => {
-    setCropModalState(null);
-  }, []);
-
-  const handleConfirmCrop = useCallback(
-    (nextCrop) => {
-      if (!cropModalState || !nextCrop) {
-        return;
-      }
-
-      updateComposerEntryByIndex(cropModalState.pageIndex, (entry) => ({
-        ...entry,
-        mediaItems: entry.mediaItems.map((item) =>
-          item.id === cropModalState.itemId
-            ? {
-                ...item,
-                crop: {
-                  ...nextCrop,
-                },
-              }
-            : item
-        ),
-      }));
-      handleCloseCropModal();
-    },
-    [cropModalState, handleCloseCropModal, updateComposerEntryByIndex]
-  );
 
   const shouldRequireAttachments = composerMode === "noticia";
 
@@ -595,7 +493,7 @@ export function useNewsComposerController({
       setSelectedForumIds([forumId]);
       setIsForumListOpen(false);
     },
-    [isForumAudienceLocked]
+    [isForumAudienceLocked, setIsForumListOpen]
   );
 
   const { contentIsEmpty, attachmentsAreEmpty } = evaluateComposerEntry(activeEntry);
