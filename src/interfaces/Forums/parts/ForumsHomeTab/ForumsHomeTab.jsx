@@ -1,5 +1,5 @@
 import ForumHomeFeedSection from "../../../../components/feeds/forumHome/ForumHomeFeedSection";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../contexts/I18nContext";
 
 export default function ForumsHomeTab({
   activeForumFeed,

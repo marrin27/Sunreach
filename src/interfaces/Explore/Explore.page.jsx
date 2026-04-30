@@ -1,7 +1,7 @@
 import { useMemo, useRef } from "react";
 
 import styles from "./Explore.module.css";
-import sharedStyles from "./shared/ExploreShared.module.css";
+import sharedStyles from "./core/ExploreShared.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TabsNav } from "../../components/menus/TabsNav";
@@ -11,21 +11,21 @@ import {
   exploreTimelines,
   exploreVoiceProfiles,
 } from "../../features/explore/repositories/exploreRepository";
-import { getInitials, getTrendSinceLabelKey } from "../../shared/utils/trends";
+import { getInitials, getTrendSinceLabelKey } from "../../utils/trends";
 import ExploreSearchBar from "../../components/uiUtils/ExploreSearchBar";
-import { CURRENT_PROFILE_HANDLE } from "../../shared/domain/profiles";
-import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
-import { LIMITS } from "../../shared/constants/constants";
+import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
+import { getProfileByHandle } from "../../repositories/profile/selectors";
+import { LIMITS } from "../../constants/constants";
 import { buildSearchResultsPath } from "../../app/next/routing/helpers/viewRouteHelpers";
-import useParallelAsideScroll from "../../shared/utils/useParallelAsideScroll";
-import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
-import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
-import { useAppShell } from "../../shared/contexts/AppShellContext";
-import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
-import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
-import { useI18n } from "../../shared/contexts/I18nContext";
+import useParallelAsideScroll from "../../utils/useParallelAsideScroll";
+import useProfileNavigation from "../../hooks/useProfileNavigation";
+import useViewNavigationActions from "../../hooks/useViewNavigationActions";
+import { useAppShell } from "../../contexts/AppShellContext";
+import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
+import { useViewStateScope } from "../../contexts/ViewStateScopeContext";
+import { useI18n } from "../../contexts/I18nContext";
 import useExploreController from "./logic/useExploreController";
-import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 
 export default function ExplorePage({
   onOpenTrend,

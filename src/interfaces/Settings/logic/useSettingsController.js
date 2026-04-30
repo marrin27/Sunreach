@@ -1,12 +1,12 @@
 import { useMemo, useRef, useState, useEffect } from "react";
 
-import { useAppShell } from "../../../shared/contexts/AppShellContext";
-import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
-import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
+import { useAppShell } from "../../../contexts/AppShellContext";
+import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
+import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
 import { buildSettingsPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../contexts/I18nContext";
 import { useUiStore } from "../../../app/next/state/uiStore";
-import { logFontSizeDebug, readFontSizeDomSnapshot } from "../../../shared/utils/debug/fontSizeDebug";
+import { logFontSizeDebug, readFontSizeDomSnapshot } from "../../../utils/debug/fontSizeDebug";
 import {
   SETTINGS_BY_SECTION,
   SETTINGS_DRILLDOWN,

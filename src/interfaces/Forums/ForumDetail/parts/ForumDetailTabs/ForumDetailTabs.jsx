@@ -1,5 +1,5 @@
 import { TabsNav } from "../../../../../components/menus/TabsNav";
-import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./ForumDetailTabs.module.css";
 
 export function ForumDetailTabs({ tabs, activeTab, onTabChange }) {

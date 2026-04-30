@@ -1,18 +1,18 @@
-import exploreSharedStyles from "../shared/ExploreShared.module.css";
+import exploreSharedStyles from "../core/ExploreShared.module.css";
 import styles from "./SearchResults.module.css";
 import { searchResultTabs } from "./SearchResults.selectors";
 import { NewsDetailPanel } from "../../../components/feeds";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
-import { LIMITS } from "../../../shared/constants/constants";
+import { LIMITS } from "../../../constants/constants";
 import ExploreSearchBar from "../../../components/uiUtils/ExploreSearchBar";
-import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
-import { useI18n } from "../../../shared/contexts/I18nContext";
-import { NewsProfileProvider } from "../../../shared/contexts/NewsProfileContext";
+import { SidebarActionsProvider } from "../../../contexts/SidebarActionsContext";
+import { useI18n } from "../../../contexts/I18nContext";
+import { NewsProfileProvider } from "../../../contexts/NewsProfileContext";
 import SearchResultsHeader from "./SearchResultsHeader/SearchResultsHeader";
 import PeopleResultsList from "./PeopleResultsList/PeopleResultsList";
 import NewsResultsList from "./NewsResultsList/NewsResultsList";
-import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
 import useSearchResultsController from "./logic/useSearchResultsController";
 
 /**

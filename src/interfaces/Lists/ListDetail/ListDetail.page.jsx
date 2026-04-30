@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
 
 import styles from "./ListDetail.module.css";
-import { LIMITS } from "../../../shared/constants/constants";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { LIMITS } from "../../../constants/constants";
+import { useI18n } from "../../../contexts/I18nContext";
 import { useListDetailContext } from "../contexts/ListDetailContext";
 import { buildListMetaLabel, getListPermissions } from "../listActions.helpers";
 import ListDetailHeader from "./parts/ListDetailHeader/ListDetailHeader";
 import ListDetailNews from "./parts/ListDetailNews/ListDetailNews";
-import { toNewsTimestamp } from "../../../shared/repositories/utils/dateContract";
+import { toNewsTimestamp } from "../../../repositories/utils/dateContract";
 
 /**
  * Encapsula la vista detallada de una lista reutilizando la disposición

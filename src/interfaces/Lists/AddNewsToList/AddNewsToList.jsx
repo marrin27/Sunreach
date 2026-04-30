@@ -7,13 +7,13 @@ import {
 
 import styles from "./AddNewsToList.module.css";
 import { addNewsSearchDataset, addNewsTabs, buildUserDefaultDataset } from "./feature-data";
-import { LIMITS } from "../../../shared/constants/constants";
+import { LIMITS } from "../../../constants/constants";
 import { TabsNav } from "../../../components/menus/TabsNav";
 import IconButton from "../../../components/uiUtils/IconButton";
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/feeds";
 import { useAddNewsToListContext } from "../contexts/AddNewsToListContext";
-import { useI18n } from "../../../shared/contexts/I18nContext";
-import { getListDisplayName } from "../../../shared/utils/listLocalization";
+import { useI18n } from "../../../contexts/I18nContext";
+import { getListDisplayName } from "../../../utils/listLocalization";
 
 /**
  * Vista de "Añadir noticias a una lista".

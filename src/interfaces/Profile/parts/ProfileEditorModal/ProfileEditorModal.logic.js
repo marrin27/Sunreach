@@ -1,5 +1,5 @@
 // ProfileEditorModal.logic: lógica exclusiva del part ProfileEditorModal.
-import { LIMITS } from "../../../../shared/constants/constants";
+import { LIMITS } from "../../../../constants/constants";
 
 export const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax;
 

@@ -1,4 +1,4 @@
-import { getLinkPreviewData } from "../../../shared/utils/links";
+import { getLinkPreviewData } from "../../../utils/links";
 import { formatMention, resolveProfileForEntry, combineClassNames } from "./hooks/threadUtils";
 import styles from "./FeedItemComments.module.css";
 

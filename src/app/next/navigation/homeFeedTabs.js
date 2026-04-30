@@ -1,4 +1,4 @@
-import { translateStatic } from "../../../shared/i18n/translateStatic";
+import { translateStatic } from "../../../i18n/translateStatic";
 
 export const HOME_FEED_TAB_IDS = {
   following: "following",

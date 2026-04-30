@@ -2,11 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./FeedItemActions.module.css";
 import ListEditorModal from "../../modals/ListEditorModal/ListEditorModal";
-import { useFeedback } from "../../../shared/contexts/FeedbackContext";
+import { useFeedback } from "../../../contexts/FeedbackContext";
 import { useUserLists } from "../../../features/lists/contexts/UserListsContext";
-import { useI18n } from "../../../shared/contexts/I18nContext";
-import { getListDisplayName } from "../../../shared/utils/listLocalization";
-import { formatNumber } from "../../../shared/utils/numbers";
+import { useI18n } from "../../../contexts/I18nContext";
+import { getListDisplayName } from "../../../utils/listLocalization";
+import { formatNumber } from "../../../utils/numbers";
 
 const ACTION_ITEMS_BASE = [
   {

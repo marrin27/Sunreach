@@ -3,8 +3,8 @@ import {
   SEARCH_PEOPLE_RESULTS_DATASET,
   SEARCH_NEWS_RESULTS_DATASET,
   SEARCH_SUGGESTION_QUICK_ACTIONS,
-} from "../../../shared/domain/search";
-import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
+} from "../../../domain/search";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
 
 function hydrateSearchPerson(entry) {
   const profile = getProfileByHandle(entry.handle, entry) ?? entry;

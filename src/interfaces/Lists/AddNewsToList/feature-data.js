@@ -1,8 +1,8 @@
-import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
-import { getProfileByHandle, hydrateProfileEntry } from "../../../shared/repositories/profile/selectors";
-import { buildMockNews } from "../../../shared/repositories/news/selectors";
-import { LIMITS } from "../../../shared/constants/constants";
-import { toNewsTimestamp } from "../../../shared/repositories/utils/dateContract";
+import { CURRENT_PROFILE_HANDLE } from "../../../domain/profiles";
+import { getProfileByHandle, hydrateProfileEntry } from "../../../repositories/profile/selectors";
+import { buildMockNews } from "../../../repositories/news/selectors";
+import { LIMITS } from "../../../constants/constants";
+import { toNewsTimestamp } from "../../../repositories/utils/dateContract";
 
 export const addNewsTabs = [
   { id: "top", labelKey: "tabs.top", fallbackLabel: "Top" },

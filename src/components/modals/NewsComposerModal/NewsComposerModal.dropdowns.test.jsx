@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
-import { FeedbackProvider } from "../../../shared/contexts/FeedbackContext";
-import { I18nProvider } from "../../../shared/contexts/I18nContext";
+import { FeedbackProvider } from "../../../contexts/FeedbackContext";
+import { I18nProvider } from "../../../contexts/I18nContext";
 import NewsComposerModal from "./NewsComposerModal";
 
 const currentUser = {

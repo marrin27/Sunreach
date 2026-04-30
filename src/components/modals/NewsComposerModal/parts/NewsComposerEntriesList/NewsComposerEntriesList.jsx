@@ -1,5 +1,5 @@
-import { LIMITS } from "../../../../../shared/constants/constants";
-import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { LIMITS } from "../../../../../constants/constants";
+import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./NewsComposerEntriesList.module.css";
 import NewsComposerEntryEditor from "../NewsComposerEntryEditor/NewsComposerEntryEditor";
 import NewsComposerLinkList from "../NewsComposerLinkList/NewsComposerLinkList";

@@ -23,7 +23,7 @@ export function AppStateProvider({ children }) {
 /**
  * useAppState
  * Hook seguro para acceder a estado global.
- * Reemplaza: import { CURRENT_PROFILE_HANDLE } from "../../shared/domain/profiles"
+ * Reemplaza: import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles"
  */
 export function useAppState() {
   const context = useContext(AppStateContext);

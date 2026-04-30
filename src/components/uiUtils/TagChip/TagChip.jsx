@@ -1,6 +1,6 @@
 import styles from "./TagChip.module.css";
-import { LIMITS } from "../../../shared/constants/constants";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { LIMITS } from "../../../constants/constants";
+import { useI18n } from "../../../contexts/I18nContext";
 
 /**
  * Componente reutilizable que alterna entre el formulario de edición y la

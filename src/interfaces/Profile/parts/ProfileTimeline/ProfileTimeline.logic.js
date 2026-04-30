@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useMemo } from "react";
 
-import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
-import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
+import { useFeedback } from "../../../../contexts/FeedbackContext";
+import { useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
 import { useUserLists } from "../../../../features/lists/contexts/UserListsContext";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
-import useDetailSelection from "../../../../shared/hooks/useDetailSelection";
+import { useI18n } from "../../../../contexts/I18nContext";
+import useDetailSelection from "../../../../hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "../../../../features/lists/repositories/listRepository";
-import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
-import { getOpinionsByProfileHandle } from "../../../../shared/repositories/opinion/selectors";
-import { getListDisplayName } from "../../../../shared/utils/listLocalization";
+import { CURRENT_PROFILE_HANDLE } from "../../../../domain/profiles";
+import { getOpinionsByProfileHandle } from "../../../../repositories/opinion/selectors";
+import { getListDisplayName } from "../../../../utils/listLocalization";
 import { createProfileFeedBehaviorContract } from "../../logic/ProfileFeedAdapter";
 import { buildProfileTabPath } from "../../../../app/next/routing/helpers/viewRouteHelpers";
 

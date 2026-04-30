@@ -1,13 +1,13 @@
-import { CURRENT_PROFILE_HANDLE } from "../../../../../shared/domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../../../domain/profiles";
 import partStyles from "./FeedItemBody.module.css";
 import FeedItemActions from "../../../actions/FeedItemActionsBar";
-import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../../contexts/I18nContext";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
 import FeedItemMediaGrid from "../FeedItemMediaGrid/FeedItemMediaGrid";
 import FeedItemLinkPreviews from "../FeedItemLinkPreviews/FeedItemLinkPreviews";
 import FeedVideoPlayer from "../../../media/FeedVideoPlayer";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";
-import { getReputationState } from "../../../../../shared/utils/reputation";
+import { getReputationState } from "../../../../../utils/reputation";
 
 export default function FeedItemBody({
   item,

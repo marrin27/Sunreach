@@ -1,4 +1,4 @@
-import { LIMITS } from "../../../shared/constants/constants";
+import { LIMITS } from "../../../constants/constants";
 
 export function normalizeComposerText(value) {
   return String(value ?? "").trim();

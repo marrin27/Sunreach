@@ -1,8 +1,8 @@
 import { useState } from "react";
 import IconButton from "../../uiUtils/IconButton";
 import ConfirmationDialog from "../../uiUtils/ConfirmationDialog";
-import modalStyles from "../../../shared/styles/ModalEditor.module.css";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import modalStyles from "../../../styles/ModalEditor.module.css";
+import { useI18n } from "../../../contexts/I18nContext";
 
 /**
  * Shell del modal:
@@ -13,7 +13,7 @@ import { useI18n } from "../../../shared/contexts/I18nContext";
  * - footer con acciones
  *
  * Patrones de contenido (campos, inputs, radios y variantes de bloques de edición)
- * viven en `src/shared/styles/EntityEditorPatterns.module.css` y se consumen desde
+ * viven en `src/styles/EntityEditorPatterns.module.css` y se consumen desde
  * `EntityEditorForm`, `EditorField` y consumidores específicos como `ListEditorModal`.
  */
 

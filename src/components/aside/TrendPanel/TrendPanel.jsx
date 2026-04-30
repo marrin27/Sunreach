@@ -1,5 +1,5 @@
 import styles from "./TrendPanel.module.css";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../contexts/I18nContext";
 
 /**
  * Panel compacto de tendencias reutilizable para los laterales.

@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 
-import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
-import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
-import useViewNavigationActions from "../../../shared/hooks/useViewNavigationActions";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import useProfileNavigation from "../../../hooks/useProfileNavigation";
+import useViewNavigationActions from "../../../hooks/useViewNavigationActions";
 
 export default function useFollowingNavigation({
   rememberFollowingState,

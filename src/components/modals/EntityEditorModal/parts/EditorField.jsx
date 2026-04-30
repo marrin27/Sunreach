@@ -1,5 +1,5 @@
 import { cloneElement, isValidElement } from "react";
-import patternStyles from "../../../../shared/styles/EntityEditorPatterns.module.css";
+import patternStyles from "../../../../styles/EntityEditorPatterns.module.css";
 import styles from "./EditorField.module.css";
 
 export default function EditorField({

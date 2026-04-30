@@ -1,12 +1,12 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
-import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../domain/profiles";
 import {
   findProfileById,
   getAllProfiles,
   getProfileByHandle,
-} from "../../../shared/repositories/profile/selectors";
-import { normalizeProfileHandle } from "../../../shared/repositories/profile/normalizers";
+} from "../../../repositories/profile/selectors";
+import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 
 const ProfileNavigationContext = createContext(null);
 

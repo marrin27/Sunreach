@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from "react";
 
-import useModalState from "../../../shared/hooks/useModalState";
+import useModalState from "../../../hooks/useModalState";
 
 /**
  * Centraliza el estado del compositor (global/in-line): apertura, preset y

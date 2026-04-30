@@ -1,5 +1,5 @@
 import { SecondaryOptionsMenu } from "../../../../../components/menus/SecondaryOptionsMenu";
-import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./ForumDetailMembersPanel.module.css";
 
 export function ForumDetailMembersPanel({ forumId, sections, onOpenProfile, getMemberMenuItems }) {

@@ -1,5 +1,5 @@
 import styles from "./NotificationsTabs.module.css";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../contexts/I18nContext";
 
 export default function NotificationsTabs({ tabs, activeTab, onTabChange }) {
   const { t } = useI18n();

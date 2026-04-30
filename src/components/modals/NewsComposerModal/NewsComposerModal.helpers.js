@@ -1,4 +1,4 @@
-import { translateStatic } from "../../../shared/i18n/translateStatic";
+import { translateStatic } from "../../../i18n/translateStatic";
 
 export const createComposerEntry = () => ({
   contentValue: "",

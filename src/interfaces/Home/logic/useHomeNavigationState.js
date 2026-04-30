@@ -1,11 +1,11 @@
 import { useCallback, useMemo, useRef } from "react";
 
-import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
-import useRememberState from "../../../shared/hooks/useRememberState";
-import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
-import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
-import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
-import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
+import { useScrollRestore } from "../../../hooks/useScrollRestore";
+import useRememberState from "../../../hooks/useRememberState";
+import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
+import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
+import { CURRENT_PROFILE_HANDLE } from "../../../domain/profiles";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import { CURRENT_USER } from "../feature-data";
 import {

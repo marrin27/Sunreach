@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { LIMITS } from "../../../shared/constants/constants";
+import { LIMITS } from "../../../constants/constants";
 import { FOLLOWING_PROFILES } from "../../../features/following/repositories/followingRepository";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import {

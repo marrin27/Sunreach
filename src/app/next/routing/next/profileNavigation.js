@@ -1,8 +1,8 @@
 import { appendReturnToQuery, resolveSafeReturnPath } from "../../navigation/nextNavigationContract";
 import { HOME_PATH } from "../helpers/routePaths";
 import { buildProfilePath } from "../helpers/viewRouteHelpers";
-import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
-import { hasProfileHandle } from "../../../../shared/repositories/profile/selectors";
+import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
+import { hasProfileHandle } from "../../../../repositories/profile/selectors";
 
 function normalizeHandle(value) {
   const trimmed = String(value ?? "").trim();

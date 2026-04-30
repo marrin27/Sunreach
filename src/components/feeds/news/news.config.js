@@ -1,11 +1,11 @@
-import { formatNewsRelativeTimeLabel } from "../../../shared/utils/date";
-import { getReputationState } from "../../../shared/utils/reputation";
+import { formatNewsRelativeTimeLabel } from "../../../utils/date";
+import { getReputationState } from "../../../utils/reputation";
 import NewsDetailPanel from "./NewsDetailPanel";
 import NewsStatusLabel from "../shared/NewsStatusLabel";
 import TagChip from "../../uiUtils/TagChip";
 import styles from "../feedCard/FeedItemCard.module.css";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
-import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
+import { resolveNewsedAt } from "../../../repositories/utils/dateContract";
 
 export function buildNewsFeedItem(news = {}) {
   const rootMediaItems = normalizeMediaCollection(news.media, {

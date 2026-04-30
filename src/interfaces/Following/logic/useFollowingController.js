@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
-import { useAppShell } from "../../../shared/contexts/AppShellContext";
-import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
-import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
-import useRememberState from "../../../shared/hooks/useRememberState";
-import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
-import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
+import { useAppShell } from "../../../contexts/AppShellContext";
+import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
+import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
+import useRememberState from "../../../hooks/useRememberState";
+import { useScrollRestore } from "../../../hooks/useScrollRestore";
+import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
 import useFollowingDerivedData from "./useFollowingDerivedData";
 import useFollowingDetailActions from "./useFollowingDetailActions";
 import useFollowingNavigation from "./useFollowingNavigation";

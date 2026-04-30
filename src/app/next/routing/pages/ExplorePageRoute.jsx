@@ -4,7 +4,7 @@
 import { useMemo } from "react";
 import ExplorePage from "../../../../interfaces/Explore";
 import ScopedPageRoute from "../state/createScopedPageRoute";
-import usePageMemory from "../../../../shared/state/usePageMemory";
+import usePageMemory from "../../../../state/usePageMemory";
 import { appendReturnToQuery } from "../../navigation/nextNavigationContract";
 import { EXPLORE_PATH } from "../helpers/routePaths";
 import { buildTrendPath } from "../helpers/viewRouteHelpers";

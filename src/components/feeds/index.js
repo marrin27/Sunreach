@@ -1,7 +1,7 @@
 import NewsCard from "./news/NewsCard";
 import OpinionCard from "./opinion/card/OpinionCard";
 import styles from "./FeedItemList.module.css";
-import { useI18n } from "../../shared/contexts/I18nContext";
+import { useI18n } from "../../contexts/I18nContext";
 
 export { default as FeedItemCard, FEED_ITEM_TYPE } from "./feedCard/FeedItemCard";
 export { default as FeedDetailPanel } from "./detailPanel/FeedDetailPanel";

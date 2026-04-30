@@ -1,12 +1,12 @@
 import styles from "./Following.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
-import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
-import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
+import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
+import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
 import FollowingProfilesSection from "./parts/FollowingProfilesSection/FollowingProfilesSection";
 import FollowingAside from "./parts/FollowingAside/FollowingAside";
 import { useFollowingController } from "./logic";
-import { useI18n } from "../../shared/contexts/I18nContext";
+import { useI18n } from "../../contexts/I18nContext";
 
 export default function SiguiendoPage() {
   const { t } = useI18n();

@@ -1,5 +1,5 @@
 import http, { isMockApiMode } from "./http";
-import { buildMockNews } from "../../../shared/repositories/news/selectors";
+import { buildMockNews } from "../../../repositories/news/selectors";
 import { CURRENT_USER } from "./home.data";
 
 function simulateLatency(result, delay = 400) {

@@ -4,10 +4,10 @@ import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel
 import { TabsNav } from "../../../components/menus/TabsNav";
 import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../../components/feeds";
 import IconButton from "../../../components/uiUtils/IconButton";
-import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
-import { NewsProfileProvider } from "../../../shared/contexts/NewsProfileContext";
-import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { SidebarActionsProvider } from "../../../contexts/SidebarActionsContext";
+import { NewsProfileProvider } from "../../../contexts/NewsProfileContext";
+import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
+import { useI18n } from "../../../contexts/I18nContext";
 import useTrendDetailController, { conversationTabs } from "./TrendDetail.logic";
 
 /**

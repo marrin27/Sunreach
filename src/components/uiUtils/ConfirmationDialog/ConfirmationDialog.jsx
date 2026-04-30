@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../contexts/I18nContext";
 
 import IconButton from "../IconButton";
 import styles from "./ConfirmationDialog.module.css";

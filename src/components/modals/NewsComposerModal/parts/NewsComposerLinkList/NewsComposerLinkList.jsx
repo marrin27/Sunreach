@@ -1,5 +1,5 @@
 import styles from "./NewsComposerLinkList.module.css";
-import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../../contexts/I18nContext";
 
 export default function NewsComposerLinkList({ links, onRemove, canEdit = false }) {
   const { t } = useI18n();

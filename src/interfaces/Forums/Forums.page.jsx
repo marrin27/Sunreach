@@ -1,16 +1,16 @@
 import styles from "./Forums.module.css";
-import shared from "../../shared/styles/PageScaffold.module.css";
+import shared from "../../styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import AsideSearch from "../../components/aside/AsideSearch";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
-import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import { ForumProfileProvider } from "./contexts/ForumProfileContext";
-import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
+import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
 import ForumsMainContent from "./parts/ForumsMainContent/ForumsMainContent";
 import ForumEditorModal from "./parts/ForumEditorModal/ForumEditorModal";
 import { useForumsController } from "./logic";
-import { useI18n } from "../../shared/contexts/I18nContext";
+import { useI18n } from "../../contexts/I18nContext";
 
 export default function ForosPage(props) {
   const { t } = useI18n();

@@ -2,14 +2,14 @@ import { useMemo } from "react";
 
 import styles from "./OpinionDetailPanel.module.css";
 import FeedDetailPanel from "../../detailPanel/FeedDetailPanel";
-import { NewsProfileProvider } from "../../../../shared/contexts/NewsProfileContext";
-import { useOpinionProfileAction } from "../../../../shared/contexts/OpinionProfileContext";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
+import { NewsProfileProvider } from "../../../../contexts/NewsProfileContext";
+import { useOpinionProfileAction } from "../../../../contexts/OpinionProfileContext";
+import { useI18n } from "../../../../contexts/I18nContext";
 import { buildInitials } from "./feature-data";
 import buildOpinionDetailConfig from "../opinion.config";
 import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
 import { buildOpinionAfterNews, buildPollOptionToggler } from "../parts/buildOpinionAfterNews";
-import { resolveNewsedAt } from "../../../../shared/repositories/utils/dateContract";
+import { resolveNewsedAt } from "../../../../repositories/utils/dateContract";
 
 export default function OpinionDetailPanel({
   opinion,

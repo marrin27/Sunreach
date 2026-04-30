@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { act, render, renderHook } from "@testing-library/react";
 
-import { FeedInteractionProvider, useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
+import { FeedInteractionProvider, useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
 import useHomeInteractions from "../useHomeInteractions";
 
 const mockNavigate = jest.fn();

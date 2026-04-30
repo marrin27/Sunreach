@@ -1,6 +1,6 @@
 import { EditorField } from "../../../../components/modals/EntityEditorModal";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
-import entityEditorPatterns from "../../../../shared/styles/EntityEditorPatterns.module.css";
+import { useI18n } from "../../../../contexts/I18nContext";
+import entityEditorPatterns from "../../../../styles/EntityEditorPatterns.module.css";
 import { useForumEditorRulesState } from "./ForumEditorModalContext";
 import styles from "./ForumEditorRulesField.module.css";
 

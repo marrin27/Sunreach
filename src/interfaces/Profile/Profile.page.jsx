@@ -1,20 +1,20 @@
 import { useState } from "react";
 import styles from "./Profile.module.css";
-import shared from "../../shared/styles/PageScaffold.module.css";
+import shared from "../../styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { FeedMediaViewer } from "../../components/feeds";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
-import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
-import { OpinionProfileProvider } from "../../shared/contexts/OpinionProfileContext";
-import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
-import { getProfileByHandle } from "../../shared/repositories/profile/selectors";
+import { NewsProfileProvider } from "../../contexts/NewsProfileContext";
+import { OpinionProfileProvider } from "../../contexts/OpinionProfileContext";
+import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
+import { getProfileByHandle } from "../../repositories/profile/selectors";
 import { ProfileAsideRail, ProfileHeader, ProfileTimeline } from "./parts";
 import ProfileEditorModal from "./parts/ProfileEditorModal";
 import { useProfileController } from "./logic";
-import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
-import { resolveViewStateScopeInitials } from "../../shared/contexts/viewStateScope.helpers";
-import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
-import { useI18n } from "../../shared/contexts/I18nContext";
+import { useViewStateScope } from "../../contexts/ViewStateScopeContext";
+import { resolveViewStateScopeInitials } from "../../contexts/viewStateScope.helpers";
+import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
+import { useI18n } from "../../contexts/I18nContext";
 
 export default function ProfilePage({
   showProfileBackButton = false,

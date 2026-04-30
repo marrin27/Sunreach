@@ -1,5 +1,5 @@
-import { formatNumber } from "../../../../../shared/utils/numbers";
-import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { formatNumber } from "../../../../../utils/numbers";
+import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./ForumDetailCommunicationList.module.css";
 
 export function ForumDetailCommunicationList({ items, onSelectItem }) {
