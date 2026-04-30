@@ -7,7 +7,12 @@ import { FeedInteractionProvider } from "../../../../shared/contexts/FeedInterac
 import { createFeedNavigationContract } from "../../navigation/feedNavigationContract";
 import resolveActiveSection from "../../navigation/resolveActiveSection";
 import { resolveSafeReturnPath } from "../../navigation/nextNavigationContract";
-import { buildProfilePath, getPathForSection } from "../helpers/viewRouteHelpers";
+import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "../helpers/routePaths";
+import {
+  buildProfilePath,
+  buildTrendPath,
+  getPathForSection,
+} from "../helpers/viewRouteHelpers";
 import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
 import { buildProfileNavigationPath } from "./profileNavigation";
 import {
@@ -68,7 +73,7 @@ function NextRouteHostContent({ children }) {
       },
       onLogout: () => {
         clearClientAuthSession();
-        router.push("/login");
+        router.push(LOGIN_PATH);
       },
       onRequestAddNews: () => {},
       onOpenProfile: (profileOrEvent, maybeProfile) => {
@@ -76,18 +81,18 @@ function NextRouteHostContent({ children }) {
         const currentPath = `${pathname}${searchText ? `?${searchText}` : ""}`;
         const targetProfilePath = buildProfileNavigationPath(resolvedProfile, {
           currentPath,
-          fallbackPath: "/home",
+          fallbackPath: HOME_PATH,
         });
         if (!targetProfilePath) return;
         router.push(targetProfilePath);
       },
       onCloseProfile: () => {
-        const returnPath = resolveSafeReturnPath(returnToParam, "/home");
+        const returnPath = resolveSafeReturnPath(returnToParam, HOME_PATH);
         router.replace(returnPath);
       },
       isProfileNavActive: false,
-      onOpenTrend: (trendId) => router.push(`/explore/trend/${trendId}`),
-      onCloseTrend: () => router.push("/explore"),
+      onOpenTrend: (trendId) => router.push(buildTrendPath(trendId)),
+      onCloseTrend: () => router.push(EXPLORE_PATH),
       pendingSearchQuery,
       pendingSearchInput,
       onPendingSearchHandled: () => setPendingSearchQuery(null),
@@ -96,13 +101,13 @@ function NextRouteHostContent({ children }) {
       onPrefillExploreSearch: (query) => {
         const normalizedQuery = String(query ?? "").trim();
         setPendingSearchInput(normalizedQuery || null);
-        router.push("/explore");
+        router.push(EXPLORE_PATH);
       },
       onSubmitGlobalSearch: (query) => {
         const normalizedQuery = String(query ?? "").trim();
         setPendingSearchInput(null);
         setPendingSearchQuery(normalizedQuery || null);
-        router.push("/explore");
+        router.push(EXPLORE_PATH);
       },
     };
   }, [pathname, pendingSearchInput, pendingSearchQuery, router, searchParams]);

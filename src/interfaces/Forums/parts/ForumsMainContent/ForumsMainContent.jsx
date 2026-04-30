@@ -70,6 +70,7 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
           activeForumFeed={filters.activeForumFeed}
           activeForumFeedId={filters.activeForumFeedId}
           feedForumItems={filters.feedForumItems}
+          feedBehaviorContract={filters.homeFeedBehaviorContract}
           handleSelectTab={filters.handleSelectTab}
           homeFeedNews={detailSelection.homeFeedNews}
           setActiveForumFeedId={filters.setActiveForumFeedId}

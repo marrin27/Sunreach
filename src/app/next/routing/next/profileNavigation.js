@@ -1,4 +1,5 @@
 import { appendReturnToQuery, resolveSafeReturnPath } from "../../navigation/nextNavigationContract";
+import { HOME_PATH } from "../helpers/routePaths";
 import { buildProfilePath } from "../helpers/viewRouteHelpers";
 import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
 import { hasProfileHandle } from "../../../../shared/repositories/profile/selectors";
@@ -20,6 +21,6 @@ export function buildProfileNavigationPath(profile, options = {}) {
   }
 
   const profilePath = buildProfilePath(normalizedHandle);
-  const currentPath = resolveSafeReturnPath(options.currentPath, options.fallbackPath ?? "/home");
+  const currentPath = resolveSafeReturnPath(options.currentPath, options.fallbackPath ?? HOME_PATH);
   return appendReturnToQuery(profilePath, currentPath) ?? profilePath;
 }

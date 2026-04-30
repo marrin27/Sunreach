@@ -3,6 +3,10 @@ import {
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
 } from "../../../../components/feeds/behavior/FeedInteractionRouter";
+import {
+  expectFeedActionDoesNotOpenDetail,
+  expectOpenFeedDetailCall,
+} from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createHomeFeedBehaviorContract } from "../HomeFeedAdapter";
 
 describe("HomeFeedAdapter", () => {
@@ -24,7 +28,7 @@ describe("HomeFeedAdapter", () => {
     interaction.contract.onOpenDetail(news);
 
     expect(interaction.type).toBe(FEED_INTERACTION_RESULT.openDetail);
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {},
@@ -51,7 +55,7 @@ describe("HomeFeedAdapter", () => {
     interaction.contract.onOpenMedia(news, media);
 
     expect(interaction.type).toBe(FEED_INTERACTION_RESULT.openMedia);
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {
@@ -66,12 +70,9 @@ describe("HomeFeedAdapter", () => {
       openFeedDetail: jest.fn(),
     });
 
-    const interaction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.action,
+    expectFeedActionDoesNotOpenDetail({
       entity: { id: "news-home-1" },
       contract,
     });
-
-    expect(interaction.type).not.toBe(FEED_INTERACTION_RESULT.openDetail);
   });
 });

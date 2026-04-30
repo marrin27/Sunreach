@@ -1,5 +1,8 @@
 import { formatRelativeTime } from "../../../shared/utils/date";
-import { normalizeForumsTab } from "../../../app/next/navigation/forumsTabs";
+import {
+  normalizeForumDetailTab,
+  normalizeForumsTab,
+} from "../../../app/next/navigation/forumsTabs";
 import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
 
 export const normalizeForosTab = (tabId) => normalizeForumsTab(tabId);
@@ -29,15 +32,4 @@ export const EMPTY_FORUM_DRAFT = {
 };
 
 
-export const normalizeForumDetailTab = (tabId) =>
-  tabId === "opinions" || tabId === "news" || tabId === "communications" || tabId === "members"
-    ? tabId
-    : tabId === "opiniones"
-      ? "opinions"
-      : tabId === "noticias"
-        ? "news"
-        : tabId === "comunicaciones"
-          ? "communications"
-          : tabId === "miembros"
-            ? "members"
-            : "opinions";
+export { normalizeForumDetailTab };

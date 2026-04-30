@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FeedDetailPanel, OpinionDetailPanel } from "../../../../components/feeds";
 import NextRouteHost from "./NextRouteHost";
 import { buildProfileNavigationPath } from "./profileNavigation";
+import { HOME_PATH } from "../helpers/routePaths";
 
 export default function FeedEntityNextPage({ entityType, entity, fallbackBackPath = null }) {
   const router = useRouter();
@@ -12,7 +13,7 @@ export default function FeedEntityNextPage({ entityType, entity, fallbackBackPat
   const searchParams = useSearchParams();
 
   const handleBack = useCallback(() => {
-    router.replace(fallbackBackPath ?? "/home");
+    router.replace(fallbackBackPath ?? HOME_PATH);
   }, [fallbackBackPath, router]);
 
   const handleOpenProfile = useCallback(
@@ -21,7 +22,7 @@ export default function FeedEntityNextPage({ entityType, entity, fallbackBackPat
       const currentPath = `${pathname}${searchText ? `?${searchText}` : ""}`;
       const profilePath = buildProfileNavigationPath(profile, {
         currentPath,
-        fallbackPath: fallbackBackPath ?? "/home",
+        fallbackPath: fallbackBackPath ?? HOME_PATH,
       });
       if (!profilePath) return;
       router.push(profilePath);

@@ -1,3 +1,5 @@
+import { HOME_PATH } from "../routing/helpers/routePaths";
+
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
@@ -7,7 +9,7 @@ function sanitizeSegment(value) {
   return String(value).trim().replace(/^\/+|\/+$/g, "");
 }
 
-function normalizePath(value, fallback = "/home") {
+function normalizePath(value, fallback = HOME_PATH) {
   if (typeof value !== "string") return fallback;
   const trimmed = value.trim();
   if (!trimmed) return fallback;
@@ -26,7 +28,7 @@ export function normalizeFeedSelection(selection, overrides = {}) {
   const origin = sanitizeSegment(overrides.origin ?? base.origin);
   const ownerSection = sanitizeSegment(overrides.ownerSection ?? base.ownerSection);
   const ownerViewKey = sanitizeSegment(overrides.ownerViewKey ?? base.ownerViewKey);
-  const originPath = normalizePath(overrides.originPath ?? base.originPath ?? "/home", "/home");
+  const originPath = normalizePath(overrides.originPath ?? base.originPath ?? HOME_PATH, HOME_PATH);
   const snapshot = asObject(overrides.snapshot ?? base.snapshot);
   const mediaId = sanitizeSegment(overrides.mediaId ?? base.mediaId);
 

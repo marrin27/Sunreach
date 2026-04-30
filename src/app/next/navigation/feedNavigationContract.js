@@ -9,6 +9,7 @@ import {
 import FeedRouteService from "../routing/feedRouteService";
 import { resolveFeedRouteContext } from "./feedRouteContext";
 import { resolveFeedEntity } from "../repositories/feedEntityRepository";
+import { HOME_PATH } from "../routing/helpers/routePaths";
 
 function logFeedDebug() {}
 
@@ -155,12 +156,12 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
 
   const entityType = sanitizeRouteSegment(options.entityType ?? base.entityType);
   const rawOriginPath = options.originPath ?? base.originPath;
-  const originPath = rawOriginPath ? normalizeRoutePath(rawOriginPath, "/home") : "";
+  const originPath = rawOriginPath ? normalizeRoutePath(rawOriginPath, HOME_PATH) : "";
   const mediaId = sanitizeRouteSegment(options.mediaId ?? base.mediaId);
   const normalizedFeedSelection = feedSelection
     ? normalizeFeedSelection(feedSelection, {
         ownerViewKey: normalizedOriginViewKey,
-        originPath: originPath || "/home",
+        originPath: originPath || HOME_PATH,
         snapshot: options.originSnapshot ?? base.originSnapshot,
         mediaId,
       })
@@ -179,14 +180,14 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
   };
 }
 
-export function resolveFeedReturnPath(detailOrigin, fallbackPath = "/home") {
+export function resolveFeedReturnPath(detailOrigin, fallbackPath = HOME_PATH) {
   const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
   if (!normalizedOrigin) {
-    return normalizeRoutePath(fallbackPath, "/home");
+    return normalizeRoutePath(fallbackPath, HOME_PATH);
   }
 
   if (isNonEmptyString(normalizedOrigin.originPath)) {
-    return normalizeRoutePath(normalizedOrigin.originPath, "/home");
+    return normalizeRoutePath(normalizedOrigin.originPath, HOME_PATH);
   }
 
   const ownerViewKey =
@@ -202,11 +203,11 @@ export function resolveFeedReturnPath(detailOrigin, fallbackPath = "/home") {
 
   const ownerFallbackPath = buildPathFromOrigin(ownerViewKey, {});
 
-  return normalizeRoutePath(fallbackPath, ownerFallbackPath || "/home");
+  return normalizeRoutePath(fallbackPath, ownerFallbackPath || HOME_PATH);
 }
 
 function createDisabledFeedNavigationResult() {
-  const closeFeedSelection = ({ fallbackPath = "/home" } = {}) => fallbackPath;
+  const closeFeedSelection = ({ fallbackPath = HOME_PATH } = {}) => fallbackPath;
 
   return {
     openFeedDetail: () => null,
@@ -245,8 +246,8 @@ export function createFeedNavigationContract({
       ""
     );
     const originPath = normalizeRoutePath(
-      options.originPath ?? currentPath ?? buildPathFromOrigin(originViewKey, originSnapshot) ?? "/home",
-      "/home"
+      options.originPath ?? currentPath ?? buildPathFromOrigin(originViewKey, originSnapshot) ?? HOME_PATH,
+      HOME_PATH
     );
     const feedSelection = createFeedSelection({
       type: normalizedEntityType,
@@ -321,7 +322,7 @@ export function createFeedNavigationContract({
     return detailOrigin;
   };
 
-  const closeFeedSelection = ({ detailOrigin = null, fallbackPath = "/home" } = {}) => {
+  const closeFeedSelection = ({ detailOrigin = null, fallbackPath = HOME_PATH } = {}) => {
     const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
     const historyDebugInfo = readHistoryDebugInfo();
     logFeedDebug("closeFeedSelection:input", {
@@ -332,7 +333,7 @@ export function createFeedNavigationContract({
     });
 
     if (!normalizedOrigin) {
-      const safeFallbackPath = normalizeRoutePath(fallbackPath, "/home");
+      const safeFallbackPath = normalizeRoutePath(fallbackPath, HOME_PATH);
       navigateToPath(safeFallbackPath, { replace: true });
       return safeFallbackPath;
     }

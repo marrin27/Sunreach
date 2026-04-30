@@ -5,7 +5,10 @@ import {
   buildListPath,
   buildNotificacionesTabPath,
   buildProfileTabPath,
+  buildSearchResultsPath,
+  buildTrendPath,
 } from "../routing/helpers/viewRouteHelpers";
+import { FOLLOWING_PATH, HOME_PATH } from "../routing/helpers/routePaths";
 
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
@@ -16,7 +19,7 @@ export function sanitizeRouteSegment(value) {
   return String(value).trim().replace(/^\/+|\/+$/g, "");
 }
 
-export function normalizeRoutePath(value, fallback = "/home") {
+export function normalizeRoutePath(value, fallback = HOME_PATH) {
   if (typeof value !== "string") return fallback;
   const trimmed = value.trim();
   if (!trimmed) return fallback;
@@ -63,7 +66,7 @@ export function buildPathFromOrigin(originViewKey, originSnapshot = {}) {
   const snapshot = asObject(originSnapshot);
   if (!originViewKey) return null;
 
-  if (originViewKey === "home") return "/home";
+  if (originViewKey === "home") return HOME_PATH;
   if (originViewKey === "foros") {
     return buildForosTabPath(snapshot.activeTab, { topicId: snapshot.topicId ?? null });
   }
@@ -76,18 +79,18 @@ export function buildPathFromOrigin(originViewKey, originSnapshot = {}) {
   if (originViewKey === "notifications") {
     return buildNotificacionesTabPath(snapshot.activeTab ?? "all");
   }
-  if (originViewKey === "following") return "/following";
+  if (originViewKey === "following") return FOLLOWING_PATH;
   if (originViewKey === "explore") {
     return buildExploreTabPath(snapshot.activeTab ?? null);
   }
-  if (originViewKey === "explore-search") return "/explore/search";
+  if (originViewKey === "explore-search") return buildSearchResultsPath();
   if (originViewKey.startsWith("trend-")) {
     const trendId = sanitizeRouteSegment(originViewKey.replace("trend-", ""));
-    return trendId ? `/explore/trend/${trendId}` : "/explore";
+    return buildTrendPath(trendId);
   }
   if (originViewKey.startsWith("profile:")) {
     const handle = normalizeProfileHandle(originViewKey.replace("profile:", ""));
-    if (!handle) return "/home";
+    if (!handle) return HOME_PATH;
     return buildProfileTabPath(handle, snapshot.activeTab ?? "news");
   }
 

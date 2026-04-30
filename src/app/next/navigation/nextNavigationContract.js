@@ -1,3 +1,5 @@
+import { ROUTE_PATHS } from "../routing/helpers/routePaths";
+
 function normalizeCandidatePath(value) {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();
@@ -7,7 +9,7 @@ function normalizeCandidatePath(value) {
   return trimmed;
 }
 
-export function resolveSafeReturnPath(candidatePath, fallbackPath = "/home") {
+export function resolveSafeReturnPath(candidatePath, fallbackPath = ROUTE_PATHS.home) {
   return normalizeCandidatePath(candidatePath) ?? fallbackPath;
 }
 

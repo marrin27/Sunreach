@@ -1,6 +1,6 @@
-import { getForoById } from "../../../features/forums/repositories/forum";
 import { useCallback, useMemo } from "react";
 import { createForumFeedBehaviorContract } from "./ForumFeedAdapter";
+import { resolveForumRouteContext } from "./forumRouteContext";
 
 function logForosFeedDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -19,17 +19,10 @@ export default function useForumsNewsActions({
   closeFeedDetail,
   openFeedDetail,
 }) {
-  const buildForumRouteContext = useCallback((entity = null) => {
-    const entityForum = entity?.forumId ? getForoById(entity.forumId) : null;
-    const targetForum = activeForum ?? entityForum ?? null;
-    const forumScope = targetForum?.routeId ?? targetForum?.id ?? null;
-    if (!forumScope) return null;
-
-    return {
-      forum: forumScope,
-      scopeType: "forum",
-    };
-  }, [activeForum]);
+  const buildForumRouteContext = useCallback(
+    (entity = null) => resolveForumRouteContext({ activeForum, entity }),
+    [activeForum]
+  );
 
   const forumOpinionFeedBehaviorContract = useMemo(
     () =>
@@ -57,30 +50,11 @@ export default function useForumsNewsActions({
     [forumOpinionFeedBehaviorContract]
   );
 
-  // Note: openOpinionDetail handler removed - forumOpinionFeedBehaviorContract
-  // already handles card-click via onOpenDetail, and external opinion opens fall
-  // through to openFeedDetail routed in the provider.
-
-  const handleSelectHomeFeedNews = useCallback(
-    (news) => {
-      if (!news?.id) {
-        return;
-      }
-      openNewsDetail(news.id);
-      rememberForosState({ selectedNewsId: news.id, selectedOpinionId: null });
-    },
-    [openNewsDetail, rememberForosState]
-  );
-
   const handleCloseHomeFeedNewsDetail = useCallback(() => {
     closeFeedDetail?.();
     closeNewsDetail();
     rememberForosState({ selectedNewsId: null });
   }, [closeFeedDetail, closeNewsDetail, rememberForosState]);
-
-  // External opens now fall through to the provider. feedNavigationContract
-  // derives forum routeContext from entity forum metadata while activeSection is
-  // Foros, so this hook only owns explicit in-view adapter behavior.
 
   const handleCloseOpinionDetail = useCallback(() => {
     closeOpinionDetail();
@@ -136,7 +110,6 @@ export default function useForumsNewsActions({
   return {
     handleSelectOpinion,
     handleCloseOpinionDetail,
-    handleSelectHomeFeedNews,
     handleCloseHomeFeedNewsDetail,
     handleSelectNews,
     handleCloseNewsDetail,

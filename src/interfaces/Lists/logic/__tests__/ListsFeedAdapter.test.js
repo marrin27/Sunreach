@@ -1,8 +1,4 @@
-import {
-  FEED_INTERACTION_ACTION,
-  FEED_INTERACTION_RESULT,
-  resolveFeedInteraction,
-} from "../../../../components/feeds/behavior/FeedInteractionRouter";
+import { expectFeedActionDoesNotOpenDetail } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createListsFeedBehaviorContract } from "../ListsFeedAdapter";
 
 describe("ListsFeedAdapter", () => {
@@ -21,12 +17,9 @@ describe("ListsFeedAdapter", () => {
   it("acciones internas de lista no resuelven OPEN_DETAIL", () => {
     const contract = createListsFeedBehaviorContract({ onOpenList: jest.fn() });
 
-    const interaction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.action,
+    expectFeedActionDoesNotOpenDetail({
       entity: { id: "lista-1" },
       contract,
     });
-
-    expect(interaction.type).not.toBe(FEED_INTERACTION_RESULT.openDetail);
   });
 });

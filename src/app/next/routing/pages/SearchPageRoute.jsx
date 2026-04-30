@@ -6,10 +6,12 @@ import SearchResultsView from "../../../../interfaces/Explore/SearchResults";
 import { ExploreSearchProvider } from "../../../../shared/contexts/ExploreSearchContext";
 import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
 import usePageMemory from "../../../../shared/state/usePageMemory";
-import { buildForumsSearchPath, buildSearchResultsPath } from "../helpers/viewRouteHelpers";
+import { EXPLORE_PATH, FORUMS_PATH } from "../helpers/routePaths";
+import {
+  buildForumsSearchPath,
+  buildSearchResultsPath,
+} from "../helpers/viewRouteHelpers";
 import { parseRouteTextToken } from "../../navigation/routeText";
-
-function logSearchRouteDebug() {}
 
 function normalizeSearchRouteValue(searchParams = "") {
   const params = new URLSearchParams(searchParams);
@@ -34,7 +36,7 @@ function normalizeSearchTab(searchParams = "") {
 
 export function SearchPageRouteView({
   scope = "explore",
-  pathname = "/explore/search",
+  pathname = buildSearchResultsPath(),
   search = "",
   onNavigatePath,
 } = {}) {
@@ -43,6 +45,7 @@ export function SearchPageRouteView({
   const activeTab = normalizeSearchTab(search);
   const isForumsScope = scope === "forums";
   const buildSearchPath = isForumsScope ? buildForumsSearchPath : buildSearchResultsPath;
+  const exitPath = isForumsScope ? FORUMS_PATH : EXPLORE_PATH;
   const pageKey = `${scope}:search:${normalizedSearchId}`;
   const { memory } = usePageMemory(pageKey, {});
   const [searchValue, setSearchValue] = useState(memory.initialSearchQuery ?? decodedSearchId);
@@ -60,7 +63,7 @@ export function SearchPageRouteView({
   const handleSubmitSearch = () => {
     const normalizedQuery = String(searchValue ?? "").trim();
     if (!normalizedQuery) {
-      onNavigatePath?.(isForumsScope ? "/forums" : "/explore");
+      onNavigatePath?.(exitPath);
       return;
     }
 
@@ -70,22 +73,11 @@ export function SearchPageRouteView({
     const targetPath = buildSearchPath(normalizedQuery, {
       queryParams: Object.fromEntries(existingParams.entries()),
     });
-    logSearchRouteDebug("submit-search", {
-      normalizedQuery,
-      targetPath,
-      queryParams: existingParams.toString(),
-    });
     onNavigatePath?.(targetPath);
   };
 
   const handleBack = () => {
-    logSearchRouteDebug("close-search", {
-      searchId: normalizedSearchId,
-      scope,
-      queryParams: search ?? "",
-    });
-
-    onNavigatePath?.(isForumsScope ? "/forums" : "/explore");
+    onNavigatePath?.(exitPath);
   };
 
   const handleTabChange = (nextTab) => {
@@ -97,13 +89,6 @@ export function SearchPageRouteView({
     const queryText = existingParams.toString();
     onNavigatePath?.(`${pathname}${queryText ? `?${queryText}` : ""}`);
   };
-
-  logSearchRouteDebug("render", {
-    searchId: normalizedSearchId,
-    scope,
-    queryParams: search ?? "",
-    memory,
-  });
 
   return (
     <DynamicScopedPageRoute
@@ -134,7 +119,7 @@ export function SearchPageRouteView({
 
 export function SearchPageRouteStandalone({
   scope = "explore",
-  pathname = "/explore/search",
+  pathname = buildSearchResultsPath(),
   search = "",
   onNavigatePath,
 } = {}) {

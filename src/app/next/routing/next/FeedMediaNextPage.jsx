@@ -9,6 +9,7 @@ import FeedRouteService from "../feedRouteService";
 import { logFeedDebug } from "../../navigation/feedDebug";
 import NextRouteHost from "./NextRouteHost";
 import { buildProfileNavigationPath } from "./profileNavigation";
+import { HOME_PATH } from "../helpers/routePaths";
 
 export default function FeedMediaNextPage({
   entityType = "news",
@@ -31,11 +32,11 @@ export default function FeedMediaNextPage({
   const handleClose = useCallback(() => {
     logFeedDebug("media-next-page", "close", {
       pathname,
-      returnPath: returnPath ?? "/home",
+      returnPath: returnPath ?? HOME_PATH,
       activeIndex,
       activeMediaId: mediaItems?.[activeIndex]?.id ?? null,
     });
-    router.replace(returnPath ?? "/home");
+    router.replace(returnPath ?? HOME_PATH);
   }, [activeIndex, mediaItems, pathname, returnPath, router]);
 
   const handleOpenProfile = useCallback(
@@ -43,7 +44,7 @@ export default function FeedMediaNextPage({
       const currentPath = `${pathname}${searchWithPrefix}`;
       const profilePath = buildProfileNavigationPath(profile, {
         currentPath,
-        fallbackPath: returnPath ?? "/home",
+        fallbackPath: returnPath ?? HOME_PATH,
       });
       if (!profilePath) return;
       router.push(profilePath);
@@ -66,7 +67,7 @@ export default function FeedMediaNextPage({
   const navigateToMediaPath = useCallback(
     (nextMediaItem) => {
       if (!nextMediaItem?.id) return;
-      const currentBasePath = pathname || returnPath || "/home";
+      const currentBasePath = pathname || returnPath || HOME_PATH;
       const nextPath = FeedRouteService.buildMediaPathFromDetailPath(
         currentBasePath,
         nextMediaItem.id,

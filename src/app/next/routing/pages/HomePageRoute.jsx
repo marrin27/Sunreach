@@ -5,6 +5,7 @@ import HomePage from "../../../../interfaces/Home";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 import usePageMemory from "../../../../shared/state/usePageMemory";
 import { normalizeHomeFeedTab } from "../../navigation/homeFeedTabs";
+import { HOME_PATH } from "../helpers/routePaths";
 
 export function HomePageRouteView({ pathname, tab }) {
   const { memory } = usePageMemory("home", {});
@@ -25,7 +26,7 @@ export function HomePageRouteView({ pathname, tab }) {
   );
 }
 
-export function HomePageRouteStandalone({ pathname = "/home", tab } = {}) {
+export function HomePageRouteStandalone({ pathname = HOME_PATH, tab } = {}) {
   return <HomePageRouteView pathname={pathname} tab={tab} />;
 }
 

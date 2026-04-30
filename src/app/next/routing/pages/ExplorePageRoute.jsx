@@ -6,8 +6,8 @@ import ExplorePage from "../../../../interfaces/Explore";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 import usePageMemory from "../../../../shared/state/usePageMemory";
 import { appendReturnToQuery } from "../../navigation/nextNavigationContract";
-
-function logExploreRouteDebug() {}
+import { EXPLORE_PATH } from "../helpers/routePaths";
+import { buildTrendPath } from "../helpers/viewRouteHelpers";
 
 export function ExplorePageRouteView({
   pathname,
@@ -29,15 +29,6 @@ export function ExplorePageRouteView({
   const resolvedMemory = restoreSnapshot ? { ...memory, ...restoreSnapshot } : memory;
   const resolvedTab = tab ?? resolvedMemory.activeTab;
 
-  logExploreRouteDebug("render", {
-    tab,
-    routeState: routeState ?? null,
-    memory,
-    restoreSnapshot,
-    resolvedMemory,
-    resolvedTab,
-  });
-
   return (
     <ScopedPageRoute
       component={ExplorePage}
@@ -49,9 +40,8 @@ export function ExplorePageRouteView({
       }}
       getPageProps={() => ({
         onOpenTrend: (trendId) => {
-          const returnTo = pathname || "/explore";
-          const targetPath = appendReturnToQuery(`/explore/trend/${trendId}`, returnTo);
-          logExploreRouteDebug("open-trend", { trendId, targetPath });
+          const returnTo = pathname || EXPLORE_PATH;
+          const targetPath = appendReturnToQuery(buildTrendPath(trendId), returnTo);
           onNavigate(targetPath);
         },
       })}
@@ -59,7 +49,7 @@ export function ExplorePageRouteView({
   );
 }
 
-export function ExplorePageRouteStandalone({ pathname = "/explore", routeState = null, tab, onNavigate } = {}) {
+export function ExplorePageRouteStandalone({ pathname = EXPLORE_PATH, routeState = null, tab, onNavigate } = {}) {
   const navigateFallback = (targetPath) => {
     if (typeof window !== "undefined") {
       window.location.assign(targetPath);

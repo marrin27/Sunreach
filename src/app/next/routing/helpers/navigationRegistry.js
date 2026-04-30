@@ -10,7 +10,7 @@ export const NAVIGATION_REGISTRY = [
     icon: "fa-solid fa-house",
     sidebar: true,
     path: ROUTE_PATHS.home,
-    matchers: [buildPathMatcher("/home")],
+    matchers: [buildPathMatcher(ROUTE_PATHS.home)],
   },
   {
     id: "explore",
@@ -18,7 +18,7 @@ export const NAVIGATION_REGISTRY = [
     icon: "fa-solid fa-magnifying-glass",
     sidebar: true,
     path: ROUTE_PATHS.explore,
-    matchers: [buildPathMatcher("/explore")],
+    matchers: [buildPathMatcher(ROUTE_PATHS.explore)],
   },
   {
     id: "foros",
@@ -26,7 +26,7 @@ export const NAVIGATION_REGISTRY = [
     icon: "fa-solid fa-comments",
     sidebar: true,
     path: ROUTE_PATHS.forums,
-    matchers: [buildPathMatcher("/forums")],
+    matchers: [buildPathMatcher(ROUTE_PATHS.forums)],
   },
   {
     id: "following",
@@ -34,7 +34,7 @@ export const NAVIGATION_REGISTRY = [
     icon: "fa-solid fa-user-check",
     sidebar: true,
     path: ROUTE_PATHS.following,
-    matchers: [buildPathMatcher("/following")],
+    matchers: [buildPathMatcher(ROUTE_PATHS.following)],
   },
   {
     id: "history",
@@ -42,7 +42,7 @@ export const NAVIGATION_REGISTRY = [
     icon: "fa-solid fa-clock-rotate-left",
     sidebar: true,
     path: ROUTE_PATHS.history,
-    matchers: [buildPathMatcher("/history")],
+    matchers: [buildPathMatcher(ROUTE_PATHS.history)],
   },
   {
     id: "notifications",
@@ -50,7 +50,7 @@ export const NAVIGATION_REGISTRY = [
     icon: "fa-regular fa-bell",
     sidebar: true,
     path: ROUTE_PATHS.notifications,
-    matchers: [buildPathMatcher("/notifications")],
+    matchers: [buildPathMatcher(ROUTE_PATHS.notifications)],
   },
   {
     id: "lists",
@@ -58,7 +58,7 @@ export const NAVIGATION_REGISTRY = [
     icon: "fa-solid fa-rectangle-list",
     sidebar: true,
     path: ROUTE_PATHS.lists,
-    matchers: [buildPathMatcher("/lists")],
+    matchers: [buildPathMatcher(ROUTE_PATHS.lists)],
   },
   {
     id: "settings",
@@ -66,7 +66,7 @@ export const NAVIGATION_REGISTRY = [
     icon: "fa-solid fa-gear",
     sidebar: true,
     path: ROUTE_PATHS.settings,
-    matchers: [buildPathMatcher("/settings")],
+    matchers: [buildPathMatcher(ROUTE_PATHS.settings)],
   },
   {
     id: "profile",

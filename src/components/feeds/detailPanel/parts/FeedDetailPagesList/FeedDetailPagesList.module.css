@@ -1,0 +1,17 @@
+.newsPagesList {
+  display: flex;
+  flex-direction: column;
+}
+
+.newsDetailItem {
+  position: relative;
+}
+
+.activeMediaItem {
+  border-radius: 16px;
+  box-shadow: 0 0 0 2px var(--color-brand-primary);
+}
+
+.newsPageActive {
+  border-radius: 16px;
+}

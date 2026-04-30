@@ -470,6 +470,7 @@ export default function useForumsController({
       activeForumFeed,
       activeForumFeedId,
       feedForumItems,
+      homeFeedBehaviorContract: forumNewsFeedBehaviorContract,
       setSearchValue,
       setActiveTopicFilter: handleSelectTopicFilter,
       setActiveForumFeedId,

@@ -1,5 +1,8 @@
 /**
  * @file Utilidad de enrutado y contratos de rutas: viewRouteHelpers.
+ *
+ * Builders de rutas de vistas. Las rutas base viven en routePaths.
+ * Las rutas de entidades de feed pertenecen a FeedRouteService.
  */
 import { ROUTE_PATHS } from "./routePaths";
 import { getNavigationPath } from "./navigationRegistry";
@@ -77,6 +80,10 @@ export function buildForumsSearchPath(searchId, options = {}) {
 
 export function buildExploreTabPath(tabId) {
   return tabId ? ROUTE_PATHS.exploreTab(tabId) : ROUTE_PATHS.explore;
+}
+
+export function buildTrendPath(trendId) {
+  return trendId ? ROUTE_PATHS.trend(trendId) : ROUTE_PATHS.explore;
 }
 
 export function buildForosTabPath(tabId, options = {}) {

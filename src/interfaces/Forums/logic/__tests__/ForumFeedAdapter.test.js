@@ -1,3 +1,4 @@
+import { expectOpenFeedDetailCall } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createForumFeedBehaviorContract } from "../ForumFeedAdapter";
 
 describe("ForumFeedAdapter", () => {
@@ -14,7 +15,7 @@ describe("ForumFeedAdapter", () => {
 
     contract.onOpenDetail(news);
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: { routeContext },
@@ -33,7 +34,7 @@ describe("ForumFeedAdapter", () => {
 
     contract.onOpenMedia(opinion, { id: "forum-media-1", type: "photo" });
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "opinion",
       entity: opinion,
       options: {
