@@ -48,3 +48,13 @@ export const ROUTE_PATHS = {
   newsMedia: (newsId = ":newsId", mediaType = ":mediaType", mediaId = ":mediaId") =>
     `/news/${newsId}/${mediaType}/${mediaId}`,
 };
+
+export const LOGIN_PATH = ROUTE_PATHS.login;
+export const HOME_PATH = ROUTE_PATHS.home;
+export const EXPLORE_PATH = ROUTE_PATHS.explore;
+export const FORUMS_PATH = ROUTE_PATHS.forums;
+export const FOLLOWING_PATH = ROUTE_PATHS.following;
+export const HISTORY_PATH = ROUTE_PATHS.history;
+export const NOTIFICATIONS_PATH = ROUTE_PATHS.notifications;
+export const LISTS_PATH = ROUTE_PATHS.lists;
+export const SETTINGS_PATH = ROUTE_PATHS.settings;

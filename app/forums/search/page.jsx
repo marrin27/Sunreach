@@ -2,6 +2,7 @@
 
 import { SearchPageRouteStandalone } from "@/app/next/routing/pages/SearchPageRoute";
 import RoutePageShell from "@/app/next/routing/next/RoutePageShell";
+import { buildForumsSearchPath } from "@/app/next/routing/helpers/viewRouteHelpers";
 
 export default function ForumsSearchRoutePage() {
   return (
@@ -9,7 +10,7 @@ export default function ForumsSearchRoutePage() {
       {({ searchWithPrefix, push }) => (
         <SearchPageRouteStandalone
           scope="forums"
-          pathname="/forums/search"
+          pathname={buildForumsSearchPath()}
           search={searchWithPrefix}
           onNavigatePath={push}
         />

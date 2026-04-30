@@ -3,6 +3,7 @@
  */
 import HistorialPage from "../../../../interfaces/History";
 import ScopedPageRoute from "../state/createScopedPageRoute";
+import { HISTORY_PATH } from "../helpers/routePaths";
 
 function parseHistoryRouteState(pathname = "") {
   const [, queryString = ""] = String(pathname ?? "").split("?");
@@ -37,7 +38,7 @@ export function HistoryPageRouteView({ pathname, tab, onNavigatePath } = {}) {
   );
 }
 
-export function HistoryPageRouteStandalone({ pathname = "/history", tab, onNavigatePath } = {}) {
+export function HistoryPageRouteStandalone({ pathname = HISTORY_PATH, tab, onNavigatePath } = {}) {
   return (
     <HistoryPageRouteView
       pathname={pathname}

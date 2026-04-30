@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { getForoByRouteOrId } from "@/features/forums/repositories/forum";
 import { ForumsPageRouteStandalone } from "@/app/next/routing/pages/ForumsPageRoute";
 import NextRouteHost from "@/app/next/routing/next/NextRouteHost";
+import { FORUMS_PATH } from "@/app/next/routing/helpers/routePaths";
 
 function logForumRoutePageDebug(tag, step, payload) {
   if (process.env.NODE_ENV === "production") return;
@@ -38,14 +39,14 @@ export default function ForumRoutePageShell({
     if (!isInvalidForumRoute) return;
     logForumRoutePageDebug(debugTag, "redirect-invalid-forum", {
       ...getRedirectPayload?.({ routeParams, forumId }),
-      targetPath: "/forums",
+      targetPath: FORUMS_PATH,
     });
-    router.replace("/forums");
+    router.replace(FORUMS_PATH);
   }, [debugTag, forumId, getRedirectPayload, isInvalidForumRoute, routeParams, router]);
 
   if (isInvalidForumRoute) return null;
 
-  const pathname = getPathname?.({ normalizedForumRouteId, routeParams }) ?? "/forums";
+  const pathname = getPathname?.({ normalizedForumRouteId, routeParams }) ?? FORUMS_PATH;
   const standaloneProps = getStandaloneProps?.({ normalizedForumRouteId, routeParams }) ?? {};
 
   return (

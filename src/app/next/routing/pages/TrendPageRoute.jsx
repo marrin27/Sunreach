@@ -4,10 +4,11 @@
 import TrendDetailPage from "../../../../interfaces/Explore/TrendDetail";
 import ScopedPageRoute from "../state/createScopedPageRoute";
 import { readNavigationContext, resolveSafeReturnPath } from "../../navigation/nextNavigationContract";
+import { EXPLORE_PATH } from "../helpers/routePaths";
 
 function resolveTrendReturnPath(search = "") {
   const navigationContext = readNavigationContext({ search });
-  return resolveSafeReturnPath(navigationContext.returnTo, "/explore");
+  return resolveSafeReturnPath(navigationContext.returnTo, EXPLORE_PATH);
 }
 
 export function TrendPageRouteView({ trendId, onCloseTrend } = {}) {

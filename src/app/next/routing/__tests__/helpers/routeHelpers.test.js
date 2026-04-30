@@ -1,8 +1,23 @@
 import FeedRouteService from "../../feedRouteService";
 import {
+  EXPLORE_PATH,
+  FORUMS_PATH,
+  HISTORY_PATH,
+  HOME_PATH,
+  LISTS_PATH,
+  LOGIN_PATH,
+  NOTIFICATIONS_PATH,
+  SETTINGS_PATH,
+  ROUTE_PATHS,
+} from "../../helpers/routePaths";
+import {
+  buildForumPath,
   buildForumsSearchPath,
   buildHistorialNewsDetailPath,
+  buildListPath,
   buildSearchResultsPath,
+  buildSettingsPath,
+  buildTrendPath,
 } from "../../helpers/viewRouteHelpers";
 
 describe("FeedRouteService and viewRouteHelpers", () => {
@@ -64,6 +79,40 @@ describe("FeedRouteService and viewRouteHelpers", () => {
     expect(buildForumsSearchPath("debate abierto", { queryParams: { tab: "para ti" } })).toBe(
       "/forums/search?q=debate+abierto&tab=para%20ti"
     );
+  });
+
+  it("exposes canonical main view paths", () => {
+    expect(HOME_PATH).toBe(ROUTE_PATHS.home);
+    expect(EXPLORE_PATH).toBe(ROUTE_PATHS.explore);
+    expect(FORUMS_PATH).toBe(ROUTE_PATHS.forums);
+    expect(HISTORY_PATH).toBe(ROUTE_PATHS.history);
+    expect(LISTS_PATH).toBe(ROUTE_PATHS.lists);
+    expect(NOTIFICATIONS_PATH).toBe(ROUTE_PATHS.notifications);
+    expect(SETTINGS_PATH).toBe(ROUTE_PATHS.settings);
+    expect(LOGIN_PATH).toBe(ROUTE_PATHS.login);
+    expect(HOME_PATH).toBe("/home");
+    expect(EXPLORE_PATH).toBe("/explore");
+    expect(FORUMS_PATH).toBe("/forums");
+    expect(HISTORY_PATH).toBe("/history");
+    expect(LISTS_PATH).toBe("/lists");
+    expect(NOTIFICATIONS_PATH).toBe("/notifications");
+    expect(SETTINGS_PATH).toBe("/settings");
+    expect(LOGIN_PATH).toBe("/login");
+  });
+
+  it("buildTrendPath centralizes trend route creation", () => {
+    expect(buildTrendPath("trend-1")).toBe("/explore/trend/trend-1");
+    expect(buildTrendPath()).toBe("/explore");
+  });
+
+  it("builds parameterized view routes with canonical fallbacks", () => {
+    expect(buildForumPath("foro-tech")).toBe("/forums/foro-tech");
+    expect(buildForumPath("foro-tech", "news")).toBe("/forums/foro-tech/tabs/news");
+    expect(buildForumPath()).toBe("/forums");
+    expect(buildListPath("lista-1")).toBe("/lists/lista-1");
+    expect(buildListPath()).toBe("/lists");
+    expect(buildSettingsPath("privacy")).toBe("/settings/privacy");
+    expect(buildSettingsPath()).toBe("/settings");
   });
 
   it("buildHistorialNewsDetailPath syncs local history detail through query params", () => {

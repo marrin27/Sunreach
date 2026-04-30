@@ -3,6 +3,7 @@
  */
 import ListasPage from "../../../../interfaces/Lists";
 import ScopedPageRoute from "../state/createScopedPageRoute";
+import { LISTS_PATH } from "../helpers/routePaths";
 
 export function ListsPageRouteView({ pathname, listId, onNavigatePath } = {}) {
   return (
@@ -22,7 +23,7 @@ export function ListsPageRouteView({ pathname, listId, onNavigatePath } = {}) {
   );
 }
 
-export function ListsPageRouteStandalone({ pathname = "/lists", listId, onNavigatePath } = {}) {
+export function ListsPageRouteStandalone({ pathname = LISTS_PATH, listId, onNavigatePath } = {}) {
   return (
     <ListsPageRouteView
       pathname={pathname}

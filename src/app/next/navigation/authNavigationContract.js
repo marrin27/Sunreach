@@ -1,4 +1,5 @@
 import { buildPathWithQuery, resolveSafeReturnPath } from "./nextNavigationContract";
+import { ROUTE_PATHS } from "../routing/helpers/routePaths";
 
 export const AUTH_FROM_QUERY_KEY = "from";
 export const AUTH_TOKEN_COOKIE_KEY = "app_token";
@@ -10,7 +11,7 @@ function normalizeStateFrom(stateFrom = null) {
   return `${pathname}${search}` || null;
 }
 
-export function resolveAuthFromPath({ search = "", stateFrom = null, fallbackPath = "/home" } = {}) {
+export function resolveAuthFromPath({ search = "", stateFrom = null, fallbackPath = ROUTE_PATHS.home } = {}) {
   const params = new URLSearchParams(String(search ?? "").replace(/^\?/, ""));
   const queryFrom = resolveSafeReturnPath(params.get(AUTH_FROM_QUERY_KEY), "");
   if (queryFrom) {
@@ -22,16 +23,16 @@ export function resolveAuthFromPath({ search = "", stateFrom = null, fallbackPat
     return stateReturnPath;
   }
 
-  return resolveSafeReturnPath(fallbackPath, "/home");
+  return resolveSafeReturnPath(fallbackPath, ROUTE_PATHS.home);
 }
 
 export function buildLoginPath(fromPath = null) {
   const safeFrom = resolveSafeReturnPath(fromPath, "");
   if (!safeFrom) {
-    return "/login";
+    return ROUTE_PATHS.login;
   }
 
-  return buildPathWithQuery("/login", { [AUTH_FROM_QUERY_KEY]: safeFrom });
+  return buildPathWithQuery(ROUTE_PATHS.login, { [AUTH_FROM_QUERY_KEY]: safeFrom });
 }
 
 export function persistClientAuthToken(token) {

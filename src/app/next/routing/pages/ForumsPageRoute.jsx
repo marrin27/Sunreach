@@ -7,16 +7,17 @@ import usePageMemory from "../../../../shared/state/usePageMemory";
 import { getForoByRouteOrId } from "../../../../features/forums/repositories/forum";
 import { readNavigationContext, resolveSafeReturnPath } from "../../navigation/nextNavigationContract";
 import { normalizeForumDetailTab, normalizeForumsTab } from "../../navigation/forumsTabs";
+import { FORUMS_PATH } from "../helpers/routePaths";
 
 function logForosRouteDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
   console.log("[viewport-debug][foros-route] " + step, payload);
 }
 
-function resolveForumsRouteContract(pathname = "/forums", search = "") {
+function resolveForumsRouteContract(pathname = FORUMS_PATH, search = "") {
   const currentPath = `${pathname}${search ?? ""}`;
   const navigationContext = readNavigationContext({ search });
-  const detailReturnPath = resolveSafeReturnPath(navigationContext.returnTo, "/forums");
+  const detailReturnPath = resolveSafeReturnPath(navigationContext.returnTo, FORUMS_PATH);
   return {
     currentPathForReturn: currentPath,
     detailReturnPath,
@@ -61,7 +62,7 @@ export function ForumsPageRouteView({ pathname, search = "", tab, forumId, forum
   );
 }
 
-export function ForumsPageRouteStandalone({ pathname = "/forums", search = "", tab, forumId, forumTab, onNavigatePath } = {}) {
+export function ForumsPageRouteStandalone({ pathname = FORUMS_PATH, search = "", tab, forumId, forumTab, onNavigatePath } = {}) {
   return (
     <ForumsPageRouteView
       pathname={pathname}
