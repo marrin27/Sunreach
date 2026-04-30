@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { LIMITS } from "../../../../../shared/constants/constants";
-import useModalState from "../../../../../shared/hooks/useModalState";
+import { LIMITS } from "../../../../../constants/constants";
+import useModalState from "../../../../../hooks/useModalState";
 import {
   addCoverTagDraft,
   applyConfirmedCrop,

@@ -1,6 +1,6 @@
 import EntityEditorModal, { EntityEditorForm } from "../EntityEditorModal";
-import { LIMITS } from "../../../shared/constants/constants";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { LIMITS } from "../../../constants/constants";
+import { useI18n } from "../../../contexts/I18nContext";
 
 export default function ListEditorModal({
   isOpen,

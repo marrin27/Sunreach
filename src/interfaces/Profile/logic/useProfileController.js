@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useClientNavigate } from "../../../app/next/navigation/clientRouter";
 
-import { useFeedback } from "../../../shared/contexts/FeedbackContext";
-import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
-import useRememberState from "../../../shared/hooks/useRememberState";
-import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
-import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
+import { useFeedback } from "../../../contexts/FeedbackContext";
+import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
+import useRememberState from "../../../hooks/useRememberState";
+import { useScrollRestore } from "../../../hooks/useScrollRestore";
+import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
 import useProfileDerivedData from "./useProfileDerivedData";
 import useProfileDetailActions from "./useProfileDetailActions";
 import useProfileNavigation from "../Profile.logic";

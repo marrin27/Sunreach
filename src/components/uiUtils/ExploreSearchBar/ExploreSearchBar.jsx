@@ -1,10 +1,10 @@
 import { useMemo } from "react";
 
 import IconButton from "../IconButton";
-import { getInitials } from "../../../shared/utils/trends";
+import { getInitials } from "../../../utils/trends";
 import localStyles from "./ExploreSearchBar.module.css";
 import { buildSearchSegments, hasCommandSegments } from "./ExploreSearchBar.helpers";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../contexts/I18nContext";
 
 export default function ExploreSearchBar({
   mode = "explore",

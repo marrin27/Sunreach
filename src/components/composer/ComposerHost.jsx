@@ -2,7 +2,7 @@
  * @file Feature local de app para ComposerHost.
  */
 import NewsComposerModal from "../../../components/modals/NewsComposerModal";
-import { CURRENT_USER } from "../../../shared/repositories/profile/currentUser";
+import { CURRENT_USER } from "../../../repositories/profile/currentUser";
 import { useComposerContext } from "./ComposerProvider";
 
 export default function ComposerHost() {

@@ -1,6 +1,6 @@
 import ConfirmationDialog from "../../../../components/uiUtils/ConfirmationDialog";
 import ListEditorModal from "../../../../components/modals/ListEditorModal/ListEditorModal";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../contexts/I18nContext";
 
 export default function ListsModalHost({
   isListEditorOpen,

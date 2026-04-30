@@ -1,6 +1,6 @@
-import { getLinkLabel } from "../../../../shared/utils/links";
-import { getListDisplayName } from "../../../../shared/utils/listLocalization";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
+import { getLinkLabel } from "../../../../utils/links";
+import { getListDisplayName } from "../../../../utils/listLocalization";
+import { useI18n } from "../../../../contexts/I18nContext";
 import { buildListPreviewModel } from "../../lists.helpers";
 import { getListPermissions } from "../../listActions.helpers";
 import ListContextMenu from "../ListContextMenu/ListContextMenu";

@@ -1,6 +1,6 @@
-import avatarIndicatorStyles from "../../../shared/styles/AvatarPresenceIndicator.module.css";
+import avatarIndicatorStyles from "../../../styles/AvatarPresenceIndicator.module.css";
 import styles from "./EntityFilterBar.module.css";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../contexts/I18nContext";
 
 export default function EntityFilterBar({
   items = [],

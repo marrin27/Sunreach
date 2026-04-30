@@ -7,21 +7,21 @@ import {
 
 import { buildSearchResultsPath } from "../../../../app/next/routing/helpers/viewRouteHelpers";
 import { communityVoices } from "../../../../features/explore/repositories/exploreRepository";
-import { useAppShell } from "../../../../shared/contexts/AppShellContext";
-import { useExploreSearchContext } from "../../../../shared/contexts/ExploreSearchContext";
-import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
-import { useViewStateScope } from "../../../../shared/contexts/ViewStateScopeContext";
-import { LIMITS } from "../../../../shared/constants/constants";
-import useDetailSelection from "../../../../shared/hooks/useDetailSelection";
-import usePersistOnUnmount from "../../../../shared/hooks/usePersistOnUnmount";
-import useProfileNavigation from "../../../../shared/hooks/useProfileNavigation";
-import useQueryHydration from "../../../../shared/hooks/useQueryHydration";
-import useRememberState from "../../../../shared/hooks/useRememberState";
-import { useScrollRestore } from "../../../../shared/hooks/useScrollRestore";
-import useViewNavigationActions from "../../../../shared/hooks/useViewNavigationActions";
-import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
-import { getInitials } from "../../../../shared/utils/trends";
-import useParallelAsideScroll from "../../../../shared/utils/useParallelAsideScroll";
+import { useAppShell } from "../../../../contexts/AppShellContext";
+import { useExploreSearchContext } from "../../../../contexts/ExploreSearchContext";
+import { useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
+import { useViewStateScope } from "../../../../contexts/ViewStateScopeContext";
+import { LIMITS } from "../../../../constants/constants";
+import useDetailSelection from "../../../../hooks/useDetailSelection";
+import usePersistOnUnmount from "../../../../hooks/usePersistOnUnmount";
+import useProfileNavigation from "../../../../hooks/useProfileNavigation";
+import useQueryHydration from "../../../../hooks/useQueryHydration";
+import useRememberState from "../../../../hooks/useRememberState";
+import { useScrollRestore } from "../../../../hooks/useScrollRestore";
+import useViewNavigationActions from "../../../../hooks/useViewNavigationActions";
+import { getProfileByHandle } from "../../../../repositories/profile/selectors";
+import { getInitials } from "../../../../utils/trends";
+import useParallelAsideScroll from "../../../../utils/useParallelAsideScroll";
 import {
   buildSearchResultDataset,
   getSearchActiveSections,

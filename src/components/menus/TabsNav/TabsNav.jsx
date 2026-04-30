@@ -1,5 +1,5 @@
 import styles from "./TabsNav.module.css";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../contexts/I18nContext";
 
 /**
  * Conjunto reutilizable de pestañas con subrayado. Replica el estilo observado

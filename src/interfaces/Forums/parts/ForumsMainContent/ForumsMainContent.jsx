@@ -1,13 +1,13 @@
 import { NewsDetailPanel } from "../../../../components/feeds";
 import ContextNoticeBar from "../../../../components/uiUtils/ContextNoticeBar";
-import { LIMITS } from "../../../../shared/constants/constants";
+import { LIMITS } from "../../../../constants/constants";
 import { ForumDetailProvider } from "../../contexts/ForumDetailContext";
 import ForumDetailView from "../../ForumDetail";
 import ForumsHomeTab from "../ForumsHomeTab/ForumsHomeTab";
 import ForumsTopControls from "../ForumsTopControls/ForumsTopControls";
 import ForumList from "../ForumList/ForumList";
 import styles from "./ForumsMainContent.module.css";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../contexts/I18nContext";
 
 export default function ForumsMainContent({ detailSelection, filters, forosMainTabs, forosTopicFilters, navigation, refs }) {
   const { t } = useI18n();

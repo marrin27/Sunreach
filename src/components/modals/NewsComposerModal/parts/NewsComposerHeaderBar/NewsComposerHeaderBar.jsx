@@ -1,6 +1,6 @@
 import styles from "./NewsComposerHeaderBar.module.css";
 import sharedStyles from "../../styles/NewsComposerShared.module.css";
-import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../../contexts/I18nContext";
 
 export default function NewsComposerHeaderBar({ state, derived, actions, refs, data }) {
   const { t } = useI18n();

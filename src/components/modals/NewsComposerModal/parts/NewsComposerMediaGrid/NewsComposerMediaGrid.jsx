@@ -1,5 +1,5 @@
 import styles from "./NewsComposerMediaGrid.module.css";
-import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../../contexts/I18nContext";
 
 export default function NewsComposerMediaGrid({
   items,

@@ -1,6 +1,6 @@
-import { formatRelativeTime } from "../../../shared/utils/date";
-import { normalizeProfileHandle as normalizeProfileHandleFromDataset } from "../../../shared/repositories/profile/normalizers";
-import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
+import { formatRelativeTime } from "../../../utils/date";
+import { normalizeProfileHandle as normalizeProfileHandleFromDataset } from "../../../repositories/profile/normalizers";
+import { resolveNewsedAt } from "../../../repositories/utils/dateContract";
 
 export function decorateComment(comment, currentNow) {
   return {

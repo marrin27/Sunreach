@@ -37,7 +37,7 @@ This document captures current project decisions. Historical reports were conden
 - `FeedInteractionRouter` resolves card, media, profile, and action interactions.
 - `FeedMediaViewer` is the active full-screen media viewer.
 - `FeedVideoPlayer` handles inline/viewer playback and sync state.
-- Media normalization belongs in `components/feeds/shared/media/normalizeMediaItem.js`.
+- Media normalization belongs in `components/feeds/core/media/normalizeMediaItem.js`.
 - `NewsDetailPanel` is kept as the public news-specific detail wrapper over the generic `FeedDetailPanel`.
 
 ## Accessibility Baseline

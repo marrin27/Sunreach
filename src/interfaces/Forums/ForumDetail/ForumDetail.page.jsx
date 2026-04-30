@@ -2,10 +2,10 @@ import styles from "./ForumDetail.module.css";
 import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel } from "../../../components/feeds";
 import { FORUM_DETAIL_TABS } from "./feature-data";
 import { reportForumContent } from "../../../features/forums/repositories/forum";
-import { formatNumber } from "../../../shared/utils/numbers";
+import { formatNumber } from "../../../utils/numbers";
 import { useForumProfileAction } from "../contexts/ForumProfileContext";
 import { useForumDetailContext } from "../contexts/ForumDetailContext";
-import { OpinionProfileProvider } from "../../../shared/contexts/OpinionProfileContext";
+import { OpinionProfileProvider } from "../../../contexts/OpinionProfileContext";
 import {
   ForumDetailCommunicationList,
   ForumDetailHeader,
@@ -15,7 +15,7 @@ import {
   ForumDetailTabs,
 } from "./parts";
 import { useForumDetailController } from "./forumDetailController";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../contexts/I18nContext";
 
 export default function ForumDetailView({
   forum,

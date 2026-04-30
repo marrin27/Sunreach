@@ -1,5 +1,5 @@
-import { useOpinionProfileAction } from "../../../../shared/contexts/OpinionProfileContext";
-import { NewsProfileProvider } from "../../../../shared/contexts/NewsProfileContext";
+import { useOpinionProfileAction } from "../../../../contexts/OpinionProfileContext";
+import { NewsProfileProvider } from "../../../../contexts/NewsProfileContext";
 import { buildOpinionFeedItem, useOpinionCardConfig } from "../opinion.config";
 import FeedItemCard from "../../feedCard/FeedItemCard";
 

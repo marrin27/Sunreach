@@ -3,10 +3,10 @@ import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
-import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
-import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
+import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
+import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
 import { useSettingsController } from "./logic";
-import { useI18n } from "../../shared/contexts/I18nContext";
+import { useI18n } from "../../contexts/I18nContext";
 
 function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
   if (item.type === "select") {

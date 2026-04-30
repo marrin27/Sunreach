@@ -1,7 +1,7 @@
 // Capa de acceso a dominio: la UI consume este módulo y no el mock crudo.
-import * as exploreData from "../../../shared/domain/explore";
-import { COMMUNITY_VOICE_BLUEPRINTS } from "../../../shared/domain/communityVoices";
-import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
+import * as exploreData from "../../../domain/explore";
+import { COMMUNITY_VOICE_BLUEPRINTS } from "../../../domain/communityVoices";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
 
 export function getExploreTabs() {
   return exploreData.exploreTabs;

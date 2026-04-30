@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { SecondaryOptionsMenu } from "../../../../menus/SecondaryOptionsMenu";
 import { buildSecondaryMenuItems } from "../../../secondaryMenuOptions";
-import { useFeedback } from "../../../../../shared/contexts/FeedbackContext";
-import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { useFeedback } from "../../../../../contexts/FeedbackContext";
+import { useI18n } from "../../../../../contexts/I18nContext";
 
 export default function FeedItemSecondaryMenu({
   type = "news",

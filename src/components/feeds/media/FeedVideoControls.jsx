@@ -1,4 +1,4 @@
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../contexts/I18nContext";
 import styles from "./FeedVideoControls.module.css";
 import { formatVideoTime } from "./FeedVideoPlayer.utils";
 

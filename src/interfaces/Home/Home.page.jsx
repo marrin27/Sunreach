@@ -4,17 +4,17 @@ import ForumHomeFeedSection from "../../components/feeds/forumHome/ForumHomeFeed
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
-import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import NewsComposerModal from "../../components/modals/NewsComposerModal";
 import EntityFilterBar from "../../components/uiUtils/EntityFilterBar/EntityFilterBar";
 import ContextNoticeBar from "../../components/uiUtils/ContextNoticeBar";
 import { TabsNav } from "../../components/menus/TabsNav";
-import { useAppShell } from "../../shared/contexts/AppShellContext";
-import { useViewStateScope } from "../../shared/contexts/ViewStateScopeContext";
-import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
-import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
+import { useAppShell } from "../../contexts/AppShellContext";
+import { useViewStateScope } from "../../contexts/ViewStateScopeContext";
+import { NewsProfileProvider } from "../../contexts/NewsProfileContext";
+import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import { useI18n } from "../../shared/contexts/I18nContext";
+import { useI18n } from "../../contexts/I18nContext";
 import { HOME_FEED_TABS, normalizeHomeFeedTab } from "../../app/next/navigation/homeFeedTabs";
 import {
   CURRENT_USER,

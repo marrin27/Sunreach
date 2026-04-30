@@ -1,5 +1,5 @@
 import { useState } from "react";
-import useModalState from "../../../shared/hooks/useModalState";
+import useModalState from "../../../hooks/useModalState";
 
 export default function useListEditor() {
   const {

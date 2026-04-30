@@ -15,21 +15,21 @@ import {
   findTrendById,
   getInitials,
   getTrendSinceLabelKey,
-} from "../../../shared/utils/trends";
+} from "../../../utils/trends";
 import { buildTrendNews } from "./trendNews";
-import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
-import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
-import { LIMITS } from "../../../shared/constants/constants";
-import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
-import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
-import useProfileNavigation from "../../../shared/hooks/useProfileNavigation";
-import useRememberState from "../../../shared/hooks/useRememberState";
-import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
-import useDetailSelection from "../../../shared/hooks/useDetailSelection";
-import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
-import { useAppShell } from "../../../shared/contexts/AppShellContext";
-import { useI18n } from "../../../shared/contexts/I18nContext";
-import { translateStatic } from "../../../shared/i18n/translateStatic";
+import { CURRENT_PROFILE_HANDLE } from "../../../domain/profiles";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { LIMITS } from "../../../constants/constants";
+import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../../hooks/useScrollRestore";
+import useProfileNavigation from "../../../hooks/useProfileNavigation";
+import useRememberState from "../../../hooks/useRememberState";
+import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
+import useDetailSelection from "../../../hooks/useDetailSelection";
+import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
+import { useAppShell } from "../../../contexts/AppShellContext";
+import { useI18n } from "../../../contexts/I18nContext";
+import { translateStatic } from "../../../i18n/translateStatic";
 import { createTrendDetailFeedBehaviorContract } from "./TrendDetailFeedAdapter";
 import { ROUTE_PATHS } from "../../../app/next/routing/helpers/routePaths";
 

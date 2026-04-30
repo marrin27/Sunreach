@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
-import { useI18n } from "../../../shared/contexts/I18nContext";
-import { useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
-import { NewsThreadProvider, useNewsThread } from "../../../shared/contexts/NewsThreadContext";
+import { useI18n } from "../../../contexts/I18nContext";
+import { useNewsProfileAction } from "../../../contexts/NewsProfileContext";
+import { NewsThreadProvider, useNewsThread } from "../../../contexts/NewsThreadContext";
 import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";
 import FeedItemCommentComposer from "./parts/FeedItemCommentComposer/FeedItemCommentComposer";
 import FeedItemCommentThread from "./parts/FeedItemCommentThread/FeedItemCommentThread";

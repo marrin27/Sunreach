@@ -2,7 +2,7 @@ import EntityEditorModal, {
   EntityEditorForm,
 } from "../../../../components/modals/EntityEditorModal";
 import { MediaCropModal } from "../../../../components/modals/MediaCropModal";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../contexts/I18nContext";
 import ProfileEditorCollections from "./ProfileEditorCollections";
 import ProfileEditorMediaSection from "./ProfileEditorMediaSection";
 import useProfileEditorForm from "./hooks/useProfileEditorForm";

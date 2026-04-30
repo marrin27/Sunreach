@@ -3,7 +3,7 @@
  */
 import HomePage from "../../../../interfaces/Home";
 import ScopedPageRoute from "../state/createScopedPageRoute";
-import usePageMemory from "../../../../shared/state/usePageMemory";
+import usePageMemory from "../../../../state/usePageMemory";
 import { normalizeHomeFeedTab } from "../../navigation/homeFeedTabs";
 import { HOME_PATH } from "../helpers/routePaths";
 

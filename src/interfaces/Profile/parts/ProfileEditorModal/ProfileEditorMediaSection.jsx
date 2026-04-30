@@ -1,4 +1,4 @@
-import entityEditorPatterns from "../../../../shared/styles/EntityEditorPatterns.module.css";
+import entityEditorPatterns from "../../../../styles/EntityEditorPatterns.module.css";
 import partStyles from "./ProfileEditorModal.module.css";
 import { buildCropImageStyle } from "./hooks/useProfileEditorForm";
 

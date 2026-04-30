@@ -1,11 +1,11 @@
 import ProfileActionGroup from "../../../../components/uiUtils/ProfileActionGroup/ProfileActionGroup";
 import IconButton from "../../../../components/uiUtils/IconButton";
 import TagChip from "../../../../components/uiUtils/TagChip";
-import shared from "../../../../shared/styles/PageScaffold.module.css";
-import tagChipStyles from "../../../../shared/styles/TagList.module.css";
+import shared from "../../../../styles/PageScaffold.module.css";
+import tagChipStyles from "../../../../styles/TagList.module.css";
 import { buildProfileHeaderData } from "./ProfileHeader.logic";
 import styles from "./ProfileHeader.module.css";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../contexts/I18nContext";
 
 export default function ProfileHeader({
   profile,

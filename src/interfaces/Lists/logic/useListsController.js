@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { useAppShell } from "../../../shared/contexts/AppShellContext";
-import { useFeedback } from "../../../shared/contexts/FeedbackContext";
-import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
+import { useAppShell } from "../../../contexts/AppShellContext";
+import { useFeedback } from "../../../contexts/FeedbackContext";
+import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
 import { useUserLists } from "../../../features/lists/contexts/UserListsContext";
-import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
-import useDetailSelection from "../../../shared/hooks/useDetailSelection";
-import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
-import useRememberState from "../../../shared/hooks/useRememberState";
-import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
-import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
+import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
+import useDetailSelection from "../../../hooks/useDetailSelection";
+import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
+import useRememberState from "../../../hooks/useRememberState";
+import { useScrollRestore } from "../../../hooks/useScrollRestore";
+import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
 import useListContextMenu from "../hooks/useListContextMenu";
 import useListEditor from "../hooks/useListEditor";
 import useListSelection from "../hooks/useListSelection";

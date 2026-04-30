@@ -24,7 +24,7 @@ Cada interfaz debe dividirse de forma estricta en tres archivos:
 Reglas adicionales:
 
 - Las interfaces que usen las tres columnas deben importar:  
-  `src/shared/styles/ThreeColumnLayout.module.css`.
+  `src/styles/ThreeColumnLayout.module.css`.
 - No se deben superar los límites de ancho ni las reglas definidas por dicho layout.
 - Las interfaces **no pueden importar elementos desde otras interfaces**.
 - Los elementos compartidos van en `shared/`.  

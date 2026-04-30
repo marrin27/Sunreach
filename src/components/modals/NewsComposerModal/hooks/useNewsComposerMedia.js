@@ -1,10 +1,10 @@
 import { useCallback, useRef, useState } from "react";
 
-import { LIMITS } from "../../../../shared/constants/constants";
+import { LIMITS } from "../../../../constants/constants";
 import {
   getMediaValidationMessage,
   validateMediaFile,
-} from "../../../../shared/utils/mediaValidation";
+} from "../../../../utils/mediaValidation";
 import {
   CROP_RATIO_OPTIONS,
   findCropOptionByAspect,

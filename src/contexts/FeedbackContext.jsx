@@ -9,8 +9,8 @@ import {
 } from "react";
 import { useI18n } from "./I18nContext";
 
-import ConfirmationToast from "../../components/uiUtils/ConfirmationToast";
-import toastStyles from "../../components/uiUtils/ConfirmationToast/ConfirmationToast.module.css";
+import ConfirmationToast from "../components/uiUtils/ConfirmationToast";
+import toastStyles from "../components/uiUtils/ConfirmationToast/ConfirmationToast.module.css";
 
 const FeedbackContext = createContext();
 const DEFAULT_DURATION = 4200;

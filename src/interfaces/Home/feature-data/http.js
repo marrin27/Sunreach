@@ -1,4 +1,4 @@
-import { getEnv } from "../../../shared/config/env";
+import { getEnv } from "../../../config/env";
 
 const BASE_URL = getEnv("REACT_APP_API_URL", "http://localhost:3001/api");
 const DEFAULT_TIMEOUT = 15000;

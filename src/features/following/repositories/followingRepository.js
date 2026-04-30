@@ -2,8 +2,8 @@
 import {
   FOLLOWING_PROFILES_DATASET,
   FOLLOWING_SUGGESTIONS_DATASET,
-} from "../../../shared/domain/following";
-import { hydrateProfileEntry } from "../../../shared/repositories/profile/selectors";
+} from "../../../domain/following";
+import { hydrateProfileEntry } from "../../../repositories/profile/selectors";
 
 export function getFollowingProfiles() {
   return FOLLOWING_PROFILES_DATASET.map((profile) => ({

@@ -1,8 +1,8 @@
 /**
  * Utilidades puras de transformación para Notifications.
  */
-import { formatRelativeTime } from "../../../shared/utils/date";
-import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
+import { formatRelativeTime } from "../../../utils/date";
+import { resolveNewsedAt } from "../../../repositories/utils/dateContract";
 
 const MAX_PREVIEW_LENGTH = 160;
 const NOTIFICATIONS_TAB_ALIASES = {

@@ -60,7 +60,7 @@ export function formatNumber(value) {
  */
 export function formatCompactNumber(value = 0) {
   console.warn(
-    "[DEPRECATED] formatCompactNumber is deprecated. Use formatNumber from 'src/shared/utils/numbers.js' instead."
+    "[DEPRECATED] formatCompactNumber is deprecated. Use formatNumber from 'src/utils/numbers.js' instead."
   );
   return formatNumber(value);
 }

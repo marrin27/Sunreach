@@ -4,9 +4,9 @@ import styles from "./FeedMediaViewer.module.css";
 import {
   NewsProfileProvider,
   useNewsProfileAction,
-} from "../../../shared/contexts/NewsProfileContext";
-import { OpinionProfileProvider } from "../../../shared/contexts/OpinionProfileContext";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+} from "../../../contexts/NewsProfileContext";
+import { OpinionProfileProvider } from "../../../contexts/OpinionProfileContext";
+import { useI18n } from "../../../contexts/I18nContext";
 
 function normalizeIndex(index, total) {
   if (!total) return 0;

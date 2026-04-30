@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
-import { LIMITS } from "../../../shared/constants/constants";
-import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
-import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
-import useRememberState from "../../../shared/hooks/useRememberState";
-import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
-import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
-import { useAppShell } from "../../../shared/contexts/AppShellContext";
-import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
+import { LIMITS } from "../../../constants/constants";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { useScrollRestore } from "../../../hooks/useScrollRestore";
+import useRememberState from "../../../hooks/useRememberState";
+import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
+import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
+import { useAppShell } from "../../../contexts/AppShellContext";
+import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
 import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
 import { buildHistorialTabPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
 import { createHistorySnapshot, persistHistorySnapshot } from "../historyController.helpers";
