@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 
 import { FeedbackProvider } from "../../../contexts/FeedbackContext";
 import { I18nProvider } from "../../../contexts/I18nContext";
-import { UserListsProvider } from "../../../contexts/UserListsContext";
+import { UserListsProvider } from "../../../features/lists/contexts/UserListsContext";
 import NewsCard from "./NewsCard";
 import { buildNewsFeedItem } from "./news.config";
 import { buildInlineMediaItems } from "../detailPanel/utils/inlineMediaViewer";

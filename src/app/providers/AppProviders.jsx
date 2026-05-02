@@ -2,7 +2,7 @@
  * @file Módulo de app: AppProviders.
  */
 import { FeedbackProvider } from "../../contexts/FeedbackContext";
-import { UserListsProvider } from "../../contexts/UserListsContext";
+import { UserListsProvider } from "../../features/lists/contexts/UserListsContext";
 import { MediaPlaybackProvider } from "../../contexts/MediaPlaybackContext";
 import { AppStateProvider } from "../../contexts/AppStateContext";
 import { I18nProvider } from "../../contexts/I18nContext";
