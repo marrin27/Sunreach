@@ -1,4 +1,4 @@
-import { NEWS_DATASET, NEWS_REFERENCE_DATE } from "../../domain/feed/news";
+import { NEWS_DATASET, NEWS_REFERENCE_DATE } from "../../mockData/feed/news";
 import { hydrateNews } from "./hydration";
 import { resolveNewsDateOffset, shiftNewsDates } from "./normalizers";
 

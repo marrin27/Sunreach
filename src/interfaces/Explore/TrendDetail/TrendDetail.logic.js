@@ -17,7 +17,7 @@ import {
   getTrendSinceLabelKey,
 } from "../../../utils/trends";
 import { buildTrendNews } from "./trendNews";
-import { CURRENT_PROFILE_HANDLE } from "../../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { LIMITS } from "../../../constants/constants";
 import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";

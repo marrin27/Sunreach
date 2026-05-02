@@ -13,7 +13,7 @@ import {
   buildTrendPath,
   getPathForSection,
 } from "../helpers/viewRouteHelpers";
-import { CURRENT_PROFILE_HANDLE } from "../../../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
 import { buildProfileNavigationPath } from "./profileNavigation";
 import {
   buildLoginPath,

@@ -1,4 +1,4 @@
-import { OPINIONS_DATASET } from "../../domain/feed/opinions";
+import { OPINIONS_DATASET } from "../../mockData/feed/opinions";
 import { normalizeProfileHandle } from "../profile/normalizers";
 import { hydrateOpinion } from "./hydration";
 import { toNewsTimestamp } from "../utils/dateContract";

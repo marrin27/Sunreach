@@ -2,7 +2,7 @@
 import {
   SEARCH_PEOPLE_RESULTS_DATASET,
   SEARCH_NEWS_RESULTS_DATASET,
-} from "../../../domain/search";
+} from "../../../mockData/search";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "../config/searchSuggestionQuickActions.config";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 

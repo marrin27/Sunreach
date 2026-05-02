@@ -1,4 +1,4 @@
-import { CURRENT_PROFILE_HANDLE } from "../../../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
 import { getProfileByHandle } from "../../../../repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
 import {

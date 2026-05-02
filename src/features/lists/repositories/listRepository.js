@@ -2,7 +2,7 @@
 import {
   LISTS_FEATURED_SOURCES_DATASET,
   LISTS_OVERVIEW_DATASET,
-} from "../../../domain/lists";
+} from "../../../mockData/lists";
 import { hydrateNewsCollection, hydrateProfileCollection } from "../../../repositories/utils/hydration";
 import { normalizeListShape } from "../../../repositories/utils/normalizers";
 import { hydrateProfileEntry } from "../../../repositories/profile/selectors";

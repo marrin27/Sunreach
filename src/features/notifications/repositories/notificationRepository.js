@@ -4,7 +4,7 @@ import {
   NOTIFICATION_NEWS_SEED_DATE,
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TEMPLATES,
-} from "../../../domain/notifications";
+} from "../../../mockData/notifications";
 import { NOTIFICATION_TABS } from "../config/notificationTabs.config";
 import { hydrateProfileCollection } from "../../../repositories/utils/hydration";
 import { normalizeNotificationShape } from "../../../repositories/utils/normalizers";

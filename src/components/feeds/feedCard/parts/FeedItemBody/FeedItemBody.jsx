@@ -1,4 +1,4 @@
-import { CURRENT_PROFILE_HANDLE } from "../../../../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../../../mockData/profiles";
 import partStyles from "./FeedItemBody.module.css";
 import FeedItemActions from "../../../actions/FeedItemActionsBar";
 import { useI18n } from "../../../../../contexts/I18nContext";

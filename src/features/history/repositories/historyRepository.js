@@ -2,7 +2,7 @@ import {
   HISTORY_PEOPLE_DATASET,
   HISTORY_NEWS_DATASET,
   HISTORY_SOURCES_DATASET,
-} from "../../../domain/history";
+} from "../../../mockData/history";
 import { HISTORY_TABS } from "../config/historyTabs.config";
 import { hydrateProfileEntry } from "../../../repositories/profile/selectors";
 

@@ -2,7 +2,7 @@ import {
   AMA_COMMENT_BLUEPRINTS,
   OPINION_COMMENT_BLUEPRINTS,
   POLL_COMMENT_BLUEPRINTS,
-} from "../../domain/feed/opinionComments";
+} from "../../mockData/feed/opinionComments";
 import { hydrateCommentThread } from "../utils/hydration";
 import { normalizeCommentShape } from "../utils/normalizers";
 import { getProfileByHandle, hydrateProfileEntry } from "../profile/selectors";

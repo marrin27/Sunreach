@@ -1,5 +1,5 @@
 import React, { createContext, useContext } from "react";
-import { CURRENT_PROFILE_HANDLE } from "../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../mockData/profiles";
 
 /**
  * AppStateContext

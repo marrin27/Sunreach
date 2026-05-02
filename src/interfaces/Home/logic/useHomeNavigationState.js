@@ -4,7 +4,7 @@ import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useRememberState from "../../../hooks/useRememberState";
 import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
-import { CURRENT_PROFILE_HANDLE } from "../../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import { CURRENT_USER } from "../feature-data";

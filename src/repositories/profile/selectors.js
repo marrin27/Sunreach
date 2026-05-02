@@ -1,4 +1,4 @@
-import { PROFILE_DATASET } from "../../domain/profiles";
+import { PROFILE_DATASET } from "../../mockData/profiles";
 import { normalizeProfileShape } from "../utils/normalizers";
 import {
   buildFallbackProfile,

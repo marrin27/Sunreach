@@ -12,7 +12,7 @@ import { useFeedback } from "../../../contexts/FeedbackContext";
 import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "../../../contexts/viewStateScope.helpers";
 import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
-import { CURRENT_PROFILE_HANDLE } from "../../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";

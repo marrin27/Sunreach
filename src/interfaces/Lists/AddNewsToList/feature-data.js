@@ -1,4 +1,4 @@
-import { CURRENT_PROFILE_HANDLE } from "../../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
 import { getProfileByHandle, hydrateProfileEntry } from "../../../repositories/profile/selectors";
 import { buildMockNews } from "../../../repositories/news/selectors";
 import { LIMITS } from "../../../constants/constants";

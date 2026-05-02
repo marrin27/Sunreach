@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
-import { CURRENT_PROFILE_HANDLE } from "../../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
 import {
   findProfileById,
   getAllProfiles,

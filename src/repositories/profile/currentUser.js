@@ -1,4 +1,4 @@
-import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../mockData/profiles";
 import { getProfileByHandle } from "./selectors";
 
 const FALLBACK_CURRENT_USER = {

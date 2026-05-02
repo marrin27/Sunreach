@@ -1,4 +1,4 @@
-import { NEWS_REFERENCE_DATE } from "../../domain/feed/news";
+import { NEWS_REFERENCE_DATE } from "../../mockData/feed/news";
 import { resolveNewsedAt } from "../utils/dateContract";
 
 export const NEWS_REPUTATION_STATES = ["veraz", "no-verificada", "dudosa", "falsa"];

@@ -13,7 +13,7 @@ import {
 } from "../../features/explore/repositories/exploreRepository";
 import { getInitials, getTrendSinceLabelKey } from "../../utils/trends";
 import ExploreSearchBar from "../../components/uiUtils/ExploreSearchBar";
-import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "../../mockData/profiles";
 import { getProfileByHandle } from "../../repositories/profile/selectors";
 import { LIMITS } from "../../constants/constants";
 import { buildSearchResultsPath } from "../../app/next/routing/helpers/viewRouteHelpers";
