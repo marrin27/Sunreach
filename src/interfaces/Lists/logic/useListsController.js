@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAppShell } from "../../../contexts/AppShellContext";
 import { useFeedback } from "../../../contexts/FeedbackContext";
 import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
-import { useUserLists } from "../../../features/lists/contexts/UserListsContext";
+import { useUserLists } from "../../../contexts/UserListsContext";
 import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
 import useDetailSelection from "../../../hooks/useDetailSelection";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";

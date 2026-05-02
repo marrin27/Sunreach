@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { FeedbackProvider } from "../../../contexts/FeedbackContext";
 import { FeedInteractionProvider, useFeedInteraction } from "../../../contexts/FeedInteractionContext";
 import { I18nProvider } from "../../../contexts/I18nContext";
-import { UserListsProvider } from "../../../features/lists/contexts/UserListsContext";
+import { UserListsProvider } from "../../../contexts/UserListsContext";
 import NewsCard from "../news/NewsCard";
 import OpinionCard from "../opinion/card/OpinionCard";
 
