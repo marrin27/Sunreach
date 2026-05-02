@@ -7,7 +7,7 @@ import FeedItemMediaGrid from "../FeedItemMediaGrid/FeedItemMediaGrid";
 import FeedItemLinkPreviews from "../FeedItemLinkPreviews/FeedItemLinkPreviews";
 import FeedVideoPlayer from "../../../media/FeedVideoPlayer";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";
-import { getReputationState } from "../../../../../utils/reputation";
+import { getReputationState } from "../../../reputation";
 
 export default function FeedItemBody({
   item,

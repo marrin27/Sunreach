@@ -5,7 +5,7 @@ import {
   OpinionDetailPanel,
   NewsDetailPanel,
 } from "../../../../components/feeds";
-import { getLinkLabel } from "../../../../utils/links";
+import { getLinkLabel } from "../../../../features/lists/feature-data/linkLabels";
 import timelineStyles from "./ProfileTimeline.module.css";
 import useProfileTimelineLogic from "./ProfileTimeline.logic";
 import { useI18n } from "../../../../contexts/I18nContext";

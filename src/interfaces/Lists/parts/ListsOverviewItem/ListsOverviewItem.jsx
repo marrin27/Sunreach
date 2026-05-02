@@ -1,4 +1,4 @@
-import { getLinkLabel } from "../../../../utils/links";
+import { getLinkLabel } from "../../../../features/lists/feature-data/linkLabels";
 import { getListDisplayName } from "../../../../features/lists/feature-data/listFormatting";
 import { useI18n } from "../../../../contexts/I18nContext";
 import { buildListPreviewModel } from "../../lists.helpers";

@@ -8,7 +8,7 @@ import { useI18n } from "../../../../../contexts/I18nContext";
 import FeedItemSecondaryMenu from "../../../feedCard/parts/FeedItemSecondaryMenu/FeedItemSecondaryMenu";
 import { formatAbsoluteTime, formatRelativeTime } from "../../../../../utils/date";
 import { getProfileByHandle } from "../../../../../repositories/profile/selectors";
-import { getReputationState } from "../../../../../utils/reputation";
+import { getReputationState } from "../../../reputation";
 import { resolveNewsedAt } from "../../../../../repositories/utils/dateContract";
 import NewsStatusLabel from "../../../shared/NewsStatusLabel";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";

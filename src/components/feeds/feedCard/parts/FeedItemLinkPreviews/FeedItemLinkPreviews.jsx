@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { getLinkPreviewData } from "../../../../../utils/links";
+import { getLinkPreviewData } from "../../../linkPreviews";
 
 export default function FeedItemLinkPreviews({
   links = [],
