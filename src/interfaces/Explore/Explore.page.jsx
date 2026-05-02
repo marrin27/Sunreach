@@ -11,7 +11,8 @@ import {
   exploreTimelines,
   exploreVoiceProfiles,
 } from "../../features/explore/repositories/exploreRepository";
-import { getInitials, getTrendSinceLabelKey } from "../../utils/trends";
+import { getTrendSinceLabelKey } from "./feature-data/trends";
+import { getInitials } from "../../utils/text";
 import ExploreSearchBar from "../../components/uiUtils/ExploreSearchBar";
 import { CURRENT_PROFILE_HANDLE } from "../../mockData/profiles";
 import { getProfileByHandle } from "../../repositories/profile/selectors";

@@ -6,12 +6,10 @@ import {
 } from "react";
 
 import styles from "./AsideSearch.module.css";
-import {
-  SEARCH_SUGGESTION_PROFILES,
-  SEARCH_SUGGESTION_QUICK_ACTIONS,
-} from "../../../features/search/repositories/searchRepository";
-import { getInitials } from "../../../utils/trends";
-import { buildSearchSuggestionEntries } from "../../../utils/searchSuggestions";
+import { SEARCH_SUGGESTION_PROFILES } from "../../../features/search/repositories/searchRepository";
+import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "../../uiUtils/searchSuggestionQuickActions";
+import { getInitials } from "../../../utils/text";
+import { buildSearchSuggestionEntries } from "../../uiUtils/searchSuggestions";
 import { LIMITS } from "../../../constants/constants";
 import { useI18n } from "../../../contexts/I18nContext";
 

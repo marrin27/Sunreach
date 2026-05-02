@@ -5,7 +5,6 @@ import {
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TEMPLATES,
 } from "../../../mockData/notifications";
-import { NOTIFICATION_TABS } from "../config/notificationTabs.config";
 import { hydrateProfileCollection } from "../../../repositories/utils/hydration";
 import { normalizeNotificationShape } from "../../../repositories/utils/normalizers";
 import { getProfileByHandle, hydrateProfileEntry } from "../../../repositories/profile/selectors";
@@ -100,10 +99,6 @@ function isNotificationValid(notification) {
   return Boolean(notification.targetNewsId);
 }
 
-export function getNotificationTabs() {
-  return NOTIFICATION_TABS;
-}
-
 export function getNotificationNews() {
   return buildMockNews(NOTIFICATION_NEWS_SEED_DATE);
 }
@@ -142,4 +137,3 @@ export function findNotificationById(id) {
 export const NOTIFICATION_ITEMS = getNotificationItems();
 export const NOTIFICATION_NEWS = getNotificationNews();
 export const NOTIFICATION_SOURCES = getNotificationSources();
-export { NOTIFICATION_TABS };

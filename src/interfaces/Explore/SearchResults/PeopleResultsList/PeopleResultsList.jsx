@@ -1,4 +1,4 @@
-import { getInitials } from "../../../../utils/trends";
+import { getInitials } from "../../../../utils/text";
 import { getProfileByHandle } from "../../../../repositories/profile/selectors";
 import { useI18n } from "../../../../contexts/I18nContext";
 import styles from "./PeopleResultsList.module.css";

@@ -19,4 +19,3 @@ export const FOROS_TOPIC_FILTERS = [
 ];
 
 export const FORUM_BANNER_ASPECTS = [{ id: "banner", label: "Banner" }];
-export { MAX_FORUM_RULES } from "../../features/forums/repositories/forum/constants";

@@ -3,7 +3,6 @@ import {
   SEARCH_PEOPLE_RESULTS_DATASET,
   SEARCH_NEWS_RESULTS_DATASET,
 } from "../../../mockData/search";
-import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "../config/searchSuggestionQuickActions.config";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 
 function hydrateSearchPerson(entry) {
@@ -48,11 +47,6 @@ export function getSearchNewsResults() {
   return SEARCH_NEWS_RESULTS_DATASET.map(hydrateSearchNews);
 }
 
-export function getSearchSuggestionQuickActions() {
-  return SEARCH_SUGGESTION_QUICK_ACTIONS;
-}
-
 export const SEARCH_PEOPLE_RESULTS = getSearchPeopleResults();
 export const SEARCH_NEWS_RESULTS = getSearchNewsResults();
 export const SEARCH_SUGGESTION_PROFILES = getSearchSuggestionProfiles();
-export { SEARCH_SUGGESTION_QUICK_ACTIONS };

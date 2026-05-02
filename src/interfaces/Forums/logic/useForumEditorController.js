@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { canCreateOrJoinMoreForums, createForum, getForoById, getForumMemberLimit, updateForum } from "../../../features/forums/repositories/forum";
+import { canCreateOrJoinMoreForums, createForum, getForoById, getForumMemberLimit, MAX_FORUM_RULES, updateForum } from "../../../features/forums/repositories/forum";
 import { useI18n } from "../../../contexts/I18nContext";
-import { FORUM_BANNER_ASPECTS, MAX_FORUM_RULES } from "../forums.constants";
+import { FORUM_BANNER_ASPECTS } from "../forums.constants";
 import { EMPTY_FORUM_DRAFT } from "./forumsLogic.helpers";
 
 export default function useForumEditorController({

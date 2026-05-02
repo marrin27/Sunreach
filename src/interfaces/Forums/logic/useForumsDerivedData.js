@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
-import { buildForumHomeFeedData, getForoById, getForoCommunicationItems, getForoNewsItems, getForoOpinionItems, getForosForTab, getForumRoleForHandle } from "../../../features/forums/repositories/forum";
-import { FOROS_TOPIC_FILTERS, MAX_FORUM_RULES } from "../forums.constants";
+import { buildForumHomeFeedData, getForoById, getForoCommunicationItems, getForoNewsItems, getForoOpinionItems, getForosForTab, getForumRoleForHandle, MAX_FORUM_RULES } from "../../../features/forums/repositories/forum";
+import { FOROS_TOPIC_FILTERS } from "../forums.constants";
 
 export default function useForumsDerivedData({
   currentUserHandle,

@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { formatNewsRelativeTimeLabel } from "../../../utils/date";
-import { formatOpinionFormat, formatOpinionStatus } from "../../../features/forums/feature-data/opinionFormatting";
+import { formatOpinionFormat, formatOpinionStatus } from "./opinionFormatting";
 import {
   buildPollInfoLabel,
   getPollPercentages,

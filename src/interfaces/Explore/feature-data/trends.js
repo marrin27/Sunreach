@@ -1,4 +1,3 @@
-// Duraciones ficticias reutilizables para mostrar etiquetas del tipo "Hace …".
 const DEFAULT_SINCE_LABELS_KEYS = [
   "time.ago.eightHours",
   "time.ago.sixHours",
@@ -10,28 +9,9 @@ const DEFAULT_SINCE_LABELS_KEYS = [
   "time.ago.thirtyMinutes",
 ];
 
-/**
- * Obtiene las iniciales en mayúscula a partir de un nombre completo.
- * Se utiliza tanto en avatares de tendencias como en publicaciones simuladas.
- */
-export function getInitials(name) {
-  return name
-    .split(" ")
-    .map((part) => part.charAt(0))
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
-
-/**
- * Devuelve una clave i18n para la etiqueta del tiempo aproximado transcurrido desde que
- * apareció la tendencia. Si el dato ya viene definido en el objeto lo respeta,
- * en caso contrario toma una clave prefijada en función de la posición recibida.
- */
 export function getTrendSinceLabelKey(trend, position = 0) {
   if (!trend) {
-    return "time.ago.oneHour"; // default fallback
+    return "time.ago.oneHour";
   }
 
   if (trend.sinceLabelKey) {
@@ -41,11 +21,6 @@ export function getTrendSinceLabelKey(trend, position = 0) {
   return DEFAULT_SINCE_LABELS_KEYS[position % DEFAULT_SINCE_LABELS_KEYS.length];
 }
 
-/**
- * Genera una versión ampliada del resumen de la tendencia para la vista de
- * detalle. Si existen párrafos específicos se priorizan; en caso contrario se
- * construyen dos mensajes descriptivos de apoyo usando la información básica.
- */
 export function buildTrendDetailNarrative(trend) {
   if (!trend) {
     return [];
@@ -62,15 +37,11 @@ export function buildTrendDetailNarrative(trend) {
 
   const topic = trend.topic ?? "la tendencia";
   const extended = `${base} Redacciones especializadas y organismos consultados aportan detalles contrastados sobre ${topic.toLowerCase()}.`;
-  const callToAction = `Los equipos de verificación del medio siguen monitorizando fuentes oficiales para mantener al día cada novedad sobre ${topic.toLowerCase()}.`;
+  const callToAction = `Los equipos de verificacion del medio siguen monitorizando fuentes oficiales para mantener al dia cada novedad sobre ${topic.toLowerCase()}.`;
 
   return [extended, callToAction];
 }
 
-/**
- * Busca una tendencia por su identificador dentro de todas las cronologías
- * disponibles y devuelve información contextual para saber en qué lista estaba.
- */
 export function findTrendById(timelines, trendId) {
   for (const [timelineId, timeline] of Object.entries(timelines)) {
     const index = timeline.entries.findIndex((entry) => entry.id === trendId);

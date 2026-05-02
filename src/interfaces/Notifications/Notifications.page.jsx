@@ -2,7 +2,6 @@ import styles from "./Notifications.module.css";
 import { useMemo } from "react";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { NewsDetailPanel } from "../../components/feeds";
-import { NOTIFICATION_TABS as notificationsTabs } from "../../features/notifications/repositories/notificationRepository";
 import { useI18n } from "../../contexts/I18nContext";
 import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../contexts/NewsProfileContext";
@@ -11,6 +10,7 @@ import NotificationsTabs from "./parts/NotificationsTabs/NotificationsTabs";
 import NotificationsList from "./parts/NotificationsList/NotificationsList";
 import NotificationsAside from "./parts/NotificationsAside/NotificationsAside";
 import { useNotificationsController } from "./logic";
+import { NOTIFICATION_TABS } from "./feature-data/notificationTabs";
 
 export default function NotificacionesPage() {
   const { t } = useI18n();
@@ -29,7 +29,7 @@ export default function NotificacionesPage() {
   } = controller;
 
   const hydratedNotificationsTabs = useMemo(
-    () => notificationsTabs.map((tab) => ({
+    () => NOTIFICATION_TABS.map((tab) => ({
       ...tab,
       label: t(tab.labelKey, {}, tab.id),
     })),

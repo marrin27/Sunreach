@@ -3,7 +3,6 @@ import {
   HISTORY_NEWS_DATASET,
   HISTORY_SOURCES_DATASET,
 } from "../../../mockData/history";
-import { HISTORY_TABS } from "../config/historyTabs.config";
 import { hydrateProfileEntry } from "../../../repositories/profile/selectors";
 
 function hydrateThreadEntry(entry) {
@@ -29,10 +28,6 @@ function hydrateHistoryNews(news) {
   };
 }
 
-export function getHistoryTabs() {
-  return HISTORY_TABS;
-}
-
 export function getHistoryNews() {
   return HISTORY_NEWS_DATASET.map(hydrateHistoryNews);
 }
@@ -45,7 +40,6 @@ export function getHistorySources() {
   return HISTORY_SOURCES_DATASET.map(hydrateThreadEntry);
 }
 
-export const HISTORY_TABS_DATA = getHistoryTabs();
 export const HISTORY_NEWS = getHistoryNews();
 export const HISTORY_PEOPLE = getHistoryPeople();
 export const HISTORY_SOURCES = getHistorySources();

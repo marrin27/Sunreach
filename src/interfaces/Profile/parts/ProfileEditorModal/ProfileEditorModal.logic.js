@@ -1,7 +1,7 @@
 // ProfileEditorModal.logic: lógica exclusiva del part ProfileEditorModal.
-import { LIMITS } from "../../../../constants/constants";
+import { PROFILE_EDITOR_LIMITS } from "./feature-data";
 
-export const MAX_PROFILE_TAGS = LIMITS.profileHighlightTagsMax;
+export const MAX_PROFILE_TAGS = PROFILE_EDITOR_LIMITS.highlightTagsMax;
 
 export const buildEditableProfileSnapshot = (sourceProfile) => {
   const baseProfile = sourceProfile ?? {};

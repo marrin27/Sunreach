@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { LIMITS } from "../../../../../constants/constants";
 import useModalState from "../../../../../hooks/useModalState";
 import {
   addCoverTagDraft,
@@ -12,7 +11,7 @@ import {
   removeCoverTag,
   syncProfilePreviews,
 } from "../ProfileEditorModal.logic";
-import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS } from "../feature-data";
+import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS, PROFILE_EDITOR_LIMITS } from "../feature-data";
 
 function buildSavedProfile(profile, editableProfile) {
   const sanitizedHighlights = Array.isArray(editableProfile.highlights)
@@ -68,7 +67,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
   const currentCoverTags = editableProfile.tags ?? [];
   const canAddMoreCoverTags = currentCoverTags.length < MAX_PROFILE_TAGS;
   const canAddMoreHighlights =
-    (editableProfile.highlights ?? []).length < LIMITS.profileHighlightsMax;
+    (editableProfile.highlights ?? []).length < PROFILE_EDITOR_LIMITS.highlightsMax;
 
   useEffect(() => {
     if (!isOpen) {
@@ -157,7 +156,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
   const handleAddHighlight = useCallback(() => {
     setEditableProfile((prev) => {
       const nextHighlights = prev.highlights ?? [];
-      if (nextHighlights.length >= LIMITS.profileHighlightsMax) {
+      if (nextHighlights.length >= PROFILE_EDITOR_LIMITS.highlightsMax) {
         return prev;
       }
       return { ...prev, highlights: [...nextHighlights, ""] };
@@ -259,7 +258,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       label: t("profile.fieldName", {}, "Nombre"),
       type: "text",
       value: editableProfile.displayName,
-      maxLength: LIMITS.profileNameMaxLength,
+      maxLength: PROFILE_EDITOR_LIMITS.nameMaxLength,
       onChange: (event) =>
         setEditableProfile((prev) => ({ ...prev, displayName: event.target.value })),
       layout: "afterMedia",
@@ -270,7 +269,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       type: "textarea",
       value: editableProfile.bio,
       rows: 4,
-      maxLength: LIMITS.profileBioMaxLength,
+      maxLength: PROFILE_EDITOR_LIMITS.bioMaxLength,
       onChange: (event) =>
         setEditableProfile((prev) => ({ ...prev, bio: event.target.value })),
     },
@@ -279,7 +278,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       label: t("profile.fieldLocation", {}, "Ubicación"),
       type: "text",
       value: editableProfile.location,
-      maxLength: LIMITS.profileLocationMaxLength,
+      maxLength: PROFILE_EDITOR_LIMITS.locationMaxLength,
       onChange: (event) =>
         setEditableProfile((prev) => ({ ...prev, location: event.target.value })),
     },
@@ -288,7 +287,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       label: t("profile.fieldWebsite", {}, "Sitio web"),
       type: "url",
       value: editableProfile.website,
-      maxLength: LIMITS.profileWebsiteMaxLength,
+      maxLength: PROFILE_EDITOR_LIMITS.websiteMaxLength,
       onChange: (event) =>
         setEditableProfile((prev) => ({ ...prev, website: event.target.value })),
     },
@@ -297,7 +296,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       label: t("profile.fieldEmail", {}, "Correo"),
       type: "email",
       value: editableProfile.email,
-      maxLength: LIMITS.profileEmailMaxLength,
+      maxLength: PROFILE_EDITOR_LIMITS.emailMaxLength,
       onChange: (event) =>
         setEditableProfile((prev) => ({ ...prev, email: event.target.value })),
     },

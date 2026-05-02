@@ -14,10 +14,10 @@ import useQueryHydration from "../../../hooks/useQueryHydration";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import {
   SEARCH_SUGGESTION_PROFILES as searchSuggestionProfiles,
-  SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions,
 } from "../../../features/search/repositories/searchRepository";
+import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "../../../components/uiUtils/searchSuggestionQuickActions";
 import { buildExploreTabPath, buildSearchResultsPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
-import { buildSearchSuggestionEntries } from "../../../utils/searchSuggestions";
+import { buildSearchSuggestionEntries } from "../../../components/uiUtils/searchSuggestions";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 

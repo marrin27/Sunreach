@@ -22,14 +22,7 @@ export const LIMITS = {
   listDescriptionMaxLength: 500,
   listNewsMaxCount: 1000,
 
-  profileNameMaxLength: 100,
   profileHandleMaxLength: 100,
-  profileBioMaxLength: 500,
-  profileLocationMaxLength: 50,
-  profileHighlightsMax: 50,
-  profileHighlightTagsMax: 3,
-
-  tagChipMaxLength: 50,
 };
 
 export const MEDIA_SPECS = {

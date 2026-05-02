@@ -13,9 +13,9 @@ import {
 import {
   buildTrendDetailNarrative,
   findTrendById,
-  getInitials,
   getTrendSinceLabelKey,
-} from "../../../utils/trends";
+} from "../feature-data/trends";
+import { getInitials } from "../../../utils/text";
 import { buildTrendNews } from "./trendNews";
 import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";

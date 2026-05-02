@@ -20,7 +20,7 @@ import useRememberState from "../../../../hooks/useRememberState";
 import { useScrollRestore } from "../../../../hooks/useScrollRestore";
 import useViewNavigationActions from "../../../../hooks/useViewNavigationActions";
 import { getProfileByHandle } from "../../../../repositories/profile/selectors";
-import { getInitials } from "../../../../utils/trends";
+import { getInitials } from "../../../../utils/text";
 import useParallelAsideScroll from "../../../../utils/useParallelAsideScroll";
 import {
   buildSearchResultDataset,

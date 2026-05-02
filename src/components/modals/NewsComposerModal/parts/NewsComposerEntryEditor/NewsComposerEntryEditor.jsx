@@ -104,7 +104,6 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
         onRemove={handleRemoveTopic}
         onEditRequest={handleStartTopicEditing}
         placeholder={t("composer.topicPlaceholder", {}, "Escribe la temática...")}
-        maxLength={LIMITS.tagChipMaxLength}
         confirmLabel={t("buttons.save", {}, "Guardar")}
         cancelLabel={t("buttons.cancel", {}, "Cancelar")}
         removeAriaLabel={t("composer.removeTopic", {}, "Quitar temática")}

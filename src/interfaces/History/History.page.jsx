@@ -5,13 +5,14 @@ import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../components/
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
-import { HISTORY_SOURCES, HISTORY_TABS_DATA } from "../../features/history/repositories/historyRepository";
+import { HISTORY_SOURCES } from "../../features/history/repositories/historyRepository";
 import useParallelAsideScroll from "../../utils/useParallelAsideScroll";
 import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../contexts/NewsProfileContext";
 import { useI18n } from "../../contexts/I18nContext";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import useHistorialController from "./logic/useHistoryController";
+import { HISTORY_TABS } from "./feature-data/historyTabs";
 import HistoryTabs from "./parts/HistoryTabs/HistoryTabs";
 import HistoryPeoplePanel from "./parts/HistoryPeoplePanel/HistoryPeoplePanel";
 
@@ -40,7 +41,7 @@ export default function HistorialPage({ onNavigatePath } = {}) {
   } = useHistorialController({ onNavigatePath });
 
   const hydratedHistoryTabs = useMemo(
-    () => HISTORY_TABS_DATA.map((tab) => ({
+    () => HISTORY_TABS.map((tab) => ({
       ...tab,
       label: t(tab.labelKey, {}, tab.id),
     })),

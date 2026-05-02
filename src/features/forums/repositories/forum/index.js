@@ -1,3 +1,4 @@
+export { MAX_FORUM_RULES } from "./constants";
 export { FOROS_FEATURED_SOURCES, FORUM_ROLE } from "./seed";
 export {
   canCreateOrJoinMoreForums,

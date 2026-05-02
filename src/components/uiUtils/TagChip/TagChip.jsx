@@ -1,5 +1,5 @@
 import styles from "./TagChip.module.css";
-import { LIMITS } from "../../../constants/constants";
+import { TAG_CHIP_LIMITS } from "./feature-data";
 import { useI18n } from "../../../contexts/I18nContext";
 
 /**
@@ -133,7 +133,7 @@ TagChip.defaultProps = {
   isEditing: false,
   draftValue: "",
   placeholder: "",
-  maxLength: LIMITS.tagChipMaxLength,
+  maxLength: TAG_CHIP_LIMITS.maxLength,
   confirmLabel: "",
   cancelLabel: "",
   removeAriaLabel: "",

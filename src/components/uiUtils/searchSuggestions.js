@@ -11,7 +11,7 @@ export function buildSearchSuggestionEntries({
   actions = [],
   profiles = [],
   t,
-  fallbackQueryLabel = "tu búsqueda",
+  fallbackQueryLabel = "tu busqueda",
 }) {
   const normalizedQuery = typeof query === "string" ? query.trim() : "";
   const fallbackLabel = normalizedQuery || fallbackQueryLabel;

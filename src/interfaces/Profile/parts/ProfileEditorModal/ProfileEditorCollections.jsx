@@ -1,6 +1,6 @@
 import { EditorField } from "../../../../components/modals/EntityEditorModal";
 import TagChip from "../../../../components/uiUtils/TagChip";
-import { LIMITS } from "../../../../constants/constants";
+import { TAG_CHIP_LIMITS } from "../../../../components/uiUtils/TagChip/feature-data";
 import entityEditorPatterns from "../../../../styles/EntityEditorPatterns.module.css";
 import tagChipStyles from "../../../../styles/TagList.module.css";
 import partStyles from "./ProfileEditorModal.module.css";
@@ -95,7 +95,7 @@ export default function ProfileEditorCollections({
                     onRemove={() => collections.handleRemoveCoverTag(index)}
                     onEditRequest={() => collections.handleStartEditingCoverTag(index)}
                     placeholder={t("profile.coveragePlaceholder", {}, "Cobertura...")}
-                    maxLength={LIMITS.tagChipMaxLength}
+                    maxLength={TAG_CHIP_LIMITS.maxLength}
                     confirmLabel={t("buttons.save", {}, "Guardar")}
                     cancelLabel={t("buttons.cancel", {}, "Cancelar")}
                     removeAriaLabel={t(
