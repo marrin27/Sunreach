@@ -1,7 +1,7 @@
 import { useMemo, useRef } from "react";
 
 import styles from "./Explore.module.css";
-import sharedStyles from "./core/ExploreShared.module.css";
+import sharedStyles from "./shared/ExploreShared.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TabsNav } from "../../components/menus/TabsNav";

@@ -1,4 +1,4 @@
-import exploreSharedStyles from "../core/ExploreShared.module.css";
+import exploreSharedStyles from "../shared/ExploreShared.module.css";
 import styles from "./SearchResults.module.css";
 import { searchResultTabs } from "./SearchResults.selectors";
 import { NewsDetailPanel } from "../../../components/feeds";

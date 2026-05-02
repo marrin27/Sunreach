@@ -52,15 +52,3 @@ export function formatNumber(value) {
 
   return `${compactFormatter.format(scaledValue)}${unit.suffix}`;
 }
-
-/**
- * @deprecated Use formatNumber() instead.
- * Este módulo antiguo fue duplicado; se ha consolidado en numbers.js como fuente única de verdad.
- * Mantener para compatibilidad progresiva, se eliminará en próximo refactor.
- */
-export function formatCompactNumber(value = 0) {
-  console.warn(
-    "[DEPRECATED] formatCompactNumber is deprecated. Use formatNumber from 'src/utils/numbers.js' instead."
-  );
-  return formatNumber(value);
-}
