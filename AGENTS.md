@@ -510,6 +510,7 @@ en lugar de `/mi-foro-tech/news/123`.
 
 - Code review obligatoria de cambios en `openFeedEntity.js`
 - Tests unitarios que validen `deriveRouteContext` con `forumOnly: true`
+- En PR: verificar que no se añaden nuevas ramas que rompan esta precedencia
 
 ---
 
