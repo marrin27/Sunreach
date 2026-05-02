@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useClientLocation } from "../../../app/next/navigation/clientRouter";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
-import useDetailSelection from "../../../shared/hooks/useDetailSelection";
-import { useFeedInteraction } from "../../../shared/contexts/FeedInteractionContext";
+import useDetailSelection from "../../../hooks/useDetailSelection";
+import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,

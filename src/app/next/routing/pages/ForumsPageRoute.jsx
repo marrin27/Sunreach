@@ -3,7 +3,7 @@
  */
 import ForosPage from "../../../../interfaces/Forums";
 import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
-import usePageMemory from "../../../../shared/state/usePageMemory";
+import usePageMemory from "../state/usePageMemory";
 import { getForoByRouteOrId } from "../../../../features/forums/repositories/forum";
 import { readNavigationContext, resolveSafeReturnPath } from "../../navigation/nextNavigationContract";
 import { normalizeForumDetailTab, normalizeForumsTab } from "../../navigation/forumsTabs";

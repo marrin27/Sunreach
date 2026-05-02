@@ -1,10 +1,10 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 
-import { AppShellProvider } from "../../../../shared/contexts/AppShellContext";
-import { ExploreSearchProvider } from "../../../../shared/contexts/ExploreSearchContext";
-import { FeedInteractionProvider } from "../../../../shared/contexts/FeedInteractionContext";
-import { I18nProvider } from "../../../../shared/contexts/I18nContext";
-import { ViewStateScopeProvider } from "../../../../shared/contexts/ViewStateScopeContext";
+import { AppShellProvider } from "../../../../contexts/AppShellContext";
+import { ExploreSearchProvider } from "../../../../contexts/ExploreSearchContext";
+import { FeedInteractionProvider } from "../../../../contexts/FeedInteractionContext";
+import { I18nProvider } from "../../../../contexts/I18nContext";
+import { ViewStateScopeProvider } from "../../../../contexts/ViewStateScopeContext";
 import SearchResultsView from "../SearchResults.page";
 
 let mockSearchDataset = null;
@@ -18,7 +18,7 @@ jest.mock("../SearchResults.selectors", () => {
   };
 });
 
-jest.mock("../../../../shared/layout/AppThreeColumnScreen", () => ({
+jest.mock("../../../../layout/AppThreeColumnScreen", () => ({
   __esModule: true,
   default: function MockAppThreeColumnScreen({ sidebar, main, aside }) {
     return (

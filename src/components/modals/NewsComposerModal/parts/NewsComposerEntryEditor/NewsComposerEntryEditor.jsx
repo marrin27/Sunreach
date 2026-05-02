@@ -1,6 +1,6 @@
 import TagChip from "../../../../uiUtils/TagChip";
-import { LIMITS } from "../../../../../shared/constants/constants";
-import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { LIMITS } from "../../../../../constants/constants";
+import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./NewsComposerEntryEditor.module.css";
 import NewsComposerFooter from "../NewsComposerFooter/NewsComposerFooter";
 import NewsComposerLinkList from "../NewsComposerLinkList/NewsComposerLinkList";

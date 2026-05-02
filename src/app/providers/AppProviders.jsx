@@ -1,14 +1,15 @@
 /**
  * @file Módulo de app: AppProviders.
  */
-import { FeedbackProvider } from "../../shared/contexts/FeedbackContext";
+import { FeedbackProvider } from "../../contexts/FeedbackContext";
 import { UserListsProvider } from "../../features/lists/contexts/UserListsContext";
-import { MediaPlaybackProvider } from "../../shared/contexts/MediaPlaybackContext";
-import { AppStateProvider } from "../../shared/contexts/AppStateContext";
-import { I18nProvider } from "../../shared/contexts/I18nContext";
+import { MediaPlaybackProvider } from "../../contexts/MediaPlaybackContext";
+import { AppStateProvider } from "../../contexts/AppStateContext";
+import { I18nProvider } from "../../contexts/I18nContext";
 import { UiStoreProvider } from "../next/state/uiStore";
-import { PageMemoryProvider } from "../../shared/state/pageMemoryStore";
+import { PageMemoryProvider } from "../next/routing/state/pageMemoryStore";
 import ComposerProvider from "../../components/composer/ComposerProvider";
+import FeedbackToastRenderer from "../../components/feedback/FeedbackToastRenderer";
 
 // Niveles de providers
 // - Global app providers: se montan aquí y mantienen estado cross-screen.
@@ -24,6 +25,7 @@ export default function AppProviders({ children }) {
             <MediaPlaybackProvider>
               <PageMemoryProvider>
                 <ComposerProvider>{children}</ComposerProvider>
+                <FeedbackToastRenderer />
               </PageMemoryProvider>
             </MediaPlaybackProvider>
           </FeedbackProvider>

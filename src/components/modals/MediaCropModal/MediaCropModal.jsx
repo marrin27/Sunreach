@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import IconButton from "../../uiUtils/IconButton";
 import ConfirmationDialog from "../../uiUtils/ConfirmationDialog";
 import styles from "./MediaCropModal.module.css";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../contexts/I18nContext";
 import {
   buildCropConfirmation,
   computeBaseContainSize,

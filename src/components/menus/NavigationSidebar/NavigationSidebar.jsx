@@ -1,8 +1,8 @@
 import { useContext } from "react";
 import { NAV_ITEMS, resolveNavigationId } from "../../../app/next/routing/helpers/navigationRegistry";
-import AppShellContext from "../../../shared/contexts/AppShellContext";
-import { useSidebarActions } from "../../../shared/contexts/SidebarActionsContext";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import AppShellContext from "../../../contexts/AppShellContext";
+import { useSidebarActions } from "../../../contexts/SidebarActionsContext";
+import { useI18n } from "../../../contexts/I18nContext";
 import styles from "./NavigationSidebar.module.css";
 
 

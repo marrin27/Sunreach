@@ -1,8 +1,8 @@
 import { EditorField } from "../../../../components/modals/EntityEditorModal";
 import TagChip from "../../../../components/uiUtils/TagChip";
-import { LIMITS } from "../../../../shared/constants/constants";
-import entityEditorPatterns from "../../../../shared/styles/EntityEditorPatterns.module.css";
-import tagChipStyles from "../../../../shared/styles/TagList.module.css";
+import { LIMITS } from "../../../../constants/constants";
+import entityEditorPatterns from "../../../../styles/EntityEditorPatterns.module.css";
+import tagChipStyles from "../../../../styles/TagList.module.css";
 import partStyles from "./ProfileEditorModal.module.css";
 
 export default function ProfileEditorCollections({

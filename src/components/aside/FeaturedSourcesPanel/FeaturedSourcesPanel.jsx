@@ -1,5 +1,5 @@
 import styles from "./FeaturedSourcesPanel.module.css";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../contexts/I18nContext";
 
 /**
  * Panel reutilizable para mostrar fuentes destacadas en el aside.

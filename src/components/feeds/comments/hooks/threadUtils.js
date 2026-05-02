@@ -1,6 +1,6 @@
-import { formatRelativeTime } from "../../../../shared/utils/date";
-import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
-import { resolveNewsedAt } from "../../../../shared/repositories/utils/dateContract";
+import { formatRelativeTime } from "../../../../utils/date";
+import { getProfileByHandle } from "../../../../repositories/profile/selectors";
+import { resolveNewsedAt } from "../../../../repositories/utils/dateContract";
 
 export const CURRENT_USER_INITIALS = "TU";
 export const CURRENT_USER_AVATAR_URL = "";

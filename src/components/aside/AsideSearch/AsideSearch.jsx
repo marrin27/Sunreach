@@ -10,10 +10,10 @@ import {
   SEARCH_SUGGESTION_PROFILES,
   SEARCH_SUGGESTION_QUICK_ACTIONS,
 } from "../../../features/search/repositories/searchRepository";
-import { getInitials } from "../../../shared/utils/trends";
-import { buildSearchSuggestionEntries } from "../../../shared/utils/searchSuggestions";
-import { LIMITS } from "../../../shared/constants/constants";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { getInitials } from "../../../utils/trends";
+import { buildSearchSuggestionEntries } from "../../../utils/searchSuggestions";
+import { LIMITS } from "../../../constants/constants";
+import { useI18n } from "../../../contexts/I18nContext";
 
 /**
  * Buscador reutilizable pensado para los paneles laterales.

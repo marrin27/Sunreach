@@ -109,11 +109,11 @@
 }
 
 .miniNewsHandle { 
-    composes: compactHandle from "../../../../../shared/styles/NewsOpinionHeaderBody.module.css";
+    composes: compactHandle from "../../../../../styles/NewsOpinionHeaderBody.module.css";
 }
 
 .miniNewsTime {
-    composes: compactTime from "../../../../../shared/styles/NewsOpinionHeaderBody.module.css";
+    composes: compactTime from "../../../../../styles/NewsOpinionHeaderBody.module.css";
 }
 
 .miniNewsText { 

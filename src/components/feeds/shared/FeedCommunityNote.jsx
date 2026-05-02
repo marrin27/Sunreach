@@ -1,5 +1,5 @@
-import { getReputationState } from "../../../shared/utils/reputation";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { getReputationState } from "../../../utils/reputation";
+import { useI18n } from "../../../contexts/I18nContext";
 import styles from "./FeedCommunityNote.module.css";
 
 function resolveLinkLabel(link, fallbackIndex) {

@@ -1,4 +1,4 @@
-import { formatNumber } from "../../../shared/utils/numbers";
+import { formatNumber } from "../../../utils/numbers";
 
 export const formatOpinionStatus = ({ status, participantCount }, t) => {
   if (status === "active") {

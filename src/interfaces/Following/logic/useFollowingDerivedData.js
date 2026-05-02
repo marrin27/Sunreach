@@ -1,13 +1,13 @@
 import { useMemo } from "react";
 
-import { LIMITS } from "../../../shared/constants/constants";
+import { LIMITS } from "../../../constants/constants";
 import { FOLLOWING_PROFILES } from "../../../features/following/repositories/followingRepository";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import {
   buildFollowingProfiles,
   buildInitialProfilePreferences,
   buildProfileDefaults,
-} from "../feature-data/following.repository";
+} from "./followingPreferences.helpers";
 
 export default function useFollowingDerivedData({ profilePreferences }) {
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);

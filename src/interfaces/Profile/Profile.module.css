@@ -30,7 +30,7 @@
 }
 
 .viewEmptyMessage {
-  composes: emptyMessage from "./shared/ProfileShared.module.css";
+  composes: emptyMessage from "./core/ProfileShared.module.css";
 }
 
 @media (max-width: 600px) {

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import useConfirmAction from "../../../shared/hooks/useConfirmAction";
+import useConfirmAction from "../../../hooks/useConfirmAction";
 import useTransientFeedback from "./useTransientFeedback";
 
 export default function useFollowingDetailActions({

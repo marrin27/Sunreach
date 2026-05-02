@@ -1,4 +1,4 @@
-import { formatNumber } from "../../../../shared/utils/numbers";
+import { formatNumber } from "../../../../utils/numbers";
 
 const JOINED_MONTH_INDEX = {
   enero: 0,

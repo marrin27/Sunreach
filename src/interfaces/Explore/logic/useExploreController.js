@@ -7,17 +7,17 @@ import {
 } from "react";
 import { useClientNavigate } from "../../../app/next/navigation/clientRouter";
 
-import { LIMITS } from "../../../shared/constants/constants";
-import useRememberState from "../../../shared/hooks/useRememberState";
-import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
-import useQueryHydration from "../../../shared/hooks/useQueryHydration";
-import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
+import { LIMITS } from "../../../constants/constants";
+import useRememberState from "../../../hooks/useRememberState";
+import { useScrollRestore } from "../../../hooks/useScrollRestore";
+import useQueryHydration from "../../../hooks/useQueryHydration";
+import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import {
   SEARCH_SUGGESTION_PROFILES as searchSuggestionProfiles,
   SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions,
 } from "../../../features/search/repositories/searchRepository";
 import { buildExploreTabPath, buildSearchResultsPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
-import { buildSearchSuggestionEntries } from "../../../shared/utils/searchSuggestions";
+import { buildSearchSuggestionEntries } from "../../../utils/searchSuggestions";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 

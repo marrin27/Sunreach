@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useClientNavigate } from "../../../app/next/navigation/clientRouter";
 
-import { useAppShell } from "../../../shared/contexts/AppShellContext";
-import { useViewStateScope } from "../../../shared/contexts/ViewStateScopeContext";
-import usePersistOnUnmount from "../../../shared/hooks/usePersistOnUnmount";
-import useRememberState from "../../../shared/hooks/useRememberState";
-import { useScrollRestore } from "../../../shared/hooks/useScrollRestore";
-import useParallelAsideScroll from "../../../shared/utils/useParallelAsideScroll";
+import { useAppShell } from "../../../contexts/AppShellContext";
+import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
+import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
+import useRememberState from "../../../hooks/useRememberState";
+import { useScrollRestore } from "../../../hooks/useScrollRestore";
+import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
 import useSeenNotifications from "../hooks/useSeenNotifications";
 import useNotificationsDerivedData from "./useNotificationsDerivedData";
 import useNotificationsDetailActions from "./useNotificationsDetailActions";
 import useNotificationsNavigation from "./useNotificationsNavigation";
 import { buildNotificacionesTabPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
-import { normalizeNotificationsTab } from "../feature-data/notifications.repository";
+import { normalizeNotificationsTab } from "./notificationsViewModel";
 
 function logNotificationsControllerDebug() {}
 

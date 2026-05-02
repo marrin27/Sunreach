@@ -1,5 +1,5 @@
 import { parseRouteTextToken, buildRouteTextToken } from "../../navigation/routeText";
-import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
+import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
 import { getForoByRouteOrId } from "../../../../features/forums/repositories/forum";
 
 function toNormalizedText(value) {

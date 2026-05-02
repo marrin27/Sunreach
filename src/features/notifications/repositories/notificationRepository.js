@@ -1,15 +1,15 @@
 // Capa de acceso a dominio para notificaciones.
-import { buildMockNews } from "../../../shared/repositories/news/selectors";
+import { buildMockNews } from "../../../repositories/news/selectors";
 import {
   NOTIFICATION_NEWS_SEED_DATE,
   NOTIFICATION_SOURCE_HANDLES,
-  NOTIFICATION_TABS,
   NOTIFICATION_TEMPLATES,
-} from "../../../shared/domain/notifications";
-import { hydrateProfileCollection } from "../../../shared/repositories/utils/hydration";
-import { normalizeNotificationShape } from "../../../shared/repositories/utils/normalizers";
-import { getProfileByHandle, hydrateProfileEntry } from "../../../shared/repositories/profile/selectors";
-import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
+} from "../../../domain/notifications";
+import { NOTIFICATION_TABS } from "../config/notificationTabs.config";
+import { hydrateProfileCollection } from "../../../repositories/utils/hydration";
+import { normalizeNotificationShape } from "../../../repositories/utils/normalizers";
+import { getProfileByHandle, hydrateProfileEntry } from "../../../repositories/profile/selectors";
+import { resolveNewsedAt } from "../../../repositories/utils/dateContract";
 
 function findNews(news, newsId) {
   if (!newsId) {

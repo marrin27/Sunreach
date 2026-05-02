@@ -7,21 +7,21 @@ import FeedDetailContentComposer from "./parts/FeedDetailContentComposer/FeedDet
 import FeedDetailFooter from "./parts/FeedDetailFooter/FeedDetailFooter";
 import FeedDetailDiscussionToolbar from "./parts/FeedDetailDiscussionToolbar/FeedDetailDiscussionToolbar";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
-import { NewsProfileProvider, useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
-import { NewsThreadProvider } from "../../../shared/contexts/NewsThreadContext";
+import { NewsProfileProvider, useNewsProfileAction } from "../../../contexts/NewsProfileContext";
+import { NewsThreadProvider } from "../../../contexts/NewsThreadContext";
 import { createNewsCardConfig } from "../news/news.config";
 import { useFeedDetailController } from "./hooks/useFeedDetailController";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
 import AsideSearch from "../../aside/AsideSearch";
 import FeaturedSourcesPanel from "../../aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../aside/TrendPanel";
-import { SidebarActionsProvider } from "../../../shared/contexts/SidebarActionsContext";
-import { useAppShell } from "../../../shared/contexts/AppShellContext";
-import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
-import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
+import { SidebarActionsProvider } from "../../../contexts/SidebarActionsContext";
+import { useAppShell } from "../../../contexts/AppShellContext";
+import { CURRENT_PROFILE_HANDLE } from "../../../domain/profiles";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
-import AppThreeColumnScreen from "../../../shared/layout/AppThreeColumnScreen";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
+import { useI18n } from "../../../contexts/I18nContext";
 
 export function FeedDetailPanel({
   className = "",

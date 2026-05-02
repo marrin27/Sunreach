@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useMediaPlayback } from "../../../../shared/contexts/MediaPlaybackContext";
+import { useMediaPlayback } from "../../../../contexts/MediaPlaybackContext";
 
 export function useFeedItemMediaViewer(mediaItems = [], newsId = null) {
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);

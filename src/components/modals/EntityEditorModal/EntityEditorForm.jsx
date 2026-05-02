@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import patternStyles from "../../../shared/styles/EntityEditorPatterns.module.css";
+import patternStyles from "../../../styles/EntityEditorPatterns.module.css";
 import { EditorField, EditorTextarea, EditorTextInput } from "./parts";
 import formStyles from "./EntityEditorForm.module.css";
 

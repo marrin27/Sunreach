@@ -1,11 +1,4 @@
 // Datos canónicos simulados para notificaciones.
-export const NOTIFICATION_TABS = [
-  { id: "all", labelKey: "notifications.tabs.all" },
-  { id: "subscriptions", labelKey: "notifications.tabs.subscriptions" },
-  { id: "replies", labelKey: "notifications.tabs.replies" },
-  { id: "mentions", labelKey: "notifications.tabs.mentions" },
-  { id: "forums", labelKey: "notifications.tabs.forums" },
-];
 
 export const NOTIFICATION_NEWS_SEED_DATE = "2024-10-18T10:15:00.000Z";
 

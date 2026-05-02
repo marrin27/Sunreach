@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { LIMITS } from "../../../shared/constants/constants";
-import { CURRENT_PROFILE_HANDLE } from "../../../shared/domain/profiles";
+import { LIMITS } from "../../../constants/constants";
+import { CURRENT_PROFILE_HANDLE } from "../../../domain/profiles";
 import { FOLLOWING_PROFILES } from "../../../features/following/repositories/followingRepository";
 import { buildForumHomeFeedData } from "../../../features/forums/repositories/forum";
-import { normalizeProfileHandle } from "../../../shared/repositories/profile/normalizers";
+import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 import { normalizeHomeFeedTab } from "../../../app/next/navigation/homeFeedTabs";
 import {
   buildFollowingProfileIndex,

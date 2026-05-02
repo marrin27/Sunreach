@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 
-import { useAppShell } from "../../shared/contexts/AppShellContext";
-import useProfileNavigation from "../../shared/hooks/useProfileNavigation";
-import useViewNavigationActions from "../../shared/hooks/useViewNavigationActions";
+import { useAppShell } from "../../contexts/AppShellContext";
+import useProfileNavigation from "../../hooks/useProfileNavigation";
+import useViewNavigationActions from "../../hooks/useViewNavigationActions";
 
 export default function useProfileViewNavigation({
   normalizedHandle,

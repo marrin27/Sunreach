@@ -1,12 +1,12 @@
 import styles from "./Lists.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { NewsDetailPanel } from "../../components/feeds";
-import AppThreeColumnScreen from "../../shared/layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import ListDetail from "./ListDetail";
 import AddNewsToListView from "./AddNewsToList";
-import { NewsProfileProvider } from "../../shared/contexts/NewsProfileContext";
-import { SidebarActionsProvider } from "../../shared/contexts/SidebarActionsContext";
-import { useI18n } from "../../shared/contexts/I18nContext";
+import { NewsProfileProvider } from "../../contexts/NewsProfileContext";
+import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
+import { useI18n } from "../../contexts/I18nContext";
 import { ListDetailProvider } from "./contexts/ListDetailContext";
 import { AddNewsToListProvider } from "./contexts/AddNewsToListContext";
 import ListsOverviewToolbar from "./parts/ListsOverviewToolbar/ListsOverviewToolbar";

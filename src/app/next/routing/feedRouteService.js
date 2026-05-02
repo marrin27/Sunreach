@@ -2,7 +2,7 @@ import { appendReturnToQuery, resolveSafeReturnPath } from "../navigation/nextNa
 import { buildRouteTextToken } from "../navigation/routeText";
 import { ROUTE_PATHS } from "./helpers/routePaths";
 import { normalizeForumScope, parseScopeSegment } from "./helpers/scopeContext";
-import { hasProfileHandle } from "../../../shared/repositories/profile/selectors";
+import { hasProfileHandle } from "../../../repositories/profile/selectors";
 
 function normalizeMediaType(value) {
   return String(value).toLowerCase() === "video" ? "video" : "photo";

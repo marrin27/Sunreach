@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
-import { I18nProvider } from "../../../shared/contexts/I18nContext";
+import { I18nProvider } from "../../../contexts/I18nContext";
 import FeedVideoPlayer from "./FeedVideoPlayer";
 
 let resizeObserverInstances = [];

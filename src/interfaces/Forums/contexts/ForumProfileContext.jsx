@@ -1,4 +1,4 @@
-import { createProfileOpenContext } from "../../../shared/contexts/createProfileOpenContext";
+import { createProfileOpenContext } from "../../../contexts/createProfileOpenContext";
 
 const {
   ProfileOpenContext: ForumProfileContext,

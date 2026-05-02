@@ -1,5 +1,5 @@
 import styles from "./NotificationsList.module.css";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../contexts/I18nContext";
 
 function NotificationItem({
   t,

@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { act, renderHook } from "@testing-library/react";
 
-import { AppShellProvider } from "../../../../shared/contexts/AppShellContext";
-import { FeedInteractionProvider, useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
-import { I18nProvider } from "../../../../shared/contexts/I18nContext";
+import { AppShellProvider } from "../../../../contexts/AppShellContext";
+import { FeedInteractionProvider, useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
+import { I18nProvider } from "../../../../contexts/I18nContext";
 import useTrendDetailController from "../TrendDetail.logic";
 
 function InteractionBridge({ onReady }) {

@@ -1,5 +1,5 @@
 import ContextNoticeBar from "../../../../uiUtils/ContextNoticeBar/ContextNoticeBar";
-import { useI18n } from "../../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./FeedDetailMeta.module.css";
 
 export default function FeedDetailMeta({

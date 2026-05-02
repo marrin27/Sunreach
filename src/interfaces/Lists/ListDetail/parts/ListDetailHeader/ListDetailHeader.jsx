@@ -1,6 +1,6 @@
 import IconButton from "../../../../../components/uiUtils/IconButton";
-import { useI18n } from "../../../../../shared/contexts/I18nContext";
-import { getListDisplayName } from "../../../../../shared/utils/listLocalization";
+import { useI18n } from "../../../../../contexts/I18nContext";
+import { getListDisplayName } from "../../../../../utils/listLocalization";
 import ListContextMenu from "../../../parts/ListContextMenu/ListContextMenu";
 import styles from "./ListDetailHeader.module.css";
 

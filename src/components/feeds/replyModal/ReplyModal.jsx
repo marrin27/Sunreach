@@ -2,11 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import IconButton from "../../uiUtils/IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
-import { formatRelativeTime } from "../../../shared/utils/date";
-import { getProfileByHandle } from "../../../shared/repositories/profile/selectors";
-import { useNewsProfileAction } from "../../../shared/contexts/NewsProfileContext";
-import { useI18n } from "../../../shared/contexts/I18nContext";
-import { resolveNewsedAt } from "../../../shared/repositories/utils/dateContract";
+import { formatRelativeTime } from "../../../utils/date";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { useNewsProfileAction } from "../../../contexts/NewsProfileContext";
+import { useI18n } from "../../../contexts/I18nContext";
+import { resolveNewsedAt } from "../../../repositories/utils/dateContract";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";

@@ -1,6 +1,6 @@
 import styles from "./ProfileActionGroup.module.css";
 import { SecondaryOptionsMenu } from "../../menus/SecondaryOptionsMenu";
-import { useI18n } from "../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../contexts/I18nContext";
 
 export default function ProfileActionGroup({
   notificationsEnabled = false,

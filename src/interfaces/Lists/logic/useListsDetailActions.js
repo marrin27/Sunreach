@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
 
-import useConfirmAction from "../../../shared/hooks/useConfirmAction";
-import { useI18n } from "../../../shared/contexts/I18nContext";
-import { getListDisplayName } from "../../../shared/utils/listLocalization";
+import useConfirmAction from "../../../hooks/useConfirmAction";
+import { useI18n } from "../../../contexts/I18nContext";
+import { getListDisplayName } from "../../../utils/listLocalization";
 import { buildListPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
 
 export default function useListsDetailActions({

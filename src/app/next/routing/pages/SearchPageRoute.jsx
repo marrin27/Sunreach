@@ -3,9 +3,9 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import SearchResultsView from "../../../../interfaces/Explore/SearchResults";
-import { ExploreSearchProvider } from "../../../../shared/contexts/ExploreSearchContext";
+import { ExploreSearchProvider } from "../../../../contexts/ExploreSearchContext";
 import DynamicScopedPageRoute from "../state/createDynamicScopedPageRoute";
-import usePageMemory from "../../../../shared/state/usePageMemory";
+import usePageMemory from "../state/usePageMemory";
 import { EXPLORE_PATH, FORUMS_PATH } from "../helpers/routePaths";
 import {
   buildForumsSearchPath,

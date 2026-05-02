@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { mapCommentMediaItems, resolveRelativeTimestamp } from "../../comments/hooks/threadUtils";
-import { toNewsTimestamp } from "../../../../shared/repositories/utils/dateContract";
+import { toNewsTimestamp } from "../../../../repositories/utils/dateContract";
 
 const DEFAULT_REACTION = { likes: 0, dislikes: 0, liked: false, disliked: false };
 

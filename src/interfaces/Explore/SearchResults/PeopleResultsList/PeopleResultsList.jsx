@@ -1,6 +1,6 @@
-import { getInitials } from "../../../../shared/utils/trends";
-import { getProfileByHandle } from "../../../../shared/repositories/profile/selectors";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
+import { getInitials } from "../../../../utils/trends";
+import { getProfileByHandle } from "../../../../repositories/profile/selectors";
+import { useI18n } from "../../../../contexts/I18nContext";
 import styles from "./PeopleResultsList.module.css";
 
 export default function PeopleResultsList({ people, onOpenProfile }) {

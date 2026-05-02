@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
-import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
+import { CURRENT_PROFILE_HANDLE } from "../../../../domain/profiles";
+import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
 import { formatOpinionFormat, formatOpinionStatus } from "../../../../features/forums/feature-data/opinionFormatting";
 import {
   buildPollInfoLabel,
@@ -9,7 +9,7 @@ import {
   getPollTimeStatus,
   getPollTotalVotes,
   subscribeToPollState,
-} from "../../../../shared/utils/polls";
+} from "../../../../utils/polls";
 
 export function useOpinionDetailState({ safeOpinion, basePositions, buildInitials, t }) {
   const [localPositions, setLocalPositions] = useState([]);

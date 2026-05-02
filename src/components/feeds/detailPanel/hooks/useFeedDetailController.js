@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import useModalState from "../../../../shared/hooks/useModalState";
-import { useFeedback } from "../../../../shared/contexts/FeedbackContext";
+import useModalState from "../../../../hooks/useModalState";
+import { useFeedback } from "../../../../contexts/FeedbackContext";
 import { useThreadNoticeVisuals } from "./useThreadNoticeVisuals";
 import { useFeedDetailComments } from "./useFeedDetailComments";
 import { useFeedDetailVisibilityRoot } from "./useFeedDetailVisibilityRoot";
@@ -16,13 +16,13 @@ import {
 import {
   getMediaValidationMessage,
   validateMediaFile,
-} from "../../../../shared/utils/mediaValidation";
-import { CURRENT_PROFILE_HANDLE } from "../../../../shared/domain/profiles";
-import { normalizeProfileHandle } from "../../../../shared/repositories/profile/normalizers";
-import { useMediaPlayback } from "../../../../shared/contexts/MediaPlaybackContext";
-import { useFeedInteraction } from "../../../../shared/contexts/FeedInteractionContext";
+} from "../../../../utils/mediaValidation";
+import { CURRENT_PROFILE_HANDLE } from "../../../../domain/profiles";
+import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
+import { useMediaPlayback } from "../../../../contexts/MediaPlaybackContext";
+import { useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
 import useFeedRouteBridge from "../../../../app/next/hooks/useFeedRouteBridge";
-import { useI18n } from "../../../../shared/contexts/I18nContext";
+import { useI18n } from "../../../../contexts/I18nContext";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
