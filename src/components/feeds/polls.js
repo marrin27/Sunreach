@@ -1,4 +1,4 @@
-import { formatNumber } from "./numbers";
+import { formatNumber } from "../../utils/numbers";
 
 export const buildPollVoteState = (pollOptions = []) =>
   pollOptions.reduce((acc, option) => {
@@ -162,8 +162,8 @@ export const buildPollInfoLabel = ({
     allowMultiple === undefined
       ? ""
       : allowMultiple
-      ? t("feed.multipleAnswer", {}, "Respuesta múltiple")
-      : t("feed.singleAnswer", {}, "Respuesta única");
+        ? t("feed.multipleAnswer", {}, "Respuesta multiple")
+        : t("feed.singleAnswer", {}, "Respuesta unica");
   const parts = [votesLabel];
   if (responseLabel) {
     parts.push(responseLabel);

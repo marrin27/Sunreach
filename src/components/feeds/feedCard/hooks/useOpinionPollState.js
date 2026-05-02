@@ -5,7 +5,7 @@ import {
   getPollTimeStatus,
   subscribeToPollState,
   updatePollState,
-} from "../../../../utils/polls";
+} from "../../polls";
 
 export function useOpinionPollState(opinionId, poll) {
   const pollOptions = useMemo(

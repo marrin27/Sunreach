@@ -1,4 +1,4 @@
-import { updatePollState } from "../../../../utils/polls";
+import { updatePollState } from "../../polls";
 
 export function buildOpinionAfterNews({
   isPoll,

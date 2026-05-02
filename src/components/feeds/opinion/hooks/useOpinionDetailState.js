@@ -9,7 +9,7 @@ import {
   getPollTimeStatus,
   getPollTotalVotes,
   subscribeToPollState,
-} from "../../../../utils/polls";
+} from "../../polls";
 
 export function useOpinionDetailState({ safeOpinion, basePositions, buildInitials, t }) {
   const [localPositions, setLocalPositions] = useState([]);

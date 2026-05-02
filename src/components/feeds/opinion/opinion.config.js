@@ -7,7 +7,7 @@ import {
   getPollPercentages,
   getPollTimeStatus,
   getPollTotalVotes,
-} from "../../../utils/polls";
+} from "../polls";
 import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
 import feedCardStyles from "../feedCard/FeedItemCard.module.css";
