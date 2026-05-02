@@ -3,7 +3,7 @@
  */
 import { ViewStateScopeProvider } from "../../../../contexts/ViewStateScopeContext";
 import { buildViewStateScopeValue } from "../../../../contexts/viewStateScope.helpers.js";
-import usePageMemory from "../../../../state/usePageMemory";
+import usePageMemory from "./usePageMemory";
 
 export default function PageViewStateScope({
   pageKey,

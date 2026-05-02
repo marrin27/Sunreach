@@ -12,7 +12,7 @@ import useNotificationsDerivedData from "./useNotificationsDerivedData";
 import useNotificationsDetailActions from "./useNotificationsDetailActions";
 import useNotificationsNavigation from "./useNotificationsNavigation";
 import { buildNotificacionesTabPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
-import { normalizeNotificationsTab } from "../feature-data/notifications.repository";
+import { normalizeNotificationsTab } from "./notificationsViewModel";
 
 function logNotificationsControllerDebug() {}
 

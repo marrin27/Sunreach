@@ -7,7 +7,7 @@ import {
   buildFollowingProfiles,
   buildInitialProfilePreferences,
   buildProfileDefaults,
-} from "../feature-data/following.repository";
+} from "./followingPreferences.helpers";
 
 export default function useFollowingDerivedData({ profilePreferences }) {
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);

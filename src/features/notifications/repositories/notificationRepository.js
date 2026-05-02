@@ -3,9 +3,9 @@ import { buildMockNews } from "../../../repositories/news/selectors";
 import {
   NOTIFICATION_NEWS_SEED_DATE,
   NOTIFICATION_SOURCE_HANDLES,
-  NOTIFICATION_TABS,
   NOTIFICATION_TEMPLATES,
 } from "../../../domain/notifications";
+import { NOTIFICATION_TABS } from "../config/notificationTabs.config";
 import { hydrateProfileCollection } from "../../../repositories/utils/hydration";
 import { normalizeNotificationShape } from "../../../repositories/utils/normalizers";
 import { getProfileByHandle, hydrateProfileEntry } from "../../../repositories/profile/selectors";

@@ -7,10 +7,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { useI18n } from "./I18nContext";
-
-import ConfirmationToast from "../components/uiUtils/ConfirmationToast";
-import toastStyles from "../components/uiUtils/ConfirmationToast/ConfirmationToast.module.css";
 
 const FeedbackContext = createContext();
 const DEFAULT_DURATION = 4200;
@@ -30,7 +26,6 @@ function buildFeedbackItem(payload) {
 }
 
 export function FeedbackProvider({ children }) {
-  const { t } = useI18n();
   const [messages, setMessages] = useState([]);
   const [isMounted, setIsMounted] = useState(false);
   const timersRef = useRef(new Map());
@@ -43,7 +38,7 @@ export function FeedbackProvider({ children }) {
     }
   }, []);
 
-  const removeFeedback = useCallback((id) => {
+  const dismissFeedback = useCallback((id) => {
     clearTimer(id);
     setMessages((previous) => previous.filter((item) => item.id !== id));
   }, [clearTimer]);
@@ -51,10 +46,10 @@ export function FeedbackProvider({ children }) {
   const scheduleRemoval = useCallback(
     (id, duration) => {
       clearTimer(id);
-      const timer = setTimeout(() => removeFeedback(id), duration);
+      const timer = setTimeout(() => dismissFeedback(id), duration);
       timersRef.current.set(id, timer);
     },
-    [clearTimer, removeFeedback]
+    [clearTimer, dismissFeedback]
   );
 
   const showFeedback = useCallback(
@@ -74,13 +69,13 @@ export function FeedbackProvider({ children }) {
     [scheduleRemoval]
   );
 
-  const handleAction = useCallback(
+  const runFeedbackAction = useCallback(
     (id) => {
       const current = messages.find((item) => item.id === id);
       current?.onAction?.();
-      removeFeedback(id);
+      dismissFeedback(id);
     },
-    [messages, removeFeedback]
+    [dismissFeedback, messages]
   );
 
   useEffect(() => {
@@ -96,35 +91,15 @@ export function FeedbackProvider({ children }) {
   const value = useMemo(
     () => ({
       showFeedback,
-      dismissFeedback: removeFeedback,
+      dismissFeedback,
+      messages,
+      isMounted,
+      runFeedbackAction,
     }),
-    [removeFeedback, showFeedback]
+    [dismissFeedback, isMounted, messages, runFeedbackAction, showFeedback]
   );
 
-  return (
-    <FeedbackContext.Provider value={value}>
-      {children}
-
-      {isMounted ? (
-        <div
-          className={toastStyles.stack}
-          role="region"
-          aria-live="polite"
-          aria-label={t("aria.confirmationMessages", {}, "Mensajes de confirmación")}
-        >
-          {messages.map((item) => (
-            <ConfirmationToast
-              key={item.id}
-              message={item.message}
-              actionLabel={item.actionLabel}
-              onAction={item.onAction ? () => handleAction(item.id) : undefined}
-              duration={item.duration}
-            />
-          ))}
-        </div>
-      ) : null}
-    </FeedbackContext.Provider>
-  );
+  return <FeedbackContext.Provider value={value}>{children}</FeedbackContext.Provider>;
 }
 
 export function useFeedback() {
@@ -134,5 +109,22 @@ export function useFeedback() {
     throw new Error("useFeedback debe usarse dentro de FeedbackProvider");
   }
 
-  return context;
+  return {
+    showFeedback: context.showFeedback,
+    dismissFeedback: context.dismissFeedback,
+  };
+}
+
+export function useFeedbackState() {
+  const context = useContext(FeedbackContext);
+
+  if (!context) {
+    throw new Error("useFeedbackState debe usarse dentro de FeedbackProvider");
+  }
+
+  return {
+    messages: context.messages,
+    isMounted: context.isMounted,
+    runFeedbackAction: context.runFeedbackAction,
+  };
 }
