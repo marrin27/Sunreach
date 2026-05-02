@@ -9,7 +9,7 @@ import { getLinkLabel } from "../../../../utils/links";
 import timelineStyles from "./ProfileTimeline.module.css";
 import useProfileTimelineLogic from "./ProfileTimeline.logic";
 import { useI18n } from "../../../../contexts/I18nContext";
-import { getListDisplayName } from "../../../../utils/listLocalization";
+import { getListDisplayName } from "../../../../features/lists/feature-data/listFormatting";
 
 export default function ProfileTimeline({
   activeTab,

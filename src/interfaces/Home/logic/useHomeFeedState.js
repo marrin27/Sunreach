@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { LIMITS } from "../../../constants/constants";
+import { HOME_LIMITS } from "../feature-data/home.limits";
 import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
 import { FOLLOWING_PROFILES } from "../../../features/following/repositories/followingRepository";
 import { buildForumHomeFeedData } from "../../../features/forums/repositories/forum";
@@ -94,7 +94,7 @@ export default function useHomeFeedState({
           return;
         }
 
-        setNewsCollection(data.slice(0, LIMITS.newsFeedMaxNews));
+        setNewsCollection(data.slice(0, HOME_LIMITS.newsFeedMaxNews));
         setTimeReference(Date.now());
       } catch (error) {
         if (!isActive) {

@@ -1,8 +1,11 @@
 import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
 import { getProfileByHandle, hydrateProfileEntry } from "../../../repositories/profile/selectors";
 import { buildMockNews } from "../../../repositories/news/selectors";
-import { LIMITS } from "../../../constants/constants";
 import { toNewsTimestamp } from "../../../repositories/utils/dateContract";
+
+export const addNewsToListLimits = {
+  searchResultsMaxNews: 50,
+};
 
 export const addNewsTabs = [
   { id: "top", labelKey: "tabs.top", fallbackLabel: "Top" },
@@ -51,8 +54,8 @@ export function buildUserDefaultDataset() {
   const normalized = normalizeUserTimelineNews();
 
   return {
-    top: { news: sortByEngagement(normalized).slice(0, LIMITS.searchResultsMaxNews) },
-    recientes: { news: sortByRecency(normalized).slice(0, LIMITS.searchResultsMaxNews) },
+    top: { news: sortByEngagement(normalized).slice(0, addNewsToListLimits.searchResultsMaxNews) },
+    recientes: { news: sortByRecency(normalized).slice(0, addNewsToListLimits.searchResultsMaxNews) },
   };
 }
 

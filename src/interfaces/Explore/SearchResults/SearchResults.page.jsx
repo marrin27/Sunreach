@@ -4,7 +4,7 @@ import { searchResultTabs } from "./SearchResults.selectors";
 import { NewsDetailPanel } from "../../../components/feeds";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
-import { LIMITS } from "../../../constants/constants";
+import { SEARCH_INPUT_LIMITS } from "../../../components/uiUtils/searchLimits";
 import ExploreSearchBar from "../../../components/uiUtils/ExploreSearchBar";
 import { SidebarActionsProvider } from "../../../contexts/SidebarActionsContext";
 import { useI18n } from "../../../contexts/I18nContext";
@@ -83,7 +83,7 @@ export default function SearchResultsView() {
                 onValueChange={onSearchValueChange}
                 onSubmit={handleSubmit}
                 onClose={onBack}
-                maxLength={LIMITS.searchMaxLength}
+                maxLength={SEARCH_INPUT_LIMITS.maxLength}
                 filterAriaLabel={t("search.openFilters", {}, "Abrir filtros de búsqueda")}
                 classNames={{
                   searchRow: exploreSharedStyles.searchRow,

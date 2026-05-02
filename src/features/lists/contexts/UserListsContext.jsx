@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
-import { LIMITS } from "../../../constants/constants";
+import { LIST_LIMITS } from "../feature-data/listLimits";
 import { LISTS_OVERVIEW } from "../repositories/listRepository";
 import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
@@ -9,7 +9,7 @@ const UserListsContext = createContext();
 
 function normalizeList(list) {
   const limitedNews = Array.isArray(list.news)
-    ? list.news.slice(0, LIMITS.listNewsMaxCount)
+    ? list.news.slice(0, LIST_LIMITS.newsMaxCount)
     : [];
 
   return { ...list, news: limitedNews };
@@ -31,7 +31,7 @@ function generateListId(name) {
 
 export function UserListsProvider({ children }) {
   const [lists, setLists] = useState(() =>
-    LISTS_OVERVIEW.slice(0, LIMITS.listsMaxCount).map(normalizeList)
+    LISTS_OVERVIEW.slice(0, LIST_LIMITS.maxCount).map(normalizeList)
   );
 
   const currentProfile = useMemo(
@@ -81,7 +81,7 @@ export function UserListsProvider({ children }) {
 
         const updatedNews = [news, ...(list.news ?? [])].slice(
           0,
-          LIMITS.listNewsMaxCount
+          LIST_LIMITS.newsMaxCount
         );
 
         return { ...list, news: updatedNews };
@@ -122,7 +122,7 @@ export function UserListsProvider({ children }) {
       }
 
       const normalized = normalizeList(list);
-      return [normalized, ...previousLists].slice(0, LIMITS.listsMaxCount);
+      return [normalized, ...previousLists].slice(0, LIST_LIMITS.maxCount);
     });
   }, []);
 

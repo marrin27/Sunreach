@@ -1,4 +1,4 @@
-import { LIMITS } from "../../../../constants/constants";
+import { SEARCH_INPUT_LIMITS } from "../../../../components/uiUtils/searchLimits";
 import { useI18n } from "../../../../contexts/I18nContext";
 import styles from "./ListsOverviewToolbar.module.css";
 
@@ -25,7 +25,7 @@ export default function ListsOverviewToolbar({
           placeholder={t("lists.searchSaved")}
           aria-label={t("lists.searchSaved")}
           value={listSearchValue}
-          maxLength={LIMITS.searchMaxLength}
+          maxLength={SEARCH_INPUT_LIMITS.maxLength}
           onChange={(event) => onChangeSearch(event.target.value)}
         />
       </label>

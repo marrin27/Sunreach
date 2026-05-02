@@ -19,7 +19,7 @@ import { getInitials } from "../../../utils/text";
 import { buildTrendNews } from "./trendNews";
 import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
-import { LIMITS } from "../../../constants/constants";
+import { EXPLORE_LIMITS } from "../feature-data/explore.limits";
 import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useProfileNavigation from "../../../hooks/useProfileNavigation";
@@ -92,7 +92,7 @@ export default function useTrendDetailController({
   }, [trendContext]);
 
   const trendNews = useMemo(
-    () => buildTrendNews(resolvedTrend).slice(0, LIMITS.trendDetailMaxNews),
+    () => buildTrendNews(resolvedTrend).slice(0, EXPLORE_LIMITS.trendDetailMaxNews),
     [resolvedTrend]
   );
 

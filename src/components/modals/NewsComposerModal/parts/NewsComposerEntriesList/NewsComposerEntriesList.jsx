@@ -1,4 +1,4 @@
-import { LIMITS } from "../../../../../constants/constants";
+import { NEWS_COMPOSER_LIMITS } from "../../feature-data";
 import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./NewsComposerEntriesList.module.css";
 import NewsComposerEntryEditor from "../NewsComposerEntryEditor/NewsComposerEntryEditor";
@@ -13,7 +13,7 @@ export default function NewsComposerEntriesList({ state, derived, actions, refs 
 
   return composerEntries.map(({ entry, pageIndex }) => {
     const isActive = composerDraft.activePageIndex === pageIndex;
-    const limitedMediaItems = entry.mediaItems.slice(0, LIMITS.newsMediaMaxItems);
+    const limitedMediaItems = entry.mediaItems.slice(0, NEWS_COMPOSER_LIMITS.mediaMaxItems);
     const entryLabel = pageIndex == null ? t("composer.pageLabel", { number: 1 }, "Página 1") : t("composer.pageLabel", { number: pageIndex + 2 }, `Página ${pageIndex + 2}`);
     const entryBadgeClassName =
       pageIndex == null ? styles.composerEntryBadgeMaster : styles.composerEntryBadgePage;

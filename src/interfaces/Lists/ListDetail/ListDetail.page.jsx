@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
 import styles from "./ListDetail.module.css";
-import { LIMITS } from "../../../constants/constants";
+import { LIST_LIMITS } from "../../../features/lists/feature-data/listLimits";
 import { useI18n } from "../../../contexts/I18nContext";
 import { useListDetailContext } from "../contexts/ListDetailContext";
 import { buildListMetaLabel, getListPermissions } from "../listActions.helpers";
@@ -41,7 +41,7 @@ export default function ListDetail({ list }) {
   const limitedNews = useMemo(
     () =>
       Array.isArray(safeList.news)
-        ? safeList.news.slice(0, LIMITS.listNewsMaxCount)
+        ? safeList.news.slice(0, LIST_LIMITS.newsMaxCount)
         : [],
     [safeList.news]
   );

@@ -5,7 +5,7 @@ import ListEditorModal from "../../modals/ListEditorModal/ListEditorModal";
 import { useFeedback } from "../../../contexts/FeedbackContext";
 import { useUserLists } from "../../../features/lists/contexts/UserListsContext";
 import { useI18n } from "../../../contexts/I18nContext";
-import { getListDisplayName } from "../../../utils/listLocalization";
+import { getListDisplayName } from "../../../features/lists/feature-data/listFormatting";
 import { formatNumber } from "../../../utils/numbers";
 
 const ACTION_ITEMS_BASE = [

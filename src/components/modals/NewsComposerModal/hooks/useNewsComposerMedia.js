@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 
-import { LIMITS } from "../../../../constants/constants";
+import { NEWS_COMPOSER_LIMITS } from "../feature-data";
 import {
   getMediaValidationMessage,
   validateMediaFile,
@@ -66,7 +66,7 @@ export default function useNewsComposerMedia({
       }
 
       updateComposerEntry((draft) => {
-        const remainingSlots = Math.max(0, LIMITS.newsMediaMaxItems - draft.mediaItems.length);
+        const remainingSlots = Math.max(0, NEWS_COMPOSER_LIMITS.mediaMaxItems - draft.mediaItems.length);
         const filesToInclude = validFiles.slice(0, remainingSlots);
 
         return {

@@ -1,5 +1,5 @@
 import EntityEditorModal, { EntityEditorForm } from "../EntityEditorModal";
-import { LIMITS } from "../../../constants/constants";
+import { LIST_LIMITS } from "../../../features/lists/feature-data/listLimits";
 import { useI18n } from "../../../contexts/I18nContext";
 
 export default function ListEditorModal({
@@ -30,7 +30,7 @@ export default function ListEditorModal({
       type: "text",
       label: t("lists.editor.fieldName", {}, "Título"),
       value: safeValues.name,
-      maxLength: LIMITS.listTitleMaxLength,
+      maxLength: LIST_LIMITS.titleMaxLength,
       onChange: (event) =>
         onChange?.({ ...safeValues, name: event.target.value }),
       errorText: isNameEmpty ? t("lists.errors.titleRequired", {}, "El titulo no se puede dejar vacio.") : "",
@@ -40,7 +40,7 @@ export default function ListEditorModal({
       type: "textarea",
       label: t("lists.editor.fieldDescription", {}, "Descripción"),
       value: safeValues.description,
-      maxLength: LIMITS.listDescriptionMaxLength,
+      maxLength: LIST_LIMITS.descriptionMaxLength,
       onChange: (event) =>
         onChange?.({ ...safeValues, description: event.target.value }),
     },

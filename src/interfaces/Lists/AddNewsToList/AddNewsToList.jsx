@@ -6,14 +6,14 @@ import {
 } from "react";
 
 import styles from "./AddNewsToList.module.css";
-import { addNewsSearchDataset, addNewsTabs, buildUserDefaultDataset } from "./feature-data";
-import { LIMITS } from "../../../constants/constants";
+import { addNewsSearchDataset, addNewsTabs, addNewsToListLimits, buildUserDefaultDataset } from "./feature-data";
+import { SEARCH_INPUT_LIMITS } from "../../../components/uiUtils/searchLimits";
 import { TabsNav } from "../../../components/menus/TabsNav";
 import IconButton from "../../../components/uiUtils/IconButton";
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/feeds";
 import { useAddNewsToListContext } from "../contexts/AddNewsToListContext";
 import { useI18n } from "../../../contexts/I18nContext";
-import { getListDisplayName } from "../../../utils/listLocalization";
+import { getListDisplayName } from "../../../features/lists/feature-data/listFormatting";
 
 /**
  * Vista de "Añadir noticias a una lista".
@@ -50,7 +50,7 @@ export default function AddNewsToListView({
 
   const activeResultSet = useMemo(() => {
     const dataset = datasetByMode[activeTab] ?? datasetByMode.top;
-    const limitedNews = (dataset.news ?? []).slice(0, LIMITS.searchResultsMaxNews);
+    const limitedNews = (dataset.news ?? []).slice(0, addNewsToListLimits.searchResultsMaxNews);
     return { ...dataset, news: limitedNews };
   }, [activeTab, datasetByMode]);
 
@@ -115,7 +115,7 @@ export default function AddNewsToListView({
                 placeholder={t("aside.searchPlaceholder", {}, "Buscar noticias")}
                 aria-label={t("aside.searchAria", {}, "Buscar noticias")}
                 value={searchValue}
-                maxLength={LIMITS.searchMaxLength}
+                maxLength={SEARCH_INPUT_LIMITS.maxLength}
                 onChange={(e) => setSearchValue(e.target.value)}
               />
             </label>

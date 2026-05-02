@@ -16,7 +16,7 @@ import { getInitials } from "../../utils/text";
 import ExploreSearchBar from "../../components/uiUtils/ExploreSearchBar";
 import { CURRENT_PROFILE_HANDLE } from "../../mockData/profiles";
 import { getProfileByHandle } from "../../repositories/profile/selectors";
-import { LIMITS } from "../../constants/constants";
+import { EXPLORE_LIMITS } from "./feature-data/explore.limits";
 import { buildSearchResultsPath } from "../../app/next/routing/helpers/viewRouteHelpers";
 import useParallelAsideScroll from "../../utils/useParallelAsideScroll";
 import useProfileNavigation from "../../hooks/useProfileNavigation";
@@ -110,7 +110,7 @@ export default function ExplorePage({
 
   const entriesToDisplay = useMemo(() => {
     const baseEntries = activeTimeline?.entries ?? [];
-    const cappedEntries = baseEntries.slice(0, LIMITS.trendItemsMax);
+    const cappedEntries = baseEntries.slice(0, EXPLORE_LIMITS.trendItemsMax);
     if (cappedEntries.length > 0) {
       return cappedEntries;
     }
@@ -134,7 +134,7 @@ export default function ExplorePage({
         };
       })
       .filter(Boolean)
-      .slice(0, LIMITS.trendItemsMax);
+      .slice(0, EXPLORE_LIMITS.trendItemsMax);
   }, [activeTab, activeTimeline]);
 
   const decoratedTimelineEntries = useMemo(

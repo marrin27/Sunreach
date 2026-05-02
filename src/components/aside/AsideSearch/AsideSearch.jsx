@@ -10,7 +10,7 @@ import { SEARCH_SUGGESTION_PROFILES } from "../../../features/search/repositorie
 import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "../../uiUtils/searchSuggestionQuickActions";
 import { getInitials } from "../../../utils/text";
 import { buildSearchSuggestionEntries } from "../../uiUtils/searchSuggestions";
-import { LIMITS } from "../../../constants/constants";
+import { SEARCH_INPUT_LIMITS } from "../../uiUtils/searchLimits";
 import { useI18n } from "../../../contexts/I18nContext";
 
 /**
@@ -145,7 +145,7 @@ export default function AsideSearch({
           placeholder={resolvedPlaceholder}
           aria-label={resolvedAriaLabel}
           value={searchValue}
-          maxLength={LIMITS.searchMaxLength}
+          maxLength={SEARCH_INPUT_LIMITS.maxLength}
           onChange={(event) => setSearchValue(event.target.value)}
           onFocus={handleFocus}
           onBlur={handleBlur}

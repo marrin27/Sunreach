@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { LIMITS } from "../../../constants/constants";
+import { FOLLOWING_LIMITS } from "../feature-data/following.limits";
 import { FOLLOWING_PROFILES } from "../../../features/following/repositories/followingRepository";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import {
@@ -28,7 +28,7 @@ export default function useFollowingDerivedData({ profilePreferences }) {
     [profiles]
   );
 
-  const canFollowMore = followingCount < LIMITS.followingMaxProfiles;
+  const canFollowMore = followingCount < FOLLOWING_LIMITS.maxProfiles;
 
   return {
     initialProfilePreferences,
@@ -37,6 +37,6 @@ export default function useFollowingDerivedData({ profilePreferences }) {
     followingCount,
     canFollowMore,
     topExploreTrends,
-    followingLimit: LIMITS.followingMaxProfiles,
+    followingLimit: FOLLOWING_LIMITS.maxProfiles,
   };
 }

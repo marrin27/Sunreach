@@ -7,7 +7,7 @@ import {
 } from "react";
 import { useClientNavigate } from "../../../app/next/navigation/clientRouter";
 
-import { LIMITS } from "../../../constants/constants";
+import { SEARCH_INPUT_LIMITS } from "../../../components/uiUtils/searchLimits";
 import useRememberState from "../../../hooks/useRememberState";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useQueryHydration from "../../../hooks/useQueryHydration";
@@ -249,7 +249,7 @@ export default function useExploreController({
     suggestionEntries,
     searchSegments,
     hasCommandTokens,
-    limitSearchMaxLength: LIMITS.searchMaxLength,
+    limitSearchMaxLength: SEARCH_INPUT_LIMITS.maxLength,
     initialSearchState,
     onRememberSearchState,
     setSearchInputValue,

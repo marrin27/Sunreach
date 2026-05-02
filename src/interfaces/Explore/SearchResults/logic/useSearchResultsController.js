@@ -11,7 +11,7 @@ import { useAppShell } from "../../../../contexts/AppShellContext";
 import { useExploreSearchContext } from "../../../../contexts/ExploreSearchContext";
 import { useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
 import { useViewStateScope } from "../../../../contexts/ViewStateScopeContext";
-import { LIMITS } from "../../../../constants/constants";
+import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import useDetailSelection from "../../../../hooks/useDetailSelection";
 import usePersistOnUnmount from "../../../../hooks/usePersistOnUnmount";
 import useProfileNavigation from "../../../../hooks/useProfileNavigation";
@@ -80,7 +80,7 @@ export default function useSearchResultsController() {
       selectSearchTabResultSet({
         activeTab,
         dataset: searchDataset,
-        maxNews: LIMITS.searchResultsMaxNews,
+        maxNews: EXPLORE_LIMITS.searchResultsMaxNews,
       }),
     [activeTab, searchDataset]
   );

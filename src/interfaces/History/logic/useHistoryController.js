@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
-import { LIMITS } from "../../../constants/constants";
+import { HISTORY_LIMITS } from "../feature-data/history.limits";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useRememberState from "../../../hooks/useRememberState";
@@ -52,9 +52,9 @@ export default function useHistorialController({ onNavigatePath } = {}) {
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
 
   const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
-  const limitedHistoryNews = useMemo(() => HISTORY_NEWS.slice(0, LIMITS.historyMaxNews), []);
+  const limitedHistoryNews = useMemo(() => HISTORY_NEWS.slice(0, HISTORY_LIMITS.maxNews), []);
   const limitedHistoryPeople = useMemo(
-    () => HISTORY_PEOPLE.slice(0, LIMITS.historyMaxPeople),
+    () => HISTORY_PEOPLE.slice(0, HISTORY_LIMITS.maxPeople),
     []
   );
 

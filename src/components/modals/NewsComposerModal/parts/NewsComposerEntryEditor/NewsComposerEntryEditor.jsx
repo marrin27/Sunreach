@@ -1,5 +1,5 @@
 import TagChip from "../../../../uiUtils/TagChip";
-import { LIMITS } from "../../../../../constants/constants";
+import { NEWS_COMPOSER_LIMITS } from "../../feature-data";
 import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./NewsComposerEntryEditor.module.css";
 import NewsComposerFooter from "../NewsComposerFooter/NewsComposerFooter";
@@ -56,7 +56,7 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
           className={styles.composerTextarea}
           placeholder={t("composer.whatsHappening", {}, "¿Qué está pasando?")}
           rows={1}
-          maxLength={LIMITS.newsContentMaxLength}
+          maxLength={NEWS_COMPOSER_LIMITS.contentMaxLength}
           value={entry.contentValue}
           onChange={(event) => {
             const { value } = event.target;

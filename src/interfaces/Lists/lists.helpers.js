@@ -1,10 +1,10 @@
-import { LIMITS } from "../../constants/constants";
+import { LIST_LIMITS } from "../../features/lists/feature-data/listLimits";
 import { buildListMetaLabel } from "./listActions.helpers";
 
 export function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {
     const limitedNews = Array.isArray(list.news)
-      ? list.news.slice(0, LIMITS.listNewsMaxCount)
+      ? list.news.slice(0, LIST_LIMITS.newsMaxCount)
       : [];
 
     map.set(list.id, { ...list, news: limitedNews });

@@ -1,4 +1,4 @@
-import { LIMITS } from "../../../constants/constants";
+import { NEWS_COMPOSER_LIMITS } from "./feature-data";
 
 export function normalizeComposerText(value) {
   return String(value ?? "").trim();
@@ -11,7 +11,7 @@ export function getComposerEntries(draft = {}) {
 export function evaluateComposerEntry(entry = {}) {
   const mediaItems = Array.isArray(entry.mediaItems) ? entry.mediaItems : [];
   const linkItems = Array.isArray(entry.linkItems) ? entry.linkItems : [];
-  const limitedMediaItems = mediaItems.slice(0, LIMITS.newsMediaMaxItems);
+  const limitedMediaItems = mediaItems.slice(0, NEWS_COMPOSER_LIMITS.mediaMaxItems);
   const hasAttachments = limitedMediaItems.length > 0 || linkItems.length > 0;
   const contentIsEmpty = !normalizeComposerText(entry.contentValue);
   const attachmentsAreEmpty = !hasAttachments;

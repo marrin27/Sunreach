@@ -1,5 +1,5 @@
 import { getLinkLabel } from "../../../../utils/links";
-import { getListDisplayName } from "../../../../utils/listLocalization";
+import { getListDisplayName } from "../../../../features/lists/feature-data/listFormatting";
 import { useI18n } from "../../../../contexts/I18nContext";
 import { buildListPreviewModel } from "../../lists.helpers";
 import { getListPermissions } from "../../listActions.helpers";

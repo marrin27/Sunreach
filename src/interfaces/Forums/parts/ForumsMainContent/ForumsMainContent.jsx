@@ -1,6 +1,6 @@
 import { NewsDetailPanel } from "../../../../components/feeds";
 import ContextNoticeBar from "../../../../components/uiUtils/ContextNoticeBar";
-import { LIMITS } from "../../../../constants/constants";
+import { SEARCH_INPUT_LIMITS } from "../../../../components/uiUtils/searchLimits";
 import { ForumDetailProvider } from "../../contexts/ForumDetailContext";
 import ForumDetailView from "../../ForumDetail";
 import ForumsHomeTab from "../ForumsHomeTab/ForumsHomeTab";
@@ -45,7 +45,7 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
           searchValue={filters.searchValue}
           onSelectTopicFilter={filters.setActiveTopicFilter}
           setSearchValue={filters.setSearchValue}
-          searchMaxLength={LIMITS.searchMaxLength}
+          searchMaxLength={SEARCH_INPUT_LIMITS.maxLength}
         />
 
       {filters.forumLimitNotice ? (
