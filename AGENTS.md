@@ -74,6 +74,7 @@ Reglas adicionales:
 * Las vistas de Listas deben aprovechar toda la columna principal: márgenes y rellenos al mínimo imprescindible y sin dejar huecos grandes.
 * El encabezado del detalle de listas debe permanecer fijo durante el scroll igual que TrendDetail; evita cualquier overflow o padding extra que lo desancle.
 * Evita añadir padding o márgenes horizontales extra en listados principales (news, debates, etc.); replica únicamente los insets que existan en la vista de referencia.
+* No dejar archivos que solo contengan imports salvo que sean `index.js`/barrel exports. Si un archivo no-index queda como puente de imports, se fusiona con su consumidor real o se elimina.
 
 
 ---

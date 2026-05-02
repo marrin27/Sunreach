@@ -52,7 +52,7 @@
   overflow: hidden;
   border-radius: 18px;
   background-color: var(--color-surface-base);
-  height: min(60vh, 520px);  /* ✅ AÑADIR */
+  height: min(60vh, 520px);
 
   touch-action: none;
   user-select: none;
@@ -64,7 +64,6 @@
   top: 50%;
   transform-origin: center;
   transform: translate(-50%, -50%);
-  will-change: transform;
   display: block;
   max-width: none;
   max-height: none;

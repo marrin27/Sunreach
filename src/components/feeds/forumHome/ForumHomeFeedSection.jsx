@@ -50,7 +50,7 @@ export default function ForumHomeFeedSection({
         items={homeFeedNews}
         isLoading={false}
         error={null}
-        emptyMessage={emptyMessage ?? t("forums.emptyHomeNews", {}, "Aún no hay noticias en tus foros.")}
+        emptyMessage={emptyMessage ?? t("forums.emptyHomeNews")}
         onOpenProfile={onOpenProfile}
         feedBehaviorContract={feedBehaviorContract}
       />

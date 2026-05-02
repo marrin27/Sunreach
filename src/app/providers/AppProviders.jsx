@@ -8,7 +8,6 @@ import { AppStateProvider } from "../../contexts/AppStateContext";
 import { I18nProvider } from "../../contexts/I18nContext";
 import { UiStoreProvider } from "../next/state/uiStore";
 import { PageMemoryProvider } from "../next/routing/state/pageMemoryStore";
-import ComposerProvider from "../../components/composer/ComposerProvider";
 import FeedbackToastRenderer from "../../components/feedback/FeedbackToastRenderer";
 
 // Niveles de providers
@@ -24,7 +23,7 @@ export default function AppProviders({ children }) {
           <FeedbackProvider>
             <MediaPlaybackProvider>
               <PageMemoryProvider>
-                <ComposerProvider>{children}</ComposerProvider>
+                {children}
                 <FeedbackToastRenderer />
               </PageMemoryProvider>
             </MediaPlaybackProvider>

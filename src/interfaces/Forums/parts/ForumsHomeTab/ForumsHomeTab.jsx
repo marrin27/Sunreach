@@ -21,7 +21,7 @@ export default function ForumsHomeTab({
       setActiveForumFeedId={setActiveForumFeedId}
       handleSelectForumsTab={handleSelectTab}
       homeFeedNews={homeFeedNews}
-      emptyMessage={t("forums.emptyHomeNews", {}, "Aún no hay noticias en tus foros.")}
+      emptyMessage={t("forums.emptyHomeNews")}
       onOpenProfile={onOpenProfile}
     />
   );
