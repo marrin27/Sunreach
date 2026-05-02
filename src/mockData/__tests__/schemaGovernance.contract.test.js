@@ -3,15 +3,15 @@ import { normalizeListShape, normalizeNewsShape, normalizeProfileShape } from ".
 import { PROFILE_DATASET } from "../profiles";
 import { NEWS_DATASET } from "../feed/news";
 
-const FORBIDDEN_LEGACY_FIELDS = new Set(["time", "createdAt", "minutesAgo"]);
+const FORBIDDEN_NEWS_FIELDS = new Set(["time", "createdAt", "minutesAgo", "postedAt"]);
 
 function isObject(value) {
   return value && typeof value === "object" && !Array.isArray(value);
 }
 
-function collectLegacyFieldViolations(value, path = "root") {
+function collectForbiddenFieldViolations(value, path = "root") {
   if (Array.isArray(value)) {
-    return value.flatMap((entry, index) => collectLegacyFieldViolations(entry, `${path}[${index}]`));
+    return value.flatMap((entry, index) => collectForbiddenFieldViolations(entry, `${path}[${index}]`));
   }
 
   if (!isObject(value)) {
@@ -19,11 +19,11 @@ function collectLegacyFieldViolations(value, path = "root") {
   }
 
   const currentViolations = Object.keys(value)
-    .filter((key) => FORBIDDEN_LEGACY_FIELDS.has(key))
+    .filter((key) => FORBIDDEN_NEWS_FIELDS.has(key))
     .map((key) => `${path}.${key}`);
 
   const nestedViolations = Object.entries(value).flatMap(([key, nestedValue]) =>
-    collectLegacyFieldViolations(nestedValue, `${path}.${key}`)
+    collectForbiddenFieldViolations(nestedValue, `${path}.${key}`)
   );
 
   return [...currentViolations, ...nestedViolations];
@@ -54,7 +54,6 @@ function expectCommentContract(comment, path, options = {}) {
   }
   expectStringField(comment, "text", path);
   expectStringField(comment, "newsedAt", path);
-  expect(comment.postedAt).toBe(comment.newsedAt);
   expectNumberField(comment, "likes", path);
   expectNumberField(comment, "dislikes", path);
   expect(Array.isArray(comment.replies)).toBe(true);
@@ -79,7 +78,6 @@ function expectNewsContract(news, path, options = {}) {
   }
   expectStringField(news, "text", path);
   expectStringField(news, "newsedAt", path);
-  expect(news.postedAt).toBe(news.newsedAt);
   expect(typeof news.tone).toBe("string");
   expect(isObject(news.stats)).toBe(true);
 
@@ -143,7 +141,7 @@ function expectListContract(list, path) {
 }
 
 describe("schema governance contract", () => {
-  test("rechaza campos legacy en datasets canónicos", () => {
+  test("rechaza campos fuera del contrato de news en datasets canonicos", () => {
     const canonicalSources = {
       profiles: PROFILE_DATASET,
       news: NEWS_DATASET,
@@ -152,7 +150,7 @@ describe("schema governance contract", () => {
     };
 
     const violations = Object.entries(canonicalSources).flatMap(([sourceName, sourceValue]) =>
-      collectLegacyFieldViolations(sourceValue, sourceName)
+      collectForbiddenFieldViolations(sourceValue, sourceName)
     );
 
     expect(violations).toEqual([]);

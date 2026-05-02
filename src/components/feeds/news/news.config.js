@@ -29,7 +29,7 @@ export function buildNewsFeedItem(news = {}) {
       avatarUrl: news.avatarUrl ?? news.avatar,
       avatarColor: news.avatarColor,
     },
-    createdAt: resolveNewsedAt(news),
+    newsedAt: resolveNewsedAt(news),
     text: news.text,
     media: [...rootMediaItems, ...attachmentMediaItems],
     links: news.attachments?.links ?? [],
@@ -82,7 +82,7 @@ export function createNewsCardConfig(t) {
     },
   },
     buildHeader: ({ item, feedItem }) => {
-    const relativeTimeLabel = formatNewsRelativeTimeLabel(feedItem.createdAt);
+    const relativeTimeLabel = formatNewsRelativeTimeLabel(feedItem.newsedAt);
     const reputationState = getReputationState(item, { t });
     const totalPages = Array.isArray(item?.pages) ? item.pages.length + 1 : 1;
 

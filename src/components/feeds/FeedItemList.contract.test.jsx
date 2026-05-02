@@ -13,24 +13,16 @@ const renderWithI18n = (ui) => render(<I18nProvider>{ui}</I18nProvider>);
 describe("FeedItemList contract boundary", () => {
   beforeEach(() => {
     newsCardMock.mockClear();
-    jest.spyOn(console, "warn").mockImplementation(() => {});
   });
 
-  afterEach(() => {
-    jest.restoreAllMocks();
-  });
-
-  it("prioriza feedBehaviorContract sobre props semanticas legacy", () => {
+  it("entrega feedBehaviorContract como superficie semantica unica", () => {
     const contract = { mode: "routed", entityType: "news", onOpenDetail: jest.fn() };
-    const legacySelect = jest.fn();
 
     renderWithI18n(
       <FeedItemList
         type="news"
         items={[{ id: "news-1" }]}
         feedBehaviorContract={contract}
-        onSelect={legacySelect}
-        onOpenDiscussion={jest.fn()}
       />
     );
 
@@ -40,23 +32,6 @@ describe("FeedItemList contract boundary", () => {
       })
     );
     expect(newsCardMock.mock.calls[0][0]).not.toHaveProperty("onSelect");
-    expect(newsCardMock.mock.calls[0][0]).not.toHaveProperty("onOpenDiscussion");
-    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("legacy semantic props"));
-  });
-
-  it("ignora props semanticas legacy aunque no haya contrato", () => {
-    renderWithI18n(
-      <FeedItemList
-        type="news"
-        items={[{ id: "news-1" }]}
-        onSelect={jest.fn()}
-        onOpenDiscussion={jest.fn()}
-      />
-    );
-
-    expect(newsCardMock.mock.calls[0][0]).not.toHaveProperty("onSelect");
-    expect(newsCardMock.mock.calls[0][0]).not.toHaveProperty("onOpenDiscussion");
-    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("legacy semantic props"));
   });
 
   it("mantiene props visuales y acciones internas explicitas", () => {

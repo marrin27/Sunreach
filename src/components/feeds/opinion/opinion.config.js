@@ -27,7 +27,7 @@ export function buildOpinionFeedItem(opinion = {}) {
       avatarUrl: createdByProfile.avatarUrl ?? opinion.avatarUrl,
       avatarColor: createdByProfile.avatarColor ?? opinion.avatarColor,
     },
-    createdAt: resolveNewsedAt(opinion),
+    newsedAt: resolveNewsedAt(opinion),
     text: opinion.context,
     media: Array.isArray(opinion.media) ? opinion.media.filter(Boolean) : [],
     links: Array.isArray(opinion.links) ? opinion.links.filter(Boolean) : [],
@@ -119,7 +119,7 @@ export function useOpinionCardConfig(opinion) {
         displayName: feedItem.author?.displayName,
         handle: feedItem.author?.handle,
         forumRole: opinion?.authorForumRole ?? null,
-        timeLabel: formatNewsRelativeTimeLabel(feedItem.createdAt),
+        timeLabel: formatNewsRelativeTimeLabel(feedItem.newsedAt),
         renderSecondary: () => (
           <>
             <span className={`${styles.metaBadge} ${opinion?.status === "active" ? styles.statusActive : styles.statusInactive}`.trim()}>

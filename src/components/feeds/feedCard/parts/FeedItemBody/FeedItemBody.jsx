@@ -93,7 +93,7 @@ export default function FeedItemBody({
           stats={mappedItem.stats}
           onReply={isInteractive ? () => handleDiscussionShortcut("comentarios") : undefined}
           showDiscussionShortcut={isInteractive}
-          onOpenDiscussion={isInteractive ? () => handleDiscussionShortcut("discursion") : undefined}
+          onOpenContribution={isInteractive ? () => handleDiscussionShortcut("discursion") : undefined}
           showEditShortcut={isInteractive && isCurrentUserItem}
           onEditNews={isInteractive ? onEditNews : undefined}
         />

@@ -8,9 +8,6 @@ export default function OpinionCard({ opinion, onOpenProfile, ...props }) {
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const feedItem = buildOpinionFeedItem(opinion);
   const config = useOpinionCardConfig(opinion);
-  const cardProps = { ...props };
-  delete cardProps.onSelect;
-  delete cardProps.onOpenDiscussion;
 
   if (!opinion) {
     return null;
@@ -23,7 +20,7 @@ export default function OpinionCard({ opinion, onOpenProfile, ...props }) {
         feedItem={feedItem}
         config={config}
         onOpenProfile={resolvedOpenProfile}
-        {...cardProps}
+        {...props}
       />
     </NewsProfileProvider>
   );

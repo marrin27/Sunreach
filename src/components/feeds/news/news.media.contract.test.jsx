@@ -62,7 +62,7 @@ describe("Contrato de normalización de media", () => {
       media,
     };
 
-    const { container } = renderWithProviders(<NewsCard news={news} onSelect={() => {}} />);
+    const { container } = renderWithProviders(<NewsCard news={news} />);
     const image = container.querySelector("img[src]");
 
     expect(image).toBeTruthy();

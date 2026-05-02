@@ -39,7 +39,7 @@ function buildWrapper({ openFeedDetail = null, onInteractionReady = null } = {})
 }
 
 describe("useTrendDetailController", () => {
-  it("apertura externa usa openFeedDetail routed porque TrendDetail no registra handlers legacy", () => {
+  it("apertura externa usa openFeedDetail routed", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     let interactionApi = null;
     const wrapper = buildWrapper({

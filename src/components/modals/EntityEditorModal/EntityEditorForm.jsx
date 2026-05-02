@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import patternStyles from "../../../styles/EntityEditorPatterns.module.css";
 import { EditorField, EditorTextarea, EditorTextInput } from "./parts";
 import formStyles from "./EntityEditorForm.module.css";
@@ -85,20 +84,12 @@ function renderFieldByType(fieldConfig) {
     helperText,
     layout,
     customClassName,
-    render,
     ...restProps
   } = fieldConfig;
 
   const fieldClassName = [buildFieldClassName(layout), customClassName]
     .filter(Boolean)
     .join(" ");
-
-  // Avanzado/transitorio: evitar `render` en nuevos modales estándar.
-  if (typeof render === "function") {
-    return (
-      <Fragment key={id}>{render({ fieldConfig, fieldClassName })}</Fragment>
-    );
-  }
 
   if (type === "textarea") {
     return (
@@ -144,14 +135,11 @@ export default function EntityEditorForm({
   fields = [],
   beforeFields,
   afterFields,
-  // Avanzado/transitorio: mantener por compatibilidad, evitar en nuevos modales.
-  children,
 }) {
   return (
     <>
       {beforeFields}
       {fields.map((field) => renderFieldByType(field))}
-      {children}
       {afterFields}
     </>
   );

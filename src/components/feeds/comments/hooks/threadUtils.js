@@ -88,10 +88,10 @@ export function resolveRelativeTimestamp(entry) {
     return { relativeTime: "", time: "" };
   }
 
-  const sourceDate = resolveNewsedAt(entry) ?? entry.time;
+  const sourceDate = resolveNewsedAt(entry);
   const computedRelative = sourceDate ? formatRelativeTime(sourceDate) : "";
   const normalizedRelative = computedRelative || entry.relativeTime || "";
-  const normalizedTime = normalizedRelative || entry.time || entry.relativeTime || "";
+  const normalizedTime = normalizedRelative || entry.relativeTime || "";
 
   return {
     relativeTime: normalizedRelative,

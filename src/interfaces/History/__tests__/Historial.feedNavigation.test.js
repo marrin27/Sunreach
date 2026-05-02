@@ -14,9 +14,9 @@ describe("Historial feed navigation ownership", () => {
     expect(source).not.toMatch(/FeedRouteService\.buildMediaPath/);
   });
 
-  it("does not register legacy interaction handlers", () => {
+  it("uses feed adapter navigation", () => {
     const source = fs.readFileSync(logicPath, "utf8");
 
-    expect(source).not.toMatch(/registerInteractionHandlers/);
+    expect(source).toContain("createHistoryFeedBehaviorContract");
   });
 });

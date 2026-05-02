@@ -1,6 +1,4 @@
-import { withLegacyPostedAtAlias } from "./dateContract";
-
-const LEGACY_NEWS_FIELDS = ["createdAt", "minutesAgo", "time"];
+import { withNewsedAt } from "./dateContract";
 
 function toObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
@@ -8,14 +6,6 @@ function toObject(value) {
 
 function toArray(value) {
   return Array.isArray(value) ? value : [];
-}
-
-function withoutLegacyNewsFields(entry = {}) {
-  const next = { ...entry };
-  LEGACY_NEWS_FIELDS.forEach((field) => {
-    delete next[field];
-  });
-  return next;
 }
 
 function normalizeNewsStats(stats = {}) {
@@ -40,7 +30,7 @@ function normalizeAttachments(attachments = {}) {
 
 export function normalizeCommentShape(comment = {}) {
   const safeComment = toObject(comment);
-  const normalized = withLegacyPostedAtAlias({
+  const normalized = withNewsedAt({
     ...safeComment,
     id: String(safeComment.id ?? ""),
     displayName: safeComment.displayName ?? "",
@@ -64,8 +54,8 @@ export function normalizeCommentShape(comment = {}) {
 }
 
 export function normalizeNewsShape(news = {}) {
-  const safeNews = withoutLegacyNewsFields(toObject(news));
-  return withLegacyPostedAtAlias({
+  const safeNews = toObject(news);
+  return withNewsedAt({
     ...safeNews,
     id: String(safeNews.id ?? ""),
     displayName: safeNews.displayName ?? "",
@@ -127,7 +117,7 @@ export function normalizeListShape(list = {}) {
 
 export function normalizeNotificationShape(notification = {}) {
   const safeNotification = toObject(notification);
-  return withLegacyPostedAtAlias({
+  return withNewsedAt({
     ...safeNotification,
     id: String(safeNotification.id ?? ""),
     type: safeNotification.type ?? "all",

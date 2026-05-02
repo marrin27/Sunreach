@@ -106,7 +106,7 @@ describe("useHistorialController", () => {
     expect(validResult.current.selectedNews?.id).toBe("historial-news-1");
   });
 
-  it("apertura externa usa openFeedDetail routed porque History ya no registra handlers legacy", () => {
+  it("apertura externa usa openFeedDetail routed", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     let interactionApi = null;
     const wrapper = buildWrapper({

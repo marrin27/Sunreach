@@ -676,7 +676,7 @@ export function useFeedDetailController({
   const discussionShortcutProps = shouldShowEditShortcut
     ? { showEditShortcut: true, onEditNews }
     : resolvedAllowDiscussion
-      ? { showDiscussionShortcut: true, onOpenDiscussion: handleOpenReplyModal }
+      ? { showDiscussionShortcut: true, onOpenContribution: handleOpenReplyModal }
       : {};
 
   return {

@@ -56,7 +56,7 @@ export default function FeedItemActionsBar({
   onReply,
   showSave = true,
   showDiscussionShortcut = false,
-  onOpenDiscussion,
+  onOpenContribution,
   showEditShortcut = false,
   onEditNews,
   replyActive = false,
@@ -381,7 +381,7 @@ export default function FeedItemActionsBar({
               title={t("feed.addContributionLabel", {}, "Añadir aportación")}
               onClick={(event) => {
                 event.stopPropagation();
-                onOpenDiscussion?.();
+                onOpenContribution?.();
               }}
             >
               <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>

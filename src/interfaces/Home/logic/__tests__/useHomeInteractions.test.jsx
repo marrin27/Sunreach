@@ -142,11 +142,11 @@ describe("useHomeInteractions", () => {
     expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
   });
 
-  it("no registra handlers legacy de interaccion", () => {
+  it("usa contrato de feed sin registros externos de interaccion", () => {
     const fs = require("fs");
     const path = require("path");
     const source = fs.readFileSync(path.resolve(__dirname, "../useHomeInteractions.js"), "utf8");
 
-    expect(source).not.toMatch(/registerInteractionHandlers/);
+    expect(source).toContain("createHomeFeedBehaviorContract");
   });
 });

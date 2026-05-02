@@ -43,7 +43,6 @@ function shiftComment(comment = {}, offsetMs = 0) {
   const shiftedDate = shiftIsoDate(resolveNewsedAt(comment), offsetMs);
   return {
     ...comment,
-    postedAt: shiftedDate,
     newsedAt: shiftedDate,
     replies: Array.isArray(comment.replies)
       ? comment.replies.map((reply) => shiftComment(reply, offsetMs))
@@ -55,7 +54,6 @@ function shiftPage(page = {}, offsetMs = 0) {
   const shiftedDate = shiftIsoDate(resolveNewsedAt(page), offsetMs);
   return {
     ...page,
-    postedAt: shiftedDate,
     newsedAt: shiftedDate,
     comments: Array.isArray(page.comments)
       ? page.comments.map((comment) => shiftComment(comment, offsetMs))
@@ -67,7 +65,6 @@ export function shiftNewsDates(news = {}, offsetMs = 0) {
   const shiftedDate = shiftIsoDate(resolveNewsedAt(news), offsetMs);
   return {
     ...news,
-    postedAt: shiftedDate,
     newsedAt: shiftedDate,
     comments: Array.isArray(news.comments)
       ? news.comments.map((comment) => shiftComment(comment, offsetMs))

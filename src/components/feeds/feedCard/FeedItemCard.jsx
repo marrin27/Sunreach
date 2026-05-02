@@ -235,10 +235,6 @@ function BaseFeedItemCard({
                 })
             : null),
         onOpenProfile: feedBehaviorContract?.onOpenProfile ?? onOpenProfile ?? config.onOpenProfile ?? contextOpenProfile,
-        legacy: {
-          hasRegisteredDetailHandler: typeof defaultSelectHandler === "function",
-          ...(feedBehaviorContract?.legacy ?? {}),
-        },
       }),
     [
       config.onOpenProfile,

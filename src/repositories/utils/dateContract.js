@@ -4,16 +4,15 @@ function isObject(value) {
 
 export function resolveNewsedAt(entry) {
   if (!isObject(entry)) return null;
-  return entry.newsedAt ?? entry.postedAt ?? entry.createdAt ?? null;
+  return entry.newsedAt ?? null;
 }
 
-export function withLegacyPostedAtAlias(entry) {
+export function withNewsedAt(entry) {
   if (!isObject(entry)) return entry;
   const newsedAt = resolveNewsedAt(entry);
   return {
     ...entry,
     newsedAt,
-    postedAt: newsedAt,
   };
 }
 
