@@ -3,9 +3,9 @@
 import { use, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { getForoByRouteOrId } from "@/features/forums/repositories/forum";
-import { ForumsPageRouteStandalone } from "@/app/next/routing/pages/ForumsPageRoute";
-import NextRouteHost from "@/app/next/routing/next/NextRouteHost";
-import { FORUMS_PATH } from "@/app/next/routing/helpers/routePaths";
+import { ForumsPageRouteStandalone } from "@/application/pages/ForumsPageRoute";
+import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
+import { FORUMS_PATH } from "@/shared/routing/routePaths";
 
 function logForumRoutePageDebug(tag, step, payload) {
   if (process.env.NODE_ENV === "production") return;

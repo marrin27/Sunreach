@@ -5,7 +5,7 @@ import {
   useRef,
 } from "react";
 
-import { buildSearchResultsPath } from "../../../../app/next/routing/helpers/viewRouteHelpers";
+import { buildSearchResultsPath } from "../../../../shared/routing/viewRouteHelpers";
 import { communityVoices } from "../../../../features/explore/repositories/exploreRepository";
 import { useAppShell } from "../../../../contexts/AppShellContext";
 import { useExploreSearchContext } from "../../../../contexts/ExploreSearchContext";

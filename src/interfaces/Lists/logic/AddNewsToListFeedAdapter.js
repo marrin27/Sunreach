@@ -1,4 +1,4 @@
-import openFeedDetailIfAvailable from "../../../app/next/navigation/openFeedDetailIfAvailable";
+import openFeedDetailIfAvailable from "../../../shared/navigation/openFeedDetailIfAvailable";
 import { resolveFeedMediaOptions } from "../../../components/feeds/behavior/feedBehaviorAdapterUtils";
 
 export function createAddNewsToListFeedBehaviorContract({

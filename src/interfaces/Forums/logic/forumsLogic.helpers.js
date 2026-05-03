@@ -2,7 +2,7 @@ import { formatRelativeTime } from "../../../utils/date";
 import {
   normalizeForumDetailTab,
   normalizeForumsTab,
-} from "../../../app/next/navigation/forumsTabs";
+} from "../../../shared/navigation/forumsTabs";
 import { resolveNewsedAt } from "../../../repositories/utils/dateContract";
 
 export const normalizeForosTab = (tabId) => normalizeForumsTab(tabId);

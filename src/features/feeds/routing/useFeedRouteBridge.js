@@ -1,0 +1,360 @@
+import { useCallback, useMemo, useRef } from "react";
+import { useClientLocation, useClientNavigate } from "@/shared/navigation/clientRouter";
+import FeedRouteService from "@/features/feeds/routing/feedRouteService";
+import {
+  getFeedRouteEntityId,
+  shouldRestoreFeedScroll,
+} from "./feedRouteScrollPolicy";
+import { buildPathWithQuery, readNavigationContext } from "@/shared/navigation/nextNavigationContract";
+import { sanitizeNonMediaReturnPath } from "@/shared/navigation/nonMediaReturnPath";
+import { logFeedDebug } from "@/shared/navigation/feedDebug";
+import { parseScopeSegment } from "@/shared/routing/scopeContext";
+
+const debugRouteBridge = (step, payload) =>
+  logFeedDebug("route-bridge", step, payload);
+
+export default function useFeedRouteBridge({
+  selectedNewsId,
+  selectedEntityType = "news",
+  routeContext = null,
+  scrollContainerRef,
+  latestScrollTopRef,
+  fallbackDetailPath,
+  shouldRestoreScroll = null,
+  closeFeedMedia,
+}) {
+  const navigate = useClientNavigate();
+  const location = useClientLocation();
+  const returnPathRef = useRef(null);
+  const returnScrollTopRef = useRef(0);
+  const returnEntityIdRef = useRef(null);
+  const returnNewsIdRef = useRef(null);
+
+  const currentPath = `${location.pathname}${location.search ?? ""}`;
+  const navigationContext = useMemo(
+    () => readNavigationContext({ search: location.search ?? "" }),
+    [location.search]
+  );
+  const nonMediaReturnTo = navigationContext.nonMediaReturnTo;
+
+  const currentParsedDetailRoute = useMemo(() => FeedRouteService.parseDetailPath(currentPath), [currentPath]);
+  const activeRouteContext = useMemo(() => {
+    if (routeContext) return routeContext;
+
+    const scopedSegment = currentParsedDetailRoute?.params?.scope;
+    if (!scopedSegment) return null;
+
+    const parsedScope = parseScopeSegment(scopedSegment);
+    if (!parsedScope) return null;
+
+    if (parsedScope.scopeType === "handle") {
+      return { handle: parsedScope.handle, scopeType: "handle" };
+    }
+
+    return { forum: parsedScope.scopeSegment, scopeType: "forum" };
+  }, [currentParsedDetailRoute?.params?.scope, routeContext]);
+  const isCurrentPathMediaViewerRoute = useMemo(() => {
+    if (currentPath.includes("/video/") || currentPath.includes("/photo/") || currentPath.includes("?media=")) {
+      return true;
+    }
+
+    return Boolean(currentParsedDetailRoute?.params?.mediaId && currentParsedDetailRoute?.params?.mediaType);
+  }, [currentParsedDetailRoute?.params?.mediaId, currentParsedDetailRoute?.params?.mediaType, currentPath]);
+
+  const activeRouteEntityType = currentParsedDetailRoute?.type ?? selectedEntityType;
+  const resolvedDetailPath = useCallback(
+    (entityType, entityId) =>
+      FeedRouteService.buildDetailPath({
+        entityType,
+        entityId,
+        routeContext: activeRouteContext,
+      }),
+    [activeRouteContext]
+  );
+  const sanitizedNonMediaReturnPath = useMemo(
+    () =>
+      sanitizeNonMediaReturnPath({
+        candidatePath: nonMediaReturnTo,
+        fallbackPath: "",
+        entityType: activeRouteEntityType,
+        entityId: selectedNewsId,
+        routeContext: activeRouteContext,
+      }),
+    [activeRouteContext, activeRouteEntityType, nonMediaReturnTo, selectedNewsId]
+  );
+
+  const routeMediaId = useMemo(() => {
+    if (!selectedNewsId) return null;
+    const detailRoute = currentParsedDetailRoute;
+    if (!detailRoute?.type) return null;
+
+    const routeEntityId =
+      detailRoute?.params?.newsId ?? detailRoute?.params?.opinionId ?? null;
+
+    if (String(routeEntityId) !== String(selectedNewsId)) return null;
+    return detailRoute?.params?.mediaId ?? null;
+  }, [currentParsedDetailRoute, selectedNewsId]);
+
+  const captureRouteBeforeMediaOpen = useCallback(() => {
+    debugRouteBridge("captureRouteBeforeMediaOpen:start", {
+      isCurrentPathMediaViewerRoute,
+      currentPath,
+      selectedNewsId,
+      nonMediaReturnTo: sanitizedNonMediaReturnPath,
+    });
+
+    if (isCurrentPathMediaViewerRoute) {
+      if (!returnPathRef.current) {
+        const preservedPath = sanitizedNonMediaReturnPath || null;
+        if (preservedPath) {
+          returnPathRef.current = preservedPath;
+          returnEntityIdRef.current = getFeedRouteEntityId(preservedPath);
+          returnNewsIdRef.current = selectedNewsId;
+          returnScrollTopRef.current =
+            scrollContainerRef?.current?.scrollTop ?? latestScrollTopRef?.current ?? 0;
+        }
+        debugRouteBridge("captureRouteBeforeMediaOpen:media-route-without-preserved-path", {
+          currentPath,
+          sanitizedNonMediaReturnPath,
+        });
+      }
+      return;
+    }
+
+    returnPathRef.current = currentPath;
+    returnEntityIdRef.current = getFeedRouteEntityId(currentPath);
+    returnNewsIdRef.current = selectedNewsId;
+    returnScrollTopRef.current =
+      scrollContainerRef?.current?.scrollTop ?? latestScrollTopRef?.current ?? 0;
+
+    debugRouteBridge("captureRouteBeforeMediaOpen:captured", {
+      returnPath: returnPathRef.current,
+      returnEntityId: returnEntityIdRef.current,
+      returnNewsId: returnNewsIdRef.current,
+      returnScrollTop: returnScrollTopRef.current,
+    });
+  }, [
+    currentPath,
+    isCurrentPathMediaViewerRoute,
+    latestScrollTopRef,
+    sanitizedNonMediaReturnPath,
+    scrollContainerRef,
+    selectedNewsId,
+  ]);
+
+  const restoreCapturedScroll = useCallback(
+    (path, context = {}) => {
+      if (!path) return;
+      const {
+        expectedOriginPath = returnPathRef.current,
+        expectedOriginEntityId = returnEntityIdRef.current,
+        expectedNewsId = returnNewsIdRef.current,
+        expectedScrollTop = returnScrollTopRef.current,
+      } = context;
+
+      const canRestore = shouldRestoreFeedScroll({
+        fromPath: currentPath,
+        toPath: path,
+        expectedOriginPath,
+        expectedNewsId,
+        shouldRestoreScroll,
+      });
+
+      if (!canRestore) return;
+
+      const targetEntityId = getFeedRouteEntityId(path);
+      if (targetEntityId !== expectedOriginEntityId) return;
+
+      requestAnimationFrame(() => {
+        const node = scrollContainerRef?.current;
+        if (!node) return;
+        node.scrollTop = expectedScrollTop ?? latestScrollTopRef?.current ?? 0;
+      });
+    },
+    [currentPath, latestScrollTopRef, scrollContainerRef, shouldRestoreScroll]
+  );
+
+  const handleMediaViewerRouteChange = useCallback(
+    (mediaId, mediaType = "photo") => {
+      if (!selectedNewsId || !mediaId) return;
+
+      debugRouteBridge("handleMediaViewerRouteChange:input", {
+        mediaId,
+        mediaType,
+        selectedNewsId,
+        currentPath,
+        currentParsedDetailRoute,
+      });
+
+      captureRouteBeforeMediaOpen();
+
+      const currentDetailRoute = currentParsedDetailRoute;
+      const currentEntityId =
+        currentDetailRoute?.params?.newsId ??
+        currentDetailRoute?.params?.opinionId ??
+        null;
+
+      const isCurrentDetailEntity =
+        currentDetailRoute?.type && String(currentEntityId) === String(selectedNewsId);
+
+      const basePath = isCurrentDetailEntity
+        ? currentPath.split("?")[0]
+        : resolvedDetailPath(selectedEntityType, selectedNewsId);
+
+      const nextPath = FeedRouteService.buildMediaPath({
+        basePath,
+        mediaId,
+        mediaType,
+      });
+      const effectiveNonMediaReturnPath =
+        sanitizedNonMediaReturnPath ||
+        sanitizeNonMediaReturnPath({
+          candidatePath: currentPath,
+          fallbackPath: resolvedDetailPath(selectedEntityType, selectedNewsId),
+          entityType: selectedEntityType,
+          entityId: selectedNewsId,
+          routeContext: activeRouteContext,
+        });
+      const nextPathWithQuery = buildPathWithQuery(nextPath, {
+        nonMediaReturnTo: effectiveNonMediaReturnPath,
+      });
+
+      navigate(nextPathWithQuery);
+
+      debugRouteBridge("handleMediaViewerRouteChange:navigate", {
+        basePath,
+        nextPath: nextPathWithQuery,
+      });
+    },
+    [
+      activeRouteContext,
+      captureRouteBeforeMediaOpen,
+      currentParsedDetailRoute,
+      currentPath,
+      navigate,
+      resolvedDetailPath,
+      sanitizedNonMediaReturnPath,
+      selectedEntityType,
+      selectedNewsId,
+    ]
+  );
+
+  const handleMediaViewerRouteClose = useCallback(() => {
+    if (!selectedNewsId) return;
+
+    debugRouteBridge("handleMediaViewerRouteClose:start", {
+      selectedNewsId,
+      returnPath: returnPathRef.current,
+      returnEntityId: returnEntityIdRef.current,
+      returnNewsId: returnNewsIdRef.current,
+      returnScrollTop: returnScrollTopRef.current,
+      fallbackDetailPath,
+      activeRouteEntityType,
+    });
+
+    const returnPath = returnPathRef.current;
+    const returnEntityId = returnEntityIdRef.current;
+    const returnNewsId = returnNewsIdRef.current;
+    const returnScrollTop = returnScrollTopRef.current;
+
+    returnPathRef.current = null;
+    returnEntityIdRef.current = null;
+    returnNewsIdRef.current = null;
+
+    if (returnPath) {
+      let handledByInteraction = false;
+      if (typeof closeFeedMedia === "function") {
+        const closeResult = closeFeedMedia({
+          fallbackPath: returnPath,
+          nonMediaReturnTo: sanitizedNonMediaReturnPath || returnPath,
+        });
+        debugRouteBridge("handleMediaViewerRouteClose:closeFeedMedia-returnPath", {
+          closeResult,
+          returnPath,
+        });
+        handledByInteraction = Boolean(closeResult);
+      }
+
+      if (!handledByInteraction) {
+        navigate(returnPath, { replace: true });
+
+        debugRouteBridge("handleMediaViewerRouteClose:navigate-returnPath", {
+          returnPath,
+        });
+      }
+
+      restoreCapturedScroll(returnPath, {
+        expectedOriginPath: returnPath,
+        expectedOriginEntityId: returnEntityId,
+        expectedNewsId: returnNewsId,
+        expectedScrollTop: returnScrollTop,
+      });
+      return;
+    }
+
+    const fallbackPath =
+      sanitizedNonMediaReturnPath ||
+      sanitizeNonMediaReturnPath({
+        candidatePath: currentPath,
+        fallbackPath:
+          (typeof fallbackDetailPath === "function" ? fallbackDetailPath(selectedNewsId) : fallbackDetailPath) ??
+          resolvedDetailPath(activeRouteEntityType, selectedNewsId),
+        entityType: activeRouteEntityType,
+        entityId: selectedNewsId,
+        routeContext: activeRouteContext,
+      });
+
+    const resolvedFallbackPath = fallbackPath;
+
+    debugRouteBridge("handleMediaViewerRouteClose:resolved-fallback", {
+      currentPath,
+      fallbackPath,
+      resolvedFallbackPath,
+    });
+
+    let handledByInteraction = false;
+    if (typeof closeFeedMedia === "function") {
+      const closeResult = closeFeedMedia({
+        fallbackPath: resolvedFallbackPath,
+        nonMediaReturnTo: sanitizedNonMediaReturnPath || resolvedFallbackPath,
+      });
+      debugRouteBridge("handleMediaViewerRouteClose:closeFeedMedia-fallback", {
+        closeResult,
+        resolvedFallbackPath,
+      });
+      handledByInteraction = Boolean(closeResult);
+    }
+
+    if (!handledByInteraction) {
+      if (String(resolvedFallbackPath) === String(currentPath)) {
+        debugRouteBridge("handleMediaViewerRouteClose:potential-loop-same-path", {
+          currentPath,
+          resolvedFallbackPath,
+        });
+      }
+      navigate(resolvedFallbackPath, { replace: true });
+
+      debugRouteBridge("handleMediaViewerRouteClose:navigate-fallback", {
+        resolvedFallbackPath,
+      });
+    }
+  }, [
+    closeFeedMedia,
+    activeRouteContext,
+    currentPath,
+    fallbackDetailPath,
+    navigate,
+    resolvedDetailPath,
+    sanitizedNonMediaReturnPath,
+    restoreCapturedScroll,
+    activeRouteEntityType,
+    selectedNewsId,
+  ]);
+
+  return {
+    routeMediaId,
+    captureRouteBeforeMediaOpen,
+    handleMediaViewerRouteChange,
+    handleMediaViewerRouteClose,
+  };
+}

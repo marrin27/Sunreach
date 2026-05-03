@@ -29,8 +29,8 @@ import {
   buildForosTabPath,
   buildForumPath,
   buildForumsSearchPath,
-} from "../../../app/next/routing/helpers/viewRouteHelpers";
-import { appendReturnToQuery } from "../../../app/next/navigation/nextNavigationContract";
+} from "../../../shared/routing/viewRouteHelpers";
+import { appendReturnToQuery } from "../../../shared/navigation/nextNavigationContract";
 
 function logForosDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;

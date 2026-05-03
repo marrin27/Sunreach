@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
-import ProfileNextPage from "@/app/next/routing/next/ProfileNextPage";
-import { resolveReservedScopePath, resolveScopeContext } from "@/app/next/routing/next/scopedRouteUtils";
+import ProfileNextPage from "@/application/appRouter/profile/ProfileNextPage";
+import { resolveReservedScopePath, resolveScopeContext } from "@/application/appRouter/scope/scopedRouteUtils";
 
 export default async function ScopedProfileRoutePage({ params }) {
   const resolvedParams = await params;

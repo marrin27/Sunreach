@@ -21,7 +21,7 @@ import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
 import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
 import { useMediaPlayback } from "../../../../contexts/MediaPlaybackContext";
 import { useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
-import useFeedRouteBridge from "../../../../app/next/hooks/useFeedRouteBridge";
+import useFeedRouteBridge from "../../../../features/feeds/routing/useFeedRouteBridge";
 import { useI18n } from "../../../../contexts/I18nContext";
 
 const CURRENT_USER_INITIALS = "TU";

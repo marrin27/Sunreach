@@ -10,7 +10,7 @@ import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
 import { getOpinionsByProfileHandle } from "../../../../repositories/opinion/selectors";
 import { getListDisplayName } from "../../../../features/lists/feature-data/listFormatting";
 import { createProfileFeedBehaviorContract } from "../../logic/ProfileFeedAdapter";
-import { buildProfileTabPath } from "../../../../app/next/routing/helpers/viewRouteHelpers";
+import { buildProfileTabPath } from "../../../../shared/routing/viewRouteHelpers";
 
 export default function useProfileTimelineLogic({
   profile,

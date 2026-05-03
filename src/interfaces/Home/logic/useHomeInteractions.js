@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useClientLocation } from "../../../app/next/navigation/clientRouter";
+import { useClientLocation } from "../../../shared/navigation/clientRouter";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../hooks/useDetailSelection";
@@ -7,9 +7,9 @@ import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
-} from "../../../app/next/hooks/feedRouteScrollPolicy";
+} from "../../../features/feeds/routing/feedRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
-import FeedRouteService from "../../../app/next/routing/feedRouteService";
+import FeedRouteService from "../../../features/feeds/routing/feedRouteService";
 import { createHomeFeedBehaviorContract } from "./HomeFeedAdapter";
 
 export default function useHomeInteractions({

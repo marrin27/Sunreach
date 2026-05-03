@@ -1,8 +1,8 @@
 "use client";
 
 import ForumRoutePageShell from "../../../_ForumRoutePageShell";
-import { FORUMS_PATH } from "@/app/next/routing/helpers/routePaths";
-import { buildForumPath } from "@/app/next/routing/helpers/viewRouteHelpers";
+import { FORUMS_PATH } from "@/shared/routing/routePaths";
+import { buildForumPath } from "@/shared/routing/viewRouteHelpers";
 
 export default function ForumDetailTabRoutePage(props) {
   return (

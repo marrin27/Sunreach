@@ -1,4 +1,4 @@
-import FeedRouteService from "../../../../app/next/routing/feedRouteService";
+import FeedRouteService from "../../../../features/feeds/routing/feedRouteService";
 import { expectOpenFeedDetailCall } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createSearchResultsFeedBehaviorContract } from "../SearchResultsFeedAdapter";
 

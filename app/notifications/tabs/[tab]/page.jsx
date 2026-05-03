@@ -1,10 +1,10 @@
 "use client";
 
 import { use } from "react";
-import { NotificationsPageRouteStandalone } from "@/app/next/routing/pages/NotificationsPageRoute";
-import NextRouteHost from "@/app/next/routing/next/NextRouteHost";
-import { NOTIFICATIONS_PATH } from "@/app/next/routing/helpers/routePaths";
-import { buildNotificacionesTabPath } from "@/app/next/routing/helpers/viewRouteHelpers";
+import { NotificationsPageRouteStandalone } from "@/application/pages/NotificationsPageRoute";
+import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
+import { NOTIFICATIONS_PATH } from "@/shared/routing/routePaths";
+import { buildNotificacionesTabPath } from "@/shared/routing/viewRouteHelpers";
 
 export default function NotificationsTabRoutePage({ params }) {
   const routeParams = use(params);

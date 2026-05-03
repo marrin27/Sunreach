@@ -1,8 +1,8 @@
 "use client";
 
-import { ForumsPageRouteStandalone } from "@/app/next/routing/pages/ForumsPageRoute";
-import RoutePageShell from "@/app/next/routing/next/RoutePageShell";
-import { FORUMS_PATH } from "@/app/next/routing/helpers/routePaths";
+import { ForumsPageRouteStandalone } from "@/application/pages/ForumsPageRoute";
+import RoutePageShell from "@/application/appRouter/shell/RoutePageShell";
+import { FORUMS_PATH } from "@/shared/routing/routePaths";
 
 export default function ForumsRoutePage() {
   return (

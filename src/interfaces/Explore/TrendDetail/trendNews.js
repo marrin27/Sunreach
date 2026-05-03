@@ -1,4 +1,4 @@
-import { getCanonicalNewsEntities } from "../../../app/next/repositories/feedEntityRepository";
+import { getCanonicalNewsEntities } from "../../../features/feeds/repositories/feedEntityRepository";
 
 function hashTrendSeed(value = "") {
   const normalized = String(value ?? "");

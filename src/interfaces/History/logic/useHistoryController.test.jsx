@@ -4,7 +4,7 @@ import { AppShellProvider } from "../../../contexts/AppShellContext";
 import { FeedInteractionProvider, useFeedInteraction } from "../../../contexts/FeedInteractionContext";
 import { ViewStateScopeProvider } from "../../../contexts/ViewStateScopeContext";
 import { HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
-import { buildHistorialTabPath } from "../../../app/next/routing/helpers/viewRouteHelpers";
+import { buildHistorialTabPath } from "../../../shared/routing/viewRouteHelpers";
 import useHistorialController from "./useHistoryController";
 
 function InteractionBridge({ onReady }) {

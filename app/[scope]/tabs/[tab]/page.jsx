@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
-import ProfileNextPage from "@/app/next/routing/next/ProfileNextPage";
-import { normalizeProfileTab } from "@/app/next/routing/next/profileRouteUtils";
-import { resolveReservedScopeTabPath, resolveScopeContext } from "@/app/next/routing/next/scopedRouteUtils";
+import ProfileNextPage from "@/application/appRouter/profile/ProfileNextPage";
+import { normalizeProfileTab } from "@/application/appRouter/profile/profileRouteUtils";
+import { resolveReservedScopeTabPath, resolveScopeContext } from "@/application/appRouter/scope/scopedRouteUtils";
 
 export default async function ScopedProfileTabRoutePage({ params }) {
   const resolvedParams = await params;

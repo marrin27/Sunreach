@@ -31,7 +31,7 @@ import { useAppShell } from "../../../contexts/AppShellContext";
 import { useI18n } from "../../../contexts/I18nContext";
 import { translateStatic } from "../../../i18n/translateStatic";
 import { createTrendDetailFeedBehaviorContract } from "./TrendDetailFeedAdapter";
-import { ROUTE_PATHS } from "../../../app/next/routing/helpers/routePaths";
+import { ROUTE_PATHS } from "../../../shared/routing/routePaths";
 
 export const conversationTabs = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },
