@@ -1,3 +1,5 @@
+import { FOROS_FEATURED_SOURCES } from "../../../features/forums/repositories/forum";
+
 export const FORUMS_MAIN_TABS = [
   { id: "home", labelKey: "forums.mainTabs.home", fallbackLabel: "Inicio" },
   { id: "my-forums", labelKey: "forums.mainTabs.myForums", fallbackLabel: "Mis foros" },
@@ -19,3 +21,14 @@ export const FORUMS_TOPIC_FILTERS = [
 ];
 
 export const FORUM_BANNER_ASPECTS = [{ id: "banner", label: "Banner" }];
+
+export const EMPTY_FORUM_DRAFT = {
+  title: "",
+  description: "",
+  rules: [],
+  bannerUrl: null,
+  bannerPreview: null,
+  bannerCrop: null,
+};
+
+export const FORUMS_FEATURED_SOURCES = FOROS_FEATURED_SOURCES;

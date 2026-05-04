@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { FOROS_FEATURED_SOURCES as FORUMS_FEATURED_SOURCES, getForoById, getForoByRouteOrId } from "../../../features/forums/repositories/forum";
-import { FORUMS_MAIN_TABS, FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
+import { getForoById, getForoByRouteOrId } from "../../../features/forums/repositories/forum";
+import { FORUMS_FEATURED_SOURCES, FORUMS_MAIN_TABS, FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
 import { useAppShell } from "../../../contexts/AppShellContext";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useDetailSelection from "../../../hooks/useDetailSelection";
@@ -18,7 +18,10 @@ import { normalizeProfileHandle } from "../../../repositories/profile/normalizer
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import { useI18n } from "../../../contexts/I18nContext";
 import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
-import { normalizeForumsOverviewTab, normalizeForumDetailTab } from "./forumsLogic.helpers";
+import {
+  normalizeForumDetailTab,
+  normalizeForumsTab as normalizeForumsOverviewTab,
+} from "../../../shared/navigation/forumsTabs";
 import useForumsDerivedData from "./useForumsDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForumsForumActions from "./useForumsForumActions";
