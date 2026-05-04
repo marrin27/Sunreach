@@ -9,7 +9,7 @@ import FeedDetailDiscussionToolbar from "./parts/FeedDetailDiscussionToolbar/Fee
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import { NewsProfileProvider, useNewsProfileAction } from "../../../contexts/NewsProfileContext";
 import { NewsThreadProvider } from "../../../contexts/NewsThreadContext";
-import { createNewsCardConfig } from "../news/news.config";
+import { createNewsCardConfig } from "../news/newsFeedAdapter";
 import { useFeedDetailController } from "./hooks/useFeedDetailController";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
 import AsideSearch from "../../aside/AsideSearch";

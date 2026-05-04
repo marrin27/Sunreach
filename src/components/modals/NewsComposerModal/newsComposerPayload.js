@@ -1,4 +1,4 @@
-import { NEWS_COMPOSER_LIMITS } from "./feature-data";
+import { NEWS_COMPOSER_LIMITS } from "./newsComposerConfig";
 
 export function normalizeComposerText(value) {
   return String(value ?? "").trim();

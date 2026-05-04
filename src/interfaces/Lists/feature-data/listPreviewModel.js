@@ -1,5 +1,5 @@
-import { LIST_LIMITS } from "../../features/lists/feature-data/listLimits";
-import { buildListMetaLabel } from "./listActions.helpers";
+import { LIST_LIMITS } from "../../../features/lists/feature-data/listLimits";
+import { buildListMetaLabel } from "./listPermissions";
 
 export function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {

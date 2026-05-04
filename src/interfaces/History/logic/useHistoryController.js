@@ -11,7 +11,7 @@ import { useAppShell } from "../../../contexts/AppShellContext";
 import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
 import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
 import { buildHistorialTabPath } from "../../../shared/routing/viewRouteHelpers";
-import { createHistorySnapshot, persistHistorySnapshot } from "../historyController.helpers";
+import { createHistorySnapshot, persistHistorySnapshot } from "./historySnapshot";
 import { createHistoryFeedBehaviorContract } from "./HistoryFeedAdapter";
 
 const HISTORY_TAB_IDS = {

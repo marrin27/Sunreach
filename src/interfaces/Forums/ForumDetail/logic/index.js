@@ -1,0 +1,1 @@
+export { useForumDetailController } from "./useForumDetailController";

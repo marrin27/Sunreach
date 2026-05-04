@@ -10,8 +10,8 @@ import {
   MAX_PROFILE_TAGS,
   removeCoverTag,
   syncProfilePreviews,
-} from "../ProfileEditorModal.logic";
-import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS, PROFILE_EDITOR_LIMITS } from "../feature-data";
+} from "../profileEditorModel";
+import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS, PROFILE_EDITOR_LIMITS } from "../profileEditorConfig";
 
 function buildSavedProfile(profile, editableProfile) {
   const sanitizedHighlights = Array.isArray(editableProfile.highlights)

@@ -9,29 +9,29 @@ import {
   communityVoices,
   exploreTimelines,
   exploreVoiceProfiles,
-} from "../../../features/explore/repositories/exploreRepository";
+} from "../../../../features/explore/repositories/exploreRepository";
 import {
   buildTrendDetailNarrative,
   findTrendById,
   getTrendSinceLabelKey,
-} from "../feature-data/trends";
-import { getInitials } from "../../../utils/text";
-import { buildTrendNews } from "./trendNews";
-import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
-import { EXPLORE_LIMITS } from "../feature-data/explore.limits";
-import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
-import { useScrollRestore } from "../../../hooks/useScrollRestore";
-import useProfileNavigation from "../../../hooks/useProfileNavigation";
-import useRememberState from "../../../hooks/useRememberState";
-import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
-import useDetailSelection from "../../../hooks/useDetailSelection";
-import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
-import { useAppShell } from "../../../contexts/AppShellContext";
-import { useI18n } from "../../../contexts/I18nContext";
-import { translateStatic } from "../../../i18n/translateStatic";
-import { createTrendDetailFeedBehaviorContract } from "./TrendDetailFeedAdapter";
-import { ROUTE_PATHS } from "../../../shared/routing/routePaths";
+} from "../../feature-data/trends";
+import { getInitials } from "../../../../utils/text";
+import { buildTrendNews } from "../feature-data/trendDetailNews";
+import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
+import { getProfileByHandle } from "../../../../repositories/profile/selectors";
+import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
+import useParallelAsideScroll from "../../../../utils/useParallelAsideScroll";
+import { useScrollRestore } from "../../../../hooks/useScrollRestore";
+import useProfileNavigation from "../../../../hooks/useProfileNavigation";
+import useRememberState from "../../../../hooks/useRememberState";
+import usePersistOnUnmount from "../../../../hooks/usePersistOnUnmount";
+import useDetailSelection from "../../../../hooks/useDetailSelection";
+import { useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
+import { useAppShell } from "../../../../contexts/AppShellContext";
+import { useI18n } from "../../../../contexts/I18nContext";
+import { translateStatic } from "../../../../i18n/translateStatic";
+import { ROUTE_PATHS } from "../../../../shared/routing/routePaths";
+import { createTrendDetailFeedBehaviorContract } from "./trendDetailFeedAdapter";
 
 export const conversationTabs = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useI18n } from "../../../contexts/I18nContext";
-import { createNewsCardConfig } from "./news.config";
+import { createNewsCardConfig } from "./newsFeedAdapter";
 import FeedDetailPanel from "../detailPanel/FeedDetailPanel";
 
 export default function NewsDetailPanel({ news, disableRouteShell = true, ...props }) {

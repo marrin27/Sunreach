@@ -462,6 +462,7 @@ const es = {
     closeEditorConfirm: "Si cierras ahora, se perderán los cambios del foro. ¿Quieres continuar?",
     name: "Nombre",
     description: "Descripción",
+    homeLabel: "Ir a Inicio",
     removePublicationFilter: "Quitar filtro de publicaciones",
     limitReached: "Has alcanzado el límite de {{limit}} foros.",
     notFound: "No se encontró el foro.",
@@ -859,7 +860,9 @@ const es = {
     trendVoicesAria: "Perfiles que difunden {{topic}}: {{voices}}",
   },
   notFound: {
+    title: "Página no encontrada",
     description: "La URL que intentaste abrir no existe o ya no está disponible.",
+    homeLabel: "Ir a Inicio",
   },
 };
 

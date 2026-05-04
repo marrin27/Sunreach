@@ -8,7 +8,7 @@ import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
 import useProfileDerivedData from "./useProfileDerivedData";
 import useProfileDetailActions from "./useProfileDetailActions";
-import useProfileNavigation from "../Profile.logic";
+import useProfileNavigation from "./useProfileViewNavigation";
 import { buildProfileTabPath } from "../../../shared/routing/viewRouteHelpers";
 
 export default function useProfileController({

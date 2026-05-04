@@ -6,7 +6,7 @@ import { useI18n } from "../../../../contexts/I18nContext";
 import {
   buildProfileAsideTrends,
   mapRelatedProfiles,
-} from "./ProfileAsideRail.logic";
+} from "./profileAsideRailModel";
 
 export default function ProfileAsideRail({
   profile,

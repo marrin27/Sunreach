@@ -7,7 +7,7 @@ import {
 } from "../../../../components/feeds";
 import { getLinkLabel } from "../../../../features/lists/feature-data/linkLabels";
 import timelineStyles from "./ProfileTimeline.module.css";
-import useProfileTimelineLogic from "./ProfileTimeline.logic";
+import useProfileTimelineController from "./useProfileTimelineController";
 import { useI18n } from "../../../../contexts/I18nContext";
 import { getListDisplayName } from "../../../../features/lists/feature-data/listFormatting";
 
@@ -36,7 +36,7 @@ export default function ProfileTimeline({
     handleCloseOpinionDetail,
     handleTabChange,
     handleToggleSaveList,
-  } = useProfileTimelineLogic({
+  } = useProfileTimelineController({
     profile,
     activeTab,
     onTabChange,

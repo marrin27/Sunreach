@@ -6,9 +6,9 @@ import {
   confirmCoverTagDraft,
   removeCoverTag,
   syncProfilePreviews,
-} from "../ProfileEditorModal.logic";
+} from "../profileEditorModel";
 
-describe("ProfileEditorModal.logic", () => {
+describe("profileEditorModel", () => {
   it("crea el snapshot inicial con previews y colecciones clonadas", () => {
     const source = {
       displayName: "Mar",

@@ -4,7 +4,7 @@ import {
   hasInvalidComposerEntries,
   markComposerDraftValidation,
 } from "./newsComposerPayload";
-import { createComposerDraft, createComposerEntry } from "./NewsComposerModal.helpers";
+import { createComposerDraft, createComposerEntry } from "./newsComposerDraft";
 
 function buildDraft(overrides = {}) {
   return {

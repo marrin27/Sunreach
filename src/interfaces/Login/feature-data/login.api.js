@@ -1,5 +1,5 @@
-import { getProfileByHandle } from "../../repositories/profile/selectors";
-import { translateStatic } from "../../i18n/translateStatic";
+import { translateStatic } from "../../../i18n/translateStatic";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
 
 const VALID_EMAIL = "redaccion@247.com";
 const VALID_PASSWORD = "demo1234";

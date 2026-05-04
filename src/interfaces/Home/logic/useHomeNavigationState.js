@@ -11,7 +11,7 @@ import { CURRENT_USER } from "../feature-data";
 import {
   navigateWithHomeSnapshot,
   openProfileFromHome,
-} from "../Home.navigation";
+} from "./homeNavigation";
 
 function logHomeViewportDebug() {}
 

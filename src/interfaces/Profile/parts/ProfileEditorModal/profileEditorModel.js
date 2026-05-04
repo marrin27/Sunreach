@@ -1,5 +1,4 @@
-// ProfileEditorModal.logic: lógica exclusiva del part ProfileEditorModal.
-import { PROFILE_EDITOR_LIMITS } from "./feature-data";
+import { PROFILE_EDITOR_LIMITS } from "./profileEditorConfig";
 
 export const MAX_PROFILE_TAGS = PROFILE_EDITOR_LIMITS.highlightTagsMax;
 

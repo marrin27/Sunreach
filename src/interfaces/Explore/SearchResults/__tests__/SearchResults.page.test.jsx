@@ -9,8 +9,8 @@ import SearchResultsView from "../SearchResults.page";
 
 let mockSearchDataset = null;
 
-jest.mock("../SearchResults.selectors", () => {
-  const actual = jest.requireActual("../SearchResults.selectors");
+jest.mock("../feature-data/searchResults.selectors", () => {
+  const actual = jest.requireActual("../feature-data/searchResults.selectors");
 
   return {
     ...actual,

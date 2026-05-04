@@ -1,7 +1,7 @@
 import { expectOpenFeedDetailCall } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
-import { createTrendDetailFeedBehaviorContract } from "../TrendDetailFeedAdapter";
+import { createTrendDetailFeedBehaviorContract } from "./trendDetailFeedAdapter";
 
-describe("TrendDetailFeedAdapter", () => {
+describe("trendDetailFeedAdapter", () => {
   it("card-click abre detalle con origen de tendencia", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "trend-news-1" };

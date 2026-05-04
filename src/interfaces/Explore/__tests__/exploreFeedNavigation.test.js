@@ -3,7 +3,7 @@ import path from "path";
 
 describe("Explore feed navigation ownership", () => {
   const searchResultsPath = path.resolve(__dirname, "../SearchResults/SearchResults.page.jsx");
-  const trendDetailPath = path.resolve(__dirname, "../TrendDetail/TrendDetail.logic.js");
+  const trendDetailPath = path.resolve(__dirname, "../TrendDetail/logic/useTrendDetailController.js");
 
   it("does not pass local fallbackPath for feed detail close", () => {
     const source = `${fs.readFileSync(searchResultsPath, "utf8")}\n${fs.readFileSync(trendDetailPath, "utf8")}`;

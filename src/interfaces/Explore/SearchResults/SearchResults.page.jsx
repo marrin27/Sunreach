@@ -1,6 +1,6 @@
 import exploreSharedStyles from "../shared/ExploreShared.module.css";
 import styles from "./SearchResults.module.css";
-import { searchResultTabs } from "./SearchResults.selectors";
+import { searchResultTabs } from "./feature-data/searchResults.selectors";
 import { NewsDetailPanel } from "../../../components/feeds";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";

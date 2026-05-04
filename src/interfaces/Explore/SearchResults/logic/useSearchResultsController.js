@@ -26,8 +26,8 @@ import {
   buildSearchResultDataset,
   getSearchActiveSections,
   selectSearchTabResultSet,
-} from "../SearchResults.selectors";
-import { createSearchResultsFeedBehaviorContract } from "../SearchResultsFeedAdapter";
+} from "../feature-data/searchResults.selectors";
+import { createSearchResultsFeedBehaviorContract } from "./searchResultsFeedAdapter";
 
 export default function useSearchResultsController() {
   const {

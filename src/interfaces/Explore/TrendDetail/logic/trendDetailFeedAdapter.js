@@ -1,5 +1,5 @@
-import openFeedDetailIfAvailable from "../../../shared/navigation/openFeedDetailIfAvailable";
-import { resolveFeedMediaOptions } from "../../../components/feeds/behavior/feedBehaviorAdapterUtils";
+import openFeedDetailIfAvailable from "../../../../shared/navigation/openFeedDetailIfAvailable";
+import { resolveFeedMediaOptions } from "../../../../components/feeds/behavior/feedBehaviorAdapterUtils";
 
 export function createTrendDetailFeedBehaviorContract({
   openFeedDetail,

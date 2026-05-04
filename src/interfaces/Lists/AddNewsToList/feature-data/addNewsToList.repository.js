@@ -1,16 +1,8 @@
-import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
-import { getProfileByHandle, hydrateProfileEntry } from "../../../repositories/profile/selectors";
-import { buildMockNews } from "../../../repositories/news/selectors";
-import { toNewsTimestamp } from "../../../repositories/utils/dateContract";
-
-export const addNewsToListLimits = {
-  searchResultsMaxNews: 50,
-};
-
-export const addNewsTabs = [
-  { id: "top", labelKey: "tabs.top", fallbackLabel: "Top" },
-  { id: "recientes", labelKey: "tabs.recent", fallbackLabel: "Recientes" },
-];
+import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
+import { buildMockNews } from "../../../../repositories/news/selectors";
+import { getProfileByHandle, hydrateProfileEntry } from "../../../../repositories/profile/selectors";
+import { toNewsTimestamp } from "../../../../repositories/utils/dateContract";
+import { addNewsToListLimits } from "./addNewsToList.limits";
 
 function normalizeUserTimelineNews() {
   const profile = getProfileByHandle(CURRENT_PROFILE_HANDLE);

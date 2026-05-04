@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { FOROS_FEATURED_SOURCES, getForoById, getForoByRouteOrId } from "../../../features/forums/repositories/forum";
-import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../forums.constants";
+import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../feature-data/forums.constants";
 import { useAppShell } from "../../../contexts/AppShellContext";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useDetailSelection from "../../../hooks/useDetailSelection";

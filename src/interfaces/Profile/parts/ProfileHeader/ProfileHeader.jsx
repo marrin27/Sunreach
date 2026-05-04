@@ -3,7 +3,7 @@ import IconButton from "../../../../components/uiUtils/IconButton";
 import TagChip from "../../../../components/uiUtils/TagChip";
 import shared from "../../../../styles/PageScaffold.module.css";
 import tagChipStyles from "../../../../styles/TagList.module.css";
-import { buildProfileHeaderData } from "./ProfileHeader.logic";
+import { buildProfileHeaderData } from "./profileHeaderModel";
 import styles from "./ProfileHeader.module.css";
 import { useI18n } from "../../../../contexts/I18nContext";
 

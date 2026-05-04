@@ -462,6 +462,7 @@ const fr = {
     closeEditorConfirm: "Si vous fermez maintenant, les modifications du forum seront perdues. Voulez-vous continuer ?",
     name: "Nom",
     description: "Description",
+    homeLabel: "Aller à l'accueil",
     removePublicationFilter: "Retirer le filtre de publication",
     limitReached: "Vous avez atteint la limite de {{limit}} forums.",
     notFound: "Forum non trouvé.",
@@ -859,7 +860,9 @@ const fr = {
     trendVoicesAria: "Profils diffusant {{topic}}: {{voices}}",
   },
   notFound: {
+    title: "Page introuvable",
     description: "L'URL que vous avez essayé d'ouvrir n'existe pas ou n'est plus disponible.",
+    homeLabel: "Aller à l'accueil",
   },
 };
 

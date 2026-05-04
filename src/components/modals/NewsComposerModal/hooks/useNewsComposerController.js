@@ -16,7 +16,7 @@ import {
   isOpinionPresetNews,
   resolveOpinionTypeFromPresetNews,
   resolvePollOptionsFromPresetNews,
-} from "../NewsComposerModal.helpers.js";
+} from "../newsComposerDraft.js";
 import {
   buildNewsComposerPayload,
   evaluateComposerEntry,

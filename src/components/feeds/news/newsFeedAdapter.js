@@ -133,5 +133,3 @@ export function createNewsCardConfig(t) {
   };
 }
 
-const newsCardConfig = createNewsCardConfig();
-export default newsCardConfig;

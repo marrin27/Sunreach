@@ -1,14 +1,14 @@
 import { useCallback, useRef, useState } from "react";
 
-import { NEWS_COMPOSER_LIMITS } from "../feature-data";
+import {
+  CROP_RATIO_OPTIONS,
+  findCropOptionByAspect,
+  NEWS_COMPOSER_LIMITS,
+} from "../newsComposerConfig";
 import {
   getMediaValidationMessage,
   validateMediaFile,
 } from "../../../../utils/mediaValidation";
-import {
-  CROP_RATIO_OPTIONS,
-  findCropOptionByAspect,
-} from "../NewsComposerModal.helpers";
 
 function revokeComposerPreviewUrl(previewUrl) {
   if (typeof previewUrl === "string" && previewUrl.startsWith("blob:")) {

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useI18n } from "../../../contexts/I18nContext";
-import { buildNewsFeedItem, createNewsCardConfig } from "./news.config";
+import { buildNewsFeedItem, createNewsCardConfig } from "./newsFeedAdapter";
 import FeedItemCard from "../feedCard/FeedItemCard";
 
 export default function NewsCard({ news, ...props }) {

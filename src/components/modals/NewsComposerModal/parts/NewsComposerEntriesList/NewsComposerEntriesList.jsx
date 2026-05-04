@@ -1,4 +1,4 @@
-import { NEWS_COMPOSER_LIMITS } from "../../feature-data";
+import { NEWS_COMPOSER_LIMITS } from "../../newsComposerConfig";
 import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./NewsComposerEntriesList.module.css";
 import NewsComposerEntryEditor from "../NewsComposerEntryEditor/NewsComposerEntryEditor";
