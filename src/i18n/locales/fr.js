@@ -9,7 +9,7 @@ const fr = {
     items: {
       home: "Accueil",
       explore: "Explorer",
-      foros: "Forums",
+      forums: "Forums",
       following: "Abonnements",
       history: "Historique",
       notifications: "Notifications",

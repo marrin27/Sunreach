@@ -1,6 +1,6 @@
 import exploreSharedStyles from "../shared/ExploreShared.module.css";
 import styles from "./SearchResults.module.css";
-import { searchResultTabs } from "./feature-data/searchResults.selectors";
+import { SEARCH_RESULT_TABS } from "./feature-data/searchResults.selectors";
 import { NewsDetailPanel } from "../../../components/feeds";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
@@ -9,9 +9,9 @@ import ExploreSearchBar from "../../../components/uiUtils/ExploreSearchBar";
 import { SidebarActionsProvider } from "../../../contexts/SidebarActionsContext";
 import { useI18n } from "../../../contexts/I18nContext";
 import { NewsProfileProvider } from "../../../contexts/NewsProfileContext";
-import SearchResultsHeader from "./SearchResultsHeader/SearchResultsHeader";
-import PeopleResultsList from "./PeopleResultsList/PeopleResultsList";
-import NewsResultsList from "./NewsResultsList/NewsResultsList";
+import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
+import PeopleResultsList from "./parts/PeopleResultsList/PeopleResultsList";
+import NewsResultsList from "./parts/NewsResultsList/NewsResultsList";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
 import useSearchResultsController from "./logic/useSearchResultsController";
 
@@ -103,7 +103,7 @@ export default function SearchResultsView() {
             <div className={styles.resultsBody}>
               <SearchResultsHeader
                 submittedQuery={submittedQuery}
-                tabs={searchResultTabs}
+                tabs={SEARCH_RESULT_TABS}
                 activeTab={activeTab}
                 onTabChange={onTabChange}
               />

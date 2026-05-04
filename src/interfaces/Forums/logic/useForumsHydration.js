@@ -9,7 +9,7 @@ export default function useForumsHydration({
   hydratedRouteRef,
   resolvedInitialActiveTab,
   resolvedInitialActiveForumId,
-  normalizeForosTab,
+  normalizeForumsOverviewTab,
   hydratedTabRef,
   setActiveTab,
   setActiveForumId,
@@ -35,7 +35,7 @@ export default function useForumsHydration({
   ]);
 
   useEffect(() => {
-    const nextTab = normalizeForosTab(resolvedInitialActiveTab);
+    const nextTab = normalizeForumsOverviewTab(resolvedInitialActiveTab);
     onHydrationDebug?.("hydrateTab:effect", {
       routeIdentity,
       initialActiveTab: resolvedInitialActiveTab,
@@ -61,7 +61,7 @@ export default function useForumsHydration({
     });
   }, [
     hydratedTabRef,
-    normalizeForosTab,
+    normalizeForumsOverviewTab,
     onHydrationDebug,
     resolvedInitialActiveForumId,
     resolvedInitialActiveTab,

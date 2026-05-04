@@ -1,7 +1,7 @@
 /**
  * @file Ruta de aplicación para ForumsPage.
  */
-import ForosPage from "@/interfaces/Forums";
+import ForumsPage from "@/interfaces/Forums";
 import DynamicScopedPageRoute from "@/application/state/createDynamicScopedPageRoute";
 import usePageMemory from "@/application/state/usePageMemory";
 import { getForoByRouteOrId } from "@/features/forums/repositories/forum";
@@ -9,9 +9,9 @@ import { readNavigationContext, resolveSafeReturnPath } from "@/shared/navigatio
 import { normalizeForumDetailTab, normalizeForumsTab } from "@/shared/navigation/forumsTabs";
 import { FORUMS_PATH } from "@/shared/routing/routePaths";
 
-function logForosRouteDebug(step, payload) {
+function logForumsRouteDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
-  console.log("[viewport-debug][foros-route] " + step, payload);
+  console.log("[viewport-debug][forums-route] " + step, payload);
 }
 
 function resolveForumsRouteContract(pathname = FORUMS_PATH, search = "") {
@@ -38,7 +38,7 @@ export function ForumsPageRouteView({ pathname, search = "", tab, forumId, forum
     : `forums:overview:${resolvedTab ?? "inicio"}:${resolvedTopic ?? "para-ti"}`;
   const routeContract = resolveForumsRouteContract(pathname, search);
 
-  logForosRouteDebug("render", { tab, forumId, forumTab, resolvedTab, resolvedForumId, resolvedForumTab, resolvedTopic, routeKey });
+  logForumsRouteDebug("render", { tab, forumId, forumTab, resolvedTab, resolvedForumId, resolvedForumTab, resolvedTopic, routeKey });
 
   return (
     <DynamicScopedPageRoute
@@ -52,7 +52,7 @@ export function ForumsPageRouteView({ pathname, search = "", tab, forumId, forum
         initialActiveTopicFilter: resolvedTopic,
       }}
       render={() => (
-        <ForosPage
+        <ForumsPage
           onNavigatePath={onNavigatePath}
           currentPathForReturn={routeContract.currentPathForReturn}
           detailReturnPath={routeContract.detailReturnPath}

@@ -1,4 +1,4 @@
-import http, { isMockApiMode } from "./http";
+import http, { isMockApiMode } from "./home.http";
 import { buildMockNews } from "../../../repositories/news/selectors";
 import { CURRENT_USER } from "./home.data";
 

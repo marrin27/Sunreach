@@ -10,9 +10,9 @@ import NotificationsTabs from "./parts/NotificationsTabs/NotificationsTabs";
 import NotificationsList from "./parts/NotificationsList/NotificationsList";
 import NotificationsAside from "./parts/NotificationsAside/NotificationsAside";
 import { useNotificationsController } from "./logic";
-import { NOTIFICATION_TABS } from "./feature-data/notificationTabs";
+import { NOTIFICATION_TABS } from "./feature-data/notifications.tabs";
 
-export default function NotificacionesPage() {
+export default function NotificationsPage() {
   const { t } = useI18n();
   const controller = useNotificationsController();
   const {

@@ -7,7 +7,7 @@ import {
 describe("feedNavigationContract cross-view regression", () => {
   const baseSnapshot = {
     home: { scrollTop: 180 },
-    foros: { activeTab: "all", scrollTop: 120 },
+    forums: { activeTab: "all", scrollTop: 120 },
     lists: { activeListId: "lista-1", scrollTop: 340 },
     "profile:@tu_redaccion": { activeTab: "news", scrollTop: 260 },
   };
@@ -30,7 +30,7 @@ describe("feedNavigationContract cross-view regression", () => {
 
   it.each([
     ["Home", "Inicio", null, "home", "/news/news-1"],
-    ["Foros", "Foros", null, "foros", "/news/news-1"],
+    ["Foros", "Foros", null, "forums", "/news/news-1"],
     ["Listas", "Listas", null, "lists", "/news/news-1"],
     ["Perfil", "Perfil", "@tu_redaccion", "profile:@tu_redaccion", "/news/news-1"],
   ])(
@@ -183,7 +183,7 @@ describe("feedNavigationContract cross-view regression", () => {
 
   it.each([
     ["home", "/home"],
-    ["foros", "/forums/tabs/home"],
+    ["forums", "/forums/tabs/home"],
     ["lists", "/lists/lista-1"],
     ["profile:@tu_redaccion", "/@tu_redaccion/tabs/news"],
   ])("%s: cierre de media/detail retorna al origen correcto", (originViewKey, expectedPath) => {

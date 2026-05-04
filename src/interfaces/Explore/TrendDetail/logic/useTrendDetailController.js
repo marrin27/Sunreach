@@ -33,7 +33,7 @@ import { translateStatic } from "../../../../i18n/translateStatic";
 import { ROUTE_PATHS } from "../../../../shared/routing/routePaths";
 import { createTrendDetailFeedBehaviorContract } from "./trendDetailFeedAdapter";
 
-export const conversationTabs = [
+export const TREND_DETAIL_CONVERSATION_TABS = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },
   { id: "recent", label: translateStatic("tabs.recent", {}, "Recientes") },
 ];

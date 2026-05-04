@@ -2,7 +2,7 @@ import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "../../../../features
 import { translateStatic } from "../../../../i18n/translateStatic";
 import { toNewsTimestamp } from "../../../../repositories/utils/dateContract";
 
-export const searchResultTabs = [
+export const SEARCH_RESULT_TABS = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },
   { id: "recent", label: translateStatic("tabs.recent", {}, "Recientes") },
   { id: "people", label: translateStatic("tabs.people", {}, "Personas") },
@@ -49,7 +49,7 @@ export function selectSearchTabResultSet({
 }
 
 export function getSearchTabCounters(dataset) {
-  return searchResultTabs.reduce((counters, tab) => {
+  return SEARCH_RESULT_TABS.reduce((counters, tab) => {
     const tabDataset = dataset[tab.id] ?? { people: [], news: [] };
 
     counters[tab.id] = {

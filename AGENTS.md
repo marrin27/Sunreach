@@ -484,7 +484,7 @@ src/interfaces/{NombreVista}/
 - Fase 3: Simplificar wrappers `app/pages/*Route.jsx` (eliminar ceremoniales)
 - Fase 4: Linting anti-regresiÃ³n (detectar desviaciones del patrÃ³n)
 
-**Referencia:** Ver `docs/ARCHITECTURE_CONTRACT.md` para detalles completos.
+**Referencia:** Ver `docs/architecture.md` para detalles completos.
 
 ---
 

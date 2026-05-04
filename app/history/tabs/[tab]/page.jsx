@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { HistoryPageRouteStandalone } from "@/application/pages/HistoryPageRoute";
 import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
 import { HISTORY_PATH } from "@/shared/routing/routePaths";
-import { buildHistorialTabPath } from "@/shared/routing/viewRouteHelpers";
+import { buildHistoryTabPath } from "@/shared/routing/viewRouteHelpers";
 
 function HistoryTabRoutePageContent({ params }) {
   const router = useRouter();
@@ -13,7 +13,7 @@ function HistoryTabRoutePageContent({ params }) {
   const routeParams = use(params);
   const tab = routeParams?.tab;
   const searchText = searchParams.toString();
-  const basePath = tab ? buildHistorialTabPath(tab) : HISTORY_PATH;
+  const basePath = tab ? buildHistoryTabPath(tab) : HISTORY_PATH;
   const pathnameWithSearch = searchText ? `${basePath}?${searchText}` : basePath;
 
   return (

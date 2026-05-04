@@ -6,7 +6,7 @@ import {
 } from "react";
 
 import styles from "./AddNewsToList.module.css";
-import { addNewsSearchDataset, addNewsTabs, addNewsToListLimits, buildUserDefaultDataset } from "./feature-data";
+import { ADD_NEWS_SEARCH_DATASET, ADD_NEWS_TO_LIST_LIMITS, ADD_NEWS_TO_LIST_TABS, buildUserDefaultDataset } from "./feature-data";
 import { SEARCH_INPUT_LIMITS } from "../../../components/uiUtils/searchLimits";
 import { TabsNav } from "../../../components/menus/TabsNav";
 import IconButton from "../../../components/uiUtils/IconButton";
@@ -39,18 +39,18 @@ export default function AddNewsToListView({
   const defaultDataset = useMemo(() => buildUserDefaultDataset(), []);
   const localizedTabs = useMemo(
     () =>
-      addNewsTabs.map((tab) => ({
+      ADD_NEWS_TO_LIST_TABS.map((tab) => ({
         ...tab,
         label: t(tab.labelKey, {}, tab.fallbackLabel ?? tab.id),
       })),
     [t]
   );
   const isSearchMode = submittedQuery.trim().length > 0;
-  const datasetByMode = isSearchMode ? addNewsSearchDataset : defaultDataset;
+  const datasetByMode = isSearchMode ? ADD_NEWS_SEARCH_DATASET : defaultDataset;
 
   const activeResultSet = useMemo(() => {
     const dataset = datasetByMode[activeTab] ?? datasetByMode.top;
-    const limitedNews = (dataset.news ?? []).slice(0, addNewsToListLimits.searchResultsMaxNews);
+    const limitedNews = (dataset.news ?? []).slice(0, ADD_NEWS_TO_LIST_LIMITS.searchResultsMaxNews);
     return { ...dataset, news: limitedNews };
   }, [activeTab, datasetByMode]);
 

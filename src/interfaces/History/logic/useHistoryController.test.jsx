@@ -4,8 +4,8 @@ import { AppShellProvider } from "../../../contexts/AppShellContext";
 import { FeedInteractionProvider, useFeedInteraction } from "../../../contexts/FeedInteractionContext";
 import { ViewStateScopeProvider } from "../../../contexts/ViewStateScopeContext";
 import { HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
-import { buildHistorialTabPath } from "../../../shared/routing/viewRouteHelpers";
-import useHistorialController from "./useHistoryController";
+import { buildHistoryTabPath } from "../../../shared/routing/viewRouteHelpers";
+import useHistoryController from "./useHistoryController";
 
 function InteractionBridge({ onReady }) {
   const interaction = useFeedInteraction();
@@ -44,12 +44,12 @@ function buildWrapper({
   };
 }
 
-describe("useHistorialController", () => {
+describe("useHistoryController", () => {
   it("abre feeds de historial mediante openFeedDetail global", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const onNavigatePath = jest.fn();
     const wrapper = buildWrapper({ openFeedDetail });
-    const { result } = renderHook(() => useHistorialController({ onNavigatePath }), { wrapper });
+    const { result } = renderHook(() => useHistoryController({ onNavigatePath }), { wrapper });
 
     act(() => {
       result.current.handleSelectNews(HISTORY_NEWS[0]);
@@ -67,7 +67,7 @@ describe("useHistorialController", () => {
   it("usa detalle local solo como fallback si no hay openFeedDetail global", () => {
     const onNavigatePath = jest.fn();
     const wrapper = buildWrapper();
-    const { result } = renderHook(() => useHistorialController({ onNavigatePath }), { wrapper });
+    const { result } = renderHook(() => useHistoryController({ onNavigatePath }), { wrapper });
 
     act(() => {
       result.current.handleSelectNews(HISTORY_NEWS[0]);
@@ -80,7 +80,7 @@ describe("useHistorialController", () => {
   it("cierra detalle local y vuelve a la URL de listado de historial", () => {
     const onNavigatePath = jest.fn();
     const wrapper = buildWrapper({ openFeedDetail: jest.fn() });
-    const { result } = renderHook(() => useHistorialController({ onNavigatePath }), { wrapper });
+    const { result } = renderHook(() => useHistoryController({ onNavigatePath }), { wrapper });
 
     act(() => {
       result.current.handleSelectNews(HISTORY_NEWS[0]);
@@ -91,7 +91,7 @@ describe("useHistorialController", () => {
     });
 
     expect(result.current.selectedNews).toBeNull();
-    expect(onNavigatePath).toHaveBeenLastCalledWith(buildHistorialTabPath("news"));
+    expect(onNavigatePath).toHaveBeenLastCalledWith(buildHistoryTabPath("news"));
   });
 
   it("hidrata detalle local desde initialSelectedNewsId valido sin depender de openFeedDetail global", () => {
@@ -102,7 +102,7 @@ describe("useHistorialController", () => {
         initialSelectedNewsId: "historial-news-1",
       },
     });
-    const { result: validResult } = renderHook(() => useHistorialController(), { wrapper: validWrapper });
+    const { result: validResult } = renderHook(() => useHistoryController(), { wrapper: validWrapper });
     expect(validResult.current.selectedNews?.id).toBe("historial-news-1");
   });
 
@@ -115,7 +115,7 @@ describe("useHistorialController", () => {
         interactionApi = api;
       },
     });
-    const { result } = renderHook(() => useHistorialController({ onNavigatePath: jest.fn() }), { wrapper });
+    const { result } = renderHook(() => useHistoryController({ onNavigatePath: jest.fn() }), { wrapper });
 
     act(() => {
       interactionApi.openNewsDetail(HISTORY_NEWS[0], {

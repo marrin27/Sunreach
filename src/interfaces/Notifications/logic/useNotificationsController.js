@@ -11,7 +11,7 @@ import useSeenNotifications from "../hooks/useSeenNotifications";
 import useNotificationsDerivedData from "./useNotificationsDerivedData";
 import useNotificationsDetailActions from "./useNotificationsDetailActions";
 import useNotificationsNavigation from "./useNotificationsNavigation";
-import { buildNotificacionesTabPath } from "../../../shared/routing/viewRouteHelpers";
+import { buildNotificationsTabPath } from "../../../shared/routing/viewRouteHelpers";
 import { normalizeNotificationsTab } from "./notificationsViewModel";
 
 function logNotificationsControllerDebug() {}
@@ -61,7 +61,7 @@ export default function useNotificationsController() {
     };
   }, [routeFeedSelection]);
   const handleTabRouteChange = (tabId) => {
-    const targetPath = buildNotificacionesTabPath(tabId);
+    const targetPath = buildNotificationsTabPath(tabId);
     logNotificationsControllerDebug("tab-route-change", { tabId, targetPath });
     navigate(targetPath);
   };

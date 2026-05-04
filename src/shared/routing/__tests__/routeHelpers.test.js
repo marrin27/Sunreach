@@ -13,7 +13,7 @@ import {
 import {
   buildForumPath,
   buildForumsSearchPath,
-  buildHistorialNewsDetailPath,
+  buildHistoryNewsDetailPath,
   buildListPath,
   buildSearchResultsPath,
   buildSettingsPath,
@@ -115,12 +115,12 @@ describe("FeedRouteService and viewRouteHelpers", () => {
     expect(buildSettingsPath()).toBe("/settings");
   });
 
-  it("buildHistorialNewsDetailPath syncs local history detail through query params", () => {
-    expect(buildHistorialNewsDetailPath("historial-news-1")).toBe(
+  it("buildHistoryNewsDetailPath syncs local history detail through query params", () => {
+    expect(buildHistoryNewsDetailPath("historial-news-1")).toBe(
       "/history/tabs/news?newsId=historial-news-1"
     );
     expect(
-      buildHistorialNewsDetailPath("historial-news-2", {
+      buildHistoryNewsDetailPath("historial-news-2", {
         tabId: "news",
         conversation: "discursion",
       })

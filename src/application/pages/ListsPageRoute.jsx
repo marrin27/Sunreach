@@ -1,14 +1,14 @@
 /**
  * @file Ruta de aplicación para ListsPage.
  */
-import ListasPage from "@/interfaces/Lists";
+import ListsPage from "@/interfaces/Lists";
 import ScopedPageRoute from "@/application/state/createScopedPageRoute";
 import { LISTS_PATH } from "@/shared/routing/routePaths";
 
 export function ListsPageRouteView({ pathname, listId, onNavigatePath } = {}) {
   return (
     <ScopedPageRoute
-      component={ListasPage}
+      component={ListsPage}
       pageKey="lists"
       providerKey={() => pathname}
       scope={{

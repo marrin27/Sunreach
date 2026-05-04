@@ -76,14 +76,14 @@ jest.mock("../../../../components/feeds", () => ({
   },
 }));
 
-jest.mock("../PeopleResultsList/PeopleResultsList", () => ({
+jest.mock("../parts/PeopleResultsList/PeopleResultsList", () => ({
   __esModule: true,
   default: function MockPeopleResultsList({ people }) {
     return <div data-testid="people-results-count">{people.length}</div>;
   },
 }));
 
-jest.mock("../SearchResultsHeader/SearchResultsHeader", () => ({
+jest.mock("../parts/SearchResultsHeader/SearchResultsHeader", () => ({
   __esModule: true,
   default: function MockSearchResultsHeader({ submittedQuery, activeTab }) {
     return (
@@ -95,7 +95,7 @@ jest.mock("../SearchResultsHeader/SearchResultsHeader", () => ({
   },
 }));
 
-jest.mock("../NewsResultsList/NewsResultsList", () => ({
+jest.mock("../parts/NewsResultsList/NewsResultsList", () => ({
   __esModule: true,
   default: function MockNewsResultsList({ news, feedBehaviorContract }) {
     const firstNews = news[0];

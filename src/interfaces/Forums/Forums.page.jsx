@@ -12,7 +12,7 @@ import ForumEditorModal from "./parts/ForumEditorModal/ForumEditorModal";
 import { useForumsController } from "./logic";
 import { useI18n } from "../../contexts/I18nContext";
 
-export default function ForosPage(props) {
+export default function ForumsPage(props) {
   const { t } = useI18n();
   const controller = useForumsController(props);
   const { refs, topExploreTrends, featuredSources, forosMainTabs, forosTopicFilters, navigation, filters, detailSelection, editorState } = controller;
@@ -50,7 +50,7 @@ export default function ForosPage(props) {
       <TrendPanel title={t("forums.trendsTitle", {}, "Tendencias")} items={topExploreTrends} />
       <FeaturedSourcesPanel
         title={t("forums.featuredSourcesTitle", {}, "Fuentes destacadas")}
-        titleId="foros-featured-sources-title"
+        titleId="forums-featured-sources-title"
         items={featuredSources}
         headerActionLabel={t("common.viewAllRecommendations", {}, "Ver todas las recomendaciones")}
         onItemClick={(item) => navigation.handleOpenProfile(item)}

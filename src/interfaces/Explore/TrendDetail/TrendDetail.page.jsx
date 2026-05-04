@@ -8,7 +8,7 @@ import { SidebarActionsProvider } from "../../../contexts/SidebarActionsContext"
 import { NewsProfileProvider } from "../../../contexts/NewsProfileContext";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
 import { useI18n } from "../../../contexts/I18nContext";
-import useTrendDetailController, { conversationTabs } from "./logic/useTrendDetailController";
+import useTrendDetailController, { TREND_DETAIL_CONVERSATION_TABS } from "./logic/useTrendDetailController";
 
 /**
  * Interfaz dedicada a mostrar el detalle de una tendencia concreta imitando el
@@ -109,7 +109,7 @@ export default function TrendDetailPage({
                             <TabsNav
                               ariaLabel="Filtro de publicaciones de la tendencia"
                               className={styles.newsTabs}
-                              tabs={conversationTabs}
+                              tabs={TREND_DETAIL_CONVERSATION_TABS}
                               activeTab={activeConversationTab}
                               onTabChange={(tabId) => handleChangeConversationTab(tabId)}
                             />

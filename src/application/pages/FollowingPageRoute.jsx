@@ -1,13 +1,13 @@
 /**
  * @file Ruta de aplicación para FollowingPage.
  */
-import SiguiendoPage from "@/interfaces/Following";
+import FollowingPage from "@/interfaces/Following";
 import ScopedPageRoute from "@/application/state/createScopedPageRoute";
 
 export function FollowingPageRouteView() {
   return (
     <ScopedPageRoute
-      component={SiguiendoPage}
+      component={FollowingPage}
       pageKey="following"
       scope={{ routeKey: "following" }}
     />

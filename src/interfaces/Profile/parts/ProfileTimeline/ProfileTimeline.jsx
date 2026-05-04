@@ -150,7 +150,7 @@ export default function ProfileTimeline({
     );
   }
 
-  if (selectedOpinion && activeTab === "opiniones") {
+  if (selectedOpinion && activeTab === "opinions") {
     return (
       <OpinionDetailPanel
         opinion={selectedOpinion}

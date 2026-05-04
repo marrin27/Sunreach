@@ -1,6 +1,6 @@
 import { translateStatic } from "../../../i18n/translateStatic";
 
-export const highlights = [
+export const LOGIN_HIGHLIGHTS = [
   {
     icon: "fa-bolt",
     title: translateStatic("login.highlights.immediacy.title", {}, "Actualidad inmediata"),

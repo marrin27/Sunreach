@@ -6,7 +6,7 @@ import { useI18n } from "../../../contexts/I18nContext";
 
 export default function useForumsForumActions({
   currentUserHandle,
-  rememberForosState,
+  rememberForumsState,
   setActiveForumId,
   setActiveTab,
   setForumContentVersion,
@@ -35,9 +35,9 @@ export default function useForumsForumActions({
       setActiveForumId(resolvedForum.id);
       setSelectedOpinionId(null);
       setSelectedNewsId(null);
-      rememberForosState({ activeForumId: resolvedForum.id, selectedNewsId: null, selectedOpinionId: null }, { markRemembered: true });
+      rememberForumsState({ activeForumId: resolvedForum.id, selectedNewsId: null, selectedOpinionId: null }, { markRemembered: true });
     },
-    [onForumRouteChange, rememberForosState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]
+    [onForumRouteChange, rememberForumsState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]
   );
 
   const handleToggleForumMembership = useCallback(
@@ -94,8 +94,8 @@ export default function useForumsForumActions({
     setActiveForumId(null);
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
-    rememberForosState({ activeForumId: null, selectedNewsId: null, selectedOpinionId: null }, { markRemembered: true });
-  }, [onForumRouteChange, rememberForosState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]);
+    rememberForumsState({ activeForumId: null, selectedNewsId: null, selectedOpinionId: null }, { markRemembered: true });
+  }, [onForumRouteChange, rememberForumsState, setActiveForumId, setSelectedNewsId, setSelectedOpinionId]);
 
   const handleSelectTab = useCallback(
     (tabId, activeTab) => {
@@ -107,11 +107,11 @@ export default function useForumsForumActions({
       setActiveTab(tabId);
       setSubmittedSearchQuery("");
       setSearchValue("");
-      rememberForosState({ activeTab: tabId }, { markRemembered: true });
+      rememberForumsState({ activeTab: tabId }, { markRemembered: true });
       onTabRouteChange?.(tabId);
 
     },
-    [onTabRouteChange, rememberForosState, setActiveTab, setSearchValue, setSubmittedSearchQuery]
+    [onTabRouteChange, rememberForumsState, setActiveTab, setSearchValue, setSubmittedSearchQuery]
   );
 
   const handleSearchSubmit = useCallback(

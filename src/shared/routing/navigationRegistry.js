@@ -21,8 +21,8 @@ export const NAVIGATION_REGISTRY = [
     matchers: [buildPathMatcher(ROUTE_PATHS.explore)],
   },
   {
-    id: "foros",
-    label: translateStatic("nav.items.foros", {}, "Foros"),
+    id: "forums",
+    label: translateStatic("nav.items.forums", {}, "Foros"),
     icon: "fa-solid fa-comments",
     sidebar: true,
     path: ROUTE_PATHS.forums,
@@ -86,6 +86,7 @@ const NAVIGATION_KEY_TO_ID = Object.fromEntries(
     [String(entry.label).toLowerCase(), entry.id],
   ])
 );
+NAVIGATION_KEY_TO_ID.foros = "forums";
 
 function normalizePath(path = "") {
   return String(path).split("?")[0];

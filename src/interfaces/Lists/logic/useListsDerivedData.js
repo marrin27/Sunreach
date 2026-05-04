@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import { LISTS_FEATURED_SOURCES } from "../../../features/lists/repositories/listRepository";
-import { buildListsIndex } from "../feature-data/listPreviewModel";
+import { buildListsIndex } from "../feature-data/lists.previewModel";
 
 export default function useListsDerivedData({ lists, activeListId, selectedNewsId, listSearchValue }) {
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);

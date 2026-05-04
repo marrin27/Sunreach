@@ -1,7 +1,7 @@
 /**
  * @file Ruta de aplicación para HistoryPage.
  */
-import HistorialPage from "@/interfaces/History";
+import HistoryPage from "@/interfaces/History";
 import ScopedPageRoute from "@/application/state/createScopedPageRoute";
 import { HISTORY_PATH } from "@/shared/routing/routePaths";
 
@@ -21,7 +21,7 @@ export function HistoryPageRouteView({ pathname, tab, onNavigatePath } = {}) {
 
   return (
     <ScopedPageRoute
-      component={HistorialPage}
+      component={HistoryPage}
       pageKey="history"
       providerKey={() => pathname}
       scope={{

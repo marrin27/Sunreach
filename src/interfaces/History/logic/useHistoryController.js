@@ -10,7 +10,7 @@ import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
 import { useAppShell } from "../../../contexts/AppShellContext";
 import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
 import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
-import { buildHistorialTabPath } from "../../../shared/routing/viewRouteHelpers";
+import { buildHistoryTabPath } from "../../../shared/routing/viewRouteHelpers";
 import { createHistorySnapshot, persistHistorySnapshot } from "./historySnapshot";
 import { createHistoryFeedBehaviorContract } from "./HistoryFeedAdapter";
 
@@ -29,7 +29,7 @@ const normalizeHistoryTab = (tabId) => {
   return HISTORY_TAB_IDS.NEWS;
 };
 
-export default function useHistorialController({ onNavigatePath } = {}) {
+export default function useHistoryController({ onNavigatePath } = {}) {
   const {
     onNavigateSection,
     onLogout,
@@ -171,7 +171,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     setActiveTab(nextTabId);
     setSelectedNewsId(null);
     setSelectedCommentId(null);
-    onNavigatePath?.(buildHistorialTabPath(nextTabId));
+    onNavigatePath?.(buildHistoryTabPath(nextTabId));
 
     const node = scrollContainerRef.current;
     if (node) {
@@ -323,7 +323,7 @@ export default function useHistorialController({ onNavigatePath } = {}) {
     setSelectedCommentId(null);
     closeFeedDetail?.();
     setDetailConversationMode("comentarios");
-    onNavigatePath?.(buildHistorialTabPath(HISTORY_TAB_IDS.NEWS));
+    onNavigatePath?.(buildHistoryTabPath(HISTORY_TAB_IDS.NEWS));
   };
 
   return {

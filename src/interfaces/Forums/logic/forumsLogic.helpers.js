@@ -5,7 +5,7 @@ import {
 } from "../../../shared/navigation/forumsTabs";
 import { resolveNewsedAt } from "../../../repositories/utils/dateContract";
 
-export const normalizeForosTab = (tabId) => normalizeForumsTab(tabId);
+export const normalizeForumsOverviewTab = (tabId) => normalizeForumsTab(tabId);
 
 export const decorateComment = (comment, nowRef) => ({
   ...comment,

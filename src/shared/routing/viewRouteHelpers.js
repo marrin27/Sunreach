@@ -31,16 +31,16 @@ export function buildProfileTabPath(handle, tabId) {
   return tabId ? ROUTE_PATHS.profileTab(`@${clean}`, tabId) : ROUTE_PATHS.profile(`@${clean}`);
 }
 
-export function buildNotificacionesTabPath(tabId) {
+export function buildNotificationsTabPath(tabId) {
   return tabId ? ROUTE_PATHS.notificationsTab(tabId) : ROUTE_PATHS.notifications;
 }
 
-export function buildHistorialTabPath(tabId) {
+export function buildHistoryTabPath(tabId) {
   return tabId ? ROUTE_PATHS.historyTab(tabId) : ROUTE_PATHS.history;
 }
 
-export function buildHistorialNewsDetailPath(newsId, options = {}) {
-  const basePath = buildHistorialTabPath(options.tabId ?? "news");
+export function buildHistoryNewsDetailPath(newsId, options = {}) {
+  const basePath = buildHistoryTabPath(options.tabId ?? "news");
   const queryString = buildRouteQueryString(
     {
       newsId: newsId ?? null,
@@ -86,7 +86,7 @@ export function buildTrendPath(trendId) {
   return trendId ? ROUTE_PATHS.trend(trendId) : ROUTE_PATHS.explore;
 }
 
-export function buildForosTabPath(tabId, options = {}) {
+export function buildForumsTabPath(tabId, options = {}) {
   const normalizedTab = tabId ? normalizeForumsTab(tabId) : null;
   const basePath = normalizedTab ? ROUTE_PATHS.forumsTab(normalizedTab) : ROUTE_PATHS.forums;
   if (normalizedTab !== "suggested") {

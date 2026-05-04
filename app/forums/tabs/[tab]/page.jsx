@@ -4,7 +4,7 @@ import { use } from "react";
 import { ForumsPageRouteStandalone } from "@/application/pages/ForumsPageRoute";
 import RoutePageShell from "@/application/appRouter/shell/RoutePageShell";
 import { FORUMS_PATH } from "@/shared/routing/routePaths";
-import { buildForosTabPath } from "@/shared/routing/viewRouteHelpers";
+import { buildForumsTabPath } from "@/shared/routing/viewRouteHelpers";
 
 export default function ForumsTabRoutePage({ params }) {
   const routeParams = use(params);
@@ -14,7 +14,7 @@ export default function ForumsTabRoutePage({ params }) {
     <RoutePageShell>
       {({ searchWithPrefix, push }) => (
         <ForumsPageRouteStandalone
-          pathname={tab ? buildForosTabPath(tab) : FORUMS_PATH}
+          pathname={tab ? buildForumsTabPath(tab) : FORUMS_PATH}
           search={searchWithPrefix}
           tab={tab}
           onNavigatePath={push}

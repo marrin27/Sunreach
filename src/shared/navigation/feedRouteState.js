@@ -1,9 +1,9 @@
 import {
   buildExploreTabPath,
-  buildForosTabPath,
-  buildHistorialTabPath,
+  buildForumsTabPath,
+  buildHistoryTabPath,
   buildListPath,
-  buildNotificacionesTabPath,
+  buildNotificationsTabPath,
   buildProfileTabPath,
   buildSearchResultsPath,
   buildTrendPath,
@@ -28,7 +28,8 @@ export function normalizeRoutePath(value, fallback = HOME_PATH) {
 
 export function normalizeOriginViewKey(value) {
   if (typeof value !== "string") return "";
-  return value.trim();
+  const normalized = value.trim();
+  return normalized === "foros" ? "forums" : normalized;
 }
 
 export function normalizeProfileHandle(value) {
@@ -42,7 +43,7 @@ export function resolveOriginViewKey(activeSection, activeProfileHandle, activeT
     case "Inicio":
       return "home";
     case "Foros":
-      return "foros";
+      return "forums";
     case "Listas":
       return "lists";
     case "Historial":
@@ -67,17 +68,17 @@ export function buildPathFromOrigin(originViewKey, originSnapshot = {}) {
   if (!originViewKey) return null;
 
   if (originViewKey === "home") return HOME_PATH;
-  if (originViewKey === "foros") {
-    return buildForosTabPath(snapshot.activeTab, { topicId: snapshot.topicId ?? null });
+  if (originViewKey === "forums") {
+    return buildForumsTabPath(snapshot.activeTab, { topicId: snapshot.topicId ?? null });
   }
   if (originViewKey === "lists") {
     return buildListPath(snapshot.activeListId ?? null);
   }
   if (originViewKey === "history") {
-    return buildHistorialTabPath(snapshot.activeTab ?? "news");
+    return buildHistoryTabPath(snapshot.activeTab ?? "news");
   }
   if (originViewKey === "notifications") {
-    return buildNotificacionesTabPath(snapshot.activeTab ?? "all");
+    return buildNotificationsTabPath(snapshot.activeTab ?? "all");
   }
   if (originViewKey === "following") return FOLLOWING_PATH;
   if (originViewKey === "explore") {

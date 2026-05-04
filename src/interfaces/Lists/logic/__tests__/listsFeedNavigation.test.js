@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-describe("Listas feed navigation ownership", () => {
+describe("Lists feed navigation ownership", () => {
   const logicPath = path.resolve(__dirname, "../useListsController.js");
 
   it("does not include direct feed fallback routing in local close handlers", () => {

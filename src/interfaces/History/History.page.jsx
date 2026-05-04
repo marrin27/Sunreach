@@ -11,12 +11,12 @@ import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../contexts/NewsProfileContext";
 import { useI18n } from "../../contexts/I18nContext";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
-import useHistorialController from "./logic/useHistoryController";
-import { HISTORY_TABS } from "./feature-data/historyTabs";
+import useHistoryController from "./logic/useHistoryController";
+import { HISTORY_TABS } from "./feature-data/history.tabs";
 import HistoryTabs from "./parts/HistoryTabs/HistoryTabs";
 import HistoryPeoplePanel from "./parts/HistoryPeoplePanel/HistoryPeoplePanel";
 
-export default function HistorialPage({ onNavigatePath } = {}) {
+export default function HistoryPage({ onNavigatePath } = {}) {
   const { t } = useI18n();
   const {
     activeTab,
@@ -38,7 +38,7 @@ export default function HistorialPage({ onNavigatePath } = {}) {
     selectedNews,
     selectedCommentId,
     topExploreTrends,
-  } = useHistorialController({ onNavigatePath });
+  } = useHistoryController({ onNavigatePath });
 
   const hydratedHistoryTabs = useMemo(
     () => HISTORY_TABS.map((tab) => ({

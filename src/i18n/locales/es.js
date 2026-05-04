@@ -9,7 +9,7 @@ const es = {
     items: {
       home: "Inicio",
       explore: "Explorar",
-      foros: "Foros",
+      forums: "Foros",
       following: "Siguiendo",
       history: "Historial",
       notifications: "Notificaciones",

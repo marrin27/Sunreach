@@ -1,5 +1,5 @@
 import { LIST_LIMITS } from "../../../features/lists/model/listLimits";
-import { buildListMetaLabel } from "./listPermissions";
+import { buildListMetaLabel } from "./lists.permissions";
 
 export function buildListsIndex(lists = []) {
   return lists.reduce((map, list) => {

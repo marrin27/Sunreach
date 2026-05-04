@@ -2,7 +2,7 @@ import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
 import { buildMockNews } from "../../../../repositories/news/selectors";
 import { getProfileByHandle, hydrateProfileEntry } from "../../../../repositories/profile/selectors";
 import { toNewsTimestamp } from "../../../../repositories/utils/dateContract";
-import { addNewsToListLimits } from "./addNewsToList.limits";
+import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
 
 function normalizeUserTimelineNews() {
   const profile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
@@ -46,15 +46,15 @@ export function buildUserDefaultDataset() {
   const normalized = normalizeUserTimelineNews();
 
   return {
-    top: { news: sortByEngagement(normalized).slice(0, addNewsToListLimits.searchResultsMaxNews) },
-    recientes: { news: sortByRecency(normalized).slice(0, addNewsToListLimits.searchResultsMaxNews) },
+    top: { news: sortByEngagement(normalized).slice(0, ADD_NEWS_TO_LIST_LIMITS.searchResultsMaxNews) },
+    recientes: { news: sortByRecency(normalized).slice(0, ADD_NEWS_TO_LIST_LIMITS.searchResultsMaxNews) },
   };
 }
 
 const algorithmicBaseNews = buildMockNews().map(hydrateNewsEntry);
 const algorithmicRecentNews = sortByRecency(algorithmicBaseNews);
 
-export const addNewsSearchDataset = {
+export const ADD_NEWS_SEARCH_DATASET = {
   top: { news: sortByEngagement(algorithmicBaseNews) },
   recientes: { news: algorithmicRecentNews },
 };

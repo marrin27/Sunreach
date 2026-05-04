@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { FOROS_FEATURED_SOURCES, getForoById, getForoByRouteOrId } from "../../../features/forums/repositories/forum";
-import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../feature-data/forums.constants";
+import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../feature-data/forums.config";
 import { useAppShell } from "../../../contexts/AppShellContext";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useDetailSelection from "../../../hooks/useDetailSelection";
@@ -18,7 +18,7 @@ import { normalizeProfileHandle } from "../../../repositories/profile/normalizer
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import { useI18n } from "../../../contexts/I18nContext";
 import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
-import { normalizeForosTab, normalizeForumDetailTab } from "./forumsLogic.helpers";
+import { normalizeForumsOverviewTab, normalizeForumDetailTab } from "./forumsLogic.helpers";
 import useForumsDerivedData from "./useForumsDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForumsForumActions from "./useForumsForumActions";
@@ -26,15 +26,15 @@ import useForumsNewsActions from "./useForumsNewsActions";
 import useForumsHydration from "./useForumsHydration";
 import { getForumRoleLabel } from "./forumRoleLabels";
 import {
-  buildForosTabPath,
+  buildForumsTabPath,
   buildForumPath,
   buildForumsSearchPath,
 } from "../../../shared/routing/viewRouteHelpers";
 import { appendReturnToQuery } from "../../../shared/navigation/nextNavigationContract";
 
-function logForosDebug(step, payload) {
+function logForumsDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
-  console.log("[viewport-debug][foros] " + step, payload);
+  console.log("[viewport-debug][forums] " + step, payload);
 }
 
 export default function useForumsController({
@@ -76,7 +76,7 @@ export default function useForumsController({
   const resolvedInitialActiveTopicFilter = scopedInitials.initialActiveTopicFilter ?? "para-ti";
   const resolvedRememberState = scopedInitials.onRememberState;
 
-  const routeIdentity = viewStateScope?.routeKey ?? "foros";
+  const routeIdentity = viewStateScope?.routeKey ?? "forums";
   const hydratedTabRef = useRef(null);
 
   const scrollContainerRef = useRef(null);
@@ -97,7 +97,7 @@ export default function useForumsController({
     openDetail: openNewsDetail,
     closeDetail: closeNewsDetail,
   } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
-  const [activeTab, setActiveTab] = useState(normalizeForosTab(resolvedInitialActiveTab));
+  const [activeTab, setActiveTab] = useState(normalizeForumsOverviewTab(resolvedInitialActiveTab));
   const [activeForumId, setActiveForumId] = useState(resolvedInitialActiveForumId);
   const [searchValue, setSearchValue] = useState("");
   const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
@@ -116,13 +116,13 @@ export default function useForumsController({
     hydratedRouteRef,
     resolvedInitialActiveTab,
     resolvedInitialActiveForumId,
-    normalizeForosTab,
+    normalizeForumsOverviewTab,
     hydratedTabRef,
     setActiveTab,
     setActiveForumId,
     resolvedInitialActiveTopicFilter,
     setActiveTopicFilter,
-    onHydrationDebug: logForosDebug,
+    onHydrationDebug: logForumsDebug,
   });
 
 
@@ -146,7 +146,7 @@ export default function useForumsController({
     [t]
   );
 
-  const { rememberState: rememberForosStateHook, didRememberRef } = useScrollRestore({
+  const { rememberState: rememberForumsStateHook, didRememberRef } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop: resolvedInitialScrollTop,
     isDetailOpen: !!selectedNewsId || !!selectedOpinionId,
@@ -181,7 +181,7 @@ export default function useForumsController({
 
   useEffect(() => {
     if (activeForumId && !activeForum) {
-      logForosDebug("active-forum-missing-reset", {
+      logForumsDebug("active-forum-missing-reset", {
         activeForumId,
         routeIdentity,
       });
@@ -200,8 +200,8 @@ export default function useForumsController({
     };
   }, []);
 
-  const { remember: rememberForosState } = useRememberState({
-    rememberState: rememberForosStateHook,
+  const { remember: rememberForumsState } = useRememberState({
+    rememberState: rememberForumsStateHook,
     didRememberRef,
     onRememberState: resolvedRememberState,
     getBasePayload: () => ({
@@ -214,16 +214,16 @@ export default function useForumsController({
     }),
   });
 
-  usePersistOnUnmount({ didRememberRef, persist: rememberForosState });
+  usePersistOnUnmount({ didRememberRef, persist: rememberForumsState });
 
   const { handleNavigate, handleAddNews, handleLogout, handleAsideSearchSubmit } = useViewNavigationActions({
-    rememberState: rememberForosState,
+    rememberState: rememberForumsState,
     didRememberRef,
     onNavigateSection,
     onRequestAddNews,
     onLogout,
     onSubmitGlobalSearch,
-    originView: "foros",
+    originView: "forums",
     originSection: "Foros",
     getAddNewsPayload: () => ({ forumId: activeForumId }),
   });
@@ -235,7 +235,7 @@ export default function useForumsController({
       }
 
       const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
-      const snapshot = rememberForosState();
+      const snapshot = rememberForumsState();
       didRememberRef.current = true;
       onOpenProfile?.(
         {
@@ -245,12 +245,12 @@ export default function useForumsController({
         },
         {
           originSection: "Foros",
-          originView: "foros",
+          originView: "forums",
           stateSnapshot: snapshot,
         }
       );
     },
-    [didRememberRef, onOpenProfile, rememberForosState]
+    [didRememberRef, onOpenProfile, rememberForumsState]
   );
 
   const {
@@ -262,7 +262,7 @@ export default function useForumsController({
   } = useForumEditorController({
     currentUserHandle,
     forumBannerFileInputRef,
-    rememberForosState,
+    rememberForumsState,
     setActiveForumId,
     setActiveTab,
     setSelectedOpinionId,
@@ -276,7 +276,7 @@ export default function useForumsController({
     const targetPath = targetForum
       ? appendReturnToQuery(buildForumPath(targetForum.routeId ?? targetForum.id), currentPathForReturn)
       : detailReturnPath;
-    logForosDebug("handleForumRouteChange:navigate", {
+    logForumsDebug("handleForumRouteChange:navigate", {
       forumId,
       targetPath,
       routeForumId: targetForum?.routeId ?? null,
@@ -287,10 +287,10 @@ export default function useForumsController({
 
   const handleTabRouteChange = useCallback(
     (tabId, topicId = null) => {
-      const targetPath = buildForosTabPath(tabId, {
+      const targetPath = buildForumsTabPath(tabId, {
         topicId: tabId === "suggested" ? topicId ?? activeTopicFilter : null,
       });
-      logForosDebug("handleTabRouteChange:navigate", {
+      logForumsDebug("handleTabRouteChange:navigate", {
         tabId,
         targetPath,
       });
@@ -318,11 +318,11 @@ export default function useForumsController({
   const handleSearchRouteChange = useCallback((query) => {
     const targetPath = buildForumsSearchPath(query, {
       queryParams: {
-        source: "foros",
+        source: "forums",
       },
     });
 
-    logForosDebug("search:submit", {
+    logForumsDebug("search:submit", {
       query,
       targetPath,
     });
@@ -342,7 +342,7 @@ export default function useForumsController({
     handleSearchSubmit: onSearchSubmit,
   } = useForumsForumActions({
     currentUserHandle,
-    rememberForosState,
+    rememberForumsState,
     setActiveForumId,
     setActiveTab,
     setForumContentVersion,
@@ -364,10 +364,10 @@ export default function useForumsController({
         return;
       }
       setActiveTopicFilter(topicId);
-      rememberForosState({ activeTopicFilter: topicId }, { markRemembered: true });
+      rememberForumsState({ activeTopicFilter: topicId }, { markRemembered: true });
       handleTabRouteChange("suggested", topicId);
     },
-    [activeTopicFilter, handleTabRouteChange, rememberForosState]
+    [activeTopicFilter, handleTabRouteChange, rememberForumsState]
   );
 
   const {
@@ -384,7 +384,7 @@ export default function useForumsController({
     closeNewsDetail,
     openOpinionDetail,
     openNewsDetail,
-    rememberForosState,
+    rememberForumsState,
     setSelectedNewsId,
     setSelectedOpinionId,
     closeFeedDetail,
@@ -398,16 +398,16 @@ export default function useForumsController({
       }
 
       onRequestAddNews?.({
-        originView: "foros",
+        originView: "forums",
         originSection: "Foros",
-        stateSnapshot: rememberForosState(),
+        stateSnapshot: rememberForumsState(),
         forumId,
         composerMode: "opinion",
         lockComposerMode: true,
         lockForumAudience: true,
       });
     },
-    [onRequestAddNews, rememberForosState]
+    [onRequestAddNews, rememberForumsState]
   );
 
   const forumDetailContextValue = activeForum

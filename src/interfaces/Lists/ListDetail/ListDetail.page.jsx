@@ -4,7 +4,7 @@ import styles from "./ListDetail.module.css";
 import { LIST_LIMITS } from "../../../features/lists/model/listLimits";
 import { useI18n } from "../../../contexts/I18nContext";
 import { useListDetailContext } from "../contexts/ListDetailContext";
-import { buildListMetaLabel, getListPermissions } from "../feature-data/listPermissions";
+import { buildListMetaLabel, getListPermissions } from "../feature-data/lists.permissions";
 import ListDetailHeader from "./parts/ListDetailHeader/ListDetailHeader";
 import ListDetailNews from "./parts/ListDetailNews/ListDetailNews";
 import { toNewsTimestamp } from "../../../repositories/utils/dateContract";

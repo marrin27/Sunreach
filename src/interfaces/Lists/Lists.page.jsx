@@ -15,7 +15,7 @@ import ListsAside from "./parts/ListsAside/ListsAside";
 import ListsModalHost from "./parts/ListsModalHost/ListsModalHost";
 import { useListsController } from "./logic";
 
-export default function ListasPage({ onNavigatePath } = {}) {
+export default function ListsPage({ onNavigatePath } = {}) {
   const { t } = useI18n();
   const controller = useListsController({ onNavigatePath });
 

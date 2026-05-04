@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styles from "./Login.module.css";
-import { highlights, loginWithEmail } from "./feature-data";
+import { LOGIN_HIGHLIGHTS, loginWithEmail } from "./feature-data";
 import { useI18n } from "../../contexts/I18nContext";
 import { persistClientAuthToken } from "../../shared/navigation/authNavigationContract";
 
@@ -63,7 +63,7 @@ export default function LoginPage({ onLogin } = {}) {
               </div>
 
               <div className="d-flex flex-column gap-3">
-                {highlights.map((item) => (
+                {LOGIN_HIGHLIGHTS.map((item) => (
                   <div
                     key={item.title}
                     className="d-flex gap-3 align-items-start p-4 rounded-4 border shadow-sm bg-white"

@@ -4,7 +4,7 @@ import { use } from "react";
 import { NotificationsPageRouteStandalone } from "@/application/pages/NotificationsPageRoute";
 import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
 import { NOTIFICATIONS_PATH } from "@/shared/routing/routePaths";
-import { buildNotificacionesTabPath } from "@/shared/routing/viewRouteHelpers";
+import { buildNotificationsTabPath } from "@/shared/routing/viewRouteHelpers";
 
 export default function NotificationsTabRoutePage({ params }) {
   const routeParams = use(params);
@@ -13,7 +13,7 @@ export default function NotificationsTabRoutePage({ params }) {
   return (
     <NextRouteHost>
       <NotificationsPageRouteStandalone
-        pathname={tab ? buildNotificacionesTabPath(tab) : NOTIFICATIONS_PATH}
+        pathname={tab ? buildNotificationsTabPath(tab) : NOTIFICATIONS_PATH}
         tab={tab}
       />
     </NextRouteHost>

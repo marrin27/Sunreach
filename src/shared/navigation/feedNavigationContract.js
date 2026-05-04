@@ -109,7 +109,7 @@ function resolveRoutedOpenRouteContext({ originViewKey, entity, options } = {}) 
     return options.routeContext;
   }
 
-  if (originViewKey === "foros") {
+  if (originViewKey === "forums") {
     return resolveForumRouteContextFromEntity(entity);
   }
 

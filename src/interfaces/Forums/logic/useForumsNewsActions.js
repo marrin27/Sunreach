@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react";
 import { createForumFeedBehaviorContract } from "./ForumFeedAdapter";
 import { resolveForumRouteContext } from "./forumRouteContext";
 
-function logForosFeedDebug(step, payload) {
+function logForumsFeedDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
   console.log("[viewport-debug][forum-detail-feed] " + step, payload);
 }
@@ -13,7 +13,7 @@ export default function useForumsNewsActions({
   closeNewsDetail,
   openOpinionDetail,
   openNewsDetail,
-  rememberForosState,
+  rememberForumsState,
   setSelectedNewsId,
   setSelectedOpinionId,
   closeFeedDetail,
@@ -32,17 +32,17 @@ export default function useForumsNewsActions({
         resolveRouteContext: buildForumRouteContext,
         onFallbackDetail: (opinion) => openOpinionDetail(opinion.id),
         afterOpen: (opinion, options, { routeContext }) => {
-          logForosFeedDebug("select-opinion", {
+          logForumsFeedDebug("select-opinion", {
             opinionId: opinion.id,
             routeContext,
             forumId: activeForum?.id ?? null,
             options,
           });
           setSelectedNewsId(null);
-          rememberForosState({ selectedNewsId: null, selectedOpinionId: opinion.id });
+          rememberForumsState({ selectedNewsId: null, selectedOpinionId: opinion.id });
         },
       }),
-    [activeForum?.id, buildForumRouteContext, openFeedDetail, openOpinionDetail, rememberForosState, setSelectedNewsId]
+    [activeForum?.id, buildForumRouteContext, openFeedDetail, openOpinionDetail, rememberForumsState, setSelectedNewsId]
   );
 
   const handleSelectOpinion = useCallback(
@@ -53,13 +53,13 @@ export default function useForumsNewsActions({
   const handleCloseHomeFeedNewsDetail = useCallback(() => {
     closeFeedDetail?.();
     closeNewsDetail();
-    rememberForosState({ selectedNewsId: null });
-  }, [closeFeedDetail, closeNewsDetail, rememberForosState]);
+    rememberForumsState({ selectedNewsId: null });
+  }, [closeFeedDetail, closeNewsDetail, rememberForumsState]);
 
   const handleCloseOpinionDetail = useCallback(() => {
     closeOpinionDetail();
-    rememberForosState({ selectedOpinionId: null });
-  }, [closeOpinionDetail, rememberForosState]);
+    rememberForumsState({ selectedOpinionId: null });
+  }, [closeOpinionDetail, rememberForumsState]);
 
   const forumNewsFeedBehaviorContract = useMemo(
     () =>
@@ -69,7 +69,7 @@ export default function useForumsNewsActions({
         resolveRouteContext: buildForumRouteContext,
         onFallbackDetail: (news) => openNewsDetail(news.id),
         afterOpen: (news, options, { routeContext }) => {
-          logForosFeedDebug("news:select", {
+          logForumsFeedDebug("news:select", {
             newsId: news.id,
             activeForumId: activeForum?.id ?? null,
             routeContext,
@@ -77,7 +77,7 @@ export default function useForumsNewsActions({
           });
           setSelectedOpinionId(null);
           setSelectedNewsId(null);
-          rememberForosState({ selectedNewsId: null, selectedOpinionId: null });
+          rememberForumsState({ selectedNewsId: null, selectedOpinionId: null });
         },
       }),
     [
@@ -85,7 +85,7 @@ export default function useForumsNewsActions({
       buildForumRouteContext,
       openFeedDetail,
       openNewsDetail,
-      rememberForosState,
+      rememberForumsState,
       setSelectedNewsId,
       setSelectedOpinionId,
     ]
@@ -100,12 +100,12 @@ export default function useForumsNewsActions({
   );
 
   const handleCloseNewsDetail = useCallback(() => {
-    logForosFeedDebug("news-group:close", {
+    logForumsFeedDebug("news-group:close", {
       activeForumId: activeForum?.id ?? null,
     });
     setSelectedNewsId(null);
-    rememberForosState({ selectedNewsId: null });
-  }, [activeForum?.id, rememberForosState, setSelectedNewsId]);
+    rememberForumsState({ selectedNewsId: null });
+  }, [activeForum?.id, rememberForumsState, setSelectedNewsId]);
 
   return {
     handleSelectOpinion,

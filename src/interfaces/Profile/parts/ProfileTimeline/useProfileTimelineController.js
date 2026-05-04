@@ -12,7 +12,7 @@ import { getListDisplayName } from "../../../../features/lists/model/listFormatt
 import { createProfileFeedBehaviorContract } from "../../logic/ProfileFeedAdapter";
 import { buildProfileTabPath } from "../../../../shared/routing/viewRouteHelpers";
 
-export default function useProfileTimelineLogic({
+export default function useProfileTimelineController({
   profile,
   activeTab,
   onTabChange,

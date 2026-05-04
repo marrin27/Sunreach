@@ -8,7 +8,7 @@ import FollowingAside from "./parts/FollowingAside/FollowingAside";
 import { useFollowingController } from "./logic";
 import { useI18n } from "../../contexts/I18nContext";
 
-export default function SiguiendoPage() {
+export default function FollowingPage() {
   const { t } = useI18n();
   const controller = useFollowingController();
   const { refs, profiles, followingLimit, canFollowMore, topExploreTrends, navigation, detailActions } =

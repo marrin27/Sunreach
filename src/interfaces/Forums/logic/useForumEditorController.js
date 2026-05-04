@@ -2,13 +2,13 @@ import { useCallback, useMemo, useState } from "react";
 
 import { canCreateOrJoinMoreForums, createForum, getForoById, getForumMemberLimit, MAX_FORUM_RULES, updateForum } from "../../../features/forums/repositories/forum";
 import { useI18n } from "../../../contexts/I18nContext";
-import { FORUM_BANNER_ASPECTS } from "../feature-data/forums.constants";
+import { FORUM_BANNER_ASPECTS } from "../feature-data/forums.config";
 import { EMPTY_FORUM_DRAFT } from "./forumsLogic.helpers";
 
 export default function useForumEditorController({
   currentUserHandle,
   forumBannerFileInputRef,
-  rememberForosState,
+  rememberForumsState,
   setActiveForumId,
   setActiveTab,
   setSelectedOpinionId,
@@ -198,7 +198,7 @@ export default function useForumEditorController({
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
     setActiveTab("inicio");
-    rememberForosState({
+    rememberForumsState({
       activeForumId: createdForum.id,
       activeTab: "inicio",
       selectedNewsId: null,
@@ -210,7 +210,7 @@ export default function useForumEditorController({
     editingForumId,
     forumEditorMode,
     handleCloseForumEditorModal,
-    rememberForosState,
+    rememberForumsState,
     setActiveForumId,
     setActiveTab,
     setForumContentVersion,
