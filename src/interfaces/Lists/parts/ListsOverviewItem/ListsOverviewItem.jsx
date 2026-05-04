@@ -1,5 +1,5 @@
-import { getLinkLabel } from "../../../../features/lists/feature-data/linkLabels";
-import { getListDisplayName } from "../../../../features/lists/feature-data/listFormatting";
+import { getLinkLabel } from "../../../../features/lists/model/linkLabels";
+import { getListDisplayName } from "../../../../features/lists/model/listFormatting";
 import { useI18n } from "../../../../contexts/I18nContext";
 import { buildListPreviewModel } from "../../feature-data/listPreviewModel";
 import { getListPermissions } from "../../feature-data/listPermissions";

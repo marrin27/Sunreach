@@ -8,7 +8,7 @@ import useDetailSelection from "../../../../hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "../../../../features/lists/repositories/listRepository";
 import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
 import { getOpinionsByProfileHandle } from "../../../../repositories/opinion/selectors";
-import { getListDisplayName } from "../../../../features/lists/feature-data/listFormatting";
+import { getListDisplayName } from "../../../../features/lists/model/listFormatting";
 import { createProfileFeedBehaviorContract } from "../../logic/ProfileFeedAdapter";
 import { buildProfileTabPath } from "../../../../shared/routing/viewRouteHelpers";
 

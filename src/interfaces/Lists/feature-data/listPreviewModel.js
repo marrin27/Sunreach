@@ -1,4 +1,4 @@
-import { LIST_LIMITS } from "../../../features/lists/feature-data/listLimits";
+import { LIST_LIMITS } from "../../../features/lists/model/listLimits";
 import { buildListMetaLabel } from "./listPermissions";
 
 export function buildListsIndex(lists = []) {

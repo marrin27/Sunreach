@@ -1,5 +1,5 @@
 import EntityEditorModal, { EntityEditorForm } from "../EntityEditorModal";
-import { LIST_LIMITS } from "../../../features/lists/feature-data/listLimits";
+import { LIST_LIMITS } from "../../../features/lists/model/listLimits";
 import { useI18n } from "../../../contexts/I18nContext";
 
 export default function ListEditorModal({

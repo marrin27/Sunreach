@@ -13,7 +13,7 @@ import IconButton from "../../../components/uiUtils/IconButton";
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/feeds";
 import { useAddNewsToListContext } from "../contexts/AddNewsToListContext";
 import { useI18n } from "../../../contexts/I18nContext";
-import { getListDisplayName } from "../../../features/lists/feature-data/listFormatting";
+import { getListDisplayName } from "../../../features/lists/model/listFormatting";
 
 /**
  * Vista de "Añadir noticias a una lista".

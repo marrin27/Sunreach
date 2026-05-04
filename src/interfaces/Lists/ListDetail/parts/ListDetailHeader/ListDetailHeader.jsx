@@ -1,6 +1,6 @@
 import IconButton from "../../../../../components/uiUtils/IconButton";
 import { useI18n } from "../../../../../contexts/I18nContext";
-import { getListDisplayName } from "../../../../../features/lists/feature-data/listFormatting";
+import { getListDisplayName } from "../../../../../features/lists/model/listFormatting";
 import ListContextMenu from "../../../parts/ListContextMenu/ListContextMenu";
 import styles from "./ListDetailHeader.module.css";
 

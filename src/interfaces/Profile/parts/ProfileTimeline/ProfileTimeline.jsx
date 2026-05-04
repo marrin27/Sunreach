@@ -5,11 +5,11 @@ import {
   OpinionDetailPanel,
   NewsDetailPanel,
 } from "../../../../components/feeds";
-import { getLinkLabel } from "../../../../features/lists/feature-data/linkLabels";
+import { getLinkLabel } from "../../../../features/lists/model/linkLabels";
 import timelineStyles from "./ProfileTimeline.module.css";
 import useProfileTimelineController from "./useProfileTimelineController";
 import { useI18n } from "../../../../contexts/I18nContext";
-import { getListDisplayName } from "../../../../features/lists/feature-data/listFormatting";
+import { getListDisplayName } from "../../../../features/lists/model/listFormatting";
 
 export default function ProfileTimeline({
   activeTab,

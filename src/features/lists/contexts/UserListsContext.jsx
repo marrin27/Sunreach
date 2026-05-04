@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
-import { LIST_LIMITS } from "../feature-data/listLimits";
+import { LIST_LIMITS } from "../model/listLimits";
 import { LISTS_OVERVIEW } from "../repositories/listRepository";
 import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
 import styles from "./ListDetail.module.css";
-import { LIST_LIMITS } from "../../../features/lists/feature-data/listLimits";
+import { LIST_LIMITS } from "../../../features/lists/model/listLimits";
 import { useI18n } from "../../../contexts/I18nContext";
 import { useListDetailContext } from "../contexts/ListDetailContext";
 import { buildListMetaLabel, getListPermissions } from "../feature-data/listPermissions";
