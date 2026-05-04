@@ -9,7 +9,7 @@ import ForumList from "../ForumList/ForumList";
 import styles from "./ForumsMainContent.module.css";
 import { useI18n } from "../../../../contexts/I18nContext";
 
-export default function ForumsMainContent({ detailSelection, filters, forosMainTabs, forosTopicFilters, navigation, refs }) {
+export default function ForumsMainContent({ detailSelection, filters, forumsMainTabs, forumsTopicFilters, navigation, refs }) {
   const { t } = useI18n();
   if (detailSelection.activeForum) {
     return (
@@ -37,8 +37,8 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
         <ForumsTopControls
           activeTab={filters.activeTab}
           activeTopicFilter={filters.activeTopicFilter}
-          forosMainTabs={forosMainTabs}
-          forosTopicFilters={forosTopicFilters}
+          forumsMainTabs={forumsMainTabs}
+          forumsTopicFilters={forumsTopicFilters}
         handleOpenCreateForumModal={detailSelection.handleOpenCreateForumModal}
           handleSearchSubmit={filters.handleSearchSubmit}
           handleSelectTab={filters.handleSelectTab}
@@ -78,7 +78,7 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
         />
       ) : filters.activeTab === "my-forums" ? (
         <ForumList
-          forums={detailSelection.forosHomeForums}
+          forums={detailSelection.forumsHomeForums}
           showRoleChip
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}

@@ -3,7 +3,7 @@ import {
   getSearchActiveSections,
   getSearchTabCounters,
   selectSearchTabResultSet,
-} from "./searchResults.selectors";
+} from "../searchResults.selectors";
 
 describe("SearchResults.selectors", () => {
   it("devuelve dataset por tab para top, recent y people", () => {

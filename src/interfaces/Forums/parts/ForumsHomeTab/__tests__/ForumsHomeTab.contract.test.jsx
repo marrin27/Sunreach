@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 
-import { I18nProvider } from "../../../../contexts/I18nContext";
-import ForumsHomeTab from "./ForumsHomeTab";
+import { I18nProvider } from "../../../../../contexts/I18nContext";
+import ForumsHomeTab from "../ForumsHomeTab";
 
-jest.mock("../../../../components/feeds/forumHome/ForumHomeFeedSection", () => ({
+jest.mock("../../../../../components/feeds/forumHome/ForumHomeFeedSection", () => ({
   __esModule: true,
   default: ({ feedBehaviorContract }) => (
     <div data-testid="forum-home-contract">

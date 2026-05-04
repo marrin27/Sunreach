@@ -7,7 +7,7 @@ import {
 } from "../../../../components/feeds";
 import { getLinkLabel } from "../../../../features/lists/model/linkLabels";
 import timelineStyles from "./ProfileTimeline.module.css";
-import useProfileTimelineController from "./useProfileTimelineController";
+import useProfileTimelineController from "./hooks/useProfileTimelineController";
 import { useI18n } from "../../../../contexts/I18nContext";
 import { getListDisplayName } from "../../../../features/lists/model/listFormatting";
 

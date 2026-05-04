@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { FOROS_FEATURED_SOURCES, getForoById, getForoByRouteOrId } from "../../../features/forums/repositories/forum";
-import { FOROS_MAIN_TABS, FOROS_TOPIC_FILTERS } from "../feature-data/forums.config";
+import { FOROS_FEATURED_SOURCES as FORUMS_FEATURED_SOURCES, getForoById, getForoByRouteOrId } from "../../../features/forums/repositories/forum";
+import { FORUMS_MAIN_TABS, FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
 import { useAppShell } from "../../../contexts/AppShellContext";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useDetailSelection from "../../../hooks/useDetailSelection";
@@ -128,10 +128,10 @@ export default function useForumsController({
 
   const currentUserHandle = useMemo(() => normalizeProfileHandle(CURRENT_PROFILE_HANDLE), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
-  const featuredSources = useMemo(() => FOROS_FEATURED_SOURCES, []);
+  const featuredSources = useMemo(() => FORUMS_FEATURED_SOURCES, []);
   const localizedMainTabs = useMemo(
     () =>
-      FOROS_MAIN_TABS.map((tab) => ({
+      FORUMS_MAIN_TABS.map((tab) => ({
         ...tab,
         label: t(tab.labelKey, {}, tab.fallbackLabel ?? tab.label ?? tab.id),
       })),
@@ -139,7 +139,7 @@ export default function useForumsController({
   );
   const localizedTopicFilters = useMemo(
     () =>
-      FOROS_TOPIC_FILTERS.map((topic) => ({
+      FORUMS_TOPIC_FILTERS.map((topic) => ({
         ...topic,
         label: t(topic.labelKey, {}, topic.fallbackLabel ?? topic.label ?? topic.id),
       })),
@@ -155,7 +155,7 @@ export default function useForumsController({
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
   const {
-    forosHomeForums,
+    forumsHomeForums,
     activeForumFeed,
     feedForumItems,
     homeFeedNews,
@@ -452,8 +452,8 @@ export default function useForumsController({
     refs: { scrollContainerRef, asideRef, forumBannerFileInputRef },
     topExploreTrends,
     featuredSources,
-    forosMainTabs: localizedMainTabs,
-    forosTopicFilters: localizedTopicFilters,
+    forumsMainTabs: localizedMainTabs,
+    forumsTopicFilters: localizedTopicFilters,
     navigation: {
       handleNavigate,
       handleAddNews,
@@ -482,7 +482,7 @@ export default function useForumsController({
     detailSelection: {
       activeForum,
       activeForumRules,
-      forosHomeForums,
+      forumsHomeForums,
       suggestedForums,
       searchedForums,
       homeFeedNews,

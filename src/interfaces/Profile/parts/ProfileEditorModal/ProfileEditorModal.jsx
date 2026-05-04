@@ -3,8 +3,8 @@ import EntityEditorModal, {
 } from "../../../../components/modals/EntityEditorModal";
 import { MediaCropModal } from "../../../../components/modals/MediaCropModal";
 import { useI18n } from "../../../../contexts/I18nContext";
-import ProfileEditorCollections from "./ProfileEditorCollections";
-import ProfileEditorMediaSection from "./ProfileEditorMediaSection";
+import ProfileEditorCollections from "./parts/ProfileEditorCollections/ProfileEditorCollections";
+import ProfileEditorMediaSection from "./parts/ProfileEditorMediaSection/ProfileEditorMediaSection";
 import useProfileEditorForm from "./hooks/useProfileEditorForm";
 
 export default function ProfileEditorModal({ isOpen, onRequestClose, profile, onSave }) {

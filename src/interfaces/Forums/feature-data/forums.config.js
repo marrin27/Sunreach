@@ -1,10 +1,10 @@
-export const FOROS_MAIN_TABS = [
+export const FORUMS_MAIN_TABS = [
   { id: "home", labelKey: "forums.mainTabs.home", fallbackLabel: "Inicio" },
   { id: "my-forums", labelKey: "forums.mainTabs.myForums", fallbackLabel: "Mis foros" },
   { id: "suggested", labelKey: "forums.mainTabs.suggested", fallbackLabel: "Sugeridos" },
 ];
 
-export const FOROS_TOPIC_FILTERS = [
+export const FORUMS_TOPIC_FILTERS = [
   { id: "para-ti", labelKey: "forums.topicFilters.forYou", fallbackLabel: "Para ti", sourceTab: "para-ti" },
   { id: "tecnologia", labelKey: "forums.topicFilters.technology", fallbackLabel: "Tecnología", sourceTab: "tecnologia" },
   { id: "economia", labelKey: "forums.topicFilters.economy", fallbackLabel: "Economía", sourceTab: "economia" },

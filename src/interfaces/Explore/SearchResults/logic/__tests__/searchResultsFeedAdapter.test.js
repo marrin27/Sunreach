@@ -1,6 +1,6 @@
-import FeedRouteService from "../../../../features/feeds/routing/feedRouteService";
-import { expectOpenFeedDetailCall } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
-import { createSearchResultsFeedBehaviorContract } from "./searchResultsFeedAdapter";
+import FeedRouteService from "../../../../../features/feeds/routing/feedRouteService";
+import { expectOpenFeedDetailCall } from "../../../../../test-utils/feeds/feedAdapterContractTestUtils";
+import { createSearchResultsFeedBehaviorContract } from "../searchResultsFeedAdapter";
 
 describe("searchResultsFeedAdapter", () => {
   it("card-click abre detalle con returnTo de bÃºsqueda", () => {

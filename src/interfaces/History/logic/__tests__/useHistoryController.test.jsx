@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { act, renderHook } from "@testing-library/react";
-import { AppShellProvider } from "../../../contexts/AppShellContext";
-import { FeedInteractionProvider, useFeedInteraction } from "../../../contexts/FeedInteractionContext";
-import { ViewStateScopeProvider } from "../../../contexts/ViewStateScopeContext";
-import { HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
-import { buildHistoryTabPath } from "../../../shared/routing/viewRouteHelpers";
-import useHistoryController from "./useHistoryController";
+import { AppShellProvider } from "../../../../contexts/AppShellContext";
+import { FeedInteractionProvider, useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
+import { ViewStateScopeProvider } from "../../../../contexts/ViewStateScopeContext";
+import { HISTORY_NEWS } from "../../../../features/history/repositories/historyRepository";
+import { buildHistoryTabPath } from "../../../../shared/routing/viewRouteHelpers";
+import useHistoryController from "../useHistoryController";
 
 function InteractionBridge({ onReady }) {
   const interaction = useFeedInteraction();

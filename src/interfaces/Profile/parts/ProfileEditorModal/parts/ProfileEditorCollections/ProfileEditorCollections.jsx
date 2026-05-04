@@ -1,9 +1,9 @@
-import { EditorField } from "../../../../components/modals/EntityEditorModal";
-import TagChip from "../../../../components/uiUtils/TagChip";
-import { TAG_CHIP_LIMITS } from "../../../../components/uiUtils/TagChip/tagChipConfig";
-import entityEditorPatterns from "../../../../styles/EntityEditorPatterns.module.css";
-import tagChipStyles from "../../../../styles/TagList.module.css";
-import partStyles from "./ProfileEditorModal.module.css";
+import { EditorField } from "../../../../../../components/modals/EntityEditorModal";
+import TagChip from "../../../../../../components/uiUtils/TagChip";
+import { TAG_CHIP_LIMITS } from "../../../../../../components/uiUtils/TagChip/tagChipConfig";
+import entityEditorPatterns from "../../../../../../styles/EntityEditorPatterns.module.css";
+import tagChipStyles from "../../../../../../styles/TagList.module.css";
+import partStyles from "../../ProfileEditorModal.module.css";
 
 export default function ProfileEditorCollections({
   collections,

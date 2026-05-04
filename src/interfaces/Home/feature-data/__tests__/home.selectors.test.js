@@ -2,7 +2,7 @@ import {
   buildFollowingProfileIndex,
   buildSubscriptions,
   filterTimelineNews,
-} from "../feature-data/home.selectors";
+} from "../home.selectors";
 
 describe("home.selectors", () => {
   it("buildSubscriptions maneja news sin handle", () => {

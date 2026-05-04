@@ -1,6 +1,6 @@
-import entityEditorPatterns from "../../../../styles/EntityEditorPatterns.module.css";
-import partStyles from "./ProfileEditorModal.module.css";
-import { buildCropImageStyle } from "./hooks/useProfileEditorForm";
+import entityEditorPatterns from "../../../../../../styles/EntityEditorPatterns.module.css";
+import partStyles from "../../ProfileEditorModal.module.css";
+import { buildCropImageStyle } from "../../hooks/useProfileEditorForm";
 
 export default function ProfileEditorMediaSection({
   editableProfile,

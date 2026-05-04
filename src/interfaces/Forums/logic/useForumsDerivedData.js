@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { buildForumHomeFeedData, getForoById, getForoCommunicationItems, getForoNewsItems, getForoOpinionItems, getForosForTab, getForumRoleForHandle, MAX_FORUM_RULES } from "../../../features/forums/repositories/forum";
-import { FOROS_TOPIC_FILTERS } from "../feature-data/forums.config";
+import { FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
 
 export default function useForumsDerivedData({
   currentUserHandle,
@@ -17,7 +17,7 @@ export default function useForumsDerivedData({
     () => buildForumHomeFeedData({ currentUserHandle, activeForumFeedId, nowRef: Date.now() }),
     [activeForumFeedId, currentUserHandle]
   );
-  const { forosHomeForums, activeForumFeed, feedForumItems, homeFeedNews } = forumHomeFeedData;
+  const { forosHomeForums: forumsHomeForums, activeForumFeed, feedForumItems, homeFeedNews } = forumHomeFeedData;
 
   const selectedHomeNews = useMemo(
     () => homeFeedNews.find((news) => news.id === selectedNewsId) ?? null,
@@ -25,11 +25,11 @@ export default function useForumsDerivedData({
   );
 
   const suggestedForums = useMemo(() => {
-    const selectedTopic = FOROS_TOPIC_FILTERS.find((topic) => topic.id === activeTopicFilter);
+    const selectedTopic = FORUMS_TOPIC_FILTERS.find((topic) => topic.id === activeTopicFilter);
     return getForosForTab(selectedTopic?.sourceTab ?? "para-ti");
   }, [activeTopicFilter]);
 
-  const forumsForSearch = activeTab === "home" || activeTab === "my-forums" ? forosHomeForums : suggestedForums;
+  const forumsForSearch = activeTab === "home" || activeTab === "my-forums" ? forumsHomeForums : suggestedForums;
 
   const searchedForums = useMemo(() => {
     const normalizedQuery = submittedSearchQuery.trim().toLowerCase();
@@ -55,7 +55,7 @@ export default function useForumsDerivedData({
   );
 
   return {
-    forosHomeForums,
+    forumsHomeForums,
     activeForumFeed,
     feedForumItems,
     homeFeedNews,

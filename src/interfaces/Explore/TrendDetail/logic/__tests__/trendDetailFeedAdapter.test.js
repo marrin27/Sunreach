@@ -1,5 +1,5 @@
-import { expectOpenFeedDetailCall } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
-import { createTrendDetailFeedBehaviorContract } from "./trendDetailFeedAdapter";
+import { expectOpenFeedDetailCall } from "../../../../../test-utils/feeds/feedAdapterContractTestUtils";
+import { createTrendDetailFeedBehaviorContract } from "../trendDetailFeedAdapter";
 
 describe("trendDetailFeedAdapter", () => {
   it("card-click abre detalle con origen de tendencia", () => {

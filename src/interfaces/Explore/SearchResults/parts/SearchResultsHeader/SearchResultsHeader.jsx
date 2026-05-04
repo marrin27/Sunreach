@@ -1,5 +1,5 @@
-import { TabsNav } from "../../../../components/menus/TabsNav";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { TabsNav } from "../../../../../components/menus/TabsNav";
+import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./SearchResultsHeader.module.css";
 
 export default function SearchResultsHeader({

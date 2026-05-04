@@ -2,9 +2,9 @@ import EntityEditorModal, { EntityEditorForm } from "../../../../components/moda
 import { MediaCropModal } from "../../../../components/modals/MediaCropModal";
 import { useI18n } from "../../../../contexts/I18nContext";
 import styles from "./ForumEditorModal.module.css";
-import ForumEditorBannerField from "./ForumEditorBannerField";
+import ForumEditorBannerField from "./parts/ForumEditorBannerField/ForumEditorBannerField";
 import { ForumEditorModalProvider } from "./ForumEditorModalContext";
-import ForumEditorRulesField from "./ForumEditorRulesField";
+import ForumEditorRulesField from "./parts/ForumEditorRulesField/ForumEditorRulesField";
 
 export default function ForumEditorModal({ editorState, refs }) {
   const { t } = useI18n();

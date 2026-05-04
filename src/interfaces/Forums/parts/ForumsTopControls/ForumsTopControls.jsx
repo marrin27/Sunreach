@@ -5,8 +5,8 @@ import styles from "./ForumsTopControls.module.css";
 export default function ForumsTopControls({
   activeTab,
   activeTopicFilter,
-  forosMainTabs,
-  forosTopicFilters,
+  forumsMainTabs,
+  forumsTopicFilters,
   handleOpenCreateForumModal,
   handleSearchSubmit,
   handleSelectTab,
@@ -47,7 +47,7 @@ export default function ForumsTopControls({
       </form>
 
       <div className={styles.tablist} role="tablist" aria-label={t("forums.sections", {}, "Secciones de foros")}>
-        {forosMainTabs.map((tab) => {
+        {forumsMainTabs.map((tab) => {
           const isActive = tab.id === activeTab;
           const tabLabel = t(tab.labelKey, {}, tab.fallbackLabel ?? tab.label ?? tab.id);
           return (
@@ -67,7 +67,7 @@ export default function ForumsTopControls({
 
       {activeTab === "suggested" ? (
         <SecondaryTopicFilterBar
-          items={forosTopicFilters}
+          items={forumsTopicFilters}
           activeId={activeTopicFilter}
           ariaLabel={t("forums.suggestedTopics", {}, "Temáticas sugeridas")}
           onSelect={onSelectTopicFilter}

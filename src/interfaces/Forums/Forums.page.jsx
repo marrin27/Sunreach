@@ -15,16 +15,16 @@ import { useI18n } from "../../contexts/I18nContext";
 export default function ForumsPage(props) {
   const { t } = useI18n();
   const controller = useForumsController(props);
-  const { refs, topExploreTrends, featuredSources, forosMainTabs, forosTopicFilters, navigation, filters, detailSelection, editorState } = controller;
+  const { refs, topExploreTrends, featuredSources, forumsMainTabs, forumsTopicFilters, navigation, filters, detailSelection, editorState } = controller;
 
   const mainContent = (
-    <section className={styles.forosFeed} aria-label={t("forums.mainSectionLabel", {}, "Foros")}>
+    <section className={styles.forumsFeed} aria-label={t("forums.mainSectionLabel", {}, "Foros")}>
       <div className={shared.scrollArea}>
         <ForumsMainContent
           detailSelection={detailSelection}
           filters={filters}
-          forosMainTabs={forosMainTabs}
-          forosTopicFilters={forosTopicFilters}
+          forumsMainTabs={forumsMainTabs}
+          forumsTopicFilters={forumsTopicFilters}
           navigation={navigation}
           refs={refs}
         />
