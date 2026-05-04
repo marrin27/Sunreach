@@ -1,10 +1,23 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 
+/**
+ * Logs scroll restoration events during development.
+ * @private
+ */
 function logScrollRestoreDebug() {}
 
 /**
- * Hook reutilizable para persistir y restaurar la posición de scroll de un
- * contenedor. Recibe `scrollContainerRef`, `initialScrollTop` y `isDetailOpen`.
+ * Restores and tracks scroll position for a container element.
+ * 
+ * Automatically captures scroll position during user scrolling and restores it when
+ * the component remounts or when returning from detail view.
+ * 
+ * @param {Object} config - Configuration object
+ * @param {React.MutableRefObject<HTMLElement>} config.scrollContainerRef - Ref to scrollable container
+ * @param {number} [config.initialScrollTop=0] - Initial scroll position to restore
+ * @param {boolean} [config.isDetailOpen=false] - If true, don't track scroll
+ * @param {string} [config.restoreKey] - Optional key for debug logging
+ * @returns {Object} Scroll state refs
  */
 export function useScrollRestore({
   scrollContainerRef,

@@ -1,3 +1,22 @@
+/**
+ * Main controller hook for the History interface.
+ * 
+ * Manages history view state across three sections:
+ * - News: Recently viewed news items
+ * - Direct: Direct messages or conversations
+ * - People: Recently viewed profiles
+ * 
+ * Orchestrates:
+ * - Tab navigation (news, direct, people)
+ * - Scroll restoration and position tracking
+ * - Detail panel (selectedNewsId) with comment selection
+ * - Trending data from Explore
+ * - State persistence via ViewStateScopeContext
+ * 
+ * @param {Object} config
+ * @param {Function} config.onNavigatePath - Route navigation handler
+ * @returns {Object} Controller state and actions
+ */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
@@ -29,7 +48,7 @@ const normalizeHistoryTab = (tabId) => {
   return HISTORY_TAB_IDS.NEWS;
 };
 
-export default function useHistoryController({ onNavigatePath } = {}) {
+ onNavigatePath } = {}) {
   const {
     onNavigateSection,
     onLogout,
@@ -351,3 +370,4 @@ export default function useHistoryController({ onNavigatePath } = {}) {
     topExploreTrends,
   };
 }
+
