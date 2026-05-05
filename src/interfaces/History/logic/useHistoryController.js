@@ -48,7 +48,7 @@ const normalizeHistoryTab = (tabId) => {
   return HISTORY_TAB_IDS.NEWS;
 };
 
- onNavigatePath } = {}) {
+export function useHistoryController({ onNavigatePath } = {}) {
   const {
     onNavigateSection,
     onLogout,

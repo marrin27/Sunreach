@@ -1,15 +1,65 @@
+/**
+ * Thread utilities for comment/reply rendering and DOM manipulation.
+ * 
+ * Provides helper functions for:
+ * - Avatar and profile resolution
+ * - Comment/reply rendering helpers
+ * - Class name combination
+ * - Media item mapping from comments
+ * - Scroll and focus management
+ */
+
 import { formatRelativeTime } from "../../../../utils/date";
 import { getProfileByHandle } from "../../../../repositories/profile/selectors";
 import { resolveNewsedAt } from "../../../../repositories/utils/dateContract";
 
+/**
+ * Initials for current/authenticated user in threads.
+ * @type {string}
+ */
 export const CURRENT_USER_INITIALS = "TU";
+
+/**
+ * Avatar URL for current/authenticated user in threads.
+ * @type {string}
+ */
 export const CURRENT_USER_AVATAR_URL = "";
+
+/**
+ * Empty array constant for reply collections to avoid unnecessary allocations.
+ * @type {Array}
+ */
 export const EMPTY_REPLIES = [];
 
+/**
+ * Combines multiple class names, filtering out falsy values.
+ * 
+ * @param {...any} classes - Class names (strings, booleans, etc.)
+ * @returns {string} Space-separated class names (falsy values removed)
+ * 
+ * @example
+ * combineClassNames("text-lg", isActive && "active", undefined) // "text-lg active"
+ */
 export function combineClassNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
+/**
+ * Resolves avatar initials from provided data or derives from displayName/handle.
+ * 
+ * Priority: initials param > displayName > handle
+ * Returns up to 2 characters, uppercase.
+ * 
+ * @param {string} [initials] - Provided initials
+ * @param {string} [displayName] - Full display name
+ * @param {string} [handle] - User handle (@username or username)
+ * @returns {string} 2-character initials or "??" if no data provided
+ * 
+ * @example
+ * resolveAvatarInitials("AB", undefined, undefined) // "AB"
+ * resolveAvatarInitials(undefined, "John Doe", undefined) // "JD"
+ * resolveAvatarInitials(undefined, undefined, "@john") // "JO"
+ */
 export function resolveAvatarInitials(initials, displayName, handle) {
   if (typeof initials === "string" && initials.trim()) {
     return initials.trim().slice(0, 2).toUpperCase();
@@ -29,12 +79,29 @@ export function resolveAvatarInitials(initials, displayName, handle) {
     .toUpperCase();
 }
 
+/**
+ * Resolves profile data for a comment/reply entry.
+ * 
+ * Fetches full profile data from handle, falls back to entry if not found.
+ * 
+ * @param {Object} [entry] - Entry with at least { handle }
+ * @returns {Object|null} Full profile object or null
+ */
 export function resolveProfileForEntry(entry) {
   if (!entry) return null;
   const profile = getProfileByHandle(entry.handle, entry);
   return profile ?? entry;
 }
 
+/**
+ * Builds avatar placeholder SVG URL with handle and initials.
+ * 
+ * Uses avatar.vercel.sh service to generate placeholder avatars.
+ * 
+ * @param {string} [handle] - User handle (@ prefix removed if present)
+ * @param {string} [initials] - Avatar initials to display
+ * @returns {string|null} Avatar SVG URL or null if no handle/initials provided
+ */
 export function buildAvatarPlaceholder(handle, initials) {
   if (!handle && !initials) {
     return null;
@@ -50,6 +117,18 @@ export function buildAvatarPlaceholder(handle, initials) {
   )}`;
 }
 
+/**
+ * Parses CSS margin-like offset string into { top, bottom } values.
+ * 
+ * Supports CSS shorthand: "10" → {10,10}, "10 20" → {10,20}, "10 20 30" → {10,30}
+ * 
+ * @param {string} [marginString] - Margin string (space-separated numeric values)
+ * @returns {Object} { top: number, bottom: number }
+ * 
+ * @example
+ * parseMarginOffsets("10 20") // { top: 10, bottom: 10 }
+ * parseMarginOffsets("10 20 30") // { top: 10, bottom: 30 }
+ */
 export function parseMarginOffsets(marginString) {
   const raw = typeof marginString === "string" ? marginString.trim() : "";
   if (!raw) {
@@ -75,6 +154,15 @@ export function parseMarginOffsets(marginString) {
   };
 }
 
+/**
+ * Formats a user mention string from handle and displayName.
+ * 
+ * Priority: handle (with @ prefix) > displayName (with @ prefix)
+ * 
+ * @param {string} [handle] - User handle
+ * @param {string} [displayName] - User display name
+ * @returns {string} Formatted mention (@username or @displayname or "")
+ */
 export function formatMention(handle, displayName) {
   const h = handle?.trim();
   if (h) return h.startsWith("@") ? h : `@${h}`;
@@ -83,6 +171,15 @@ export function formatMention(handle, displayName) {
   return n ? `@${n}` : "";
 }
 
+/**
+ * Resolves relative timestamp string for a comment/entry.
+ * 
+ * Computes relative time from newsedAt field using formatRelativeTime,
+ * falls back to entry's relativeTime property if available.
+ * 
+ * @param {Object} [entry] - Entry with newsedAt or relativeTime field
+ * @returns {Object} { relativeTime: string, time: string }
+ */
 export function resolveRelativeTimestamp(entry) {
   if (!entry) {
     return { relativeTime: "", time: "" };
@@ -99,6 +196,15 @@ export function resolveRelativeTimestamp(entry) {
   };
 }
 
+/**
+ * Finds the nearest scrollable parent element starting from a given element.
+ * 
+ * Traverses DOM tree upward looking for element with overflow: auto/scroll.
+ * Falls back to window if no scrollable parent found.
+ * 
+ * @param {HTMLElement} [start] - Starting element to traverse from
+ * @returns {HTMLElement|Window} Scrollable parent or window
+ */
 export function getScrollParent(start) {
   let el = start;
 
@@ -114,10 +220,31 @@ export function getScrollParent(start) {
   return window;
 }
 
+/**
+ * Builds a unique key for a comment or reply target.
+ * 
+ * Format: "commentId-replyId" for replies, "commentId" for comments
+ * 
+ * @param {Object} [target] - Target with commentId and optional replyId
+ * @returns {string} Target key
+ */
 export function buildTargetKey(target) {
   return target?.replyId ? `${target.commentId}-${target.replyId}` : `${target?.commentId ?? ""}`;
 }
 
+/**
+ * Extracts media items from a comment (primary + attachments).
+ * 
+ * Handles multiple media sources:
+ * - comment.media (primary media)
+ * - comment.attachments.media (additional media)
+ * 
+ * Returns up to 4 media items with normalized structure.
+ * Supports string URLs or media objects with type, alt, poster, etc.
+ * 
+ * @param {Object} [comment] - Comment object with media/attachments
+ * @returns {Array} Array of normalized media items (max 4)
+ */
 export function mapCommentMediaItems(comment) {
   if (!comment) return [];
 
