@@ -11,7 +11,7 @@ import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../contexts/NewsProfileContext";
 import { useI18n } from "../../contexts/I18nContext";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
-import useHistoryController from "./logic/useHistoryController";
+import useHistoryController from "./hooks/useHistoryController";
 import { HISTORY_TABS } from "./feature-data/history.tabs";
 import HistoryTabs from "./parts/HistoryTabs/HistoryTabs";
 import HistoryPeoplePanel from "./parts/HistoryPeoplePanel/HistoryPeoplePanel";

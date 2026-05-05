@@ -3,7 +3,7 @@ import ProfileActionGroup from "../../../../../components/uiUtils/ProfileActionG
 import { formatCreatedMonthYear } from "../../../../../utils/date";
 import { formatNumber } from "../../../../../utils/numbers";
 import { useI18n } from "../../../../../contexts/I18nContext";
-import { getForumRoleLabel } from "../../../logic/forumRoleLabels";
+import { getForumRoleLabel } from "../../../model/forumRoleLabels";
 import styles from "./ForumDetailInfoPanel.module.css";
 
 export function ForumDetailInfoPanel({

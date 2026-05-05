@@ -43,7 +43,7 @@ describe("Feed behavior contract status", () => {
   });
 
   it("Forums no mantiene handlers manuales de detalle", () => {
-    const source = read("src/interfaces/Forums/logic/useForumsNewsActions.js");
+    const source = read("src/interfaces/Forums/hooks/useForumsNewsActions.js");
 
     expect(source).not.toMatch(/openNewsDetail:\s*\(/);
     expect(source).not.toMatch(/openOpinionDetail:\s*\(/);
@@ -52,8 +52,8 @@ describe("Feed behavior contract status", () => {
   });
 
   it("AddNewsToList mantiene preview embedded explicito sin registry", () => {
-    const adapterSource = read("src/interfaces/Lists/logic/AddNewsToListFeedAdapter.js");
-    const controllerSource = read("src/interfaces/Lists/logic/useListsController.js");
+    const adapterSource = read("src/interfaces/Lists/adapters/AddNewsToListFeedAdapter.js");
+    const controllerSource = read("src/interfaces/Lists/hooks/useListsController.js");
 
     expect(adapterSource).toContain("onPreviewNews");
     expect(controllerSource).toContain("createAddNewsToListFeedBehaviorContract");

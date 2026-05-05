@@ -1,7 +1,7 @@
 /**
  * Frontera de modulo ForumDetail:
  * - `ForumDetail.page.jsx`: composicion principal del detalle.
- * - `logic/useForumDetailController.js`: orquestacion y estado de dominio.
+ * - `hooks/useForumDetailController.js`: orquestacion y estado de dominio.
  * - `feature-data/`: datos auxiliares del detalle.
  * - `parts/`: secciones visuales del detalle del foro.
  */

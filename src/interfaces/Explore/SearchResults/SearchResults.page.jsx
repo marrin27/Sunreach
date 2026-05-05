@@ -13,7 +13,7 @@ import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader
 import PeopleResultsList from "./parts/PeopleResultsList/PeopleResultsList";
 import NewsResultsList from "./parts/NewsResultsList/NewsResultsList";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
-import useSearchResultsController from "./logic/useSearchResultsController";
+import useSearchResultsController from "./hooks/useSearchResultsController";
 
 /**
  * Vista dedicada a mostrar resultados ficticios de busqueda dentro de Explorar.

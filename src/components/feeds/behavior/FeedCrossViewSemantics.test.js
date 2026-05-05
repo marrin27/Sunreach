@@ -3,14 +3,14 @@ import {
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
 } from "./FeedInteractionRouter";
-import { createHomeFeedBehaviorContract } from "../../../interfaces/Home/logic/HomeFeedAdapter";
-import { createHistoryFeedBehaviorContract } from "../../../interfaces/History/logic/HistoryFeedAdapter";
-import { createProfileFeedBehaviorContract } from "../../../interfaces/Profile/logic/ProfileFeedAdapter";
-import { createTrendDetailFeedBehaviorContract } from "../../../interfaces/Explore/TrendDetail/logic/trendDetailFeedAdapter";
-import { createSearchResultsFeedBehaviorContract } from "../../../interfaces/Explore/SearchResults/logic/searchResultsFeedAdapter";
-import { createListDetailFeedBehaviorContract } from "../../../interfaces/Lists/logic/ListDetailFeedAdapter";
-import { createForumFeedBehaviorContract } from "../../../interfaces/Forums/logic/ForumFeedAdapter";
-import { createAddNewsToListFeedBehaviorContract } from "../../../interfaces/Lists/logic/AddNewsToListFeedAdapter";
+import { createHomeFeedBehaviorContract } from "../../../interfaces/Home/adapters/HomeFeedAdapter";
+import { createHistoryFeedBehaviorContract } from "../../../interfaces/History/adapters/HistoryFeedAdapter";
+import { createProfileFeedBehaviorContract } from "../../../interfaces/Profile/adapters/ProfileFeedAdapter";
+import { createTrendDetailFeedBehaviorContract } from "../../../interfaces/Explore/TrendDetail/adapters/trendDetailFeedAdapter";
+import { createSearchResultsFeedBehaviorContract } from "../../../interfaces/Explore/SearchResults/adapters/searchResultsFeedAdapter";
+import { createListDetailFeedBehaviorContract } from "../../../interfaces/Lists/adapters/ListDetailFeedAdapter";
+import { createForumFeedBehaviorContract } from "../../../interfaces/Forums/adapters/ForumFeedAdapter";
+import { createAddNewsToListFeedBehaviorContract } from "../../../interfaces/Lists/adapters/AddNewsToListFeedAdapter";
 
 const entity = { id: "news-1", handle: "@radardeportivo" };
 const media = { id: "media-1", type: "photo" };

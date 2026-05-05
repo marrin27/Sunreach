@@ -8,7 +8,7 @@ import { SidebarActionsProvider } from "../../../contexts/SidebarActionsContext"
 import { NewsProfileProvider } from "../../../contexts/NewsProfileContext";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
 import { useI18n } from "../../../contexts/I18nContext";
-import useTrendDetailController, { TREND_DETAIL_CONVERSATION_TABS } from "./logic/useTrendDetailController";
+import useTrendDetailController, { TREND_DETAIL_CONVERSATION_TABS } from "./hooks/useTrendDetailController";
 
 /**
  * Interfaz dedicada a mostrar el detalle de una tendencia concreta imitando el

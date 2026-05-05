@@ -25,7 +25,7 @@ import { useAppShell } from "../../contexts/AppShellContext";
 import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
 import { useViewStateScope } from "../../contexts/ViewStateScopeContext";
 import { useI18n } from "../../contexts/I18nContext";
-import useExploreController from "./logic/useExploreController";
+import useExploreController from "./hooks/useExploreController";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 
 export default function ExplorePage({

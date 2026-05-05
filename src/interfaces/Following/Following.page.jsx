@@ -5,7 +5,7 @@ import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
 import FollowingProfilesSection from "./parts/FollowingProfilesSection/FollowingProfilesSection";
 import FollowingAside from "./parts/FollowingAside/FollowingAside";
-import { useFollowingController } from "./logic";
+import { useFollowingController } from "./hooks";
 import { useI18n } from "../../contexts/I18nContext";
 
 export default function FollowingPage() {

@@ -1,8 +1,8 @@
 import { getLinkLabel } from "../../../../features/lists/model/linkLabels";
 import { getListDisplayName } from "../../../../features/lists/model/listFormatting";
 import { useI18n } from "../../../../contexts/I18nContext";
-import { buildListPreviewModel } from "../../feature-data/lists.previewModel";
-import { getListPermissions } from "../../feature-data/lists.permissions";
+import { getListPermissions } from "../../model/listPermissionsModel";
+import { buildListPreviewModel } from "../../model/listPreviewModel";
 import ListContextMenu from "../ListContextMenu/ListContextMenu";
 import styles from "./ListsOverviewItem.module.css";
 

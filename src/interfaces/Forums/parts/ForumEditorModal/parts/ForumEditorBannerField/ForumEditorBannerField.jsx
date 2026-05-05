@@ -1,6 +1,6 @@
 import entityEditorPatterns from "../../../../../../styles/EntityEditorPatterns.module.css";
 import { useI18n } from "../../../../../../contexts/I18nContext";
-import { useForumEditorBannerState } from "../../ForumEditorModalContext";
+import { useForumEditorBannerState } from "../../context/ForumEditorModalContext";
 import styles from "./ForumEditorBannerField.module.css";
 
 const buildCropImageStyle = (crop) => {

@@ -13,7 +13,7 @@ import ListsOverviewToolbar from "./parts/ListsOverviewToolbar/ListsOverviewTool
 import ListsOverview from "./parts/ListsOverview/ListsOverview";
 import ListsAside from "./parts/ListsAside/ListsAside";
 import ListsModalHost from "./parts/ListsModalHost/ListsModalHost";
-import { useListsController } from "./logic";
+import { useListsController } from "./hooks";
 
 export default function ListsPage({ onNavigatePath } = {}) {
   const { t } = useI18n();

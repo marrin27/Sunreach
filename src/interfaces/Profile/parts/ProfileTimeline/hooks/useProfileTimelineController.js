@@ -9,7 +9,7 @@ import { LISTS_OVERVIEW } from "../../../../../features/lists/repositories/listR
 import { CURRENT_PROFILE_HANDLE } from "../../../../../mockData/profiles";
 import { getOpinionsByProfileHandle } from "../../../../../repositories/opinion/selectors";
 import { getListDisplayName } from "../../../../../features/lists/model/listFormatting";
-import { createProfileFeedBehaviorContract } from "../../../logic/ProfileFeedAdapter";
+import { createProfileFeedBehaviorContract } from "../../../adapters/ProfileFeedAdapter";
 import { buildProfileTabPath } from "@/application/routing/viewRouteHelpers";
 
 export default function useProfileTimelineController({

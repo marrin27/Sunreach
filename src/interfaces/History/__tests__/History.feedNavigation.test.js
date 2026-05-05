@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 
 describe("History feed navigation ownership", () => {
-  const logicPath = path.resolve(__dirname, "../logic/useHistoryController.js");
+  const logicPath = path.resolve(__dirname, "../hooks/useHistoryController.js");
 
   it("does not navigate directly to feed detail routes from local logic", () => {
     const source = fs.readFileSync(logicPath, "utf8");

@@ -9,7 +9,7 @@ import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import NotificationsTabs from "./parts/NotificationsTabs/NotificationsTabs";
 import NotificationsList from "./parts/NotificationsList/NotificationsList";
 import NotificationsAside from "./parts/NotificationsAside/NotificationsAside";
-import { useNotificationsController } from "./logic";
+import { useNotificationsController } from "./hooks";
 import { NOTIFICATION_TABS } from "./feature-data/notifications.tabs";
 
 export default function NotificationsPage() {

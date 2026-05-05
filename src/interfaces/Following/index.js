@@ -1,7 +1,8 @@
 /**
  * Frontera de módulo Siguiendo:
- * - `FollowingPage.jsx`: entry de interfaz y composición general.
- * - `logic/`: estado de dominio, handlers y navegación.
+ * - `Following.page.jsx`: entry de interfaz y composición general.
+ * - `hooks/`: estado de dominio, handlers y navegación.
+ * - `model/`: derivadores puros de preferencias y perfiles.
  * - `parts/`: bloques visuales específicos de la interfaz.
  */
 export { default } from "./Following.page";

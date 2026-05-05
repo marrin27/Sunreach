@@ -14,7 +14,7 @@ import {
   ForumDetailMembersPanel,
   ForumDetailTabs,
 } from "./parts";
-import { useForumDetailController } from "./logic";
+import { useForumDetailController } from "./hooks";
 import { useI18n } from "../../../contexts/I18nContext";
 
 export default function ForumDetailView({
