@@ -1,7 +1,7 @@
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
-import { buildPathWithQuery, resolveSafeReturnPath } from "./nextNavigationContract";
+import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/routing/nextNavigationContract";
 import { logFeedDebug } from "./feedDebug";
-import { parseScopeSegment } from "@/shared/routing/scopeContext";
+import { parseScopeSegment } from "@/application/routing/scopeContext";
 
 function resolveRouteContextFromScope(scope) {
   const parsedScope = parseScopeSegment(scope);

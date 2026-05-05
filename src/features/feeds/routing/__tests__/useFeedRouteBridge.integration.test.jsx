@@ -5,7 +5,7 @@ import useFeedRouteBridge from "../useFeedRouteBridge";
 const mockNavigate = jest.fn();
 let mockLocation = { pathname: "/home", search: "" };
 
-jest.mock("@/shared/navigation/clientRouter", () => ({
+jest.mock("@/application/routing/clientRouter", () => ({
   useClientNavigate: () => mockNavigate,
   useClientLocation: () => ({ ...mockLocation, state: null }),
 }));

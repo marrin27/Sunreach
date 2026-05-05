@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { NAV_ITEMS, resolveNavigationId } from "../../../shared/routing/navigationRegistry";
+import { NAV_ITEMS, resolveNavigationId } from "@/application/routing/navigationRegistry";
 import AppShellContext from "../../../contexts/AppShellContext";
 import { useSidebarActions } from "../../../contexts/SidebarActionsContext";
 import { useI18n } from "../../../contexts/I18nContext";

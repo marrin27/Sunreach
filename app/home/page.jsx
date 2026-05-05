@@ -2,7 +2,7 @@
 
 import { HomePageRouteStandalone } from "@/application/pages/HomePageRoute";
 import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
-import { HOME_PATH } from "@/shared/routing/routePaths";
+import { HOME_PATH } from "@/application/routing/routePaths";
 
 export default function HomeRoutePage() {
   return (

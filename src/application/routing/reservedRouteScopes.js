@@ -1,6 +1,6 @@
-import { buildRouteTextToken } from "@/shared/navigation/routeText";
-import { normalizeHomeFeedTab } from "@/shared/navigation/homeFeedTabs";
-import { normalizeForumsTab } from "@/shared/navigation/forumsTabs";
+import { buildRouteTextToken } from "@/application/routing/routeText";
+import { normalizeHomeFeedTab } from "@/application/routing/homeFeedTabs";
+import { normalizeForumsTab } from "@/application/routing/forumsTabs";
 import { ROUTE_PATHS } from "./routePaths";
 
 const RESERVED_SCOPE_PATH_BUILDERS = new Map([

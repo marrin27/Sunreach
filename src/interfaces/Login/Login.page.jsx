@@ -2,7 +2,7 @@ import { useState } from "react";
 import styles from "./Login.module.css";
 import { LOGIN_HIGHLIGHTS, loginWithEmail } from "./feature-data";
 import { useI18n } from "../../contexts/I18nContext";
-import { persistClientAuthToken } from "../../shared/navigation/authNavigationContract";
+import { persistClientAuthToken } from "@/application/routing/authNavigationContract";
 
 export default function LoginPage({ onLogin } = {}) {
   const { t } = useI18n();

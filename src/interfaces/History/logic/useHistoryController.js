@@ -29,7 +29,7 @@ import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
 import { useAppShell } from "../../../contexts/AppShellContext";
 import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
 import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
-import { buildHistoryTabPath } from "../../../shared/routing/viewRouteHelpers";
+import { buildHistoryTabPath } from "@/application/routing/viewRouteHelpers";
 import { createHistorySnapshot, persistHistorySnapshot } from "./historySnapshot";
 import { createHistoryFeedBehaviorContract } from "./HistoryFeedAdapter";
 
@@ -370,4 +370,6 @@ export function useHistoryController({ onNavigatePath } = {}) {
     topExploreTrends,
   };
 }
+
+export default useHistoryController;
 

@@ -1,7 +1,7 @@
 import { buildAggregatedViewerMediaItems } from "@/components/feeds/detailPanel/utils/inlineMediaViewer";
 import { normalizeMediaCollection } from "@/components/feeds/shared/media/normalizeMediaItem";
-import { sanitizeNonMediaReturnPath } from "@/shared/navigation/nonMediaReturnPath";
-import { logFeedDebug } from "@/shared/navigation/feedDebug";
+import { sanitizeNonMediaReturnPath } from "@/features/feeds/routing/nonMediaReturnPath";
+import { logFeedDebug } from "@/features/feeds/routing/feedDebug";
 
 export function resolveMediaReturnPath({
   nonMediaReturnTo,

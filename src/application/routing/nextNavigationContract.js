@@ -1,4 +1,4 @@
-import { ROUTE_PATHS } from "@/shared/routing/routePaths";
+import { ROUTE_PATHS } from "@/application/routing/routePaths";
 
 function normalizeCandidatePath(value) {
   if (typeof value !== "string") return null;

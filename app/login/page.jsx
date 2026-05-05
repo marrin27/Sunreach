@@ -3,10 +3,10 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { LoginPageRouteStandalone } from "@/application/pages/LoginPageRoute";
-import { useUiStore } from "@/shared/state/uiStore";
-import { resolveAuthFromPath } from "@/shared/navigation/authNavigationContract";
+import { useUiStore } from "@/application/state/uiStore";
+import { resolveAuthFromPath } from "@/application/routing/authNavigationContract";
 import RoutePageShell from "@/application/appRouter/shell/RoutePageShell";
-import { HOME_PATH } from "@/shared/routing/routePaths";
+import { HOME_PATH } from "@/application/routing/routePaths";
 
 function LoginRouteContent({ searchWithPrefix, replace }) {
   const router = useRouter();

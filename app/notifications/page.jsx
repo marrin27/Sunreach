@@ -2,7 +2,7 @@
 
 import { NotificationsPageRouteStandalone } from "@/application/pages/NotificationsPageRoute";
 import RoutePageShell from "@/application/appRouter/shell/RoutePageShell";
-import { NOTIFICATIONS_PATH } from "@/shared/routing/routePaths";
+import { NOTIFICATIONS_PATH } from "@/application/routing/routePaths";
 
 export default function NotificationsRoutePage() {
   return (

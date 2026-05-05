@@ -6,12 +6,12 @@ import SearchResultsView from "@/interfaces/Explore/SearchResults";
 import { ExploreSearchProvider } from "@/contexts/ExploreSearchContext";
 import DynamicScopedPageRoute from "@/application/state/createDynamicScopedPageRoute";
 import usePageMemory from "@/application/state/usePageMemory";
-import { EXPLORE_PATH, FORUMS_PATH } from "@/shared/routing/routePaths";
+import { EXPLORE_PATH, FORUMS_PATH } from "@/application/routing/routePaths";
 import {
   buildForumsSearchPath,
   buildSearchResultsPath,
-} from "@/shared/routing/viewRouteHelpers";
-import { parseRouteTextToken } from "@/shared/navigation/routeText";
+} from "@/application/routing/viewRouteHelpers";
+import { parseRouteTextToken } from "@/application/routing/routeText";
 
 function normalizeSearchRouteValue(searchParams = "") {
   const params = new URLSearchParams(searchParams);

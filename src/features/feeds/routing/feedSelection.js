@@ -1,4 +1,4 @@
-import { HOME_PATH } from "@/shared/routing/routePaths";
+import { HOME_PATH } from "@/application/routing/routePaths";
 
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};

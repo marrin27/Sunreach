@@ -1,4 +1,4 @@
-import openFeedDetailIfAvailable from "../../../shared/navigation/openFeedDetailIfAvailable";
+import openFeedDetailIfAvailable from "@/features/feeds/routing/openFeedDetailIfAvailable";
 import { resolveFeedMediaOptions } from "../../../components/feeds/behavior/feedBehaviorAdapterUtils";
 
 export function createForumFeedBehaviorContract({

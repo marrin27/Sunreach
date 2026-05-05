@@ -4,7 +4,7 @@ import { use } from "react";
 import { useRouter } from "next/navigation";
 import { ListsPageRouteStandalone } from "@/application/pages/ListsPageRoute";
 import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
-import { buildListPath } from "@/shared/routing/viewRouteHelpers";
+import { buildListPath } from "@/application/routing/viewRouteHelpers";
 
 export default function ListDetailRoutePage({ params }) {
   const router = useRouter();

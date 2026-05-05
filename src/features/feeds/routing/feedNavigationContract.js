@@ -9,7 +9,7 @@ import {
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import { resolveFeedRouteContext } from "./feedRouteContext";
 import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntityRepository";
-import { HOME_PATH } from "@/shared/routing/routePaths";
+import { HOME_PATH } from "@/application/routing/routePaths";
 
 function logFeedDebug() {}
 

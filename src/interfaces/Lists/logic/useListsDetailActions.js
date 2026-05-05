@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import useConfirmAction from "../../../hooks/useConfirmAction";
 import { useI18n } from "../../../contexts/I18nContext";
 import { getListDisplayName } from "../../../features/lists/model/listFormatting";
-import { buildListPath } from "../../../shared/routing/viewRouteHelpers";
+import { buildListPath } from "@/application/routing/viewRouteHelpers";
 
 export default function useListsDetailActions({
   activeList,

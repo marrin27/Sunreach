@@ -6,10 +6,10 @@ import { FeedMediaViewer } from "@/components/feeds/media/FeedMediaViewer";
 import NewsDetailPanel from "@/components/feeds/news/NewsDetailPanel";
 import OpinionDetailPanel from "@/components/feeds/opinion/detailPanel/OpinionDetailPanel";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
-import { logFeedDebug } from "@/shared/navigation/feedDebug";
+import { logFeedDebug } from "@/features/feeds/routing/feedDebug";
 import NextRouteHost from "../shell/NextRouteHost";
 import { buildProfileNavigationPath } from "../profile/profileNavigation";
-import { HOME_PATH } from "@/shared/routing/routePaths";
+import { HOME_PATH } from "@/application/routing/routePaths";
 
 export default function FeedMediaNextPage({
   entityType = "news",

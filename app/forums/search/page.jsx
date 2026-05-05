@@ -2,7 +2,7 @@
 
 import { SearchPageRouteStandalone } from "@/application/pages/SearchPageRoute";
 import RoutePageShell from "@/application/appRouter/shell/RoutePageShell";
-import { buildForumsSearchPath } from "@/shared/routing/viewRouteHelpers";
+import { buildForumsSearchPath } from "@/application/routing/viewRouteHelpers";
 
 export default function ForumsSearchRoutePage() {
   return (

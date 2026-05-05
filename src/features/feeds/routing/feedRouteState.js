@@ -7,8 +7,8 @@ import {
   buildProfileTabPath,
   buildSearchResultsPath,
   buildTrendPath,
-} from "@/shared/routing/viewRouteHelpers";
-import { FOLLOWING_PATH, HOME_PATH } from "@/shared/routing/routePaths";
+} from "@/application/routing/viewRouteHelpers";
+import { FOLLOWING_PATH, HOME_PATH } from "@/application/routing/routePaths";
 
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};

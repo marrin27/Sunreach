@@ -1,6 +1,6 @@
-import { appendReturnToQuery, resolveSafeReturnPath } from "@/shared/navigation/nextNavigationContract";
-import { HOME_PATH } from "@/shared/routing/routePaths";
-import { buildProfilePath } from "@/shared/routing/viewRouteHelpers";
+import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/routing/nextNavigationContract";
+import { HOME_PATH } from "@/application/routing/routePaths";
+import { buildProfilePath } from "@/application/routing/viewRouteHelpers";
 import { normalizeProfileHandle } from "@/repositories/profile/normalizers";
 import { hasProfileHandle } from "@/repositories/profile/selectors";
 

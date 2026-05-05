@@ -1,5 +1,5 @@
 import { buildPathWithQuery, resolveSafeReturnPath } from "./nextNavigationContract";
-import { ROUTE_PATHS } from "@/shared/routing/routePaths";
+import { ROUTE_PATHS } from "@/application/routing/routePaths";
 
 export const AUTH_FROM_QUERY_KEY = "from";
 export const AUTH_TOKEN_COOKIE_KEY = "app_token";

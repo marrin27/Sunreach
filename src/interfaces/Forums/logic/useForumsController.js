@@ -21,7 +21,7 @@ import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
 import {
   normalizeForumDetailTab,
   normalizeForumsTab as normalizeForumsOverviewTab,
-} from "../../../shared/navigation/forumsTabs";
+} from "@/application/routing/forumsTabs";
 import useForumsDerivedData from "./useForumsDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForumsForumActions from "./useForumsForumActions";
@@ -32,8 +32,8 @@ import {
   buildForumsTabPath,
   buildForumPath,
   buildForumsSearchPath,
-} from "../../../shared/routing/viewRouteHelpers";
-import { appendReturnToQuery } from "../../../shared/navigation/nextNavigationContract";
+} from "@/application/routing/viewRouteHelpers";
+import { appendReturnToQuery } from "@/application/routing/nextNavigationContract";
 
 function logForumsDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;

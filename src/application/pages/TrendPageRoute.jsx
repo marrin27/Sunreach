@@ -3,8 +3,8 @@
  */
 import TrendDetailPage from "@/interfaces/Explore/TrendDetail";
 import ScopedPageRoute from "@/application/state/createScopedPageRoute";
-import { readNavigationContext, resolveSafeReturnPath } from "@/shared/navigation/nextNavigationContract";
-import { EXPLORE_PATH } from "@/shared/routing/routePaths";
+import { readNavigationContext, resolveSafeReturnPath } from "@/application/routing/nextNavigationContract";
+import { EXPLORE_PATH } from "@/application/routing/routePaths";
 
 function resolveTrendReturnPath(search = "") {
   const navigationContext = readNavigationContext({ search });

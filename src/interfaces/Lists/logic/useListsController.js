@@ -16,7 +16,7 @@ import useListSelection from "../hooks/useListSelection";
 import useListsDerivedData from "./useListsDerivedData";
 import useListsDetailActions from "./useListsDetailActions";
 import useListsNavigation from "./useListsNavigation";
-import { buildListPath } from "../../../shared/routing/viewRouteHelpers";
+import { buildListPath } from "@/application/routing/viewRouteHelpers";
 import { createAddNewsToListFeedBehaviorContract } from "./AddNewsToListFeedAdapter";
 import { createListDetailFeedBehaviorContract } from "./ListDetailFeedAdapter";
 import { createListsFeedBehaviorContract } from "./ListsFeedAdapter";

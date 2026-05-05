@@ -2,9 +2,9 @@
  * @file Ruta de aplicación para LoginPage.
  */
 import LoginPage from "@/interfaces/Login";
-import { useUiStore } from "@/shared/state/uiStore";
-import { resolveAuthFromPath } from "@/shared/navigation/authNavigationContract";
-import { HOME_PATH } from "@/shared/routing/routePaths";
+import { useUiStore } from "@/application/state/uiStore";
+import { resolveAuthFromPath } from "@/application/routing/authNavigationContract";
+import { HOME_PATH } from "@/application/routing/routePaths";
 
 export function LoginPageRouteView({ search = "", stateFrom = null, onNavigatePath } = {}) {
   const { setIsAuthenticated } = useUiStore();

@@ -24,9 +24,9 @@
  */
 import { ROUTE_PATHS } from "./routePaths";
 import { getNavigationPath } from "./navigationRegistry";
-import { buildRouteQueryString } from "@/shared/navigation/routeText";
-import { normalizeHomeFeedTab } from "@/shared/navigation/homeFeedTabs";
-import { normalizeForumsTab } from "@/shared/navigation/forumsTabs";
+import { buildRouteQueryString } from "@/application/routing/routeText";
+import { normalizeHomeFeedTab } from "@/application/routing/homeFeedTabs";
+import { normalizeForumsTab } from "@/application/routing/forumsTabs";
 
 /**
  * Gets the navigation path for a given section label.

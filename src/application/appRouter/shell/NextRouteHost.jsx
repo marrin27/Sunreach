@@ -4,22 +4,22 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AppShellProvider } from "@/contexts/AppShellContext";
 import { FeedInteractionProvider } from "@/contexts/FeedInteractionContext";
-import { createFeedNavigationContract } from "@/shared/navigation/feedNavigationContract";
-import resolveActiveSection from "@/shared/navigation/resolveActiveSection";
-import { resolveSafeReturnPath } from "@/shared/navigation/nextNavigationContract";
-import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "@/shared/routing/routePaths";
+import { createFeedNavigationContract } from "@/features/feeds/routing/feedNavigationContract";
+import resolveActiveSection from "@/application/routing/resolveActiveSection";
+import { resolveSafeReturnPath } from "@/application/routing/nextNavigationContract";
+import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "@/application/routing/routePaths";
 import {
   buildProfilePath,
   buildTrendPath,
   getPathForSection,
-} from "@/shared/routing/viewRouteHelpers";
+} from "@/application/routing/viewRouteHelpers";
 import { CURRENT_PROFILE_HANDLE } from "@/mockData/profiles";
 import { buildProfileNavigationPath } from "../profile/profileNavigation";
 import {
   buildLoginPath,
   clearClientAuthSession,
   hasClientAuthSession,
-} from "@/shared/navigation/authNavigationContract";
+} from "@/application/routing/authNavigationContract";
 
 function normalizeSectionPath(section) {
   const normalized = String(section ?? "").trim();

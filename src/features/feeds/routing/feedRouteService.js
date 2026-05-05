@@ -1,7 +1,7 @@
-import { appendReturnToQuery, resolveSafeReturnPath } from "@/shared/navigation/nextNavigationContract";
-import { buildRouteTextToken } from "@/shared/navigation/routeText";
-import { ROUTE_PATHS } from "@/shared/routing/routePaths";
-import { normalizeForumScope, parseScopeSegment } from "@/shared/routing/scopeContext";
+import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/routing/nextNavigationContract";
+import { buildRouteTextToken } from "@/application/routing/routeText";
+import { ROUTE_PATHS } from "@/application/routing/routePaths";
+import { normalizeForumScope, parseScopeSegment } from "@/application/routing/scopeContext";
 import { hasProfileHandle } from "@/repositories/profile/selectors";
 
 function normalizeMediaType(value) {

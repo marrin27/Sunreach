@@ -6,7 +6,7 @@ import { UserListsProvider } from "@/features/lists/contexts/UserListsContext";
 import { MediaPlaybackProvider } from "@/contexts/MediaPlaybackContext";
 import { AppStateProvider } from "@/contexts/AppStateContext";
 import { I18nProvider } from "@/contexts/I18nContext";
-import { UiStoreProvider } from "@/shared/state/uiStore";
+import { UiStoreProvider } from "@/application/state/uiStore";
 import { PageMemoryProvider } from "@/application/state/pageMemoryStore";
 import FeedbackToastRenderer from "@/components/feedback/FeedbackToastRenderer";
 

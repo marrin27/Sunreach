@@ -3,7 +3,7 @@
  */
 import HistoryPage from "@/interfaces/History";
 import ScopedPageRoute from "@/application/state/createScopedPageRoute";
-import { HISTORY_PATH } from "@/shared/routing/routePaths";
+import { HISTORY_PATH } from "@/application/routing/routePaths";
 
 function parseHistoryRouteState(pathname = "") {
   const [, queryString = ""] = String(pathname ?? "").split("?");

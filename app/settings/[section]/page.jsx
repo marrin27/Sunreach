@@ -4,7 +4,7 @@ import { use } from "react";
 import { useRouter } from "next/navigation";
 import { SettingsPageRouteStandalone } from "@/application/pages/SettingsPageRoute";
 import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
-import { buildSettingsPath } from "@/shared/routing/viewRouteHelpers";
+import { buildSettingsPath } from "@/application/routing/viewRouteHelpers";
 
 export default function SettingsSectionRoutePage({ params }) {
   const router = useRouter();

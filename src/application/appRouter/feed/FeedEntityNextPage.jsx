@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FeedDetailPanel, OpinionDetailPanel } from "@/components/feeds";
 import NextRouteHost from "../shell/NextRouteHost";
 import { buildProfileNavigationPath } from "../profile/profileNavigation";
-import { HOME_PATH } from "@/shared/routing/routePaths";
+import { HOME_PATH } from "@/application/routing/routePaths";
 
 export default function FeedEntityNextPage({ entityType, entity, fallbackBackPath = null }) {
   const router = useRouter();
