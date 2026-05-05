@@ -5,7 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useClientNavigate } from "@/application/routing/clientRouter";
+import { useClientNavigate } from "@/application/navigation/clientNavigation";
 
 import { SEARCH_INPUT_LIMITS } from "../../../components/uiUtils/searchLimits";
 import useRememberState from "../../../hooks/useRememberState";
@@ -16,7 +16,7 @@ import {
   SEARCH_SUGGESTION_PROFILES as searchSuggestionProfiles,
 } from "../../../features/search/repositories/searchRepository";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "../../../components/uiUtils/searchSuggestionQuickActions";
-import { buildExploreTabPath, buildSearchResultsPath } from "@/application/routing/viewRouteHelpers";
+import { buildExploreTabPath, buildSearchResultsPath } from "@/application/navigation/viewPaths";
 import { buildSearchSuggestionEntries } from "../../../components/uiUtils/searchSuggestions";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;

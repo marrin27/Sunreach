@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useClientNavigate } from "@/application/routing/clientRouter";
+import { useClientNavigate } from "@/application/navigation/clientNavigation";
 
 import { useFeedback } from "../../../contexts/FeedbackContext";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
@@ -9,7 +9,7 @@ import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
 import useProfileDerivedData from "./useProfileDerivedData";
 import useProfileDetailActions from "./useProfileDetailActions";
 import useProfileNavigation from "./useProfileViewNavigation";
-import { buildProfileTabPath } from "@/application/routing/viewRouteHelpers";
+import { buildProfileTabPath } from "@/application/navigation/viewPaths";
 
 export default function useProfileController({
   profileHandle,

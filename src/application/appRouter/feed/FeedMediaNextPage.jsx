@@ -9,7 +9,7 @@ import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import { logFeedDebug } from "@/features/feeds/routing/feedDebug";
 import NextRouteHost from "../shell/NextRouteHost";
 import { buildProfileNavigationPath } from "../profile/profileNavigation";
-import { HOME_PATH } from "@/application/routing/routePaths";
+import { HOME_PATH } from "@/application/navigation/paths";
 
 export default function FeedMediaNextPage({
   entityType = "news",

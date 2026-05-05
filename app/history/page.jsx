@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { HistoryPageRouteStandalone } from "@/application/pages/HistoryPageRoute";
 import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
-import { HISTORY_PATH } from "@/application/routing/routePaths";
+import { HISTORY_PATH } from "@/application/navigation/paths";
 
 function HistoryRoutePageContent() {
   const router = useRouter();

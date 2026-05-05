@@ -3,7 +3,7 @@
  */
 import SettingsPage from "@/interfaces/Settings";
 import ScopedPageRoute from "@/application/state/createScopedPageRoute";
-import { SETTINGS_PATH } from "@/application/routing/routePaths";
+import { SETTINGS_PATH } from "@/application/navigation/paths";
 
 export function SettingsPageRouteView({ pathname, section, onNavigatePath } = {}) {
   return (

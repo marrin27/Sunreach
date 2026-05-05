@@ -3,7 +3,7 @@
  */
 import { createContext, useContext, useMemo, useState, useEffect } from "react";
 import { logFontSizeDebug, readFontSizeDomSnapshot } from "@/utils/debug/fontSizeDebug";
-import { hasClientAuthSession } from "@/application/routing/authNavigationContract";
+import { hasClientAuthSession } from "@/application/auth/authSession";
 
 const UiStoreContext = createContext(null);
 

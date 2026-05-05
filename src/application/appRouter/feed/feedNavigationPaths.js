@@ -1,5 +1,5 @@
-import { resolveSafeReturnPath } from "@/application/routing/nextNavigationContract";
-import { ROUTE_PATHS } from "@/application/routing/routePaths";
+import { resolveSafeReturnPath } from "@/application/navigation/query";
+import { ROUTE_PATHS } from "@/application/navigation/paths";
 
 export function resolveDetailBackPath({ nonMediaReturnTo, returnTo, fallbackPath = ROUTE_PATHS.home }) {
   return resolveSafeReturnPath(nonMediaReturnTo, resolveSafeReturnPath(returnTo, fallbackPath));

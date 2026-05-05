@@ -2,7 +2,7 @@
 
 import { SearchPageRouteStandalone } from "@/application/pages/SearchPageRoute";
 import RoutePageShell from "@/application/appRouter/shell/RoutePageShell";
-import { buildSearchResultsPath } from "@/application/routing/viewRouteHelpers";
+import { buildSearchResultsPath } from "@/application/navigation/viewPaths";
 
 export default function ExploreSearchRoutePage() {
   return (

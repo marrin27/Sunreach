@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useClientLocation } from "@/application/routing/clientRouter";
+import { useClientLocation } from "@/application/navigation/clientNavigation";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../hooks/useDetailSelection";

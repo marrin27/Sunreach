@@ -2,12 +2,12 @@ import { getForoByRouteId } from "@/features/forums/repositories/forum";
 import { normalizeProfileHandle } from "@/repositories/profile/normalizers";
 import { hasProfileHandle } from "@/repositories/profile/selectors";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
-import { normalizeForumScope, parseScopeSegment } from "@/application/routing/scopeContext";
+import { normalizeForumScope, parseScopeSegment } from "@/application/navigation/scopes";
 import {
   normalizeReservedScopeSegment,
   resolveReservedScopePath,
   resolveReservedScopeTabPath,
-} from "@/application/routing/reservedRouteScopes";
+} from "@/application/navigation/reservedScopes";
 
 function normalizeForumScopeSegment(value) {
   return normalizeForumScope(value) ?? normalizeReservedScopeSegment(value);

@@ -5,7 +5,7 @@ import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
 import { FOLLOWING_PROFILES } from "../../../features/following/repositories/followingRepository";
 import { buildForumHomeFeedData } from "../../../features/forums/repositories/forum";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
-import { normalizeHomeFeedTab } from "@/application/routing/homeFeedTabs";
+import { normalizeHomeFeedTab } from "@/application/navigation/tabs/homeFeedTabs";
 import {
   buildFollowingProfileIndex,
   buildSubscriptions,

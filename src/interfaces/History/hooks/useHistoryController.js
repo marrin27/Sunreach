@@ -29,7 +29,7 @@ import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
 import { useAppShell } from "../../../contexts/AppShellContext";
 import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
 import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
-import { buildHistoryTabPath } from "@/application/routing/viewRouteHelpers";
+import { buildHistoryTabPath } from "@/application/navigation/viewPaths";
 import { createHistoryFeedBehaviorContract } from "../adapters/HistoryFeedAdapter";
 import { createHistorySnapshot, persistHistorySnapshot } from "../state/historySnapshot";
 

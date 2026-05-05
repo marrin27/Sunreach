@@ -7,7 +7,7 @@ import useHomeInteractions from "../useHomeInteractions";
 const mockNavigate = jest.fn();
 let mockLocation = { pathname: "/home", search: "" };
 
-jest.mock("@/application/routing/clientRouter", () => ({
+jest.mock("@/application/navigation/clientNavigation", () => ({
   useClientNavigate: () => mockNavigate,
   useClientLocation: () => ({ ...mockLocation, state: null }),
 }));

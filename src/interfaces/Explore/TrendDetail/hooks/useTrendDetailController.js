@@ -30,7 +30,7 @@ import { useFeedInteraction } from "../../../../contexts/FeedInteractionContext"
 import { useAppShell } from "../../../../contexts/AppShellContext";
 import { useI18n } from "../../../../contexts/I18nContext";
 import { translateStatic } from "../../../../i18n/translateStatic";
-import { ROUTE_PATHS } from "@/application/routing/routePaths";
+import { ROUTE_PATHS } from "@/application/navigation/paths";
 import { createTrendDetailFeedBehaviorContract } from "../adapters/trendDetailFeedAdapter";
 
 export const TREND_DETAIL_CONVERSATION_TABS = [

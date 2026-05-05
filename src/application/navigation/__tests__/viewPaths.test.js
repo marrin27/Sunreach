@@ -9,7 +9,7 @@ import {
   NOTIFICATIONS_PATH,
   SETTINGS_PATH,
   ROUTE_PATHS,
-} from "../routePaths";
+} from "../paths";
 import {
   buildForumPath,
   buildForumsSearchPath,
@@ -18,9 +18,9 @@ import {
   buildSearchResultsPath,
   buildSettingsPath,
   buildTrendPath,
-} from "../viewRouteHelpers";
+} from "../viewPaths";
 
-describe("FeedRouteService and viewRouteHelpers", () => {
+describe("FeedRouteService and viewPaths", () => {
   it("FeedRouteService uses one scope (@handle or forum) for news/opinion", () => {
     expect(
       FeedRouteService.buildDetailPath({

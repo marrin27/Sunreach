@@ -3,8 +3,8 @@
 import { use } from "react";
 import { HomePageRouteStandalone } from "@/application/pages/HomePageRoute";
 import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
-import { HOME_PATH } from "@/application/routing/routePaths";
-import { buildHomeFeedPath } from "@/application/routing/viewRouteHelpers";
+import { HOME_PATH } from "@/application/navigation/paths";
+import { buildHomeFeedPath } from "@/application/navigation/viewPaths";
 
 export default function HomeTabRoutePage({ params }) {
   const routeParams = use(params);

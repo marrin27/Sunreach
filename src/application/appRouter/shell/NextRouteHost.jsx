@@ -5,21 +5,21 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AppShellProvider } from "@/contexts/AppShellContext";
 import { FeedInteractionProvider } from "@/contexts/FeedInteractionContext";
 import { createFeedNavigationContract } from "@/features/feeds/routing/feedNavigationContract";
-import resolveActiveSection from "@/application/routing/resolveActiveSection";
-import { resolveSafeReturnPath } from "@/application/routing/nextNavigationContract";
-import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "@/application/routing/routePaths";
+import resolveActiveSection from "@/application/appRouter/shell/resolveActiveSection";
+import { resolveSafeReturnPath } from "@/application/navigation/query";
+import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "@/application/navigation/paths";
 import {
   buildProfilePath,
   buildTrendPath,
   getPathForSection,
-} from "@/application/routing/viewRouteHelpers";
+} from "@/application/navigation/viewPaths";
 import { CURRENT_PROFILE_HANDLE } from "@/mockData/profiles";
 import { buildProfileNavigationPath } from "../profile/profileNavigation";
 import {
   buildLoginPath,
   clearClientAuthSession,
   hasClientAuthSession,
-} from "@/application/routing/authNavigationContract";
+} from "@/application/auth/authSession";
 
 function normalizeSectionPath(section) {
   const normalized = String(section ?? "").trim();

@@ -3,7 +3,7 @@ import FeedEntityNextPage from "@/application/appRouter/feed/FeedEntityNextPage"
 import { resolveServerRouteProps } from "@/application/appRouter/shell/resolveServerRouteProps";
 import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntityRepository";
 import { resolveDetailBackPathFromSearchParams } from "@/application/appRouter/feed/feedNavigationPaths";
-import { ROUTE_PATHS } from "@/application/routing/routePaths";
+import { ROUTE_PATHS } from "@/application/navigation/paths";
 
 export default async function OpinionDetailPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({

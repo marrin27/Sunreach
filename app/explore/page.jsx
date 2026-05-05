@@ -2,7 +2,7 @@
 
 import { ExplorePageRouteStandalone } from "@/application/pages/ExplorePageRoute";
 import RoutePageShell from "@/application/appRouter/shell/RoutePageShell";
-import { EXPLORE_PATH } from "@/application/routing/routePaths";
+import { EXPLORE_PATH } from "@/application/navigation/paths";
 
 export default function ExploreRoutePage() {
   return (

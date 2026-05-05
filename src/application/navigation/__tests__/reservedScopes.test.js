@@ -1,9 +1,9 @@
 import {
   resolveReservedScopePath,
   resolveReservedScopeTabPath,
-} from "../reservedRouteScopes";
+} from "../reservedScopes";
 
-describe("reservedRouteScopes", () => {
+describe("reservedScopes", () => {
   it("resuelve rutas canónicas para scopes reservados de primer nivel", () => {
     expect(resolveReservedScopePath("home")).toBe("/home");
     expect(resolveReservedScopePath("notifications")).toBe("/notifications");

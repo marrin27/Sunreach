@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { getForoByRouteOrId } from "@/features/forums/repositories/forum";
 import { ForumsPageRouteStandalone } from "@/application/pages/ForumsPageRoute";
 import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
-import { FORUMS_PATH } from "@/application/routing/routePaths";
+import { FORUMS_PATH } from "@/application/navigation/paths";
 
 function logForumRoutePageDebug(tag, step, payload) {
   if (process.env.NODE_ENV === "production") return;

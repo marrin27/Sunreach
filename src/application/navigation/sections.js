@@ -1,4 +1,4 @@
-import { ROUTE_PATHS } from "./routePaths";
+import { ROUTE_PATHS } from "@/application/navigation/paths";
 import { translateStatic } from "@/i18n/translateStatic";
 
 const buildPathMatcher = (pathPrefix) => (pathname) => pathname.startsWith(pathPrefix);

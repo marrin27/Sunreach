@@ -5,7 +5,7 @@
  * for all major views and navigation scenarios. Each builder function returns a
  * properly formatted pathname that can be used with next/router or Link components.
  * 
- * Base routes are defined in routePaths.js. Feed entity routes are managed by
+ * Base routes are defined in paths.js. Feed entity routes are managed by
  * FeedRouteService. This module combines these pieces into complete navigation paths.
  * 
  * All functions handle null/undefined values gracefully and return sensible defaults.
@@ -22,11 +22,11 @@
  *   commentId: commentId,
  * });
  */
-import { ROUTE_PATHS } from "./routePaths";
-import { getNavigationPath } from "./navigationRegistry";
-import { buildRouteQueryString } from "@/application/routing/routeText";
-import { normalizeHomeFeedTab } from "@/application/routing/homeFeedTabs";
-import { normalizeForumsTab } from "@/application/routing/forumsTabs";
+import { ROUTE_PATHS } from "./paths";
+import { getNavigationPath } from "@/application/navigation/sections";
+import { buildRouteQueryString } from "@/application/navigation/textTokens";
+import { normalizeHomeFeedTab } from "@/application/navigation/tabs/homeFeedTabs";
+import { normalizeForumsTab } from "@/application/navigation/tabs/forumsTabs";
 
 /**
  * Gets the navigation path for a given section label.

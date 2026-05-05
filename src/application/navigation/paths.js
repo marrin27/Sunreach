@@ -1,5 +1,5 @@
 /**
- * @file Utilidad de enrutado y contratos de rutas: routePaths.
+ * @file Contrato central de paths navegables de la aplicación.
  */
 export const ROUTE_PATHS = {
   login: "/login",

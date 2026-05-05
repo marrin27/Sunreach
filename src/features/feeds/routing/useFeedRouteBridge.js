@@ -1,14 +1,14 @@
 import { useCallback, useMemo, useRef } from "react";
-import { useClientLocation, useClientNavigate } from "@/application/routing/clientRouter";
+import { useClientLocation, useClientNavigate } from "@/application/navigation/clientNavigation";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
 } from "./feedRouteScrollPolicy";
-import { buildPathWithQuery, readNavigationContext } from "@/application/routing/nextNavigationContract";
+import { buildPathWithQuery, readNavigationContext } from "@/application/navigation/query";
 import { sanitizeNonMediaReturnPath } from "@/features/feeds/routing/nonMediaReturnPath";
 import { logFeedDebug } from "@/features/feeds/routing/feedDebug";
-import { parseScopeSegment } from "@/application/routing/scopeContext";
+import { parseScopeSegment } from "@/application/navigation/scopes";
 
 const debugRouteBridge = (step, payload) =>
   logFeedDebug("route-bridge", step, payload);

@@ -4,8 +4,8 @@ import { Suspense, use } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { HistoryPageRouteStandalone } from "@/application/pages/HistoryPageRoute";
 import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
-import { HISTORY_PATH } from "@/application/routing/routePaths";
-import { buildHistoryTabPath } from "@/application/routing/viewRouteHelpers";
+import { HISTORY_PATH } from "@/application/navigation/paths";
+import { buildHistoryTabPath } from "@/application/navigation/viewPaths";
 
 function HistoryTabRoutePageContent({ params }) {
   const router = useRouter();
