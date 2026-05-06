@@ -3,6 +3,18 @@ import { normalizeNewsShape } from "../shared/normalizers";
 import { hydrateProfileEntry } from "../profile/selectors";
 import { buildNewsReputation } from "./normalizers";
 
+/**
+ * Hydrates one news record into the canonical feed shape.
+ *
+ * This combines global news normalization, profile identity hydration,
+ * deterministic reputation data, route ids, comments, and optional page entries.
+ *
+ * @param {Object} news - Raw news record.
+ * @param {Object} [config={}] - Hydration config.
+ * @param {number} [config.index=0] - Position used for deterministic reputation fallback.
+ * @param {string|Date} config.referenceTime - Reference time for reputation timestamps.
+ * @returns {Object} Hydrated news record.
+ */
 export function hydrateNews(news, { index = 0, referenceTime } = {}) {
   return {
     ...normalizeNewsShape(news),

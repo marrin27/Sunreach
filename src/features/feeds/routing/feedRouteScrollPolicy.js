@@ -1,9 +1,21 @@
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 
+/**
+ * Normalizes a path value for scroll-policy comparisons.
+ *
+ * @param {*} [path=""] - Path candidate.
+ * @returns {string} Path string or empty string.
+ */
 function normalizePath(path = "") {
   return typeof path === "string" ? path : "";
 }
 
+/**
+ * Builds a stable entity key from a feed route path.
+ *
+ * @param {string} path - Feed detail or media route path.
+ * @returns {string} Entity key such as `news:123`, or a pathname fallback.
+ */
 export function getFeedRouteEntityId(path) {
   const normalizedPath = normalizePath(path);
   const detailRoute = FeedRouteService.parseDetailPath(normalizedPath);
@@ -17,6 +29,20 @@ export function getFeedRouteEntityId(path) {
   return pathname || "unknown";
 }
 
+/**
+ * Determines whether scroll should be restored after closing feed media.
+ *
+ * Scroll restoration is allowed only when returning to the captured origin path
+ * from the same feed entity, with an optional caller-provided guard.
+ *
+ * @param {Object} config - Scroll policy config.
+ * @param {string} config.fromPath - Current path before restoration.
+ * @param {string} config.toPath - Target path after closing media.
+ * @param {string} config.expectedOriginPath - Captured origin path.
+ * @param {string|number} config.expectedNewsId - Expected feed entity id.
+ * @param {Function} config.shouldRestoreScroll - Optional restoration guard.
+ * @returns {boolean} True when scroll restoration is allowed.
+ */
 export function shouldRestoreFeedScroll({
   fromPath,
   toPath,

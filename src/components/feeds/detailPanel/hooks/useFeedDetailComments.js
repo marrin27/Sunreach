@@ -4,6 +4,13 @@ import { toNewsTimestamp } from "../../../../repositories/shared/dateContract";
 
 const DEFAULT_REACTION = { likes: 0, dislikes: 0, liked: false, disliked: false };
 
+/**
+ * Merges persisted and locally-created replies by parent comment id.
+ *
+ * @param {Array<Object>} [comments=[]] - Current news comments.
+ * @param {Object<string, Array<Object>>} [localReplies={}] - Replies created during the session.
+ * @returns {Object<string, Array<Object>>} Reply collections keyed by comment id.
+ */
 const buildReplyCollections = (comments = [], localReplies = {}) => {
   const collections = {};
   comments.forEach((comment) => {
@@ -20,6 +27,23 @@ const buildReplyCollections = (comments = [], localReplies = {}) => {
   return collections;
 };
 
+/**
+ * Manages comment ordering, selection, reply collections, and local reactions.
+ *
+ * The hook resets local comment state only when the current news id changes,
+ * keeping user interactions stable across re-renders while still rehydrating
+ * when the detail panel opens a different entity.
+ *
+ * @param {Object} config - Comment controller config.
+ * @param {Object|null} config.currentNews - Active news/opinion-like entity.
+ * @param {Object<string, Array<Object>>} config.localReplies - Session-local replies by comment id.
+ * @param {boolean} config.resolvedAllowDiscussion - Whether discussion mode is enabled.
+ * @param {string} config.conversationMode - Current conversation mode.
+ * @param {string|null} [config.initialSelectedCommentId=null] - Initial selected comment id.
+ * @param {Function} config.onReplySelect - Reply target selection handler.
+ * @param {Function|null} config.renderReactionButtons - Optional reaction renderer.
+ * @returns {Object} Prepared comments, selected thread data, reactions, and handlers.
+ */
 export function useFeedDetailComments({
   currentNews,
   localReplies,

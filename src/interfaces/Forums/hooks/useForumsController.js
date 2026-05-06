@@ -40,6 +40,27 @@ function logForumsDebug(step, payload) {
   console.log("[viewport-debug][forums] " + step, payload);
 }
 
+/**
+ * Orchestrates the Forums interface state, navigation, repository data, and editor flows.
+ *
+ * The controller composes route hydration, scroll memory, forum repository
+ * projections, feed navigation contracts, forum moderation actions, and the
+ * create/edit forum modal into the grouped props consumed by `Forums.page`.
+ *
+ * @param {Object} config - Forums controller config.
+ * @param {Function} config.onNavigatePath - Path navigation callback.
+ * @param {string} [config.currentPathForReturn="/forums"] - Return path used by detail routes.
+ * @param {string} [config.detailReturnPath="/forums"] - Fallback route when closing forum detail.
+ * @param {Function} config.onRememberState - External view-state persistence callback.
+ * @param {number} [config.initialScrollTop=0] - Initial scroll position.
+ * @param {string} [config.initialActiveTab="inicio"] - Initial Forums overview tab.
+ * @param {string|null} [config.initialActiveForumId=null] - Initial active forum id.
+ * @param {string|null} [config.initialSelectedOpinionId=null] - Initial selected opinion id.
+ * @param {string|null} [config.initialSelectedNewsId=null] - Initial selected news id.
+ * @param {string} [config.initialActiveForumTab="opiniones"] - Initial Forum detail tab.
+ * @param {string} [config.initialActiveTopicFilter="para-ti"] - Initial topic filter id.
+ * @returns {Object} Grouped refs, navigation, filters, detail selection, and editor state.
+ */
 export default function useForumsController({
   onNavigatePath,
   currentPathForReturn = "/forums",

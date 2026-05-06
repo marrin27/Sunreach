@@ -13,6 +13,11 @@ import { HOME_PATH } from "@/application/navigation/paths";
 
 function logFeedDebug() {}
 
+/**
+ * Reads small browser history details used by feed navigation debug logging.
+ *
+ * @returns {Object} History length and current path, or null values on the server.
+ */
 function readHistoryDebugInfo() {
   if (typeof window === "undefined") {
     return { historyLength: null, currentPath: null };
@@ -24,14 +29,32 @@ function readHistoryDebugInfo() {
   };
 }
 
+/**
+ * Checks whether a value is a non-empty string after trimming.
+ *
+ * @param {*} value - Candidate value.
+ * @returns {boolean} True for non-empty strings.
+ */
 function isNonEmptyString(value) {
   return typeof value === "string" && value.trim().length > 0;
 }
 
+/**
+ * Returns a plain object or an empty object for invalid input.
+ *
+ * @param {*} value - Candidate value.
+ * @returns {Object} Plain object value or empty fallback.
+ */
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
 
+/**
+ * Extracts a feed selection from legacy detail-origin fields.
+ *
+ * @param {Object} [source={}] - Detail origin-like source.
+ * @returns {Object|null} Feed selection for news/opinion ids, or null.
+ */
 function readSelectionFromDetailOrigin(source = {}) {
   const input = asObject(source);
 
@@ -48,6 +71,12 @@ function readSelectionFromDetailOrigin(source = {}) {
   return null;
 }
 
+/**
+ * Builds the state payload used to persist selected feed entity data.
+ *
+ * @param {Object|null} selection - Feed selection candidate.
+ * @returns {Object} Page-memory selection payload.
+ */
 function buildSelectionStatePayload(selection) {
   const normalized = normalizeFeedSelection(selection);
   if (!normalized) {
@@ -63,6 +92,12 @@ function buildSelectionStatePayload(selection) {
   };
 }
 
+/**
+ * Builds legacy detail-origin id fields from normalized selection state.
+ *
+ * @param {Object|null} selection - Feed selection candidate.
+ * @returns {Object} `{ newsId }`, `{ opinionId }`, or empty object.
+ */
 function buildDetailOriginEntityFields(selection) {
   const normalized = normalizeFeedSelection(selection);
   if (!normalized) return {};
@@ -78,6 +113,13 @@ function buildDetailOriginEntityFields(selection) {
   return {};
 }
 
+/**
+ * Resolves the feed entity id from the supported entity shapes.
+ *
+ * @param {string} entityType - Feed entity type.
+ * @param {Object} entity - Feed entity candidate.
+ * @returns {string} Sanitized entity id or empty string.
+ */
 function resolveFeedEntityId(entityType, entity) {
   const normalizedEntity = asObject(entity);
   const idCandidate = normalizedEntity.id ?? normalizedEntity.newsId ?? normalizedEntity.opinionId ?? null;
@@ -85,6 +127,12 @@ function resolveFeedEntityId(entityType, entity) {
   return sanitizeRouteSegment(idCandidate);
 }
 
+/**
+ * Builds forum route context from a feed entity when it carries forum metadata.
+ *
+ * @param {Object} [entity={}] - Feed entity candidate.
+ * @returns {Object|null} Forum route context or null.
+ */
 function resolveForumRouteContextFromEntity(entity = {}) {
   const normalizedEntity = asObject(entity);
   const forumCandidate =
@@ -104,6 +152,18 @@ function resolveForumRouteContextFromEntity(entity = {}) {
   return { forum, scopeType: "forum" };
 }
 
+/**
+ * Resolves the route context used when opening a feed entity from routed views.
+ *
+ * Explicit options win. Forums infer forum scope from the entity so detail
+ * routes stay in forum URLs instead of falling back to author scope.
+ *
+ * @param {Object} config - Routed open config.
+ * @param {string} config.originViewKey - View key that opened the entity.
+ * @param {Object} config.entity - Requested feed entity.
+ * @param {Object} config.options - Open options.
+ * @returns {Object|null} Route context override or null.
+ */
 function resolveRoutedOpenRouteContext({ originViewKey, entity, options } = {}) {
   if (options?.routeContext) {
     return options.routeContext;
@@ -116,6 +176,11 @@ function resolveRoutedOpenRouteContext({ originViewKey, entity, options } = {}) 
   return null;
 }
 
+/**
+ * Resolves the current browser path when running on the client.
+ *
+ * @returns {string|null} Normalized current path or null during SSR.
+ */
 function resolveBrowserCurrentPath() {
   if (typeof window === "undefined") {
     return null;
@@ -127,6 +192,16 @@ function resolveBrowserCurrentPath() {
   return normalizeRoutePath(browserPath, "");
 }
 
+/**
+ * Normalizes the origin metadata attached to feed detail navigation.
+ *
+ * The origin stores enough information to restore the previous view and selected
+ * feed entity without requiring detail routes to know the opening interface.
+ *
+ * @param {Object|null} detailOrigin - Existing origin metadata.
+ * @param {Object} [options={}] - Override values from the current navigation.
+ * @returns {Object|null} Normalized detail origin or null when no origin exists.
+ */
 export function normalizeDetailOrigin(detailOrigin, options = {}) {
   const base = asObject(detailOrigin);
   const feedSelection = normalizeFeedSelection(
@@ -180,6 +255,16 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
   };
 }
 
+/**
+ * Resolves the route that should be opened when closing feed detail.
+ *
+ * Origin paths win. If absent, the path is reconstructed from the stored owner
+ * view key and snapshot, falling back to the provided fallback route.
+ *
+ * @param {Object|null} detailOrigin - Detail origin metadata.
+ * @param {string} [fallbackPath=HOME_PATH] - Fallback route.
+ * @returns {string} Safe return route.
+ */
 export function resolveFeedReturnPath(detailOrigin, fallbackPath = HOME_PATH) {
   const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
   if (!normalizedOrigin) {
@@ -206,6 +291,11 @@ export function resolveFeedReturnPath(detailOrigin, fallbackPath = HOME_PATH) {
   return normalizeRoutePath(fallbackPath, ownerFallbackPath || HOME_PATH);
 }
 
+/**
+ * Creates a no-op feed navigation contract for missing navigation dependencies.
+ *
+ * @returns {Object} Disabled navigation handlers.
+ */
 function createDisabledFeedNavigationResult() {
   const closeFeedSelection = ({ fallbackPath = HOME_PATH } = {}) => fallbackPath;
 
@@ -218,6 +308,22 @@ function createDisabledFeedNavigationResult() {
   };
 }
 
+/**
+ * Creates the feed navigation contract shared by list views and detail routes.
+ *
+ * The contract captures origin state before opening a detail route, resolves the
+ * canonical feed entity, builds scoped paths, and restores the previous view
+ * when the user closes detail or media.
+ *
+ * @param {Object} config - Contract dependencies.
+ * @param {string} config.activeSection - Current application section.
+ * @param {string} config.activeProfileHandle - Active profile handle, when scoped.
+ * @param {string} config.activeTrendId - Active trend id, when scoped.
+ * @param {Function} config.getViewState - Reads stored view state by key.
+ * @param {Function} config.rememberViewState - Persists view state by key.
+ * @param {Function} config.navigateToPath - Navigation function used by the app shell.
+ * @returns {Object} Feed detail/media open and close handlers.
+ */
 export function createFeedNavigationContract({
   activeSection,
   activeProfileHandle,

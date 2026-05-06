@@ -13,6 +13,24 @@ import { parseScopeSegment } from "@/application/navigation/scopes";
 const debugRouteBridge = (step, payload) =>
   logFeedDebug("route-bridge", step, payload);
 
+/**
+ * Synchronizes feed detail selection with browser routes and media viewer routes.
+ *
+ * The hook owns the route-side behavior for opening media, preserving the
+ * non-media return route, and restoring scroll after closing media. UI state
+ * changes still flow through the feed interaction contract passed by callers.
+ *
+ * @param {Object} config - Route bridge config.
+ * @param {string|number} config.selectedNewsId - Active feed entity id.
+ * @param {string} [config.selectedEntityType="news"] - Active feed entity type.
+ * @param {Object|null} [config.routeContext=null] - Explicit handle/forum route context.
+ * @param {React.RefObject<HTMLElement>} config.scrollContainerRef - Scroll container to restore.
+ * @param {React.MutableRefObject<number>} config.latestScrollTopRef - Latest known scroll position.
+ * @param {string|Function} config.fallbackDetailPath - Fallback detail path or resolver.
+ * @param {Function|null} [config.shouldRestoreScroll=null] - Optional scroll restoration guard.
+ * @param {Function} config.closeFeedMedia - Interaction-layer media close handler.
+ * @returns {Object} Route media id and media open/close handlers.
+ */
 export default function useFeedRouteBridge({
   selectedNewsId,
   selectedEntityType = "news",

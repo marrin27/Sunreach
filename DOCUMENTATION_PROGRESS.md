@@ -37,13 +37,13 @@ Add comprehensive JSDoc documentation and comments to the entire `app_noticias` 
 - [x] useHistoryController.js (inline docs)
 - [x] useFeedDetailController.js (pending full docs)
 
-#### Core Utilities (2/5 - 40%)
+#### Core Utilities (4/6 - 67%)
 - [x] threadUtils.js (COMPLETE - 14+ functions with full JSDoc)
 - [x] FeedInteractionContext.jsx (re-documented)
 - [ ] createProfileOpenContext.js
 - [ ] Routing helpers (viewRouteHelpers.js)
-- [ ] Date utilities
-- [ ] Profile normalizers
+- [x] Date contract utilities
+- [x] Profile normalizers/selectors/hydration
 
 ### Key Accomplishments
 ✅ All critical infrastructure documented
@@ -61,26 +61,48 @@ Add comprehensive JSDoc documentation and comments to the entire `app_noticias` 
 **Estimated Time**: 4-6 hours
 **Priority**: High (feature-specific logic)
 
+### Current Phase 2 Progress
+
+- [x] `src/features/forums/repositories/*` - Public README and repository JSDoc added for selectors, mutations, content projections, helpers, seed constants, and Home feed projection.
+- [x] `src/features/history/repositories/*` - History repository hydration and static snapshots documented.
+- [x] `src/features/explore/repositories/*` - Explore repository accessors and profile-backed community voices documented.
+- [x] `src/features/feeds/repositories/*` - Cross-domain feed entity resolution and forum-scoped lookup order documented.
+- [x] `src/features/lists/repositories/*` - Lists repository hydration and canonical list normalization documented.
+- [x] `src/features/notifications/repositories/*` - Notification template resolution, validation, hydration, and source snapshots documented.
+- [x] `src/features/following/repositories/*` - Following profile and suggestion hydration documented.
+- [x] `src/features/search/repositories/*` - Search people/news hydration and suggestion snapshots documented.
+- [x] `src/features/feeds/routing/*` - Feed detail/media route building, route context, origin state, return paths, scroll policy, and debug helpers documented.
+- [x] `src/repositories/shared/*` - Shared data normalizers and hydration helpers documented.
+- [x] `src/repositories/profile/*` - Profile selectors, fallback hydration, current user defaults, and limits documented.
+- [x] `src/repositories/news/*` - News hydration, reputation, date shifting, and mock selector documented.
+- [x] `src/repositories/opinion/*` - Opinion hydration, format normalizers, and selectors documented.
+- [x] `src/components/feeds/detailPanel/hooks/*` - Feed detail controller/comment hooks documented where they own state, routing, media, composer, and reactions.
+- [x] `src/interfaces/Forums/hooks/*` - Forums controller, route hydration, derived data, editor, moderation, and feed action hooks documented.
+
 ### What Needs Documentation
 
 #### Features (10-15 files)
-- [ ] src/features/forums/repositories/*
-- [ ] src/features/history/repositories/*
-- [ ] src/features/explore/repositories/*
-- [ ] src/features/feeds/repositories/*
-- [ ] src/features/lists/repositories/*
+- [x] src/features/forums/repositories/*
+- [x] src/features/history/repositories/*
+- [x] src/features/explore/repositories/*
+- [x] src/features/feeds/repositories/*
+- [x] src/features/lists/repositories/*
+- [x] src/features/notifications/repositories/*
+- [x] src/features/following/repositories/*
+- [x] src/features/search/repositories/*
 - [ ] Configuration files (*.config.js)
+- [x] Feature-specific feed routing helpers
 - [ ] Feature-specific selectors and adapters
 
 #### Component Hooks (8-12 files)
-- [ ] useFeedDetailComments.js
-- [ ] useFeedDetailController.js (complete)
-- [ ] useForumsDerivedData.js
-- [ ] useForumsForumActions.js
-- [ ] useForumsNewsActions.js
-- [ ] useForumsHydration.js
+- [x] useFeedDetailComments.js
+- [x] useFeedDetailController.js
+- [x] useForumsDerivedData.js
+- [x] useForumsForumActions.js
+- [x] useForumsNewsActions.js
+- [x] useForumsHydration.js
 - [ ] useHistorySnapshot.js
-- [ ] useFeedRouteBridge.js
+- [x] useFeedRouteBridge.js
 
 #### Helper Modules (5-8 files)
 - [ ] shared/routing/viewRouteHelpers.js

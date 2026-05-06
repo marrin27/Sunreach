@@ -2,11 +2,38 @@ import { useCallback, useMemo } from "react";
 import { createForumFeedBehaviorContract } from "../adapters/ForumFeedAdapter";
 import { resolveForumRouteContext } from "../routing/forumRouteContext";
 
+/**
+ * Writes forum feed debug logs outside production.
+ *
+ * @param {string} step - Debug step name.
+ * @param {*} payload - Debug payload.
+ * @returns {void}
+ */
 function logForumsFeedDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
   console.log("[viewport-debug][forum-detail-feed] " + step, payload);
 }
 
+/**
+ * Builds feed behavior handlers for Forum detail news and opinion lists.
+ *
+ * The hook bridges older local detail selection with the newer feed navigation
+ * contract. Forum route context is derived before opening so forum-only content
+ * keeps forum-scoped URLs.
+ *
+ * @param {Object} config - Forum feed action dependencies.
+ * @param {Object|null} config.activeForum - Active forum record.
+ * @param {Function} config.closeOpinionDetail - Local opinion close handler.
+ * @param {Function} config.closeNewsDetail - Local news close handler.
+ * @param {Function} config.openOpinionDetail - Local opinion fallback open handler.
+ * @param {Function} config.openNewsDetail - Local news fallback open handler.
+ * @param {Function} config.rememberForumsState - Persists Forums view state.
+ * @param {Function} config.setSelectedNewsId - Selected news setter.
+ * @param {Function} config.setSelectedOpinionId - Selected opinion setter.
+ * @param {Function} config.closeFeedDetail - Feed navigation close handler.
+ * @param {Function} config.openFeedDetail - Feed navigation open handler.
+ * @returns {Object} Selection handlers and feed behavior contracts.
+ */
 export default function useForumsNewsActions({
   activeForum,
   closeOpinionDetail,

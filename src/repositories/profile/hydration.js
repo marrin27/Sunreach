@@ -1,6 +1,16 @@
 import { PROFILE_DATASET } from "../../mockData/profiles";
 import { normalizeProfileShape } from "../shared/normalizers";
 
+/**
+ * Maps a stable string to a bounded numeric range.
+ *
+ * Used only to derive deterministic mock profile stats when a dataset entry
+ * does not provide the value explicitly.
+ *
+ * @param {string} input - Stable hash input.
+ * @param {number} maxExclusive - Exclusive upper bound.
+ * @returns {number} Deterministic integer in range.
+ */
 const hashToRange = (input, maxExclusive) => {
   let hash = 0;
   for (let index = 0; index < input.length; index += 1) {
@@ -10,6 +20,12 @@ const hashToRange = (input, maxExclusive) => {
   return maxExclusive === 0 ? 0 : hash % maxExclusive;
 };
 
+/**
+ * Ensures profile stats include a deterministic forum membership count.
+ *
+ * @param {Object} [profile={}] - Raw profile record.
+ * @returns {Object} Profile with complete stats fields.
+ */
 export function withForumMemberships(profile = {}) {
   const stats = profile.stats ?? {};
 
@@ -28,6 +44,16 @@ export function withForumMemberships(profile = {}) {
   };
 }
 
+/**
+ * Builds a complete fallback profile for an unknown handle.
+ *
+ * Fallbacks keep UI flows resilient while preserving the canonical profile
+ * shape. Registered profiles should still be resolved from `profiles.js`.
+ *
+ * @param {string} normalizedHandle - Normalized profile handle.
+ * @param {Object} [fallbackProfile={}] - Optional fallback fields.
+ * @returns {Object} Complete fallback profile.
+ */
 export function buildFallbackProfile(normalizedHandle, fallbackProfile = {}) {
   const displayName =
     fallbackProfile.displayName ||
@@ -79,11 +105,24 @@ export function buildFallbackProfile(normalizedHandle, fallbackProfile = {}) {
   });
 }
 
+/**
+ * Resolves and normalizes a registered profile by normalized handle.
+ *
+ * @param {string} normalizedHandle - Normalized profile handle.
+ * @returns {Object|null} Canonical profile or null when not registered.
+ */
 export function resolveRegisteredProfile(normalizedHandle) {
   const registryEntry = PROFILE_DATASET[normalizedHandle];
   return registryEntry ? normalizeProfileShape(withForumMemberships(registryEntry)) : null;
 }
 
+/**
+ * Hydrates profile identity fields for an arbitrary profile-backed entry.
+ *
+ * @param {Object} [entry={}] - Entry containing profile identity fields.
+ * @param {Function} getProfileByHandle - Profile resolver.
+ * @returns {Object} Display identity fields for the entry.
+ */
 export function hydrateProfileEntryWithResolver(entry = {}, getProfileByHandle) {
   const resolvedProfile = getProfileByHandle(entry?.handle, entry ?? {});
 

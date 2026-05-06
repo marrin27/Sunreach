@@ -4,6 +4,25 @@ import { canCreateOrJoinMoreForums, createForum, getForoById, getForumMemberLimi
 import { useI18n } from "../../../contexts/I18nContext";
 import { EMPTY_FORUM_DRAFT, FORUM_BANNER_ASPECTS } from "../feature-data/forums.config";
 
+/**
+ * Manages create/edit forum modal state and persistence actions.
+ *
+ * The hook owns forum draft fields, banner crop handoff, rules editing,
+ * repository create/update calls, limit messaging, and controller invalidation
+ * after successful saves.
+ *
+ * @param {Object} config - Forum editor dependencies.
+ * @param {string} config.currentUserHandle - Current profile handle.
+ * @param {React.RefObject<HTMLInputElement>} config.forumBannerFileInputRef - Hidden banner input ref.
+ * @param {Function} config.rememberForumsState - Persists Forums state after creation.
+ * @param {Function} config.setActiveForumId - Active forum setter.
+ * @param {Function} config.setActiveTab - Active tab setter.
+ * @param {Function} config.setSelectedOpinionId - Selected opinion setter.
+ * @param {Function} config.setSelectedNewsId - Selected news setter.
+ * @param {Function} config.setForumContentVersion - Forum content version setter.
+ * @param {Function} config.showFeedback - Feedback toast handler.
+ * @returns {Object} Limit notice, editor modal state, and open handlers.
+ */
 export default function useForumEditorController({
   currentUserHandle,
   forumBannerFileInputRef,

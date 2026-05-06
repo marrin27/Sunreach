@@ -3,6 +3,12 @@ import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/navigat
 import { logFeedDebug } from "./feedDebug";
 import { parseScopeSegment } from "@/application/navigation/scopes";
 
+/**
+ * Converts a parsed scope segment into feed route context.
+ *
+ * @param {string} scope - Scoped route segment.
+ * @returns {Object|null} Handle/forum route context, or null.
+ */
 function resolveRouteContextFromScope(scope) {
   const parsedScope = parseScopeSegment(scope);
   if (!parsedScope) return null;
@@ -12,6 +18,13 @@ function resolveRouteContextFromScope(scope) {
   return { forum: parsedScope.scopeSegment, scopeType: "forum" };
 }
 
+/**
+ * Resolves the entity id from a parsed feed route.
+ *
+ * @param {Object|null} parsedRoute - Parsed detail route.
+ * @param {string|number|null} fallbackEntityId - Fallback entity id.
+ * @returns {string|number|null} Resolved route entity id.
+ */
 function resolveEntityIdFromRoute(parsedRoute, fallbackEntityId) {
   return (
     parsedRoute?.params?.newsId ??
@@ -21,6 +34,21 @@ function resolveEntityIdFromRoute(parsedRoute, fallbackEntityId) {
   );
 }
 
+/**
+ * Sanitizes a return path so media routes close back to non-media detail routes.
+ *
+ * Media viewers may be opened from path-based media routes or legacy `?media=`
+ * query routes. This helper strips media state while preserving scoped detail
+ * context and rejecting unsafe return paths.
+ *
+ * @param {Object} config - Return path config.
+ * @param {string} config.candidatePath - Return path candidate.
+ * @param {string} [config.fallbackPath=""] - Fallback route.
+ * @param {string} [config.entityType="news"] - Feed entity type.
+ * @param {string|number|null} [config.entityId=null] - Feed entity id.
+ * @param {Object|null} [config.routeContext=null] - Explicit route context.
+ * @returns {string} Safe non-media return path.
+ */
 export function sanitizeNonMediaReturnPath({
   candidatePath,
   fallbackPath = "",

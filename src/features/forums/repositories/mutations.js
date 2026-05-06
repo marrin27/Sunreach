@@ -20,6 +20,19 @@ import {
   getForumRoleForHandle,
 } from "./selectors";
 
+/**
+ * Changes the role of a non-admin forum member.
+ *
+ * Only forum admins can promote members to moderator or demote moderators back
+ * to member. Admin ownership changes must go through `transferForumAdmin`.
+ *
+ * @param {Object} config - Role update config.
+ * @param {string} config.forumId - Canonical forum id.
+ * @param {string} [config.actorHandle=CURRENT_PROFILE_HANDLE] - Acting profile handle.
+ * @param {string} config.targetHandle - Member handle to update.
+ * @param {string} config.nextRole - Target role from `FORUM_ROLE`.
+ * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
+ */
 export const setForumMemberRole = ({
   forumId,
   actorHandle = CURRENT_PROFILE_HANDLE,
@@ -48,6 +61,18 @@ export const setForumMemberRole = ({
   return { success: true, forum };
 };
 
+/**
+ * Transfers admin ownership to an existing forum moderator.
+ *
+ * The previous admin is kept in the forum as a moderator so the forum always
+ * has exactly one active admin after a successful transfer.
+ *
+ * @param {Object} config - Transfer config.
+ * @param {string} config.forumId - Canonical forum id.
+ * @param {string} [config.actorHandle=CURRENT_PROFILE_HANDLE] - Current admin handle.
+ * @param {string} config.targetHandle - Moderator handle receiving admin role.
+ * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
+ */
 export const transferForumAdmin = ({
   forumId,
   actorHandle = CURRENT_PROFILE_HANDLE,
@@ -76,6 +101,19 @@ export const transferForumAdmin = ({
   return { success: true, forum };
 };
 
+/**
+ * Removes or bans a member from a forum.
+ *
+ * Admins can moderate moderators and members. Moderators can only moderate
+ * regular members, which keeps role hierarchy enforcement inside the repository.
+ *
+ * @param {Object} config - Moderation config.
+ * @param {string} config.forumId - Canonical forum id.
+ * @param {string} [config.actorHandle=CURRENT_PROFILE_HANDLE] - Acting profile handle.
+ * @param {string} config.targetHandle - Member handle to remove or ban.
+ * @param {string} [config.action="expel"] - Use `ban` to persist a banned handle.
+ * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
+ */
 export const moderateForumMember = ({
   forumId,
   actorHandle = CURRENT_PROFILE_HANDLE,
@@ -110,6 +148,17 @@ export const moderateForumMember = ({
   return { success: true, forum };
 };
 
+/**
+ * Joins or leaves a forum for a profile handle.
+ *
+ * Leaving as admin promotes the best eligible replacement when members remain.
+ * Joining enforces the per-profile forum membership limit and banned list.
+ *
+ * @param {Object} config - Membership toggle config.
+ * @param {string} config.forumId - Canonical forum id.
+ * @param {string} [config.handle=CURRENT_PROFILE_HANDLE] - Profile handle to toggle.
+ * @returns {Object} Mutation result with `success`, status/reason, and optional forum.
+ */
 export const toggleForumMembership = ({
   forumId,
   handle = CURRENT_PROFILE_HANDLE,
@@ -167,6 +216,20 @@ export const toggleForumMembership = ({
   return { success: true, status: "joined", forum };
 };
 
+/**
+ * Creates a new forum in the simulated backend.
+ *
+ * The new forum id is derived from the title and made unique with a numeric
+ * suffix when needed. The creator is added as the initial admin member.
+ *
+ * @param {Object} config - Forum creation config.
+ * @param {string} config.title - Forum title.
+ * @param {string} config.description - Forum description.
+ * @param {string} config.bannerUrl - Optional banner image URL.
+ * @param {string} config.createdBy - Creator profile handle.
+ * @param {Array<string>} [config.rules=[]] - Optional forum rules.
+ * @returns {Object|null} Created forum, or null when validation fails.
+ */
 export const createForum = ({ title, description, bannerUrl, createdBy, rules = [] } = {}) => {
   if (!title || !createdBy) {
     return null;
@@ -226,6 +289,18 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
   return forum;
 };
 
+/**
+ * Updates admin-editable forum metadata.
+ *
+ * Only forum admins can update title, description, rules, or banner fields.
+ * Rules are normalized and trimmed to the global forum rules limit.
+ *
+ * @param {Object} config - Forum update config.
+ * @param {string} config.forumId - Canonical forum id.
+ * @param {string} [config.actorHandle=CURRENT_PROFILE_HANDLE] - Acting profile handle.
+ * @param {Object} [config.patch={}] - Partial metadata patch.
+ * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
+ */
 export const updateForum = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, patch = {} } = {}) => {
   const forum = getForoById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);

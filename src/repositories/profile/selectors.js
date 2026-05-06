@@ -8,12 +8,27 @@ import {
 } from "./hydration";
 import { normalizeProfileHandle } from "./normalizers";
 
+/**
+ * Retrieves every registered profile in canonical shape.
+ *
+ * @returns {Array<Object>} Normalized profiles from the profile dataset.
+ */
 export function getAllProfiles() {
   return Object.values(PROFILE_DATASET).map((profile) =>
     normalizeProfileShape(withForumMemberships(profile))
   );
 }
 
+/**
+ * Resolves a profile by handle with an optional fallback profile.
+ *
+ * Registered profiles win. Unknown handles receive a complete fallback profile
+ * so UI code can still render profile-backed entities safely.
+ *
+ * @param {string} handle - Profile handle candidate.
+ * @param {Object} [fallbackProfile={}] - Fallback fields for unknown handles.
+ * @returns {Object|null} Canonical or fallback profile, or null for invalid handles.
+ */
 export function getProfileByHandle(handle, fallbackProfile = {}) {
   const safeFallback =
     fallbackProfile && typeof fallbackProfile === "object" ? fallbackProfile : {};
@@ -35,19 +50,44 @@ export function getProfileByHandle(handle, fallbackProfile = {}) {
   return normalizeProfileShape(buildFallbackProfile(normalizedHandle, safeFallback));
 }
 
+/**
+ * Hydrates display identity fields for a profile-backed entry.
+ *
+ * @param {Object} [entry={}] - Entry containing a profile handle.
+ * @returns {Object} Display name, handle, initials, and avatar fields.
+ */
 export function hydrateProfileEntry(entry = {}) {
   return hydrateProfileEntryWithResolver(entry, getProfileByHandle);
 }
 
+/**
+ * Alias for profile lookup by handle.
+ *
+ * @param {string} handle - Profile handle candidate.
+ * @param {Object} fallbackProfile - Fallback profile fields.
+ * @returns {Object|null} Canonical or fallback profile.
+ */
 export function findProfileByHandle(handle, fallbackProfile) {
   return getProfileByHandle(handle, fallbackProfile);
 }
 
+/**
+ * Finds a registered profile by canonical id.
+ *
+ * @param {string|number} id - Profile id candidate.
+ * @returns {Object|null} Matching profile or null.
+ */
 export function findProfileById(id) {
   if (!id) return null;
   return getAllProfiles().find((profile) => profile.id === String(id)) ?? null;
 }
 
+/**
+ * Checks whether a handle exists in the registered profile dataset.
+ *
+ * @param {string} handle - Profile handle candidate.
+ * @returns {boolean} True when the handle is registered.
+ */
 export function hasProfileHandle(handle) {
   const normalizedHandle = normalizeProfileHandle(handle);
   if (!normalizedHandle) {
@@ -57,10 +97,22 @@ export function hasProfileHandle(handle) {
   return Object.prototype.hasOwnProperty.call(PROFILE_DATASET, normalizedHandle);
 }
 
+/**
+ * Alias for registered profile existence checks.
+ *
+ * @param {string} handle - Profile handle candidate.
+ * @returns {boolean} True when the handle is registered.
+ */
 export function profileExists(handle) {
   return hasProfileHandle(handle);
 }
 
+/**
+ * Creates a normalized profile reference handle.
+ *
+ * @param {string} handle - Profile handle candidate.
+ * @returns {string|null} Normalized handle or null.
+ */
 export function createProfileRef(handle) {
   return normalizeProfileHandle(handle);
 }

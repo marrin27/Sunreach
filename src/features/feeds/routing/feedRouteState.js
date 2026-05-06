@@ -10,15 +10,34 @@ import {
 } from "@/application/navigation/viewPaths";
 import { FOLLOWING_PATH, HOME_PATH } from "@/application/navigation/paths";
 
+/**
+ * Returns a plain object or an empty object for invalid input.
+ *
+ * @param {*} value - Candidate value.
+ * @returns {Object} Plain object value or empty fallback.
+ */
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
 
+/**
+ * Sanitizes a route segment by trimming wrapping slashes.
+ *
+ * @param {*} value - Segment candidate.
+ * @returns {string} Sanitized segment or empty string.
+ */
 export function sanitizeRouteSegment(value) {
   if (value === null || value === undefined) return "";
   return String(value).trim().replace(/^\/+|\/+$/g, "");
 }
 
+/**
+ * Normalizes a route path and guarantees an absolute path.
+ *
+ * @param {*} value - Path candidate.
+ * @param {string} [fallback=HOME_PATH] - Fallback for invalid values.
+ * @returns {string} Absolute route path.
+ */
 export function normalizeRoutePath(value, fallback = HOME_PATH) {
   if (typeof value !== "string") return fallback;
   const trimmed = value.trim();
@@ -26,18 +45,38 @@ export function normalizeRoutePath(value, fallback = HOME_PATH) {
   return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
 }
 
+/**
+ * Normalizes legacy and current origin view keys.
+ *
+ * @param {*} value - Origin view key candidate.
+ * @returns {string} Normalized view key or empty string.
+ */
 export function normalizeOriginViewKey(value) {
   if (typeof value !== "string") return "";
   const normalized = value.trim();
   return normalized === "foros" ? "forums" : normalized;
 }
 
+/**
+ * Normalizes a profile handle for origin view keys.
+ *
+ * @param {*} value - Handle candidate.
+ * @returns {string} Handle including `@`, or empty string.
+ */
 export function normalizeProfileHandle(value) {
   const normalized = sanitizeRouteSegment(value);
   if (!normalized) return "";
   return normalized.startsWith("@") ? normalized : `@${normalized}`;
 }
 
+/**
+ * Resolves the view-state owner key for the current app section.
+ *
+ * @param {string} activeSection - Current navigation section label.
+ * @param {string} activeProfileHandle - Active profile handle, when on Profile.
+ * @param {string} activeTrendId - Active trend id, when on Trend detail.
+ * @returns {string} Stable origin view key.
+ */
 export function resolveOriginViewKey(activeSection, activeProfileHandle, activeTrendId) {
   switch (activeSection) {
     case "Inicio":
@@ -63,6 +102,13 @@ export function resolveOriginViewKey(activeSection, activeProfileHandle, activeT
   }
 }
 
+/**
+ * Reconstructs a route path from a stored origin view key and snapshot.
+ *
+ * @param {string} originViewKey - View-state owner key.
+ * @param {Object} [originSnapshot={}] - Stored view-state snapshot.
+ * @returns {string|null} Route path for the origin view, or null when unknown.
+ */
 export function buildPathFromOrigin(originViewKey, originSnapshot = {}) {
   const snapshot = asObject(originSnapshot);
   if (!originViewKey) return null;

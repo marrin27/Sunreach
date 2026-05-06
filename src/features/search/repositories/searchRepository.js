@@ -1,10 +1,21 @@
-// Capa de acceso a dominio: concentra la lectura del buscador.
+/**
+ * Domain access layer for Search data.
+ *
+ * Search result mock entries are hydrated through canonical profiles so people
+ * and news results do not duplicate identity fields outside `profiles.js`.
+ */
 import {
   SEARCH_PEOPLE_RESULTS_DATASET,
   SEARCH_NEWS_RESULTS_DATASET,
 } from "../../../mockData/search";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 
+/**
+ * Hydrates one people-search result from the canonical profile repository.
+ *
+ * @param {Object} entry - Raw people result entry.
+ * @returns {Object} Search person result with profile-backed identity fields.
+ */
 function hydrateSearchPerson(entry) {
   const profile = getProfileByHandle(entry.handle, entry) ?? entry;
 
@@ -21,7 +32,12 @@ function hydrateSearchPerson(entry) {
   };
 }
 
-
+/**
+ * Hydrates one news-search result from the canonical profile repository.
+ *
+ * @param {Object} news - Raw news result entry.
+ * @returns {Object} Search news result with profile-backed author fields.
+ */
 function hydrateSearchNews(news) {
   const profile = getProfileByHandle(news.handle, news) ?? news;
 
@@ -35,18 +51,47 @@ function hydrateSearchNews(news) {
   };
 }
 
+/**
+ * Retrieves hydrated people results for Search.
+ *
+ * @returns {Array<Object>} People search results.
+ */
 export function getSearchPeopleResults() {
   return SEARCH_PEOPLE_RESULTS_DATASET.map(hydrateSearchPerson);
 }
 
+/**
+ * Retrieves compact profile suggestions for search autocomplete surfaces.
+ *
+ * @returns {Array<Object>} First four hydrated people results.
+ */
 export function getSearchSuggestionProfiles() {
   return getSearchPeopleResults().slice(0, 4);
 }
 
+/**
+ * Retrieves hydrated news results for Search.
+ *
+ * @returns {Array<Object>} News search results.
+ */
 export function getSearchNewsResults() {
   return SEARCH_NEWS_RESULTS_DATASET.map(hydrateSearchNews);
 }
 
+/**
+ * Static hydrated people search snapshot.
+ * @type {Array<Object>}
+ */
 export const SEARCH_PEOPLE_RESULTS = getSearchPeopleResults();
+
+/**
+ * Static hydrated news search snapshot.
+ * @type {Array<Object>}
+ */
 export const SEARCH_NEWS_RESULTS = getSearchNewsResults();
+
+/**
+ * Static search suggestion profile snapshot.
+ * @type {Array<Object>}
+ */
 export const SEARCH_SUGGESTION_PROFILES = getSearchSuggestionProfiles();

@@ -3,10 +3,20 @@ import { normalizeProfileHandle } from "../profile/normalizers";
 import { hydrateOpinion } from "./hydration";
 import { toNewsTimestamp } from "../shared/dateContract";
 
+/**
+ * Hydrated opinion index keyed by opinion id.
+ * @type {Map<string, Object>}
+ */
 const OPINIONS_INDEX = new Map(
   OPINIONS_DATASET.map((opinion) => [opinion.id, hydrateOpinion(opinion)])
 );
 
+/**
+ * Retrieves forum-scoped opinions sorted newest first.
+ *
+ * @param {string} forumId - Forum id to filter by.
+ * @returns {Array<Object>} Hydrated opinions attached to the forum.
+ */
 export function getOpinionsByForumId(forumId) {
   if (!forumId) {
     return [];
@@ -17,6 +27,12 @@ export function getOpinionsByForumId(forumId) {
     .sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
 }
 
+/**
+ * Retrieves opinions created by a profile handle.
+ *
+ * @param {string} profileHandle - Profile handle candidate.
+ * @returns {Array<Object>} Hydrated opinions by the profile, newest first.
+ */
 export function getOpinionsByProfileHandle(profileHandle) {
   if (!profileHandle) {
     return [];
@@ -35,6 +51,12 @@ export function getOpinionsByProfileHandle(profileHandle) {
     .sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
 }
 
+/**
+ * Finds an opinion by id.
+ *
+ * @param {string} opinionId - Opinion id to resolve.
+ * @returns {Object|null} Hydrated opinion or null.
+ */
 export function getOpinionById(opinionId) {
   if (!opinionId) {
     return null;

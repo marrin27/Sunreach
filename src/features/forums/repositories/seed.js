@@ -2,15 +2,36 @@ import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { MAX_FORUM_RULES } from "./constants";
 import { buildForumRouteId, buildForumRules, hydrateForumMember, nowIso } from "./helpers";
 
+/**
+ * Maximum number of forums a profile can create or join in the mock backend.
+ * @type {number}
+ */
 export const FORUM_MEMBER_LIMIT = 20;
+
+/**
+ * Number of feed entities grouped into one Forum detail list item.
+ * @type {number}
+ */
 export const FORO_NEWS_GROUP_SIZE = 2;
 
+/**
+ * Forum membership role identifiers used by selectors and mutations.
+ * @type {Object<string, string>}
+ */
 export const FORUM_ROLE = {
   ADMIN: "admin",
   MODERATOR: "moderador",
   MEMBER: "miembro",
 };
 
+/**
+ * Seed forums for the simulated Forums backend.
+ *
+ * Handles must reference profiles from the shared profile repository. Hydration
+ * below resolves those handles into canonical profile objects before export.
+ *
+ * @type {Array<Object>}
+ */
 export const FOROS_BASE = [
   {
     id: "alertas-urbanas-en-tiempo-real",
@@ -248,6 +269,14 @@ export const FOROS_BASE = [
   },
 ];
 
+/**
+ * Ordered forum ids by Forums tab.
+ *
+ * Selectors use these lists to keep tab ordering stable while still falling
+ * back to the full index for unknown tabs.
+ *
+ * @type {Object<string, Array<string>>}
+ */
 export const FOROS_BY_TAB = {
   "para-ti": [
     "alertas-urbanas-en-tiempo-real",
@@ -279,6 +308,12 @@ export const FOROS_BY_TAB = {
   deportes: ["deporte-comunitario", "deportes-de-elite"],
 };
 
+/**
+ * Hydrates a seed forum into the canonical repository shape.
+ *
+ * @param {Object} forum - Raw seed forum.
+ * @returns {Object} Forum with route id, rules, profile objects, and member metadata.
+ */
 const hydrateForum = (forum) => {
   const createdByProfile = getProfileByHandle(forum.createdBy);
   const rawRules = Array.isArray(forum.rules)
@@ -302,8 +337,20 @@ const hydrateForum = (forum) => {
   };
 };
 
+/**
+ * Hydrated forum index keyed by canonical forum id.
+ *
+ * Mutations intentionally update this map in memory so UI flows can behave like
+ * a backend-backed repository during a browser session.
+ *
+ * @type {Map<string, Object>}
+ */
 export const FOROS_INDEX = new Map(FOROS_BASE.map((forum) => [forum.id, hydrateForum(forum)]));
 
+/**
+ * Featured source profiles shown in aside panels for forum-compatible views.
+ * @type {Array<Object>}
+ */
 export const FOROS_FEATURED_SOURCES = [
   "@tu_redaccion",
   "@agenciaglobal",
@@ -323,9 +370,22 @@ export const FOROS_FEATURED_SOURCES = [
     avatarColor: profile.avatarColor,
   }));
 
+/**
+ * Session-local forum publications created through composer flows.
+ * @type {Array<Object>}
+ */
 export const FORO_DRAFT_PUBLICATIONS = [];
+
+/**
+ * Session-local forum opinions created through composer flows.
+ * @type {Array<Object>}
+ */
 export const FORO_DRAFT_OPINIONS = [];
 
+/**
+ * Seeded and session-local official forum communications.
+ * @type {Array<Object>}
+ */
 export const FORO_DRAFT_COMMUNICATIONS = [
   {
     id: "alertas-urbanas-en-tiempo-real-communication-seed-1",

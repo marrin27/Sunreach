@@ -4,6 +4,28 @@ import { getForumMemberLimit, getForoByRouteOrId, moderateForumMember, setForumM
 import { useI18n } from "../../../contexts/I18nContext";
 
 
+/**
+ * Builds forum-level action handlers for membership, moderation, tabs, and search.
+ *
+ * Repository mutations update the in-memory forum backend, while this hook owns
+ * controller state invalidation, route updates, and user-facing limit messages.
+ *
+ * @param {Object} config - Forum action dependencies.
+ * @param {string} config.currentUserHandle - Current profile handle.
+ * @param {Function} config.rememberForumsState - Persists Forums view state.
+ * @param {Function} config.setActiveForumId - Active forum setter.
+ * @param {Function} config.setActiveTab - Active overview tab setter.
+ * @param {Function} config.setForumContentVersion - Forum content version setter.
+ * @param {Function} config.setForumLimitNotice - Limit notice setter.
+ * @param {Function} config.setSearchValue - Search input setter.
+ * @param {Function} config.setSelectedNewsId - Selected news setter.
+ * @param {Function} config.setSelectedOpinionId - Selected opinion setter.
+ * @param {Function} config.setSubmittedSearchQuery - Submitted query setter.
+ * @param {Function} config.onForumRouteChange - Forum route navigation callback.
+ * @param {Function} config.onTabRouteChange - Tab route navigation callback.
+ * @param {Function} config.onSearchRouteChange - Search route navigation callback.
+ * @returns {Object} Forum action handlers.
+ */
 export default function useForumsForumActions({
   currentUserHandle,
   rememberForumsState,

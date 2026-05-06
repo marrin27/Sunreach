@@ -1,3 +1,11 @@
+/**
+ * Public repository barrel for the Forums feature domain.
+ *
+ * Consumers outside `features/forums/repositories` should import from this
+ * module instead of reaching into selectors, mutations, seed data, or content
+ * helpers directly. The underlying files remain implementation details of the
+ * simulated Forums backend.
+ */
 export { MAX_FORUM_RULES } from "./constants";
 export { FOROS_FEATURED_SOURCES, FORUM_ROLE } from "./seed";
 export {
