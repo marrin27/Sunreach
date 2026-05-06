@@ -1,3 +1,9 @@
+/**
+ * Extracts a clean hostname from a URL.
+ *
+ * @param {string} url - URL candidate.
+ * @returns {string} Hostname without `www.`, or empty string.
+ */
 const getLinkHostname = (url) => {
   if (!url) return "";
   try {
@@ -8,6 +14,12 @@ const getLinkHostname = (url) => {
   }
 };
 
+/**
+ * Normalizes a link descriptor into preview card data.
+ *
+ * @param {string|Object} link - URL string or link descriptor.
+ * @returns {Object|null} Link preview data or null without URL.
+ */
 export const getLinkPreviewData = (link) => {
   if (!link) return null;
   const url = typeof link === "string" ? link : link?.url;

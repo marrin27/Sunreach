@@ -1,5 +1,9 @@
 import { translateStatic } from "../i18n/translateStatic";
 
+/**
+ * Media validation rules used by composers and discussion attachments.
+ * @type {Object}
+ */
 const MEDIA_SPECS = {
   ratioTolerance: 0.03,
   images: {
@@ -44,9 +48,30 @@ const {
   videos: videoSpecs,
 } = MEDIA_SPECS;
 
+/**
+ * Builds a numeric ratio value.
+ *
+ * @param {Object} ratio - Ratio descriptor.
+ * @returns {number} Width divided by height.
+ */
 const buildRatioValue = (ratio) => ratio.width / ratio.height;
+
+/**
+ * Builds the display label stored with normalized media metadata.
+ *
+ * @param {Object} ratio - Ratio descriptor.
+ * @returns {string} Ratio label.
+ */
 const buildRatioLabel = (ratio) => `${ratio.width} / ${ratio.height}`;
 
+/**
+ * Finds the closest allowed aspect ratio for a media size.
+ *
+ * @param {number} width - Media width.
+ * @param {number} height - Media height.
+ * @param {Array<Object>} ratios - Allowed ratio descriptors.
+ * @returns {Object|null} Closest ratio descriptor or null.
+ */
 const findClosestRatio = (width, height, ratios) => {
   if (!width || !height || !ratios?.length) return null;
   const ratioValue = width / height;
@@ -58,6 +83,12 @@ const findClosestRatio = (width, height, ratios) => {
   }, null);
 };
 
+/**
+ * Loads image dimensions from a browser File object.
+ *
+ * @param {File} file - Image file.
+ * @returns {Promise<Object>} Natural width and height.
+ */
 const loadImageMetadata = (file) =>
   new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
@@ -76,6 +107,12 @@ const loadImageMetadata = (file) =>
     image.src = url;
   });
 
+/**
+ * Loads video dimensions and duration from a browser File object.
+ *
+ * @param {File} file - Video file.
+ * @returns {Promise<Object>} Video width, height, and duration.
+ */
 const loadVideoMetadata = (file) =>
   new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
@@ -99,6 +136,12 @@ const loadVideoMetadata = (file) =>
     video.src = url;
   });
 
+/**
+ * Validates an image file against format, size, and resolution constraints.
+ *
+ * @param {File} file - Image file.
+ * @returns {Promise<Object>} Validation result with optional aspect ratio and object fit.
+ */
 const validateImageFile = async (file) => {
   if (!imageSpecs.allowedTypes.includes(file.type)) {
     return { isValid: false, reason: "format" };
@@ -132,6 +175,12 @@ const validateImageFile = async (file) => {
   return { isValid: true, aspectRatio, objectFit };
 };
 
+/**
+ * Validates a video file against format, size, duration, and resolution constraints.
+ *
+ * @param {File} file - Video file.
+ * @returns {Promise<Object>} Validation result with optional aspect ratio and object fit.
+ */
 const validateVideoFile = async (file) => {
   if (!videoSpecs.allowedTypes.includes(file.type)) {
     return { isValid: false, reason: "format" };
@@ -179,6 +228,12 @@ const validateVideoFile = async (file) => {
   return { isValid: true, aspectRatio, objectFit };
 };
 
+/**
+ * Validates a composer media file.
+ *
+ * @param {File} file - Browser File object.
+ * @returns {Promise<Object>} Validation result with `isValid` and optional reason.
+ */
 export const validateMediaFile = async (file) => {
   if (!file) return { isValid: false, reason: "format" };
 
@@ -193,6 +248,13 @@ export const validateMediaFile = async (file) => {
   return { isValid: false, reason: "format" };
 };
 
+/**
+ * Builds a localized validation message for a rejected media file.
+ *
+ * @param {File} file - Rejected file.
+ * @param {string} reason - Validation failure reason.
+ * @returns {string} Localized validation message.
+ */
 export const getMediaValidationMessage = (file, reason) => {
   const name = file?.name
     ? `“${file.name}”`

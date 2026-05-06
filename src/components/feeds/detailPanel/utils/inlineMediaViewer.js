@@ -1,5 +1,15 @@
 import { normalizeMediaCollection, normalizeMediaItem } from "../../shared/media/normalizeMediaItem";
 
+/**
+ * Builds inline media viewer items for a news or page entry.
+ *
+ * The returned items include local index and origin metadata so the aggregated
+ * viewer can resolve the clicked media even across multi-page news.
+ *
+ * @param {Object} entry - News or page entry.
+ * @param {number} [entryIndex=0] - Page index when entry belongs to pages.
+ * @returns {Array<Object>} Inline media items with viewer metadata.
+ */
 export function buildInlineMediaItems(entry, entryIndex = 0) {
   if (!entry) return [];
 
@@ -46,6 +56,14 @@ export function buildInlineMediaItems(entry, entryIndex = 0) {
   return items;
 }
 
+/**
+ * Builds the full media list for a detail viewer.
+ *
+ * Root news media appears first, followed by page media in page order.
+ *
+ * @param {Object} targetNews - News entity shown in detail.
+ * @returns {Array<Object>} Aggregated media viewer items.
+ */
 export function buildAggregatedViewerMediaItems(targetNews) {
   if (!targetNews) return [];
 
@@ -62,6 +80,18 @@ export function buildAggregatedViewerMediaItems(targetNews) {
   return [...rootItems, ...pageItems];
 }
 
+/**
+ * Resolves the viewer index from a media click payload.
+ *
+ * The resolver accepts explicit indices, ids, URLs, origin/local index pairs,
+ * and finally falls back to the first media item from the clicked entry.
+ *
+ * @param {Object} config - Index resolution config.
+ * @param {Array<Object>} config.viewerMediaItems - Full viewer media collection.
+ * @param {Object} [config.payload={}] - Media click payload.
+ * @param {Array<Object>} [config.entryMediaItems=[]] - Media items from the clicked entry.
+ * @returns {number} Active viewer index, or -1 when no media exists.
+ */
 export function resolveViewerMediaIndex({ viewerMediaItems, payload = {}, entryMediaItems = [] }) {
   if (!Array.isArray(viewerMediaItems) || !viewerMediaItems.length) {
     return -1;

@@ -21,6 +21,21 @@ import { createAddNewsToListFeedBehaviorContract } from "../adapters/AddNewsToLi
 import { createListDetailFeedBehaviorContract } from "../adapters/ListDetailFeedAdapter";
 import { createListsFeedBehaviorContract } from "../adapters/ListsFeedAdapter";
 
+/**
+ * Coordinates the Lists interface state, route snapshots, modal state, and feed
+ * behavior contracts.
+ *
+ * This hook is the boundary between the Lists page shell and the smaller hooks
+ * that own selection, derived data, navigation, and list-detail mutations. It
+ * also keeps the route snapshot current so returning from profiles, detail
+ * panels, or the add-news flow restores the same list context.
+ *
+ * @param {object} [options]
+ * @param {(path: string) => void} [options.onNavigatePath] Navigates within the
+ * Lists route family when opening or closing a list detail view.
+ * @returns {object} Lists page state, refs, handlers, modal state, and feed
+ * behavior contracts consumed by the page and its detail contexts.
+ */
 export default function useListsController({ onNavigatePath } = {}) {
   const { activeSection, onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
     useAppShell();

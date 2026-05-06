@@ -82,6 +82,10 @@ Add comprehensive JSDoc documentation and comments to the entire `app_noticias` 
 - [x] `src/application/appRouter/*` - Scoped route, feed media/back path, profile route, and shell helpers documented.
 - [x] `src/interfaces/*/adapters/*FeedAdapter.js` - Feed behavior adapters documented across Home, Profile, Forums, History, Lists, Search, Trend detail, and Add-to-list flows.
 - [x] `src/components/feeds/behavior/*` - Feed behavior contract and adapter option utilities documented.
+- [x] `src/components/feeds/shared/media/*`, `src/components/feeds/media/*.utils.js`, and detail media/reply utils - Media normalization, viewer index resolution, video time formatting, and reply target helpers documented.
+- [x] `src/components/feeds/polls.js` and `src/components/feeds/linkPreviews.js` - Poll state/percentage/time helpers and link preview normalization documented.
+- [x] `src/utils/*` - Date, number, text, and media validation utility contracts documented where non-trivial.
+- [x] `src/interfaces/Lists/hooks/*` - Lists controller, derived data, navigation snapshots, bulk selection, and detail mutation flows documented.
 
 ### What Needs Documentation
 

@@ -1,5 +1,11 @@
 import { formatNumber } from "../../utils/numbers";
 
+/**
+ * Builds the initial vote count map for poll options.
+ *
+ * @param {Array<Object>} [pollOptions=[]] - Poll option descriptors.
+ * @returns {Object<string, number>} Vote count by option id.
+ */
 export const buildPollVoteState = (pollOptions = []) =>
   pollOptions.reduce((acc, option) => {
     const optionId = option?.id ?? option?.label;
@@ -11,6 +17,13 @@ export const buildPollVoteState = (pollOptions = []) =>
     return acc;
   }, {});
 
+/**
+ * Resolves the visible label for a poll option.
+ *
+ * @param {Object} [option={}] - Poll option descriptor.
+ * @param {Function} [t] - Translation function.
+ * @returns {string} Poll option label.
+ */
 export const resolvePollOptionLabel = (
   option = {},
   t = (_key, _params, fallback = "") => fallback
@@ -25,6 +38,13 @@ export const resolvePollOptionLabel = (
   return "";
 };
 
+/**
+ * Localizes and filters poll options.
+ *
+ * @param {Array<Object>} [pollOptions=[]] - Raw poll options.
+ * @param {Function} [t] - Translation function.
+ * @returns {Array<Object>} Poll options with resolved labels.
+ */
 export const localizePollOptions = (
   pollOptions = [],
   t = (_key, _params, fallback = "") => fallback
@@ -37,6 +57,13 @@ export const localizePollOptions = (
     }))
     .filter((option) => Boolean(option.label));
 
+/**
+ * Sums poll votes from current vote state.
+ *
+ * @param {Array<Object>} [pollOptions=[]] - Poll option descriptors.
+ * @param {Object<string, number>} [voteState={}] - Vote count by option id.
+ * @returns {number} Total votes.
+ */
 export const getPollTotalVotes = (pollOptions = [], voteState = {}) =>
   pollOptions.reduce((total, option) => {
     const optionId = option?.id ?? option?.label;
@@ -47,6 +74,16 @@ export const getPollTotalVotes = (pollOptions = [], voteState = {}) =>
     return total + votes;
   }, 0);
 
+/**
+ * Calculates integer poll percentages that sum to 100 when votes exist.
+ *
+ * Remainder distribution is deterministic by largest remainder and option
+ * order, avoiding visual totals like 99% or 101%.
+ *
+ * @param {Array<Object>} [pollOptions=[]] - Poll option descriptors.
+ * @param {Object<string, number>} [voteState={}] - Vote count by option id.
+ * @returns {Object<string, number>} Percentage by option id.
+ */
 export const getPollPercentages = (pollOptions = [], voteState = {}) => {
   const totalVotes = Math.max(0, getPollTotalVotes(pollOptions, voteState));
 
@@ -100,6 +137,12 @@ export const getPollPercentages = (pollOptions = [], voteState = {}) => {
   }, {});
 };
 
+/**
+ * Formats remaining poll time as a compact label.
+ *
+ * @param {number} diffMs - Remaining time in milliseconds.
+ * @returns {string} Compact remaining-time label.
+ */
 const formatRemainingTime = (diffMs) => {
   const totalSeconds = Math.max(0, Math.ceil(diffMs / 1000));
   const totalMinutes = Math.ceil(totalSeconds / 60);
@@ -117,6 +160,15 @@ const formatRemainingTime = (diffMs) => {
   return `${totalDays} d`;
 };
 
+/**
+ * Resolves poll open/closed status and visible time label.
+ *
+ * @param {string|Date} endsAt - Poll end date.
+ * @param {Object} [options={}] - Status options.
+ * @param {number} [options.now=Date.now()] - Reference time.
+ * @param {Function} [options.t] - Translation function.
+ * @returns {Object} Poll closed flag and label.
+ */
 export const getPollTimeStatus = (
   endsAt,
   {
@@ -151,6 +203,16 @@ export const getPollTimeStatus = (
   };
 };
 
+/**
+ * Builds the compact poll info label.
+ *
+ * @param {Object} [config={}] - Poll info config.
+ * @param {number} [config.totalVotes=0] - Total vote count.
+ * @param {string} [config.timeLabel=""] - Time status label.
+ * @param {boolean} config.allowMultiple - Whether multiple answers are allowed.
+ * @param {Function} [config.t] - Translation function.
+ * @returns {string} Poll info label.
+ */
 export const buildPollInfoLabel = ({
   totalVotes = 0,
   timeLabel = "",
@@ -174,14 +236,36 @@ export const buildPollInfoLabel = ({
   return parts.join(" · ");
 };
 
+/**
+ * Session-local poll state by opinion id.
+ * @type {Map<string, Object>}
+ */
 const pollStateStore = new Map();
+
+/**
+ * Poll state listeners by opinion id.
+ * @type {Map<string, Set<Function>>}
+ */
 const pollListeners = new Map();
 
+/**
+ * Builds default poll state from options.
+ *
+ * @param {Array<Object>} [pollOptions=[]] - Poll option descriptors.
+ * @returns {Object} Vote state and selected options.
+ */
 const buildPollState = (pollOptions = []) => ({
   voteState: buildPollVoteState(pollOptions),
   selectedOptions: [],
 });
 
+/**
+ * Retrieves session-local poll state for an opinion.
+ *
+ * @param {string} opinionId - Opinion id.
+ * @param {Array<Object>} [pollOptions=[]] - Poll option descriptors.
+ * @returns {Object} Poll state.
+ */
 export const getPollState = (opinionId, pollOptions = []) => {
   if (!opinionId) {
     return buildPollState(pollOptions);
@@ -194,6 +278,14 @@ export const getPollState = (opinionId, pollOptions = []) => {
   return pollStateStore.get(opinionId);
 };
 
+/**
+ * Updates session-local poll state and notifies subscribers.
+ *
+ * @param {string} opinionId - Opinion id.
+ * @param {Function} updater - State updater.
+ * @param {Array<Object>} [pollOptions=[]] - Poll option descriptors.
+ * @returns {Object} Updated poll state.
+ */
 export const updatePollState = (opinionId, updater, pollOptions = []) => {
   if (!opinionId) {
     return buildPollState(pollOptions);
@@ -209,6 +301,13 @@ export const updatePollState = (opinionId, updater, pollOptions = []) => {
   return nextState;
 };
 
+/**
+ * Subscribes to session-local poll state changes.
+ *
+ * @param {string} opinionId - Opinion id.
+ * @param {Function} callback - Listener callback.
+ * @returns {Function} Unsubscribe callback.
+ */
 export const subscribeToPollState = (opinionId, callback) => {
   if (!opinionId) {
     return () => {};

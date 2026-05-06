@@ -5,6 +5,46 @@ import { useI18n } from "../../../contexts/I18nContext";
 import { getListDisplayName } from "../../../features/lists/model/listFormatting";
 import { buildListPath } from "@/application/navigation/viewPaths";
 
+/**
+ * Owns the mutating actions and confirmation flows for list detail screens.
+ *
+ * The hook centralizes operations that must keep list state, selected news,
+ * route snapshots, feedback messages, and modal visibility in sync. Local
+ * add-news preview state is kept here because it belongs to the detail workflow
+ * rather than the overview list selection model.
+ *
+ * @param {object} params
+ * @param {object|null} params.activeList Current list detail, if one is open.
+ * @param {string|null} params.activeListId Current active list id.
+ * @param {Function} params.closeDetail Closes the selected news detail.
+ * @param {Function} params.closeListEditorModal Closes the list editor modal.
+ * @param {Function} params.closeListMenu Closes the contextual list menu.
+ * @param {Function} params.createList Creates a new user list.
+ * @param {object} params.editValues Current list editor form values.
+ * @param {object|null} params.editingList List being edited, if any.
+ * @param {boolean} params.isCreatingList Whether the editor is in create mode.
+ * @param {Function} params.openDetail Opens a news detail by id.
+ * @param {Function} params.openDiscussion Opens a news discussion view.
+ * @param {(path: string) => void} [params.onNavigatePath] Lists route
+ * navigation callback.
+ * @param {Function} params.removeList Removes a user list by id.
+ * @param {(payload?: object) => object} params.rememberSnapshot Persists the
+ * current Lists view snapshot.
+ * @param {Set<string>} params.selectedListIds Selected list ids for bulk
+ * deletion.
+ * @param {Function} params.setActiveListId Updates the active list id.
+ * @param {Function} [params.setAddingNewsForList] Optional external add-news
+ * list setter kept for transitional consumers.
+ * @param {Function} params.setEditValues Updates editor form values.
+ * @param {Function} [params.setSelectedAddNewsNews] Optional external add-news
+ * preview setter kept for transitional consumers.
+ * @param {Function} params.setSelectedNewsId Updates the selected news id.
+ * @param {Function} params.showFeedback Shows localized user feedback.
+ * @param {Function} params.updateList Updates an existing user list.
+ * @param {Function} params.cancelBulkDelete Leaves bulk-delete mode.
+ * @returns {object} Detail actions, add-news state, confirmation state, and
+ * mutation handlers used by Lists detail views.
+ */
 export default function useListsDetailActions({
   activeList,
   activeListId,
@@ -23,7 +63,6 @@ export default function useListsDetailActions({
   selectedListIds,
   setActiveListId,
   setAddingNewsForList,
-  setAddNewsConversationMode,
   setEditValues,
   setSelectedAddNewsNews,
   setSelectedNewsId,

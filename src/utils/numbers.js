@@ -1,9 +1,16 @@
 /**
- * @file Utilidades para formateo de números (compacto, formateo general).
- * Fuente única de verdad para representación de números en la aplicación.
+ * Shared numeric formatting utilities.
+ *
+ * This module is the single formatting source for compact counters displayed in
+ * feeds, profiles, lists, and sidebars.
  */
 
 const NUMBER_FORMATTER = new Intl.NumberFormat("es-ES");
+
+/**
+ * Compact unit thresholds used by `formatNumber`.
+ * @type {Array<Object>}
+ */
 const COMPACT_UNITS = [
   { value: 1e12, suffix: "T" },
   { value: 1e9, suffix: "B" },
@@ -12,11 +19,10 @@ const COMPACT_UNITS = [
 ];
 
 /**
- * Formatea un número a representación compacta (ej: 1500 → 1,5K).
- * Fuente única de verdad para compactar números en toda la aplicación.
+ * Formats a number as a compact counter.
  *
- * @param {number} value - Valor numérico a formatear
- * @returns {string} Número formateado y compactado
+ * @param {number|string} value - Numeric value to format.
+ * @returns {string} Compact localized number label.
  */
 export function formatNumber(value) {
   const numericValue = typeof value === "number" ? value : Number(value);
