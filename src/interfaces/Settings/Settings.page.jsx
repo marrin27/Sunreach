@@ -91,6 +91,15 @@ function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
   );
 }
 
+ /**
+ * SettingsPage component.
+ *
+ * Renders the settings interface with menu, sections, and aside panels.
+ *
+ * @param {Object} props - Component props.
+ * @param {Function} [props.onNavigatePath] - Callback for navigation.
+ * @returns {import("react").ReactElement} The SettingsPage component.
+ */
 export default function SettingsPage({ onNavigatePath } = {}) {
   const { t } = useI18n();
   const {

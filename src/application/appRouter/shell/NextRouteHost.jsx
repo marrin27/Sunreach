@@ -21,6 +21,12 @@ import {
   hasClientAuthSession,
 } from "@/application/auth/authSession";
 
+/**
+ * Normalizes a section label into a valid route path.
+ *
+ * @param {string} section - Section label entered by the user or route.
+ * @returns {string|null} Resolved path for the section or null.
+ */
 function normalizeSectionPath(section) {
   const normalized = String(section ?? "").trim();
   if (!normalized) return null;
@@ -30,6 +36,13 @@ function normalizeSectionPath(section) {
   return getPathForSection(normalized);
 }
 
+/**
+ * Resolves the profile object from either a click event or a profile payload.
+ *
+ * @param {Event|Object|null} profileOrEvent - Click event or profile entity.
+ * @param {Object|null} maybeProfile - Profile entity fallback.
+ * @returns {Object|null} Resolved profile entity.
+ */
 function resolveProfileFromOpenArgs(profileOrEvent, maybeProfile) {
   const hasEventShape =
     profileOrEvent && typeof profileOrEvent === "object" && typeof profileOrEvent.stopPropagation === "function";
@@ -42,6 +55,16 @@ function resolveProfileFromOpenArgs(profileOrEvent, maybeProfile) {
   return profileOrEvent ?? maybeProfile ?? null;
 }
 
+/**
+ * NextRouteHostContent component.
+ *
+ * Provides application shell state and feed interaction contracts for
+ * client-side routes under the Next route host.
+ *
+ * @param {Object} props - Component props.
+ * @param {import("react").ReactNode} props.children - Child route content.
+ * @returns {import("react").ReactElement} Wrapped route content.
+ */
 function NextRouteHostContent({ children }) {
   const pathname = usePathname() ?? "/";
   const searchParams = useSearchParams();
@@ -144,6 +167,15 @@ function NextRouteHostContent({ children }) {
   );
 }
 
+/**
+ * NextRouteHost component.
+ *
+ * Wraps route children with a suspense boundary and the route host content.
+ *
+ * @param {Object} props - Component props.
+ * @param {import("react").ReactNode} props.children - Route content.
+ * @returns {import("react").ReactElement} Route host wrapper.
+ */
 export default function NextRouteHost({ children }) {
   return (
     <Suspense fallback={null}>

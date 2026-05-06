@@ -1,5 +1,17 @@
 import styles from "./ConfirmationToast.module.css";
 
+/**
+ * ConfirmationToast component.
+ *
+ * Renders a toast notification with message and optional action.
+ *
+ * @param {Object} props - Component props.
+ * @param {string} props.message - Toast message.
+ * @param {string} [props.actionLabel] - Label for action button.
+ * @param {Function} [props.onAction] - Callback for action.
+ * @param {number} [props.duration] - Display duration in ms.
+ * @returns {import("react").ReactElement|null} The toast or null.
+ */
 export default function ConfirmationToast({
   message,
   actionLabel,

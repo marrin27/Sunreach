@@ -6,6 +6,25 @@ import localStyles from "./ExploreSearchBar.module.css";
 import { buildSearchSegments, hasCommandSegments } from "./ExploreSearchBar.helpers";
 import { useI18n } from "../../../contexts/I18nContext";
 
+/**
+ * ExploreSearchBar component.
+ *
+ * Renders a search bar with suggestions for explore functionality.
+ *
+ * @param {Object} props - Component props.
+ * @param {string} [props.mode="explore"] - Search mode.
+ * @param {string} props.value - Input value.
+ * @param {Function} props.onValueChange - Callback for value change.
+ * @param {Function} props.onSubmit - Callback for submit.
+ * @param {Function} props.onKeyDown - Callback for key down.
+ * @param {Function} props.onFocus - Callback for focus.
+ * @param {Function} props.onBlur - Callback for blur.
+ * @param {Function} props.onClose - Callback for close.
+ * @param {boolean} [props.isFocused=false] - Whether focused.
+ * @param {Array} [props.suggestions=[]] - Search suggestions.
+ * @param {number} [props.highlightedSuggestionIndex=-1] - Highlighted suggestion index.
+ * @returns {import("react").ReactElement} The search bar.
+ */
 export default function ExploreSearchBar({
   mode = "explore",
   value,

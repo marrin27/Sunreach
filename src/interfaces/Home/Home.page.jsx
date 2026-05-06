@@ -22,6 +22,25 @@ import {
 } from "./feature-data";
 import { useHomeController } from "./hooks";
 
+/**
+ * HomePage component.
+ *
+ * Renders the main home interface with feed tabs, news list, detail panel, and aside components.
+ * Supports composer modal for creating news, scroll restoration, and initial selection of items.
+ *
+ * @param {Object} props - Component props.
+ * @param {boolean} [props.shouldOpenComposer=false] - Whether to open the composer modal initially.
+ * @param {Function} [props.onComposerIntentHandled] - Callback when composer intent is handled.
+ * @param {Function} [props.onComposerClosed] - Callback when composer is closed.
+ * @param {number} [props.initialScrollTop] - Initial scroll position.
+ * @param {string} [props.initialSelectedNewsId] - Initial selected news ID.
+ * @param {string} [props.initialSelectedOpinionId] - Initial selected opinion ID.
+ * @param {Function} [props.onRememberState] - Callback to remember state.
+ * @param {boolean} [props.renderOnlyComposer=false] - Whether to render only the composer.
+ * @param {Object} [props.composerPresetNews] - Preset news for composer.
+ * @param {Object} [props.composerForumContext] - Forum context for composer.
+ * @returns {import("react").ReactElement} The HomePage component.
+ */
 export default function HomePage({
   shouldOpenComposer = false,
   onComposerIntentHandled,

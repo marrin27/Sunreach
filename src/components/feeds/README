@@ -1,17 +1,17 @@
-# Feeds module map
+# Feeds Module Map
 
-Este módulo centraliza la implementación canónica de Feed Item.
+This module centralizes the canonical implementation of Feed Item.
 
-## Acciones
-- Implementación: `actions/actionsFactory.js`
-- Barra de acciones: `actions/FeedItemActionsBar.jsx`
-- Estilos únicos: `actions/FeedItemActions.module.css`
+## Actions
+- Implementation: `actions/actionsFactory.js`
+- Action bar: `actions/FeedItemActionsBar.jsx`
+- Unique styles: `actions/FeedItemActions.module.css`
 
-## Comentarios
-- Hilo y componentes: `comments/`
-- Estilos únicos: `comments/FeedItemComments.module.css`
+## Comments
+- Thread and components: `comments/`
+- Unique styles: `comments/FeedItemComments.module.css`
 
-## Rutas canónicas
-- `OpinionCard`: `src/components/feeds/types/opinion/OpinionCard.jsx` (o re-export desde `src/components/feeds/index.js`).
-- `FeedMediaViewer`: `src/components/feeds/media/FeedMediaViewer.jsx` (o re-export desde `src/components/feeds/index.js`).
-- `FeedVideoPlayer`: `src/components/feeds/media/FeedVideoPlayer.jsx` (o re-export desde `src/components/feeds/index.js`).
+## Canonical Routes
+- `OpinionCard`: `src/components/feeds/types/opinion/OpinionCard.jsx` (or re-export from `src/components/feeds/index.js`).
+- `FeedMediaViewer`: `src/components/feeds/media/FeedMediaViewer.jsx` (or re-export from `src/components/feeds/index.js`).
+- `FeedVideoPlayer`: `src/components/feeds/media/FeedVideoPlayer.jsx` (or re-export from `src/components/feeds/index.js`).

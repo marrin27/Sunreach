@@ -28,6 +28,16 @@ import { useI18n } from "../../contexts/I18nContext";
 import useExploreController from "./hooks/useExploreController";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 
+/**
+ * ExplorePage component.
+ *
+ * Renders the Explore interface with tabs for different content sections, search functionality,
+ * community voices, and trend details. Handles navigation between sections and search results.
+ *
+ * @param {Object} props - Component props.
+ * @param {Function} [props.onOpenTrend] - Callback to open a trend.
+ * @returns {import("react").ReactElement} The ExplorePage component.
+ */
 export default function ExplorePage({
   onOpenTrend,
 }) {

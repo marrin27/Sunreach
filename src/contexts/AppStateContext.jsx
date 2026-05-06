@@ -3,11 +3,20 @@ import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 
 /**
  * AppStateContext
- * Centraliza estado global y datos críticos de la app.
- * Objetivo: reemplazar imports directos de domain por hooks seguros.
+ * Centralizes global state and critical app data.
+ * Goal: replace direct domain imports with safe hooks.
  */
 const AppStateContext = createContext(null);
 
+/**
+ * AppStateProvider component.
+ *
+ * Provides global app state to the component tree.
+ *
+ * @param {Object} props - Component props.
+ * @param {import("react").ReactNode} props.children - Child components.
+ * @returns {import("react").ReactElement} The provider.
+ */
 export function AppStateProvider({ children }) {
   const value = {
     currentProfileHandle: CURRENT_PROFILE_HANDLE,
@@ -21,9 +30,13 @@ export function AppStateProvider({ children }) {
 }
 
 /**
- * useAppState
- * Hook seguro para acceder a estado global.
- * Reemplaza imports directos del usuario actual desde datos mock.
+ * useAppState hook.
+ *
+ * Safe hook to access global state.
+ * Replaces direct imports of current user from mock data.
+ *
+ * @returns {Object} Global app state.
+ * @throws {Error} If used outside AppStateProvider.
  */
 export function useAppState() {
   const context = useContext(AppStateContext);

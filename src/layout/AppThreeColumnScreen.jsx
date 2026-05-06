@@ -1,13 +1,26 @@
 import screenLayoutStyles from "./AppThreeColumnScreen.module.css";
 import { useI18n } from "../contexts/I18nContext";
 
-// Scaffold general (obligatorio) para pantallas de 3 columnas.
-// slots:
-// - sidebar: componente de navegación lateral
-// - main: contenido principal
-// - aside: contenido del rail derecho
-// - scrollContainerRef: ref para el scroller principal
-// - asideRef: ref para el aside
+/**
+ * AppThreeColumnScreen component.
+ *
+ * General scaffold for three-column screens.
+ * Slots: sidebar (navigation), main (content), aside (right rail).
+ *
+ * @param {Object} props - Component props.
+ * @param {import("react").ReactNode} props.sidebar - Sidebar content.
+ * @param {import("react").ReactNode} props.main - Main content.
+ * @param {import("react").ReactNode} props.aside - Aside content.
+ * @param {import("react").Ref} props.scrollContainerRef - Ref for main scroller.
+ * @param {import("react").Ref} props.asideRef - Ref for aside.
+ * @param {string} [props.pageClassName=""] - Additional page class.
+ * @param {string} [props.layoutClassName=""] - Additional layout class.
+ * @param {string} [props.contentClassName=""] - Additional content class.
+ * @param {string} [props.asideClassName=""] - Additional aside class.
+ * @param {string} [props.sidebarClassName=""] - Additional sidebar class.
+ * @param {string} [props.asideInnerClassName=""] - Additional aside inner class.
+ * @returns {import("react").ReactElement} The three-column screen layout.
+ */
 export default function AppThreeColumnScreen({
   sidebar,
   main,

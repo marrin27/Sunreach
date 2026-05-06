@@ -7,6 +7,18 @@ import NextRouteHost from "../shell/NextRouteHost";
 import { buildProfileNavigationPath } from "../profile/profileNavigation";
 import { HOME_PATH } from "@/application/navigation/paths";
 
+/**
+ * FeedEntityNextPage component.
+ *
+ * Renders a standalone route host for feed entity detail pages.
+ * Supports opinion detail and generic feed detail panels, plus profile navigation.
+ *
+ * @param {Object} props - Component props.
+ * @param {string} props.entityType - Entity type to render, such as "news" or "opinion".
+ * @param {Object} props.entity - Feed entity data.
+ * @param {string|null} [props.fallbackBackPath=null] - Fallback path when closing the detail.
+ * @returns {import("react").ReactElement} The feed entity route page.
+ */
 export default function FeedEntityNextPage({ entityType, entity, fallbackBackPath = null }) {
   const router = useRouter();
   const pathname = usePathname() ?? "";

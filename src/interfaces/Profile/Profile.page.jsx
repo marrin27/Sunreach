@@ -16,6 +16,21 @@ import { resolveViewStateScopeInitials } from "../../contexts/viewStateScope.hel
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import { useI18n } from "../../contexts/I18nContext";
 
+/**
+ * ProfilePage component.
+ *
+ * Renders a user profile with header, timeline tabs, and aside information.
+ * Supports editing profile, viewing timeline details, and navigation.
+ *
+ * @param {Object} props - Component props.
+ * @param {boolean} [props.showProfileBackButton=false] - Whether to show back button.
+ * @param {string} props.profileHandle - Profile handle to display.
+ * @param {Object} [props.fallbackProfile] - Fallback profile data.
+ * @param {number} [props.initialScrollTop=0] - Initial scroll position.
+ * @param {string} [props.initialActiveTab="news"] - Initial active tab.
+ * @param {Function} [props.onRememberState] - Callback to remember state.
+ * @returns {import("react").ReactElement} The ProfilePage component.
+ */
 export default function ProfilePage({
   showProfileBackButton = false,
   profileHandle,

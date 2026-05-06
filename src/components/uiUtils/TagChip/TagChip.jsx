@@ -3,10 +3,9 @@ import { TAG_CHIP_LIMITS } from "./tagChipConfig";
 import { useI18n } from "../../../contexts/I18nContext";
 
 /**
- * Componente reutilizable que alterna entre el formulario de edición y la
- * pastilla compacta que muestra temáticas y coberturas destacadas. El estado
- * se mantiene en el padre mientras este módulo concentra el marcado y las
- * interacciones de edición/eliminación.
+ * Reusable component that toggles between edit form and compact chip displaying
+ * topics and featured coverages. State is maintained in the parent while this module
+ * concentrates markup and edit/remove interactions.
  */
 const TagChip = ({
   label,

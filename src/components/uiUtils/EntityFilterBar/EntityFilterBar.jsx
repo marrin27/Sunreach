@@ -2,6 +2,22 @@ import avatarIndicatorStyles from "../../../styles/AvatarPresenceIndicator.modul
 import styles from "./EntityFilterBar.module.css";
 import { useI18n } from "../../../contexts/I18nContext";
 
+/**
+ * EntityFilterBar component.
+ *
+ * Renders a bar of entity filters with avatars or banners, and an action button.
+ *
+ * @param {Object} props - Component props.
+ * @param {Array} [props.items=[]] - Array of entity items.
+ * @param {string} [props.activeId=null] - Active entity ID.
+ * @param {Function} props.onToggle - Callback to toggle entity.
+ * @param {string} props.actionLabel - Label for action button.
+ * @param {string} [props.actionIcon="fa-solid fa-plus"] - Icon for action button.
+ * @param {Function} props.onAction - Callback for action.
+ * @param {string} [props.emptyLabel=""] - Label when empty.
+ * @param {string} [props.mediaVariant="avatar"] - Media variant.
+ * @returns {import("react").ReactElement} The filter bar.
+ */
 export default function EntityFilterBar({
   items = [],
   activeId = null,

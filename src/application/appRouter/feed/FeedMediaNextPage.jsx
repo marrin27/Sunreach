@@ -11,6 +11,21 @@ import NextRouteHost from "../shell/NextRouteHost";
 import { buildProfileNavigationPath } from "../profile/profileNavigation";
 import { HOME_PATH } from "@/application/navigation/paths";
 
+/**
+ * FeedMediaNextPage component.
+ *
+ * Renders the media viewer route for a feed entity, handling navigation,
+ * active media index, profile opening, and safe closing paths.
+ *
+ * @param {Object} props - Component props.
+ * @param {string} [props.entityType="news"] - Entity type, usually "news" or "opinion".
+ * @param {Object} props.entity - Feed entity data.
+ * @param {Array<Object>} props.mediaItems - Media items to display.
+ * @param {number} props.initialActiveIndex - Initial media item index.
+ * @param {string} [props.returnPath] - Return path after closing media.
+ * @param {string} [props.search=""] - Search query string to preserve.
+ * @returns {import("react").ReactElement} The feed media route page.
+ */
 export default function FeedMediaNextPage({
   entityType = "news",
   entity,
