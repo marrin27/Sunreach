@@ -15,6 +15,23 @@ import {
 
 function logHomeViewportDebug() {}
 
+/**
+ * Creates Home navigation handlers while preserving page memory.
+ *
+ * The hook owns scroll restoration refs, aside scroll synchronization, profile
+ * opens, sidebar navigation, global search handoff, and logout behavior.
+ *
+ * @param {object} params
+ * @param {number} params.initialScrollTop Initial scroll position.
+ * @param {string|null} params.selectedNewsId Selected feed entity id.
+ * @param {Function} params.onRememberState Page memory callback.
+ * @param {Function} params.onOpenProfile App-level profile navigation.
+ * @param {Function} params.onNavigateSection App-level section navigation.
+ * @param {Function} params.onSubmitGlobalSearch Global search callback.
+ * @param {Function} params.onLogout Logout callback.
+ * @returns {object} Home refs, trends, snapshot callback, and navigation
+ * handlers.
+ */
 export default function useHomeNavigationState({
   initialScrollTop,
   selectedNewsId,

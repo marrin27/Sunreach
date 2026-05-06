@@ -12,6 +12,12 @@ const ROLE_FALLBACK_BY_ROLE = {
   [FORUM_ROLE.MEMBER]: "Miembro",
 };
 
+/**
+ * Normalizes role ids from repository data, route params, or legacy plural ids.
+ *
+ * @param {string|null|undefined} role Candidate role value.
+ * @returns {string|null} Canonical `FORUM_ROLE` value or null when unknown.
+ */
 export const normalizeForumRole = (role) => {
   if (!role) return null;
   if (role === FORUM_ROLE.ADMIN || role === FORUM_ROLE.MODERATOR || role === FORUM_ROLE.MEMBER) {
@@ -24,6 +30,13 @@ export const normalizeForumRole = (role) => {
   return null;
 };
 
+/**
+ * Returns the localized label for a forum role.
+ *
+ * @param {string|null|undefined} role Candidate role value.
+ * @param {Function} t Translation function.
+ * @returns {string|null} Localized role label, or null for unknown roles.
+ */
 export const getForumRoleLabel = (role, t) => {
   const normalizedRole = normalizeForumRole(role);
   if (!normalizedRole) {

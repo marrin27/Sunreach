@@ -8,6 +8,14 @@ import FollowingAside from "./parts/FollowingAside/FollowingAside";
 import { useFollowingController } from "./hooks";
 import { useI18n } from "../../contexts/I18nContext";
 
+/**
+ * Renders the Following page using the controller state and actions.
+ *
+ * Row clicks open the profile unless the interaction originated from one of the
+ * follow/notification controls.
+ *
+ * @returns {import("react").ReactElement} Following page.
+ */
 export default function FollowingPage() {
   const { t } = useI18n();
   const controller = useFollowingController();

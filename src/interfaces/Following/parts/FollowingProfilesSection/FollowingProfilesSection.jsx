@@ -2,6 +2,22 @@ import avatarIndicatorStyles from "../../../../styles/AvatarPresenceIndicator.mo
 import styles from "./FollowingProfilesSection.module.css";
 import { useI18n } from "../../../../contexts/I18nContext";
 
+/**
+ * Renders the followed profile list and per-profile controls.
+ *
+ * @param {object} props
+ * @param {Array<object>} props.profiles Profiles decorated with follow state.
+ * @param {number} props.followingLimit Maximum followed profiles.
+ * @param {boolean} props.showFollowLimitNotice Whether the limit notice is
+ * visible.
+ * @param {boolean} props.canFollowMore Whether follow actions are available.
+ * @param {Function} props.hasFeedback Feedback lookup callback.
+ * @param {Function} props.onRowClick Row click callback.
+ * @param {Function} props.onOpenProfile Profile open callback.
+ * @param {Function} props.onToggleNotifications Notification toggle callback.
+ * @param {Function} props.onToggleFollowing Follow toggle callback.
+ * @returns {import("react").ReactElement} Profile list section.
+ */
 export default function FollowingProfilesSection({
   profiles,
   followingLimit,

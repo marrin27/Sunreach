@@ -8,6 +8,24 @@ import {
 } from "../../../features/forums/repositories";
 import { createNews, CURRENT_USER, publishHomeComposerDraft } from "../feature-data";
 
+/**
+ * Owns Home composer visibility, presets, forum targets, and publish behavior.
+ *
+ * Publishing delegates to the Home feature-data pipeline and forum repository
+ * publishers, then appends newly created news to the Home timeline when the
+ * publish result belongs in the main feed.
+ *
+ * @param {object} params
+ * @param {boolean} params.shouldOpenComposer Whether an external route intent
+ * should open the composer.
+ * @param {Function} params.onComposerIntentHandled Composer intent handled
+ * callback.
+ * @param {Function} params.onComposerClosed Composer closed callback.
+ * @param {object|null} params.composerPresetNews Existing news used for edit
+ * mode.
+ * @param {Function} params.appendPublishedNews Timeline append callback.
+ * @returns {object} Composer state, forum targets, and composer actions.
+ */
 export default function useHomeComposer({
   shouldOpenComposer,
   onComposerIntentHandled,

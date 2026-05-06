@@ -29,6 +29,16 @@ import {
 } from "../feature-data/searchResults.selectors";
 import { createSearchResultsFeedBehaviorContract } from "../adapters/searchResultsFeedAdapter";
 
+/**
+ * Coordinates the Explore search-results page.
+ *
+ * The controller combines search context, page memory, scroll restoration,
+ * result selectors, profile navigation, feed-detail routing, and aside data so
+ * the page can stay mostly declarative.
+ *
+ * @returns {object} Grouped refs, search handlers, result data, feed handlers,
+ * sidebar actions, people actions, and aside data.
+ */
 export default function useSearchResultsController() {
   const {
     searchValue,

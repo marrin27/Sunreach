@@ -8,6 +8,14 @@ export const SEARCH_RESULT_TABS = [
   { id: "people", label: translateStatic("tabs.people", {}, "Personas") },
 ];
 
+/**
+ * Builds tab-specific search result datasets from repository snapshots.
+ *
+ * @param {object} [params]
+ * @param {Array<object>} [params.people=SEARCH_PEOPLE_RESULTS] People results.
+ * @param {Array<object>} [params.news=SEARCH_NEWS_RESULTS] News results.
+ * @returns {object} Dataset keyed by search tab id.
+ */
 export function buildSearchResultDataset({
   people = SEARCH_PEOPLE_RESULTS,
   news = SEARCH_NEWS_RESULTS,
@@ -32,6 +40,15 @@ export function buildSearchResultDataset({
   };
 }
 
+/**
+ * Selects the visible result set for a search tab.
+ *
+ * @param {object} params
+ * @param {string} params.activeTab Active search tab id.
+ * @param {object} params.dataset Dataset keyed by search tab id.
+ * @param {number} params.maxNews Optional news result limit.
+ * @returns {object} People and news arrays for the selected tab.
+ */
 export function selectSearchTabResultSet({
   activeTab,
   dataset,
@@ -48,6 +65,12 @@ export function selectSearchTabResultSet({
   };
 }
 
+/**
+ * Counts people and news results for each search tab.
+ *
+ * @param {object} dataset Dataset keyed by search tab id.
+ * @returns {object} Result counters keyed by tab id.
+ */
 export function getSearchTabCounters(dataset) {
   return SEARCH_RESULT_TABS.reduce((counters, tab) => {
     const tabDataset = dataset[tab.id] ?? { people: [], news: [] };
@@ -61,6 +84,14 @@ export function getSearchTabCounters(dataset) {
   }, {});
 }
 
+/**
+ * Resolves which result sections should be rendered for a selected tab.
+ *
+ * @param {object} params
+ * @param {string} params.activeTab Active search tab id.
+ * @param {object} params.resultSet Selected result set.
+ * @returns {object} Section visibility flags and ordered section ids.
+ */
 export function getSearchActiveSections({ activeTab, resultSet }) {
   const hasPeopleResults = (resultSet.people ?? []).length > 0;
   const hasNewsResults = (resultSet.news ?? []).length > 0;

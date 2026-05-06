@@ -1,7 +1,7 @@
 /**
- * Frontera de módulo AddNewsToList:
- * - `AddNewsToList.page.jsx`: renderizado principal del flujo.
- * - `feature-data/`: límites, tabs y repositorio del submódulo.
- * - `AddNewsToList.module.css`: estilos locales del flujo.
+ * AddNewsToList module boundary:
+ * - `AddNewsToList.page.jsx`: main flow rendering.
+ * - `feature-data/`: limits, tabs, and repository for the submodule.
+ * - `AddNewsToList.module.css`: local flow styles.
  */
 export { default } from "./AddNewsToList.page";

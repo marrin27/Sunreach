@@ -2,6 +2,20 @@ import { useEffect } from "react";
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
+/**
+ * Keeps aside content visually aligned with the main scroll container.
+ *
+ * The aside itself remains fixed in the layout while its inner content is
+ * translated in response to the main scroll position. This preserves a shared
+ * scroll rhythm without making the aside an independent scroll container.
+ *
+ * @param {object} params
+ * @param {import("react").RefObject<HTMLElement>} params.asideRef Aside root
+ * ref.
+ * @param {import("react").RefObject<HTMLElement>} params.scrollContainerRef
+ * Main scroll container ref.
+ * @returns {void}
+ */
 export default function useParallelAsideScroll({ asideRef, scrollContainerRef }) {
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -10,7 +24,7 @@ export default function useParallelAsideScroll({ asideRef, scrollContainerRef })
     const scrollRoot = scrollContainerRef?.current ?? aside?.parentElement ?? null;
     if (!aside || !scrollRoot) return;
 
-    // Selector estable: CSS Modules hashea clases.
+    // Stable selector because CSS Modules hashes class names.
     const asideInner = aside.querySelector("[data-aside-inner]");
     if (!asideInner) return;
 

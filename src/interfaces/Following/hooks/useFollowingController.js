@@ -10,6 +10,16 @@ import useFollowingDerivedData from "./useFollowingDerivedData";
 import useFollowingDetailActions from "./useFollowingDetailActions";
 import useFollowingNavigation from "./useFollowingNavigation";
 
+/**
+ * Coordinates the Following interface.
+ *
+ * The controller owns scroll restoration, aside scroll coupling, profile
+ * preference initialization, follow/unfollow actions, and navigation callbacks
+ * so the page component can remain a layout shell.
+ *
+ * @returns {object} Refs, profile data, limits, navigation handlers, and detail
+ * action handlers for the Following page.
+ */
 export default function useFollowingController() {
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
     useAppShell();

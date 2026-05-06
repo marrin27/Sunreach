@@ -1,10 +1,18 @@
-/**
- * @file Estado y persistencia de vista para la aplicación: PageViewStateScope.
- */
 import { ViewStateScopeProvider } from "@/contexts/ViewStateScopeContext";
 import { buildViewStateScopeValue } from "@/contexts/viewStateScope.helpers.js";
 import usePageMemory from "./usePageMemory";
 
+/**
+ * Wraps a route subtree with restored page memory and view-state persistence.
+ *
+ * @param {object} props
+ * @param {string} props.pageKey Logical page key used by the memory store.
+ * @param {string} props.providerKey React key for resetting scoped providers.
+ * @param {object} props.memoryOverride Optional memory value for route recovery.
+ * @param {object} [props.scope={}] Additional scope values for the view.
+ * @param {import("react").ReactNode} props.children Route subtree.
+ * @returns {import("react").ReactElement} View-state scope provider.
+ */
 export default function PageViewStateScope({
   pageKey,
   providerKey,

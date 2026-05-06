@@ -11,6 +11,12 @@ import {
 const FeedbackContext = createContext();
 const DEFAULT_DURATION = 4200;
 
+/**
+ * Normalizes a feedback payload before it enters provider state.
+ *
+ * @param {object} payload Raw feedback request.
+ * @returns {object} Feedback item with safe message, action, and duration data.
+ */
 function buildFeedbackItem(payload) {
   const duration = Number.isFinite(payload?.duration)
     ? Math.max(payload.duration, 1600)
@@ -25,6 +31,16 @@ function buildFeedbackItem(payload) {
   };
 }
 
+/**
+ * Provides transient feedback messages and timed dismissal.
+ *
+ * Timers are owned by the provider so feedback callers do not need to manage
+ * cleanup, and all pending timers are cleared on unmount.
+ *
+ * @param {object} props
+ * @param {import("react").ReactNode} props.children Provider subtree.
+ * @returns {import("react").ReactElement} Feedback context provider.
+ */
 export function FeedbackProvider({ children }) {
   const [messages, setMessages] = useState([]);
   const [isMounted, setIsMounted] = useState(false);
@@ -102,11 +118,16 @@ export function FeedbackProvider({ children }) {
   return <FeedbackContext.Provider value={value}>{children}</FeedbackContext.Provider>;
 }
 
+/**
+ * Reads feedback dispatch helpers.
+ *
+ * @returns {object} Feedback enqueue and dismissal callbacks.
+ */
 export function useFeedback() {
   const context = useContext(FeedbackContext);
 
   if (!context) {
-    throw new Error("useFeedback debe usarse dentro de FeedbackProvider");
+    throw new Error("useFeedback must be used within FeedbackProvider");
   }
 
   return {
@@ -115,11 +136,16 @@ export function useFeedback() {
   };
 }
 
+/**
+ * Reads feedback render state for toast containers.
+ *
+ * @returns {object} Current messages, mount flag, and action runner.
+ */
 export function useFeedbackState() {
   const context = useContext(FeedbackContext);
 
   if (!context) {
-    throw new Error("useFeedbackState debe usarse dentro de FeedbackProvider");
+    throw new Error("useFeedbackState must be used within FeedbackProvider");
   }
 
   return {

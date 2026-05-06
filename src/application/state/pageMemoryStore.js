@@ -1,10 +1,14 @@
-/**
- * @file Estado y persistencia de vista para la aplicación: pageMemoryStore.
- */
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
 const PageMemoryContext = createContext(null);
 
+/**
+ * Stores per-page memory used to restore view state after navigation.
+ *
+ * @param {object} props
+ * @param {import("react").ReactNode} props.children Provider subtree.
+ * @returns {import("react").ReactElement} Page memory provider.
+ */
 export function PageMemoryProvider({ children }) {
   const [memory, setMemory] = useState({});
 
@@ -32,8 +36,13 @@ export function PageMemoryProvider({ children }) {
   return <PageMemoryContext.Provider value={value}>{children}</PageMemoryContext.Provider>;
 }
 
+/**
+ * Reads the page-memory store.
+ *
+ * @returns {object} Page-memory selectors and mutation helpers.
+ */
 export function usePageMemoryStore() {
   const context = useContext(PageMemoryContext);
-  if (!context) throw new Error("usePageMemoryStore debe usarse dentro de PageMemoryProvider");
+  if (!context) throw new Error("usePageMemoryStore must be used within PageMemoryProvider");
   return context;
 }

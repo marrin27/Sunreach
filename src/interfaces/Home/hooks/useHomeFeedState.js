@@ -14,6 +14,21 @@ import {
   listNews,
 } from "../feature-data";
 
+/**
+ * Owns Home feed loading and derived feed collections.
+ *
+ * The hook hydrates the selected feed tab from route identity, loads repository
+ * news for the main timeline, builds subscription filters, and derives forum
+ * feed data from forum repositories.
+ *
+ * @param {object} params
+ * @param {boolean} params.shouldRenderFullLayout Whether feed data should load.
+ * @param {string} [params.initialActiveFeedTab="following"] Initial feed tab.
+ * @param {string} [params.routeIdentity="home:following"] Route identity used
+ * to rehydrate tab state only when the logical route changes.
+ * @returns {object} Feed loading state, derived collections, and mutation
+ * helpers.
+ */
 export default function useHomeFeedState({
   shouldRenderFullLayout,
   initialActiveFeedTab = "following",
@@ -101,7 +116,7 @@ export default function useHomeFeedState({
           return;
         }
 
-        console.error("Error al cargar las noticias", error);
+        console.error("Failed to load home news", error);
         setNewsError("No se pudieron cargar las noticias. Inténtalo de nuevo más tarde.");
       } finally {
         if (isActive) {

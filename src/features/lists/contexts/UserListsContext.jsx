@@ -7,6 +7,12 @@ import { getProfileByHandle } from "../../../repositories/profile/selectors";
 
 const UserListsContext = createContext();
 
+/**
+ * Applies list limits to a list before it enters mutable user-list state.
+ *
+ * @param {object} list Source list.
+ * @returns {object} List with capped news collection.
+ */
 function normalizeList(list) {
   const limitedNews = Array.isArray(list.news)
     ? list.news.slice(0, LIST_LIMITS.newsMaxCount)
@@ -15,6 +21,12 @@ function normalizeList(list) {
   return { ...list, news: limitedNews };
 }
 
+/**
+ * Generates a readable user-list id from a list name.
+ *
+ * @param {string} name User-provided list name.
+ * @returns {string} Unique list id.
+ */
 function generateListId(name) {
   const baseId = name
     .toLowerCase()
@@ -29,6 +41,16 @@ function generateListId(name) {
   return baseId ? `${baseId}-${timestamp}` : `lista-${timestamp}`;
 }
 
+/**
+ * Provides mutable user-list state on top of the repository seed data.
+ *
+ * The simulated backend caps list count and per-list news count here so views
+ * can use one consistent list mutation contract.
+ *
+ * @param {object} props
+ * @param {import("react").ReactNode} props.children Provider subtree.
+ * @returns {import("react").ReactElement} User lists provider.
+ */
 export function UserListsProvider({ children }) {
   const [lists, setLists] = useState(() =>
     LISTS_OVERVIEW.slice(0, LIST_LIMITS.maxCount).map(normalizeList)
@@ -193,11 +215,16 @@ export function UserListsProvider({ children }) {
   );
 }
 
+/**
+ * Reads user-list state and mutation helpers.
+ *
+ * @returns {object} Lists, ownership selectors, and list/news mutation helpers.
+ */
 export function useUserLists() {
   const context = useContext(UserListsContext);
 
   if (!context) {
-    throw new Error("useUserLists debe usarse dentro de UserListsProvider");
+    throw new Error("useUserLists must be used within UserListsProvider");
   }
 
   return context;

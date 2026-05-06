@@ -7,6 +7,17 @@ import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
 import { buildHomeFeedPath } from "@/application/navigation/viewPaths";
 
+/**
+ * Coordinates the Home interface.
+ *
+ * This hook composes feed loading, feed-detail interactions, composer state,
+ * route memory, sidebar actions, and tab routing into the controller contract
+ * consumed by `Home.page.jsx`.
+ *
+ * @param {object} [params]
+ * @returns {object} Home page state, refs, feed data, composer state, and
+ * action handlers.
+ */
 export default function useHomeController({
   shouldOpenComposer = false,
   onComposerIntentHandled,

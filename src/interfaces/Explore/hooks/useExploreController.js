@@ -23,6 +23,12 @@ const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
 function logExploreDebug() {}
 
+/**
+ * Splits search input into command and free-text segments.
+ *
+ * @param {string} [value=""] Raw search input.
+ * @returns {Array<object>} Ordered search segments.
+ */
 const buildSearchSegments = (value = "") =>
   value
     .split(COMMAND_TOKEN_REGEX)
@@ -32,6 +38,17 @@ const buildSearchSegments = (value = "") =>
       isCommand: segment.startsWith("\\"),
     }));
 
+/**
+ * Coordinates Explore tabs, search input, suggestions, and view-state memory.
+ *
+ * Explore owns both tab navigation and the search entry point, so this
+ * controller keeps tab hydration scoped to the active section while preserving
+ * scroll/search state before navigating to result routes.
+ *
+ * @param {object} params
+ * @returns {object} Explore state, suggestion data, handlers, and persistence
+ * helpers.
+ */
 export default function useExploreController({
   activeSection,
   initialActiveTab,

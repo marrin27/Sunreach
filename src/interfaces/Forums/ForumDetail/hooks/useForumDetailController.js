@@ -10,6 +10,35 @@ function logForumDetailDebug(step, payload) {
   console.log("[viewport-debug][forum-detail-feed] " + step, payload);
 }
 
+/**
+ * Coordinates the forum detail screen state that depends on the selected forum,
+ * route-driven detail selections, and the current member role.
+ *
+ * The tab state is local once the user interacts with the screen, but it is
+ * rehydrated when the forum identity changes. That guard is intentional: the
+ * route may provide a new initial tab during navigation, while intermediate
+ * renders for the same forum must not overwrite the user's active tab.
+ *
+ * @param {object} options
+ * @param {object|null} options.forum Forum repository entity currently opened.
+ * @param {string} [options.initialActiveTab="opinions"] Tab to use when the forum identity changes.
+ * @param {Array<object>} [options.opinionItems=[]] Opinion groups rendered in the opinion tab.
+ * @param {Array<object>} [options.newsItems=[]] News groups rendered in the news tab.
+ * @param {Array<object>} [options.communicationItems=[]] Moderator communication groups.
+ * @param {string|null} [options.currentUserForumRole=null] Role override for the current profile.
+ * @param {string|null} [options.selectedOpinionId] Route-selected opinion id.
+ * @param {string|null} [options.selectedNewsId] Route-selected news id.
+ * @param {Function} [options.onCloseOpinionDetail] Called when the selected opinion no longer exists.
+ * @param {Function} [options.onCloseNewsDetail] Called when the selected news no longer exists.
+ * @param {Function} [options.onShowFeedback] Feedback dispatcher for menu actions.
+ * @param {Function} [options.onRequestForumCommunication] Opens the communication composer.
+ * @param {Function} [options.onRequestEditForum] Opens the forum editor.
+ * @param {Function} [options.onUpdateMemberRole] Promotes or demotes a member.
+ * @param {Function} [options.onTransferAdmin] Transfers forum ownership to a moderator.
+ * @param {Function} [options.onModerateMember] Expels or bans a member.
+ * @param {Function} [options.onTabRouteChange] Syncs tab changes back into the route.
+ * @returns {object} Derived selections, permissions, menu models, and tab handlers.
+ */
 export function useForumDetailController({
   forum,
   initialActiveTab = "opinions",
@@ -117,6 +146,12 @@ export function useForumDetailController({
     currentMemberRole === FORUM_ROLE.MODERATOR;
   const canPublishCommunication = canModerateForum;
 
+  /**
+   * Applies the local moderation hierarchy.
+   *
+   * Moderators can only act on regular members; admins can act on every
+   * non-admin member so there is never a peer-admin moderation action.
+   */
   const canModerateMember = (memberRole) => {
     if (!canModerateForum) {
       return false;

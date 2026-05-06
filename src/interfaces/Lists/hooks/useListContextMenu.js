@@ -1,5 +1,13 @@
 import { useState } from "react";
 
+/**
+ * Stores the currently open list overflow menu.
+ *
+ * This small hook keeps only one menu open at a time and exposes an explicit
+ * close handler for scroll, navigation, and modal transitions.
+ *
+ * @returns {{openMenuListId: string|null, setOpenMenuListId: Function, toggleListMenu: Function, closeListMenu: Function}}
+ */
 export default function useListContextMenu() {
   const [openMenuListId, setOpenMenuListId] = useState(null);
 

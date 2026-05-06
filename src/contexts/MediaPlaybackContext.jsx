@@ -8,6 +8,17 @@ const MediaPlaybackContext = createContext({
   updateMediaPlaybackState: () => {},
 });
 
+/**
+ * Stores playback state for feed media by news id and media id.
+ *
+ * Feed cards and media viewer routes share this context so video position and
+ * play state survive opening/closing viewers without forcing that state into
+ * each card component.
+ *
+ * @param {object} props
+ * @param {import("react").ReactNode} props.children Provider subtree.
+ * @returns {import("react").ReactElement} Media playback provider.
+ */
 export function MediaPlaybackProvider({ children }) {
   const [playbackByNews, setPlaybackByNews] = useState({});
 
@@ -59,6 +70,11 @@ export function MediaPlaybackProvider({ children }) {
   return <MediaPlaybackContext.Provider value={value}>{children}</MediaPlaybackContext.Provider>;
 }
 
+/**
+ * Reads media playback state helpers.
+ *
+ * @returns {object} Playback selectors and update callback.
+ */
 export function useMediaPlayback() {
   return useContext(MediaPlaybackContext);
 }

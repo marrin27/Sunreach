@@ -1,3 +1,12 @@
+/**
+ * Derives list actions from ownership and the reserved watch-later list.
+ *
+ * Watch Later behaves like an owned system list: it can be edited and receive
+ * news, but it cannot be deleted or removed as a saved external list.
+ *
+ * @param {object|null|undefined} list List entity from the lists repository.
+ * @returns {{isWatchLater: boolean, canEdit: boolean, canDelete: boolean, canRemoveSaved: boolean, canAddNews: boolean}}
+ */
 export function getListPermissions(list) {
   const isOwnList = Boolean(list?.createdBy?.isCurrentUser);
   const isWatchLater = list?.id === "ver-mas-tarde";
@@ -11,6 +20,17 @@ export function getListPermissions(list) {
   };
 }
 
+/**
+ * Builds the compact metadata label used by overview and detail surfaces.
+ *
+ * The label intentionally contains only creator, visibility, and news count,
+ * matching the Lists UI contract that avoids descriptions and visibility chips
+ * in list overview rows.
+ *
+ * @param {object|null|undefined} list List entity.
+ * @param {Function} [t] Translation function with fallback support.
+ * @returns {string} Human-readable metadata joined by middle dots.
+ */
 export function buildListMetaLabel(list, t = (_key, _params, fallback) => fallback) {
   const isOwnList = Boolean(list?.createdBy?.isCurrentUser);
   const creatorLabel = isOwnList

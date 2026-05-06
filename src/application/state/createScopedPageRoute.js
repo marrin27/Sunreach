@@ -1,22 +1,21 @@
-/**
- * @file Estado y persistencia de vista para la aplicación: createScopedPageRoute.
- *
- * Uso recomendado:
- * - rutas estándar con `component` estático (no render inline)
- * - `pageKey` conocido/nombre de ruta predecible
- * - `scope` fijo u opcional, no depende del `routeProps` más allá de `pageKey`/`providerKey`.
- * - no se necesita `memoryOverride` ni composición de providers extra en el mismo wrapper.
- *
- * Este helper envuelve el componente en un único `PageViewStateScope` y delega la
- * lógica de resultados de `providerKey` + `pageProps`.
- *
- * Evitar para casos donde la ruta necesita:
- * - `pageKey`, `providerKey` o `scope` resueltos dinámicamente por función.
- * - `memoryOverride` para forzar restauración específica.
- * - `render` con el fin de devolver ramas de UI distintas.
- */
 import PageViewStateScope from "./PageViewStateScope";
 
+/**
+ * Wraps a static route component with page-memory view-state scope.
+ *
+ * Use this helper for routes with a stable page key and a single component
+ * branch. Dynamic routes that compute keys or render different inner trees
+ * should use `DynamicScopedPageRoute` instead.
+ *
+ * @param {object} props
+ * @param {Function} props.component Route component to render.
+ * @param {string} props.pageKey Stable page-memory key.
+ * @param {string|Function} props.providerKey Optional provider key or resolver.
+ * @param {object} [props.scope={}] Static scope values for the route.
+ * @param {Function} props.getPageProps Optional route-props mapper.
+ * @param {object} [props.routeProps={}] Props supplied by the app router.
+ * @returns {import("react").ReactElement} Scoped route component.
+ */
 export default function ScopedPageRoute({
   component: RouteComponent,
   pageKey,

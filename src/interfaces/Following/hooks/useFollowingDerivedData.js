@@ -9,6 +9,15 @@ import {
   buildProfileDefaults,
 } from "../model/followingPreferencesModel";
 
+/**
+ * Builds derived read models for the Following interface.
+ *
+ * @param {object} params
+ * @param {object} params.profilePreferences Mutable preferences keyed by
+ * profile id.
+ * @returns {object} Profile defaults, rendered profiles, limit state, and aside
+ * trends.
+ */
 export default function useFollowingDerivedData({ profilePreferences }) {
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const profileDefaults = useMemo(() => buildProfileDefaults(FOLLOWING_PROFILES), []);

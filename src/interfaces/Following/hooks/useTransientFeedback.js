@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * Gestiona feedback visual transitorio por entidad + clave usando timeouts.
- * Usado exclusivamente por Following.
+ * Manages short-lived visual feedback flags by entity id and feedback key.
  *
- * Scope: Exclusivo de Following. Reubicado desde shared/ por ser monocliente.
+ * This hook is intentionally local to Following because no other area consumes
+ * the same entity/key feedback contract.
+ *
+ * @param {object} [options]
+ * @param {number} [options.durationMs=700] Feedback duration in milliseconds.
+ * @returns {object} Feedback state, trigger, lookup, and clear helpers.
  */
 export function useTransientFeedback({ durationMs = 700 } = {}) {
   const timeoutsRef = useRef(new Map());

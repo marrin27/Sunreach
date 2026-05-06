@@ -3,6 +3,23 @@ import { useCallback, useMemo, useState } from "react";
 import useConfirmAction from "../../../hooks/useConfirmAction";
 import useTransientFeedback from "./useTransientFeedback";
 
+/**
+ * Owns follow, unfollow, notification, limit, and confirmation actions.
+ *
+ * The hook keeps profile preference mutations in one place so follow-state,
+ * notification-state, transient feedback, and unfollow confirmation stay
+ * consistent.
+ *
+ * @param {object} params
+ * @param {object} params.profilePreferences Preferences keyed by profile id.
+ * @param {Function} params.setProfilePreferences Preferences state setter.
+ * @param {Map<string, object>} params.profileDefaults Default preference map.
+ * @param {boolean} params.canFollowMore Whether the follow limit allows more
+ * profiles.
+ * @param {Array<object>} params.profiles Rendered profile list.
+ * @returns {object} Follow action state, confirmation state, and action
+ * handlers.
+ */
 export default function useFollowingDetailActions({
   profilePreferences,
   setProfilePreferences,

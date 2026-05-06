@@ -9,6 +9,13 @@ const DEFAULT_SINCE_LABELS_KEYS = [
   "time.ago.thirtyMinutes",
 ];
 
+/**
+ * Resolves a trend age label key, falling back to deterministic defaults.
+ *
+ * @param {object|null} trend Trend entity.
+ * @param {number} [position=0] Trend position in the list.
+ * @returns {string} Translation key for the trend age label.
+ */
 export function getTrendSinceLabelKey(trend, position = 0) {
   if (!trend) {
     return "time.ago.oneHour";
@@ -21,6 +28,15 @@ export function getTrendSinceLabelKey(trend, position = 0) {
   return DEFAULT_SINCE_LABELS_KEYS[position % DEFAULT_SINCE_LABELS_KEYS.length];
 }
 
+/**
+ * Builds detail narrative paragraphs for a trend.
+ *
+ * Repository trends may provide explicit narrative copy. When they do not, this
+ * helper derives a consistent fallback from the trend description.
+ *
+ * @param {object|null} trend Trend entity.
+ * @returns {Array<string>} Narrative paragraphs.
+ */
 export function buildTrendDetailNarrative(trend) {
   if (!trend) {
     return [];
@@ -42,6 +58,13 @@ export function buildTrendDetailNarrative(trend) {
   return [extended, callToAction];
 }
 
+/**
+ * Finds a trend across Explore timelines.
+ *
+ * @param {object} timelines Timeline map.
+ * @param {string} trendId Trend id to find.
+ * @returns {object|null} Timeline id, index, and trend entity when found.
+ */
 export function findTrendById(timelines, trendId) {
   for (const [timelineId, timeline] of Object.entries(timelines)) {
     const index = timeline.entries.findIndex((entry) => entry.id === trendId);

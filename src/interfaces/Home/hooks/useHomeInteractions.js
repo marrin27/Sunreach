@@ -12,6 +12,26 @@ import { createNewsComment } from "../feature-data";
 import FeedRouteService from "../../../features/feeds/routing/feedRouteService";
 import { createHomeFeedBehaviorContract } from "../adapters/HomeFeedAdapter";
 
+/**
+ * Coordinates Home feed-detail selection and route-aware media/detail behavior.
+ *
+ * The hook bridges Home timeline state with the feed route service, preserving a
+ * return snapshot before detail navigation so closing detail views can restore
+ * scroll position when the route still matches the captured origin.
+ *
+ * @param {object} params
+ * @param {string|null} params.initialSelectedNewsId Initial selected news id.
+ * @param {string|null} params.initialSelectedOpinionId Initial selected opinion
+ * id.
+ * @param {Array<object>} params.news Current Home feed entities.
+ * @param {Function} params.rememberHomeState Home snapshot callback.
+ * @param {{ current: number }} params.latestScrollTopRef Latest scroll ref.
+ * @param {import("react").RefObject<HTMLElement>} params.scrollContainerRef
+ * Scroll container ref.
+ * @param {Function} params.updateNewsInCollection News update callback.
+ * @returns {object} Selected entity state, behavior contract, and detail
+ * handlers.
+ */
 export default function useHomeInteractions({
   initialSelectedNewsId,
   initialSelectedOpinionId,

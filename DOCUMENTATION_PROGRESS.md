@@ -90,6 +90,11 @@ Add comprehensive JSDoc documentation and comments to the entire `app_noticias` 
 - [x] `src/components/modals/NewsComposerModal/**/*.jsx` selected UI boundaries - Main modal, accessible shell, header, entry list/editor, footer, poll, media, and link JSX contracts documented where behavior is not just rendering.
 - [x] `src/components/feeds/feedCard/*` selected logic and JSX boundaries - Generic feed card routing, media viewer state, poll store subscription, media grid, header/body/menu contracts, news adapter, reputation, and interaction router documented.
 - [x] `src/components/feeds/media/*` and `src/components/feeds/opinion/*` selected logic - Media viewer/player contracts, video controls, opinion card adapter, detail state/config, opinion formatting, and post-content renderers documented.
+- [x] `src/contexts/*` and `src/application/state/*` selected infrastructure - Feedback, media playback, thread/sidebar contexts, view-state scope helpers, auth session, page memory, UI store, and scoped route wrappers documented in English.
+- [x] `src/features/lists/{contexts,model}/*` and Explore/Search controllers/selectors - User-list mutation provider, list/link formatters, Explore controller, search result selectors, and trend helpers documented.
+- [x] `src/interfaces/Following/*` selected logic and page boundaries - Following controller, derived data, detail actions, navigation, transient feedback, preferences model, limits, page shell, and profile list documented.
+- [x] `src/interfaces/Home/*` selected logic - Home controller, composer state, feed state, interactions, navigation state, selectors, limits, and navigation snapshot helpers documented.
+- [x] `src/interfaces/Forums/ForumDetail/*`, forum config/routing/model, Lists contexts/models/hooks, History snapshot, search helpers, media crop geometry, i18n static translation, and env helper - Remaining high-value state, route, permission, crop, and config contracts documented.
 
 ### What Needs Documentation
 
