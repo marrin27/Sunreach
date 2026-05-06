@@ -1,8 +1,18 @@
 import { ROUTE_PATHS } from "@/application/navigation/paths";
 import { translateStatic } from "@/i18n/translateStatic";
 
+/**
+ * Builds a pathname matcher for a route prefix.
+ *
+ * @param {string} pathPrefix - Route prefix to match.
+ * @returns {Function} Predicate for pathnames.
+ */
 const buildPathMatcher = (pathPrefix) => (pathname) => pathname.startsWith(pathPrefix);
 
+/**
+ * Central navigation registry used by sidebar and section resolution.
+ * @type {Array<Object>}
+ */
 export const NAVIGATION_REGISTRY = [
   {
     id: "home",
@@ -78,8 +88,16 @@ export const NAVIGATION_REGISTRY = [
   },
 ];
 
+/**
+ * Navigation entries keyed by id.
+ * @type {Object<string, Object>}
+ */
 const NAVIGATION_BY_ID = Object.fromEntries(NAVIGATION_REGISTRY.map((entry) => [entry.id, entry]));
 
+/**
+ * Lookup table for ids and translated labels.
+ * @type {Object<string, string>}
+ */
 const NAVIGATION_KEY_TO_ID = Object.fromEntries(
   NAVIGATION_REGISTRY.flatMap((entry) => [
     [String(entry.id).toLowerCase(), entry.id],
@@ -88,22 +106,46 @@ const NAVIGATION_KEY_TO_ID = Object.fromEntries(
 );
 NAVIGATION_KEY_TO_ID.foros = "forums";
 
+/**
+ * Removes query state from a route path.
+ *
+ * @param {string} [path=""] - Path candidate.
+ * @returns {string} Pathname without query string.
+ */
 function normalizePath(path = "") {
   return String(path).split("?")[0];
 }
 
+/**
+ * Resolves a navigation id from an id or translated label.
+ *
+ * @param {string} value - Navigation id or label.
+ * @returns {string|null} Navigation id or null.
+ */
 export function resolveNavigationId(value) {
   if (!value) return null;
   const key = String(value).trim().toLowerCase();
   return NAVIGATION_KEY_TO_ID[key] ?? null;
 }
 
+/**
+ * Resolves the route path for a navigation id or label.
+ *
+ * @param {string} value - Navigation id or label.
+ * @returns {string} Navigation route path.
+ */
 export function getNavigationPath(value) {
   const navigationId = resolveNavigationId(value);
   if (!navigationId) return ROUTE_PATHS.home;
   return NAVIGATION_BY_ID[navigationId]?.path ?? ROUTE_PATHS.home;
 }
 
+/**
+ * Resolves the active section label for a route path.
+ *
+ * @param {string} [path=""] - Route path.
+ * @returns {string} Translated section label or empty string.
+ */
 export function resolveNavigationSectionLabelFromPath(path = "") {
   const pathname = normalizePath(path);
   const entry = NAVIGATION_REGISTRY.find((navigationEntry) =>
@@ -112,6 +154,10 @@ export function resolveNavigationSectionLabelFromPath(path = "") {
   return entry?.label ?? "";
 }
 
+/**
+ * Sidebar navigation items derived from the central registry.
+ * @type {Array<Object>}
+ */
 export const NAV_ITEMS = NAVIGATION_REGISTRY.filter((entry) => entry.sidebar).map((entry) => ({
   destinationId: entry.id,
   icon: entry.icon,

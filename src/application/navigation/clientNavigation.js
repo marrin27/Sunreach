@@ -1,6 +1,11 @@
 import { useCallback, useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
+/**
+ * Adapts Next navigation hooks to the app's location contract.
+ *
+ * @returns {Object} Current pathname, search string, and null state placeholder.
+ */
 export function useClientLocation() {
   const pathname = usePathname() ?? "/";
   const searchParams = useSearchParams();
@@ -20,6 +25,14 @@ export function useClientLocation() {
   );
 }
 
+/**
+ * Adapts Next router navigation to the app's navigate callback contract.
+ *
+ * Supports `navigate(-1)` for back navigation and `{ replace: true }` for route
+ * replacement, matching the subset used by feed/detail navigation.
+ *
+ * @returns {Function} Navigation callback.
+ */
 export function useClientNavigate() {
   const router = useRouter();
 

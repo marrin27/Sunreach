@@ -1,5 +1,9 @@
 /**
- * @file Contrato central de paths navegables de la aplicación.
+ * Central contract for navigable application paths.
+ *
+ * Route builders outside this file should compose these path factories instead
+ * of duplicating string templates. Dynamic segment defaults use Next-style
+ * placeholder names so the same contract is readable in tests and docs.
  */
 export const ROUTE_PATHS = {
   login: "/login",
@@ -49,6 +53,9 @@ export const ROUTE_PATHS = {
     `/news/${newsId}/${mediaType}/${mediaId}`,
 };
 
+/**
+ * Top-level route constants used by navigation and view-state helpers.
+ */
 export const LOGIN_PATH = ROUTE_PATHS.login;
 export const HOME_PATH = ROUTE_PATHS.home;
 export const EXPLORE_PATH = ROUTE_PATHS.explore;

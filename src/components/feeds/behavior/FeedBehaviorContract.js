@@ -1,14 +1,31 @@
+/**
+ * Supported feed behavior modes.
+ * @type {Object<string, string>}
+ */
 export const FEED_BEHAVIOR_MODE = {
   routed: "routed",
   embedded: "embedded",
 };
 
-// FeedBehaviorContract is the only supported semantic surface for card, media,
-// profile and action clicks.
+/**
+ * Checks whether a value is callable.
+ *
+ * @param {*} value - Candidate value.
+ * @returns {boolean} True when the value is a function.
+ */
 function isFunction(value) {
   return typeof value === "function";
 }
 
+/**
+ * Normalizes a feed behavior contract.
+ *
+ * Feed item components should use this semantic surface for card, media,
+ * profile, and action clicks instead of receiving view-specific callbacks.
+ *
+ * @param {Object} [contract={}] - Partial behavior contract.
+ * @returns {Object} Normalized behavior contract.
+ */
 export function createFeedBehaviorContract(contract = {}) {
   const mode =
     contract?.mode === FEED_BEHAVIOR_MODE.routed
@@ -26,6 +43,12 @@ export function createFeedBehaviorContract(contract = {}) {
   };
 }
 
+/**
+ * Normalizes feed interaction capability flags.
+ *
+ * @param {Object} [capabilities={}] - Partial capability flags.
+ * @returns {Object} Boolean capability flags.
+ */
 export function createFeedInteractionCapabilities(capabilities = {}) {
   return {
     canOpenDetail: Boolean(capabilities?.canOpenDetail),

@@ -1,3 +1,16 @@
+/**
+ * Builds secondary menu items for feed content.
+ *
+ * Labels are represented with i18n keys and params so renderers can localize the
+ * visible text. Unknown actions currently close the menu through the provided
+ * close handler.
+ *
+ * @param {Object} [config={}] - Menu config.
+ * @param {string} [config.contentLabel="contenido"] - Content label for i18n params.
+ * @param {string} [config.authorLabel="usuario"] - Author label for i18n params.
+ * @param {Function} config.onClose - Menu close handler.
+ * @returns {Array<Object>} Secondary menu item definitions.
+ */
 export function buildSecondaryMenuItems({
   contentLabel = "contenido",
   authorLabel = "usuario",

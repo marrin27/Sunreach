@@ -40,8 +40,8 @@ Add comprehensive JSDoc documentation and comments to the entire `app_noticias` 
 #### Core Utilities (4/6 - 67%)
 - [x] threadUtils.js (COMPLETE - 14+ functions with full JSDoc)
 - [x] FeedInteractionContext.jsx (re-documented)
-- [ ] createProfileOpenContext.js
-- [ ] Routing helpers (viewRouteHelpers.js)
+- [x] createProfileOpenContext.js / cascading action context
+- [x] Routing helpers
 - [x] Date contract utilities
 - [x] Profile normalizers/selectors/hydration
 
@@ -78,6 +78,10 @@ Add comprehensive JSDoc documentation and comments to the entire `app_noticias` 
 - [x] `src/repositories/opinion/*` - Opinion hydration, format normalizers, and selectors documented.
 - [x] `src/components/feeds/detailPanel/hooks/*` - Feed detail controller/comment hooks documented where they own state, routing, media, composer, and reactions.
 - [x] `src/interfaces/Forums/hooks/*` - Forums controller, route hydration, derived data, editor, moderation, and feed action hooks documented.
+- [x] `src/application/navigation/*` - Central path contracts, section registry, query safety, text token encoding, scopes, tabs, and client navigation documented.
+- [x] `src/application/appRouter/*` - Scoped route, feed media/back path, profile route, and shell helpers documented.
+- [x] `src/interfaces/*/adapters/*FeedAdapter.js` - Feed behavior adapters documented across Home, Profile, Forums, History, Lists, Search, Trend detail, and Add-to-list flows.
+- [x] `src/components/feeds/behavior/*` - Feed behavior contract and adapter option utilities documented.
 
 ### What Needs Documentation
 

@@ -9,10 +9,22 @@ import {
   resolveReservedScopeTabPath,
 } from "@/application/navigation/reservedScopes";
 
+/**
+ * Normalizes a forum scope segment with reserved-scope fallback.
+ *
+ * @param {*} value - Scope candidate.
+ * @returns {string|null} Forum or reserved scope segment.
+ */
 function normalizeForumScopeSegment(value) {
   return normalizeForumScope(value) ?? normalizeReservedScopeSegment(value);
 }
 
+/**
+ * Resolves normalized forum scope from supported entity metadata shapes.
+ *
+ * @param {Object} [entity={}] - Feed entity candidate.
+ * @returns {string|null} Forum scope segment or null.
+ */
 function normalizeEntityForumScope(entity = {}) {
   return (
     normalizeForumScopeSegment(entity?.forumId) ??
@@ -25,10 +37,22 @@ function normalizeEntityForumScope(entity = {}) {
   );
 }
 
+/**
+ * Resolves normalized author handle from a feed entity.
+ *
+ * @param {Object} [entity={}] - Feed entity candidate.
+ * @returns {string|null} Normalized handle or null.
+ */
 function normalizeEntityHandle(entity = {}) {
   return normalizeProfileHandle(entity?.handle ?? entity?.createdBy?.handle ?? null);
 }
 
+/**
+ * Converts app-router scope context into feed route context.
+ *
+ * @param {Object|null} scopeContext - Scope context from app-router route params.
+ * @returns {Object|null} Feed route context.
+ */
 function toRouteContext(scopeContext) {
   if (!scopeContext) return null;
 
@@ -49,6 +73,16 @@ function toRouteContext(scopeContext) {
   return null;
 }
 
+/**
+ * Resolves a scoped route param into profile or forum context.
+ *
+ * Profile scopes must reference registered handles. Forum scopes must resolve to
+ * existing forums, preventing scoped catch-all routes from stealing reserved app
+ * paths or invalid entities.
+ *
+ * @param {string} scopeParam - Scope route segment.
+ * @returns {Object|null} Resolved scope context.
+ */
 export function resolveScopeContext(scopeParam) {
   const parsedScope = parseScopeSegment(scopeParam);
   if (!parsedScope) return null;
@@ -85,6 +119,13 @@ export function resolveScopeContext(scopeParam) {
 
 export { resolveReservedScopePath, resolveReservedScopeTabPath };
 
+/**
+ * Checks whether a feed entity belongs inside a resolved scope.
+ *
+ * @param {Object|null} scopeContext - Resolved profile/forum scope context.
+ * @param {Object} entity - Feed entity candidate.
+ * @returns {boolean} True when the entity belongs to the scope.
+ */
 export function isEntityInsideScope(scopeContext, entity) {
   if (!scopeContext || !entity) return false;
 
@@ -99,6 +140,14 @@ export function isEntityInsideScope(scopeContext, entity) {
   return false;
 }
 
+/**
+ * Builds a scoped detail path for a feed entity.
+ *
+ * @param {Object} scopeContext - Resolved profile/forum scope context.
+ * @param {string} entityType - Feed entity type.
+ * @param {string|number} entityId - Feed entity id.
+ * @returns {string|null} Scoped detail route or null.
+ */
 export function buildScopedEntityDetailPath(scopeContext, entityType, entityId) {
   const routeContext = toRouteContext(scopeContext);
   return FeedRouteService.buildDetailPath({
@@ -108,6 +157,16 @@ export function buildScopedEntityDetailPath(scopeContext, entityType, entityId) 
   });
 }
 
+/**
+ * Builds the path used when returning from scoped detail.
+ *
+ * Falls back to an unscoped detail path when a scoped route cannot be built.
+ *
+ * @param {Object} scopeContext - Resolved profile/forum scope context.
+ * @param {string} entityType - Feed entity type.
+ * @param {string|number} entityId - Feed entity id.
+ * @returns {string|null} Scoped or unscoped detail path.
+ */
 export function buildScopedDetailBackPath(scopeContext, entityType, entityId) {
   const scopedEntityPath = buildScopedEntityDetailPath(scopeContext, entityType, entityId);
   if (scopedEntityPath) {

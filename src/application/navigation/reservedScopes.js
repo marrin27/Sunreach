@@ -3,6 +3,10 @@ import { normalizeHomeFeedTab } from "@/application/navigation/tabs/homeFeedTabs
 import { normalizeForumsTab } from "@/application/navigation/tabs/forumsTabs";
 import { ROUTE_PATHS } from "./paths";
 
+/**
+ * Reserved top-level scope routes that must not be treated as profile/forum scopes.
+ * @type {Map<string, Function>}
+ */
 const RESERVED_SCOPE_PATH_BUILDERS = new Map([
   ["home", () => ROUTE_PATHS.home],
   ["explore", () => ROUTE_PATHS.explore],
@@ -15,6 +19,10 @@ const RESERVED_SCOPE_PATH_BUILDERS = new Map([
   ["login", () => ROUTE_PATHS.login],
 ]);
 
+/**
+ * Reserved tab route builders for top-level sections.
+ * @type {Map<string, Function>}
+ */
 const RESERVED_SCOPE_TAB_PATH_BUILDERS = new Map([
   ["home", (tab) => ROUTE_PATHS.homeTab(normalizeHomeFeedTab(tab))],
   ["explore", (tab) => ROUTE_PATHS.exploreTab(buildRouteTextToken(tab, { lowercase: true }))],
@@ -23,6 +31,12 @@ const RESERVED_SCOPE_TAB_PATH_BUILDERS = new Map([
   ["notifications", (tab) => ROUTE_PATHS.notificationsTab(buildRouteTextToken(tab, { lowercase: true }))],
 ]);
 
+/**
+ * Normalizes a reserved scope segment.
+ *
+ * @param {*} value - Scope route segment.
+ * @returns {string|null} Normalized reserved scope segment or null.
+ */
 export function normalizeReservedScopeSegment(value) {
   const normalized = buildRouteTextToken(value, {
     lowercase: false,
@@ -32,6 +46,12 @@ export function normalizeReservedScopeSegment(value) {
   return normalized ? normalized.toLowerCase() : null;
 }
 
+/**
+ * Resolves a reserved top-level scope path.
+ *
+ * @param {string} scopeParam - Scope route segment.
+ * @returns {string|null} Reserved route path or null.
+ */
 export function resolveReservedScopePath(scopeParam) {
   const normalizedScope = normalizeReservedScopeSegment(scopeParam);
   if (!normalizedScope) return null;
@@ -39,6 +59,13 @@ export function resolveReservedScopePath(scopeParam) {
   return typeof resolver === "function" ? resolver() : null;
 }
 
+/**
+ * Resolves a reserved tab path from scope and tab route params.
+ *
+ * @param {string} scopeParam - Scope route segment.
+ * @param {string} tabParam - Tab route segment.
+ * @returns {string|null} Reserved tab route path or null.
+ */
 export function resolveReservedScopeTabPath(scopeParam, tabParam) {
   const normalizedScope = normalizeReservedScopeSegment(scopeParam);
   if (!normalizedScope) return null;

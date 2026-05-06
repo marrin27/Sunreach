@@ -2,10 +2,22 @@ import { parseRouteTextToken, buildRouteTextToken } from "@/application/navigati
 import { normalizeProfileHandle } from "@/repositories/profile/normalizers";
 import { getForoByRouteOrId } from "@/features/forums/repositories";
 
+/**
+ * Decodes a route text token into normalized display text.
+ *
+ * @param {*} value - Route token candidate.
+ * @returns {string} Decoded and trimmed text.
+ */
 function toNormalizedText(value) {
   return parseRouteTextToken(String(value ?? "")).trim();
 }
 
+/**
+ * Builds a forum slug compatible with forum route ids.
+ *
+ * @param {*} value - Forum title/id candidate.
+ * @returns {string|null} Forum slug or null.
+ */
 function buildForumSlug(value) {
   const token = buildRouteTextToken(value, {
     lowercase: true,
@@ -16,6 +28,12 @@ function buildForumSlug(value) {
   return token ? token.replace(/\+/g, "-") : null;
 }
 
+/**
+ * Resolves a forum from raw, decoded, or slugified route candidates.
+ *
+ * @param {*} value - Forum route candidate.
+ * @returns {Object|null} Matching forum or null.
+ */
 function resolveForumFromCandidate(value) {
   const raw = String(value ?? "").trim();
   const normalizedText = toNormalizedText(value);
@@ -30,6 +48,15 @@ function resolveForumFromCandidate(value) {
   return null;
 }
 
+/**
+ * Normalizes a forum route scope.
+ *
+ * Registered forums resolve to their canonical `routeId`; otherwise the value is
+ * slugified so direct route input can still become a stable forum segment.
+ *
+ * @param {*} value - Forum scope candidate.
+ * @returns {string|null} Normalized forum scope segment.
+ */
 export function normalizeForumScope(value) {
   const resolvedForum = resolveForumFromCandidate(value);
   if (resolvedForum?.routeId) {
@@ -40,10 +67,22 @@ export function normalizeForumScope(value) {
   return buildForumSlug(normalizedText);
 }
 
+/**
+ * Normalizes a profile handle route scope.
+ *
+ * @param {*} value - Handle scope candidate.
+ * @returns {string|null} Normalized profile handle or null.
+ */
 export function normalizeHandleScope(value) {
   return normalizeProfileHandle(value);
 }
 
+/**
+ * Parses a scoped route segment into handle or forum scope context.
+ *
+ * @param {string} scopeParam - Scope route segment.
+ * @returns {Object|null} Parsed scope context or null.
+ */
 export function parseScopeSegment(scopeParam) {
   const decodedScope = toNormalizedText(scopeParam);
   if (!decodedScope) return null;
