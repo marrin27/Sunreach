@@ -5,7 +5,7 @@ import {
   getForosByMemberHandle,
   publishForoDraftOpinion,
   publishForoDraftPublication,
-} from "../../../features/forums/repositories/forum";
+} from "../../../features/forums/repositories";
 import { createNews, CURRENT_USER, publishHomeComposerDraft } from "../feature-data";
 
 export default function useHomeComposer({

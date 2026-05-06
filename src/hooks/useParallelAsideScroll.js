@@ -10,7 +10,7 @@ export default function useParallelAsideScroll({ asideRef, scrollContainerRef })
     const scrollRoot = scrollContainerRef?.current ?? aside?.parentElement ?? null;
     if (!aside || !scrollRoot) return;
 
-    // Importante: selector estable (CSS Modules hashea clases)
+    // Selector estable: CSS Modules hashea clases.
     const asideInner = aside.querySelector("[data-aside-inner]");
     if (!asideInner) return;
 
@@ -20,15 +20,12 @@ export default function useParallelAsideScroll({ asideRef, scrollContainerRef })
     const measure = () => {
       const rootViewport = scrollRoot.clientHeight;
 
-      // Fuerza el aside a comportarse como "ventana" del mismo alto que el viewport del scrollRoot
       aside.style.maxHeight = `${rootViewport}px`;
 
       const asideViewport = Math.min(rootViewport, aside.clientHeight || rootViewport);
       const contentHeight = asideInner.scrollHeight;
 
       lastKnownMaxScroll = Math.max(0, contentHeight - asideViewport);
-
-      // útil para depurar si el aside realmente tiene recorrido
       aside.dataset.asideScrollable = lastKnownMaxScroll > 0 ? "true" : "false";
     };
 

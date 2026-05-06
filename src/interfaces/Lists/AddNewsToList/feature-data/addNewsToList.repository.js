@@ -1,7 +1,7 @@
-import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { buildMockNews } from "../../../../repositories/news/selectors";
 import { getProfileByHandle, hydrateProfileEntry } from "../../../../repositories/profile/selectors";
-import { toNewsTimestamp } from "../../../../repositories/utils/dateContract";
+import { toNewsTimestamp } from "../../../../repositories/shared/dateContract";
 import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
 
 function normalizeUserTimelineNews() {

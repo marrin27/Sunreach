@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { buildForumHomeFeedData, getForoById, getForoCommunicationItems, getForoNewsItems, getForoOpinionItems, getForosForTab, getForumRoleForHandle, MAX_FORUM_RULES } from "../../../features/forums/repositories/forum";
+import { buildForumHomeFeedData, getForoById, getForoCommunicationItems, getForoNewsItems, getForoOpinionItems, getForosForTab, getForumRoleForHandle, MAX_FORUM_RULES } from "../../../features/forums/repositories";
 import { FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
 
 export default function useForumsDerivedData({

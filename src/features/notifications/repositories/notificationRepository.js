@@ -5,10 +5,10 @@ import {
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TEMPLATES,
 } from "../../../mockData/notifications";
-import { hydrateProfileCollection } from "../../../repositories/utils/hydration";
-import { normalizeNotificationShape } from "../../../repositories/utils/normalizers";
+import { hydrateProfileCollection } from "../../../repositories/shared/hydration";
+import { normalizeNotificationShape } from "../../../repositories/shared/normalizers";
 import { getProfileByHandle, hydrateProfileEntry } from "../../../repositories/profile/selectors";
-import { resolveNewsedAt } from "../../../repositories/utils/dateContract";
+import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
 
 function findNews(news, newsId) {
   if (!newsId) {

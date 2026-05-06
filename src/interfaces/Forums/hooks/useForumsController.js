@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { getForoById, getForoByRouteOrId } from "../../../features/forums/repositories/forum";
+import { getForoById, getForoByRouteOrId } from "../../../features/forums/repositories";
 import { FORUMS_FEATURED_SOURCES, FORUMS_MAIN_TABS, FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
 import { useAppShell } from "../../../contexts/AppShellContext";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
@@ -12,12 +12,12 @@ import { useFeedback } from "../../../contexts/FeedbackContext";
 import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "../../../contexts/viewStateScope.helpers";
 import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
-import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import { useI18n } from "../../../contexts/I18nContext";
-import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
+import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import {
   normalizeForumDetailTab,
   normalizeForumsTab as normalizeForumsOverviewTab,

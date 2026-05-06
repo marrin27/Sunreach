@@ -14,11 +14,11 @@ import {
 import { getTrendSinceLabelKey } from "./feature-data/explore.trends";
 import { getInitials } from "../../utils/text";
 import ExploreSearchBar from "../../components/uiUtils/ExploreSearchBar";
-import { CURRENT_PROFILE_HANDLE } from "../../mockData/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../repositories/profile/selectors";
 import { EXPLORE_LIMITS } from "./feature-data/explore.limits";
 import { buildSearchResultsPath } from "@/application/navigation/viewPaths";
-import useParallelAsideScroll from "../../utils/useParallelAsideScroll";
+import useParallelAsideScroll from "../../hooks/useParallelAsideScroll";
 import useProfileNavigation from "../../hooks/useProfileNavigation";
 import useViewNavigationActions from "../../hooks/useViewNavigationActions";
 import { useAppShell } from "../../contexts/AppShellContext";

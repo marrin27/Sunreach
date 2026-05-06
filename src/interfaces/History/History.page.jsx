@@ -6,7 +6,7 @@ import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import { HISTORY_SOURCES } from "../../features/history/repositories/historyRepository";
-import useParallelAsideScroll from "../../utils/useParallelAsideScroll";
+import useParallelAsideScroll from "../../hooks/useParallelAsideScroll";
 import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
 import { NewsProfileProvider } from "../../contexts/NewsProfileContext";
 import { useI18n } from "../../contexts/I18nContext";

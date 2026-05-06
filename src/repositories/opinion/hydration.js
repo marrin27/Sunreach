@@ -3,8 +3,8 @@ import {
   OPINION_COMMENT_BLUEPRINTS,
   POLL_COMMENT_BLUEPRINTS,
 } from "../../mockData/feed/opinionComments";
-import { hydrateCommentThread } from "../utils/hydration";
-import { normalizeCommentShape } from "../utils/normalizers";
+import { hydrateCommentThread } from "../shared/hydration";
+import { normalizeCommentShape } from "../shared/normalizers";
 import { getProfileByHandle, hydrateProfileEntry } from "../profile/selectors";
 import {
   resolveAmaQuestions,

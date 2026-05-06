@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
 import { formatOpinionFormat, formatOpinionStatus } from "../opinionFormatting";
 import {

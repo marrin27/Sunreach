@@ -1,5 +1,5 @@
 import { LISTS_FEATURED_SOURCES_DATASET, LISTS_OVERVIEW_DATASET } from "../lists";
-import { normalizeListShape, normalizeNewsShape, normalizeProfileShape } from "../../repositories/utils/normalizers";
+import { normalizeListShape, normalizeNewsShape, normalizeProfileShape } from "../../repositories/shared/normalizers";
 import { PROFILE_DATASET } from "../profiles";
 import { NEWS_DATASET } from "../feed/news";
 

@@ -1,4 +1,4 @@
-import { getForoById } from "../../../features/forums/repositories/forum";
+import { getForoById } from "../../../features/forums/repositories";
 
 export function resolveForumRouteContext({ activeForum = null, entity = null } = {}) {
   const entityForum = entity?.forumId ? getForoById(entity.forumId) : null;

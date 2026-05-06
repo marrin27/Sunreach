@@ -5,7 +5,7 @@ import { useFeedback } from "../../../contexts/FeedbackContext";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import useRememberState from "../../../hooks/useRememberState";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
-import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
+import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import useProfileDerivedData from "./useProfileDerivedData";
 import useProfileDetailActions from "./useProfileDetailActions";
 import useProfileNavigation from "./useProfileViewNavigation";

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 import { buildSecondaryMenuItems } from "../../../components/feeds/secondaryMenuOptions";

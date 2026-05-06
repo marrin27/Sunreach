@@ -1,4 +1,4 @@
-import { getForoByRouteId } from "@/features/forums/repositories/forum";
+import { getForoByRouteId } from "@/features/forums/repositories";
 import { normalizeProfileHandle } from "@/repositories/profile/normalizers";
 import { hasProfileHandle } from "@/repositories/profile/selectors";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";

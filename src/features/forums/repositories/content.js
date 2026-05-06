@@ -1,6 +1,6 @@
-import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
-import { getProfileByHandle } from "../../../../repositories/profile/selectors";
-import { getOpinionsByForumId } from "../../../../repositories/opinion/selectors";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { getOpinionsByForumId } from "../../../repositories/opinion/selectors";
 import {
   annotateOpinionWithRole,
   annotateNewsWithRole,

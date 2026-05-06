@@ -17,7 +17,7 @@ import FeaturedSourcesPanel from "../../aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../aside/TrendPanel";
 import { SidebarActionsProvider } from "../../../contexts/SidebarActionsContext";
 import { useAppShell } from "../../../contexts/AppShellContext";
-import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";

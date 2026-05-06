@@ -9,7 +9,7 @@ import { buildInitials } from "./opinionDetailFormatters";
 import buildOpinionDetailConfig from "./opinionDetailConfig";
 import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
 import { buildOpinionAfterNews, buildPollOptionToggler } from "../parts/buildOpinionAfterNews";
-import { resolveNewsedAt } from "../../../../repositories/utils/dateContract";
+import { resolveNewsedAt } from "../../../../repositories/shared/dateContract";
 
 export default function OpinionDetailPanel({
   opinion,

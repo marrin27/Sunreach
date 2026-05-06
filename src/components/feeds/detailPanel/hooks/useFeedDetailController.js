@@ -17,7 +17,7 @@ import {
   getMediaValidationMessage,
   validateMediaFile,
 } from "../../../../utils/mediaValidation";
-import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
 import { useMediaPlayback } from "../../../../contexts/MediaPlaybackContext";
 import { useFeedInteraction } from "../../../../contexts/FeedInteractionContext";

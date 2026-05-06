@@ -1,5 +1,5 @@
-import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
-import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
+import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 import { MAX_FORUM_RULES } from "./constants";
 import { FOROS_BY_TAB, FOROS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./seed";
 

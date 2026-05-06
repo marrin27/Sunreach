@@ -1,5 +1,5 @@
-import { formatRelativeTime } from "../../../../utils/date";
-import { resolveNewsedAt, toNewsTimestamp } from "../../../../repositories/utils/dateContract";
+import { formatRelativeTime } from "../../../utils/date";
+import { resolveNewsedAt, toNewsTimestamp } from "../../../repositories/shared/dateContract";
 import { getForosByMemberHandle } from "./selectors";
 import { getForoPublications } from "./content";
 

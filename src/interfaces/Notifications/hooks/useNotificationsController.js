@@ -6,7 +6,7 @@ import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import useRememberState from "../../../hooks/useRememberState";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
-import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
+import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import useSeenNotifications from "../hooks/useSeenNotifications";
 import useNotificationsDerivedData from "./useNotificationsDerivedData";
 import useNotificationsDetailActions from "./useNotificationsDetailActions";

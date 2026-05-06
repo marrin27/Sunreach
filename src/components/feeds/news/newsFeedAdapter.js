@@ -5,7 +5,7 @@ import NewsStatusLabel from "../shared/NewsStatusLabel";
 import TagChip from "../../uiUtils/TagChip";
 import styles from "../feedCard/FeedItemCard.module.css";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
-import { resolveNewsedAt } from "../../../repositories/utils/dateContract";
+import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
 
 export function buildNewsFeedItem(news = {}) {
   const rootMediaItems = normalizeMediaCollection(news.media, {

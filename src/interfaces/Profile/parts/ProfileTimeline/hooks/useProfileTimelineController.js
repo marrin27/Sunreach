@@ -6,7 +6,7 @@ import { useUserLists } from "../../../../../features/lists/contexts/UserListsCo
 import { useI18n } from "../../../../../contexts/I18nContext";
 import useDetailSelection from "../../../../../hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "../../../../../features/lists/repositories/listRepository";
-import { CURRENT_PROFILE_HANDLE } from "../../../../../mockData/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getOpinionsByProfileHandle } from "../../../../../repositories/opinion/selectors";
 import { getListDisplayName } from "../../../../../features/lists/model/listFormatting";
 import { createProfileFeedBehaviorContract } from "../../../adapters/ProfileFeedAdapter";

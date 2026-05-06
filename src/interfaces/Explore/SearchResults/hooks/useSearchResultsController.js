@@ -21,7 +21,7 @@ import { useScrollRestore } from "../../../../hooks/useScrollRestore";
 import useViewNavigationActions from "../../../../hooks/useViewNavigationActions";
 import { getProfileByHandle } from "../../../../repositories/profile/selectors";
 import { getInitials } from "../../../../utils/text";
-import useParallelAsideScroll from "../../../../utils/useParallelAsideScroll";
+import useParallelAsideScroll from "../../../../hooks/useParallelAsideScroll";
 import {
   buildSearchResultDataset,
   getSearchActiveSections,

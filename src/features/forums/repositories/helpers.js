@@ -1,8 +1,8 @@
-import { formatRelativeTime } from "../../../../utils/date";
-import { getProfileByHandle } from "../../../../repositories/profile/selectors";
-import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
+import { formatRelativeTime } from "../../../utils/date";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 import { buildRouteTextToken } from "@/application/navigation/textTokens";
-import { resolveNewsedAt, toNewsTimestamp } from "../../../../repositories/utils/dateContract";
+import { resolveNewsedAt, toNewsTimestamp } from "../../../repositories/shared/dateContract";
 
 export const nowIso = () => new Date().toISOString();
 

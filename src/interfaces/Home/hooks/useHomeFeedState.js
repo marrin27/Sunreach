@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { HOME_LIMITS } from "../feature-data/home.limits";
-import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { FOLLOWING_PROFILES } from "../../../features/following/repositories/followingRepository";
-import { buildForumHomeFeedData } from "../../../features/forums/repositories/forum";
+import { buildForumHomeFeedData } from "../../../features/forums/repositories";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 import { normalizeHomeFeedTab } from "@/application/navigation/tabs/homeFeedTabs";
 import {

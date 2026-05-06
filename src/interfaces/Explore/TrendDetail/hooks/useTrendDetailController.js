@@ -17,10 +17,10 @@ import {
 } from "../../feature-data/explore.trends";
 import { getInitials } from "../../../../utils/text";
 import { buildTrendNews } from "../feature-data/trendDetail.news";
-import { CURRENT_PROFILE_HANDLE } from "../../../../mockData/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../../../repositories/profile/selectors";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
-import useParallelAsideScroll from "../../../../utils/useParallelAsideScroll";
+import useParallelAsideScroll from "../../../../hooks/useParallelAsideScroll";
 import { useScrollRestore } from "../../../../hooks/useScrollRestore";
 import useProfileNavigation from "../../../../hooks/useProfileNavigation";
 import useRememberState from "../../../../hooks/useRememberState";

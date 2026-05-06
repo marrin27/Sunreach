@@ -10,7 +10,7 @@ import {
   getForoNewsItems,
   getForoOpinionItems,
   getForoPublications,
-} from "@/features/forums/repositories/forum";
+} from "@/features/forums/repositories";
 import { getAllProfiles } from "@/repositories/profile/selectors";
 
 function resolveScopeForumId(scopeContext = null) {

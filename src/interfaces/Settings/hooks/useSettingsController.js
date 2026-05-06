@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, useEffect } from "react";
 
 import { useAppShell } from "../../../contexts/AppShellContext";
-import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
+import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
 import { buildSettingsPath } from "@/application/navigation/viewPaths";
 import { useI18n } from "../../../contexts/I18nContext";

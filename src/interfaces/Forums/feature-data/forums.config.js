@@ -1,4 +1,4 @@
-import { FOROS_FEATURED_SOURCES } from "../../../features/forums/repositories/forum";
+import { FOROS_FEATURED_SOURCES } from "../../../features/forums/repositories";
 
 export const FORUMS_MAIN_TABS = [
   { id: "home", labelKey: "forums.mainTabs.home", fallbackLabel: "Inicio" },

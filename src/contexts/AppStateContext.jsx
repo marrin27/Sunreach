@@ -1,5 +1,5 @@
 import React, { createContext, useContext } from "react";
-import { CURRENT_PROFILE_HANDLE } from "../mockData/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 
 /**
  * AppStateContext
@@ -23,7 +23,7 @@ export function AppStateProvider({ children }) {
 /**
  * useAppState
  * Hook seguro para acceder a estado global.
- * Reemplaza: import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles"
+ * Reemplaza imports directos del usuario actual desde datos mock.
  */
 export function useAppState() {
   const context = useContext(AppStateContext);

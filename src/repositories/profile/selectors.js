@@ -1,5 +1,5 @@
 import { PROFILE_DATASET } from "../../mockData/profiles";
-import { normalizeProfileShape } from "../utils/normalizers";
+import { normalizeProfileShape } from "../shared/normalizers";
 import {
   buildFallbackProfile,
   hydrateProfileEntryWithResolver,

@@ -9,7 +9,7 @@ import useDetailSelection from "../../../hooks/useDetailSelection";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import useRememberState from "../../../hooks/useRememberState";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
-import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
+import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import useListContextMenu from "../hooks/useListContextMenu";
 import useListEditor from "../hooks/useListEditor";
 import useListSelection from "../hooks/useListSelection";

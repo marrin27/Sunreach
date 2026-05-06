@@ -11,7 +11,7 @@
 
 import { formatRelativeTime } from "../../../../utils/date";
 import { getProfileByHandle } from "../../../../repositories/profile/selectors";
-import { resolveNewsedAt } from "../../../../repositories/utils/dateContract";
+import { resolveNewsedAt } from "../../../../repositories/shared/dateContract";
 
 /**
  * Initials for current/authenticated user in threads.

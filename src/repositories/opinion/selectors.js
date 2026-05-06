@@ -1,7 +1,7 @@
 import { OPINIONS_DATASET } from "../../mockData/feed/opinions";
 import { normalizeProfileHandle } from "../profile/normalizers";
 import { hydrateOpinion } from "./hydration";
-import { toNewsTimestamp } from "../utils/dateContract";
+import { toNewsTimestamp } from "../shared/dateContract";
 
 const OPINIONS_INDEX = new Map(
   OPINIONS_DATASET.map((opinion) => [opinion.id, hydrateOpinion(opinion)])

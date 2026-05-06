@@ -2,9 +2,9 @@ import { useCallback, useMemo, useRef } from "react";
 
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useRememberState from "../../../hooks/useRememberState";
-import useParallelAsideScroll from "../../../utils/useParallelAsideScroll";
+import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
-import { CURRENT_PROFILE_HANDLE } from "../../../mockData/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import { CURRENT_USER } from "../feature-data";

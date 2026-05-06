@@ -4,7 +4,7 @@
 import ForumsPage from "@/interfaces/Forums";
 import DynamicScopedPageRoute from "@/application/state/createDynamicScopedPageRoute";
 import usePageMemory from "@/application/state/usePageMemory";
-import { getForoByRouteOrId } from "@/features/forums/repositories/forum";
+import { getForoByRouteOrId } from "@/features/forums/repositories";
 import { readNavigationContext, resolveSafeReturnPath } from "@/application/navigation/query";
 import { normalizeForumDetailTab, normalizeForumsTab } from "@/application/navigation/tabs/forumsTabs";
 import { FORUMS_PATH } from "@/application/navigation/paths";

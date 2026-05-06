@@ -1,5 +1,5 @@
-import { hydrateCommentThread, hydrateNewsCollection } from "../utils/hydration";
-import { normalizeNewsShape } from "../utils/normalizers";
+import { hydrateCommentThread, hydrateNewsCollection } from "../shared/hydration";
+import { normalizeNewsShape } from "../shared/normalizers";
 import { hydrateProfileEntry } from "../profile/selectors";
 import { buildNewsReputation } from "./normalizers";
 
