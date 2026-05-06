@@ -31,6 +31,18 @@ const REQUIRED_HEADER_CLASS_KEYS = [
   "time",
 ];
 
+/**
+ * Validates the CSS class contract required by the generic feed card.
+ *
+ * Adapter configs own the visual classes for each feed entity type. In
+ * development this guard reports incomplete configs without throwing during
+ * render, which keeps concurrent rendering recoverable while still surfacing the
+ * contract issue.
+ *
+ * @param {object} styles Adapter style contract.
+ * @param {string} itemType Feed item type being rendered.
+ * @returns {void}
+ */
 function validateFeedStylesContract(styles, itemType) {
   if (process.env.NODE_ENV === "production") {
     return;
@@ -57,9 +69,9 @@ function validateFeedStylesContract(styles, itemType) {
   });
 
   if (missingKeys.length) {
-    // Evitamos lanzar una excepción en render para no forzar el fallback de
-    // sincronización de React en modo concurrente.
-    // Mantenemos el diagnóstico visible en consola para corregir el contrato.
+    // Avoid throwing during render so React concurrent mode does not fall back
+    // to a synchronous recovery path. The visible console diagnostic is enough
+    // to correct the adapter contract during development.
     // eslint-disable-next-line no-console
     console.error(
       `Invalid feed styles contract for type ${itemType}. Missing: ${missingKeys.join(", ")}`
@@ -73,12 +85,40 @@ const ITEM_TYPE = {
   opinion: "opinion",
 };
 
+/**
+ * Writes development-only feed-card diagnostics.
+ *
+ * @param {string} step Diagnostic step name.
+ * @param {object} payload Debug payload.
+ * @returns {void}
+ */
 function logFeedCardDebug(step, payload) {
   if (process.env.NODE_ENV === "production") return;
   // eslint-disable-next-line no-console
   console.log(`[viewport-debug][feed-card] ${step}`, payload);
 }
 
+/**
+ * Public guard for rendering a generic feed card.
+ *
+ * The wrapper prevents partially hydrated data from reaching the hook-heavy
+ * implementation below, keeping hook order stable while allowing callers to
+ * skip incomplete feed entities.
+ *
+ * @param {object} props
+ * @param {object|null} props.item Domain feed entity.
+ * @param {object|null} props.feedItem Normalized feed-card entity.
+ * @param {object|null} props.config Adapter config for the entity type.
+ * @param {Function} props.onOpenProfile Profile open callback.
+ * @param {Function} props.onReportToForum Forum report callback.
+ * @param {boolean} [props.canModerateForumContent=false] Whether moderation
+ * actions should be shown.
+ * @param {string} [props.className=""] Extra class name for the card root.
+ * @param {Function} props.onEditNews Edit callback.
+ * @param {object|null} [props.feedBehaviorContract=null] Optional behavior
+ * contract overriding default feed interactions.
+ * @returns {import("react").ReactElement|null} Feed card or null.
+ */
 export default function FeedItemCard({
   item,
   feedItem,
@@ -109,6 +149,16 @@ export default function FeedItemCard({
   );
 }
 
+/**
+ * Implements the normalized feed card behavior once required data is present.
+ *
+ * This component wires adapter config, feed interaction contracts, media route
+ * behavior, inline media fallback, profile resolution, reply modal state, and
+ * card accessibility into one renderer shared by news and opinions.
+ *
+ * @param {object} props Normalized feed card props.
+ * @returns {import("react").ReactElement} Feed card article.
+ */
 function BaseFeedItemCard({
   item,
   feedItem,

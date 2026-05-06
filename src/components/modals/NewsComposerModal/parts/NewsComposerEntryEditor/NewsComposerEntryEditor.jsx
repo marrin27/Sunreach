@@ -7,6 +7,21 @@ import NewsComposerLinkList from "../NewsComposerLinkList/NewsComposerLinkList";
 import NewsComposerMediaGrid from "../NewsComposerMediaGrid/NewsComposerMediaGrid";
 import NewsComposerPollOptions from "../NewsComposerPollOptions/NewsComposerPollOptions";
 
+/**
+ * Renders the editable controls for the currently active composer entry.
+ *
+ * The editor works for both the root news item and additional pages. Entry
+ * mutations are routed through controller recipes so the same UI can update the
+ * correct draft target without knowing whether it is editing a page.
+ *
+ * @param {object} props
+ * @param {object} props.state Composer state from the controller.
+ * @param {object} props.derived Derived composer values.
+ * @param {object} props.actions Composer action handlers.
+ * @param {object} props.refs DOM refs for focus and textarea sizing.
+ * @param {object} props.entryContext Active entry plus its capped media items.
+ * @returns {import("react").ReactElement} Active entry editor.
+ */
 export default function NewsComposerEntryEditor({ state, derived, actions, refs, entryContext }) {
   const { t } = useI18n();
   const { composerDraft, isFocused, composerMode, opinionType, pollOptions, pollDurationDays, pollAllowsMultiple, pollError, isOpinionTypeListOpen, opinionTypeListStyle } =

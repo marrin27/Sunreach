@@ -8,12 +8,48 @@ import {
 import { OpinionProfileProvider } from "../../../contexts/OpinionProfileContext";
 import { useI18n } from "../../../contexts/I18nContext";
 
+/**
+ * Wraps an index into the valid media range.
+ *
+ * @param {number} index Requested media index.
+ * @param {number} total Number of available media items.
+ * @returns {number} Safe media index.
+ */
 function normalizeIndex(index, total) {
   if (!total) return 0;
   const normalized = index % total;
   return normalized < 0 ? normalized + total : normalized;
 }
 
+/**
+ * Displays a full-screen media viewer with optional detail/comments side panel.
+ *
+ * The viewer supports card-local media collections, route-selected media,
+ * keyboard navigation, video playback sync, and profile providers for the
+ * embedded detail panel.
+ *
+ * @param {object} props
+ * @param {object} props.item Parent feed entity.
+ * @param {Array<object>} [props.mediaItems=[]] Ordered media items.
+ * @param {number} [props.activeIndex=0] Currently selected media index.
+ * @param {number} props.totalMediaCount Total media count shown in the counter.
+ * @param {boolean} [props.showComments=false] Controlled comments-panel state.
+ * @param {Function} props.onToggleComments Comments-panel toggle callback.
+ * @param {Function} props.onClose Close callback.
+ * @param {Function} props.onNext Next-media callback.
+ * @param {Function} props.onPrevious Previous-media callback.
+ * @param {Function} props.onOpenProfile Profile open callback for embedded
+ * detail content.
+ * @param {object} [props.mediaPlaybackState={}] Playback state by media id.
+ * @param {Function} props.onMediaPlaybackStateChange Playback sync callback.
+ * @param {Function} props.onSelectMedia Detail-panel media select callback.
+ * @param {Function} props.DetailPanelComponent Optional detail/comments panel.
+ * @param {object} [props.detailPanelProps={}] Props for the detail panel.
+ * @param {object} props.config Optional adapter config with detail component.
+ * @param {boolean} [props.allowNavigation=true] Whether next/previous controls
+ * are enabled.
+ * @returns {import("react").ReactElement} Media viewer dialog.
+ */
 export function FeedMediaViewer({
   item,
   mediaItems = [],
@@ -302,7 +338,7 @@ export function FeedMediaViewer({
         <i className="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
 
-      {/* Chevron izquierdo/derecho controlando apertura/cierre de comentarios */}
+      {/* Chevron toggles the comments side panel open or closed. */}
       {
         <button
           type="button"

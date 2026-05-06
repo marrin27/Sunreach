@@ -32,6 +32,16 @@ export const CROP_RATIO_OPTIONS = [
 const normalizeRatioLabel = (label) =>
   typeof label === "string" ? label.replace(/\s+/g, "") : "";
 
+/**
+ * Finds the crop preset that matches a stored media aspect-ratio label.
+ *
+ * Stored media may keep labels with or without whitespace, so matching is
+ * normalized instead of relying on exact UI text.
+ *
+ * @param {string} label Aspect-ratio label such as "1 / 1" or "16/9".
+ * @returns {object|null} Matching crop option, or null when the label is not a
+ * supported composer preset.
+ */
 export const findCropOptionByAspect = (label) => {
   if (!label) return null;
   const normalizedLabel = normalizeRatioLabel(label);

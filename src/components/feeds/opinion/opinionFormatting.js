@@ -1,5 +1,14 @@
 import { formatNumber } from "../../../utils/numbers";
 
+/**
+ * Formats the status metadata shown on opinion cards and detail panels.
+ *
+ * @param {object} params
+ * @param {string} params.status Opinion status id.
+ * @param {number} params.participantCount Number of participating members.
+ * @param {Function} t Optional translation function.
+ * @returns {object} Localized status label and optional detail text.
+ */
 export const formatOpinionStatus = ({ status, participantCount }, t) => {
   if (status === "active") {
     const safeCount = Number.isFinite(participantCount) ? participantCount : 0;
@@ -19,6 +28,14 @@ export const formatOpinionStatus = ({ status, participantCount }, t) => {
   };
 };
 
+/**
+ * Formats an opinion subtype for display.
+ *
+ * @param {string} format Opinion format id.
+ * @param {Function} t Optional translation function.
+ * @returns {string} Localized format label, or an empty string for default
+ * opinions.
+ */
 export const formatOpinionFormat = (format, t) => {
   switch (format) {
     case "poll":

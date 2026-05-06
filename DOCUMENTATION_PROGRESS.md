@@ -86,6 +86,10 @@ Add comprehensive JSDoc documentation and comments to the entire `app_noticias` 
 - [x] `src/components/feeds/polls.js` and `src/components/feeds/linkPreviews.js` - Poll state/percentage/time helpers and link preview normalization documented.
 - [x] `src/utils/*` - Date, number, text, and media validation utility contracts documented where non-trivial.
 - [x] `src/interfaces/Lists/hooks/*` - Lists controller, derived data, navigation snapshots, bulk selection, and detail mutation flows documented.
+- [x] `src/components/modals/NewsComposerModal/*` core logic - Composer draft, payload, media, poll, dropdown, controller, and context contracts documented.
+- [x] `src/components/modals/NewsComposerModal/**/*.jsx` selected UI boundaries - Main modal, accessible shell, header, entry list/editor, footer, poll, media, and link JSX contracts documented where behavior is not just rendering.
+- [x] `src/components/feeds/feedCard/*` selected logic and JSX boundaries - Generic feed card routing, media viewer state, poll store subscription, media grid, header/body/menu contracts, news adapter, reputation, and interaction router documented.
+- [x] `src/components/feeds/media/*` and `src/components/feeds/opinion/*` selected logic - Media viewer/player contracts, video controls, opinion card adapter, detail state/config, opinion formatting, and post-content renderers documented.
 
 ### What Needs Documentation
 

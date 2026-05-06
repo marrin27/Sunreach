@@ -10,12 +10,35 @@ import {
   validateMediaFile,
 } from "../../../../utils/mediaValidation";
 
+/**
+ * Releases browser object URLs created for local composer previews.
+ *
+ * @param {string|null} previewUrl Preview URL stored on a composer media item.
+ * @returns {void}
+ */
 function revokeComposerPreviewUrl(previewUrl) {
   if (typeof previewUrl === "string" && previewUrl.startsWith("blob:")) {
     URL.revokeObjectURL(previewUrl);
   }
 }
 
+/**
+ * Owns media selection, validation, local previews, and crop state for the news
+ * composer.
+ *
+ * File validation is intentionally done before draft mutation so invalid media
+ * never enters composer state. Crop updates can target the root entry or a page
+ * entry through the provided updater callbacks.
+ *
+ * @param {object} params
+ * @param {Function} params.showFeedback Feedback dispatcher for validation
+ * errors.
+ * @param {Function} params.updateComposerEntry Updates the active composer
+ * entry.
+ * @param {Function} params.updateComposerEntryByIndex Updates a specific page
+ * entry or the root entry.
+ * @returns {object} Crop state, file input ref, and media action handlers.
+ */
 export default function useNewsComposerMedia({
   showFeedback,
   updateComposerEntry,

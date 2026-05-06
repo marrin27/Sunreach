@@ -3,6 +3,31 @@ import styles from "./FeedVideoPlayer.module.css";
 import { useI18n } from "../../../contexts/I18nContext";
 import FeedVideoControls from "./FeedVideoControls";
 
+/**
+ * Renders the feed video player used by inline cards and the media viewer.
+ *
+ * The player owns autoplay-on-visibility, viewer sizing, persisted playback
+ * synchronization, custom controls, and the compact label mode used by dense
+ * media grids.
+ *
+ * @param {object} props
+ * @param {string} props.source Video source URL.
+ * @param {string} props.poster Optional poster image URL.
+ * @param {string} [props.alt="Video de la publicación"] Accessible video label.
+ * @param {Function} props.onExpand Expand/collapse callback.
+ * @param {boolean} [props.showExpandButton=true] Whether the expand control is
+ * visible.
+ * @param {"full"|"label"} [props.controlsVariant="full"] Controls display
+ * mode.
+ * @param {"inline"|"viewer"} [props.variant="inline"] Player layout variant.
+ * @param {string} props.objectFit Optional object-fit style for the video.
+ * @param {number} [props.initialTime=0] Initial playback position in seconds.
+ * @param {Function} props.onTimeSync Playback time sync callback.
+ * @param {Function} props.onPlayStateChange Play/pause sync callback.
+ * @param {Function} props.onVideoElement Ref callback for keyboard shortcuts.
+ * @param {boolean} props.shouldPlay Controlled play state.
+ * @returns {import("react").ReactElement} Video player.
+ */
 export default function FeedVideoPlayer({
   source,
   poster,
@@ -70,7 +95,7 @@ export default function FeedVideoPlayer({
       viewportWidth = viewportHeight * ratio;
     }
 
-    // Evita re-renders por diferencias minúsculas (subpíxel).
+    // Avoid re-renders from tiny sub-pixel differences.
     const roundedWidth = Math.max(0, Math.floor(viewportWidth));
     const roundedHeight = Math.max(0, Math.floor(viewportHeight));
 
@@ -198,7 +223,7 @@ export default function FeedVideoPlayer({
       : 0;
     setDuration(videoDuration);
 
-    // Ajusta el área interactiva al aspecto real del vídeo.
+    // Match the interactive area to the video's intrinsic aspect ratio.
     const intrinsicWidth = videoRef.current.videoWidth;
     const intrinsicHeight = videoRef.current.videoHeight;
     if (intrinsicWidth && intrinsicHeight) {

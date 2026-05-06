@@ -1,6 +1,21 @@
 import styles from "./NewsComposerMediaGrid.module.css";
 import { useI18n } from "../../../../../contexts/I18nContext";
 
+/**
+ * Displays composer media previews with optional edit controls.
+ *
+ * The same grid is used by active editors and inactive page previews. Edit
+ * controls are only rendered for active entries so inactive pages remain
+ * lightweight previews.
+ *
+ * @param {object} props
+ * @param {Array<object>} props.items Composer media items to render.
+ * @param {Function} [props.onCrop] Crop request callback for image items.
+ * @param {Function} [props.onRemove] Remove callback for media ids.
+ * @param {boolean} [props.canEdit=false] Whether crop/remove controls are
+ * enabled.
+ * @returns {import("react").ReactElement|null} Media grid or null when empty.
+ */
 export default function NewsComposerMediaGrid({
   items,
   onCrop,

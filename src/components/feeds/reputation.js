@@ -29,6 +29,20 @@ const STATUS_CONFIG = {
 
 const DEFAULT_STATUS = "no-verificada";
 
+/**
+ * Resolves the user-facing reputation state for a news item.
+ *
+ * The feed accepts a few legacy reputation shapes, but this helper normalizes
+ * them to one UI contract with localized label/description and an optional
+ * relative update time.
+ *
+ * @param {object|null} news News entity.
+ * @param {object} [options]
+ * @param {number} [options.now=Date.now()] Clock value used for relative time.
+ * @param {Function|null} [options.t=null] Optional i18n translator.
+ * @returns {object} Reputation status, icon, label, description, and update
+ * label.
+ */
 export function getReputationState(news, { now = Date.now(), t = null } = {}) {
   if (!news) {
     return {

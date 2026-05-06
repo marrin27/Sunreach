@@ -1,6 +1,20 @@
 import { useMemo, useState } from "react";
 import { useMediaPlayback } from "../../../../contexts/MediaPlaybackContext";
 
+/**
+ * Manages the inline media viewer state for one feed item.
+ *
+ * The hook keeps viewer navigation local to the card while delegating playback
+ * persistence to `MediaPlaybackContext`, keyed by the parent news id and media
+ * id. Media selection accepts route-style payloads so deep links and local grid
+ * clicks can drive the same viewer state.
+ *
+ * @param {Array<object>} [mediaItems=[]] Ordered media items available to the
+ * viewer.
+ * @param {string|null} [newsId=null] Parent news id used for playback state.
+ * @returns {object} Viewer state, navigation handlers, comment toggle, and
+ * playback update helper.
+ */
 export function useFeedItemMediaViewer(mediaItems = [], newsId = null) {
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);

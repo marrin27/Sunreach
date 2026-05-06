@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
+/**
+ * Manages floating dropdown state and positioning for the news composer.
+ *
+ * Dropdown menus are positioned from their trigger rects and recalculated on
+ * scroll/resize while open because the modal can contain its own scrolling
+ * regions.
+ *
+ * @returns {object} Dropdown state, trigger/list refs, and open/close actions.
+ */
 export default function useNewsComposerDropdowns() {
   const [isOpinionTypeListOpen, setIsOpinionTypeListOpen] = useState(false);
   const [opinionTypeListStyle, setOpinionTypeListStyle] = useState(null);

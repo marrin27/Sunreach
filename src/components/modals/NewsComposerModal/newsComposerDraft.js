@@ -1,3 +1,11 @@
+/**
+ * Creates the editable state for one composer entry.
+ *
+ * The root news item and every additional page share this shape so entry-level
+ * handlers can update either target with the same recipes.
+ *
+ * @returns {object} Empty composer entry state.
+ */
 export const createComposerEntry = () => ({
   contentValue: "",
   contentError: false,
@@ -11,6 +19,11 @@ export const createComposerEntry = () => ({
   isEditingTopic: false,
 });
 
+/**
+ * Creates a full modal draft with root-entry fields and page-level metadata.
+ *
+ * @returns {object} Empty news composer draft.
+ */
 export const createComposerDraft = () => ({
   ...createComposerEntry(),
   pages: [],
@@ -18,6 +31,18 @@ export const createComposerDraft = () => ({
   isPublishing: false,
 });
 
+/**
+ * Converts persisted media data into editable composer media items.
+ *
+ * The composer accepts both a primary media field and attachment media arrays.
+ * This helper merges them into the single ordered list used by the editor while
+ * preserving crop and display metadata when present.
+ *
+ * @param {string|object|null} media Primary media source.
+ * @param {Array<string|object>} [attachments=[]] Additional attachment media.
+ * @param {string} [prefix="news"] Stable id prefix for generated draft items.
+ * @returns {Array<object>} Composer-ready media items.
+ */
 export const resolveComposerMediaItems = (media, attachments = [], prefix = "news") => {
   const items = [];
   const pushItem = (source, index, isPrimary = false) => {
@@ -58,6 +83,13 @@ export const resolveComposerMediaItems = (media, attachments = [], prefix = "new
   return items;
 };
 
+/**
+ * Converts persisted links into editable composer link items.
+ *
+ * @param {Array<string|object>} [links=[]] Link URLs or link-like objects.
+ * @param {string} [prefix="news"] Stable id prefix for generated draft items.
+ * @returns {Array<object>} Composer-ready link items.
+ */
 export const resolveComposerLinkItems = (links = [], prefix = "news") =>
   links
     .map((link, index) => {
@@ -70,6 +102,13 @@ export const resolveComposerLinkItems = (links = [], prefix = "news") =>
     })
     .filter(Boolean);
 
+/**
+ * Builds one editable entry from a persisted news, opinion, or page entity.
+ *
+ * @param {object} entry Existing feed entity or additional page.
+ * @param {string} [prefix="news"] Stable id prefix for generated draft items.
+ * @returns {object} Composer entry prefilled from the source entity.
+ */
 const buildComposerEntryFromNews = (entry, prefix = "news") => {
   const entryText = entry?.text ?? entry?.context ?? "";
   const entryTopic = entry?.tone ?? "";
@@ -89,6 +128,12 @@ const buildComposerEntryFromNews = (entry, prefix = "news") => {
   };
 };
 
+/**
+ * Builds the modal draft used when editing an existing news or opinion item.
+ *
+ * @param {object} news Existing feed entity.
+ * @returns {object} Composer draft prefilled from the entity and its pages.
+ */
 export const buildComposerDraftFromNews = (news) => ({
   ...buildComposerEntryFromNews(news, news?.id ?? "news"),
   pages: Array.isArray(news?.pages)
@@ -100,12 +145,24 @@ export const buildComposerDraftFromNews = (news) => ({
   isPublishing: false,
 });
 
+/**
+ * Detects whether a preset feed entity should open in opinion mode.
+ *
+ * @param {object|null} presetNews Entity passed to the composer as edit preset.
+ * @returns {boolean} True when the preset follows the opinion entity shape.
+ */
 export const isOpinionPresetNews = (presetNews) =>
   Boolean(
     presetNews?.context != null ||
       (presetNews?.type && String(presetNews.type).toLowerCase() === "opinion")
   );
 
+/**
+ * Resolves the opinion subtype that should be selected for an edit preset.
+ *
+ * @param {object|null} presetNews Entity passed to the composer as edit preset.
+ * @returns {"default"|"ama"|"debate"|"poll"} Composer opinion type.
+ */
 export const resolveOpinionTypeFromPresetNews = (presetNews) => {
   if (Array.isArray(presetNews?.poll?.options) && presetNews.poll.options.length > 0) {
     return "poll";
@@ -117,6 +174,15 @@ export const resolveOpinionTypeFromPresetNews = (presetNews) => {
   return "default";
 };
 
+/**
+ * Extracts poll option labels from an opinion preset.
+ *
+ * The composer needs at least two editable rows even when a malformed preset
+ * has no usable poll options.
+ *
+ * @param {object|null} presetNews Entity passed to the composer as edit preset.
+ * @returns {Array<string>} Existing poll labels or two empty rows.
+ */
 export const resolvePollOptionsFromPresetNews = (presetNews) => {
   const options = Array.isArray(presetNews?.poll?.options)
     ? presetNews.poll.options.map((option) => (option?.label ?? "").trim()).filter(Boolean)

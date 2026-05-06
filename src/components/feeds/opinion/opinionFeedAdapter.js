@@ -16,6 +16,12 @@ import { useI18n } from "../../../contexts/I18nContext";
 import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
 
 
+/**
+ * Converts a domain opinion entity into the normalized feed-card item shape.
+ *
+ * @param {object} [opinion={}] Domain opinion entity.
+ * @returns {object} Feed-card data derived from the opinion entity.
+ */
 export function buildOpinionFeedItem(opinion = {}) {
   const createdByProfile = opinion.createdBy ?? {};
   return {
@@ -38,6 +44,16 @@ export function buildOpinionFeedItem(opinion = {}) {
   };
 }
 
+/**
+ * Builds the generic feed-card configuration for one opinion entity.
+ *
+ * The hook subscribes to poll state and folds opinion-specific status, format,
+ * poll rendering, avatar rendering, and detail-panel integration into the
+ * adapter contract consumed by `FeedItemCard`.
+ *
+ * @param {object} opinion Domain opinion entity.
+ * @returns {object} Feed card configuration for opinion entities.
+ */
 export function useOpinionCardConfig(opinion) {
   const { t } = useI18n();
   const poll = opinion?.poll ?? null;

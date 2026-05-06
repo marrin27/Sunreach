@@ -4,6 +4,21 @@ import { buildSecondaryMenuItems } from "../../../secondaryMenuOptions";
 import { useFeedback } from "../../../../../contexts/FeedbackContext";
 import { useI18n } from "../../../../../contexts/I18nContext";
 
+/**
+ * Builds and renders the secondary options menu for one feed card.
+ *
+ * This component owns temporary menu toggles such as mute/hide/subscribe and
+ * appends forum-specific reporting or moderation actions when the caller allows
+ * them.
+ *
+ * @param {object} props
+ * @param {"news"|"opinion"} [props.type="news"] Feed entity type.
+ * @param {object} props.item Author or feed item used for labels/actions.
+ * @param {Function} props.onReportToForum Optional forum report callback.
+ * @param {boolean} [props.canModerateForumContent=false] Whether moderation
+ * actions are enabled.
+ * @returns {import("react").ReactElement} Secondary options menu.
+ */
 export default function FeedItemSecondaryMenu({
   type = "news",
   item,

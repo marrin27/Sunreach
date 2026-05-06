@@ -11,6 +11,20 @@ import {
   subscribeToPollState,
 } from "../../polls";
 
+/**
+ * Builds derived state for the opinion detail panel.
+ *
+ * The hook centralizes stance filtering, AMA/poll mode detection, poll-store
+ * subscription, author detection, and localized metadata so the detail panel can
+ * stay focused on rendering.
+ *
+ * @param {object} params
+ * @param {object} params.safeOpinion Opinion entity with safe defaults applied.
+ * @param {Array<object>} params.basePositions Debate/stance positions.
+ * @param {Function} params.buildInitials Fallback initials builder.
+ * @param {Function} params.t Translation function.
+ * @returns {object} Derived opinion detail state and setters.
+ */
 export function useOpinionDetailState({ safeOpinion, basePositions, buildInitials, t }) {
   const [localPositions, setLocalPositions] = useState([]);
   const lastOpinionIdRef = useRef(null);
