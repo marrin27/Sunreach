@@ -1,6 +1,11 @@
 import { useI18n } from "../../contexts/I18nContext";
 import styles from "./NotFound.module.css";
 
+/**
+ * Renders the localized fallback for unmatched application routes.
+ *
+ * @returns {JSX.Element}
+ */
 export default function NotFoundPage() {
   const { t } = useI18n();
 

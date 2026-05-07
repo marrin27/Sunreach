@@ -2,6 +2,15 @@ import { TabsNav } from "../../../../../components/menus/TabsNav";
 import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./ForumDetailTabs.module.css";
 
+/**
+ * Hydrates and renders forum detail tabs.
+ *
+ * @param {Object} props - Tabs props.
+ * @param {Array<Object>} props.tabs - Tab definitions with i18n keys.
+ * @param {string} props.activeTab - Active tab id.
+ * @param {Function} props.onTabChange - Tab change callback.
+ * @returns {import("react").ReactElement} Forum detail tabs.
+ */
 export function ForumDetailTabs({ tabs, activeTab, onTabChange }) {
   const { t } = useI18n();
   const hydratedTabs = tabs.map((tab) => ({

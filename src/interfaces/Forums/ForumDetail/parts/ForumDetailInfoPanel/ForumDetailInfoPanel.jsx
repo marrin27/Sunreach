@@ -6,6 +6,23 @@ import { useI18n } from "../../../../../contexts/I18nContext";
 import { getForumRoleLabel } from "../../../model/forumRoleLabels";
 import styles from "./ForumDetailInfoPanel.module.css";
 
+/**
+ * Renders forum identity, metadata, membership actions, and highlighted members.
+ *
+ * Role labels and menu items are derived by the controller so this panel does
+ * not duplicate permission rules.
+ *
+ * @param {Object} props - Info panel props.
+ * @param {Object} props.forum - Active forum entity.
+ * @param {string|null} props.currentMemberRole - Current user's role in the forum.
+ * @param {boolean} props.isCurrentUserMember - Whether the current user belongs to the forum.
+ * @param {boolean} props.notificationsEnabled - Notification toggle state.
+ * @param {Function} props.onToggleNotifications - Notification toggle callback.
+ * @param {Function} props.onToggleMembership - Membership toggle callback.
+ * @param {Function} props.onOpenProfile - Profile navigation callback.
+ * @param {Array<Object>} props.forumMenuItems - Secondary forum menu items.
+ * @returns {import("react").ReactElement} Forum info panel.
+ */
 export function ForumDetailInfoPanel({
   forum,
   currentMemberRole,

@@ -1,5 +1,13 @@
 import { translateStatic } from "../../../i18n/translateStatic";
 
+/**
+ * Marketing highlights rendered on the login page.
+ *
+ * Values are translated at module load time because this is static feature data
+ * rather than component state.
+ *
+ * @type {Array<{icon: string, title: string, description: string}>}
+ */
 export const LOGIN_HIGHLIGHTS = [
   {
     icon: "fa-bolt",

@@ -3,6 +3,14 @@ import { useFeedbackState } from "../../contexts/FeedbackContext";
 import ConfirmationToast from "../uiUtils/ConfirmationToast";
 import toastStyles from "../uiUtils/ConfirmationToast/ConfirmationToast.module.css";
 
+/**
+ * Renders queued feedback toasts from the global feedback context.
+ *
+ * The renderer waits for the context mount flag before outputting the live
+ * region so hydration does not announce stale server-rendered messages.
+ *
+ * @returns {JSX.Element|null}
+ */
 export default function FeedbackToastRenderer() {
   const { t } = useI18n();
   const { messages, isMounted, runFeedbackAction } = useFeedbackState();

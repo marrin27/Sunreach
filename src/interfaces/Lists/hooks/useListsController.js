@@ -143,6 +143,8 @@ export default function useListsController({ onNavigatePath } = {}) {
       onNavigatePath?.(buildListPath(listId));
       setActiveListId(listId);
       setSelectedNewsId(null);
+      // Opening a list is both a route change and a state change. Persist a
+      // top-of-detail snapshot so returning does not restore overview scroll.
       rememberSnapshot({ activeListId: listId, selectedNewsId: null, scrollTop: 0 });
     },
     [closeListMenu, onNavigatePath, rememberSnapshot, setSelectedNewsId]
@@ -169,6 +171,8 @@ export default function useListsController({ onNavigatePath } = {}) {
         openFeedDetail,
         originPath: activeListOriginPath,
         onFallbackDetail: detailActions.handleSelectNews,
+        // Keep local selected-news state synchronized even when routed detail
+        // succeeds, because the same controller also renders embedded fallback.
         afterOpen: (news, options = {}) => {
           detailActions.handleSelectNews(news, options);
         },
@@ -189,6 +193,8 @@ export default function useListsController({ onNavigatePath } = {}) {
   // External opens fall through to openFeedDetail routed in the provider.
   // AddNewsToList keeps embedded preview via AddNewsToListFeedAdapter.
 
+  // Context keeps ListDetail parts independent from Lists.page while avoiding a
+  // long prop chain through the header and news sections.
   const listDetailContextValue = {
     onBack: detailActions.handleBackToOverview,
     feedBehaviorContract: listDetailFeedBehaviorContract,
@@ -217,6 +223,8 @@ export default function useListsController({ onNavigatePath } = {}) {
         openFeedDetail,
         originPath: buildListPath(detailActions.addNewsState.addingNewsForList?.routeId ?? detailActions.addNewsState.addingNewsForList?.id),
         onPreviewNews: (news, options = {}) => {
+          // Add-news search results preview locally instead of taking over the
+          // whole Lists route; the target list must remain in context.
           detailActions.setLocalSelectedAddNewsNews(news);
           detailActions.setLocalAddNewsConversationMode(
             options.conversationMode === "discursion" ? "discursion" : "comentarios"
@@ -234,6 +242,7 @@ export default function useListsController({ onNavigatePath } = {}) {
 
   const addNewsToListContextValue = {
     onBack: () => {
+      // Leaving add-news clears both the target list and any local preview state.
       detailActions.setLocalAddingNewsForList(null);
       detailActions.setLocalSelectedAddNewsNews(null);
       rememberSnapshot({ addingNewsForList: null });

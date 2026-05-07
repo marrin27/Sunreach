@@ -3,6 +3,12 @@ import { useI18n } from "../../../../../../contexts/I18nContext";
 import { useForumEditorBannerState } from "../../context/ForumEditorModalContext";
 import styles from "./ForumEditorBannerField.module.css";
 
+/**
+ * Converts normalized crop geometry into banner preview CSS.
+ *
+ * @param {Object} crop - Crop payload.
+ * @returns {Object|undefined} CSS style for the preview image.
+ */
 const buildCropImageStyle = (crop) => {
   if (!crop?.rect) {
     return undefined;
@@ -21,6 +27,14 @@ const buildCropImageStyle = (crop) => {
   return style;
 };
 
+/**
+ * Renders forum banner upload and preview controls.
+ *
+ * State comes from `ForumEditorModalContext` to keep the editor shell from
+ * passing banner-specific props through unrelated form sections.
+ *
+ * @returns {import("react").ReactElement} Forum banner editor field.
+ */
 export default function ForumEditorBannerField() {
   const { t } = useI18n();
   const { draft, onRequestFile, onFileChange, fileInputRef } = useForumEditorBannerState();

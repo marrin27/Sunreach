@@ -1,5 +1,14 @@
 import styles from "./FeedDetailPagesList.module.css";
 
+/**
+ * Renders additional pages for multi-page news inside the detail panel.
+ *
+ * Each page is rendered through the same compact header factory as the primary
+ * news so media selection and profile behavior stay consistent.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element|null}
+ */
 export default function FeedDetailPagesList({
   newsPages,
   currentNews,

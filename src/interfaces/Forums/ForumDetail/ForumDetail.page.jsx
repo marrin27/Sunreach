@@ -17,6 +17,17 @@ import {
 import { useForumDetailController } from "./hooks";
 import { useI18n } from "../../../contexts/I18nContext";
 
+/**
+ * Forum detail interface.
+ *
+ * Handles tabbed forum content, embedded opinion detail, grouped communication
+ * drill-down, member moderation menus, and feed contracts provided by the parent
+ * Forums controller context.
+ *
+ * @param {Object} props - Detail props.
+ * @param {Object|null} props.forum - Active forum entity.
+ * @returns {import("react").ReactElement|null} Forum detail surface.
+ */
 export default function ForumDetailView({
   forum,
 }) {
@@ -85,6 +96,8 @@ export default function ForumDetailView({
   });
 
   if (selectedOpinion) {
+    // Opinion detail takes over the forum main column but keeps profile opening
+    // scoped to ForumProfileContext.
     return (
       <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
         <OpinionDetailPanel
@@ -99,6 +112,8 @@ export default function ForumDetailView({
 
 
   if (selectedCommunicationItem) {
+    // Communications are grouped opinion collections. Opening one shows a
+    // temporary item panel rather than changing the forum tab route.
     return (
       <ForumDetailItemPanel
         title={selectedCommunicationItem.title}
@@ -156,6 +171,8 @@ export default function ForumDetailView({
 
       <div className={styles.detailPanel}>
         {activeTab === "opinions" ? (
+          // Forum opinion groups flatten into the generic feed renderer; forum
+          // moderation/report actions are added through feed props.
           <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
             <FeedItemList
               type={FEED_ITEM_TYPE.opinion}
@@ -171,6 +188,8 @@ export default function ForumDetailView({
             />
           </OpinionProfileProvider>
         ) : activeTab === "news" ? (
+          // News uses the same feed adapter route context as opinions, but report
+          // payloads use the forum-specific content type expected by the mock repo.
           <FeedItemList
             type={FEED_ITEM_TYPE.news}
             items={newsNews}

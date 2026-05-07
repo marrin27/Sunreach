@@ -4,6 +4,17 @@ import { LOGIN_HIGHLIGHTS, loginWithEmail } from "./feature-data";
 import { useI18n } from "../../contexts/I18nContext";
 import { persistClientAuthToken } from "@/application/auth/authSession";
 
+/**
+ * Renders the standalone login surface and mock credential flow.
+ *
+ * Authentication is local to this page: successful login stores the client
+ * token and notifies the app shell with the canonical profile returned by the
+ * login API.
+ *
+ * @param {Object} [props]
+ * @param {Function} [props.onLogin] Callback fired after successful login.
+ * @returns {JSX.Element}
+ */
 export default function LoginPage({ onLogin } = {}) {
   const { t } = useI18n();
   const [email, setEmail] = useState("");
@@ -25,6 +36,8 @@ export default function LoginPage({ onLogin } = {}) {
 
     try {
       const res = await loginWithEmail({ email, password });
+      // Persist before notifying the shell so route transitions after login
+      // can immediately read the authenticated client session.
       persistClientAuthToken(res.token);
       if (typeof onLogin === "function") {
         onLogin(res.user);

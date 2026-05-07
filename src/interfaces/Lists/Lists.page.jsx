@@ -15,6 +15,17 @@ import ListsAside from "./parts/ListsAside/ListsAside";
 import ListsModalHost from "./parts/ListsModalHost/ListsModalHost";
 import { useListsController } from "./hooks";
 
+/**
+ * Lists interface.
+ *
+ * Composes the lists overview, list detail, add-news flow, embedded news detail,
+ * aside rail, and modal host inside the shared three-column shell. The controller
+ * owns state and route snapshots; this page only chooses the active surface.
+ *
+ * @param {Object} [props={}] - Page props.
+ * @param {Function} [props.onNavigatePath] - Lists route navigation callback.
+ * @returns {import("react").ReactElement} Lists screen.
+ */
 export default function ListsPage({ onNavigatePath } = {}) {
   const { t } = useI18n();
   const controller = useListsController({ onNavigatePath });
@@ -22,6 +33,8 @@ export default function ListsPage({ onNavigatePath } = {}) {
   const addingNewsForList = controller.detailActions.addNewsState.addingNewsForList;
   const selectedAddNewsNews = controller.detailActions.addNewsState.selectedAddNewsNews;
 
+  // Lists uses one main scroll container, but the padding/height rules differ
+  // between overview, list detail, and embedded news detail.
   const scrollAreaClassName = [
     styles.listsScrollArea,
     !controller.derivedData.activeList && !controller.derivedData.selectedNews ? styles.overviewScrollArea : "",
@@ -44,6 +57,8 @@ export default function ListsPage({ onNavigatePath } = {}) {
           sidebar={<NavigationSidebar />}
           main={
             addingNewsForList ? (
+              // The add-news flow temporarily owns the main column. Previewing a
+              // candidate news item opens the same detail panel used elsewhere.
               <section className={styles.addNewsMain} aria-label={t("lists.addNewsMainSectionLabel", {}, "Añadir noticias a una lista")}>
                 {selectedAddNewsNews ? (
                   <NewsDetailPanel
@@ -69,6 +84,8 @@ export default function ListsPage({ onNavigatePath } = {}) {
                 <div className={styles.listsColumn}>
                   <div className={scrollAreaClassName}>
                     {controller.derivedData.selectedNews ? (
+                      // List detail news opens inline so close can return to the
+                      // same list with the same route snapshot.
                       <NewsDetailPanel
                         className={styles.newsDetailPanel}
                         news={controller.derivedData.selectedNews}
@@ -80,6 +97,8 @@ export default function ListsPage({ onNavigatePath } = {}) {
                         autoFocusComposer={controller.detailConversationMode === "discursion"}
                       />
                     ) : controller.derivedData.activeList ? (
+                      // ListDetail consumes actions through context to avoid
+                      // drilling the full controller through header/news parts.
                       <ListDetailProvider value={controller.listDetailContextValue}>
                         <ListDetail list={controller.derivedData.activeList} />
                       </ListDetailProvider>

@@ -2,6 +2,15 @@ import ContextNoticeBar from "../../../../uiUtils/ContextNoticeBar/ContextNotice
 import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./FeedDetailMeta.module.css";
 
+/**
+ * Renders the docked thread notice when a comment reply thread is selected.
+ *
+ * The visual offset/progress is updated imperatively by the comment visibility
+ * hook, so this component exposes stable data attributes and CSS variables.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element|null}
+ */
 export default function FeedDetailMeta({
   threadNotice,
   isThreadNoticeDocked,

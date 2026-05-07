@@ -15,6 +15,11 @@ import {
   SETTINGS_TRENDS,
 } from "../feature-data/settings.data";
 
+/**
+ * Builds the initial flat settings value map from section and drilldown data.
+ *
+ * @returns {Record<string, *>} Setting values keyed by control id.
+ */
 function buildInitialSettingsState() {
   const baseState = {};
 
@@ -37,11 +42,25 @@ function buildInitialSettingsState() {
   return baseState;
 }
 
+/**
+ * Resolves a translated option label while preserving stable option ids.
+ *
+ * @param {Function} t Translation function.
+ * @param {Object|null|undefined} option Option descriptor.
+ * @returns {string}
+ */
 function resolveOptionLabel(t, option) {
   if (!option) return "";
   return t(option.labelKey, {}, option.id);
 }
 
+/**
+ * Hydrates a settings item with translated labels.
+ *
+ * @param {Function} t Translation function.
+ * @param {Object|null|undefined} item Settings item descriptor.
+ * @returns {Object|null|undefined}
+ */
 function hydrateItemLabel(t, item) {
   if (!item) return item;
   const label = t(item.labelKey, {}, item.id);
@@ -59,6 +78,17 @@ function hydrateItemLabel(t, item) {
   };
 }
 
+/**
+ * Coordinates Settings navigation, local values, global UI preferences, and aside actions.
+ *
+ * Settings keeps a local flat map for form rendering, but synchronizes the
+ * global UI preferences that affect the whole app (`theme` and `font-size`)
+ * through the UI store.
+ *
+ * @param {Object} [params]
+ * @param {Function} [params.onNavigatePath] Route path update callback.
+ * @returns {Object} Settings render model, refs, and action handlers.
+ */
 export default function useSettingsController({ onNavigatePath } = {}) {
   const viewStateScope = useViewStateScope();
   const { locale, setLocale, supportedLocales, t } = useI18n();
@@ -85,7 +115,8 @@ export default function useSettingsController({ onNavigatePath } = {}) {
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
-  // Sincronizar estado local con uiStore
+  // Keep the local form map aligned when preferences are changed elsewhere in
+  // the app, such as from persisted UI state during hydration.
   useEffect(() => {
     logFontSizeDebug("settings-controller.sync-from-ui-store", {
       uiTheme,
@@ -162,6 +193,8 @@ export default function useSettingsController({ onNavigatePath } = {}) {
       setLocale(value);
     }
 
+    // These settings have app-wide side effects; the remaining controls are
+    // local mock preferences until a backend persistence contract exists.
     if (settingId === "theme") {
       setTheme(value);
     }

@@ -4,6 +4,20 @@ import { useI18n } from "../../../../contexts/I18nContext";
 import { FOLLOWING_SUGGESTIONS } from "../../../../features/following/repositories/followingRepository";
 import styles from "./FollowingAside.module.css";
 
+/**
+ * Renders the Following aside rail.
+ *
+ * The rail mirrors the standard app aside contract: global search first,
+ * related trends second, then profile-backed suggestions. Suggestions come
+ * from the following repository so the aside does not invent identities.
+ *
+ * @param {Object} props
+ * @param {Array<Object>} props.topExploreTrends Trends shown in the rail.
+ * @param {Function} props.onNavigate Section navigation callback.
+ * @param {Function} props.onOpenProfile Profile open callback.
+ * @param {Function} props.onAsideSearchSubmit Global search callback.
+ * @returns {JSX.Element}
+ */
 export default function FollowingAside({
   topExploreTrends,
   onNavigate,

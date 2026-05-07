@@ -10,9 +10,15 @@ import ListDetailNews from "./parts/ListDetailNews/ListDetailNews";
 import { toNewsTimestamp } from "../../../repositories/shared/dateContract";
 
 /**
- * Encapsula la vista detallada de una lista reutilizando la disposición
- * del TrendDetail: cabecera fija, descripción y cronología de news que
- * ocupan toda la columna principal.
+ * Renders the detailed view for one list.
+ *
+ * The layout mirrors TrendDetail: fixed header, clean description area, and a
+ * full-column news timeline. Sorting is local display state and does not mutate
+ * the list's original news order.
+ *
+ * @param {Object} props - Detail props.
+ * @param {Object|null} props.list - Active list entity.
+ * @returns {import("react").ReactElement|null} List detail screen.
  */
 export default function ListDetail({ list }) {
   const { t } = useI18n();
@@ -54,6 +60,8 @@ export default function ListDetail({ list }) {
   const sortedNews = useMemo(() => {
     const base = [...limitedNews];
 
+    // Sort only the cloned display array. The repository/list context keeps the
+    // canonical saved order unchanged for manual and add-news flows.
     switch (sortMode) {
       case "recent":
         return base.sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
@@ -105,7 +113,7 @@ export default function ListDetail({ list }) {
             <p key={`${safeList.id}-paragraph-${index}`}>{paragraph}</p>
           ))
         ) : (
-          <p className={styles.detailBodyFallback}>{t("lists.noDescription", {}, "Esta lista todavía no tiene descripción.")}</p>
+          <p className={styles.detailBodyFallback}>{t("lists.noDescription", {}, "Esta lista todav\u00eda no tiene descripci\u00f3n.")}</p>
         )}
       </div>
 

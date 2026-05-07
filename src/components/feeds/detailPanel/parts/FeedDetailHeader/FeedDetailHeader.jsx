@@ -1,6 +1,15 @@
 import IconButton from "../../../../uiUtils/IconButton/IconButton";
 import styles from "./FeedDetailHeader.module.css";
 
+/**
+ * Renders the sticky header for feed detail panels.
+ *
+ * The floating reply button appears only when the inline composer is out of
+ * view, based on visibility state owned by the detail controller.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element}
+ */
 export default function FeedDetailHeader({
   backButtonAriaLabel,
   title,

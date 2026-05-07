@@ -12,6 +12,16 @@ import ForumEditorModal from "./parts/ForumEditorModal/ForumEditorModal";
 import { useForumsController } from "./hooks";
 import { useI18n } from "../../contexts/I18nContext";
 
+/**
+ * Forums interface.
+ *
+ * Composes the forums overview/detail surfaces, shared aside rail, profile
+ * navigation provider, and forum editor modal. State and mutations are owned by
+ * `useForumsController`; this page wires the shell and high-level regions.
+ *
+ * @param {Object} props - Route/controller props.
+ * @returns {import("react").ReactElement} Forums screen.
+ */
 export default function ForumsPage(props) {
   const { t } = useI18n();
   const controller = useForumsController(props);
@@ -36,6 +46,8 @@ export default function ForumsPage(props) {
     <>
       <AsideSearch onSubmit={navigation.handleAsideSearchSubmit} />
       {detailSelection.activeForumRules.length ? (
+        // Forum detail is the only Forums surface that adds rules to the aside;
+        // the standard search/trends/sources blocks remain present below.
         <section className={styles.forumRulesCard} aria-label={t("forums.rulesCardLabel", {}, "Normas del foro")}>
           <div className={styles.forumRulesCardHeader}>
             <h2 className={styles.forumRulesCardTitle}>{t("forum.rules", {}, "Normas")}</h2>

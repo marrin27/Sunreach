@@ -2,6 +2,19 @@ import { SecondaryOptionsMenu } from "../../../../../components/menus/SecondaryO
 import { useI18n } from "../../../../../contexts/I18nContext";
 import styles from "./ForumDetailMembersPanel.module.css";
 
+/**
+ * Renders grouped forum members and moderation menus.
+ *
+ * Menu items are computed by the detail controller because moderation depends on
+ * current-user role, target role, and transfer/admin rules.
+ *
+ * @param {Object} props - Members panel props.
+ * @param {string} props.forumId - Active forum id.
+ * @param {Array<Object>} props.sections - Grouped member sections.
+ * @param {Function} props.onOpenProfile - Profile navigation callback.
+ * @param {Function} props.getMemberMenuItems - Member menu resolver.
+ * @returns {import("react").ReactElement} Forum members panel.
+ */
 export function ForumDetailMembersPanel({ forumId, sections, onOpenProfile, getMemberMenuItems }) {
   const { t } = useI18n();
   return (

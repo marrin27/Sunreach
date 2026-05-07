@@ -1,5 +1,14 @@
 import ReplyModal from "../../../replyModal/ReplyModal";
 
+/**
+ * Hosts the reply modal for feed detail conversations.
+ *
+ * The footer returns nothing for read-only/detail variants that hide
+ * conversation UI, keeping modal ownership tied to the conversation surface.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element|null}
+ */
 export default function FeedDetailFooter({
   hideConversation,
   isReplyModalOpen,

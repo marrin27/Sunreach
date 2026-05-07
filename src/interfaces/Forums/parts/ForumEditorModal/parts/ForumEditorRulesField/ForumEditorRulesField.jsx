@@ -4,6 +4,14 @@ import entityEditorPatterns from "../../../../../../styles/EntityEditorPatterns.
 import { useForumEditorRulesState } from "../../context/ForumEditorModalContext";
 import styles from "./ForumEditorRulesField.module.css";
 
+/**
+ * Renders editable forum rules.
+ *
+ * Rules are limited by controller-provided `maxRules`; this part only renders
+ * the draft collection and forwards add/change/remove actions.
+ *
+ * @returns {import("react").ReactElement} Forum rules editor field.
+ */
 export default function ForumEditorRulesField() {
   const { t } = useI18n();
   const { rules, maxRules, onAddRule, onRuleChange, onRemoveRule } = useForumEditorRulesState();

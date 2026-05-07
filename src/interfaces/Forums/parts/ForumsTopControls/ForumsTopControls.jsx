@@ -2,6 +2,15 @@ import SecondaryTopicFilterBar from "../../../../components/uiUtils/SecondaryTop
 import { useI18n } from "../../../../contexts/I18nContext";
 import styles from "./ForumsTopControls.module.css";
 
+/**
+ * Sticky search, creation, main-tab, and topic-filter controls for Forums.
+ *
+ * Topic filters only render for the suggested tab because other tab datasets
+ * have fixed repository scopes.
+ *
+ * @param {Object} props - Control props.
+ * @returns {import("react").ReactElement} Forums top controls.
+ */
 export default function ForumsTopControls({
   activeTab,
   activeTopicFilter,

@@ -1,6 +1,16 @@
 import styles from "./FeedDetailDiscussionToolbar.module.css";
 import { useI18n } from "../../../../../contexts/I18nContext";
 
+/**
+ * Renders evidence controls for contribution/discussion mode.
+ *
+ * Validation and attachment normalization live in the detail controller; this
+ * toolbar only exposes intent, media, and link controls using controller-owned
+ * state.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element}
+ */
 export default function FeedDetailDiscussionToolbar({
   discussionIntent,
   discussionAttachments,

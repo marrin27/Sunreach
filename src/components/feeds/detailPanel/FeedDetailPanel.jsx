@@ -23,6 +23,25 @@ import { getExploreParaTiTopTrends } from "../../../features/explore/repositorie
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
 import { useI18n } from "../../../contexts/I18nContext";
 
+/**
+ * Renders the shared feed detail experience for news-like entities.
+ *
+ * The panel centralizes detail-controller state, conversation context, inline
+ * media viewer state, and route-shell composition. Feature screens customize
+ * behavior through `config` and panel props instead of forking the detail flow.
+ *
+ * @param {Object} props
+ * @param {string} [props.className=""] Extra class name for embedded rendering.
+ * @param {string} [props.title=""] Header title fallback.
+ * @param {Function} [props.onBack] Back action for embedded/detail routes.
+ * @param {Object} props.item Feed item to render.
+ * @param {Object} [props.config] Feed card/detail adapter config.
+ * @param {Function} [props.onCreateComment] Comment creation callback.
+ * @param {Function} [props.onNewsUpdate] News mutation callback.
+ * @param {Function} [props.onEditNews] News edit callback.
+ * @param {Function} [props.onOpenProfile] Profile open override.
+ * @returns {JSX.Element|null}
+ */
 export function FeedDetailPanel({
   className = "",
   title = "",
@@ -60,6 +79,8 @@ export function FeedDetailPanel({
   const resolvedConfig = config ?? defaultNewsConfig;
   const resolvedNews = resolvedConfig.mapItemToNews?.(item) ?? item;
   const panelProps = resolvedConfig.getPanelProps?.({ item: resolvedNews, news: resolvedNews }) ?? {};
+  // Adapter panel props are resolved once here so downstream parts receive a
+  // simple normalized contract instead of repeating config precedence checks.
   const resolvedTitle = panelProps.title ?? title ?? t("explore.newsTitle", {}, "Noticia");
   const resolvedBackButtonAriaLabel = panelProps.backButtonAriaLabel
     ?? backButtonAriaLabel

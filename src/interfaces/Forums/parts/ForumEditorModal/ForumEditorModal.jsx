@@ -6,6 +6,18 @@ import ForumEditorBannerField from "./parts/ForumEditorBannerField/ForumEditorBa
 import { ForumEditorModalProvider } from "./context/ForumEditorModalContext";
 import ForumEditorRulesField from "./parts/ForumEditorRulesField/ForumEditorRulesField";
 
+/**
+ * Modal for creating and editing forum metadata.
+ *
+ * The controller provides draft state and crop handlers; this component groups
+ * them into local context slices consumed by banner and rules parts, keeping the
+ * editor shell free of prop chains.
+ *
+ * @param {Object} props - Editor props.
+ * @param {Object} props.editorState - Forum editor state and handlers.
+ * @param {Object} props.refs - Refs owned by the Forums controller.
+ * @returns {import("react").ReactElement} Forum editor modal tree.
+ */
 export default function ForumEditorModal({ editorState, refs }) {
   const { t } = useI18n();
   const bannerState = {

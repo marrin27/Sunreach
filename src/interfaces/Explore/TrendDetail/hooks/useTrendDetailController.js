@@ -38,6 +38,22 @@ export const TREND_DETAIL_CONVERSATION_TABS = [
   { id: "recent", label: translateStatic("tabs.recent", {}, "Recientes") },
 ];
 
+/**
+ * Coordinates the routed Explore trend detail view.
+ *
+ * The controller owns route rehydration, detail selection, scroll persistence,
+ * feed behavior, profile navigation, and composer handoff. UI parts receive a
+ * narrow model so they do not need to know whether detail state came from a
+ * direct URL, remembered state, or in-page interaction.
+ *
+ * @param {Object} params
+ * @param {string} params.trendId Current trend route identifier.
+ * @param {Function} [params.onCloseTrend] Callback used to return to Explore.
+ * @param {string|null} [params.initialSelectedNewsId=null] News detail restored from the route.
+ * @param {number} [params.initialScrollTop=0] Scroll offset restored from view memory.
+ * @param {Function} [params.onRememberState] Persists trend state before navigation.
+ * @returns {Object} Render model, refs, derived data, and event handlers for TrendDetail.
+ */
 export default function useTrendDetailController({
   trendId,
   onCloseTrend,
@@ -81,6 +97,8 @@ export default function useTrendDetailController({
       return null;
     }
 
+    // Voice IDs are stored in the trend dataset; hydrate them here so the page
+    // can render profile-backed cards without duplicating profile attributes.
     const voiceProfiles = (trendContext.trend.voices ?? [])
       .map((id) => exploreVoiceProfiles[id])
       .filter(Boolean);
@@ -123,6 +141,8 @@ export default function useTrendDetailController({
       return;
     }
 
+    // Direct links can provide a selected news id before trend data is ready.
+    // Hydrate it once, unless the user has already made a local choice.
     if (didHydrateSelectionRef.current) {
       return;
     }
@@ -204,6 +224,8 @@ export default function useTrendDetailController({
         openFeedDetail,
         originPath: ROUTE_PATHS.trend(trendId),
         rememberTrendState,
+        // Feed detail opens through the shared route contract, but the trend
+        // page still owns inline composer visibility around that transition.
         beforeOpen: () => setInlineComposerVisible(true),
         onFallbackDetail: (news, options = {}) => openDetail(news.id, options),
       }),

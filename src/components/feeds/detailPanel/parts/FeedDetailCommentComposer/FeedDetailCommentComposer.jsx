@@ -1,6 +1,16 @@
 import styles from "./FeedDetailCommentComposer.module.css";
 import { useI18n } from "../../../../../contexts/I18nContext";
 
+/**
+ * Renders the inline composer used by feed detail conversations.
+ *
+ * The component is intentionally presentation-only: validation, payload
+ * building, discussion attachments, and submit semantics remain in the detail
+ * controller.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element}
+ */
 export default function FeedDetailCommentComposer({
   currentUserAvatarUrl,
   currentUserInitials,
@@ -43,6 +53,8 @@ export default function FeedDetailCommentComposer({
               onChange={(event) => {
                 setInlineCommentValue(event.target.value);
                 const el = event.target;
+                // Match the News composer behavior: collapse before measuring
+                // so deleting text can shrink the textarea as well as grow it.
                 el.style.height = "auto";
                 el.style.height = `${el.scrollHeight}px`;
               }}

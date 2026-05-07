@@ -9,9 +9,27 @@ import ForumList from "../ForumList/ForumList";
 import styles from "./ForumsMainContent.module.css";
 import { useI18n } from "../../../../contexts/I18nContext";
 
+/**
+ * Chooses the active Forums main-column surface.
+ *
+ * Priority is detail forum, then home-feed news detail, then overview/search
+ * tabs. This keeps surface switching in one place while the controller owns the
+ * state behind each branch.
+ *
+ * @param {Object} props - Main content props.
+ * @param {Object} props.detailSelection - Forum/detail selection state.
+ * @param {Object} props.filters - Forums filter and tab state.
+ * @param {Array<Object>} props.forumsMainTabs - Main tab definitions.
+ * @param {Array<Object>} props.forumsTopicFilters - Topic filter definitions.
+ * @param {Object} props.navigation - Navigation handlers.
+ * @param {Object} props.refs - Controller refs.
+ * @returns {import("react").ReactElement} Active Forums main content.
+ */
 export default function ForumsMainContent({ detailSelection, filters, forumsMainTabs, forumsTopicFilters, navigation, refs }) {
   const { t } = useI18n();
   if (detailSelection.activeForum) {
+    // Forum detail reads actions through context to avoid threading moderation,
+    // feed contracts, and route handlers through every detail part.
     return (
       <ForumDetailProvider value={detailSelection.forumDetailContextValue}>
         <ForumDetailView forum={detailSelection.activeForum} />
@@ -20,6 +38,8 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
   }
 
   if (detailSelection.selectedHomeNews) {
+    // Home feed detail remains embedded in Forums so the user returns to the
+    // selected forum feed without losing filter state.
     return (
       <NewsDetailPanel
         news={detailSelection.selectedHomeNews}
