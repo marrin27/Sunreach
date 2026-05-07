@@ -1,3 +1,8 @@
+/**
+ * Comment fixtures keyed by canonical news id.
+ *
+ * @type {Record<string|number, Array<Object>>}
+ */
 export const NEWS_COMMENTS_BY_ID = {
   "1": [
     {

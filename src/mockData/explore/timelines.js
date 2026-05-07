@@ -1,3 +1,11 @@
+/**
+ * Mock Explore timelines keyed by tab id.
+ *
+ * Trend entries reference existing profile handles and media fixtures consumed
+ * by the Explore repository.
+ *
+ * @type {Record<string, Object>}
+ */
 export const exploreTimelines = {
   "for-you": {
     "entries": [

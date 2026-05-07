@@ -2,6 +2,13 @@ import { getReputationState } from "../reputation";
 import { useI18n } from "../../../contexts/I18nContext";
 import styles from "./FeedCommunityNote.module.css";
 
+/**
+ * Resolves a display label for a community-note source link.
+ *
+ * @param {string|Object} link Raw link value.
+ * @param {number} fallbackIndex Index used for fallback labels.
+ * @returns {string}
+ */
 function resolveLinkLabel(link, fallbackIndex) {
   if (!link) return `Fuente ${fallbackIndex + 1}`;
 
@@ -29,6 +36,15 @@ function resolveLinkLabel(link, fallbackIndex) {
   return `Fuente ${fallbackIndex + 1}`;
 }
 
+/**
+ * Normalizes media attached to the highlighted community contribution.
+ *
+ * Community-note media can come from the current attachment contract or older
+ * single-media fields, so this adapter returns one consistent render shape.
+ *
+ * @param {Object|null} highlightedContribution Selected contribution.
+ * @returns {Array<Object>} Normalized media items.
+ */
 function normalizeCommunityMediaItems(highlightedContribution) {
   const attachmentsMedia = Array.isArray(highlightedContribution?.attachments?.media)
     ? highlightedContribution.attachments.media
@@ -82,6 +98,20 @@ function normalizeCommunityMediaItems(highlightedContribution) {
   ];
 }
 
+/**
+ * Renders the highlighted community contribution for questionable news.
+ *
+ * The note appears only when reputation is negative and a discussion comment
+ * with text exists. This keeps neutral/verified news visually clean while still
+ * surfacing reader context for disputed items.
+ *
+ * @param {Object} props
+ * @param {Object} props.news News entity being rendered.
+ * @param {Function} [props.onClick] Link click handler.
+ * @param {Function} [props.onOpenContribution] Opens the full contribution thread.
+ * @param {Object|null} [props.reputationState] Optional precomputed reputation state.
+ * @returns {JSX.Element|null}
+ */
 export default function FeedCommunityNote({
   news,
   onClick,

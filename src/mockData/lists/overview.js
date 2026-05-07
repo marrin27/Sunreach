@@ -1,3 +1,8 @@
+/**
+ * Mock list overview rows used by the Lists repository.
+ *
+ * @type {Array<Object>}
+ */
 export const LISTS_OVERVIEW_DATASET = [
   {
     "id": "ver-mas-tarde",

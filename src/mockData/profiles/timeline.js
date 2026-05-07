@@ -1,3 +1,8 @@
+/**
+ * Profile timeline fixtures keyed by handle.
+ *
+ * @type {Record<string, Array<Object>>}
+ */
 export const PROFILE_TIMELINES = {
   "@tu_redaccion": [
     {

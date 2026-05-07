@@ -1,3 +1,12 @@
+/**
+ * French locale dictionary.
+ *
+ * Keys mirror the nested i18n lookup paths consumed through `t(...)`. Keep the
+ * shape aligned with the other locale files so fallback behavior remains
+ * predictable.
+ *
+ * @type {Record<string, Object|string>}
+ */
 const fr = {
   app: {
     brand: "Noticias 24/7",

@@ -2,6 +2,16 @@ import { cloneElement, isValidElement } from "react";
 import patternStyles from "../../../../styles/EntityEditorPatterns.module.css";
 import styles from "./EditorField.module.css";
 
+/**
+ * Shared field wrapper for entity editor modals.
+ *
+ * The wrapper injects `aria-describedby` and invalid state into a single child
+ * control so individual field components do not duplicate accessibility
+ * plumbing for helper and error text.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element}
+ */
 export default function EditorField({
   label,
   labelFor,

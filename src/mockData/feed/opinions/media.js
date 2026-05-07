@@ -1,3 +1,8 @@
+/**
+ * Opinion media fixtures keyed by opinion id.
+ *
+ * @type {Record<string, Array<Object>>}
+ */
 export const OPINION_MEDIA_BY_ID = {
   "opinion-alertas-001": [],
   "opinion-alertas-002": [],

@@ -9,6 +9,12 @@ const FIELD_LAYOUT_CLASS_BY_VARIANT = {
   compact: formStyles.fieldCompact,
 };
 
+/**
+ * Maps a field layout variant to the CSS class used by editor patterns.
+ *
+ * @param {string} layout Layout variant from a field descriptor.
+ * @returns {string}
+ */
 function buildFieldClassName(layout) {
   if (!layout || typeof layout !== "string") {
     return "";
@@ -17,6 +23,13 @@ function buildFieldClassName(layout) {
   return FIELD_LAYOUT_CLASS_BY_VARIANT[layout] ?? "";
 }
 
+/**
+ * Renders a radio group through the shared editor field wrapper.
+ *
+ * @param {Object} fieldConfig Field descriptor.
+ * @param {string} fieldClassName Resolved field wrapper class.
+ * @returns {JSX.Element}
+ */
 function renderRadioField(fieldConfig, fieldClassName) {
   const {
     id,
@@ -71,6 +84,12 @@ function renderRadioField(fieldConfig, fieldClassName) {
   );
 }
 
+/**
+ * Renders one field descriptor using the editor modal field adapters.
+ *
+ * @param {Object} fieldConfig Field descriptor.
+ * @returns {JSX.Element}
+ */
 function renderFieldByType(fieldConfig) {
   const {
     id,
@@ -131,6 +150,19 @@ function renderFieldByType(fieldConfig) {
   );
 }
 
+/**
+ * Renders declarative field descriptors inside an entity editor modal.
+ *
+ * This form component keeps modal consumers data-driven: each feature provides
+ * field descriptors while the shared editor owns layout variants and common
+ * field accessibility.
+ *
+ * @param {Object} props
+ * @param {Array<Object>} [props.fields=[]] Field descriptors to render.
+ * @param {React.ReactNode} [props.beforeFields] Optional content before fields.
+ * @param {React.ReactNode} [props.afterFields] Optional content after fields.
+ * @returns {JSX.Element}
+ */
 export default function EntityEditorForm({
   fields = [],
   beforeFields,

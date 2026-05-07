@@ -1,5 +1,10 @@
 // Datasets mock crudos para la experiencia de Siguiendo.
 // La hidratación/lectura vive en `features/following/repositories/followingRepository`.
+/**
+ * Profile rows for the Following interface.
+ *
+ * @type {Array<Object>}
+ */
 export const FOLLOWING_PROFILES_DATASET = [
   {
     id: "agencia-global",
@@ -63,6 +68,11 @@ export const FOLLOWING_PROFILES_DATASET = [
   },
 ];
 
+/**
+ * Suggested profile rows for the Following aside and discovery flows.
+ *
+ * @type {Array<Object>}
+ */
 export const FOLLOWING_SUGGESTIONS_DATASET = [
   {
     id: "laboratorio-clima",

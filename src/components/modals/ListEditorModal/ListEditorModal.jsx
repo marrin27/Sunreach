@@ -2,6 +2,15 @@ import EntityEditorModal, { EntityEditorForm } from "../EntityEditorModal";
 import { LIST_LIMITS } from "../../../features/lists/model/listLimits";
 import { useI18n } from "../../../contexts/I18nContext";
 
+/**
+ * Renders the create/edit modal for user lists.
+ *
+ * The modal uses the generic entity editor form but keeps list-specific limits,
+ * labels, validation, and visibility semantics here in the Lists domain.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element|null}
+ */
 export default function ListEditorModal({
   isOpen,
   title,
@@ -24,6 +33,8 @@ export default function ListEditorModal({
   };
   const isNameEmpty = !safeValues.name?.trim();
 
+  // Field descriptors keep the shared modal generic while allowing Lists to own
+  // its validation and i18n labels.
   const fields = [
     {
       id: "list-title",

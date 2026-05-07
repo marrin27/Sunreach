@@ -5,7 +5,16 @@ import { useSidebarActions } from "../../../contexts/SidebarActionsContext";
 import { useI18n } from "../../../contexts/I18nContext";
 import styles from "./NavigationSidebar.module.css";
 
-
+/**
+ * Renders the primary application navigation rail.
+ *
+ * Actions can be provided directly, through `SidebarActionsContext`, or through
+ * `AppShellContext`. That precedence lets standalone route shells override
+ * navigation without forcing every page to prop-drill sidebar handlers.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element}
+ */
 export function NavigationSidebar({
   activeSection,
   isProfileNavActive,
@@ -50,8 +59,8 @@ export function NavigationSidebar({
       <nav aria-label={t("nav.ariaLabel")}>
         <ul className={styles.navList}>
           {navItems.map((item) => {
-            // El botón de perfil solo debe aparecer activo cuando se está
-            // visualizando el perfil asociado a la cuenta autenticada.
+            // The profile button is active only for the authenticated account
+            // profile, not for every arbitrary user profile route.
             const isActive =
               item.destinationId === "profile"
                 ? resolvedIsProfileNavActive

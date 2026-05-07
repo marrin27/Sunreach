@@ -1,3 +1,8 @@
+/**
+ * Opinion link fixtures keyed by opinion id.
+ *
+ * @type {Record<string, Array<Object|string>>}
+ */
 export const OPINION_LINKS_BY_ID = {
   "opinion-alertas-001": [
     {

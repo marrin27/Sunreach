@@ -4,6 +4,16 @@ import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";
 import { useI18n } from "../../../contexts/I18nContext";
 import styles from "./ForumHomeFeedSection.module.css";
 
+/**
+ * Renders the forum-filtered feed section used on the Home surface.
+ *
+ * The section owns only filter UI and notice rendering; feed item behavior
+ * still comes from the injected behavior contract so forum Home rows open
+ * through the same routing rules as other feeds.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element}
+ */
 export default function ForumHomeFeedSection({
   activeForumFeed,
   activeForumFeedId,

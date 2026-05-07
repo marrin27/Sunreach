@@ -1,7 +1,17 @@
 // Datos canónicos simulados para notificaciones.
 
+/**
+ * Fixed seed date used to keep notification relative times stable.
+ *
+ * @type {string}
+ */
 export const NOTIFICATION_NEWS_SEED_DATE = "2024-10-18T10:15:00.000Z";
 
+/**
+ * Notification templates that point to existing news/comments/replies.
+ *
+ * @type {Array<Object>}
+ */
 export const NOTIFICATION_TEMPLATES = [
   { id: "notif-001", type: "subscriptions", source: { kind: "news", newsId: 1 }, eventText: "Nueva publicación" },
   { id: "notif-002", type: "subscriptions", source: { kind: "news", newsId: 6 }, eventText: "Nueva publicación" },
@@ -16,6 +26,11 @@ export const NOTIFICATION_TEMPLATES = [
   { id: "notif-011", type: "forums", actor: { handle: "@MonitorCiudad" }, source: { kind: "news", newsId: 4 }, eventText: "Nuevo aviso en tu foro" },
 ];
 
+/**
+ * Source handles used to hydrate notification actors from canonical profiles.
+ *
+ * @type {Array<string>}
+ */
 export const NOTIFICATION_SOURCE_HANDLES = [
   "@agenciaglobal",
   "@RadioCosta",

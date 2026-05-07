@@ -1,3 +1,8 @@
+/**
+ * News history fixtures used by the History repository.
+ *
+ * @type {Array<Object>}
+ */
 export const HISTORY_NEWS_DATASET = [
   {
     id: "historial-news-1",
@@ -204,6 +209,11 @@ export const HISTORY_NEWS_DATASET = [
   },
 ];
 
+/**
+ * Profile history fixtures used by the History repository.
+ *
+ * @type {Array<Object>}
+ */
 export const HISTORY_PEOPLE_DATASET = [
   {
     id: "historial-person-1",
@@ -231,6 +241,11 @@ export const HISTORY_PEOPLE_DATASET = [
   },
 ];
 
+/**
+ * Source history fixtures used by the History aside.
+ *
+ * @type {Array<Object>}
+ */
 export const HISTORY_SOURCES_DATASET = [
   {
     id: "fuente-monitor-ciudad",

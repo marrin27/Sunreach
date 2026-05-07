@@ -1,5 +1,11 @@
 import EditorField from "./EditorField";
 
+/**
+ * Textarea adapter for the shared entity editor field wrapper.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element}
+ */
 export default function EditorTextarea({
   label,
   helperText,

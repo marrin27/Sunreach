@@ -1,3 +1,8 @@
+/**
+ * Canonical mock opinion rows before media, links, and comments are merged.
+ *
+ * @type {Array<Object>}
+ */
 export const OPINIONS_CORE_DATASET = [
   {
     "id": "opinion-alertas-001",

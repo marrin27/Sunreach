@@ -1,3 +1,8 @@
+/**
+ * Mock people search results.
+ *
+ * @type {Array<Object>}
+ */
 export const SEARCH_PEOPLE_RESULTS_DATASET = [
   {
     "handle": "@AlbaNovoa",
@@ -26,7 +31,11 @@ export const SEARCH_PEOPLE_RESULTS_DATASET = [
   }
 ];
 
-
+/**
+ * Mock news search results.
+ *
+ * @type {Array<Object>}
+ */
 export const SEARCH_NEWS_RESULTS_DATASET = [
   {
     id: "noticia-movilidad-1",

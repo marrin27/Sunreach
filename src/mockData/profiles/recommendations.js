@@ -1,3 +1,8 @@
+/**
+ * Profile recommendation and mutual-connection fixtures keyed by handle.
+ *
+ * @type {Record<string, Object>}
+ */
 export const PROFILE_RECOMMENDATIONS = {
   "@tu_redaccion": {
     "mutualConnections": [

@@ -1,3 +1,8 @@
+/**
+ * Canonical mock news rows before comments and attachments are merged.
+ *
+ * @type {Array<Object>}
+ */
 export const NEWS_CORE_DATASET = [
   {
     "id": 1,

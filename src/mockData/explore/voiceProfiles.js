@@ -1,3 +1,8 @@
+/**
+ * Community voice profiles used by Explore trend detail.
+ *
+ * @type {Record<string, Object>}
+ */
 export const exploreVoiceProfiles = {
   "marina-sola": {
     "name": "Marina Solà",

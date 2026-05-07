@@ -1,3 +1,8 @@
+/**
+ * Comment blueprints for standard/debate opinion fixtures.
+ *
+ * @type {Array<Object>}
+ */
 export const OPINION_COMMENT_BLUEPRINTS = [
   {
     "id": "comment-1",
@@ -115,6 +120,11 @@ export const OPINION_COMMENT_BLUEPRINTS = [
   }
 ];
 
+/**
+ * Comment blueprints for poll opinion fixtures.
+ *
+ * @type {Array<Object>}
+ */
 export const POLL_COMMENT_BLUEPRINTS = [
   {
     "id": "comment-1",
@@ -145,6 +155,11 @@ export const POLL_COMMENT_BLUEPRINTS = [
   }
 ];
 
+/**
+ * Question/comment blueprints for AMA opinion fixtures.
+ *
+ * @type {Array<Object>}
+ */
 export const AMA_COMMENT_BLUEPRINTS = [
   {
     "id": "question-1",

@@ -1,3 +1,8 @@
+/**
+ * Explore tab descriptors used by the simulated Explore repository.
+ *
+ * @type {Array<Object>}
+ */
 export const exploreTabs = [
   {
     "id": "for-you",

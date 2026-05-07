@@ -1,3 +1,8 @@
+/**
+ * Attachment fixtures keyed by canonical news id.
+ *
+ * @type {Record<string|number, Object>}
+ */
 export const NEWS_ATTACHMENTS_BY_ID = {
   "1": {
     "media": [],

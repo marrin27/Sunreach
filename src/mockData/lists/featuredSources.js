@@ -1,3 +1,8 @@
+/**
+ * Featured source handles and metadata for list-related aside rails.
+ *
+ * @type {Array<Object>}
+ */
 export const LISTS_FEATURED_SOURCES_DATASET = [
   {
     "id": "listas-renovables",
