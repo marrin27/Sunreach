@@ -16,6 +16,16 @@ import { normalizeNotificationsTab } from "../feature-data/notifications.selecto
 
 function logNotificationsControllerDebug() {}
 
+/**
+ * Coordinates Notifications route hydration, tab state, detail routing, and
+ * sidebar/application actions.
+ *
+ * The controller follows the guarded hydration pattern: route state can reset
+ * the active tab only when the route identity changes, while user tab changes
+ * remain local and stable during intermediate renders.
+ *
+ * @returns {Object} Refs, tab state, filtered data, navigation handlers, and detail actions.
+ */
 export default function useNotificationsController() {
   const navigate = useClientNavigate();
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
@@ -36,12 +46,13 @@ export default function useNotificationsController() {
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
 
-
   useEffect(() => {
     if (hydratedRouteRef.current === routeIdentity) {
       return;
     }
 
+    // Route state may change during navigation merges. Only rehydrate the local
+    // tab when the logical route identity changes, keeping user tab clicks stable.
     setActiveTab((previousTab) =>
       previousTab === resolvedInitialActiveTab ? previousTab : resolvedInitialActiveTab
     );
@@ -55,6 +66,8 @@ export default function useNotificationsController() {
       return null;
     }
 
+    // Normalize route-provided selection values before passing them into feed
+    // detail contracts; route params can arrive as non-string primitives.
     return {
       type: String(routeFeedSelection.type),
       id: String(routeFeedSelection.id),
@@ -112,6 +125,8 @@ export default function useNotificationsController() {
       return;
     }
 
+    // Keep route memory current while the user stays on the page. The signature
+    // avoids recursive remember calls when the parent reuses the same snapshot.
     const snapshot = {
       activeTab,
       selectedNewsId: selectedFeedSelection?.type === "news" ? selectedFeedSelection.id : null,
@@ -133,6 +148,8 @@ export default function useNotificationsController() {
     didRememberRef,
     persist: () => {
       if (typeof resolvedRememberState === "function") {
+        // Persist the latest scroll/detail snapshot for back navigation even
+        // when the page unmounts without an explicit navigation handler firing.
         resolvedRememberState(rememberSnapshot());
       }
     },

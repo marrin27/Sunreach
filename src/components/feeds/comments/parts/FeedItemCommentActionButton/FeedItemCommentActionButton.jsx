@@ -1,6 +1,22 @@
 import styles from "./FeedItemCommentActionButton.module.css";
 import { formatNumber } from "../../../../../utils/numbers";
 
+/**
+ * Icon/count button used by comment toolbars.
+ *
+ * @param {Object} props - Button props.
+ * @param {boolean} [props.isActive=false] - Whether the action is active.
+ * @param {Function} [props.onClick] - Click handler.
+ * @param {Function} [props.onKeyDown] - Keydown handler.
+ * @param {string} props.icon - FontAwesome class for the inactive icon.
+ * @param {string} props.activeIcon - FontAwesome class for the active icon.
+ * @param {string} props.label - Accessible action label.
+ * @param {string} [props.title] - Optional browser tooltip title.
+ * @param {number} [props.count] - Optional count to display.
+ * @param {boolean} [props.showCount=true] - Whether to render the count.
+ * @param {string} [props.className=""] - Optional extra class name.
+ * @returns {import("react").ReactElement} Accessible comment action button.
+ */
 export function FeedItemCommentActionButton({
   isActive = false,
   onClick,

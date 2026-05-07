@@ -13,6 +13,15 @@ import {
 } from "@/application/navigation/viewPaths";
 import { parseRouteTextToken } from "@/application/navigation/textTokens";
 
+/**
+ * Decodes the `q` query parameter used by search routes.
+ *
+ * Search values are route-text tokens rather than raw display text, so this
+ * helper centralizes the decoding contract before the value reaches UI state.
+ *
+ * @param {string} [searchParams=""] - Query string with or without a leading `?`.
+ * @returns {string} Decoded search query or an empty string.
+ */
 function normalizeSearchRouteValue(searchParams = "") {
   const params = new URLSearchParams(searchParams);
   const queryParamValue = params.get("q");
@@ -23,6 +32,12 @@ function normalizeSearchRouteValue(searchParams = "") {
   return "";
 }
 
+/**
+ * Resolves the active search tab from the route query.
+ *
+ * @param {string} [searchParams=""] - Query string with the optional `tab` value.
+ * @returns {"top"|"recent"|"people"} Canonical search tab id.
+ */
 function normalizeSearchTab(searchParams = "") {
   const params = new URLSearchParams(searchParams);
   const tab = String(params.get("tab") ?? "").trim().toLowerCase();
@@ -34,6 +49,16 @@ function normalizeSearchTab(searchParams = "") {
   return "top";
 }
 
+/**
+ * Hydrates a search route into the shared Explore search context.
+ *
+ * @param {Object} [props={}] - Route props.
+ * @param {"explore"|"forums"} [props.scope="explore"] - Search surface that owns the results.
+ * @param {string} [props.pathname] - Current route pathname.
+ * @param {string} [props.search=""] - Current query string.
+ * @param {Function} [props.onNavigatePath] - Navigation callback used by route consumers.
+ * @returns {import("react").ReactElement} Search route view.
+ */
 export function SearchPageRouteView({
   scope = "explore",
   pathname = buildSearchResultsPath(),
@@ -117,6 +142,12 @@ export function SearchPageRouteView({
   );
 }
 
+/**
+ * Renders search results without depending on the Next route host.
+ *
+ * @param {Object} [props={}] - Standalone route props.
+ * @returns {import("react").ReactElement} Search route view.
+ */
 export function SearchPageRouteStandalone({
   scope = "explore",
   pathname = buildSearchResultsPath(),
@@ -133,6 +164,13 @@ export function SearchPageRouteStandalone({
   );
 }
 
+/**
+ * Default search route entry used by Next pages.
+ *
+ * @param {Object} props - Route props.
+ * @param {"explore"|"forums"} [props.scope="explore"] - Search surface to render.
+ * @returns {import("react").ReactElement} Search route.
+ */
 export default function SearchPageRoute({ scope = "explore" }) {
   return <SearchPageRouteStandalone scope={scope} />;
 }

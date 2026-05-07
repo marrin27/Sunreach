@@ -9,6 +9,16 @@ import { appendReturnToQuery } from "@/application/navigation/query";
 import { EXPLORE_PATH } from "@/application/navigation/paths";
 import { buildTrendPath } from "@/application/navigation/viewPaths";
 
+/**
+ * Hydrates Explore memory and tab state into its scoped route.
+ *
+ * @param {Object} props - Route props.
+ * @param {string} props.pathname - Current route pathname.
+ * @param {Object|null} [props.routeState] - Optional memory restore payload.
+ * @param {string} [props.tab] - Explore tab route id.
+ * @param {Function} props.onNavigate - Navigation callback for opening trends.
+ * @returns {import("react").ReactElement} Scoped Explore route.
+ */
 export function ExplorePageRouteView({
   pathname,
   routeState,
@@ -49,6 +59,12 @@ export function ExplorePageRouteView({
   );
 }
 
+/**
+ * Renders Explore outside the Next route host.
+ *
+ * @param {Object} [props={}] - Standalone route props.
+ * @returns {import("react").ReactElement} Explore route view.
+ */
 export function ExplorePageRouteStandalone({ pathname = EXPLORE_PATH, routeState = null, tab, onNavigate } = {}) {
   const navigateFallback = (targetPath) => {
     if (typeof window !== "undefined") {
@@ -66,6 +82,11 @@ export function ExplorePageRouteStandalone({ pathname = EXPLORE_PATH, routeState
   );
 }
 
+/**
+ * Default Explore route entry.
+ *
+ * @returns {import("react").ReactElement} Explore route.
+ */
 export default function ExplorePageRoute() {
   return <ExplorePageRouteStandalone />;
 }

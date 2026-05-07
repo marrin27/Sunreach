@@ -16,6 +16,17 @@ import { HISTORY_TABS } from "./feature-data/history.tabs";
 import HistoryTabs from "./parts/HistoryTabs/HistoryTabs";
 import HistoryPeoplePanel from "./parts/HistoryPeoplePanel/HistoryPeoplePanel";
 
+/**
+ * History interface.
+ *
+ * Renders recent news/profile activity in the shared three-column shell and can
+ * swap the main list for an embedded `NewsDetailPanel` when route state or feed
+ * actions select a news item.
+ *
+ * @param {Object} [props={}] - Page props.
+ * @param {Function} [props.onNavigatePath] - Route navigation callback.
+ * @returns {import("react").ReactElement} History screen.
+ */
 export default function HistoryPage({ onNavigatePath } = {}) {
   const { t } = useI18n();
   const {
@@ -65,6 +76,8 @@ export default function HistoryPage({ onNavigatePath } = {}) {
             <section className={styles.historyMain} aria-label={t("history.mainSectionLabel", {}, "Actividad reciente")}>
               <div className={styles.historyScrollArea} ref={scrollContainerRef}>
                 {selectedNews ? (
+                  // Keep detail inside the History main scroll area so close/back
+                  // can restore the list without rebuilding the app shell.
                   <NewsDetailPanel
                     className={styles.historyDetailPanel}
                     news={selectedNews}
@@ -86,6 +99,8 @@ export default function HistoryPage({ onNavigatePath } = {}) {
 
                     <div className={styles.historyBody}>
                       {activeTab === "news" ? (
+                        // Feed behavior is adapter-driven: the list stays generic
+                        // while History owns route snapshots and fallback detail.
                         <section
                           id="history-panel-news"
                           aria-label={t("history.newsHistoryLabel", {}, "Historial de publicaciones")}

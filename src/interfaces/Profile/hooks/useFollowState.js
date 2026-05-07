@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * Hook para gestionar el estado de seguir/notificaciones de un
- * único perfil. Usado exclusivamente por Profile.
+ * Manages follow and notification state for a single Profile page.
  *
- * Scope: Exclusivo de Profile. Reubicado desde shared/ por ser monocliente.
+ * Notifications remember their last enabled value while the user is following.
+ * Unfollowing disables notifications but stores the preference so following the
+ * same profile again can restore it.
+ *
+ * @param {boolean} [profileInitialFollowing=false] - Initial follow state.
+ * @param {boolean} [profileNotificationsEnabled=false] - Initial notifications state.
+ * @returns {Object} Follow state, notification state, confirmation state, and handlers.
  */
 export function useFollowState(profileInitialFollowing = false, profileNotificationsEnabled = false) {
   const [isFollowing, setIsFollowing] = useState(profileInitialFollowing);
@@ -14,11 +19,15 @@ export function useFollowState(profileInitialFollowing = false, profileNotificat
 
   const handleToggleFollow = useCallback(() => {
     if (isFollowing) {
+      // Existing follows require confirmation because the action also disables
+      // profile notifications and changes Home/Following surfaces.
       setIsUnfollowConfirmOpen(true);
       return;
     }
 
     setIsFollowing(true);
+    // Restore the last known notification preference instead of always enabling
+    // notifications for a profile the user previously unfollowed.
     setNotificationsEnabled(notificationsPreferenceRef.current ?? true);
   }, [isFollowing]);
 
@@ -27,6 +36,8 @@ export function useFollowState(profileInitialFollowing = false, profileNotificat
   }, []);
 
   const handleConfirmUnfollow = useCallback(() => {
+    // Store the current notification preference before disabling it, allowing a
+    // future follow action to recover the user's previous choice.
     notificationsPreferenceRef.current = notificationsEnabled;
     setIsFollowing(false);
     setNotificationsEnabled(false);

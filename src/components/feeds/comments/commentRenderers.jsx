@@ -2,6 +2,12 @@ import { getLinkPreviewData } from "../linkPreviews";
 import { formatMention, resolveProfileForEntry, combineClassNames } from "./hooks/threadUtils";
 import styles from "./FeedItemComments.module.css";
 
+/**
+ * Renders comment media using the compact grid rules shared by feed comments.
+ *
+ * @param {Array<Object>} [mediaItems=[]] - Normalized image/video attachments.
+ * @returns {import("react").ReactNode} Media grid or null when there is no media.
+ */
 export function renderCommentMedia(mediaItems = []) {
   if (!mediaItems.length) return null;
   if (mediaItems.length === 1) {
@@ -39,6 +45,13 @@ export function renderCommentMedia(mediaItems = []) {
   );
 }
 
+/**
+ * Renders a link preview when the comment has no media attachments.
+ *
+ * @param {Object} comment - Comment entity with optional link attachments.
+ * @param {Array<Object>} [mediaItems=[]] - Already resolved media attachments.
+ * @returns {import("react").ReactNode} Link preview or null.
+ */
 export function renderCommentLink(comment, mediaItems = []) {
   if (!comment || mediaItems.length) return null;
   const links = Array.isArray(comment.attachments?.links) ? comment.attachments.links : [];
@@ -61,6 +74,14 @@ export function renderCommentLink(comment, mediaItems = []) {
   );
 }
 
+/**
+ * Renders the author, handle, verification, and timestamp row for a comment.
+ *
+ * @param {Object} comment - Comment entity to describe.
+ * @param {Function} resolvedOpenProfile - Profile navigation callback.
+ * @param {Function} t - Translation function used for accessible labels.
+ * @returns {import("react").ReactElement} Comment metadata row.
+ */
 export function renderCommentMeta(comment, resolvedOpenProfile, t) {
   const commentProfile = resolveProfileForEntry(comment);
   const resolvedHandle = commentProfile?.handle || comment.handle || formatMention(comment.handle, comment.displayName);

@@ -12,6 +12,21 @@ import { getListDisplayName } from "../../../../../features/lists/model/listForm
 import { createProfileFeedBehaviorContract } from "../../../adapters/ProfileFeedAdapter";
 import { buildProfileTabPath } from "@/application/navigation/viewPaths";
 
+/**
+ * Controls Profile timeline tabs, embedded detail fallback, and list actions.
+ *
+ * Profile timelines can open routed feed detail when the app shell supports it,
+ * or fall back to local embedded detail state. The hook also derives profile
+ * opinions and lists using the canonical repositories.
+ *
+ * @param {Object} options - Timeline controller inputs.
+ * @param {Object} options.profile - Current profile entity.
+ * @param {string} options.activeTab - Current profile tab.
+ * @param {Function} options.onTabChange - Parent tab change callback.
+ * @param {Function} options.onRememberState - Parent state persistence callback.
+ * @param {Function} options.onDetailVisibilityChange - Reports embedded detail visibility.
+ * @returns {Object} Timeline data, feed contracts, selected detail state, and handlers.
+ */
 export default function useProfileTimelineController({
   profile,
   activeTab,
@@ -52,9 +67,11 @@ export default function useProfileTimelineController({
 
   const profileLists = useMemo(() => {
     if (isOwnProfile) {
+      // Own profile shows the user's private/current lists from context.
       return savedLists.filter((list) => list.createdBy?.isCurrentUser);
     }
 
+    // Other profiles expose only public lists backed by the lists repository.
     return LISTS_OVERVIEW.filter(
       (list) =>
         list.visibility === "public" &&
@@ -85,6 +102,8 @@ export default function useProfileTimelineController({
         return null;
       }
 
+      // Feed detail routes need a scope context so profile-owned entities close
+      // back into `/@handle/...` instead of the generic feed route.
       return {
         handle: String(handleValue).replace(/^@+/, ""),
         scopeType: "handle",
@@ -95,6 +114,8 @@ export default function useProfileTimelineController({
 
   useEffect(() => {
     if (activeTab !== "news" && selectedNewsId != null) {
+      // Detail state belongs to the tab that opened it; switching tabs clears it
+      // so stale embedded detail cannot render under another category.
       closeDetail();
     }
   }, [activeTab, closeDetail, selectedNewsId]);
@@ -122,6 +143,8 @@ export default function useProfileTimelineController({
         openFeedDetail,
         resolveRouteContext: buildProfileRouteContext,
         originPath: buildProfileTabPath(profile?.handle, activeTab),
+        // Fallback is only used when routed feed detail is unavailable, keeping
+        // the same comment/conversation options in local state.
         onFallbackDetail: (news, options = {}) => openDetail(news.id, options),
         afterOpen: (news) => onRememberState?.({ selectedNewsId: news.id, selectedOpinionId: null }),
       }),
@@ -158,6 +181,8 @@ export default function useProfileTimelineController({
         return;
       }
 
+      // Tab changes clear both detail channels before notifying the parent route
+      // state; a selected item must be re-established by an explicit click.
       closeDetail();
       setSelectedNewsId(null);
       closeOpinionDetail();

@@ -2,6 +2,19 @@ import entityEditorPatterns from "../../../../../../styles/EntityEditorPatterns.
 import partStyles from "../../ProfileEditorModal.module.css";
 import { buildCropImageStyle } from "../../hooks/useProfileEditorForm";
 
+/**
+ * Renders avatar and cover image controls for the profile editor.
+ *
+ * File input refs and change handlers are supplied by the editor form hook so
+ * this part can stay presentational while still opening native file pickers.
+ *
+ * @param {Object} props - Media section props.
+ * @param {Object} props.editableProfile - Editable profile draft.
+ * @param {Object} props.media - Media refs, previews, and handlers.
+ * @param {Object} props.profile - Canonical profile entity.
+ * @param {Function} props.t - Translation function.
+ * @returns {import("react").ReactElement} Profile media editor section.
+ */
 export default function ProfileEditorMediaSection({
   editableProfile,
   media,

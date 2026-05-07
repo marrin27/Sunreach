@@ -3,6 +3,32 @@ import { useI18n } from "../../../../../contexts/I18nContext";
 import { combineClassNames, resolveProfileForEntry } from "../../hooks/threadUtils";
 import threadStyles from "./FeedItemCommentThread.module.css";
 
+/**
+ * Renders the reply thread for the currently selected comment.
+ *
+ * The parent supplies render delegates for avatar, metadata, media, links, and
+ * actions so this part keeps thread layout local without importing feed-level
+ * rendering details from sibling modules.
+ *
+ * @param {Object} props - Thread props.
+ * @param {Object} props.comment - Parent comment for the reply thread.
+ * @param {Array<Object>} props.replies - Replies to render.
+ * @param {boolean} props.isActive - Whether this thread is the active inline thread.
+ * @param {Object|null} props.activeReplyTarget - Current reply composer target.
+ * @param {import("react").RefObject<HTMLElement>} props.activeThreadContainerRef - Ref used by thread notice calculations.
+ * @param {import("react").RefObject<HTMLElement>} props.threadSentinelRef - Ref for the scroll sentinel element.
+ * @param {Function} [props.onOpenProfile] - Profile navigation callback.
+ * @param {Function} props.renderAvatar - Avatar render delegate.
+ * @param {Function} props.renderMeta - Metadata render delegate.
+ * @param {Function} props.renderMedia - Media render delegate.
+ * @param {Function} props.renderLink - Link-preview render delegate.
+ * @param {Function} props.renderReplyActions - Reply toolbar render delegate.
+ * @param {Object} props.replyDrafts - Reply draft values keyed by target key.
+ * @param {Function} props.onReplyDraftChange - Draft update handler.
+ * @param {Function} props.onReplyDraftSubmit - Draft submit handler.
+ * @param {Function} props.mapCommentMediaItems - Media normalization helper.
+ * @returns {import("react").ReactElement} Active reply-thread block.
+ */
 export default function FeedItemCommentThread({
   comment,
   replies,

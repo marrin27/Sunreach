@@ -1,6 +1,17 @@
 import { useI18n } from "../../../../contexts/I18nContext";
 import styles from "./HistoryPeoplePanel.module.css";
 
+/**
+ * Renders recently visited or followed profiles in History.
+ *
+ * Profile cards pass the full repository-backed profile projection to the
+ * controller, which resolves the canonical profile before navigating away.
+ *
+ * @param {Object} props - Panel props.
+ * @param {Array<Object>} props.people - Profile entries visible in History.
+ * @param {Function} props.onOpenProfile - Profile navigation callback.
+ * @returns {import("react").ReactElement} People history panel.
+ */
 export default function HistoryPeoplePanel({ people, onOpenProfile }) {
   const { t } = useI18n();
   if (!people.length) {

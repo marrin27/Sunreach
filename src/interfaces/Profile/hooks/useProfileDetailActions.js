@@ -3,6 +3,18 @@ import { useCallback, useMemo, useState } from "react";
 import { useFollowState } from "./useFollowState";
 import useModalState from "../../../hooks/useModalState";
 
+/**
+ * Owns modal and action state for profile header/detail controls.
+ *
+ * Includes profile media viewing, follow/unfollow state, notification toggles,
+ * reputation dialog state, edit modal state, and crop-derived image styles.
+ *
+ * @param {Object} options - Detail action inputs.
+ * @param {Object|null} options.profile - Current profile entity.
+ * @param {boolean} options.profileInitialFollowing - Initial follow state.
+ * @param {boolean} options.profileNotificationsEnabled - Initial notifications state.
+ * @returns {Object} Modal state, follow state, media viewer projection, and handlers.
+ */
 export default function useProfileDetailActions({
   profile,
   profileInitialFollowing,
@@ -44,6 +56,8 @@ export default function useProfileDetailActions({
         return;
       }
 
+      // FeedMediaViewer expects feed-shaped media, so the raw profile media is
+      // first stored as a lightweight modal preset and projected below.
       openProfileMediaViewerModal({
         type,
         mediaUrl,
@@ -62,6 +76,8 @@ export default function useProfileDetailActions({
 
   const handleSaveProfileChanges = useCallback(
     (updatedProfile) => {
+      // The profile repository is in-memory mock data; mutating the current
+      // object keeps existing references in timeline/header consumers coherent.
       Object.assign(profile, updatedProfile);
     },
     [profile]
@@ -74,6 +90,8 @@ export default function useProfileDetailActions({
 
     const centerX = (crop.rect.x + crop.rect.width / 2) * 100;
     const centerY = (crop.rect.y + crop.rect.height / 2) * 100;
+    // Crops are stored as normalized geometry. CSS transform origin recreates
+    // the selected focal point without changing the source image asset.
     const style = { transformOrigin: `${centerX}% ${centerY}%` };
 
     if (crop.zoom && crop.zoom !== 1) {
@@ -89,6 +107,8 @@ export default function useProfileDetailActions({
       return null;
     }
 
+    // Adapt profile media into the feed viewer contract instead of introducing
+    // a second media-viewer shape for avatars and covers.
     return {
       id: profile.id ?? "profile-media",
       displayName: profile.displayName ?? "",

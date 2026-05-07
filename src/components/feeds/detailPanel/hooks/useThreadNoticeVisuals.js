@@ -1,5 +1,20 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 
+/**
+ * Coordinates the docked thread notice CSS variables without storing animation
+ * progress in React state.
+ *
+ * The detail panel can report scroll-derived notice progress many times per
+ * frame. This hook batches DOM writes through `requestAnimationFrame`, exposes a
+ * ref for the notice bar, and only updates React state when the docked boolean
+ * actually changes.
+ *
+ * @param {Object} options - Thread notice visual options.
+ * @param {Object|null} options.threadNotice - Active thread notice data.
+ * @param {boolean} options.isThreadNoticeDocked - Whether the notice is currently docked.
+ * @param {Function} options.onDockedChange - State setter for docked status.
+ * @returns {{threadNoticeBarRef: import("react").RefObject, handleThreadNoticeVisuals: Function, resetThreadNoticeVisuals: Function}} Visual refs and handlers.
+ */
 export function useThreadNoticeVisuals({ threadNotice, isThreadNoticeDocked, onDockedChange }) {
   const threadNoticeBarRef = useRef(null);
   const threadNoticeVisualsRef = useRef({ progress: 0, dockY: 0, interactive: false });

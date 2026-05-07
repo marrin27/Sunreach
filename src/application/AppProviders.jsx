@@ -1,5 +1,5 @@
 /**
- * @file App module: AppProviders.
+ * @file Defines the global provider stack mounted around every application route.
  */
 import { FeedbackProvider } from "@/contexts/FeedbackContext";
 import { UserListsProvider } from "@/features/lists/contexts/UserListsContext";
@@ -10,36 +10,34 @@ import { UiStoreProvider } from "@/application/state/uiStore";
 import { PageMemoryProvider } from "@/application/state/pageMemoryStore";
 import FeedbackToastRenderer from "@/components/feedback/FeedbackToastRenderer";
 
-// Provider levels
-// - Global app providers: mounted here and maintain cross-screen state.
-// - Screen providers: mounted in each internal interface (home, explore, etc.)
-// - Feature providers: mounted in components that require specific fluidity.
 /**
- * AppProviders component.
+ * Mounts the providers whose state must survive route changes.
  *
- * Wraps the application with global providers for localization, app state,
- * list state, feedback, media playback, and page memory.
+ * This stack is intentionally limited to cross-screen concerns: localization,
+ * authentication/UI state, user lists, feedback toasts, media playback, and page
+ * memory. View-specific providers should stay inside their route or interface
+ * so their state resets with the logical screen.
  *
  * @param {Object} props - Component props.
  * @param {import("react").ReactNode} props.children - Child components.
- * @returns {import("react").ReactElement} The provider tree.
+ * @returns {import("react").ReactElement} Global provider tree.
  */
 export default function AppProviders({ children }) {
   return (
     <I18nProvider>
       <AppStateProvider>
-      <UiStoreProvider>
-        <UserListsProvider>
-          <FeedbackProvider>
-            <MediaPlaybackProvider>
-              <PageMemoryProvider>
-                {children}
-                <FeedbackToastRenderer />
-              </PageMemoryProvider>
-            </MediaPlaybackProvider>
-          </FeedbackProvider>
-        </UserListsProvider>
-      </UiStoreProvider>
+        <UiStoreProvider>
+          <UserListsProvider>
+            <FeedbackProvider>
+              <MediaPlaybackProvider>
+                <PageMemoryProvider>
+                  {children}
+                  <FeedbackToastRenderer />
+                </PageMemoryProvider>
+              </MediaPlaybackProvider>
+            </FeedbackProvider>
+          </UserListsProvider>
+        </UiStoreProvider>
       </AppStateProvider>
     </I18nProvider>
   );

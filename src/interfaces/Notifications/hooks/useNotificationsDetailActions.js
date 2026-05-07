@@ -4,6 +4,22 @@ import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
 
 function logNotificationsDebug() {}
 
+/**
+ * Owns notification-to-feed-detail actions.
+ *
+ * Notification cards may point at real news/comment/media entities from the
+ * simulated backend. This hook validates the target before opening detail, saves
+ * the host snapshot for return navigation, and clears transient selection when
+ * tabs or detail state close.
+ *
+ * @param {Object} options - Detail action dependencies.
+ * @param {Object|null} options.detailOrigin - Route origin payload for closing detail.
+ * @param {Map<string, Object>} options.newsById - News lookup used to validate targets.
+ * @param {Function} [options.rememberSnapshot] - Persists the current list state.
+ * @param {{type: string, id: string}|null} [options.selectedFeedSelection] - Active route selection.
+ * @param {Function} options.setActiveTab - Active tab setter.
+ * @returns {Object} Selected news/comment state and notification detail handlers.
+ */
 export default function useNotificationsDetailActions({
   detailOrigin,
   newsById,
@@ -15,6 +31,8 @@ export default function useNotificationsDetailActions({
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [selectedNewsIdFallback, setSelectedNewsIdFallback] = useState(null);
   const selectedEntityType = selectedFeedSelection?.type ?? null;
+  // Route-backed selections are authoritative, but local fallback keeps the
+  // embedded detail working in shells that have not moved selection into route state.
   const selectedNewsId =
     selectedEntityType === "news"
       ? selectedFeedSelection?.id ?? null
@@ -33,12 +51,16 @@ export default function useNotificationsDetailActions({
       logNotificationsDebug("open-notification:input", { notification });
 
       if (!notification || notification.type === "forums" || notification.type === "foros") {
+        // Forum notifications are navigation events, not feed-detail events, so
+        // they must not try to resolve against the news map.
         logNotificationsDebug("open-notification:skip", { reason: "invalid-or-foros", notification });
         return;
       }
 
       const newsId = notification.targetNewsId ? String(notification.targetNewsId) : null;
       if (!newsId || !newsById.has(newsId)) {
+        // Notifications are only allowed to point at backend-backed mock content.
+        // Missing targets are ignored instead of manufacturing a detail entity.
         logNotificationsDebug("open-notification:skip", {
           reason: "missing-news",
           newsId,
@@ -48,6 +70,8 @@ export default function useNotificationsDetailActions({
       }
 
       const news = newsById.get(newsId);
+      // Save the list snapshot before opening feed detail so closing can restore
+      // tab, scroll, and selection state without depending on browser history.
       rememberSnapshot?.();
       logNotificationsDebug("open-notification:navigate", {
         newsId,
@@ -94,12 +118,16 @@ export default function useNotificationsDetailActions({
         return;
       }
 
+      // Tab changes reset transient detail state; the next detail selection must
+      // come from a notification click or route selection, not stale local state.
       setSelectedCommentId(null);
       setSelectedNewsIdFallback(null);
       setActiveTab(tabId);
 
       const node = scrollContainerRef.current;
       if (node) {
+        // Avoid animated scroll here. The tab switch is a content replacement,
+        // and smooth scrolling can fight scroll restoration in the route shell.
         const previousBehavior = node.style.scrollBehavior;
         node.style.scrollBehavior = "auto";
         node.scrollTop = 0;

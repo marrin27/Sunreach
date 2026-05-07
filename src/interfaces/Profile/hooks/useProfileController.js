@@ -11,6 +11,21 @@ import useProfileDetailActions from "./useProfileDetailActions";
 import useProfileNavigation from "./useProfileViewNavigation";
 import { buildProfileTabPath } from "@/application/navigation/viewPaths";
 
+/**
+ * Coordinates Profile page state, route-backed tabs, scroll memory, and actions.
+ *
+ * The controller keeps tab state local after initial hydration, while profile
+ * identity changes are allowed to reset it. This prevents profile tab flicker
+ * when route memory updates during navigation.
+ *
+ * @param {Object} options - Controller options.
+ * @param {string} options.profileHandle - Profile handle from the route.
+ * @param {Object} [options.fallbackProfile] - Fallback profile projection.
+ * @param {number} [options.initialScrollTop=0] - Initial scroll position.
+ * @param {string} [options.initialActiveTab="news"] - Initial profile tab.
+ * @param {Function} [options.onRememberState] - Route memory persistence callback.
+ * @returns {Object} Profile refs, derived data, detail actions, navigation, and handlers.
+ */
 export default function useProfileController({
   profileHandle,
   fallbackProfile,
@@ -45,6 +60,8 @@ export default function useProfileController({
   const prevHandleRef = useRef(routeIdentity);
   useEffect(() => {
     if (prevHandleRef.current !== routeIdentity) {
+      // Rehydrate tab state only when the viewed profile changes. Prop changes
+      // from route memory alone should not override a user's tab click.
       setActiveTab(initialActiveTab ?? "news");
       prevHandleRef.current = routeIdentity;
     }
@@ -77,6 +94,8 @@ export default function useProfileController({
   const { onCloseProfile, handleAddNews } = navigation;
 
   const handleBackClick = useCallback(() => {
+    // Persist before delegating to the shell so return navigation can restore
+    // the tab and scroll position without relying on browser history state.
     rememberProfileState();
     didRememberRef.current = true;
     onCloseProfile?.();
@@ -95,6 +114,8 @@ export default function useProfileController({
 
   const handleTimelineTabChange = useCallback(
     (tabId) => {
+      // Store the intended tab before route navigation; the route host may
+      // remount the page before React commits the local tab update.
       rememberProfileState({ activeTab: tabId });
       setActiveTab(tabId);
       navigate(buildProfileTabPath(profileHandle, tabId));

@@ -7,6 +7,35 @@ import { buildProfileHeaderData } from "./profileHeaderModel";
 import styles from "./ProfileHeader.module.css";
 import { useI18n } from "../../../../contexts/I18nContext";
 
+/**
+ * Renders the profile cover, identity summary, stats, actions, and reputation.
+ *
+ * The component is intentionally presentational: derived labels and normalized
+ * reputation values are supplied by the controller/model layer.
+ *
+ * @param {Object} props - Header props.
+ * @param {Object} props.profile - Current profile entity.
+ * @param {boolean} props.showProfileBackButton - Whether to show the back button.
+ * @param {boolean} props.isOwnProfile - Whether the profile belongs to the current user.
+ * @param {boolean} props.isFollowing - Current follow state.
+ * @param {boolean} props.notificationsEnabled - Current notification state.
+ * @param {Array<Object>} props.profileMenuItems - Secondary menu items.
+ * @param {boolean} props.hasProfileTags - Whether highlight tags exist.
+ * @param {Array<string>} props.profileTags - Highlight tags.
+ * @param {number} props.reputationValue - Reputation value on the 0..120 scale.
+ * @param {string} props.reputationPercent - CSS progress value.
+ * @param {number} props.reputationFrac - Normalized reputation fraction.
+ * @param {Function} props.onBack - Back button callback.
+ * @param {Function} props.onHeaderSearch - Header search callback.
+ * @param {Function} props.onOpenCover - Cover media viewer callback.
+ * @param {Function} props.onOpenAvatar - Avatar media viewer callback.
+ * @param {Function} props.onOpenEditModal - Edit modal callback.
+ * @param {Function} props.onToggleNotifications - Notification toggle callback.
+ * @param {Function} props.onToggleFollow - Follow toggle callback.
+ * @param {Function} props.onOpenReputationDialog - Reputation dialog callback.
+ * @param {Function} props.buildCropImageStyle - Crop-to-CSS helper.
+ * @returns {import("react").ReactElement} Profile header.
+ */
 export default function ProfileHeader({
   profile,
   showProfileBackButton,
@@ -106,6 +135,7 @@ export default function ProfileHeader({
           </div>
           <div className={styles.summaryActions}>
             {isOwnProfile ? (
+              // Current-user profiles expose editing instead of follow controls.
               <button
                 type="button"
                 className={styles.editProfileButton}
@@ -210,6 +240,8 @@ export default function ProfileHeader({
                   }}
                 >
                   <input
+                    // A read-only range gives assistive tech a familiar numeric
+                    // control while CSS renders the custom reputation meter.
                     type="range"
                     min="0"
                     max="120"

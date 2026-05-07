@@ -17,19 +17,21 @@ import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import { useI18n } from "../../contexts/I18nContext";
 
 /**
- * ProfilePage component.
+ * Profile interface.
  *
- * Renders a user profile with header, timeline tabs, and aside information.
- * Supports editing profile, viewing timeline details, and navigation.
+ * Composes the profile header, timeline, aside rail, editor, media viewer, and
+ * confirmation dialogs inside the shared three-column shell. Stateful behavior
+ * is delegated to `useProfileController` so this file stays focused on layout
+ * and provider wiring.
  *
  * @param {Object} props - Component props.
- * @param {boolean} [props.showProfileBackButton=false] - Whether to show back button.
+ * @param {boolean} [props.showProfileBackButton=false] - Whether to show the profile back button.
  * @param {string} props.profileHandle - Profile handle to display.
- * @param {Object} [props.fallbackProfile] - Fallback profile data.
+ * @param {Object} [props.fallbackProfile] - Fallback profile data from route state.
  * @param {number} [props.initialScrollTop=0] - Initial scroll position.
  * @param {string} [props.initialActiveTab="news"] - Initial active tab.
- * @param {Function} [props.onRememberState] - Callback to remember state.
- * @returns {import("react").ReactElement} The ProfilePage component.
+ * @param {Function} [props.onRememberState] - Callback to remember profile state.
+ * @returns {import("react").ReactElement} Profile screen.
  */
 export default function ProfilePage({
   showProfileBackButton = false,
@@ -41,6 +43,8 @@ export default function ProfilePage({
 }) {
   const { t } = useI18n();
   const viewStateScope = useViewStateScope();
+  // Route scopes can override props after profile navigation restores state;
+  // resolve that once before creating the controller.
   const scopedInitials = resolveViewStateScopeInitials(viewStateScope, {
     initialScrollTop,
     initialActiveTab,
@@ -62,6 +66,8 @@ export default function ProfilePage({
   const profile = derivedData.profile;
 
   if (!profile) {
+    // Missing profiles still render the app shell so sidebar navigation remains
+    // usable and the route does not collapse into a blank page.
     const emptyMain = (
       <section className={styles.layoutProfileFeed} aria-label={t("messages.unavailableProfile", {}, "Perfil no disponible")}>
         <div className={shared.scrollArea}>
@@ -95,6 +101,8 @@ export default function ProfilePage({
     <section className={styles.layoutProfileFeed} aria-label={`${t("nav.items.profile", {}, "Perfil")} ${t("common.of", { name: profile.displayName }, `de ${profile.displayName}`)}`}>
       <div className={shared.scrollArea}>
         {!isTimelineDetailOpen ? (
+          // Hide the header while an embedded timeline detail is open to match
+          // the full-column detail pattern used by other interfaces.
           <ProfileHeader
             profile={profile}
             showProfileBackButton={showProfileBackButton}
@@ -137,6 +145,8 @@ export default function ProfilePage({
       onSearchSubmit={navigation.handleAsideSearchSubmit}
       onNavigate={navigation.handleNavigate}
       onOpenProfile={(recommended) => {
+        // Aside recommendations are profile projections; resolve the canonical
+        // profile before delegating to the shared profile navigation contract.
         const resolvedProfile = getProfileByHandle(recommended?.handle, recommended);
         navigation.handleProfileOpen(resolvedProfile ?? recommended);
       }}

@@ -2,6 +2,22 @@ import { useCallback, useMemo, useState } from "react";
 
 import { buildTargetKey, EMPTY_REPLIES, resolveRelativeTimestamp } from "./threadUtils";
 
+/**
+ * Manages comment-thread selection and inline reply composer state for feed cards.
+ *
+ * The hook normalizes timestamp fields into the legacy display shape expected by
+ * comment renderers while keeping reply drafts keyed by their comment/reply
+ * target. It does not mutate the source comment list.
+ *
+ * @param {Object} options - Comment thread inputs and callbacks.
+ * @param {Array<Object>} [options.comments=[]] - Comments attached to the feed item.
+ * @param {Object|null} [options.selectedComment] - Externally selected comment snapshot.
+ * @param {string|null} [options.selectedCommentId] - Selected comment id.
+ * @param {Array<Object>} [options.selectedReplies] - Replies for the selected comment.
+ * @param {Function} [options.onSelectComment] - Called when the active comment changes.
+ * @param {Function} [options.onReplySelect] - Called when a reply target is opened.
+ * @returns {Object} Normalized comments, active thread state, draft state, and handlers.
+ */
 export function useFeedItemComments({
   comments = [],
   selectedComment,

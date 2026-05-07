@@ -5,6 +5,18 @@ import entityEditorPatterns from "../../../../../../styles/EntityEditorPatterns.
 import tagChipStyles from "../../../../../../styles/TagList.module.css";
 import partStyles from "../../ProfileEditorModal.module.css";
 
+/**
+ * Renders editable profile collections: recognitions and coverage tags.
+ *
+ * Collection state is owned by `useProfileEditorForm`; this part only renders
+ * the shared editor controls and forwards user actions.
+ *
+ * @param {Object} props - Collections props.
+ * @param {Object} props.collections - Collection state and handlers.
+ * @param {Object} props.editableProfile - Editable profile draft.
+ * @param {Function} props.t - Translation function.
+ * @returns {import("react").ReactElement} Profile collection editor.
+ */
 export default function ProfileEditorCollections({
   collections,
   editableProfile,
@@ -86,6 +98,8 @@ export default function ProfileEditorCollections({
               return (
                 <li key={`editable-tag-${index}`} className={tagChipStyles.chipListItem}>
                   <TagChip
+                    // Empty drafts still render a chip label so the edit control
+                    // remains visible while the user is creating a new tag.
                     label={label || t("profile.coverageLabel", {}, "Cobertura")}
                     isEditing={isEditingTag}
                     draftValue={collections.tagDraft}
