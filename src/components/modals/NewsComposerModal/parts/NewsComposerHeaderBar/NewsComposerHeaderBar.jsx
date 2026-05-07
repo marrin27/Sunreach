@@ -1,6 +1,6 @@
 import styles from "./NewsComposerHeaderBar.module.css";
 import sharedStyles from "../../styles/NewsComposerShared.module.css";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders composer-level mode and audience controls.

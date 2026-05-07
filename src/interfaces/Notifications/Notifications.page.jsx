@@ -2,7 +2,7 @@ import styles from "./Notifications.module.css";
 import { useMemo } from "react";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { NewsDetailPanel } from "../../components/feeds";
-import { useI18n } from "../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";

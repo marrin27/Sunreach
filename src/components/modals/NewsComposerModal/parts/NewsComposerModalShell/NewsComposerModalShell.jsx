@@ -1,7 +1,7 @@
 import IconButton from "../../../../uiUtils/IconButton";
 import shellStyles from "./NewsComposerModalShell.module.css";
 import sharedStyles from "../../styles/NewsComposerShared.module.css";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Provides the accessible dialog shell for the composer modal.

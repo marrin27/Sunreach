@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import styles from "./ListDetail.module.css";
 import { LIST_LIMITS } from "../../../features/lists/model/listLimits";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { useListDetailContext } from "../contexts/ListDetailContext";
 import { buildListMetaLabel, getListPermissions } from "../model/listPermissionsModel";
 import ListDetailHeader from "./parts/ListDetailHeader/ListDetailHeader";

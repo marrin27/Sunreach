@@ -4,7 +4,7 @@ import styles from "./OpinionDetailPanel.module.css";
 import FeedDetailPanel from "../../detailPanel/FeedDetailPanel";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import { useOpinionProfileAction } from "@/components/feeds/profileActions/OpinionProfileContext";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { buildInitials } from "./opinionDetailFormatters";
 import buildOpinionDetailConfig from "./opinionDetailConfig";
 import { useOpinionDetailState } from "../hooks/useOpinionDetailState";

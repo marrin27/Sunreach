@@ -4,7 +4,7 @@
 import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
 import { UserListsProvider } from "@/features/lists/contexts/UserListsContext";
 import { MediaPlaybackProvider } from "@/components/feeds/media/context/MediaPlaybackContext";
-import { I18nProvider } from "@/contexts/I18nContext";
+import { I18nProvider } from "@/i18n/I18nContext";
 import { UiStoreProvider } from "@/application/state/uiStore";
 import { PageMemoryProvider } from "@/application/state/pageMemoryStore";
 import FeedbackToastRenderer from "@/components/feedback/FeedbackToastRenderer";

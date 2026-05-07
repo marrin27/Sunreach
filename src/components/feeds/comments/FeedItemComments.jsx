@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
 import { NewsThreadProvider, useNewsThread } from "@/components/feeds/comments/context/NewsThreadContext";
 import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";

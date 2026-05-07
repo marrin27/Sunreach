@@ -12,7 +12,7 @@ import { TabsNav } from "../../../components/menus/TabsNav";
 import IconButton from "../../../components/uiUtils/IconButton";
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/feeds";
 import { useAddNewsToListContext } from "../contexts/AddNewsToListContext";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { getListDisplayName } from "../../../features/lists/model/listFormatting";
 
 /**

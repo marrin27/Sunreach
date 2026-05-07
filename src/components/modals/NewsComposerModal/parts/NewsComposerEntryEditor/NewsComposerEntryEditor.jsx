@@ -1,6 +1,6 @@
 import TagChip from "../../../../uiUtils/TagChip";
 import { NEWS_COMPOSER_LIMITS } from "../../newsComposerConfig";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./NewsComposerEntryEditor.module.css";
 import NewsComposerFooter from "../NewsComposerFooter/NewsComposerFooter";
 import NewsComposerLinkList from "../NewsComposerLinkList/NewsComposerLinkList";

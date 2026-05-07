@@ -1,5 +1,5 @@
 import styles from "./NotificationsTabs.module.css";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Sticky tablist for notification categories.

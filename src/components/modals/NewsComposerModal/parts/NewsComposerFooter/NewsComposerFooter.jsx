@@ -3,7 +3,7 @@ import {
   useNewsComposerRefs,
   useNewsComposerState,
 } from "../../context/NewsComposerContext";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./NewsComposerFooter.module.css";
 import sharedStyles from "../../styles/NewsComposerShared.module.css";
 

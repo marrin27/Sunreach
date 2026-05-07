@@ -2,7 +2,7 @@ import TagChip from "../../../../../components/uiUtils/TagChip";
 import ProfileActionGroup from "../../../../../components/uiUtils/ProfileActionGroup/ProfileActionGroup";
 import { formatCreatedMonthYear } from "../../../../../utils/date";
 import { formatNumber } from "../../../../../utils/numbers";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { getForumRoleLabel } from "../../../model/forumRoleLabels";
 import styles from "./ForumDetailInfoPanel.module.css";
 

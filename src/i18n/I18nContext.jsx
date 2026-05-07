@@ -4,7 +4,7 @@ import {
   I18N_STORAGE_KEY,
   i18nResources,
   SUPPORTED_LOCALES,
-} from "../i18n/resources";
+} from "./resources";
 
 /**
  * I18nContext provides internationalization and localization utilities.

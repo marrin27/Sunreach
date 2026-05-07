@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { createNewsCardConfig } from "./newsFeedAdapter";
 import FeedDetailPanel from "../detailPanel/FeedDetailPanel";
 

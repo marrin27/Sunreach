@@ -2,7 +2,7 @@ import AsideSearch from "../../../../components/aside/AsideSearch";
 import { TrendPanel } from "../../../../components/aside/TrendPanel";
 import FeaturedSourcesPanel from "../../../../components/aside/FeaturedSourcesPanel";
 import styles from "./ListsAside.module.css";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Aside rail for Lists.

@@ -18,7 +18,7 @@ import {
 import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "../../../components/uiUtils/searchSuggestionQuickActions";
 import { buildExploreTabPath, buildSearchResultsPath } from "@/application/navigation/viewPaths";
 import { buildSearchSuggestionEntries } from "../../../components/uiUtils/searchSuggestions";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 

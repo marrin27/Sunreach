@@ -6,7 +6,7 @@ import {
   useNewsProfileAction,
 } from "@/components/feeds/profileActions/NewsProfileContext";
 import { OpinionProfileProvider } from "@/components/feeds/profileActions/OpinionProfileContext";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Wraps an index into the valid media range.

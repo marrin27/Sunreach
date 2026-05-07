@@ -24,7 +24,7 @@ import useViewNavigationActions from "../../hooks/useViewNavigationActions";
 import { useAppShell } from "@/application/appRouter/shell/context/AppShellContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
-import { useI18n } from "../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import useExploreController from "./hooks/useExploreController";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 

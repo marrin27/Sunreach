@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 
-import { I18nProvider } from "../../contexts/I18nContext";
+import { I18nProvider } from "@/i18n/I18nContext";
 import { FeedItemList } from "./index";
 
 const newsCardMock = jest.fn(() => null);

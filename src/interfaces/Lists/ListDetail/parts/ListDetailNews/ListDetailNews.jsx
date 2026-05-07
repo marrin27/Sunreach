@@ -1,5 +1,5 @@
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../../../components/feeds";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ListDetailNews.module.css";
 
 /**

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo } from "react";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { useUserLists } from "../../../../../features/lists/contexts/UserListsContext";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import useDetailSelection from "../../../../../hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "../../../../../features/lists/repositories/listRepository";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";

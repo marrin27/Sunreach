@@ -2,7 +2,7 @@ import AsideSearch from "../../../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../../../components/aside/TrendPanel";
 import styles from "./ProfileAsideRail.module.css";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import {
   buildProfileAsideTrends,
   mapRelatedProfiles,

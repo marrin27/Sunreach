@@ -6,7 +6,7 @@ import ListDetail from "./ListDetail";
 import AddNewsToListView from "./AddNewsToList";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { useI18n } from "../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { ListDetailProvider } from "./contexts/ListDetailContext";
 import { AddNewsToListProvider } from "./contexts/AddNewsToListContext";
 import ListsOverviewToolbar from "./parts/ListsOverviewToolbar/ListsOverviewToolbar";

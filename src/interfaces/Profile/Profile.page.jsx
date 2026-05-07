@@ -14,7 +14,7 @@ import { useProfileController } from "./hooks";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "@/application/state/context/viewStateScope.helpers";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
-import { useI18n } from "../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Profile interface.

@@ -4,7 +4,7 @@ import { useAppShell } from "@/application/appRouter/shell/context/AppShellConte
 import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { buildSettingsPath } from "@/application/navigation/viewPaths";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { useUiStore } from "@/application/state/uiStore";
 import { logFontSizeDebug, readFontSizeDomSnapshot } from "../../../utils/debug/fontSizeDebug";
 import {

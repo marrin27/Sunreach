@@ -7,7 +7,7 @@ import ForumsHomeTab from "../ForumsHomeTab/ForumsHomeTab";
 import ForumsTopControls from "../ForumsTopControls/ForumsTopControls";
 import ForumList from "../ForumList/ForumList";
 import styles from "./ForumsMainContent.module.css";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Chooses the active Forums main-column surface.

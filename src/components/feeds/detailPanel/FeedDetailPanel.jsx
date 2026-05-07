@@ -21,7 +21,7 @@ import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders the shared feed detail experience for news-like entities.

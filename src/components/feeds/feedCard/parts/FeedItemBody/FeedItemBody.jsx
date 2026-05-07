@@ -1,7 +1,7 @@
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import partStyles from "./FeedItemBody.module.css";
 import FeedItemActions from "../../../actions/FeedItemActionsBar";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
 import FeedItemMediaGrid from "../FeedItemMediaGrid/FeedItemMediaGrid";
 import FeedItemLinkPreviews from "../FeedItemLinkPreviews/FeedItemLinkPreviews";

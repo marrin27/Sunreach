@@ -22,7 +22,7 @@ import { normalizeProfileHandle } from "../../../../repositories/profile/normali
 import { useMediaPlayback } from "@/components/feeds/media/context/MediaPlaybackContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import useFeedRouteBridge from "../../../../features/feeds/routing/useFeedRouteBridge";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =

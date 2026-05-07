@@ -5,7 +5,7 @@ import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../../utils/date";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
 
 const CURRENT_USER_INITIALS = "TU";

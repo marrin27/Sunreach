@@ -16,7 +16,7 @@ import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import {
   normalizeForumDetailTab,

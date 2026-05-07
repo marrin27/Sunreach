@@ -1,6 +1,6 @@
 import EntityEditorModal, { EntityEditorForm } from "../EntityEditorModal";
 import { LIST_LIMITS } from "../../../features/lists/model/listLimits";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders the create/edit modal for user lists.

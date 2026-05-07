@@ -5,7 +5,7 @@ import shared from "../../../../styles/PageScaffold.module.css";
 import tagChipStyles from "../../../../styles/TagList.module.css";
 import { buildProfileHeaderData } from "./profileHeaderModel";
 import styles from "./ProfileHeader.module.css";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders the profile cover, identity summary, stats, actions, and reputation.

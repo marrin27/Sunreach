@@ -1,6 +1,6 @@
 import TagChip from "../../../../components/uiUtils/TagChip";
 import { formatNumber } from "../../../../utils/numbers";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 import styles from "./ForumList.module.css";
 

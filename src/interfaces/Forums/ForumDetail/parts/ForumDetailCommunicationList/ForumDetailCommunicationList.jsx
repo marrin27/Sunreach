@@ -1,5 +1,5 @@
 import { formatNumber } from "../../../../../utils/numbers";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumDetailCommunicationList.module.css";
 
 /**

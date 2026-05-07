@@ -8,7 +8,7 @@ import {
 } from "react";
 
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import {
   buildComposerDraftFromNews,
   createComposerDraft,

@@ -12,7 +12,7 @@ import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
 import feedCardStyles from "../feedCard/FeedItemCard.module.css";
 import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
 
 

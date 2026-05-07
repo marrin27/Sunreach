@@ -10,7 +10,7 @@ import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/con
 import ForumsMainContent from "./parts/ForumsMainContent/ForumsMainContent";
 import ForumEditorModal from "./parts/ForumEditorModal/ForumEditorModal";
 import { useForumsController } from "./hooks";
-import { useI18n } from "../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Forums interface.

@@ -1,6 +1,6 @@
 import { useNewsComposerActions, useNewsComposerState } from "../../context/NewsComposerContext";
 import styles from "./NewsComposerPollOptions.module.css";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders poll option controls when the composer is in poll mode.

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { SecondaryOptionsMenu } from "../../../../menus/SecondaryOptionsMenu";
 import { buildSecondaryMenuItems } from "../../../secondaryMenuOptions";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Builds and renders the secondary options menu for one feed card.

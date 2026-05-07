@@ -1,6 +1,6 @@
 import EntityEditorModal, { EntityEditorForm } from "../../../../components/modals/EntityEditorModal";
 import { MediaCropModal } from "../../../../components/modals/MediaCropModal";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumEditorModal.module.css";
 import ForumEditorBannerField from "./parts/ForumEditorBannerField/ForumEditorBannerField";
 import { ForumEditorModalProvider } from "./context/ForumEditorModalContext";

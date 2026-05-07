@@ -1,5 +1,5 @@
 import styles from "./FeedDetailDiscussionToolbar.module.css";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders evidence controls for contribution/discussion mode.

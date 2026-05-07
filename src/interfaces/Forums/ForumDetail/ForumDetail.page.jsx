@@ -15,7 +15,7 @@ import {
   ForumDetailTabs,
 } from "./parts";
 import { useForumDetailController } from "./hooks";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Forum detail interface.

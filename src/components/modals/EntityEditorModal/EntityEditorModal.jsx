@@ -2,7 +2,7 @@ import { useState } from "react";
 import IconButton from "../../uiUtils/IconButton";
 import ConfirmationDialog from "../../uiUtils/ConfirmationDialog";
 import modalStyles from "../../../styles/ModalEditor.module.css";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Modal shell for entity editors.

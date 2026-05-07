@@ -1,6 +1,6 @@
 import avatarIndicatorStyles from "../../../../styles/AvatarPresenceIndicator.module.css";
 import styles from "./FollowingProfilesSection.module.css";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders the followed profile list and per-profile controls.

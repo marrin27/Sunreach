@@ -7,7 +7,7 @@ import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel
 import { SEARCH_INPUT_LIMITS } from "../../../components/uiUtils/searchLimits";
 import ExploreSearchBar from "../../../components/uiUtils/ExploreSearchBar";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
 import PeopleResultsList from "./parts/PeopleResultsList/PeopleResultsList";

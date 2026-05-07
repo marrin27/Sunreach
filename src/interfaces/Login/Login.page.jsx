@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "./Login.module.css";
 import { LOGIN_HIGHLIGHTS, loginWithEmail } from "./feature-data";
-import { useI18n } from "../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { persistClientAuthToken } from "@/application/auth/authSession";
 
 /**

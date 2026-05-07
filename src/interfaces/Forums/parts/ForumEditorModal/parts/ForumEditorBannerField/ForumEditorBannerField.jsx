@@ -1,5 +1,5 @@
 import entityEditorPatterns from "../../../../../../styles/EntityEditorPatterns.module.css";
-import { useI18n } from "../../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { useForumEditorBannerState } from "../../context/ForumEditorModalContext";
 import styles from "./ForumEditorBannerField.module.css";
 

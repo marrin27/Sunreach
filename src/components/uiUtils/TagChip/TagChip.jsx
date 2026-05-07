@@ -1,6 +1,6 @@
 import styles from "./TagChip.module.css";
 import { TAG_CHIP_LIMITS } from "./tagChipConfig";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Reusable component that toggles between edit form and compact chip displaying

@@ -14,7 +14,7 @@ import { useViewStateScope } from "@/application/state/context/ViewStateScopeCon
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import { useI18n } from "../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { HOME_FEED_TABS, normalizeHomeFeedTab } from "@/application/navigation/tabs/homeFeedTabs";
 import {
   CURRENT_USER,

@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { NAV_ITEMS, resolveNavigationId } from "@/application/navigation/sections";
 import AppShellContext from "@/application/appRouter/shell/context/AppShellContext";
 import { useSidebarActions } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./NavigationSidebar.module.css";
 
 /**

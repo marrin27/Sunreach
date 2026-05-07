@@ -1,5 +1,5 @@
 import styles from "./FeaturedSourcesPanel.module.css";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Reusable panel for featured profile sources in aside rails.

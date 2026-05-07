@@ -1,6 +1,6 @@
 import avatarIndicatorStyles from "../../../styles/AvatarPresenceIndicator.module.css";
 import styles from "./EntityFilterBar.module.css";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * EntityFilterBar component.

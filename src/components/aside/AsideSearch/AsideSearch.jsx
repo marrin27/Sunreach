@@ -11,7 +11,7 @@ import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "../../uiUtils/searchSuggestionQ
 import { getInitials } from "../../../utils/text";
 import { buildSearchSuggestionEntries } from "../../uiUtils/searchSuggestions";
 import { SEARCH_INPUT_LIMITS } from "../../uiUtils/searchLimits";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Reusable search field for aside panels.
