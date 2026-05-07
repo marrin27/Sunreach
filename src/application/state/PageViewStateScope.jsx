@@ -1,5 +1,5 @@
-import { ViewStateScopeProvider } from "@/contexts/ViewStateScopeContext";
-import { buildViewStateScopeValue } from "@/contexts/viewStateScope.helpers.js";
+import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
+import { buildViewStateScopeValue } from "@/application/state/context/viewStateScope.helpers";
 import usePageMemory from "./usePageMemory";
 
 /**

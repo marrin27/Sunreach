@@ -4,8 +4,8 @@ import styles from "./FeedMediaViewer.module.css";
 import {
   NewsProfileProvider,
   useNewsProfileAction,
-} from "../../../contexts/NewsProfileContext";
-import { OpinionProfileProvider } from "../../../contexts/OpinionProfileContext";
+} from "@/components/feeds/profileActions/NewsProfileContext";
+import { OpinionProfileProvider } from "@/components/feeds/profileActions/OpinionProfileContext";
 import { useI18n } from "../../../contexts/I18nContext";
 
 /**

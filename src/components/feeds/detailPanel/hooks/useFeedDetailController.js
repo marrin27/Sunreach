@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import useModalState from "../../../../hooks/useModalState";
-import { useFeedback } from "../../../../contexts/FeedbackContext";
+import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useThreadNoticeVisuals } from "./useThreadNoticeVisuals";
 import { useFeedDetailComments } from "./useFeedDetailComments";
 import { useFeedDetailVisibilityRoot } from "./useFeedDetailVisibilityRoot";
@@ -19,8 +19,8 @@ import {
 } from "../../../../utils/mediaValidation";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
-import { useMediaPlayback } from "../../../../contexts/MediaPlaybackContext";
-import { useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
+import { useMediaPlayback } from "@/components/feeds/media/context/MediaPlaybackContext";
+import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import useFeedRouteBridge from "../../../../features/feeds/routing/useFeedRouteBridge";
 import { useI18n } from "../../../../contexts/I18nContext";
 

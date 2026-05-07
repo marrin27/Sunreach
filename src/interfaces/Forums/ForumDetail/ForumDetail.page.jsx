@@ -5,7 +5,7 @@ import { reportForumContent } from "../../../features/forums/repositories";
 import { formatNumber } from "../../../utils/numbers";
 import { useForumProfileAction } from "../contexts/ForumProfileContext";
 import { useForumDetailContext } from "../contexts/ForumDetailContext";
-import { OpinionProfileProvider } from "../../../contexts/OpinionProfileContext";
+import { OpinionProfileProvider } from "@/components/feeds/profileActions/OpinionProfileContext";
 import {
   ForumDetailCommunicationList,
   ForumDetailHeader,

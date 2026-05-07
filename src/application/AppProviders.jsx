@@ -1,10 +1,9 @@
 /**
  * @file Defines the global provider stack mounted around every application route.
  */
-import { FeedbackProvider } from "@/contexts/FeedbackContext";
+import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
 import { UserListsProvider } from "@/features/lists/contexts/UserListsContext";
-import { MediaPlaybackProvider } from "@/contexts/MediaPlaybackContext";
-import { AppStateProvider } from "@/contexts/AppStateContext";
+import { MediaPlaybackProvider } from "@/components/feeds/media/context/MediaPlaybackContext";
 import { I18nProvider } from "@/contexts/I18nContext";
 import { UiStoreProvider } from "@/application/state/uiStore";
 import { PageMemoryProvider } from "@/application/state/pageMemoryStore";
@@ -25,20 +24,18 @@ import FeedbackToastRenderer from "@/components/feedback/FeedbackToastRenderer";
 export default function AppProviders({ children }) {
   return (
     <I18nProvider>
-      <AppStateProvider>
-        <UiStoreProvider>
-          <UserListsProvider>
-            <FeedbackProvider>
-              <MediaPlaybackProvider>
-                <PageMemoryProvider>
-                  {children}
-                  <FeedbackToastRenderer />
-                </PageMemoryProvider>
-              </MediaPlaybackProvider>
-            </FeedbackProvider>
-          </UserListsProvider>
-        </UiStoreProvider>
-      </AppStateProvider>
+      <UiStoreProvider>
+        <UserListsProvider>
+          <FeedbackProvider>
+            <MediaPlaybackProvider>
+              <PageMemoryProvider>
+                {children}
+                <FeedbackToastRenderer />
+              </PageMemoryProvider>
+            </MediaPlaybackProvider>
+          </FeedbackProvider>
+        </UserListsProvider>
+      </UiStoreProvider>
     </I18nProvider>
   );
 }

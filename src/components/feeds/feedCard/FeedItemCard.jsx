@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
-import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
-import { useNewsProfileAction } from "../../../contexts/NewsProfileContext";
+import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader/FeedItemHeader";

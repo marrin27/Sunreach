@@ -3,7 +3,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import SearchResultsView from "@/interfaces/Explore/SearchResults";
-import { ExploreSearchProvider } from "@/contexts/ExploreSearchContext";
+import { ExploreSearchProvider } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
 import DynamicScopedPageRoute from "@/application/state/createDynamicScopedPageRoute";
 import usePageMemory from "@/application/state/usePageMemory";
 import { EXPLORE_PATH, FORUMS_PATH } from "@/application/navigation/paths";

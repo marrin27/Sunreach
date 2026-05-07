@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { useAppShell } from "../../../contexts/AppShellContext";
-import { useFeedback } from "../../../contexts/FeedbackContext";
-import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
+import { useAppShell } from "@/application/appRouter/shell/context/AppShellContext";
+import { useFeedback } from "@/components/feedback/context/FeedbackContext";
+import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { useUserLists } from "../../../features/lists/contexts/UserListsContext";
-import { useViewStateScope } from "../../../contexts/ViewStateScopeContext";
+import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import useDetailSelection from "../../../hooks/useDetailSelection";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import useRememberState from "../../../hooks/useRememberState";

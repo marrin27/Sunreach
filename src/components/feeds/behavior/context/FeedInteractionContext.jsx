@@ -9,7 +9,7 @@ function logFeedInteractionDebug(step, payload) {
   console.log(`[viewport-debug][feed-interaction] ${step}`, payload);
 }
 
-const NewsInteractionContext = createContext({
+const FeedInteractionContext = createContext({
   openFeedDetail: null,
   openFeedMedia: null,
   closeFeedSelection: null,
@@ -134,9 +134,9 @@ export function FeedInteractionProvider({
   );
 
   return (
-    <NewsInteractionContext.Provider value={value}>
+    <FeedInteractionContext.Provider value={value}>
       {children}
-    </NewsInteractionContext.Provider>
+    </FeedInteractionContext.Provider>
   );
 }
 
@@ -146,8 +146,8 @@ export function FeedInteractionProvider({
  * @returns {Object} Feed detail/media actions.
  */
 export function useFeedInteraction() {
-  return useContext(NewsInteractionContext);
+  return useContext(FeedInteractionContext);
 }
 
-export default NewsInteractionContext;
+export default FeedInteractionContext;
 

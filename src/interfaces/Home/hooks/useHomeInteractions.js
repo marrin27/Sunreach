@@ -3,7 +3,7 @@ import { useClientLocation } from "@/application/navigation/clientNavigation";
 
 import { FEED_ITEM_TYPE } from "../../../components/feeds";
 import useDetailSelection from "../../../hooks/useDetailSelection";
-import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,

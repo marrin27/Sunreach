@@ -6,7 +6,7 @@ import { TrendPanel } from "../../components/aside/TrendPanel";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import { ForumProfileProvider } from "./contexts/ForumProfileContext";
-import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import ForumsMainContent from "./parts/ForumsMainContent/ForumsMainContent";
 import ForumEditorModal from "./parts/ForumEditorModal/ForumEditorModal";
 import { useForumsController } from "./hooks";

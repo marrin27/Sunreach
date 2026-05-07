@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { useFeedInteraction } from "../../../contexts/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 
 function logNotificationsDebug() {}
 

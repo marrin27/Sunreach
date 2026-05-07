@@ -4,8 +4,8 @@ import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel
 import { TabsNav } from "../../../components/menus/TabsNav";
 import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../../components/feeds";
 import IconButton from "../../../components/uiUtils/IconButton";
-import { SidebarActionsProvider } from "../../../contexts/SidebarActionsContext";
-import { NewsProfileProvider } from "../../../contexts/NewsProfileContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
 import { useI18n } from "../../../contexts/I18nContext";
 import useTrendDetailController, { TREND_DETAIL_CONVERSATION_TABS } from "./hooks/useTrendDetailController";

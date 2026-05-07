@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { useFeedInteraction } from "../contexts/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 
 /**
  * Manages detail selection state (news/opinion detail panel).

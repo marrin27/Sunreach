@@ -4,7 +4,7 @@ import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
-import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useSettingsController } from "./hooks";
 import { useI18n } from "../../contexts/I18nContext";
 

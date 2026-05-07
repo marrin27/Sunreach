@@ -7,10 +7,10 @@ import {
 
 import { buildSearchResultsPath } from "@/application/navigation/viewPaths";
 import { communityVoices } from "../../../../features/explore/repositories/exploreRepository";
-import { useAppShell } from "../../../../contexts/AppShellContext";
-import { useExploreSearchContext } from "../../../../contexts/ExploreSearchContext";
-import { useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
-import { useViewStateScope } from "../../../../contexts/ViewStateScopeContext";
+import { useAppShell } from "@/application/appRouter/shell/context/AppShellContext";
+import { useExploreSearchContext } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
+import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import useDetailSelection from "../../../../hooks/useDetailSelection";
 import usePersistOnUnmount from "../../../../hooks/usePersistOnUnmount";

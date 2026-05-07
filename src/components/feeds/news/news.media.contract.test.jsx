@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 
-import { FeedbackProvider } from "../../../contexts/FeedbackContext";
+import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
 import { I18nProvider } from "../../../contexts/I18nContext";
 import { UserListsProvider } from "../../../features/lists/contexts/UserListsContext";
 import NewsCard from "./NewsCard";

@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { act, renderHook } from "@testing-library/react";
-import { AppShellProvider } from "../../../../contexts/AppShellContext";
-import { FeedInteractionProvider, useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
-import { ViewStateScopeProvider } from "../../../../contexts/ViewStateScopeContext";
+import { AppShellProvider } from "@/application/appRouter/shell/context/AppShellContext";
+import { FeedInteractionProvider, useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 import { HISTORY_NEWS } from "../../../../features/history/repositories/historyRepository";
 import { buildHistoryTabPath } from "@/application/navigation/viewPaths";
 import useHistoryController from "../useHistoryController";

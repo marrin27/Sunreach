@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useMediaPlayback } from "../../../../contexts/MediaPlaybackContext";
+import { useMediaPlayback } from "@/components/feeds/media/context/MediaPlaybackContext";
 
 /**
  * Manages the inline media viewer state for one feed item.

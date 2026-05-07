@@ -2,7 +2,7 @@ import styles from "./Following.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
-import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import FollowingProfilesSection from "./parts/FollowingProfilesSection/FollowingProfilesSection";
 import FollowingAside from "./parts/FollowingAside/FollowingAside";
 import { useFollowingController } from "./hooks";

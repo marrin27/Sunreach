@@ -2,8 +2,8 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AppShellProvider } from "@/contexts/AppShellContext";
-import { FeedInteractionProvider } from "@/contexts/FeedInteractionContext";
+import { AppShellProvider } from "@/application/appRouter/shell/context/AppShellContext";
+import { FeedInteractionProvider } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { createFeedNavigationContract } from "@/features/feeds/routing/feedNavigationContract";
 import resolveActiveSection from "@/application/appRouter/shell/resolveActiveSection";
 import { resolveSafeReturnPath } from "@/application/navigation/query";

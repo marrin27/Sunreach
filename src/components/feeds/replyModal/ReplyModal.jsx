@@ -4,7 +4,7 @@ import IconButton from "../../uiUtils/IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../../utils/date";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
-import { useNewsProfileAction } from "../../../contexts/NewsProfileContext";
+import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
 import { useI18n } from "../../../contexts/I18nContext";
 import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
 

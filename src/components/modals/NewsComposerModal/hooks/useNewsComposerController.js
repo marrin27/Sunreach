@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 
-import { useFeedback } from "../../../../contexts/FeedbackContext";
+import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useI18n } from "../../../../contexts/I18nContext";
 import {
   buildComposerDraftFromNews,

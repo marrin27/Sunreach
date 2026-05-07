@@ -1,5 +1,5 @@
 import { useI18n } from "../../contexts/I18nContext";
-import { useFeedbackState } from "../../contexts/FeedbackContext";
+import { useFeedbackState } from "@/components/feedback/context/FeedbackContext";
 import ConfirmationToast from "../uiUtils/ConfirmationToast";
 import toastStyles from "../uiUtils/ConfirmationToast/ConfirmationToast.module.css";
 

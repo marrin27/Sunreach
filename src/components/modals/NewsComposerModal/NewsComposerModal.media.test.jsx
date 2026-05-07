@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
-import { FeedbackProvider } from "../../../contexts/FeedbackContext";
+import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
 import { I18nProvider } from "../../../contexts/I18nContext";
 import NewsComposerModal from "./NewsComposerModal";
 
