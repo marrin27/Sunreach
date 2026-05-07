@@ -1,5 +1,5 @@
 /**
- * @file Ruta de aplicación para HomePage.
+ * @file Application route for HomePage.
  */
 import HomePage from "@/interfaces/Home";
 import ScopedPageRoute from "@/application/state/createScopedPageRoute";

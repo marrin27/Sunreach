@@ -1,3 +1,10 @@
+/**
+ * Shared feed navigation contract.
+ *
+ * This module is the bridge between UI feed adapters and route-level detail
+ * pages. It captures the opener's view memory before navigation, normalizes
+ * legacy origin payloads, and gives every close action one return-path contract.
+ */
 import { createFeedSelection, normalizeFeedSelection } from "./feedSelection";
 import {
   buildPathFromOrigin,
@@ -204,6 +211,9 @@ function resolveBrowserCurrentPath() {
  */
 export function normalizeDetailOrigin(detailOrigin, options = {}) {
   const base = asObject(detailOrigin);
+
+  // Old callers stored `newsId`/`opinionId` directly on detailOrigin. New callers
+  // store `feedSelection`; normalize both into one shape before return routing.
   const feedSelection = normalizeFeedSelection(
     options.feedSelection ??
       base.feedSelection ??
@@ -242,6 +252,8 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
       })
     : null;
 
+  // Keep legacy id fields in the normalized payload while also exposing the
+  // canonical `feedSelection` object. Some page memories still read the former.
   return {
     ...(normalizedOriginViewKey ? { originViewKey: normalizedOriginViewKey } : {}),
     originSnapshot: asObject(options.originSnapshot ?? base.originSnapshot),
@@ -271,6 +283,8 @@ export function resolveFeedReturnPath(detailOrigin, fallbackPath = HOME_PATH) {
     return normalizeRoutePath(fallbackPath, HOME_PATH);
   }
 
+  // Explicit origin paths are the most precise source because they include
+  // current tab/query state exactly as it appeared before opening detail.
   if (isNonEmptyString(normalizedOrigin.originPath)) {
     return normalizeRoutePath(normalizedOrigin.originPath, HOME_PATH);
   }
@@ -365,6 +379,10 @@ export function createFeedNavigationContract({
       snapshot: originSnapshot,
       mediaId,
     });
+
+    // Persist the selection alongside the opener snapshot before route change.
+    // Closing detail can then restore both the previous list state and the item
+    // that launched the detail panel.
     const detailOrigin = normalizeDetailOrigin(null, {
       originViewKey,
       originPath,
@@ -391,6 +409,8 @@ export function createFeedNavigationContract({
       requestedFeedEntity;
     const feedEntity = asObject(canonicalFeedEntity);
 
+    // Route paths are built from canonical entities when available so forum-only
+    // records and hydrated profile/list projections keep their intended scope.
     if (!feedEntity?.id) {
       return null;
     }

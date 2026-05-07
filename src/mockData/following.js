@@ -1,5 +1,11 @@
-// Datasets mock crudos para la experiencia de Siguiendo.
-// La hidratación/lectura vive en `features/following/repositories/followingRepository`.
+/**
+ * Raw mock datasets for the Following experience.
+ *
+ * Consumers should read hydrated rows from
+ * `features/following/repositories/followingRepository` so profile identity
+ * fields stay aligned with the canonical profile registry.
+ */
+
 /**
  * Profile rows for the Following interface.
  *
@@ -11,7 +17,7 @@ export const FOLLOWING_PROFILES_DATASET = [
     displayName: "Agencia Global",
     handle: "@agenciaglobal",
     initials: "AG",
-    avatarColor: "#2563eb", // Azul corporativo unificado
+    avatarColor: "#2563eb",
     avatarUrl:
       "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
     followerCount: 125000,
@@ -56,7 +62,7 @@ export const FOLLOWING_PROFILES_DATASET = [
     displayName: "Movilidad Sevilla",
     handle: "@SevillaMueve",
     initials: "MS",
-    avatarColor: "#2563eb", // Azul corporativo unificado
+    avatarColor: "#2563eb",
     avatarUrl:
       "https://images.unsplash.com/photo-1536148935331-408321065b18?auto=format&fit=crop&w=200&q=80",
     followerCount: 44000,

@@ -13,12 +13,11 @@ import {
 } from "./mediaCropGeometry";
 
 /**
- * Cropper REAL (estilo Instagram):
- * - El FRAME (recorte) es fijo.
- * - Tú mueves (PAN) la imagen por debajo.
- * - Haces zoom sobre la imagen.
- * - La imagen SIEMPRE cubre el frame (sin huecos).
- * - Devuelve crop en píxeles reales (cropPx) de la imagen original.
+ * Real cropper with a fixed crop frame and draggable image.
+ *
+ * The image is panned underneath the frame, zoomed as needed, and constrained
+ * to always cover the crop area. Confirming returns crop pixels for the
+ * original image dimensions.
  */
 
 export default function MediaCropModal({
@@ -27,7 +26,7 @@ export default function MediaCropModal({
   name,
   aspectOptions = [],
   autoOption = null,
-  initialCrop = null, // lo ignoramos a propósito: tu modelo anterior no era un cropper real
+  initialCrop = null,
   selectionShape = "rect",
   title,
   onConfirm,
@@ -46,7 +45,7 @@ export default function MediaCropModal({
     [aspectOptions, autoOption]
   );
 
-  // Estado del cropper real
+  // Crop state stays local because callers only need the final crop payload.
   const [state, setState] = useState(null);
   // state = {
   //   aspectId, aspectRatio,
@@ -57,7 +56,8 @@ export default function MediaCropModal({
   //   pan: {x,y} // px
   // }
 
-  // Inicializa cuando abre + cuando la imagen carga
+  // Initialize after open and after image load, when both DOM size and natural
+  // image dimensions can be measured.
   const init = useCallback(() => {
     const stageEl = stageRef.current;
     const imgEl = imgRef.current;
@@ -82,7 +82,7 @@ export default function MediaCropModal({
       baseH,
     });
 
-    // Empezamos centrados (pan=0) pero clamp por si minZoom>1
+    // Start centered, then clamp because small images may require minZoom > 1.
     const zoom = minZoom;
     const pan = clampPan({
       pan: { x: 0, y: 0 },
@@ -111,9 +111,9 @@ export default function MediaCropModal({
     if (!isOpen) return;
     setIsCloseConfirmOpen(false);
 
-    // Espera a que el DOM pinte el modal (para medir stage)
+    // Wait one frame so the modal DOM has painted before measuring the stage.
     const raf = requestAnimationFrame(() => {
-      // Si la imagen ya está en caché, naturalWidth puede estar listo
+      // Cached images may already expose naturalWidth by this point.
       init();
     });
     return () => cancelAnimationFrame(raf);
@@ -165,11 +165,11 @@ export default function MediaCropModal({
   );
 
   const handleResetCrop = useCallback(() => {
-    // reset = ratio auto/original + recenter
+    // Reset returns to the automatic/original ratio and recenters the image.
     init();
   }, [init]);
 
-  // Drag = PAN de la imagen
+  // Pointer drag pans the image underneath the fixed crop frame.
   const onStagePointerDown = useCallback(
     (e) => {
       if (!state) return;
@@ -315,7 +315,7 @@ export default function MediaCropModal({
                     top: `${state.frame.y}px`,
                     width: `${state.frame.w}px`,
                     height: `${state.frame.h}px`,
-                    pointerEvents: "none", // el drag es sobre el stage
+                    pointerEvents: "none",
                   }}
                 />
               ) : null}

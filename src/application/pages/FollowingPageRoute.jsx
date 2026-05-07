@@ -1,5 +1,5 @@
 /**
- * @file Ruta de aplicación para FollowingPage.
+ * @file Application route for FollowingPage.
  */
 import FollowingPage from "@/interfaces/Following";
 import ScopedPageRoute from "@/application/state/createScopedPageRoute";

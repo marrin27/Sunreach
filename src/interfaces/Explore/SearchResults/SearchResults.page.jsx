@@ -16,8 +16,10 @@ import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
 import useSearchResultsController from "./hooks/useSearchResultsController";
 
 /**
- * Vista dedicada a mostrar resultados ficticios de busqueda dentro de Explorar.
- * La orquestacion de estado, navegacion y feed vive en useSearchResultsController.
+ * Renders search results inside Explore.
+ *
+ * State orchestration, navigation, and feed behavior live in
+ * `useSearchResultsController`.
  */
 export default function SearchResultsView() {
   const { t } = useI18n();

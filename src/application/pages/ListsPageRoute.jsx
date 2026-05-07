@@ -1,5 +1,5 @@
 /**
- * @file Ruta de aplicación para ListsPage.
+ * @file Application route for ListsPage.
  */
 import ListsPage from "@/interfaces/Lists";
 import ScopedPageRoute from "@/application/state/createScopedPageRoute";

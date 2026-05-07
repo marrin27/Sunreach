@@ -1,5 +1,5 @@
 /**
- * @file Ruta de aplicación para ExplorePage.
+ * @file Application route for ExplorePage.
  */
 import { useMemo } from "react";
 import ExplorePage from "@/interfaces/Explore";

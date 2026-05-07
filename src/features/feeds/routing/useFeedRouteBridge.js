@@ -123,6 +123,8 @@ export default function useFeedRouteBridge({
 
     if (isCurrentPathMediaViewerRoute) {
       if (!returnPathRef.current) {
+        // Direct media routes have no in-memory origin yet. Recover the closest
+        // non-media detail path from query state before opening another media item.
         const preservedPath = sanitizedNonMediaReturnPath || null;
         if (preservedPath) {
           returnPathRef.current = preservedPath;
@@ -139,6 +141,8 @@ export default function useFeedRouteBridge({
       return;
     }
 
+    // Normal detail pages capture the exact pre-media route and scroll position
+    // so closing the viewer can return without resetting the detail timeline.
     returnPathRef.current = currentPath;
     returnEntityIdRef.current = getFeedRouteEntityId(currentPath);
     returnNewsIdRef.current = selectedNewsId;
@@ -183,6 +187,8 @@ export default function useFeedRouteBridge({
       const targetEntityId = getFeedRouteEntityId(path);
       if (targetEntityId !== expectedOriginEntityId) return;
 
+      // Navigation replacement remounts some detail bodies; wait one frame before
+      // restoring scroll so the target container is present.
       requestAnimationFrame(() => {
         const node = scrollContainerRef?.current;
         if (!node) return;
@@ -215,6 +221,8 @@ export default function useFeedRouteBridge({
       const isCurrentDetailEntity =
         currentDetailRoute?.type && String(currentEntityId) === String(selectedNewsId);
 
+      // If the current route already points at the selected entity, extend that
+      // path so existing handle/forum scope and query-free detail shape survive.
       const basePath = isCurrentDetailEntity
         ? currentPath.split("?")[0]
         : resolvedDetailPath(selectedEntityType, selectedNewsId);
@@ -279,6 +287,8 @@ export default function useFeedRouteBridge({
     returnEntityIdRef.current = null;
     returnNewsIdRef.current = null;
 
+    // Prefer the captured route from this session. It is more precise than
+    // recomputing from the current media URL, especially after media-to-media nav.
     if (returnPath) {
       let handledByInteraction = false;
       if (typeof closeFeedMedia === "function") {
@@ -324,6 +334,8 @@ export default function useFeedRouteBridge({
 
     const resolvedFallbackPath = fallbackPath;
 
+    // Fallback close handles direct media URLs and reloads where refs were never
+    // populated. It strips media state but keeps scoped detail context.
     debugRouteBridge("handleMediaViewerRouteClose:resolved-fallback", {
       currentPath,
       fallbackPath,

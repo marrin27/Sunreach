@@ -49,6 +49,9 @@ export function buildNewsReputation(news, index = 0, referenceTime = NEWS_REFERE
 /**
  * Shifts an ISO date by a millisecond offset.
  *
+ * Preserves null dates to avoid introducing invalid timestamps in mock data.
+ * Only applies offset when both value and offset are valid.
+ *
  * @param {string|null} value - ISO date candidate.
  * @param {number} offsetMs - Millisecond offset.
  * @returns {string|null} Shifted ISO date or null.
@@ -64,6 +67,10 @@ function shiftIsoDate(value, offsetMs) {
 /**
  * Shifts a comment and its replies by a date offset.
  *
+ * Recursively processes nested reply trees to ensure all timestamps in the
+ * conversation thread are shifted consistently. This maintains relative timing
+ * within discussions while adjusting absolute dates.
+ *
  * @param {Object} [comment={}] - Raw comment.
  * @param {number} [offsetMs=0] - Millisecond offset.
  * @returns {Object} Comment with shifted `newsedAt` values.
@@ -73,6 +80,7 @@ function shiftComment(comment = {}, offsetMs = 0) {
   return {
     ...comment,
     newsedAt: shiftedDate,
+    // Nested replies keep the same offset so thread chronology remains intact.
     replies: Array.isArray(comment.replies)
       ? comment.replies.map((reply) => shiftComment(reply, offsetMs))
       : [],
@@ -100,6 +108,11 @@ function shiftPage(page = {}, offsetMs = 0) {
 /**
  * Shifts a news item, comments, replies, and pages by a date offset.
  *
+ * This function recursively shifts all `newsedAt` timestamps in the news hierarchy:
+ * news → comments → replies, and news → pages → page comments → replies.
+ * Null dates are preserved as null to avoid introducing invalid timestamps.
+ * Used for creating varied mock data with relative time differences.
+ *
  * @param {Object} [news={}] - Raw news item.
  * @param {number} [offsetMs=0] - Millisecond offset.
  * @returns {Object} News item with shifted `newsedAt` values.
@@ -109,6 +122,7 @@ export function shiftNewsDates(news = {}, offsetMs = 0) {
   return {
     ...news,
     newsedAt: shiftedDate,
+    // Comments and pages shift together so relative ordering stays realistic.
     comments: Array.isArray(news.comments)
       ? news.comments.map((comment) => shiftComment(comment, offsetMs))
       : [],

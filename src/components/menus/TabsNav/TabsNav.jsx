@@ -2,9 +2,10 @@ import styles from "./TabsNav.module.css";
 import { useI18n } from "../../../contexts/I18nContext";
 
 /**
- * Conjunto reutilizable de pestañas con subrayado. Replica el estilo observado
- * en las interfaces de resultados y detalle para mantener consistencia visual
- * y accesible en toda la aplicación.
+ * Reusable underlined tab navigation.
+ *
+ * Mirrors the results/detail tab styling so tablists stay visually and
+ * accessibly consistent across interfaces.
  */
 export function TabsNav({
   tabs = [],
@@ -55,6 +56,7 @@ export function TabsNav({
               onTabChange?.(tab.id, tab);
             }}
           >
+            {/* Tab labels resolve through `tabs.{id}` so shared tab ids stay localized consistently. */}
             {t(`tabs.${tab.id}`, {}, tab.label)}
           </button>
         );

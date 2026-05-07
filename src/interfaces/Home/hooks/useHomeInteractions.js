@@ -79,6 +79,9 @@ export default function useHomeInteractions({
       detailRoute?.params?.opinionId ??
       null;
 
+    // Route identity is coarser than the full URL on purpose. Media subroutes for
+    // the same entity should not reset the selected feed item or overwrite origin
+    // state while the detail panel is still representing that entity.
     const routeEntityId =
       detailRoute?.type === "news" ||
       detailRoute?.type === "opinion"
@@ -89,11 +92,13 @@ export default function useHomeInteractions({
 
     const previousEntityId = previousRouteEntityRef.current;
 
-     if (
+    // Capture the Home scroll snapshot at the moment the route leaves Home. Later
+    // close actions validate this origin before restoring, which prevents scroll
+    // jumps when the user navigates through unrelated detail routes.
+    if (
       previousEntityId === "home" &&
       (detailRoute?.type === "news" ||
-        detailRoute?.type === "opinion" ||
-        detailRoute?.type === "news")
+        detailRoute?.type === "opinion")
     ) {
       const previousPath = previousRoutePathRef.current ?? "/home";
       detailReturnSnapshotRef.current = {
@@ -111,10 +116,10 @@ export default function useHomeInteractions({
     }
 
     previousRouteEntityRef.current = routeEntityId;
+
     if (
       detailRoute?.type === "news" ||
-      detailRoute?.type === "opinion" ||
-      detailRoute?.type === "news"
+      detailRoute?.type === "opinion"
     ) {
       setSelectedNewsId(detailEntityId);
       return;
@@ -122,12 +127,11 @@ export default function useHomeInteractions({
 
     if (location.pathname.startsWith("/home")) {
       setSelectedNewsId(initialSelectedId);
-    }  
+    }
   }, [
     initialSelectedId,
     initialSelectedNewsId,
     initialSelectedOpinionId,
-    initialSelectedNewsId,
     latestScrollTopRef,
     location.pathname,
     location.search,
@@ -152,6 +156,8 @@ export default function useHomeInteractions({
     const targetPath = closeFeedDetail?.({ detailOrigin: null }) ?? "/home";
     closeDetail();
 
+    // Direct opens have no captured origin. In that case we only restore the
+    // local scroll ref and avoid inventing a route-memory relationship.
     if (!detailReturnSnapshot) {
       requestAnimationFrame(() => {
         const node = scrollContainerRef.current;
@@ -170,10 +176,15 @@ export default function useHomeInteractions({
     });
 
     const targetEntityId = getFeedRouteEntityId(targetPath);
+
+    // The snapshot belongs to one origin route. If close navigation lands
+    // elsewhere, preserving the browser/router result is safer than forcing Home
+    // scroll state into the wrong surface.
     if (!canRestore || targetEntityId !== detailReturnSnapshot.originEntityId) {
       return;
     }
 
+    // Wait one frame so the Home scroll container has remounted after route close.
     requestAnimationFrame(() => {
       const node = scrollContainerRef.current;
       if (node) {

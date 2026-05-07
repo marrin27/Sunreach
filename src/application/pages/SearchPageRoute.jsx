@@ -1,5 +1,5 @@
 /**
- * @file Ruta de aplicación para SearchPage.
+ * @file Application route for SearchPage.
  */
 import { useEffect, useMemo, useState } from "react";
 import SearchResultsView from "@/interfaces/Explore/SearchResults";

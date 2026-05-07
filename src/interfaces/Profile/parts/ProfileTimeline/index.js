@@ -1,7 +1,7 @@
 /**
- * Frontera de modulo ProfileTimeline:
- * - `ProfileTimeline.jsx`: renderizado principal del timeline.
- * - `hooks/useProfileTimelineController.js`: derivacion y handlers del timeline.
- * - `ProfileTimeline.module.css`: estilos locales del timeline.
+ * ProfileTimeline part boundary:
+ * - `ProfileTimeline.jsx`: timeline rendering.
+ * - `hooks/useProfileTimelineController.js`: timeline derivation and handlers.
+ * - `ProfileTimeline.module.css`: local timeline styles.
  */
 export { default } from "./ProfileTimeline";

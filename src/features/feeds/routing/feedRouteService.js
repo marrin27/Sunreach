@@ -1,3 +1,10 @@
+/**
+ * Feed detail route service.
+ *
+ * This module owns the URL contract for news/opinion detail and media routes.
+ * Feed adapters call into it instead of composing paths locally, which keeps
+ * profile-scoped, forum-scoped, and legacy unscoped routes compatible.
+ */
 import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/navigation/query";
 import { buildRouteTextToken } from "@/application/navigation/textTokens";
 import { ROUTE_PATHS } from "@/application/navigation/paths";
@@ -17,10 +24,15 @@ function normalizeMediaType(value) {
 /**
  * Converts a raw value into a route-safe segment.
  *
+ * The shared text-token helper owns escaping and slash removal. This wrapper
+ * keeps feed-route specific semantics, especially the optional `@` handle prefix.
+ *
  * @param {*} value - Raw segment value.
  * @returns {string|null} Route-safe segment or null when empty.
  */
 function collapseToRouteSegment(value) {
+  // Feed routes reuse the shared token contract and only add scope-specific
+  // handling around it; changing these options changes generated URLs.
   const normalizedValue = buildRouteTextToken(value, {
     lowercase: false,
     normalizeDiacritics: false,
@@ -31,6 +43,7 @@ function collapseToRouteSegment(value) {
     return null;
   }
 
+  // Handles are the only scope segment allowed to keep an `@` prefix.
   return normalizedValue.replace(/^%40/g, "@");
 }
 
@@ -136,6 +149,8 @@ function normalizeExplicitScope(routeContext = null) {
  * @returns {Object|null} Scope with handle/forum and `scopeType`, or null.
  */
 export function deriveScope({ entityType, entity = null, routeContext = null } = {}) {
+  // Caller-provided context represents the current route/deep link, so it wins
+  // over inferred entity data that may have been projected for another surface.
   const explicitScope = normalizeExplicitScope(routeContext);
   if (explicitScope) return explicitScope;
 
@@ -146,6 +161,8 @@ export function deriveScope({ entityType, entity = null, routeContext = null } =
   const forum = resolveEntityForum(entity ?? {});
   const handle = resolveEntityHandle(entity ?? {});
 
+  // Forum-only publications must keep forum URLs even when they expose author
+  // metadata; otherwise back/close flows would jump to a profile-scoped detail.
   if (entity?.forumOnly === true && forum) {
     return {
       forum,
@@ -183,6 +200,8 @@ function resolveScopeSegment(base = {}) {
   const normalizedHandle = normalizeHandleSegment(base?.handle);
   const normalizedForum = base?.forum ? normalizeForumScope(base.forum) : null;
 
+  // `scopeType` controls precedence, not availability. A forum-scoped entity may
+  // still carry author metadata, but the route segment must remain forum-first.
   if (base?.scopeType === "forum") {
     return normalizedForum ?? normalizedHandle;
   }
@@ -233,6 +252,8 @@ export function buildDetailPath({ entityType, entityId, routeContext = null, ent
   const scoped = buildScopedEntityPath(scope, entityType, entityId);
   if (scoped) return scoped;
 
+  // Unscoped routes are kept as a compatibility fallback for surfaces that only
+  // know the entity id, such as older saved route state or direct mock fixtures.
   if (entityType === "news") {
     return ROUTE_PATHS.newsDetail(normalizeScopedSegment(entityId));
   }
@@ -349,6 +370,9 @@ export function buildMediaPathFromDetailPath(basePath, mediaId, mediaType = "pho
   if (!mediaId) return path;
 
   const normalizedMediaType = normalizeMediaType(mediaType);
+
+  // Re-parse existing detail paths instead of appending blindly so scoped URLs
+  // keep their canonical forum/profile normalization.
   const scopedMatch = String(path).match(/^\/([^/]+)\/(news|opinion)\/([^/?#]+)/);
   if (scopedMatch) {
     const [, scope, type, entityId] = scopedMatch;
@@ -390,6 +414,8 @@ export function parseDetailPath(pathname = "") {
   const [path, query = ""] = String(pathname).split("?");
   const mediaId = new URLSearchParams(query).get("media");
 
+  // Match media routes before detail routes; the detail pattern is a prefix of
+  // media paths and would otherwise hide path-based photo/video ids.
   const scopedMediaMatch = path.match(/^\/([^/]+)\/(news|opinion)\/([^/?#]+)\/(video|photo)\/([^/?#]+)$/);
   if (scopedMediaMatch) {
     const [, scope, type, id, mediaType, scopedMediaId] = scopedMediaMatch;
@@ -422,6 +448,9 @@ export function parseDetailPath(pathname = "") {
 
   const match = path.match(/^\/(news|opinion)\/([^/?#]+)/);
   if (!match) return null;
+
+  // Query `?media=` is the legacy media contract. It is parsed only after
+  // path-based media routes so canonical `/photo/:mediaId` paths win.
   const type = match[1];
   const id = match[2];
   const params =

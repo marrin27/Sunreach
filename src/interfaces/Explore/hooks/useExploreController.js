@@ -18,6 +18,7 @@ import {
 import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "../../../components/uiUtils/searchSuggestionQuickActions";
 import { buildExploreTabPath, buildSearchResultsPath } from "@/application/navigation/viewPaths";
 import { buildSearchSuggestionEntries } from "../../../components/uiUtils/searchSuggestions";
+import { useI18n } from "../../../contexts/I18nContext";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -63,6 +64,7 @@ export default function useExploreController({
   onExitExploreSearch,
   scrollContainerRef,
 }) {
+  const { t } = useI18n();
   const navigate = useClientNavigate();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const [isSearchActive, setSearchActive] = useState(false);
@@ -134,9 +136,9 @@ export default function useExploreController({
       query: searchInputValue,
       actions: searchSuggestionQuickActions,
       profiles: searchSuggestionProfiles,
-      fallbackQueryLabel: "tu búsqueda",
+      fallbackQueryLabel: t("aside.searchFallbackQuery", {}, "tu busqueda"),
     });
-  }, [searchInputValue]);
+  }, [searchInputValue, t]);
 
   useEffect(() => {
     setHighlightedSuggestionIndex(0);

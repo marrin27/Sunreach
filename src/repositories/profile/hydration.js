@@ -1,3 +1,10 @@
+/**
+ * Profile hydration helpers for canonical profile-backed records.
+ *
+ * This module sits below selectors so fallback generation, registered-profile
+ * normalization, and lightweight identity hydration share one profile contract
+ * without making UI surfaces read mock datasets directly.
+ */
 import { PROFILE_DATASET } from "../../mockData/profiles";
 import { normalizeProfileShape } from "../shared/normalizers";
 
@@ -13,6 +20,9 @@ import { normalizeProfileShape } from "../shared/normalizers";
  */
 const hashToRange = (input, maxExclusive) => {
   let hash = 0;
+
+  // This is not security-sensitive; it only makes generated mock stats stable
+  // enough that profile cards do not change between renders or test runs.
   for (let index = 0; index < input.length; index += 1) {
     hash = (hash * 31 + input.charCodeAt(index)) >>> 0;
   }
@@ -21,7 +31,11 @@ const hashToRange = (input, maxExclusive) => {
 };
 
 /**
- * Ensures profile stats include a deterministic forum membership count.
+ * Ensures profile stats include the complete profile stats contract.
+ *
+ * `forumMemberships` is derived from the handle only when missing so older
+ * profile fixtures can remain valid without making the value change on every
+ * render or test run.
  *
  * @param {Object} [profile={}] - Raw profile record.
  * @returns {Object} Profile with complete stats fields.
@@ -55,12 +69,15 @@ export function withForumMemberships(profile = {}) {
  * @returns {Object} Complete fallback profile.
  */
 export function buildFallbackProfile(normalizedHandle, fallbackProfile = {}) {
+  // Fallback profiles are intentionally complete so profile UI can render while
+  // still making the missing backend registration visible through generic copy.
   const displayName =
     fallbackProfile.displayName ||
     normalizedHandle
       .slice(1)
       .replace(/[-_]/g, " ")
       .replace(/\b\w/g, (char) => char.toUpperCase());
+
   const initials =
     fallbackProfile.initials ||
     displayName
@@ -127,6 +144,8 @@ export function hydrateProfileEntryWithResolver(entry = {}, getProfileByHandle) 
   const resolvedProfile = getProfileByHandle(entry?.handle, entry ?? {});
 
   if (!resolvedProfile) {
+    // Keep unknown entries minimally renderable, but do not invent full profile
+    // metadata here; full fallbacks are created only by explicit profile flows.
     return {
       displayName: entry?.displayName ?? "",
       handle: entry?.handle ?? "",

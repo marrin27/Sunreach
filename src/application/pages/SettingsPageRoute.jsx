@@ -1,5 +1,5 @@
 /**
- * @file Ruta de aplicación para SettingsPage.
+ * @file Application route for SettingsPage.
  */
 import SettingsPage from "@/interfaces/Settings";
 import ScopedPageRoute from "@/application/state/createScopedPageRoute";

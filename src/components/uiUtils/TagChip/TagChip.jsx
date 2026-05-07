@@ -27,9 +27,13 @@ const TagChip = ({
   variant,
 }) => {
   const { t } = useI18n();
-  // Determina el estilo visual aplicado cuando la pastilla está en modo lectura.
+
+  // Read-mode chips support both interactive and static variants without
+  // duplicating the edit-mode form styles.
   const variantClassName = variant === "static" ? styles.chipStatic : styles.chipInteractive;
-  // Permite mezclar los estilos del consumidor con los del componente base.
+
+  // Consumer classes extend the base chip/editor styles instead of replacing
+  // them, keeping shared spacing and keyboard affordances intact.
   const combinedClassName = [
     className,
     isEditing ? styles.editor : styles.chip,
@@ -39,7 +43,8 @@ const TagChip = ({
     .join(" ");
   const resolvedRemoveAriaLabel = removeAriaLabel || t("buttons.removeItem", {}, "Eliminar elemento");
 
-  // Reproduce los atajos de teclado usados previamente (Enter confirma, Escape cancela).
+  // Keep the compact editor keyboard contract aligned with the profile/list
+  // editing flows that use this chip.
   const handleKeyDown = (event) => {
     if (event.key === "Enter") {
       event.preventDefault();
@@ -115,6 +120,7 @@ const TagChip = ({
           type="button"
           className={styles.remove}
           onClick={(event) => {
+            // Removing a chip must not trigger the chip-level edit/open action.
             event.stopPropagation();
             onRemove();
           }}

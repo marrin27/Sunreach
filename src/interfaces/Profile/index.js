@@ -1,8 +1,8 @@
 /**
- * Frontera de módulo Profile:
- * - `Profile.page.jsx`: entry de interfaz y composición principal.
- * - `hooks/`: estado de dominio, navegación y acciones.
- * - `adapters/`: contratos de comportamiento del feed.
- * - `parts/`: header, timeline, aside y modales del perfil.
+ * Profile module boundary:
+ * - `Profile.page.jsx`: interface entrypoint and page composition.
+ * - `hooks/`: domain state, navigation, and actions.
+ * - `adapters/`: feed behavior contracts.
+ * - `parts/`: profile header, timeline, aside, and modals.
  */
 export { default } from "./Profile.page";

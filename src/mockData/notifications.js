@@ -1,4 +1,10 @@
-// Datos canónicos simulados para notificaciones.
+/**
+ * Canonical simulated notification seed data.
+ *
+ * Templates intentionally reference existing news/comment/reply ids. The
+ * notification repository resolves those ids and drops invalid templates instead
+ * of allowing UI code to invent notification targets.
+ */
 
 /**
  * Fixed seed date used to keep notification relative times stable.
@@ -9,6 +15,9 @@ export const NOTIFICATION_NEWS_SEED_DATE = "2024-10-18T10:15:00.000Z";
 
 /**
  * Notification templates that point to existing news/comments/replies.
+ *
+ * `eventText` is backend-like seed content, not component copy; UI labels still
+ * belong in i18n resources.
  *
  * @type {Array<Object>}
  */

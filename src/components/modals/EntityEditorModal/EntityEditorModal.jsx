@@ -5,16 +5,12 @@ import modalStyles from "../../../styles/ModalEditor.module.css";
 import { useI18n } from "../../../contexts/I18nContext";
 
 /**
- * Shell del modal:
- * - backdrop
- * - contenedor/marco
- * - header
- * - body (estructura + scroll)
- * - footer con acciones
+ * Modal shell for entity editors.
  *
- * Patrones de contenido (campos, inputs, radios y variantes de bloques de edición)
- * viven en `src/styles/EntityEditorPatterns.module.css` y se consumen desde
- * `EntityEditorForm`, `EditorField` y consumidores específicos como `ListEditorModal`.
+ * Owns the backdrop, frame, header, scrollable body, and optional action footer.
+ * Field/content patterns live in `src/styles/EntityEditorPatterns.module.css`
+ * and are consumed by `EntityEditorForm`, `EditorField`, and specific consumers
+ * such as `ListEditorModal`.
  */
 
 export default function EntityEditorModal({

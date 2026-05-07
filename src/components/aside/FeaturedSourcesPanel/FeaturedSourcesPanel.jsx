@@ -2,10 +2,10 @@ import styles from "./FeaturedSourcesPanel.module.css";
 import { useI18n } from "../../../contexts/I18nContext";
 
 /**
- * Panel reutilizable para mostrar fuentes destacadas en el aside.
- * Replica el módulo de "Fuentes sugeridas" de la portada y añade
- * la descripción corta de cada perfil para unificarlo con el diseño
- * anterior de "Creadoras destacadas".
+ * Reusable panel for featured profile sources in aside rails.
+ *
+ * Mirrors the Home suggested-sources module while including short profile
+ * descriptions needed by the previous featured-creators design.
  */
 export default function FeaturedSourcesPanel({
   title,

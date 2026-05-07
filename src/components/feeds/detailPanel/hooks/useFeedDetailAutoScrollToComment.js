@@ -1,13 +1,10 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Contrato:
- * - Entradas: `selectedCommentId`, refs externos (`scrollRef`) e ids de entidad (`currentNewsId`/`resolvedNewsId`).
- * - Salida: no retorna valor; aplica auto-scroll al comentario seleccionado cuando corresponde.
- * - Casos borde:
- *   - Sin root (`scrollRef.current`): no-op.
- *   - Sin target (`[data-comment-id]`): no-op.
- *   - React StrictMode: protegido por `lastAutoScrollCommentRef` para evitar dobles scroll al mismo destino.
+ * Auto-scrolls the selected comment into view once per news/comment target.
+ *
+ * Missing roots or comment elements are no-ops. The last target ref prevents
+ * duplicate scrolls to the same destination under React StrictMode.
  */
 export function useFeedDetailAutoScrollToComment({ selectedCommentId, currentNewsId, resolvedNewsId, scrollRef }) {
   const lastAutoScrollCommentRef = useRef({ newsId: null, commentId: null });

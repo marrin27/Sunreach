@@ -1,5 +1,5 @@
 /**
- * @file Ruta de aplicación para NotificationsPage.
+ * @file Application route for NotificationsPage.
  */
 import NotificationsPage from "@/interfaces/Notifications";
 import ScopedPageRoute from "@/application/state/createScopedPageRoute";

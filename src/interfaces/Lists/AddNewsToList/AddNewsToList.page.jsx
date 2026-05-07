@@ -16,10 +16,10 @@ import { useI18n } from "../../../contexts/I18nContext";
 import { getListDisplayName } from "../../../features/lists/model/listFormatting";
 
 /**
- * Vista de "Añadir noticias a una lista".
- * Esta versión está adaptada para integrarse correctamente en ListsPage.jsx,
- * usando su propio scroll-container interno pero sin interferir con el scroll
- * principal del layout de tres columnas.
+ * Renders the add-news flow inside the Lists interface.
+ *
+ * Uses its own inner scroll container so search results can scroll without
+ * interfering with the main three-column layout scroll owner.
  */
 export default function AddNewsToListView({
   targetList,
@@ -54,14 +54,14 @@ export default function AddNewsToListView({
     return { ...dataset, news: limitedNews };
   }, [activeTab, datasetByMode]);
 
-  // Reset pestaña al hacer nueva búsqueda
+  // New searches always start from the top tab and top scroll position.
   useEffect(() => {
     setActiveTab("top");
     const node = resultsScrollRef.current;
     if (node) node.scrollTop = 0;
   }, [submittedQuery]);
 
-  // Borrar query cuando borras el campo
+  // Clearing the input exits search mode without requiring an explicit submit.
   useEffect(() => {
     if (searchValue.trim() === "" && submittedQuery !== "") {
       setSubmittedQuery("");
@@ -89,7 +89,7 @@ export default function AddNewsToListView({
     <section className={styles.searchResults} aria-label={t("lists.addNewsAria", {}, "Añadir noticias a una lista")}>
       <div className={scrollClasses} ref={resultsScrollRef}>
         
-        {/* HEADER FIJO */}
+        {/* Sticky header */}
         <div className={styles.resultsSticky}>
           <form
             className={`${styles.searchRow} ${styles.searchHeader}`.trim()}
@@ -122,7 +122,7 @@ export default function AddNewsToListView({
           </form>
         </div>
 
-        {/* CUERPO */}
+        {/* Results body */}
         <div className={styles.resultsBody}>
           <header className={styles.resultsHeader}>
             <div className={styles.resultsHeadline}>
@@ -139,7 +139,7 @@ export default function AddNewsToListView({
             />
           </header>
 
-          {/* LISTADO DE NEWS */}
+          {/* News list */}
           {activeResultSet.news.length > 0 ? (
             <section aria-label={t("lists.availablePosts", {}, "Publicaciones disponibles")}>
               <FeedItemList

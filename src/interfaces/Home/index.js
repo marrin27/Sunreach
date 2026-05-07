@@ -1,11 +1,11 @@
 /**
- * Frontera de módulos Home:
- * - `Home.page.jsx`: solo render/UI composition + providers.
- * - `hooks/`: estado de dominio, side-effects y handlers.
- * - `adapters/`: contratos de comportamiento del feed.
- * - `routing/`: navegacion local con snapshot de Home.
- * - `feature-data/`: fuentes de datos, API, selectores y publicación.
+ * Home module boundary:
+ * - `Home.page.jsx`: render/UI composition and providers only.
+ * - `hooks/`: domain state, side effects, and handlers.
+ * - `adapters/`: feed behavior contracts.
+ * - `routing/`: local navigation with Home snapshots.
+ * - `feature-data/`: data sources, API, selectors, and publishing.
  *
- * Regla de mantenimiento: no mover lógica de negocio de vuelta a `Home.page.jsx`.
+ * Maintenance rule: do not move business logic back into `Home.page.jsx`.
  */
 export { default } from "./Home.page";

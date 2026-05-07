@@ -1,5 +1,5 @@
 /**
- * @file Ruta de aplicación para ForumsPage.
+ * @file Application route for ForumsPage.
  */
 import ForumsPage from "@/interfaces/Forums";
 import DynamicScopedPageRoute from "@/application/state/createDynamicScopedPageRoute";

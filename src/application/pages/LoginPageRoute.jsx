@@ -1,5 +1,5 @@
 /**
- * @file Ruta de aplicación para LoginPage.
+ * @file Application route for LoginPage.
  */
 import LoginPage from "@/interfaces/Login";
 import { useUiStore } from "@/application/state/uiStore";

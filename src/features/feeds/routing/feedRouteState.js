@@ -1,3 +1,10 @@
+/**
+ * Feed route state helpers.
+ *
+ * Feed detail navigation stores origin data as stable view keys plus snapshots.
+ * This module is the translation layer between those keys and real application
+ * paths, so close/back flows do not need to know which interface opened detail.
+ */
 import {
   buildExploreTabPath,
   buildForumsTabPath,
@@ -72,6 +79,10 @@ export function normalizeProfileHandle(value) {
 /**
  * Resolves the view-state owner key for the current app section.
  *
+ * Maps UI section labels to stable keys used for view-state scoping. This ensures
+ * consistent state management across navigation. Special handling for trends and
+ * profiles to include identifiers in the key.
+ *
  * @param {string} activeSection - Current navigation section label.
  * @param {string} activeProfileHandle - Active profile handle, when on Profile.
  * @param {string} activeTrendId - Active trend id, when on Trend detail.
@@ -92,9 +103,13 @@ export function resolveOriginViewKey(activeSection, activeProfileHandle, activeT
     case "Siguiendo":
       return "following";
     case "Explorar":
+      // Trend detail has its own memory owner; plain Explore state should not be
+      // overwritten when a trend opens an embedded feed detail.
       return activeTrendId ? `trend-${sanitizeRouteSegment(activeTrendId)}` : "explore";
     case "Perfil": {
       const handle = normalizeProfileHandle(activeProfileHandle);
+      // Profile routes are handle-owned. The default handle keeps legacy shell
+      // calls renderable until the active profile is known.
       return handle ? `profile:${handle}` : "profile:@tu_redaccion";
     }
     default:
@@ -104,6 +119,10 @@ export function resolveOriginViewKey(activeSection, activeProfileHandle, activeT
 
 /**
  * Reconstructs a route path from a stored origin view key and snapshot.
+ *
+ * This function reverses the origin view key resolution, building actual URLs
+ * from stored state. Used for navigation restoration after detail views.
+ * Falls back gracefully for unknown keys.
  *
  * @param {string} originViewKey - View-state owner key.
  * @param {Object} [originSnapshot={}] - Stored view-state snapshot.
@@ -115,6 +134,8 @@ export function buildPathFromOrigin(originViewKey, originSnapshot = {}) {
 
   if (originViewKey === "home") return HOME_PATH;
   if (originViewKey === "forums") {
+    // Forums overview can restore both the main tab and topic filter from one
+    // snapshot; detail forums use a different origin key upstream.
     return buildForumsTabPath(snapshot.activeTab, { topicId: snapshot.topicId ?? null });
   }
   if (originViewKey === "lists") {
@@ -132,6 +153,7 @@ export function buildPathFromOrigin(originViewKey, originSnapshot = {}) {
   }
   if (originViewKey === "explore-search") return buildSearchResultsPath();
   if (originViewKey.startsWith("trend-")) {
+    // Extract trend ID from prefixed key
     const trendId = sanitizeRouteSegment(originViewKey.replace("trend-", ""));
     return buildTrendPath(trendId);
   }

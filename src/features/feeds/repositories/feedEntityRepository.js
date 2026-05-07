@@ -63,16 +63,18 @@ function getProfileTimelineNews() {
  * Retrieves the broad canonical news pool used by non-forum detail resolution.
  *
  * Lists are intentionally searched later because list items may wrap or copy
- * news records and should not override primary news sources.
+ * news records and should not override primary news sources. This prevents
+ * duplicate or stale data from lists taking precedence over authoritative sources.
  *
  * @returns {Array<Object>} News records from shared news, notifications, history, and profiles.
  */
 export function getCanonicalNewsEntities() {
   return [
-    ...buildMockNews(),
-    ...getNotificationNews(),
-    ...getHistoryNews(),
-    ...getProfileTimelineNews(),
+    ...buildMockNews(), // Primary shared news dataset
+    ...getNotificationNews(), // Notification-embedded news
+    ...getHistoryNews(), // User history news
+    ...getProfileTimelineNews(), // Profile timeline news
+    // Lists excluded here - searched separately to avoid overriding canonical records
   ];
 }
 
@@ -80,7 +82,8 @@ export function getCanonicalNewsEntities() {
  * Finds a news entity by id across canonical news and list-contained news.
  *
  * Multi-page news can be opened by page id, so nested `pages` are checked before
- * falling back to list-contained news.
+ * falling back to list-contained news. This ensures page-level deep linking works
+ * while maintaining news-level fallback.
  *
  * @param {string|number} newsId - News or page id to resolve.
  * @returns {Object|null} Matching news/page record, or null when unresolved.
@@ -90,9 +93,11 @@ function findNewsById(newsId) {
 
   const newsCollection = getCanonicalNewsEntities();
 
+  // Priority 1: Search in canonical news sources (shared news, notifications, history, profiles)
   for (const news of newsCollection) {
     if (String(news.id) === String(newsId)) return news;
 
+    // Check nested pages within multi-page news for direct page linking
     const pageMatch = (news.pages ?? []).find(
       (page) => String(page.id) === String(newsId)
     );
@@ -100,6 +105,7 @@ function findNewsById(newsId) {
     if (pageMatch) return pageMatch;
   }
 
+  // Priority 2: Fallback to list-contained news (lists may wrap or copy news records)
   for (const list of getListsOverview()) {
     const match = (list.news ?? []).find(
       (item) => String(item.id) === String(newsId)

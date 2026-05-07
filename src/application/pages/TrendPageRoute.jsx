@@ -1,5 +1,5 @@
 /**
- * @file Ruta de aplicación para TrendPage.
+ * @file Application route for TrendPage.
  */
 import TrendDetailPage from "@/interfaces/Explore/TrendDetail";
 import ScopedPageRoute from "@/application/state/createScopedPageRoute";

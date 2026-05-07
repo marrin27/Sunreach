@@ -1,8 +1,8 @@
 /**
- * Frontera de módulo Notificaciones:
- * - `Notifications.page.jsx`: entry de interfaz y composición general.
- * - `hooks/`: hooks/controladores del flujo.
- * - `feature-data/`: tabs y selectores derivados.
- * - `parts/`: bloques visuales específicos de notificaciones.
+ * Notifications module boundary:
+ * - `Notifications.page.jsx`: interface entrypoint and page composition.
+ * - `hooks/`: flow hooks and controllers.
+ * - `feature-data/`: tabs and derived selectors.
+ * - `parts/`: visual blocks owned by notifications.
  */
 export { default } from "./Notifications.page";

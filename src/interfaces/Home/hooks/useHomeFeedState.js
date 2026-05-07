@@ -84,6 +84,9 @@ export default function useHomeFeedState({
   const { activeForumFeed, feedForumItems, homeFeedNews } = forumHomeFeedData;
 
   useEffect(() => {
+    // `initialActiveFeedTab` is route-derived, while tab clicks are local. Rehydrate
+    // only when the route identity changes so intermediate shell renders cannot
+    // overwrite a user's current tab selection.
     if (hydratedFeedRouteRef.current === routeIdentity) {
       return;
     }
@@ -109,6 +112,8 @@ export default function useHomeFeedState({
           return;
         }
 
+        // Home intentionally caps the hydrated mock feed here instead of in the
+        // repository so other views can request the full backend-like dataset.
         setNewsCollection(data.slice(0, HOME_LIMITS.newsFeedMaxNews));
         setTimeReference(Date.now());
       } catch (error) {
@@ -119,6 +124,7 @@ export default function useHomeFeedState({
         console.error("Failed to load home news", error);
         setNewsError("No se pudieron cargar las noticias. Inténtalo de nuevo más tarde.");
       } finally {
+        // Ensure loading state is cleared only if still active
         if (isActive) {
           setIsLoadingNews(false);
         }
@@ -127,6 +133,8 @@ export default function useHomeFeedState({
 
     loadNews();
 
+    // The repository is synchronous today, but the effect keeps the async guard
+    // because the Home contract already treats feed loading as replaceable I/O.
     return () => {
       isActive = false;
     };
