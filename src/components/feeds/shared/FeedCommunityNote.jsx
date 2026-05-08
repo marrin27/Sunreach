@@ -1,4 +1,4 @@
-import { getReputationState } from "../reputation";
+import { getReputationState } from "../news/reputationState";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./FeedCommunityNote.module.css";
 

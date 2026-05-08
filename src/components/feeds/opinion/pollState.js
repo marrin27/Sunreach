@@ -1,4 +1,4 @@
-import { formatNumber } from "../../utils/numbers";
+import { formatNumber } from "@/utils/numbers";
 
 /**
  * Builds the initial vote count map for poll options.

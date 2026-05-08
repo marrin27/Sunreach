@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
-import IconButton from "../IconButton";
-import { getInitials } from "../../../utils/text";
+import IconButton from "../../IconButton";
+import { getInitials } from "../../../../utils/text";
 import localStyles from "./ExploreSearchBar.module.css";
 import { buildSearchSegments, hasCommandSegments } from "./ExploreSearchBar.helpers";
 import { useI18n } from "@/i18n/I18nContext";

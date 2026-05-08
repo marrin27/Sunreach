@@ -8,7 +8,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * Modal shell for entity editors.
  *
  * Owns the backdrop, frame, header, scrollable body, and optional action footer.
- * Field/content patterns live in `styles/EntityEditorPatterns.module.css`
+ * Field/content patterns live with their owning form and part modules.
  * and are consumed by `EntityEditorForm`, `EditorField`, and specific consumers
  * such as `ListEditorModal`.
  */

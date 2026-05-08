@@ -1,14 +1,14 @@
 import { render, screen } from "@testing-library/react";
 
 import { I18nProvider } from "@/i18n/I18nContext";
-import { FeedItemList } from "./index";
+import FeedItemList from "./FeedItemList";
 
-jest.mock("./news/NewsCard", () => ({
+jest.mock("../news/NewsCard", () => ({
   __esModule: true,
   default: ({ news }) => <article data-testid="news-card">{news.id}</article>,
 }));
 
-jest.mock("./opinion/card/OpinionCard", () => ({
+jest.mock("../opinion/card/OpinionCard", () => ({
   __esModule: true,
   default: ({ opinion }) => <article data-testid="opinion-card">{opinion.id}</article>,
 }));

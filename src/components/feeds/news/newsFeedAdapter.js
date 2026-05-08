@@ -1,5 +1,5 @@
 import { formatNewsRelativeTimeLabel } from "../../../utils/date";
-import { getReputationState } from "../reputation";
+import { getReputationState } from "./reputationState";
 import NewsDetailPanel from "./NewsDetailPanel";
 import NewsStatusLabel from "../shared/NewsStatusLabel";
 import TagChip from "../../uiUtils/TagChip";

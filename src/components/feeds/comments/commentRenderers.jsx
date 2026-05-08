@@ -1,4 +1,4 @@
-import { getLinkPreviewData } from "../linkPreviews";
+import { getLinkPreviewData } from "../linkPreviews/linkPreviewData";
 import { formatMention, resolveProfileForEntry, combineClassNames } from "./hooks/threadUtils";
 import styles from "./FeedItemComments.module.css";
 

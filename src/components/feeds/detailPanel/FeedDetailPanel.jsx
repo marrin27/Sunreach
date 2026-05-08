@@ -8,7 +8,7 @@ import FeedDetailFooter from "./parts/FeedDetailFooter/FeedDetailFooter";
 import FeedDetailDiscussionToolbar from "./parts/FeedDetailDiscussionToolbar/FeedDetailDiscussionToolbar";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import { NewsProfileProvider, useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
-import { NewsThreadProvider } from "@/components/feeds/comments/context/NewsThreadContext";
+import { FeedThreadProvider } from "@/components/feeds/comments/context/FeedThreadContext";
 import { createNewsCardConfig } from "../news/newsFeedAdapter";
 import { useFeedDetailController } from "./hooks/useFeedDetailController";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
@@ -209,7 +209,7 @@ export function FeedDetailPanel({
     </>
   );
 
-  const newsThreadContextValue = {
+  const FeedThreadContextValue = {
     ...derived.commentThreadContextValue,
     renderReactionButtons,
   };
@@ -244,7 +244,7 @@ export function FeedDetailPanel({
 
   const detailPanelContent = (
     <NewsProfileProvider onOpenProfile={resolvedOpenProfile}>
-      <NewsThreadProvider value={newsThreadContextValue}>
+      <FeedThreadProvider value={FeedThreadContextValue}>
         <div ref={refs.containerRef} className={`${containerClassName}`.trim()}>
           {!hideHeader ? (
             <FeedDetailHeader
@@ -345,7 +345,7 @@ export function FeedDetailPanel({
             />
           ) : null}
         </div>
-      </NewsThreadProvider>
+      </FeedThreadProvider>
     </NewsProfileProvider>
   );
 

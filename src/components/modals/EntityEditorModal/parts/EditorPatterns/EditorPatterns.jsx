@@ -1,4 +1,4 @@
-import styles from "../styles/EntityEditorPatterns.module.css";
+import styles from "./EditorPatterns.module.css";
 
 export function EditorFieldHeader({ label, children, className = "" }) {
   return (

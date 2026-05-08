@@ -5,7 +5,7 @@ import {
   getPollTimeStatus,
   subscribeToPollState,
   updatePollState,
-} from "../../polls";
+} from "../../opinion/pollState";
 
 /**
  * Subscribes a feed opinion card to its poll state.

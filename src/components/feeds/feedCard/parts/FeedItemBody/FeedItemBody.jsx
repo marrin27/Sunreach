@@ -7,7 +7,7 @@ import FeedItemMediaGrid from "../FeedItemMediaGrid/FeedItemMediaGrid";
 import FeedItemLinkPreviews from "../FeedItemLinkPreviews/FeedItemLinkPreviews";
 import FeedVideoPlayer from "../../../media/FeedVideoPlayer";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";
-import { getReputationState } from "../../../reputation";
+import { getReputationState } from "../../../news/reputationState";
 
 /**
  * Renders the shared feed-card body for news-like entities.

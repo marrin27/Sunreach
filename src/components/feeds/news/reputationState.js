@@ -1,4 +1,4 @@
-import { formatRelativeTime } from "../../utils/date";
+import { formatRelativeTime } from "@/utils/date";
 
 const STATUS_CONFIG = {
   veraz: {

@@ -1,10 +1,11 @@
-import patternStyles from "./styles/EntityEditorPatterns.module.css";
-import { EditorField, EditorTextarea, EditorTextInput } from "./parts";
+import EditorField from "../EditorField/EditorField";
+import EditorTextarea from "../EditorTextarea/EditorTextarea";
+import EditorTextInput from "../EditorTextInput/EditorTextInput";
 import formStyles from "./EntityEditorForm.module.css";
 
 const FIELD_LAYOUT_CLASS_BY_VARIANT = {
   standard: "",
-  afterMedia: patternStyles.afterMediaEditorField,
+  afterMedia: formStyles.afterMediaEditorField,
   fullBleed: formStyles.fieldFullBleed,
   compact: formStyles.fieldCompact,
 };
@@ -53,16 +54,16 @@ function renderRadioField(fieldConfig, fieldClassName) {
       helperText={helperText}
       fieldClassName={fieldClassName}
     >
-      <fieldset className={patternStyles.radioGroup}>
+      <fieldset className={formStyles.radioGroup}>
         <legend>{label}</legend>
-        <div className={patternStyles.radioGroupOptions}>
+        <div className={formStyles.radioGroupOptions}>
           {options.map((option, optionIndex) => {
             const optionId = `${id}-option-${optionIndex}`;
 
             return (
               <label
                 key={option.id ?? optionId}
-                className={patternStyles.radioOption}
+                className={formStyles.radioOption}
                 htmlFor={optionId}
               >
                 <input

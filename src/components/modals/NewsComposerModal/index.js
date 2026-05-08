@@ -6,10 +6,10 @@ export {
   createComposerEntry,
   resolveComposerLinkItems,
   resolveComposerMediaItems,
-} from "./newsComposerDraft.js";
+} from "./state/newsComposerDraft.js";
 export {
   CROP_RATIO_OPTIONS,
   NEWS_COMPOSER_MODAL_TITLE,
   NEWS_COMPOSER_MODAL_ARIA_LABEL,
   findCropOptionByAspect,
-} from "./newsComposerConfig.js";
+} from "./config/newsComposerConfig.js";

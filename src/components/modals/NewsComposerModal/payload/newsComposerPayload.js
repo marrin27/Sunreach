@@ -1,4 +1,4 @@
-import { NEWS_COMPOSER_LIMITS } from "./newsComposerConfig";
+import { NEWS_COMPOSER_LIMITS } from "../config/newsComposerConfig";
 
 /**
  * Normalizes free-form composer text before validation or payload creation.

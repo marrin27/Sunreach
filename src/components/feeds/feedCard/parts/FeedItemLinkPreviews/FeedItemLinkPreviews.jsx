@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { getLinkPreviewData } from "../../../linkPreviews";
+import { getLinkPreviewData } from "../../../linkPreviews/linkPreviewData";
 
 /**
  * Renders normalized link preview cards for a feed item.

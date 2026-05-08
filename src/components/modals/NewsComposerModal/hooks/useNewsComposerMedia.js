@@ -4,7 +4,7 @@ import {
   CROP_RATIO_OPTIONS,
   findCropOptionByAspect,
   NEWS_COMPOSER_LIMITS,
-} from "../newsComposerConfig";
+} from "../config/newsComposerConfig";
 import {
   getMediaValidationMessage,
   validateMediaFile,

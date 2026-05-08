@@ -2,8 +2,8 @@ import { MediaCropModal } from "../MediaCropModal";
 import {
   NEWS_COMPOSER_MODAL_ARIA_LABEL,
   NEWS_COMPOSER_MODAL_TITLE,
-} from "./newsComposerConfig";
-import { isOpinionPresetNews } from "./newsComposerDraft";
+} from "./config/newsComposerConfig";
+import { isOpinionPresetNews } from "./state/newsComposerDraft";
 import styles from "./NewsComposerModal.module.css";
 import { NewsComposerProvider } from "./context/NewsComposerContext";
 import useNewsComposerController from "./hooks/useNewsComposerController";

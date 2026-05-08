@@ -51,7 +51,7 @@ jest.mock("../../../../components/aside/FeaturedSourcesPanel", () => ({
   },
 }));
 
-jest.mock("../../../../components/uiUtils/ExploreSearchBar", () => ({
+jest.mock("../../../../components/uiUtils/bar/ExploreSearchBar", () => ({
   __esModule: true,
   default: function MockExploreSearchBar({ value, onSubmit }) {
     return (

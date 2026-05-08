@@ -1,5 +1,4 @@
 import { cloneElement, isValidElement } from "react";
-import patternStyles from "../styles/EntityEditorPatterns.module.css";
 import styles from "./EditorField.module.css";
 
 /**
@@ -20,7 +19,7 @@ export default function EditorField({
   fieldClassName,
   children,
 }) {
-  const fieldClassNames = [patternStyles.modalField, fieldClassName]
+  const fieldClassNames = [styles.modalField, fieldClassName]
     .filter(Boolean)
     .join(" ");
 
@@ -50,7 +49,7 @@ export default function EditorField({
       {childWithA11yProps}
       {errorText ? (
         <p
-          className={`${patternStyles.modalHelperText} ${styles.errorText}`.trim()}
+          className={`${styles.modalHelperText} ${styles.errorText}`.trim()}
           role="alert"
           id={errorMessageId ?? undefined}
         >

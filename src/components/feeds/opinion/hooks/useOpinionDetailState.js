@@ -9,7 +9,7 @@ import {
   getPollTimeStatus,
   getPollTotalVotes,
   subscribeToPollState,
-} from "../../polls";
+} from "../pollState";
 
 /**
  * Builds derived state for the opinion detail panel.

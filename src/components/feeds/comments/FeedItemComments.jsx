@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
-import { NewsThreadProvider, useNewsThread } from "@/components/feeds/comments/context/NewsThreadContext";
-import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";
+import { FeedThreadProvider, useFeedThread } from "@/components/feeds/comments/context/FeedThreadContext";
+import ContextNoticeBar from "../../uiUtils/bar/ContextNoticeBar";
 import FeedItemCommentComposer from "./parts/FeedItemCommentComposer/FeedItemCommentComposer";
 import FeedItemCommentThread from "./parts/FeedItemCommentThread/FeedItemCommentThread";
 import FeedItemCommentToolbar from "./parts/FeedItemCommentToolbar/FeedItemCommentToolbar";
@@ -23,7 +23,7 @@ import styles from "./FeedItemComments.module.css";
  * Renders the comment list and owns the DOM behavior around active reply threads.
  *
  * This component bridges three sources of state: direct props from feed cards,
- * optional `NewsThreadContext` values from detail panels, and local transient
+ * optional `FeedThreadContext` values from detail panels, and local transient
  * state from `useFeedItemComments`. It also reports thread notice visibility to
  * the parent detail panel without forcing scroll progress through React state.
  *
@@ -71,7 +71,7 @@ function FeedItemCommentsContent({
   visibilityRootMargin = "-72px 0px 0px 0px",
   variant = "default",
 }) {
-  const threadContext = useNewsThread();
+  const threadContext = useFeedThread();
   const { t } = useI18n();
   const selectedCommentId = selectedCommentIdProp ?? threadContext?.selectedCommentId;
   const selectedComment = selectedCommentProp ?? threadContext?.selectedComment;
@@ -435,12 +435,12 @@ function FeedItemCommentsContent({
  * Public comment list wrapper.
  *
  * Feed cards can render with plain props, while detail panels can opt into a
- * local `NewsThreadProvider` so deeply nested comment controls read the same
+ * local `FeedThreadProvider` so deeply nested comment controls read the same
  * selected-thread contract without prop drilling.
  *
  * @param {Object} props - Wrapper props.
  * @param {Array<Object>} [props.comments=[]] - Comment entities to render.
- * @param {Object} [props.threadContextValue] - Optional `NewsThreadContext` value.
+ * @param {Object} [props.threadContextValue] - Optional `FeedThreadContext` value.
  * @param {boolean} [props.useThreadProvider=false] - Whether to mount a local thread provider.
  * @returns {import("react").ReactElement} Comment list content, optionally provider-wrapped.
  */
@@ -448,7 +448,7 @@ export default function FeedItemComments({ comments = [], threadContextValue, us
   const content = <FeedItemCommentsContent comments={comments} {...props} />;
 
   if (useThreadProvider) {
-    return <NewsThreadProvider value={threadContextValue}>{content}</NewsThreadProvider>;
+    return <FeedThreadProvider value={threadContextValue}>{content}</FeedThreadProvider>;
   }
 
   return content;

@@ -3,8 +3,8 @@ import {
   evaluateComposerEntry,
   hasInvalidComposerEntries,
   markComposerDraftValidation,
-} from "./newsComposerPayload";
-import { createComposerDraft, createComposerEntry } from "./newsComposerDraft";
+} from "../payload/newsComposerPayload";
+import { createComposerDraft, createComposerEntry } from "../state/newsComposerDraft";
 
 function buildDraft(overrides = {}) {
   return {

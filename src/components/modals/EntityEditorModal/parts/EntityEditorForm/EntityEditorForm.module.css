@@ -1,0 +1,52 @@
+.afterMediaEditorField {
+  margin-top: 40px;
+}
+
+.fieldFullBleed {
+  margin-left: -24px;
+  margin-right: -24px;
+}
+
+.fieldCompact {
+  gap: 6px;
+}
+
+.radioGroup {
+  margin: 0;
+  padding: 6px 0 0;
+  border: 0;
+}
+
+.radioGroup legend {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted-text);
+}
+
+.radioGroupOptions {
+  display: flex;
+  gap: 12px;
+}
+
+.radioOption {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: var(--border-default);
+  background: var(--color-white);
+}
+
+.radioOption input[type="radio"] {
+  accent-color: var(--color-brand-primary);
+}
+
+@media (max-width: 640px) {
+  .fieldFullBleed {
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+}

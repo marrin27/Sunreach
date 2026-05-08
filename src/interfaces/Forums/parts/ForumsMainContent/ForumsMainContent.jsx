@@ -1,5 +1,5 @@
 import { NewsDetailPanel } from "../../../../components/feeds";
-import ContextNoticeBar from "../../../../components/uiUtils/ContextNoticeBar";
+import ContextNoticeBar from "../../../../components/uiUtils/bar/ContextNoticeBar";
 import { SEARCH_INPUT_LIMITS } from "../../../../components/uiUtils/searchLimits";
 import { ForumDetailProvider } from "../../contexts/ForumDetailContext";
 import ForumDetailView from "../../ForumDetail";

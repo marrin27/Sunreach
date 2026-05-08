@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { SecondaryOptionsMenu } from "../../../../menus/SecondaryOptionsMenu";
-import { buildSecondaryMenuItems } from "../../../secondaryMenuOptions";
+import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useI18n } from "@/i18n/I18nContext";
 

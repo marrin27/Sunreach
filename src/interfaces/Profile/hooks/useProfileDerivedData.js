@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
-import { buildSecondaryMenuItems } from "../../../components/feeds/secondaryMenuOptions";
+import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
 
 /**
  * Builds repository-backed profile data and derived display values.

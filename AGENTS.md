@@ -75,6 +75,7 @@ Reglas adicionales:
 * El encabezado del detalle de listas debe permanecer fijo durante el scroll igual que TrendDetail; evita cualquier overflow o padding extra que lo desancle.
 * Evita aÃ±adir padding o mÃ¡rgenes horizontales extra en listados principales (news, debates, etc.); replica Ãºnicamente los insets que existan en la vista de referencia.
 * No dejar archivos que solo contengan imports salvo que sean `index.js`/barrel exports. Si un archivo no-index queda como puente de imports, se fusiona con su consumidor real o se elimina.
+* No crear `src/shared/`. Si algo debe ser compartido, ubicarlo por mÃ­nimo subÃ¡rbol comÃºn real (`components/{familia}`, `features/{dominio}`, `interfaces/{Vista}` o `utils/` solo si es transversal de verdad). Cualquier carpeta `shared/` nueva requiere decisiÃ³n explÃ­cita previa.
 
 
 ---

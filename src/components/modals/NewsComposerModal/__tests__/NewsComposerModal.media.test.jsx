@@ -2,9 +2,9 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
 import { I18nProvider } from "@/i18n/I18nContext";
-import NewsComposerModal from "./NewsComposerModal";
+import NewsComposerModal from "../NewsComposerModal";
 
-jest.mock("../../../utils/mediaValidation", () => ({
+jest.mock("../../../../utils/mediaValidation", () => ({
   getMediaValidationMessage: jest.fn(() => "Archivo no valido"),
   validateMediaFile: jest.fn(async () => ({
     isValid: true,

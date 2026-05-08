@@ -1,4 +1,4 @@
-import EditorField from "./EditorField";
+import EditorField from "../EditorField/EditorField";
 
 /**
  * EditorTextInput component.

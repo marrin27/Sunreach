@@ -16,14 +16,14 @@ import {
   isOpinionPresetNews,
   resolveOpinionTypeFromPresetNews,
   resolvePollOptionsFromPresetNews,
-} from "../newsComposerDraft.js";
+} from "../state/newsComposerDraft.js";
 import {
   buildNewsComposerPayload,
   evaluateComposerEntry,
   getComposerEntries,
   hasInvalidComposerEntries,
   markComposerDraftValidation,
-} from "../newsComposerPayload";
+} from "../payload/newsComposerPayload";
 import useNewsComposerDropdowns from "./useNewsComposerDropdowns";
 import useNewsComposerMedia from "./useNewsComposerMedia";
 import useNewsComposerPoll from "./useNewsComposerPoll";
