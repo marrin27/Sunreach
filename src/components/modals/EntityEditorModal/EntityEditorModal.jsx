@@ -1,14 +1,14 @@
 import { useState } from "react";
 import IconButton from "../../uiUtils/IconButton";
 import ConfirmationDialog from "../../uiUtils/ConfirmationDialog";
-import modalStyles from "../../../styles/ModalEditor.module.css";
+import modalStyles from "./EntityEditorModal.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Modal shell for entity editors.
  *
  * Owns the backdrop, frame, header, scrollable body, and optional action footer.
- * Field/content patterns live in `src/styles/EntityEditorPatterns.module.css`
+ * Field/content patterns live in `styles/EntityEditorPatterns.module.css`
  * and are consumed by `EntityEditorForm`, `EditorField`, and specific consumers
  * such as `ListEditorModal`.
  */

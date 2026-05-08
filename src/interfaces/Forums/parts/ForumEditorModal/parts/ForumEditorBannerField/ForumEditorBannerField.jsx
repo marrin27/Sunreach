@@ -1,4 +1,8 @@
-import entityEditorPatterns from "../../../../../../styles/EntityEditorPatterns.module.css";
+import {
+  EditorCoverUpload,
+  EditorMediaSection,
+  EditorMediaStage,
+} from "../../../../../../components/modals/EntityEditorModal";
 import { useI18n } from "@/i18n/I18nContext";
 import { useForumEditorBannerState } from "../../context/ForumEditorModalContext";
 import styles from "./ForumEditorBannerField.module.css";
@@ -40,38 +44,18 @@ export default function ForumEditorBannerField() {
   const { draft, onRequestFile, onFileChange, fileInputRef } = useForumEditorBannerState();
 
   return (
-    <section className={`${entityEditorPatterns.mediaEditor} ${styles.bannerField}`.trim()}>
-      <div className={entityEditorPatterns.mediaPreviewStage}>
-        <div className={entityEditorPatterns.mediaCoverContainer} data-has-image={draft.bannerPreview ? "true" : "false"}>
-          <div className={entityEditorPatterns.modalCoverWrapper}>
-            {draft.bannerPreview ? (
-              <img
-                src={draft.bannerPreview}
-                alt={t("forum.bannerPreviewAlt", {}, "Previsualización del banner del foro")}
-                className={entityEditorPatterns.modalCoverImage}
-                style={buildCropImageStyle(draft.bannerCrop)}
-              />
-            ) : null}
-            <button
-              type="button"
-              className={entityEditorPatterns.coverActionButton}
-              onClick={onRequestFile}
-              aria-label={t("forum.changeBanner", {}, "Cambiar banner del foro")}
-            >
-              <span className={entityEditorPatterns.coverCameraBadge} aria-hidden="true">
-                <i className="fa-solid fa-camera"></i>
-              </span>
-            </button>
-          </div>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            className={entityEditorPatterns.hiddenFileInput}
-            onChange={onFileChange}
-          />
-        </div>
-      </div>
-    </section>
+    <EditorMediaSection className={styles.bannerField}>
+      <EditorMediaStage>
+        <EditorCoverUpload
+          previewUrl={draft.bannerPreview}
+          previewAlt={t("forum.bannerPreviewAlt", {}, "PrevisualizaciÃ³n del banner del foro")}
+          imageStyle={buildCropImageStyle(draft.bannerCrop)}
+          onRequestFile={onRequestFile}
+          fileInputRef={fileInputRef}
+          onFileChange={onFileChange}
+          actionLabel={t("forum.changeBanner", {}, "Cambiar banner del foro")}
+        />
+      </EditorMediaStage>
+    </EditorMediaSection>
   );
 }

@@ -1,4 +1,4 @@
-import avatarIndicatorStyles from "../../../styles/AvatarPresenceIndicator.module.css";
+import AvatarPresenceIndicator from "../AvatarPresenceIndicator";
 import styles from "./EntityFilterBar.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
@@ -66,9 +66,11 @@ export default function EntityFilterBar({
               aria-pressed={isActive}
               onClick={() => onToggle?.(item.id)}
             >
-              <span
-                className={`${avatarIndicatorStyles.wrapper} ${styles.avatarWrapper}`.trim()}
+              <AvatarPresenceIndicator
+                className={styles.avatarWrapper}
                 style={avatarStyle}
+                hasIndicator={!isBannerVariant && item.hasUnseenContent}
+                indicatorLabel={t("following.hasNewPosts", { name: item.displayName }, `${item.displayName} tiene publicaciones nuevas`)}
               >
                 {isBannerVariant ? (
                   <span className={styles.bannerFrame}>
@@ -95,15 +97,7 @@ export default function EntityFilterBar({
                     {item.initials}
                   </span>
                 )}
-                {!isBannerVariant && item.hasUnseenContent ? (
-                  <>
-                    <span className={avatarIndicatorStyles.indicator} aria-hidden="true"></span>
-                    <span className={avatarIndicatorStyles.visuallyHidden}>
-                      {t("following.hasNewPosts", { name: item.displayName }, `${item.displayName} tiene publicaciones nuevas`)}
-                    </span>
-                  </>
-                ) : null}
-              </span>
+              </AvatarPresenceIndicator>
               <span className={styles.label} title={item.displayName}>
                 {item.displayName}
               </span>

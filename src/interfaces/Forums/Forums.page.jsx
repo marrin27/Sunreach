@@ -1,5 +1,4 @@
 import styles from "./Forums.module.css";
-import shared from "../../styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import AsideSearch from "../../components/aside/AsideSearch";
 import { TrendPanel } from "../../components/aside/TrendPanel";
@@ -29,7 +28,7 @@ export default function ForumsPage(props) {
 
   const mainContent = (
     <section className={styles.forumsFeed} aria-label={t("forums.mainSectionLabel", {}, "Foros")}>
-      <div className={shared.scrollArea}>
+      <div className={styles.scrollArea}>
         <ForumsMainContent
           detailSelection={detailSelection}
           filters={filters}
@@ -85,8 +84,8 @@ export default function ForumsPage(props) {
           aside={asideContent}
           scrollContainerRef={refs.scrollContainerRef}
           asideRef={refs.asideRef}
-          pageClassName={shared.page}
-          layoutClassName={shared.layout}
+          pageClassName={styles.forumsPage}
+          layoutClassName={styles.forumsLayout}
           contentClassName={styles.contentArea}
           asideClassName={styles.rightRail}
         />

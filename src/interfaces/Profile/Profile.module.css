@@ -1,3 +1,11 @@
+.profilePage {
+  overflow-x: hidden;
+}
+
+.profileLayout {
+  --layout-gap: 16px;
+}
+
 .layoutContentArea {
   --three-column-gap: 16px;
   --three-column-main-gap: 24px;
@@ -27,6 +35,13 @@
   --sticky-header-offset: 0px;
   /* Altura base de la barra superior para reutilizarla al fijar herramientas. */
   --profile-header-height: 76px;
+}
+
+.scrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 .viewEmptyMessage {

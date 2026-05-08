@@ -1,8 +1,6 @@
 import ProfileActionGroup from "../../../../components/uiUtils/ProfileActionGroup/ProfileActionGroup";
 import IconButton from "../../../../components/uiUtils/IconButton";
-import TagChip from "../../../../components/uiUtils/TagChip";
-import shared from "../../../../styles/PageScaffold.module.css";
-import tagChipStyles from "../../../../styles/TagList.module.css";
+import TagChip, { TagChipList } from "../../../../components/uiUtils/TagChip";
 import { buildProfileHeaderData } from "./profileHeaderModel";
 import styles from "./ProfileHeader.module.css";
 import { useI18n } from "@/i18n/I18nContext";
@@ -180,14 +178,14 @@ export default function ProfileHeader({
             <p className={styles.profileBio}>{profile.bio}</p>
             <ul className={styles.metaList}>
               <li className={styles.metaItem}>
-                <i className={`fa-solid fa-location-dot ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
+                <i className={`fa-solid fa-location-dot ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
                 <span>{profile.location}</span>
               </li>
               {profile.website ? (
                 <li className={styles.metaItem}>
-                  <i className={`fa-solid fa-link ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
+                  <i className={`fa-solid fa-link ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
                   <a
-                    className={`${styles.metaLink} ${shared.actionLink}`.trim()}
+                    className={`${styles.metaLink} ${styles.actionLink}`.trim()}
                     href={websiteHref}
                     target="_blank"
                     rel="noreferrer"
@@ -198,14 +196,14 @@ export default function ProfileHeader({
               ) : null}
               {profile.email ? (
                 <li className={styles.metaItem}>
-                  <i className={`fa-regular fa-envelope ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
-                  <a className={`${styles.metaLink} ${shared.actionLink}`.trim()} href={`mailto:${profile.email}`}>
+                  <i className={`fa-regular fa-envelope ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
+                  <a className={`${styles.metaLink} ${styles.actionLink}`.trim()} href={`mailto:${profile.email}`}>
                     {profile.email}
                   </a>
                 </li>
               ) : null}
               <li className={styles.metaItem}>
-                <i className={`fa-regular fa-calendar ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
+                <i className={`fa-regular fa-calendar ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
                 <span>{joinedLabel || profile.joined}</span>
               </li>
             </ul>
@@ -260,13 +258,13 @@ export default function ProfileHeader({
           {hasProfileTags ? (
             <div className={styles.tagsBlock}>
               <span className={styles.tagsLabel}>{t("profile.highlights", {}, "Coberturas destacadas")}</span>
-              <ul className={tagChipStyles.chipList}>
+              <TagChipList>
                 {profileTags.map((tag) => (
-                  <li key={`${profile.id}-${tag}`} className={tagChipStyles.chipListItem}>
+                  <TagChipList.Item key={`${profile.id}-${tag}`}>
                     <TagChip label={tag} variant="static" />
-                  </li>
+                  </TagChipList.Item>
                 ))}
-              </ul>
+              </TagChipList>
             </div>
           ) : null}
         </div>

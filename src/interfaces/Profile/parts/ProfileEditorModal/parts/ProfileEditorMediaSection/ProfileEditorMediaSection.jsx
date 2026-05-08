@@ -1,5 +1,10 @@
-import entityEditorPatterns from "../../../../../../styles/EntityEditorPatterns.module.css";
-import partStyles from "../../ProfileEditorModal.module.css";
+import {
+  EditorAvatarUploadButton,
+  EditorCoverUpload,
+  EditorMediaSection,
+  EditorMediaStage,
+} from "../../../../../../components/modals/EntityEditorModal";
+import styles from "./ProfileEditorMediaSection.module.css";
 import { buildCropImageStyle } from "../../hooks/useProfileEditorForm";
 
 /**
@@ -22,85 +27,50 @@ export default function ProfileEditorMediaSection({
   t,
 }) {
   return (
-    <section
-      className={`${entityEditorPatterns.mediaEditor} ${entityEditorPatterns.mediaEditorFullBleed}`.trim()}
-      aria-label={t("profile.customizeMediaAria", {}, "Personaliza las imágenes principales de tu perfil")}
+    <EditorMediaSection
+      fullBleed
+      ariaLabel={t("profile.customizeMediaAria", {}, "Personaliza las imÃ¡genes principales de tu perfil")}
     >
-      <div className={entityEditorPatterns.mediaPreviewStage}>
-        <div
-          className={entityEditorPatterns.mediaCoverContainer}
-          data-has-image={media.currentCoverPreview ? "true" : "false"}
-        >
-          <div className={entityEditorPatterns.modalCoverWrapper}>
-            {media.currentCoverPreview ? (
-              <img
-                src={media.currentCoverPreview}
-                alt={t("profile.bannerPreviewAlt", {}, "Previsualización del banner")}
-                className={entityEditorPatterns.modalCoverImage}
-                style={buildCropImageStyle(editableProfile.coverCrop)}
-              />
-            ) : null}
-            <button
-              type="button"
-              className={entityEditorPatterns.coverActionButton}
-              onClick={() => media.coverFileInputRef.current?.click()}
-              aria-label={t("profile.changeBanner", {}, "Cambiar banner")}
-            >
-              <span className={entityEditorPatterns.coverCameraBadge} aria-hidden="true">
-                <i className="fa-solid fa-camera"></i>
-              </span>
-            </button>
-          </div>
-          <input
-            ref={media.coverFileInputRef}
-            type="file"
-            accept="image/*"
-            className={entityEditorPatterns.hiddenFileInput}
-            onChange={media.handleCoverFileChange}
-          />
-        </div>
+      <EditorMediaStage>
+        <EditorCoverUpload
+          previewUrl={media.currentCoverPreview}
+          previewAlt={t("profile.bannerPreviewAlt", {}, "PrevisualizaciÃ³n del banner")}
+          imageStyle={buildCropImageStyle(editableProfile.coverCrop)}
+          onRequestFile={() => media.coverFileInputRef.current?.click()}
+          fileInputRef={media.coverFileInputRef}
+          onFileChange={media.handleCoverFileChange}
+          actionLabel={t("profile.changeBanner", {}, "Cambiar banner")}
+        />
 
         <div
-          className={partStyles.avatarEditorWrapper}
+          className={styles.avatarEditorWrapper}
           data-has-image={media.currentAvatarPreview ? "true" : "false"}
         >
           <div
-            className={partStyles.avatarPreviewFrame}
+            className={styles.avatarPreviewFrame}
             style={{ "--profile-editor-avatar-accent": profile?.avatarColor ?? undefined }}
           >
             {media.currentAvatarPreview ? (
               <img
                 src={media.currentAvatarPreview}
-                alt={t("profile.avatarPreviewAlt", {}, "Previsualización del avatar")}
-                className={partStyles.avatarImage}
+                alt={t("profile.avatarPreviewAlt", {}, "PrevisualizaciÃ³n del avatar")}
+                className={styles.avatarImage}
                 style={buildCropImageStyle(editableProfile.avatarCrop)}
               />
             ) : (
-              <div className={partStyles.avatarFallback} aria-hidden="true">
-                <i className={`fa-solid fa-camera ${partStyles.avatarFallbackIcon}`.trim()}></i>
+              <div className={styles.avatarFallback} aria-hidden="true">
+                <i className={`fa-solid fa-camera ${styles.avatarFallbackIcon}`.trim()}></i>
               </div>
             )}
           </div>
-          <button
-            type="button"
-            className={entityEditorPatterns.avatarActionButton}
-            onClick={() => media.avatarFileInputRef.current?.click()}
-            aria-label={t("profile.changeAvatar", {}, "Cambiar avatar")}
-          >
-            <span className={entityEditorPatterns.avatarCameraBadge} aria-hidden="true">
-              <i className="fa-solid fa-camera"></i>
-            </span>
-          </button>
-          <input
-            ref={media.avatarFileInputRef}
-            type="file"
-            accept="image/*"
-            className={entityEditorPatterns.hiddenFileInput}
-            onChange={media.handleAvatarFileChange}
+          <EditorAvatarUploadButton
+            onRequestFile={() => media.avatarFileInputRef.current?.click()}
+            fileInputRef={media.avatarFileInputRef}
+            onFileChange={media.handleAvatarFileChange}
+            actionLabel={t("profile.changeAvatar", {}, "Cambiar avatar")}
           />
         </div>
-      </div>
-    </section>
+      </EditorMediaStage>
+    </EditorMediaSection>
   );
 }
-

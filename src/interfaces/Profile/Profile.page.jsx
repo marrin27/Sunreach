@@ -1,6 +1,5 @@
 import { useState } from "react";
 import styles from "./Profile.module.css";
-import shared from "../../styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { FeedMediaViewer } from "../../components/feeds";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
@@ -70,7 +69,7 @@ export default function ProfilePage({
     // usable and the route does not collapse into a blank page.
     const emptyMain = (
       <section className={styles.layoutProfileFeed} aria-label={t("messages.unavailableProfile", {}, "Perfil no disponible")}>
-        <div className={shared.scrollArea}>
+        <div className={styles.scrollArea}>
           <div className={styles.viewEmptyMessage}>{t("messages.profileNotFound", {}, "No se pudo localizar el perfil solicitado.")}</div>
         </div>
       </section>
@@ -89,8 +88,8 @@ export default function ProfilePage({
           main={emptyMain}
           aside={null}
           scrollContainerRef={refs.scrollContainerRef}
-          pageClassName={shared.page}
-          layoutClassName={shared.layout}
+          pageClassName={styles.profilePage}
+          layoutClassName={styles.profileLayout}
           contentClassName={styles.layoutContentArea}
         />
       </SidebarActionsProvider>
@@ -99,7 +98,7 @@ export default function ProfilePage({
 
   const profileMain = (
     <section className={styles.layoutProfileFeed} aria-label={`${t("nav.items.profile", {}, "Perfil")} ${t("common.of", { name: profile.displayName }, `de ${profile.displayName}`)}`}>
-      <div className={shared.scrollArea}>
+      <div className={styles.scrollArea}>
         {!isTimelineDetailOpen ? (
           // Hide the header while an embedded timeline detail is open to match
           // the full-column detail pattern used by other interfaces.
@@ -169,8 +168,8 @@ export default function ProfilePage({
             aside={profileAside}
             scrollContainerRef={refs.scrollContainerRef}
             asideRef={refs.asideRef}
-            pageClassName={shared.page}
-            layoutClassName={shared.layout}
+            pageClassName={styles.profilePage}
+            layoutClassName={styles.profileLayout}
             contentClassName={styles.layoutContentArea}
           />
           <ProfileEditorModal

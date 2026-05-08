@@ -1,6 +1,15 @@
-import { EditorField } from "../../../../../../components/modals/EntityEditorModal";
+import {
+  EditorAddButton,
+  EditorEditableActions,
+  EditorEditableInput,
+  EditorEditableItem,
+  EditorEditableList,
+  EditorEmptyMessage,
+  EditorField,
+  EditorFieldHeader,
+  EditorRemoveButton,
+} from "../../../../../../components/modals/EntityEditorModal";
 import { useI18n } from "@/i18n/I18nContext";
-import entityEditorPatterns from "../../../../../../styles/EntityEditorPatterns.module.css";
 import { useForumEditorRulesState } from "../../context/ForumEditorModalContext";
 import styles from "./ForumEditorRulesField.module.css";
 
@@ -18,45 +27,36 @@ export default function ForumEditorRulesField() {
 
   return (
     <EditorField>
-      <div className={`${entityEditorPatterns.fieldLabelRow} ${styles.rulesHeader}`.trim()}>
-        <span>{t("forum.rules", {}, "Normas")}</span>
-        <button
-          type="button"
-          className={entityEditorPatterns.addItemButton}
+      <EditorFieldHeader label={t("forum.rules", {}, "Normas")} className={styles.rulesHeader}>
+        <EditorAddButton
           onClick={onAddRule}
           disabled={(rules ?? []).length >= maxRules}
-          aria-disabled={(rules ?? []).length >= maxRules || undefined}
         >
-          <i className="fa-solid fa-plus" aria-hidden="true"></i> {t("forum.addRule", {}, "Añadir")}
-        </button>
-      </div>
-      <ul className={entityEditorPatterns.editableList}>
+          {t("forum.addRule", {}, "AÃ±adir")}
+        </EditorAddButton>
+      </EditorFieldHeader>
+      <EditorEditableList>
         {(rules ?? []).length === 0 ? (
-          <li className={entityEditorPatterns.editableEmpty}>{t("forum.addRuleEmpty", {}, "Añade la primera norma del foro.")}</li>
+          <EditorEmptyMessage>{t("forum.addRuleEmpty", {}, "AÃ±ade la primera norma del foro.")}</EditorEmptyMessage>
         ) : (
           rules.map((rule, index) => (
-            <li key={`forum-rule-${index}`} className={entityEditorPatterns.editableItem}>
-              <input
+            <EditorEditableItem key={`forum-rule-${index}`}>
+              <EditorEditableInput
                 type="text"
                 value={rule}
                 onChange={(event) => onRuleChange(index, event.target.value)}
                 placeholder={t("forum.forumRules", {}, "Norma del foro")}
-                className={entityEditorPatterns.editableInput}
               />
-              <div className={entityEditorPatterns.editableActions}>
-                <button
-                  type="button"
-                  className={entityEditorPatterns.removeItemButton}
+              <EditorEditableActions>
+                <EditorRemoveButton
                   onClick={() => onRemoveRule(index)}
-                  aria-label={t("forum.removeRule", {}, "Eliminar norma")}
-                >
-                  <i className="fa-solid fa-trash" aria-hidden="true"></i>
-                </button>
-              </div>
-            </li>
+                  label={t("forum.removeRule", {}, "Eliminar norma")}
+                />
+              </EditorEditableActions>
+            </EditorEditableItem>
           ))
         )}
-      </ul>
+      </EditorEditableList>
     </EditorField>
   );
 }

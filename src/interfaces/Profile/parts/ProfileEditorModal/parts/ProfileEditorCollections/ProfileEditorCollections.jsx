@@ -1,9 +1,17 @@
-import { EditorField } from "../../../../../../components/modals/EntityEditorModal";
-import TagChip from "../../../../../../components/uiUtils/TagChip";
+import {
+  EditorAddButton,
+  EditorEditableActions,
+  EditorEditableInput,
+  EditorEditableItem,
+  EditorEditableList,
+  EditorEmptyMessage,
+  EditorField,
+  EditorFieldHeader,
+  EditorRemoveButton,
+} from "../../../../../../components/modals/EntityEditorModal";
+import TagChip, { TagChipList } from "../../../../../../components/uiUtils/TagChip";
 import { TAG_CHIP_LIMITS } from "../../../../../../components/uiUtils/TagChip/tagChipConfig";
-import entityEditorPatterns from "../../../../../../styles/EntityEditorPatterns.module.css";
-import tagChipStyles from "../../../../../../styles/TagList.module.css";
-import partStyles from "../../ProfileEditorModal.module.css";
+import styles from "./ProfileEditorCollections.module.css";
 
 /**
  * Renders editable profile collections: recognitions and coverage tags.
@@ -25,78 +33,65 @@ export default function ProfileEditorCollections({
   return (
     <>
       <EditorField>
-        <div className={entityEditorPatterns.fieldLabelRow}>
-          <span>{t("profile.recognitions", {}, "Reconocimientos")}</span>
-          <button
-            type="button"
-            className={entityEditorPatterns.addItemButton}
+        <EditorFieldHeader label={t("profile.recognitions", {}, "Reconocimientos")}>
+          <EditorAddButton
             onClick={collections.handleAddHighlight}
             disabled={!collections.canAddMoreHighlights}
           >
-            <i className="fa-solid fa-plus" aria-hidden="true"></i>{" "}
-            {t("profile.addHighlight", {}, "Añadir")}
-          </button>
-        </div>
-        <ul className={entityEditorPatterns.editableList}>
+            {t("profile.addHighlight", {}, "AÃ±adir")}
+          </EditorAddButton>
+        </EditorFieldHeader>
+        <EditorEditableList>
           {(editableProfile.highlights ?? []).length === 0 ? (
-            <li className={entityEditorPatterns.editableEmpty}>
-              {t("profile.addRecognition", {}, "Añade tu primer reconocimiento.")}
-            </li>
+            <EditorEmptyMessage>
+              {t("profile.addRecognition", {}, "AÃ±ade tu primer reconocimiento.")}
+            </EditorEmptyMessage>
           ) : (
             editableProfile.highlights.map((highlight, index) => (
-              <li key={`editable-highlight-${index}`} className={entityEditorPatterns.editableItem}>
-                <input
+              <EditorEditableItem key={`editable-highlight-${index}`}>
+                <EditorEditableInput
                   type="text"
                   value={highlight}
                   onChange={(event) =>
                     collections.handleHighlightChange(index, event.target.value)
                   }
                   placeholder={t("profile.recognitionPlaceholder", {}, "Reconocimiento obtenido")}
-                  className={entityEditorPatterns.editableInput}
                 />
-                <div className={entityEditorPatterns.editableActions}>
-                  <button
-                    type="button"
-                    className={entityEditorPatterns.removeItemButton}
+                <EditorEditableActions>
+                  <EditorRemoveButton
                     onClick={() => collections.handleRemoveHighlight(index)}
-                    aria-label={t("profile.removeRecognition", {}, "Eliminar reconocimiento")}
-                  >
-                    <i className="fa-solid fa-trash" aria-hidden="true"></i>
-                  </button>
-                </div>
-              </li>
+                    label={t("profile.removeRecognition", {}, "Eliminar reconocimiento")}
+                  />
+                </EditorEditableActions>
+              </EditorEditableItem>
             ))
           )}
-        </ul>
+        </EditorEditableList>
       </EditorField>
 
       <EditorField>
-        <div className={entityEditorPatterns.fieldLabelRow}>
-          <span>{t("profile.highlights", {}, "Coberturas destacadas")}</span>
-          <button
-            type="button"
-            className={entityEditorPatterns.addItemButton}
+        <EditorFieldHeader label={t("profile.highlights", {}, "Coberturas destacadas")}>
+          <EditorAddButton
             onClick={collections.handleAddCoverTag}
             disabled={!collections.canAddMoreCoverTags}
           >
-            <i className="fa-solid fa-plus" aria-hidden="true"></i>{" "}
-            {t("profile.addHighlight", {}, "Añadir")}
-          </button>
-        </div>
+            {t("profile.addHighlight", {}, "AÃ±adir")}
+          </EditorAddButton>
+        </EditorFieldHeader>
       </EditorField>
 
-      <div className={partStyles.coverTagEditor}>
+      <div className={styles.coverTagEditor}>
         {collections.currentCoverTags.length === 0 ? (
-          <p className={entityEditorPatterns.editableEmpty}>
-            {t("profile.emptyCoverTags", {}, "Añade tus coberturas más relevantes.")}
-          </p>
+          <EditorEmptyMessage as="p">
+            {t("profile.emptyCoverTags", {}, "AÃ±ade tus coberturas mÃ¡s relevantes.")}
+          </EditorEmptyMessage>
         ) : (
-          <ul className={tagChipStyles.chipList}>
+          <TagChipList>
             {collections.currentCoverTags.map((tag, index) => {
               const isEditingTag = collections.editingTagIndex === index;
               const label = tag?.trim() ?? "";
               return (
-                <li key={`editable-tag-${index}`} className={tagChipStyles.chipListItem}>
+                <TagChipList.Item key={`editable-tag-${index}`}>
                   <TagChip
                     // Empty drafts still render a chip label so the edit control
                     // remains visible while the user is creating a new tag.
@@ -124,13 +119,12 @@ export default function ProfileEditorCollections({
                     )}
                     inputRef={isEditingTag ? collections.coverTagInputRef : undefined}
                   />
-                </li>
+                </TagChipList.Item>
               );
             })}
-          </ul>
+          </TagChipList>
         )}
       </div>
     </>
   );
 }
-
