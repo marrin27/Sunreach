@@ -1,4 +1,4 @@
-import { SEARCH_INPUT_LIMITS } from "../../../../components/uiUtils/search/searchLimits";
+import { SEARCH_INPUT_LIMITS } from "../../../../features/search/config/searchLimits";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ListsOverviewToolbar.module.css";
 

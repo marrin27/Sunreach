@@ -7,10 +7,10 @@ import {
 
 import styles from "./AsideSearch.module.css";
 import { SEARCH_SUGGESTION_PROFILES } from "../../../features/search/repositories/searchRepository";
-import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "../../uiUtils/search/searchSuggestionQuickActions";
+import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "../../../features/search/config/searchSuggestionQuickActions";
 import { getInitials } from "../../../utils/text";
-import { buildSearchSuggestionEntries } from "../../uiUtils/search/searchSuggestions";
-import { SEARCH_INPUT_LIMITS } from "../../uiUtils/search/searchLimits";
+import { buildSearchSuggestionEntries } from "../../../features/search/model/searchSuggestions";
+import { SEARCH_INPUT_LIMITS } from "../../../features/search/config/searchLimits";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
