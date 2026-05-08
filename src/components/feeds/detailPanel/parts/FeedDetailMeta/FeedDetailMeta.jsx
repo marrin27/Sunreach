@@ -1,4 +1,4 @@
-import ContextNoticeBar from "../../../../uiUtils/bar/ContextNoticeBar/ContextNoticeBar";
+import ContextNoticeBar from "../../../../uiUtils/Bars/ContextNoticeBar/ContextNoticeBar";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./FeedDetailMeta.module.css";
 

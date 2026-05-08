@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import FeedVideoPlayer from "./FeedVideoPlayer";
+import FeedVideoPlayer from "../FeedVideoPlayer";
 import styles from "./FeedMediaViewer.module.css";
 import {
   NewsProfileProvider,

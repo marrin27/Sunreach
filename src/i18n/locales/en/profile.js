@@ -1,0 +1,75 @@
+/**
+ * English locale namespace for `profile`.
+ *
+ * @type {Record<string, unknown>}
+ */
+const profile = {
+  back: "Back to previous view",
+  searchInProfile: "Search in profile",
+  editProfile: "Edit profile",
+  enableProfileNotifications: "Enable profile notifications",
+  openProfileMenu: "Open profile menu",
+  follow: "Follow",
+  following: "Following",
+  followAria: "Follow {{name}}",
+  unfollowAria: "Unfollow {{name}}",
+  joinedOn: "Joined in {{month}} {{year}}",
+  stats: {
+    news: "Posts",
+    following: "Following",
+    followerSingular: "Follower",
+    followerPlural: "Followers",
+    forums: "Forums",
+  },
+  notifyNewPosts: "Notify new posts",
+  sections: "Profile sections",
+  crop: {
+    squareLabel: "Square crop (1:1)",
+    squareAspect: "1 / 1",
+    bannerLabel: "Horizontal crop (3:1)",
+    bannerAspect: "3 / 1",
+  },
+  reputation: "Reputation",
+  reputationLevel: "Reputation level",
+  userReputation: "User reputation",
+  reputationDescription:
+    "Reputation ranges from 0 to 120. A low value indicates fake or poor quality news, while a high value indicates reliable and good quality news.",
+  highlights: "Featured coverage",
+  addHighlight: "Add",
+  addNews: "Add News",
+  addToList: "Add to a list",
+  emptyFollowedRecently: "No recent follow-ups from people.",
+  recognitions: "Recognitions",
+  addRecognition: "Add your first recognition.",
+  recognitionPlaceholder: "Recognition obtained",
+  removeRecognition: "Remove recognition",
+  emptyCoverTags: "Add your most relevant coverage.",
+  emptyActivity: "No public activity to display yet.",
+  emptyLists: "No public lists to display yet.",
+  fieldName: "Name",
+  fieldBio: "Bio",
+  fieldLocation: "Location",
+  fieldWebsite: "Website",
+  fieldEmail: "Email",
+  closeEditorConfirm: "If you close now, profile changes will be lost. Do you want to continue?",
+  customizeMediaAria: "Customize your profile's main images",
+  bannerPreviewAlt: "Banner preview",
+  avatarPreviewAlt: "Avatar preview",
+  changeBanner: "Change banner",
+  changeAvatar: "Change avatar",
+  coverageLabel: "Coverage",
+  coveragePlaceholder: "Coverage...",
+  removeCoverageAria: "Remove {{name}} coverage",
+  editCoverageAria: "Click to edit {{name}} coverage",
+  unfollowTitle: "Unfollow {{name}}",
+  unfollowDescription:
+    "This will stop alerts and featured activity from this profile on your home. You can follow again anytime from here.",
+  unfollow: "Unfollow",
+  aria: {
+    publications: "Profile publications",
+    opinions: "Profile opinions",
+    lists: "Profile lists",
+  },
+};
+
+export default profile;

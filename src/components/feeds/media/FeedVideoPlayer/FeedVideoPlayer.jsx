@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import styles from "./FeedVideoPlayer.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import FeedVideoControls from "./FeedVideoControls";
+import FeedVideoControls from "../FeedVideoControls";
 
 /**
  * Renders the feed video player used by inline cards and the media viewer.

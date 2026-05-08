@@ -13,5 +13,5 @@ This module centralizes the canonical implementation of Feed Item.
 
 ## Canonical Routes
 - `OpinionCard`: `src/components/feeds/types/opinion/OpinionCard.jsx` (or re-export from `src/components/feeds/index.js`).
-- `FeedMediaViewer`: `src/components/feeds/media/FeedMediaViewer.jsx` (or re-export from `src/components/feeds/index.js`).
-- `FeedVideoPlayer`: `src/components/feeds/media/FeedVideoPlayer.jsx` (or re-export from `src/components/feeds/index.js`).
+- `FeedMediaViewer`: `src/components/feeds/media/FeedMediaViewer/FeedMediaViewer.jsx` (or re-export from `src/components/feeds/index.js`).
+- `FeedVideoPlayer`: `src/components/feeds/media/FeedVideoPlayer/FeedVideoPlayer.jsx` (or re-export from `src/components/feeds/index.js`).

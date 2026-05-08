@@ -1,6 +1,6 @@
-import es from "./locales/es";
-import en from "./locales/en";
-import fr from "./locales/fr";
+import es from "./locales/es/index";
+import en from "./locales/en/index";
+import fr from "./locales/fr/index";
 
 /**
  * Supported locales for the application.

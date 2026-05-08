@@ -1,6 +1,6 @@
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./FeedVideoControls.module.css";
-import { formatVideoTime } from "./FeedVideoPlayer.utils";
+import { formatVideoTime } from "../FeedVideoPlayer/FeedVideoPlayer.utils";
 
 /**
  * Renders the custom controls for `FeedVideoPlayer`.

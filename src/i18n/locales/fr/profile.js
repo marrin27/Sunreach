@@ -1,0 +1,75 @@
+/**
+ * French locale namespace for `profile`.
+ *
+ * @type {Record<string, unknown>}
+ */
+const profile = {
+  back: "Retour à la vue précédente",
+  searchInProfile: "Rechercher dans le profil",
+  editProfile: "Modifier le profil",
+  enableProfileNotifications: "Activer les notifications du profil",
+  openProfileMenu: "Ouvrir le menu du profil",
+  follow: "Suivre",
+  following: "En abonnement",
+  followAria: "Suivre {{name}}",
+  unfollowAria: "Ne plus suivre {{name}}",
+  joinedOn: "Inscrit en {{month}} {{year}}",
+  stats: {
+    news: "Publications",
+    following: "Abonnements",
+    followerSingular: "Abonné",
+    followerPlural: "Abonnés",
+    forums: "Forums",
+  },
+  notifyNewPosts: "Notifier les nouveaux messages",
+  sections: "Sections du profil",
+  crop: {
+    squareLabel: "Recadrage carré (1:1)",
+    squareAspect: "1 / 1",
+    bannerLabel: "Recadrage horizontal (3:1)",
+    bannerAspect: "3 / 1",
+  },
+  reputation: "Réputation",
+  reputationLevel: "Niveau de réputation",
+  userReputation: "Réputation de l'utilisateur",
+  reputationDescription:
+    "La réputation varie de 0 à 120. Une valeur faible indique une fausse ou mauvaise qualité d'actualité, tandis qu'une valeur élevée indique une actualité fiable et de bonne qualité.",
+  highlights: "Couverture en vedette",
+  addHighlight: "Ajouter",
+  addNews: "Ajouter News",
+  addToList: "Ajouter à une liste",
+  emptyFollowedRecently: "Aucun suivi récent de personnes.",
+  recognitions: "Reconnaissances",
+  addRecognition: "Ajouter votre première reconnaissance.",
+  recognitionPlaceholder: "Reconnaissance obtenue",
+  removeRecognition: "Retirer la reconnaissance",
+  emptyCoverTags: "Ajoutez votre couverture la plus pertinente.",
+  emptyActivity: "Aucune activité publique à afficher pour l'instant.",
+  emptyLists: "Aucune liste publique à afficher pour l'instant.",
+  fieldName: "Nom",
+  fieldBio: "Biographie",
+  fieldLocation: "Localisation",
+  fieldWebsite: "Site Web",
+  fieldEmail: "E-mail",
+  closeEditorConfirm: "Si vous fermez maintenant, les modifications du profil seront perdues. Voulez-vous continuer ?",
+  customizeMediaAria: "Personnalisez les images principales de votre profil",
+  bannerPreviewAlt: "Aperçu de la bannière",
+  avatarPreviewAlt: "Aperçu de l'avatar",
+  changeBanner: "Modifier la bannière",
+  changeAvatar: "Modifier l'avatar",
+  coverageLabel: "Couverture",
+  coveragePlaceholder: "Couverture...",
+  removeCoverageAria: "Retirer la couverture {{name}}",
+  editCoverageAria: "Cliquez pour modifier la couverture {{name}}",
+  unfollowTitle: "Ne plus suivre {{name}}",
+  unfollowDescription:
+    "Cela arrêtera les alertes et l'activité en vedette de ce profil sur votre accueil. Vous pouvez les suivre à nouveau à tout moment d'ici.",
+  unfollow: "Ne plus suivre",
+  aria: {
+    publications: "Publications du profil",
+    opinions: "Opinions du profil",
+    lists: "Listes du profil",
+  },
+};
+
+export default profile;

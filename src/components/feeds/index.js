@@ -1,4 +1,4 @@
-export { default as FeedItemList } from "./FeedItemList";
+export { default as FeedItemList } from "./feedItemList";
 export { default as FeedItemCard, FEED_ITEM_TYPE } from "./feedCard/FeedItemCard";
 export { default as FeedDetailPanel } from "./detailPanel/FeedDetailPanel";
 export { default as NewsCard } from "./news/NewsCard";

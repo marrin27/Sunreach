@@ -7,7 +7,7 @@ import {
 } from "react";
 import { useClientNavigate } from "@/application/navigation/clientNavigation";
 
-import { SEARCH_INPUT_LIMITS } from "../../../components/uiUtils/searchLimits";
+import { SEARCH_INPUT_LIMITS } from "../../../components/uiUtils/search/searchLimits";
 import useRememberState from "../../../hooks/useRememberState";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useQueryHydration from "../../../hooks/useQueryHydration";
@@ -15,9 +15,9 @@ import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import {
   SEARCH_SUGGESTION_PROFILES as searchSuggestionProfiles,
 } from "../../../features/search/repositories/searchRepository";
-import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "../../../components/uiUtils/searchSuggestionQuickActions";
+import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "../../../components/uiUtils/search/searchSuggestionQuickActions";
 import { buildExploreTabPath, buildSearchResultsPath } from "@/application/navigation/viewPaths";
-import { buildSearchSuggestionEntries } from "../../../components/uiUtils/searchSuggestions";
+import { buildSearchSuggestionEntries } from "../../../components/uiUtils/search/searchSuggestions";
 import { useI18n } from "@/i18n/I18nContext";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;

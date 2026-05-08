@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
 import { FeedThreadProvider, useFeedThread } from "@/components/feeds/comments/context/FeedThreadContext";
-import ContextNoticeBar from "../../uiUtils/bar/ContextNoticeBar";
+import ContextNoticeBar from "../../uiUtils/Bars/ContextNoticeBar";
 import FeedItemCommentComposer from "./parts/FeedItemCommentComposer/FeedItemCommentComposer";
 import FeedItemCommentThread from "./parts/FeedItemCommentThread/FeedItemCommentThread";
 import FeedItemCommentToolbar from "./parts/FeedItemCommentToolbar/FeedItemCommentToolbar";
