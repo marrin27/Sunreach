@@ -1,0 +1,82 @@
+/**
+ * Spanish locale namespace for `lists`.
+ *
+ * @type {Record<string, unknown>}
+ */
+const lists = {
+  readLaterName: "Ver más tarde",
+  openList: "Abrir la lista {{name}}",
+  removeSavedList: "Quitar lista de guardadas",
+  saveList: "Guardar lista",
+  openFullList: "Abrir lista completa",
+  noSavedPosts: "Aún no hay publicaciones guardadas",
+  meta: {
+    you: "Tú",
+    unknownAuthor: "Autor desconocido",
+    visibilityPublic: "Pública",
+    visibilityPrivate: "Privada",
+    newsCount: "{{count}} noticias",
+  },
+  errors: {
+    titleRequired: "El titulo no se puede dejar vacio.",
+  },
+  unavailableForDelete: "Lista no disponible para eliminar",
+  selectList: "Seleccionar {{name}}",
+  actionsFor: "Acciones para {{name}}",
+  showingProfilePosts: "Mostrando publicaciones de tu perfil",
+  addNewsAria: "Añadir noticias a una lista",
+  backToList: "Volver a la lista",
+  availablePosts: "Publicaciones disponibles",
+  openFilters: "Abrir filtros de listas",
+  searchSaved: "Buscar listas guardadas",
+  cancelSelection: "Cancelar selección",
+  confirmSelection: "Confirmar selección",
+  createNew: "Crear nueva lista",
+  deleteLists: "Eliminar listas",
+  backToLists: "Volver a tus listas",
+  emptyListDetail: "Aún no has guardado publicaciones en esta lista.",
+  savedPostsIn: "Publicaciones guardadas en {{name}}",
+  savedPosts: "Publicaciones guardadas",
+  sortPosts: "Ordenar publicaciones",
+  sort: {
+    recent: "Más recientes primero",
+    oldest: "Más antiguos primero",
+    addedRecent: "Incluidas recientemente",
+    addedFirst: "Incluidas primero",
+    popular: "Más populares",
+    manual: "Manual",
+  },
+  detailOf: "Detalle de {{name}}",
+  noDescription: "Esta lista todavía no tiene descripción.",
+  editList: "Editar lista",
+  newList: "Nueva lista",
+  saveChanges: "Guardar cambios",
+  createList: "Crear lista",
+  deleteListTitle: "Eliminar lista \"{{name}}\"",
+  deleteListDescription: "Esta acción no se puede deshacer. ¿Quieres eliminar la lista?",
+  removeListTitle: "Quitar lista \"{{name}}\"",
+  removeListDescription:
+    "Esta lista dejará de aparecer en tu colección guardada. ¿Seguro que quieres continuar?",
+  deleteSelectedTitle: "Eliminar listas seleccionadas",
+  addNewsMainSectionLabel: "Añadir noticias a una lista",
+  savedListsMainSectionLabel: "Listas guardadas",
+  savePostLabel: "Guardar en listas",
+  sourcesThatFeedListsTitle: "Fuentes que alimentan tus listas",
+  yourLists: "Tus listas",
+  createNewListLabel: "Crear nueva lista",
+  goToReadLater: "Ir a 'Ver más tarde'",
+  feedback: {
+    deleted: "Lista \"{{name}}\" eliminada",
+    removedSaved: "Lista \"{{name}}\" quitada de guardadas",
+    saved: "Lista \"{{name}}\" guardada",
+    created: "Lista \"{{name}}\" creada",
+    updated: "Lista \"{{name}}\" actualizada",
+  },
+  editor: {
+    fieldName: "Título",
+    fieldDescription: "Descripción",
+    fieldPrivacy: "Privacidad",
+  },
+};
+
+export default lists;

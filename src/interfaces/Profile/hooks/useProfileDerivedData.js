@@ -1,0 +1,78 @@
+import { useMemo } from "react";
+
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
+import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
+
+/**
+ * Builds repository-backed profile data and derived display values.
+ *
+ * The hook centralizes profile lookup, current-user detection, menu hydration,
+ * tag presence, and reputation formatting so the page component stays focused on
+ * layout composition.
+ *
+ * @param {Object} options - Derived data inputs.
+ * @param {string} options.profileHandle - Route profile handle.
+ * @param {Object} [options.fallbackProfile] - Fallback profile projection.
+ * @param {Function} options.showFeedback - Feedback dispatcher for menu actions.
+ * @returns {Object} Profile entity plus derived flags, menu items, and reputation values.
+ */
+export default function useProfileDerivedData({
+  profileHandle,
+  fallbackProfile,
+  showFeedback,
+}) {
+  const normalizedHandle = useMemo(
+    () => normalizeProfileHandle(profileHandle, fallbackProfile?.handle ?? CURRENT_PROFILE_HANDLE),
+    [profileHandle, fallbackProfile]
+  );
+
+  // Profiles are always resolved through the canonical profile repository; the
+  // fallback only covers transient route state while the repository is consulted.
+  const profile = useMemo(
+    () => getProfileByHandle(normalizedHandle, fallbackProfile),
+    [normalizedHandle, fallbackProfile]
+  );
+
+  const isOwnProfile = normalizedHandle === normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+  const profileDisplayName = profile?.displayName ?? "este perfil";
+  const profileInitialFollowing = profile?.isFollowing ?? false;
+  const profileNotificationsEnabled = profile?.notificationsEnabled ?? false;
+  const profileTags = Array.isArray(profile?.tags) ? profile.tags : [];
+  const hasProfileTags = profileTags.length > 0;
+
+  const profileMenuItems = useMemo(
+    () =>
+      buildSecondaryMenuItems({
+        contentLabel: "perfil",
+        authorLabel: profileDisplayName,
+        onClose: () => {},
+      }).map((item) => ({
+        ...item,
+        onClick: () => showFeedback({ message: `${item.label}.` }),
+      })),
+    [profileDisplayName, showFeedback]
+  );
+
+  const reputationValue = Math.min(120, Math.max(0, Number(profile?.reputation ?? 0)));
+  // Reputation is stored on a 0..120 project scale but the header renders a
+  // percentage-like visual value, so both raw and normalized forms are exposed.
+  const reputationFrac = Math.min(1, Math.max(0, reputationValue / 120));
+  const reputationPercent = `${Math.round(reputationFrac * 100)}%`;
+
+  return {
+    normalizedHandle,
+    profile,
+    isOwnProfile,
+    profileDisplayName,
+    profileInitialFollowing,
+    profileNotificationsEnabled,
+    profileTags,
+    hasProfileTags,
+    profileMenuItems,
+    reputationValue,
+    reputationFrac,
+    reputationPercent,
+  };
+}

@@ -1,13 +1,10 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Contrato:
- * - Entradas: `activeMediaKey` y refs externos (`activeItemRef`, `scrollRef`, `visibilityRootRef`).
- * - Salida: no retorna valor; asegura visibilidad del media activo en el root disponible.
- * - Casos borde:
- *   - Sin root: no-op.
- *   - Sin target activo: no-op.
- *   - React StrictMode: idempotente con `activeItemKeyRef` para ignorar ejecuciones repetidas.
+ * Keeps the active media item visible inside the available detail scroll root.
+ *
+ * Missing roots or active targets are no-ops. `activeItemKeyRef` makes repeated
+ * StrictMode executions idempotent for the same media key.
  */
 export function useFeedDetailActiveMediaAutoScroll({
   activeMediaKey,

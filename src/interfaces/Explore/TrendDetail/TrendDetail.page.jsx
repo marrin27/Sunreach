@@ -4,19 +4,17 @@ import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel
 import { TabsNav } from "../../../components/menus/TabsNav";
 import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../../components/feeds";
 import IconButton from "../../../components/uiUtils/IconButton";
-import { SidebarActionsProvider } from "../../../contexts/SidebarActionsContext";
-import { NewsProfileProvider } from "../../../contexts/NewsProfileContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
-import { useI18n } from "../../../contexts/I18nContext";
-import useTrendDetailController, { conversationTabs } from "./TrendDetail.logic";
+import { useI18n } from "@/i18n/I18nContext";
+import useTrendDetailController, { TREND_DETAIL_CONVERSATION_TABS } from "./hooks/useTrendDetailController";
 
 /**
- * Interfaz dedicada a mostrar el detalle de una tendencia concreta imitando el
- * diseño de la captura proporcionada. La columna principal cambia su estructura
- * mientras que las columnas laterales conservan el contenido original.
+ * Renders the detail page for a selected trend.
  *
- * Ahora que la vista vive dentro de la interfaz de explorar, la navegación
- * mantiene todo el contexto editorial sin mezclarse con la portada de Inicio.
+ * The main column switches to the trend conversation layout while the side
+ * columns preserve Explore navigation and editorial context.
  */
 export default function TrendDetailPage({
   trendId,
@@ -65,8 +63,8 @@ export default function TrendDetailPage({
       className={styles.detailMain}
       aria-label={
         resolvedTrend
-          ? `Detalle ampliado de ${resolvedTrend.topic}`
-          : "Detalle de tendencia"
+          ? t("explore.trendDetailAria", { topic: resolvedTrend.topic }, `Detalle ampliado de ${resolvedTrend.topic}`)
+          : t("explore.trendDetailFallbackAria", {}, "Detalle de tendencia")
       }
     >
       <div className={styles.scrollArea} ref={scrollAreaRef}>
@@ -79,7 +77,7 @@ export default function TrendDetailPage({
                         />
                         <div className={styles.headerContent}>
                           <h1 className={styles.detailTitle}>
-                            {resolvedTrend ? resolvedTrend.topic : "Tendencia no encontrada"}
+                            {resolvedTrend ? resolvedTrend.topic : t("explore.trendNotFoundTitle", {}, "Tendencia no encontrada")}
                           </h1>
                           {resolvedTrend ? (
                             <p className={styles.detailMeta}>{activityLabel}</p>
@@ -107,9 +105,9 @@ export default function TrendDetailPage({
                           <header className={styles.newsHeader}>
                             <h2 className={styles.newsTitle}>{t("explore.conversationTitle", {}, "Conversación")}</h2>
                             <TabsNav
-                              ariaLabel="Filtro de publicaciones de la tendencia"
+                              ariaLabel={t("explore.trendPostsFilterAria", {}, "Filtro de publicaciones de la tendencia")}
                               className={styles.newsTabs}
-                              tabs={conversationTabs}
+                              tabs={TREND_DETAIL_CONVERSATION_TABS}
                               activeTab={activeConversationTab}
                               onTabChange={(tabId) => handleChangeConversationTab(tabId)}
                             />
@@ -156,7 +154,7 @@ export default function TrendDetailPage({
       title={t("explore.featuredSourcesTitle", {}, "Fuentes destacadas")}
       titleId="trend-detail-featured-sources-title"
       items={featuredVoices}
-      headerActionLabel="Ver todas las recomendaciones"
+      headerActionLabel={t("explore.viewAllRecommendations", {}, "Ver todas las recomendaciones")}
       onItemClick={(item) => {
         handleProfileOpen(item);
       }}

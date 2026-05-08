@@ -6,6 +6,12 @@ const DEFAULT_POLL_DURATION_DAYS = 3;
 const POLL_MIN_FILLED_OPTIONS = 2;
 const POLL_ERROR_MESSAGE = "Rellena al menos 2 opciones para poder publicar la encuesta.";
 
+/**
+ * Clamps poll duration to the composer-supported range.
+ *
+ * @param {unknown} value Raw input value from the duration control.
+ * @returns {number} Duration in days, between 1 and 7.
+ */
 function normalizePollDurationDays(value) {
   const nextValue = Number.parseInt(value, 10);
   if (Number.isNaN(nextValue)) {
@@ -14,6 +20,15 @@ function normalizePollDurationDays(value) {
   return Math.min(7, Math.max(1, nextValue));
 }
 
+/**
+ * Manages poll-specific state for the news composer.
+ *
+ * Poll state is kept outside the generic draft because it only applies when the
+ * opinion subtype is `poll` and has different validation rules from normal news
+ * entries.
+ *
+ * @returns {object} Poll state, derived counts, validation, and payload helpers.
+ */
 export default function useNewsComposerPoll() {
   const [pollOptions, setPollOptions] = useState(() => DEFAULT_POLL_OPTIONS);
   const [pollDurationDays, setPollDurationDays] = useState(DEFAULT_POLL_DURATION_DAYS);

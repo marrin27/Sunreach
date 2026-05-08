@@ -1,8 +1,8 @@
 "use client";
 
-import { NotificationsPageRouteStandalone } from "@/app/next/routing/pages/NotificationsPageRoute";
-import RoutePageShell from "@/app/next/routing/next/RoutePageShell";
-import { NOTIFICATIONS_PATH } from "@/app/next/routing/helpers/routePaths";
+import { NotificationsPageRouteStandalone } from "@/application/pages/NotificationsPageRoute";
+import RoutePageShell from "@/application/routeShell/RoutePageShell";
+import { NOTIFICATIONS_PATH } from "@/application/navigation/paths";
 
 export default function NotificationsRoutePage() {
   return (

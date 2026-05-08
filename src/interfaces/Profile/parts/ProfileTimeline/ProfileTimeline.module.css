@@ -213,7 +213,7 @@
 }
 
 .emptyMessage {
-  composes: emptyMessage from "../../core/ProfileShared.module.css";
+  composes: emptyMessage from "../../shared/ProfileShared.module.css";
 }
 
 @media (max-width: 960px) {

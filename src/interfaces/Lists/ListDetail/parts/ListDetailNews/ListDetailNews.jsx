@@ -1,7 +1,23 @@
 import { FEED_ITEM_TYPE, FeedItemList } from "../../../../../components/feeds";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ListDetailNews.module.css";
 
+/**
+ * Renders the sortable news timeline inside list detail.
+ *
+ * Sorting is controlled by the parent detail page so the news array can be
+ * sorted without coupling this presentational part to date or popularity logic.
+ *
+ * @param {Object} props - News section props.
+ * @param {string} props.listName - Display name for accessible labels.
+ * @param {boolean} props.hasNews - Whether the list contains news.
+ * @param {Array<Object>} props.news - Sorted news entries.
+ * @param {string} props.sortMode - Current sort id.
+ * @param {Function} props.onSortChange - Sort change callback.
+ * @param {Object} props.feedBehaviorContract - Feed behavior adapter contract.
+ * @param {Function} props.onEditNews - Edit callback.
+ * @returns {import("react").ReactElement} List detail news section.
+ */
 export default function ListDetailNews({
   listName,
   hasNews,

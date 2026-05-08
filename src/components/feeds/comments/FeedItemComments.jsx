@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef } from "react";
-import { useI18n } from "../../../contexts/I18nContext";
-import { useNewsProfileAction } from "../../../contexts/NewsProfileContext";
-import { NewsThreadProvider, useNewsThread } from "../../../contexts/NewsThreadContext";
-import ContextNoticeBar from "../../uiUtils/ContextNoticeBar";
+import { useI18n } from "@/i18n/I18nContext";
+import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
+import { FeedThreadProvider, useFeedThread } from "@/components/feeds/comments/context/FeedThreadContext";
+import ContextNoticeBar from "../../bars/ContextNoticeBar";
 import FeedItemCommentComposer from "./parts/FeedItemCommentComposer/FeedItemCommentComposer";
 import FeedItemCommentThread from "./parts/FeedItemCommentThread/FeedItemCommentThread";
 import FeedItemCommentToolbar from "./parts/FeedItemCommentToolbar/FeedItemCommentToolbar";
@@ -19,6 +19,34 @@ import {
 
 import styles from "./FeedItemComments.module.css";
 
+/**
+ * Renders the comment list and owns the DOM behavior around active reply threads.
+ *
+ * This component bridges three sources of state: direct props from feed cards,
+ * optional `FeedThreadContext` values from detail panels, and local transient
+ * state from `useFeedItemComments`. It also reports thread notice visibility to
+ * the parent detail panel without forcing scroll progress through React state.
+ *
+ * @param {Object} props - Comment list props.
+ * @param {Array<Object>} [props.comments=[]] - Comment entities attached to the feed item.
+ * @param {string|null} [props.selectedCommentId] - Controlled selected comment id.
+ * @param {Object|null} [props.selectedComment] - Controlled selected comment snapshot.
+ * @param {Array<Object>} [props.selectedReplies=[]] - Controlled replies for the selected comment.
+ * @param {Function} [props.onSelectComment] - Called when the active comment thread changes.
+ * @param {Function} [props.onReplySelect] - Called when a reply composer target opens.
+ * @param {Function} [props.onOpenProfile] - Profile navigation callback.
+ * @param {Object} [props.commentReactions] - Comment reaction state keyed by comment id.
+ * @param {Object} [props.replyReactions] - Reply reaction state keyed by comment id and reply id.
+ * @param {Function} [props.onThreadNoticeChange] - Reports whether the active thread notice should show.
+ * @param {Function} [props.onThreadNoticeVisuals] - Reports scroll-derived notice CSS variables.
+ * @param {Object|null} [props.threadNotice] - Current thread notice payload.
+ * @param {Function} [props.onDismissThreadNotice] - Closes the active thread notice.
+ * @param {HTMLElement|null} [props.visibilityRoot] - Explicit scroll root for notice calculations.
+ * @param {import("react").RefObject<HTMLElement>} [props.visibilityRootRef] - Scroll root ref fallback.
+ * @param {string} [props.visibilityRootMargin="-72px 0px 0px 0px"] - Root-margin style offsets for notice visibility.
+ * @param {"default"|"compact"} [props.variant="default"] - Visual density variant.
+ * @returns {import("react").ReactElement} Comment list with optional active reply thread.
+ */
 function FeedItemCommentsContent({
   comments = [],
   selectedCommentId: selectedCommentIdProp,
@@ -43,7 +71,7 @@ function FeedItemCommentsContent({
   visibilityRootMargin = "-72px 0px 0px 0px",
   variant = "default",
 }) {
-  const threadContext = useNewsThread();
+  const threadContext = useFeedThread();
   const { t } = useI18n();
   const selectedCommentId = selectedCommentIdProp ?? threadContext?.selectedCommentId;
   const selectedComment = selectedCommentProp ?? threadContext?.selectedComment;
@@ -105,6 +133,8 @@ function FeedItemCommentsContent({
   useEffect(() => {
     const handleEsc = (event) => {
       if (event.key !== "Escape") return;
+      // Escape closes transient inline state only; the comment data and external
+      // thread context stay untouched so route-backed selections can recover.
       if (activeCommentId) onSelectComment?.(null);
       if (activeReplyTarget) setActiveReplyTarget(null);
     };
@@ -127,6 +157,8 @@ function FeedItemCommentsContent({
       return canScroll && el.scrollHeight - el.clientHeight > 1;
     };
 
+    // Prefer the explicit view scroll root, but fall back to the closest
+    // scrollable ancestor so the same comment list works inside cards and detail panels.
     const baseNode = activeCommentRef.current ?? activeThreadContainerRef.current ?? rootEl;
     const scrollTarget = rootEl && isScrollable(rootEl) ? rootEl : getScrollParent(baseNode);
 
@@ -157,9 +189,13 @@ function FeedItemCommentsContent({
       const clamp01 = (x) => Math.max(0, Math.min(1, x));
       const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
       const dist = commentRect.bottom - adjustedTop;
+      // Start transitioning the inline notice before the selected comment fully
+      // leaves the viewport. This keeps the thread context visible during scroll.
       const rawP = (260 - dist) / 260;
       const progress = easeOutCubic(clamp01(rawP));
       const docked = commentRect.bottom <= adjustedTop - 4;
+      // Keep a small in-flow gap while the notice hands off to the docked bar;
+      // otherwise the replies jump vertically at the moment of docking.
       const gapT = docked ? clamp01((dist + 60) / 20) : progress;
       const gapProgress = docked ? 0.5 + 0.5 * gapT : gapT;
 
@@ -170,6 +206,8 @@ function FeedItemCommentsContent({
       }
       threadEl.style.setProperty("--thread-notice-gap", `${4 * gapProgress}px`);
 
+      // Report visual values upward instead of mutating parent React state on
+      // every scroll tick; the detail panel batches these into CSS variables.
       onThreadNoticeVisuals?.({
         docked,
         progress,
@@ -178,6 +216,8 @@ function FeedItemCommentsContent({
       });
 
       const isThreadVisible = threadRect.bottom > adjustedTop + 4 && threadRect.top < adjustedBottom - 4;
+      // Hysteresis avoids flicker around the threshold when sub-pixel scroll
+      // positions bounce between adjacent frames.
       const nextNoticeState = isThreadVisible ? (progress >= 0.08 ? "show" : progress <= 0.02 ? "hide" : noticeStateRef.current) : "hide";
       if (nextNoticeState === noticeStateRef.current) return;
 
@@ -192,6 +232,8 @@ function FeedItemCommentsContent({
     let queuedFrame = null;
     const scheduleUpdate = () => {
       if (queuedFrame) return;
+      // Scroll can fire faster than paint. One RAF per frame is enough for the
+      // CSS variable updates and avoids React-side scroll jitter.
       queuedFrame = requestAnimationFrame(() => {
         queuedFrame = null;
         update();
@@ -389,11 +431,24 @@ function FeedItemCommentsContent({
   );
 }
 
+/**
+ * Public comment list wrapper.
+ *
+ * Feed cards can render with plain props, while detail panels can opt into a
+ * local `FeedThreadProvider` so deeply nested comment controls read the same
+ * selected-thread contract without prop drilling.
+ *
+ * @param {Object} props - Wrapper props.
+ * @param {Array<Object>} [props.comments=[]] - Comment entities to render.
+ * @param {Object} [props.threadContextValue] - Optional `FeedThreadContext` value.
+ * @param {boolean} [props.useThreadProvider=false] - Whether to mount a local thread provider.
+ * @returns {import("react").ReactElement} Comment list content, optionally provider-wrapped.
+ */
 export default function FeedItemComments({ comments = [], threadContextValue, useThreadProvider = false, ...props }) {
   const content = <FeedItemCommentsContent comments={comments} {...props} />;
 
   if (useThreadProvider) {
-    return <NewsThreadProvider value={threadContextValue}>{content}</NewsThreadProvider>;
+    return <FeedThreadProvider value={threadContextValue}>{content}</FeedThreadProvider>;
   }
 
   return content;

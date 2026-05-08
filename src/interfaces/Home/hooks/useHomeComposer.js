@@ -1,0 +1,96 @@
+import { useCallback, useMemo } from "react";
+
+import useComposerState from "./useComposerState";
+import {
+  getForosByMemberHandle,
+  publishForoDraftOpinion,
+  publishForoDraftPublication,
+} from "../../../features/forums/repositories";
+import { createNews, CURRENT_USER, publishHomeComposerDraft } from "../feature-data";
+
+/**
+ * Owns Home composer visibility, presets, forum targets, and publish behavior.
+ *
+ * Publishing delegates to the Home feature-data pipeline and forum repository
+ * publishers, then appends newly created news to the Home timeline when the
+ * publish result belongs in the main feed.
+ *
+ * @param {object} params
+ * @param {boolean} params.shouldOpenComposer Whether an external route intent
+ * should open the composer.
+ * @param {Function} params.onComposerIntentHandled Composer intent handled
+ * callback.
+ * @param {Function} params.onComposerClosed Composer closed callback.
+ * @param {object|null} params.composerPresetNews Existing news used for edit
+ * mode.
+ * @param {Function} params.appendPublishedNews Timeline append callback.
+ * @returns {object} Composer state, forum targets, and composer actions.
+ */
+export default function useHomeComposer({
+  shouldOpenComposer,
+  onComposerIntentHandled,
+  onComposerClosed,
+  composerPresetNews,
+  appendPublishedNews,
+}) {
+  const availableForumTargets = useMemo(
+    () =>
+      getForosByMemberHandle(CURRENT_USER.handle).map((forum) => ({
+        id: forum.id,
+        title: forum.title,
+        bannerUrl: forum.bannerUrl ?? null,
+        bannerAlt: forum.bannerAlt ?? forum.title,
+      })),
+    []
+  );
+
+  const handlePublishNews = useCallback(
+    async (payload) => {
+      const result = await publishHomeComposerDraft(payload, {
+        createNews,
+        currentUser: CURRENT_USER,
+        publishForoDraftOpinion,
+        publishForoDraftPublication,
+        dispatchForoPublishedEvent: () => {
+          window.dispatchEvent(new CustomEvent("foro-content-published"));
+        },
+      });
+
+      if (
+        result?.shouldAppendToTimeline &&
+        result?.createdType === "news" &&
+        result?.createdItem
+      ) {
+        appendPublishedNews(result.createdItem);
+      }
+
+      return result?.createdItem ?? null;
+    },
+    [appendPublishedNews]
+  );
+
+  const {
+    isOpen: isModalOpen,
+    presetNews: activeComposerPreset,
+    openComposer,
+    openComposerWithPreset,
+    closeComposer,
+    publishComposer,
+  } = useComposerState({
+    shouldOpen: shouldOpenComposer,
+    presetNews: composerPresetNews,
+    onIntentHandled: onComposerIntentHandled,
+    onClosed: onComposerClosed,
+    onPublish: handlePublishNews,
+  });
+
+  return {
+    isModalOpen,
+    activeComposerPreset,
+    availableForumTargets,
+    publishComposer,
+    openComposer,
+    openComposerWithPreset,
+    closeComposer,
+  };
+}

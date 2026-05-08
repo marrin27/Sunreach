@@ -1,5 +1,15 @@
-import { updatePollState } from "../../../../utils/polls";
+import { updatePollState } from "../pollState";
 
+/**
+ * Builds the renderer displayed after the main opinion content.
+ *
+ * The returned renderer depends on opinion format: polls show vote options,
+ * AMAs show question/answer rows, and stance-based debates show filters plus
+ * conclusions.
+ *
+ * @param {object} params Opinion detail rendering state.
+ * @returns {Function|null} Renderer for post-content opinion extras.
+ */
 export function buildOpinionAfterNews({
   isPoll,
   styles,
@@ -154,6 +164,18 @@ export function buildOpinionAfterNews({
   return null;
 }
 
+/**
+ * Creates a poll option toggler for opinion detail panels.
+ *
+ * The toggler mirrors card-level poll behavior while rejecting missing option
+ * ids and closed polls before mutating the shared poll store.
+ *
+ * @param {object} params
+ * @param {object|null} params.poll Poll definition.
+ * @param {object} params.safeOpinion Opinion entity.
+ * @param {Array<object>} params.pollOptions Normalized poll options.
+ * @returns {Function} Poll option toggle handler.
+ */
 export function buildPollOptionToggler({ poll, safeOpinion, pollOptions }) {
   return (optionId) => {
     if (!optionId || poll?.endsAt == null) {

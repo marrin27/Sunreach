@@ -2,13 +2,21 @@ import styles from "./Following.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
-import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import FollowingProfilesSection from "./parts/FollowingProfilesSection/FollowingProfilesSection";
 import FollowingAside from "./parts/FollowingAside/FollowingAside";
-import { useFollowingController } from "./logic";
-import { useI18n } from "../../contexts/I18nContext";
+import { useFollowingController } from "./hooks";
+import { useI18n } from "@/i18n/I18nContext";
 
-export default function SiguiendoPage() {
+/**
+ * Renders the Following page using the controller state and actions.
+ *
+ * Row clicks open the profile unless the interaction originated from one of the
+ * follow/notification controls.
+ *
+ * @returns {import("react").ReactElement} Following page.
+ */
+export default function FollowingPage() {
   const { t } = useI18n();
   const controller = useFollowingController();
   const { refs, profiles, followingLimit, canFollowMore, topExploreTrends, navigation, detailActions } =

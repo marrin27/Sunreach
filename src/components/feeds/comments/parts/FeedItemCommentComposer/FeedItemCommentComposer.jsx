@@ -4,15 +4,37 @@ import {
   buildTargetKey,
   combineClassNames,
 } from "../../hooks/threadUtils";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./FeedItemCommentComposer.module.css";
 
+/**
+ * Resizes an inline reply textarea to fit its content.
+ *
+ * @param {HTMLTextAreaElement|null} element - Textarea element to resize.
+ * @returns {void}
+ */
 function autosizeTextarea(element) {
   if (!element) return;
   element.style.height = "auto";
   element.style.height = `${element.scrollHeight}px`;
 }
 
+/**
+ * Inline composer used for replying to a comment or to an existing reply.
+ *
+ * The parent owns draft state; this component only renders the controlled field,
+ * keeps the textarea height in sync with content, and submits the target key
+ * back to the comment controller.
+ *
+ * @param {Object} props - Composer props.
+ * @param {{commentId: string, replyId?: string}} props.target - Reply target.
+ * @param {string} props.value - Controlled draft value.
+ * @param {string} props.placeholder - Localized textarea placeholder.
+ * @param {Function} props.onChange - Draft change handler.
+ * @param {Function} props.onSubmit - Draft submit handler.
+ * @param {string} [props.className=""] - Optional extra class name.
+ * @returns {import("react").ReactElement} Inline reply composer.
+ */
 export default function FeedItemCommentComposer({
   target,
   value,

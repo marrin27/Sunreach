@@ -5,12 +5,28 @@ import {
   OpinionDetailPanel,
   NewsDetailPanel,
 } from "../../../../components/feeds";
-import { getLinkLabel } from "../../../../utils/links";
+import { getLinkLabel } from "../../../../features/lists/model/linkLabels";
 import timelineStyles from "./ProfileTimeline.module.css";
-import useProfileTimelineLogic from "./ProfileTimeline.logic";
-import { useI18n } from "../../../../contexts/I18nContext";
-import { getListDisplayName } from "../../../../utils/listLocalization";
+import useProfileTimelineController from "./hooks/useProfileTimelineController";
+import { useI18n } from "@/i18n/I18nContext";
+import { getListDisplayName } from "../../../../features/lists/model/listFormatting";
 
+/**
+ * Renders Profile timeline tabs and embedded feed/list content.
+ *
+ * The timeline supports routed feed detail through behavior contracts and falls
+ * back to embedded detail panels when routing is unavailable.
+ *
+ * @param {Object} props - Timeline props.
+ * @param {string} props.activeTab - Active profile tab.
+ * @param {Function} props.onTabChange - Parent tab change callback.
+ * @param {Function} props.onRememberState - Parent state persistence callback.
+ * @param {Object} props.profile - Current profile entity.
+ * @param {Function} props.onEditNews - News/opinion edit callback.
+ * @param {Function} props.onOpenProfile - Profile navigation callback.
+ * @param {Function} props.onDetailVisibilityChange - Reports embedded detail visibility.
+ * @returns {import("react").ReactElement} Profile timeline content.
+ */
 export default function ProfileTimeline({
   activeTab,
   onTabChange,
@@ -36,7 +52,7 @@ export default function ProfileTimeline({
     handleCloseOpinionDetail,
     handleTabChange,
     handleToggleSaveList,
-  } = useProfileTimelineLogic({
+  } = useProfileTimelineController({
     profile,
     activeTab,
     onTabChange,
@@ -48,6 +64,8 @@ export default function ProfileTimeline({
     const listDisplayName = getListDisplayName(list, t);
     const previewNews = list.news?.[0] ?? null;
     const previewText = previewNews?.text ?? "";
+    // Use content length to choose a realistic preview height without trimming
+    // the source text; CSS line clamping handles display only.
     const previewLineClamp = Math.min(14, Math.max(3, Math.ceil(previewText.length / 70)));
     const canShowMediaPreview = Boolean(
       (previewNews?.media || previewNews?.video || previewNews?.links?.length) &&
@@ -138,6 +156,8 @@ export default function ProfileTimeline({
   };
 
   if (selectedNews && activeTab === "news") {
+    // Embedded fallback detail is only visible when routed feed detail did not
+    // take over. It follows the same NewsDetailPanel contract as other views.
     return (
       <NewsDetailPanel
         className={timelineStyles.timelineDetail}
@@ -150,7 +170,9 @@ export default function ProfileTimeline({
     );
   }
 
-  if (selectedOpinion && activeTab === "opiniones") {
+  if (selectedOpinion && activeTab === "opinions") {
+    // Opinion detail uses its own panel because opinion entities have a
+    // different rendering contract from news.
     return (
       <OpinionDetailPanel
         opinion={selectedOpinion}

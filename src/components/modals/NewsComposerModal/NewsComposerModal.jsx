@@ -2,16 +2,39 @@ import { MediaCropModal } from "../MediaCropModal";
 import {
   NEWS_COMPOSER_MODAL_ARIA_LABEL,
   NEWS_COMPOSER_MODAL_TITLE,
-} from "./feature-data";
-import { isOpinionPresetNews } from "./NewsComposerModal.helpers";
+} from "./config/newsComposerConfig";
+import { isOpinionPresetNews } from "./state/newsComposerDraft";
 import styles from "./NewsComposerModal.module.css";
 import { NewsComposerProvider } from "./context/NewsComposerContext";
 import useNewsComposerController from "./hooks/useNewsComposerController";
 import NewsComposerEntriesList from "./parts/NewsComposerEntriesList/NewsComposerEntriesList";
 import NewsComposerHeaderBar from "./parts/NewsComposerHeaderBar/NewsComposerHeaderBar";
 import NewsComposerModalShell from "./parts/NewsComposerModalShell/NewsComposerModalShell";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Renders the complete news composer modal.
+ *
+ * This component is the UI boundary for the composer controller: it resolves
+ * edit/create titles, provides controller state to nested parts, and hosts the
+ * media crop modal outside the form so crop confirmation stays independent from
+ * form submission.
+ *
+ * @param {object} props
+ * @param {boolean} props.isOpen Whether the composer is visible.
+ * @param {string} [props.title] Optional title override.
+ * @param {string} [props.ariaLabel] Optional dialog aria-label override.
+ * @param {Function} props.onClose Close callback.
+ * @param {Function} props.onPublish Publish callback receiving the composer
+ * payload.
+ * @param {object|null} props.presetNews Existing feed entity when editing.
+ * @param {object} props.currentUser Current user data used for the avatar.
+ * @param {object|null} [props.forumContext=null] Optional forum publishing
+ * constraints.
+ * @param {Array<object>} [props.availableForums=[]] Forum audience options.
+ * @returns {import("react").ReactElement|null} Composer modal or null when
+ * closed.
+ */
 export default function NewsComposerModal({
   isOpen,
   title,

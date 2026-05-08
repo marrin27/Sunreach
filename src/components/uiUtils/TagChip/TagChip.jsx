@@ -1,12 +1,11 @@
 import styles from "./TagChip.module.css";
-import { LIMITS } from "../../../constants/constants";
-import { useI18n } from "../../../contexts/I18nContext";
+import { TAG_CHIP_LIMITS } from "./tagChipConfig";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
- * Componente reutilizable que alterna entre el formulario de edición y la
- * pastilla compacta que muestra temáticas y coberturas destacadas. El estado
- * se mantiene en el padre mientras este módulo concentra el marcado y las
- * interacciones de edición/eliminación.
+ * Reusable component that toggles between edit form and compact chip displaying
+ * topics and featured coverages. State is maintained in the parent while this module
+ * concentrates markup and edit/remove interactions.
  */
 const TagChip = ({
   label,
@@ -28,9 +27,13 @@ const TagChip = ({
   variant,
 }) => {
   const { t } = useI18n();
-  // Determina el estilo visual aplicado cuando la pastilla está en modo lectura.
+
+  // Read-mode chips support both interactive and static variants without
+  // duplicating the edit-mode form styles.
   const variantClassName = variant === "static" ? styles.chipStatic : styles.chipInteractive;
-  // Permite mezclar los estilos del consumidor con los del componente base.
+
+  // Consumer classes extend the base chip/editor styles instead of replacing
+  // them, keeping shared spacing and keyboard affordances intact.
   const combinedClassName = [
     className,
     isEditing ? styles.editor : styles.chip,
@@ -40,7 +43,8 @@ const TagChip = ({
     .join(" ");
   const resolvedRemoveAriaLabel = removeAriaLabel || t("buttons.removeItem", {}, "Eliminar elemento");
 
-  // Reproduce los atajos de teclado usados previamente (Enter confirma, Escape cancela).
+  // Keep the compact editor keyboard contract aligned with the profile/list
+  // editing flows that use this chip.
   const handleKeyDown = (event) => {
     if (event.key === "Enter") {
       event.preventDefault();
@@ -116,6 +120,7 @@ const TagChip = ({
           type="button"
           className={styles.remove}
           onClick={(event) => {
+            // Removing a chip must not trigger the chip-level edit/open action.
             event.stopPropagation();
             onRemove();
           }}
@@ -133,7 +138,7 @@ TagChip.defaultProps = {
   isEditing: false,
   draftValue: "",
   placeholder: "",
-  maxLength: LIMITS.tagChipMaxLength,
+  maxLength: TAG_CHIP_LIMITS.maxLength,
   confirmLabel: "",
   cancelLabel: "",
   removeAriaLabel: "",

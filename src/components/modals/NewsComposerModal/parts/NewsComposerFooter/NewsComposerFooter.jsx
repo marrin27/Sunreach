@@ -3,10 +3,21 @@ import {
   useNewsComposerRefs,
   useNewsComposerState,
 } from "../../context/NewsComposerContext";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./NewsComposerFooter.module.css";
 import sharedStyles from "../../styles/NewsComposerShared.module.css";
 
+/**
+ * Renders entry actions, opinion subtype controls, and publish controls.
+ *
+ * The footer accepts explicit props for focused tests and falls back to composer
+ * contexts in production. That keeps nested modal parts decoupled from prop
+ * chains while preserving a narrow test seam for individual controls.
+ *
+ * @param {object} props Optional state/action/ref overrides.
+ * @returns {import("react").ReactElement|null} Footer controls, or null when
+ * required composer context is missing.
+ */
 export default function NewsComposerFooter(props) {
   const { t } = useI18n();
   const contextState = useNewsComposerState();

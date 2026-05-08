@@ -1,18 +1,24 @@
 import { useMemo, useState } from "react";
 
 import styles from "./ListDetail.module.css";
-import { LIMITS } from "../../../constants/constants";
-import { useI18n } from "../../../contexts/I18nContext";
+import { LIST_LIMITS } from "../../../features/lists/model/listLimits";
+import { useI18n } from "@/i18n/I18nContext";
 import { useListDetailContext } from "../contexts/ListDetailContext";
-import { buildListMetaLabel, getListPermissions } from "../listActions.helpers";
+import { buildListMetaLabel, getListPermissions } from "../model/listPermissionsModel";
 import ListDetailHeader from "./parts/ListDetailHeader/ListDetailHeader";
 import ListDetailNews from "./parts/ListDetailNews/ListDetailNews";
-import { toNewsTimestamp } from "../../../repositories/utils/dateContract";
+import { toNewsTimestamp } from "../../../repositories/shared/dateContract";
 
 /**
- * Encapsula la vista detallada de una lista reutilizando la disposición
- * del TrendDetail: cabecera fija, descripción y cronología de news que
- * ocupan toda la columna principal.
+ * Renders the detailed view for one list.
+ *
+ * The layout mirrors TrendDetail: fixed header, clean description area, and a
+ * full-column news timeline. Sorting is local display state and does not mutate
+ * the list's original news order.
+ *
+ * @param {Object} props - Detail props.
+ * @param {Object|null} props.list - Active list entity.
+ * @returns {import("react").ReactElement|null} List detail screen.
  */
 export default function ListDetail({ list }) {
   const { t } = useI18n();
@@ -41,7 +47,7 @@ export default function ListDetail({ list }) {
   const limitedNews = useMemo(
     () =>
       Array.isArray(safeList.news)
-        ? safeList.news.slice(0, LIMITS.listNewsMaxCount)
+        ? safeList.news.slice(0, LIST_LIMITS.newsMaxCount)
         : [],
     [safeList.news]
   );
@@ -54,6 +60,8 @@ export default function ListDetail({ list }) {
   const sortedNews = useMemo(() => {
     const base = [...limitedNews];
 
+    // Sort only the cloned display array. The repository/list context keeps the
+    // canonical saved order unchanged for manual and add-news flows.
     switch (sortMode) {
       case "recent":
         return base.sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
@@ -105,7 +113,7 @@ export default function ListDetail({ list }) {
             <p key={`${safeList.id}-paragraph-${index}`}>{paragraph}</p>
           ))
         ) : (
-          <p className={styles.detailBodyFallback}>{t("lists.noDescription", {}, "Esta lista todavía no tiene descripción.")}</p>
+          <p className={styles.detailBodyFallback}>{t("lists.noDescription", {}, "Esta lista todav\u00eda no tiene descripci\u00f3n.")}</p>
         )}
       </div>
 

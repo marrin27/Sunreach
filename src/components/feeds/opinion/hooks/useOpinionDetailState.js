@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { CURRENT_PROFILE_HANDLE } from "../../../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
-import { formatOpinionFormat, formatOpinionStatus } from "../../../../features/forums/feature-data/opinionFormatting";
+import { formatOpinionFormat, formatOpinionStatus } from "../opinionFormatting";
 import {
   buildPollInfoLabel,
   getPollPercentages,
@@ -9,8 +9,22 @@ import {
   getPollTimeStatus,
   getPollTotalVotes,
   subscribeToPollState,
-} from "../../../../utils/polls";
+} from "../pollState";
 
+/**
+ * Builds derived state for the opinion detail panel.
+ *
+ * The hook centralizes stance filtering, AMA/poll mode detection, poll-store
+ * subscription, author detection, and localized metadata so the detail panel can
+ * stay focused on rendering.
+ *
+ * @param {object} params
+ * @param {object} params.safeOpinion Opinion entity with safe defaults applied.
+ * @param {Array<object>} params.basePositions Debate/stance positions.
+ * @param {Function} params.buildInitials Fallback initials builder.
+ * @param {Function} params.t Translation function.
+ * @returns {object} Derived opinion detail state and setters.
+ */
 export function useOpinionDetailState({ safeOpinion, basePositions, buildInitials, t }) {
   const [localPositions, setLocalPositions] = useState([]);
   const lastOpinionIdRef = useRef(null);

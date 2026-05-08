@@ -7,8 +7,8 @@ import {
   useState,
 } from "react";
 
-import { useFeedback } from "../../../../contexts/FeedbackContext";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useFeedback } from "@/components/feedback/context/FeedbackContext";
+import { useI18n } from "@/i18n/I18nContext";
 import {
   buildComposerDraftFromNews,
   createComposerDraft,
@@ -16,18 +16,40 @@ import {
   isOpinionPresetNews,
   resolveOpinionTypeFromPresetNews,
   resolvePollOptionsFromPresetNews,
-} from "../NewsComposerModal.helpers.js";
+} from "../state/newsComposerDraft.js";
 import {
   buildNewsComposerPayload,
   evaluateComposerEntry,
   getComposerEntries,
   hasInvalidComposerEntries,
   markComposerDraftValidation,
-} from "../newsComposerPayload";
+} from "../payload/newsComposerPayload";
 import useNewsComposerDropdowns from "./useNewsComposerDropdowns";
 import useNewsComposerMedia from "./useNewsComposerMedia";
 import useNewsComposerPoll from "./useNewsComposerPoll";
 
+/**
+ * Coordinates the NewsComposer modal state, validation, draft editing, and
+ * publish payload creation.
+ *
+ * The controller owns the workflow-level decisions: opening in create or edit
+ * mode, locking forum/opinion settings from context, switching between root
+ * entry and page entries, validating attachments, and delegating specialized
+ * concerns to media, poll, and dropdown hooks.
+ *
+ * @param {object} params
+ * @param {boolean} params.isOpen Whether the modal is currently visible.
+ * @param {Function} params.onClose Modal close callback.
+ * @param {Function} params.onPublish Publish callback that receives the final
+ * composer payload.
+ * @param {object|null} params.presetNews Existing entity used when editing.
+ * @param {object|null} params.forumContext Forum context that may lock composer
+ * mode or audience.
+ * @param {Array<object>} params.availableForums Forums available as publish
+ * targets.
+ * @returns {object} Grouped state, derived values, actions, and refs for the
+ * composer provider.
+ */
 export function useNewsComposerController({
   isOpen,
   onClose,

@@ -6,19 +6,18 @@ import {
 } from "react";
 
 import styles from "./AsideSearch.module.css";
-import {
-  SEARCH_SUGGESTION_PROFILES,
-  SEARCH_SUGGESTION_QUICK_ACTIONS,
-} from "../../../features/search/repositories/searchRepository";
-import { getInitials } from "../../../utils/trends";
-import { buildSearchSuggestionEntries } from "../../../utils/searchSuggestions";
-import { LIMITS } from "../../../constants/constants";
-import { useI18n } from "../../../contexts/I18nContext";
+import { SEARCH_SUGGESTION_PROFILES } from "../../../features/search/repositories/searchRepository";
+import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "../../../features/search/config/searchSuggestionQuickActions";
+import { getInitials } from "../../../utils/text";
+import { buildSearchSuggestionEntries } from "../../../features/search/model/searchSuggestions";
+import { SEARCH_INPUT_LIMITS } from "../../../features/search/config/searchLimits";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
- * Buscador reutilizable pensado para los paneles laterales.
- * Replica exactamente la interacción de la vista de Explorar pero sin el botón
- * de filtros y con un contenedor compacto que encaja en el aside.
+ * Reusable search field for aside panels.
+ *
+ * Mirrors the Explore search interaction without the filters button and keeps a
+ * compact container suitable for the right rail.
  */
 export default function AsideSearch({
   className = "",
@@ -29,21 +28,25 @@ export default function AsideSearch({
   const { t } = useI18n();
   const resolvedPlaceholder = placeholder ?? t("aside.searchPlaceholder");
   const resolvedAriaLabel = ariaLabel ?? t("aside.searchAria");
-  // Valor controlado del campo de búsqueda. Se mantiene en el componente para
-  // que cada interfaz conserve su estado de forma independiente.
+
+  // Search state lives in this component so each interface keeps an independent
+  // aside query while still sharing the suggestion builder.
   const [searchValue, setSearchValue] = useState("");
-  // Bandera que determina si el campo está enfocado para mostrar u ocultar las
-  // sugerencias contextuales.
+
+  // Focus controls the suggestion popover without forcing the parent aside to
+  // own transient keyboard/navigation state.
   const [isFocused, setFocused] = useState(false);
-  // Índice resaltado dentro del listado de sugerencias para soportar la
-  // navegación mediante teclado.
+
+  // Keyboard navigation always starts at the first suggestion after query
+  // changes so the highlighted row cannot point at a stale result.
   const [highlightedIndex, setHighlightedIndex] = useState(0);
-  // Temporizador que retrasa el cierre del panel al perder el foco; evita que
-  // se oculte antes de que la persona usuaria pueda hacer clic en una opción.
+
+  // Blur is delayed so mouse clicks on suggestions can fire before the popover
+  // closes from the input losing focus.
   const blurTimeoutRef = useRef(null);
 
-  // Genera las sugerencias combinando los atajos dinámicos con los perfiles
-  // destacados, exactamente igual que en la vista de Explorar.
+  // Aside search intentionally reuses Explore suggestions to keep shortcut and
+  // profile projections consistent across global and contextual search entrypoints.
   const suggestionEntries = useMemo(() => {
     return buildSearchSuggestionEntries({
       query: searchValue,
@@ -54,13 +57,10 @@ export default function AsideSearch({
     });
   }, [searchValue, t]);
 
-  // Reinicia la sugerencia resaltada cada vez que cambia el texto para evitar
-  // que quede anclada a una posición incoherente.
   useEffect(() => {
     setHighlightedIndex(0);
   }, [searchValue, t]);
 
-  // Limpia el temporizador al desmontar el componente y evita fugas de memoria.
   useEffect(() => {
     return () => {
       if (blurTimeoutRef.current) {
@@ -147,7 +147,7 @@ export default function AsideSearch({
           placeholder={resolvedPlaceholder}
           aria-label={resolvedAriaLabel}
           value={searchValue}
-          maxLength={LIMITS.searchMaxLength}
+          maxLength={SEARCH_INPUT_LIMITS.maxLength}
           onChange={(event) => setSearchValue(event.target.value)}
           onFocus={handleFocus}
           onBlur={handleBlur}

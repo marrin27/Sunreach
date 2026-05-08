@@ -2,11 +2,24 @@ import EntityEditorModal, {
   EntityEditorForm,
 } from "../../../../components/modals/EntityEditorModal";
 import { MediaCropModal } from "../../../../components/modals/MediaCropModal";
-import { useI18n } from "../../../../contexts/I18nContext";
-import ProfileEditorCollections from "./ProfileEditorCollections";
-import ProfileEditorMediaSection from "./ProfileEditorMediaSection";
+import { useI18n } from "@/i18n/I18nContext";
+import ProfileEditorCollections from "./parts/ProfileEditorCollections/ProfileEditorCollections";
+import ProfileEditorMediaSection from "./parts/ProfileEditorMediaSection/ProfileEditorMediaSection";
 import useProfileEditorForm from "./hooks/useProfileEditorForm";
 
+/**
+ * Modal for editing profile identity, media, highlights, and tags.
+ *
+ * The form hook owns all draft state while this component composes the shared
+ * entity editor shell and media crop modal.
+ *
+ * @param {Object} props - Modal props.
+ * @param {boolean} props.isOpen - Whether the editor is open.
+ * @param {Function} props.onRequestClose - Close callback.
+ * @param {Object} props.profile - Profile being edited.
+ * @param {Function} props.onSave - Save callback.
+ * @returns {import("react").ReactElement} Profile editor modal tree.
+ */
 export default function ProfileEditorModal({ isOpen, onRequestClose, profile, onSave }) {
   const { t } = useI18n();
   const {

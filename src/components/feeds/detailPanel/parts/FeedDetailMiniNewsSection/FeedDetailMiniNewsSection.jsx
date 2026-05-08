@@ -2,19 +2,27 @@ import FeedItemActions from "../../../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
 import FeedVideoPlayer from "../../../media/FeedVideoPlayer";
 import FeedItemLinkPreviews from "../../../feedCard/parts/FeedItemLinkPreviews/FeedItemLinkPreviews";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
-//feedCard/parts/FeedItemLinkPreviews";
 import FeedItemSecondaryMenu from "../../../feedCard/parts/FeedItemSecondaryMenu/FeedItemSecondaryMenu";
 import { formatAbsoluteTime, formatRelativeTime } from "../../../../../utils/date";
 import { getProfileByHandle } from "../../../../../repositories/profile/selectors";
-import { getReputationState } from "../../../../../utils/reputation";
-import { resolveNewsedAt } from "../../../../../repositories/utils/dateContract";
+import { getReputationState } from "../../../news/reputationState";
+import { resolveNewsedAt } from "../../../../../repositories/shared/dateContract";
 import NewsStatusLabel from "../../../shared/NewsStatusLabel";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";
 import cardStyles from "../../../feedCard/FeedItemCard.module.css";
 import styles from "./FeedDetailMiniNewsSection.module.css";
 
+/**
+ * Renders inline media for the compact news block inside detail panels.
+ *
+ * Video playback state is passed in from the parent so inline media and the
+ * expanded viewer can preserve playback position across transitions.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element|null}
+ */
 function FeedDetailMiniMediaGrid({
   mediaItems,
   isCompact,
@@ -122,6 +130,15 @@ function FeedDetailMiniMediaGrid({
   );
 }
 
+/**
+ * Renders a compact news/page row inside the feed detail panel.
+ *
+ * This section reuses feed-card actions, reputation, community notes, link
+ * previews, and profile resolution while adapting layout for the detail view.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element|null}
+ */
 export default function FeedDetailMiniNewsSection({
   news,
   pageLabel,
@@ -158,6 +175,8 @@ export default function FeedDetailMiniNewsSection({
   const totalPages = Array.isArray(news.pages) ? news.pages.length + 1 : 0;
   const secondaryMeta = mergedContentComponentProps?.secondaryMeta ?? null;
   const detailReputationState = showReputation && !news?.isPage ? getReputationState(news, { t }) : null;
+  // Page rows should not recalculate reputation independently; only the
+  // primary news item owns the status displayed in detail.
   const defaultSecondaryMeta = secondaryMeta ?? (
     <>
       <NewsStatusLabel status={detailReputationState?.status} label={detailReputationState?.label} icon={detailReputationState?.icon} />

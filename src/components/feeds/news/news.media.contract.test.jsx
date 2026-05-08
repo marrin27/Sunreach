@@ -1,10 +1,10 @@
 import { render } from "@testing-library/react";
 
-import { FeedbackProvider } from "../../../contexts/FeedbackContext";
-import { I18nProvider } from "../../../contexts/I18nContext";
+import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
+import { I18nProvider } from "@/i18n/I18nContext";
 import { UserListsProvider } from "../../../features/lists/contexts/UserListsContext";
 import NewsCard from "./NewsCard";
-import { buildNewsFeedItem } from "./news.config";
+import { buildNewsFeedItem } from "./newsFeedAdapter";
 import { buildInlineMediaItems } from "../detailPanel/utils/inlineMediaViewer";
 
 const baseNews = {
@@ -62,7 +62,7 @@ describe("Contrato de normalización de media", () => {
       media,
     };
 
-    const { container } = renderWithProviders(<NewsCard news={news} onSelect={() => {}} />);
+    const { container } = renderWithProviders(<NewsCard news={news} />);
     const image = container.querySelector("img[src]");
 
     expect(image).toBeTruthy();

@@ -1,9 +1,9 @@
 import styles from "./IconButton.module.css";
 
 /**
- * Botón circular reutilizable que centraliza el estilo de las acciones de cierre
- * o regreso con iconografía. Permite ajustar su tamaño mediante variables CSS
- * sin duplicar reglas en cada interfaz.
+ * Reusable circular button that centralizes the style of close or back actions
+ * with iconography. Allows adjusting size via CSS variables without duplicating
+ * rules in each interface.
  */
 export function IconButton({
   icon,

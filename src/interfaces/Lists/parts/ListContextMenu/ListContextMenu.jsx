@@ -1,5 +1,23 @@
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Context menu shared by list overview and list detail.
+ *
+ * Permission flags are computed outside this component so menu rendering stays
+ * consistent across surfaces without duplicating ownership/system-list rules.
+ *
+ * @param {Object} props - Menu props.
+ * @param {Object} props.list - List entity.
+ * @param {Object} props.permissions - Allowed actions.
+ * @param {Function} props.onAddNews - Starts add-news flow.
+ * @param {Function} props.onEdit - Opens edit modal.
+ * @param {Function} props.onDelete - Requests delete confirmation.
+ * @param {Function} props.onRemoveSaved - Requests saved-list removal.
+ * @param {string} props.className - Menu class name.
+ * @param {string} props.itemClassName - Standard item class name.
+ * @param {string} props.dangerItemClassName - Destructive item class name.
+ * @returns {import("react").ReactElement} List context menu.
+ */
 export default function ListContextMenu({
   list,
   permissions,

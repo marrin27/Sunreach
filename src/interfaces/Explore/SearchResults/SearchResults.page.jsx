@@ -1,23 +1,25 @@
-import exploreSharedStyles from "../core/ExploreShared.module.css";
+import exploreSharedStyles from "../shared/ExploreShared.module.css";
 import styles from "./SearchResults.module.css";
-import { searchResultTabs } from "./SearchResults.selectors";
+import { SEARCH_RESULT_TABS } from "./feature-data/searchResults.selectors";
 import { NewsDetailPanel } from "../../../components/feeds";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
-import { LIMITS } from "../../../constants/constants";
-import ExploreSearchBar from "../../../components/uiUtils/ExploreSearchBar";
-import { SidebarActionsProvider } from "../../../contexts/SidebarActionsContext";
-import { useI18n } from "../../../contexts/I18nContext";
-import { NewsProfileProvider } from "../../../contexts/NewsProfileContext";
-import SearchResultsHeader from "./SearchResultsHeader/SearchResultsHeader";
-import PeopleResultsList from "./PeopleResultsList/PeopleResultsList";
-import NewsResultsList from "./NewsResultsList/NewsResultsList";
+import { SEARCH_INPUT_LIMITS } from "../../../features/search/config/searchLimits";
+import ExploreSearchBar from "../../../components/bars/ExploreSearchBar";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useI18n } from "@/i18n/I18nContext";
+import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
+import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
+import PeopleResultsList from "./parts/PeopleResultsList/PeopleResultsList";
+import NewsResultsList from "./parts/NewsResultsList/NewsResultsList";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
-import useSearchResultsController from "./logic/useSearchResultsController";
+import useSearchResultsController from "./hooks/useSearchResultsController";
 
 /**
- * Vista dedicada a mostrar resultados ficticios de busqueda dentro de Explorar.
- * La orquestacion de estado, navegacion y feed vive en useSearchResultsController.
+ * Renders search results inside Explore.
+ *
+ * State orchestration, navigation, and feed behavior live in
+ * `useSearchResultsController`.
  */
 export default function SearchResultsView() {
   const { t } = useI18n();
@@ -83,7 +85,7 @@ export default function SearchResultsView() {
                 onValueChange={onSearchValueChange}
                 onSubmit={handleSubmit}
                 onClose={onBack}
-                maxLength={LIMITS.searchMaxLength}
+                maxLength={SEARCH_INPUT_LIMITS.maxLength}
                 filterAriaLabel={t("search.openFilters", {}, "Abrir filtros de búsqueda")}
                 classNames={{
                   searchRow: exploreSharedStyles.searchRow,
@@ -103,7 +105,7 @@ export default function SearchResultsView() {
             <div className={styles.resultsBody}>
               <SearchResultsHeader
                 submittedQuery={submittedQuery}
-                tabs={searchResultTabs}
+                tabs={SEARCH_RESULT_TABS}
                 activeTab={activeTab}
                 onTabChange={onTabChange}
               />

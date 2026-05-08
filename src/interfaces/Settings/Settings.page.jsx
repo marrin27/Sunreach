@@ -4,9 +4,9 @@ import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
-import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
-import { useSettingsController } from "./logic";
-import { useI18n } from "../../contexts/I18nContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useSettingsController } from "./hooks";
+import { useI18n } from "@/i18n/I18nContext";
 
 function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
   if (item.type === "select") {
@@ -91,6 +91,15 @@ function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
   );
 }
 
+ /**
+ * SettingsPage component.
+ *
+ * Renders the settings interface with menu, sections, and aside panels.
+ *
+ * @param {Object} props - Component props.
+ * @param {Function} [props.onNavigatePath] - Callback for navigation.
+ * @returns {import("react").ReactElement} The SettingsPage component.
+ */
 export default function SettingsPage({ onNavigatePath } = {}) {
   const { t } = useI18n();
   const {

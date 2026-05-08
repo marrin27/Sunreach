@@ -5,8 +5,20 @@ import {
   getPollTimeStatus,
   subscribeToPollState,
   updatePollState,
-} from "../../../../utils/polls";
+} from "../../opinion/pollState";
 
+/**
+ * Subscribes a feed opinion card to its poll state.
+ *
+ * Poll state is stored in the shared poll store so multiple card/detail
+ * renderers stay consistent. This hook exposes the card-facing toggle logic and
+ * prevents voting after the poll close time.
+ *
+ * @param {string} opinionId Opinion entity id.
+ * @param {object|null} poll Poll definition attached to the opinion.
+ * @returns {object} Normalized poll options, external poll state, and option
+ * toggle handler.
+ */
 export function useOpinionPollState(opinionId, poll) {
   const pollOptions = useMemo(
     () => (Array.isArray(poll?.options) ? poll.options.filter(Boolean) : []),

@@ -1,12 +1,21 @@
-import SecondaryTopicFilterBar from "../../../../components/uiUtils/SecondaryTopicFilterBar/SecondaryTopicFilterBar";
-import { useI18n } from "../../../../contexts/I18nContext";
+import SecondaryTopicFilterBar from "../../../../components/bars/SecondaryTopicFilterBar/SecondaryTopicFilterBar";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumsTopControls.module.css";
 
+/**
+ * Sticky search, creation, main-tab, and topic-filter controls for Forums.
+ *
+ * Topic filters only render for the suggested tab because other tab datasets
+ * have fixed repository scopes.
+ *
+ * @param {Object} props - Control props.
+ * @returns {import("react").ReactElement} Forums top controls.
+ */
 export default function ForumsTopControls({
   activeTab,
   activeTopicFilter,
-  forosMainTabs,
-  forosTopicFilters,
+  forumsMainTabs,
+  forumsTopicFilters,
   handleOpenCreateForumModal,
   handleSearchSubmit,
   handleSelectTab,
@@ -47,7 +56,7 @@ export default function ForumsTopControls({
       </form>
 
       <div className={styles.tablist} role="tablist" aria-label={t("forums.sections", {}, "Secciones de foros")}>
-        {forosMainTabs.map((tab) => {
+        {forumsMainTabs.map((tab) => {
           const isActive = tab.id === activeTab;
           const tabLabel = t(tab.labelKey, {}, tab.fallbackLabel ?? tab.label ?? tab.id);
           return (
@@ -67,7 +76,7 @@ export default function ForumsTopControls({
 
       {activeTab === "suggested" ? (
         <SecondaryTopicFilterBar
-          items={forosTopicFilters}
+          items={forumsTopicFilters}
           activeId={activeTopicFilter}
           ariaLabel={t("forums.suggestedTopics", {}, "Temáticas sugeridas")}
           onSelect={onSelectTopicFilter}

@@ -1,5 +1,14 @@
 import { useState } from "react";
 
+/**
+ * Manages bulk-selection state for list deletion.
+ *
+ * The saved-for-later list is intentionally excluded from selection because it
+ * is a protected system list rather than a user-created collection.
+ *
+ * @returns {object} Bulk-delete mode state, selected list ids, and selection
+ * handlers.
+ */
 export default function useListSelection() {
   const [isBulkDeleteMode, setIsBulkDeleteMode] = useState(false);
   const [selectedListIds, setSelectedListIds] = useState(() => new Set());

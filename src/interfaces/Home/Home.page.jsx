@@ -6,22 +6,41 @@ import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import NewsComposerModal from "../../components/modals/NewsComposerModal";
-import EntityFilterBar from "../../components/uiUtils/EntityFilterBar/EntityFilterBar";
-import ContextNoticeBar from "../../components/uiUtils/ContextNoticeBar";
+import EntityFilterBar from "../../components/bars/EntityFilterBar/EntityFilterBar";
+import ContextNoticeBar from "../../components/bars/ContextNoticeBar";
 import { TabsNav } from "../../components/menus/TabsNav";
-import { useAppShell } from "../../contexts/AppShellContext";
-import { useViewStateScope } from "../../contexts/ViewStateScopeContext";
-import { NewsProfileProvider } from "../../contexts/NewsProfileContext";
-import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
+import { useAppShell } from "@/application/routeShell/context/AppShellContext";
+import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
+import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import { useI18n } from "../../contexts/I18nContext";
-import { HOME_FEED_TABS, normalizeHomeFeedTab } from "../../app/next/navigation/homeFeedTabs";
+import { useI18n } from "@/i18n/I18nContext";
+import { HOME_FEED_TABS, normalizeHomeFeedTab } from "@/application/navigation/tabs/homeFeedTabs";
 import {
   CURRENT_USER,
   HOME_SOURCES,
 } from "./feature-data";
-import { useHomeController } from "./logic";
+import { useHomeController } from "./hooks";
 
+/**
+ * HomePage component.
+ *
+ * Renders the main home interface with feed tabs, news list, detail panel, and aside components.
+ * Supports composer modal for creating news, scroll restoration, and initial selection of items.
+ *
+ * @param {Object} props - Component props.
+ * @param {boolean} [props.shouldOpenComposer=false] - Whether to open the composer modal initially.
+ * @param {Function} [props.onComposerIntentHandled] - Callback when composer intent is handled.
+ * @param {Function} [props.onComposerClosed] - Callback when composer is closed.
+ * @param {number} [props.initialScrollTop] - Initial scroll position.
+ * @param {string} [props.initialSelectedNewsId] - Initial selected news ID.
+ * @param {string} [props.initialSelectedOpinionId] - Initial selected opinion ID.
+ * @param {Function} [props.onRememberState] - Callback to remember state.
+ * @param {boolean} [props.renderOnlyComposer=false] - Whether to render only the composer.
+ * @param {Object} [props.composerPresetNews] - Preset news for composer.
+ * @param {Object} [props.composerForumContext] - Forum context for composer.
+ * @returns {import("react").ReactElement} The HomePage component.
+ */
 export default function HomePage({
   shouldOpenComposer = false,
   onComposerIntentHandled,

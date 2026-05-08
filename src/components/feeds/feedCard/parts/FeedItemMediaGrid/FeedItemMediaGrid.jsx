@@ -1,5 +1,22 @@
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Renders the compact media grid used by feed cards.
+ *
+ * The grid intentionally shows at most four media items, matching the card
+ * layout contract while leaving the full collection to the media viewer/detail
+ * route.
+ *
+ * @param {object} props
+ * @param {Array<object>} [props.mediaItems=[]] Normalized media items.
+ * @param {Function} props.onMediaSelect Media click handler.
+ * @param {object} props.classes CSS module class contract supplied by the card
+ * adapter.
+ * @param {Function} props.renderVideo Video renderer supplied by the card body.
+ * @param {string} [props.imageAriaLabel] Accessible label for image buttons.
+ * @param {Function} [props.getItemKey] Optional stable key resolver.
+ * @returns {import("react").ReactElement|null} Media grid or null when empty.
+ */
 export default function FeedItemMediaGrid({
   mediaItems = [],
   onMediaSelect,

@@ -1,11 +1,31 @@
-import { getLinkLabel } from "../../../../utils/links";
-import { getListDisplayName } from "../../../../utils/listLocalization";
-import { useI18n } from "../../../../contexts/I18nContext";
-import { buildListPreviewModel } from "../../lists.helpers";
-import { getListPermissions } from "../../listActions.helpers";
+import { getLinkLabel } from "../../../../features/lists/model/linkLabels";
+import { getListDisplayName } from "../../../../features/lists/model/listFormatting";
+import { useI18n } from "@/i18n/I18nContext";
+import { getListPermissions } from "../../model/listPermissionsModel";
+import { buildListPreviewModel } from "../../model/listPreviewModel";
 import ListContextMenu from "../ListContextMenu/ListContextMenu";
 import styles from "./ListsOverviewItem.module.css";
 
+/**
+ * Renders one row in the Lists overview.
+ *
+ * The whole text/preview block is the open target, while menu and checkbox
+ * controls stop propagation to preserve a single, predictable row interaction.
+ *
+ * @param {Object} props - Overview item props.
+ * @param {Object} props.list - List preview entity.
+ * @param {boolean} props.isBulkDeleteMode - Whether bulk selection is active.
+ * @param {boolean} props.isSelected - Whether this list is selected for bulk delete.
+ * @param {boolean} props.isMenuOpen - Whether the context menu is open.
+ * @param {Function} props.onOpenList - Opens list detail.
+ * @param {Function} props.onToggleSelection - Toggles bulk selection.
+ * @param {Function} props.onToggleMenu - Toggles the context menu.
+ * @param {Function} props.onAddNews - Starts add-news flow.
+ * @param {Function} props.onEdit - Opens edit modal.
+ * @param {Function} props.onDelete - Requests delete confirmation.
+ * @param {Function} props.onRemoveSaved - Requests saved-list removal.
+ * @returns {import("react").ReactElement} Lists overview row.
+ */
 export default function ListsOverviewItem({
   list,
   isBulkDeleteMode,
@@ -47,6 +67,8 @@ export default function ListsOverviewItem({
             </div>
             <div className={styles.listHeaderActions}>
               {isBulkDeleteMode ? (
+                // Watch Later is a protected system list and cannot be selected
+                // for bulk deletion.
                 <label className={styles.listEntryCheckbox} onClick={(event) => event.stopPropagation()}>
                   <input
                     type="checkbox"
@@ -99,6 +121,8 @@ export default function ListsOverviewItem({
                 </div>
                 <p className={styles.previewExcerpt} style={{ WebkitLineClamp: previewLineClamp }}>{previewNews.text}</p>
                 {canShowMediaPreview && (
+                  // Media is preview-only here; the list row remains the only
+                  // navigation target to avoid nested interactive media controls.
                   <div className={styles.previewMedia} aria-hidden>
                     {previewNews.media && <div className={styles.previewImage} style={{ backgroundImage: `url(${previewNews.media})` }} />}
                     {previewNews.video && <div className={styles.previewVideoPlaceholder}><i className="fa-solid fa-video"></i><span>{t("common.video", {}, "Video")}</span></div>}

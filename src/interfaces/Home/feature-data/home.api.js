@@ -1,17 +1,37 @@
-import http, { isMockApiMode } from "./http";
+import http, { isMockApiMode } from "./home.http";
 import { buildMockNews } from "../../../repositories/news/selectors";
 import { CURRENT_USER } from "./home.data";
 
+/**
+ * Simulates network latency for mock-mode Home API calls.
+ *
+ * @param {*} result Value to resolve.
+ * @param {number} [delay=400] Delay in milliseconds.
+ * @returns {Promise<*>}
+ */
 function simulateLatency(result, delay = 400) {
   return new Promise((resolve) => {
     setTimeout(() => resolve(result), delay);
   });
 }
 
+/**
+ * Fetches backend health/status for Home.
+ *
+ * @returns {Promise<Object|null>} Status payload returned by the configured API.
+ */
 export async function fetchStatus() {
   return http.get("/status");
 }
 
+/**
+ * Lists Home news with a mock fallback.
+ *
+ * Real API mode is allowed to fall back to canonical mock news during local
+ * development so the app remains usable while the backend is absent.
+ *
+ * @returns {Promise<Array<Object>>} News entities for the Home feed.
+ */
 export async function listNews() {
   if (isMockApiMode()) {
     return simulateLatency(buildMockNews());
@@ -33,6 +53,15 @@ export async function listNews() {
   }
 }
 
+/**
+ * Creates a news item through the configured API or mock implementation.
+ *
+ * Mock creation preserves the global news shape, including `newsedAt`,
+ * attachment buckets, stats, and optional multi-page composer payloads.
+ *
+ * @param {Object} payload Composer payload.
+ * @returns {Promise<Object>} Created news entity.
+ */
 export async function createNews(payload) {
   if (!isMockApiMode()) {
     try {
@@ -50,6 +79,8 @@ export async function createNews(payload) {
   }
 
   const newsedAt = new Date().toISOString();
+  // Keep mock-created records aligned with the repository contract so they can
+  // be rendered by any feed surface without adapter-specific branches.
   const mockNews = {
     id: `mock-news-${Date.now()}`,
     displayName: CURRENT_USER.displayName,
@@ -102,6 +133,13 @@ export async function createNews(payload) {
   return simulateLatency(mockNews);
 }
 
+/**
+ * Creates a comment for a news item through the configured API or mock mode.
+ *
+ * @param {string} newsId Target news identifier.
+ * @param {Object} payload Comment composer payload.
+ * @returns {Promise<Object>} Created comment entity.
+ */
 export async function createNewsComment(newsId, payload) {
   if (!isMockApiMode()) {
     try {

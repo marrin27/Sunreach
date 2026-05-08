@@ -1,16 +1,16 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 
-import { AppShellProvider } from "../../../../contexts/AppShellContext";
-import { ExploreSearchProvider } from "../../../../contexts/ExploreSearchContext";
-import { FeedInteractionProvider } from "../../../../contexts/FeedInteractionContext";
-import { I18nProvider } from "../../../../contexts/I18nContext";
-import { ViewStateScopeProvider } from "../../../../contexts/ViewStateScopeContext";
+import { AppShellProvider } from "@/application/routeShell/context/AppShellContext";
+import { ExploreSearchProvider } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
+import { FeedInteractionProvider } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { I18nProvider } from "@/i18n/I18nContext";
+import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 import SearchResultsView from "../SearchResults.page";
 
 let mockSearchDataset = null;
 
-jest.mock("../SearchResults.selectors", () => {
-  const actual = jest.requireActual("../SearchResults.selectors");
+jest.mock("../feature-data/searchResults.selectors", () => {
+  const actual = jest.requireActual("../feature-data/searchResults.selectors");
 
   return {
     ...actual,
@@ -51,7 +51,7 @@ jest.mock("../../../../components/aside/FeaturedSourcesPanel", () => ({
   },
 }));
 
-jest.mock("../../../../components/uiUtils/ExploreSearchBar", () => ({
+jest.mock("../../../../components/uiUtils/Bars/ExploreSearchBar", () => ({
   __esModule: true,
   default: function MockExploreSearchBar({ value, onSubmit }) {
     return (
@@ -76,14 +76,14 @@ jest.mock("../../../../components/feeds", () => ({
   },
 }));
 
-jest.mock("../PeopleResultsList/PeopleResultsList", () => ({
+jest.mock("../parts/PeopleResultsList/PeopleResultsList", () => ({
   __esModule: true,
   default: function MockPeopleResultsList({ people }) {
     return <div data-testid="people-results-count">{people.length}</div>;
   },
 }));
 
-jest.mock("../SearchResultsHeader/SearchResultsHeader", () => ({
+jest.mock("../parts/SearchResultsHeader/SearchResultsHeader", () => ({
   __esModule: true,
   default: function MockSearchResultsHeader({ submittedQuery, activeTab }) {
     return (
@@ -95,7 +95,7 @@ jest.mock("../SearchResultsHeader/SearchResultsHeader", () => ({
   },
 }));
 
-jest.mock("../NewsResultsList/NewsResultsList", () => ({
+jest.mock("../parts/NewsResultsList/NewsResultsList", () => ({
   __esModule: true,
   default: function MockNewsResultsList({ news, feedBehaviorContract }) {
     const firstNews = news[0];

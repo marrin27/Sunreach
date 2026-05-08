@@ -1,9 +1,26 @@
 import { useId } from "react";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 import IconButton from "../IconButton";
 import styles from "./ConfirmationDialog.module.css";
 
+/**
+ * ConfirmationDialog component.
+ *
+ * Renders a modal dialog for confirmations with title, description, and actions.
+ *
+ * @param {Object} props - Component props.
+ * @param {boolean} props.isOpen - Whether the dialog is open.
+ * @param {string} props.title - Dialog title.
+ * @param {string} props.description - Dialog description.
+ * @param {string} [props.confirmLabel=""] - Label for confirm button.
+ * @param {string} [props.cancelLabel=""] - Label for cancel button.
+ * @param {string} [props.closeLabel=""] - Label for close button.
+ * @param {Function} props.onConfirm - Callback for confirm.
+ * @param {Function} props.onCancel - Callback for cancel.
+ * @param {Function} props.onClose - Callback for close.
+ * @returns {import("react").ReactElement|null} The dialog or null.
+ */
 export default function ConfirmationDialog({
   isOpen,
   title,

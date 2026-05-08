@@ -1,9 +1,28 @@
 import IconButton from "../../../../../components/uiUtils/IconButton";
-import { useI18n } from "../../../../../contexts/I18nContext";
-import { getListDisplayName } from "../../../../../utils/listLocalization";
+import { useI18n } from "@/i18n/I18nContext";
+import { getListDisplayName } from "../../../../../features/lists/model/listFormatting";
 import ListContextMenu from "../../../parts/ListContextMenu/ListContextMenu";
 import styles from "./ListDetailHeader.module.css";
 
+/**
+ * Fixed header for list detail.
+ *
+ * The context menu receives precomputed permissions so this header remains a UI
+ * boundary and does not duplicate list ownership rules.
+ *
+ * @param {Object} props - Header props.
+ * @param {Object} props.list - Active list entity.
+ * @param {string} props.metaLabel - Creator/visibility/news count label.
+ * @param {boolean} props.isMenuOpen - Whether the context menu is open.
+ * @param {Object} props.permissions - Menu permission flags.
+ * @param {Function} props.onBack - Back callback.
+ * @param {Function} props.onOpenMenu - Menu toggle callback.
+ * @param {Function} props.onEditList - Edit callback.
+ * @param {Function} props.onDeleteList - Delete callback.
+ * @param {Function} props.onRemoveSavedList - Remove saved-list callback.
+ * @param {Function} props.onAddNewsToList - Add-news callback.
+ * @returns {import("react").ReactElement} List detail header.
+ */
 export default function ListDetailHeader({
   list,
   metaLabel,

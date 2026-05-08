@@ -2,15 +2,28 @@ import { useMemo } from "react";
 
 import styles from "./OpinionDetailPanel.module.css";
 import FeedDetailPanel from "../../detailPanel/FeedDetailPanel";
-import { NewsProfileProvider } from "../../../../contexts/NewsProfileContext";
-import { useOpinionProfileAction } from "../../../../contexts/OpinionProfileContext";
-import { useI18n } from "../../../../contexts/I18nContext";
-import { buildInitials } from "./feature-data";
-import buildOpinionDetailConfig from "../opinion.config";
+import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
+import { useOpinionProfileAction } from "@/components/feeds/profileActions/OpinionProfileContext";
+import { useI18n } from "@/i18n/I18nContext";
+import { buildInitials } from "./opinionDetailFormatters";
+import buildOpinionDetailConfig from "./opinionDetailConfig";
 import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
 import { buildOpinionAfterNews, buildPollOptionToggler } from "../parts/buildOpinionAfterNews";
-import { resolveNewsedAt } from "../../../../repositories/utils/dateContract";
+import { resolveNewsedAt } from "../../../../repositories/shared/dateContract";
 
+/**
+ * Adapts an opinion entity into the shared feed detail panel.
+ *
+ * Opinion detail adds poll/debate/AMA state, stance controls, special-format
+ * metadata, and after-news sections while still delegating the base detail
+ * layout, comments, reply modal, and media viewer to `FeedDetailPanel`.
+ *
+ * @param {Object} props
+ * @param {Object|null} props.opinion Opinion entity to render.
+ * @param {Function} [props.onBack] Back callback.
+ * @param {Function} [props.onOpenProfile] Profile open override.
+ * @returns {JSX.Element|null}
+ */
 export default function OpinionDetailPanel({
   opinion,
   onBack,
@@ -183,6 +196,8 @@ export default function OpinionDetailPanel({
   );
 
   const mappedNews = {
+    // FeedDetailPanel works with news-shaped entities; keep the opinion source
+    // attached so opinion-specific renderers can still access the original.
     ...(opinion ?? {}),
     id: opinion.id,
     displayName: displayName ?? "",

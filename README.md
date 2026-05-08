@@ -1,52 +1,52 @@
-## Se consistente
+## Be consistent
 
-- Siempre tienes que ser consistente. Si hay un elemento que vayas a reutilizar, su estilo y funcionalidad debe ser el mismo.
-- No puedes ignorar cómo está implementado un elemento existente si lo vuelves a usar en otra interfaz o componente.
+- You must always be consistent. If there is an element you are going to reuse, its style and functionality must be the same.
+- You cannot ignore how an existing element is implemented if you reuse it in another interface or component.
 
-## Las interfaces
+## The interfaces
 
-- Cada interfaz tiene su propio JSX, CSS module y archivo JS para datos o llamadas API simuladas.
-- Debe seguir la estructura de tres columnas cuando se pida.
-- Siempre debe importarse `ThreeColumnLayout.module.css`.
-- Las interfaces deben respetar los límites del layout y no romperlos.
+- Each interface has its own JSX, CSS module, and JS file for data or simulated API calls.
+- It must follow the three-column structure when requested.
+- It must always import `ThreeColumnLayout.module.css`.
+- Interfaces must respect the layout limits and not break them.
 
-## Tecnologías
+## Technologies
 
-- Usa TailwindCSS para estilos simples.
-- Usa CSS normal para estilos complejos o detallados.
+- Use TailwindCSS for simple styles.
+- Use normal CSS for complex or detailed styles.
 
-## Estructura del proyecto
+## Project structure
 
-- `/app`: inicializa la app, rutas y vista inicial.
-- `/shared`: elementos compartidos por varias interfaces.
-- `/components`: piezas reutilizables más complejas.
-- Las interfaces nunca importan código de otras interfaces.
+- `/app`: initializes the app, routes, and initial view.
+- `/shared`: elements shared by multiple interfaces.
+- `/components`: more complex reusable pieces.
+- Interfaces never import code from other interfaces.
 
-## Al corregir código o implementar algo nuevo
+## When correcting code or implementing something new
 
-- Explica de forma clara y detallada los cambios realizados.
-- Documenta el código añadido o modificado explicando su papel.
+- Explain changes clearly and in detail.
+- Document the added or modified code explaining its role.
 
-## Consistencia visual y funcional
+## Visual and functional consistency
 
-- Si un elemento visual ya aparece en otra interfaz, copia su estilo tal cual.
-- Si debe convertirse en componente reusable, se avisará y debe moverse a `/components`.
+- If a visual element already appears in another interface, copy its style as is.
+- If it must be converted into a reusable component, it will be notified and must be moved to `/components`.
 
-## Guía para futuras reestructuraciones (parts + CSS por archivo)
+## Guide for future restructurings (parts + CSS per file)
 
-Cuando se reestructure una interfaz o componente grande (por ejemplo feeds, comments o detailPanel), usa este patrón para evitar regresiones:
+When restructuring a large interface or component (for example feeds, comments, or detailPanel), use this pattern to avoid regressions:
 
-1. **Cada `parts/*.jsx` tiene su `parts/*.module.css` asociado**
-   - Si existe `parts/Foo.jsx`, debe existir `parts/Foo.module.css`.
-   - `Foo.jsx` solo consume clases de `Foo.module.css` para estilos propios del part.
+1. **Each `parts/*.jsx` has its associated `parts/*.module.css`**
+   - If `parts/Foo.jsx` exists, `parts/Foo.module.css` must exist.
+   - `Foo.jsx` only consumes classes from `Foo.module.css` for styles specific to the part.
 
-2. **El CSS central solo define base compartida y contrato**
-   - El CSS central (ej. `FeedItemCard.module.css`) contiene layout común, tokens, slots y clases compartidas.
-   - No metas en el CSS central microajustes de un part concreto si ya vive en `parts/`.
+2. **The central CSS only defines shared base and contract**
+   - The central CSS (e.g., `FeedItemCard.module.css`) contains common layout, tokens, slots, and shared classes.
+   - Do not put micro-adjustments of a specific part into the central CSS if it already lives in `parts/`.
 
-3. **Sin nombres legacy ni alias ambiguos**
-   - Mantén un contrato único de clases (`card`, `menuWrapper`, `headerClasses.*`, etc.).
-   - Evita reintroducir nombres antiguos o duplicados para “compatibilidad” si la migración es new-only.
+3. **No legacy names or ambiguous aliases**
+   - Maintain a unique contract of classes (`card`, `menuWrapper`, `headerClasses.*`, etc.).
+   - Avoid reintroducing old names or duplicates for "compatibility" if the migration is new-only.
 
 4. **Responsabilidades claras por nivel**
    - `*.config.js`: mapea datos y clases del contrato.

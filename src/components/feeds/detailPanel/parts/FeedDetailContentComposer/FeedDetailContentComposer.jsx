@@ -5,6 +5,15 @@ import FeedDetailCommentComposer from "../FeedDetailCommentComposer/FeedDetailCo
 import FeedDetailPrimaryNewsBlock from "../FeedDetailPrimaryNewsBlock/FeedDetailPrimaryNewsBlock";
 import FeedDetailPagesList from "../FeedDetailPagesList/FeedDetailPagesList";
 
+/**
+ * Composes the major content sections of a feed detail panel.
+ *
+ * This part converts controller state into concrete JSX blocks for the body:
+ * primary news, optional pages, conversation header, and inline composer.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element}
+ */
 export default function FeedDetailContentComposer({
   scrollRef,
   currentNews,

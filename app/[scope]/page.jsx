@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
-import ProfileNextPage from "@/app/next/routing/next/ProfileNextPage";
-import { resolveReservedScopePath, resolveScopeContext } from "@/app/next/routing/next/scopedRouteUtils";
+import { ProfilePageRouteStandalone } from "@/application/pages/ProfilePageRoute";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
+import { resolveReservedScopePath, resolveScopeContext } from "@/application/routeAdapters/scope/scopedRouteUtils";
 
 export default async function ScopedProfileRoutePage({ params }) {
   const resolvedParams = await params;
@@ -15,5 +16,9 @@ export default async function ScopedProfileRoutePage({ params }) {
     notFound();
   }
 
-  return <ProfileNextPage profileHandle={scopeContext.handle} />;
+  return (
+    <NextRouteHost>
+      <ProfilePageRouteStandalone profileHandle={scopeContext.handle} />
+    </NextRouteHost>
+  );
 }

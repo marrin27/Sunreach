@@ -1,8 +1,17 @@
 import { TabsNav } from "../../../../menus/TabsNav/TabsNav";
 import { COMMENT_ORDER_TABS } from "../../utils/feedDetailConstants";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./FeedDetailConversationHeader.module.css";
 
+/**
+ * Renders conversation mode and sorting controls for feed detail.
+ *
+ * The header supports comment-only detail views and discussion-enabled views
+ * while keeping tab localization close to the UI that presents the controls.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element}
+ */
 export default function FeedDetailConversationHeader({
   allowDiscussion,
   isDiscussionMode,

@@ -1,22 +1,29 @@
-# shared/repositories
+# src/repositories
 
-Esta carpeta define la **frontera de acceso a datos** que consume el frontend.
+This folder defines the data access boundary consumed by the frontend.
 
-## Capas vigentes
-- `shared/domain/**`: datos canónicos del backend simulado. Aquí viven datasets, catálogos y estructuras base del dominio; sin selectores, normalizadores ni hidratación.
-- `shared/repositories/**`: capa de acceso, composición y funcionalidad derivada. La UI, hooks, contextos y lógica transversal leen/escriben aquí, no contra `shared/domain` directamente.
-- `shared/fixtures/**` o `shared/api/mocks/**`: reservado para fixtures puramente auxiliares o mocks marginales de infraestructura. Si un dataset pasa a ser fuente principal del dominio, debe salir de aquí.
-- `interfaces/**/feature-data/**` y `components/**/feature-data.js`: configuración de UX/presentación estrictamente local y no canónica (tabs locales, labels, orden visual, toggles de UI).
-- **No usar feature-data como semi-fuente de entidades globales**. Si el dato representa perfiles, news, listas o notificaciones, debe vivir en `shared/domain/**` y exponerse vía `shared/repositories/**`.
+## Current Layers
 
-## Regla aplicada en esta reestructuración
-Los módulos grandes del dominio (`profiles`, `feed/opinions`, `feed/news`) conservan únicamente sus datasets canónicos, mientras que la hidratación, normalización, selectores y ensamblado viven en `shared/repositories/**`.
+- `src/mockData/**`: canonical data from the simulated backend. Here live datasets, catalogs, and base domain structures; without selectors, normalizers, or hydration.
+- `src/repositories/**`: access layer, composition, and derived functionality. The UI, hooks, contexts, and cross-cutting logic read/write here, not directly against `src/mockData`.
+- `src/test-utils/**`: reserved for auxiliary fixtures and test utilities. If a dataset becomes the main source of the domain, it must leave here.
+- `interfaces/**/feature-data/**` and local component configuration: strictly local UX/presentation (local tabs, labels, visual order, UI toggles).
+- Do not use `feature-data` as a semi-source of global entities. If the data represents profiles, news, lists, or notifications, it must live in `src/mockData/**` and be exposed via `src/repositories/**` or `src/features/{domain}/repositories/**`.
 
-## Objetivo
-Separar con claridad:
-- dominio canónico de datos,
-- composición y funcionalidad en repositorios,
-- fixtures auxiliares,
-- y datos específicos de feature.
+## Difference with `src/features`
 
-Cuando exista backend real, cambiaremos la implementación dentro de `shared/repositories` sin rehacer imports en las vistas.
+- `src/repositories/**` contains canonical global entities from the simulated backend and shared data contracts: profiles, news, opinions, cross-cutting normalization and hydration.
+- `src/features/{domain}/repositories/**` contains access and composition of data specific to a particular feature when that feature is consumed from multiple areas of the app.
+- `src/interfaces/{View}/feature-data/**` is for configuration and strictly local data of a view.
+
+If logic is only consumed by one screen, it should not go up to `features` or `repositories`. If consumed by multiple screens or the application layer, it can live in `features`. If it represents a canonical global entity, it must live in `repositories`.
+
+## Applied Rule
+
+Large domain modules (`profiles`, `feed/opinions`, `feed/news`) keep only their canonical datasets, while hydration, normalization, selectors, and assembly live in `src/repositories/**`.
+
+## Goal
+
+Clearly separate canonical domain data, composition, and functionality in repositories, auxiliary fixtures, and feature-specific data.
+
+When a real backend exists, we will change the implementation within `src/repositories` and `src/features/{domain}/repositories` without redoing imports in the views.

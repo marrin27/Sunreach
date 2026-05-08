@@ -1,6 +1,18 @@
 import { IconButton } from "../../../../../components/uiUtils/IconButton";
 import styles from "./ForumDetailItemPanel.module.css";
 
+/**
+ * Temporary detail panel used for grouped forum communication items.
+ *
+ * @param {Object} props - Panel props.
+ * @param {string} props.title - Panel title.
+ * @param {string} props.countLabel - Count/date label.
+ * @param {string} props.ariaLabel - Accessible section label.
+ * @param {string} props.backLabel - Back button label.
+ * @param {Function} props.onBack - Back callback.
+ * @param {import("react").ReactNode} props.children - Panel body.
+ * @returns {import("react").ReactElement} Grouped communication panel.
+ */
 export function ForumDetailItemPanel({
   title,
   countLabel,

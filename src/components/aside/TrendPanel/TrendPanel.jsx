@@ -1,10 +1,11 @@
 import styles from "./TrendPanel.module.css";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
- * Panel compacto de tendencias reutilizable para los laterales.
- * Replica la estructura del módulo de Inicio y permite compartir
- * los mismos estilos entre interfaces sin duplicar código.
+ * Compact reusable trends panel for aside rails.
+ *
+ * Mirrors the Home module structure so interfaces can share the same aside
+ * styling without duplicating trend markup.
  */
 export default function TrendPanel({
   title,

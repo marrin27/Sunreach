@@ -2,9 +2,9 @@ import {
   AMA_COMMENT_BLUEPRINTS,
   OPINION_COMMENT_BLUEPRINTS,
   POLL_COMMENT_BLUEPRINTS,
-} from "../../domain/feed/opinionComments";
-import { hydrateCommentThread } from "../utils/hydration";
-import { normalizeCommentShape } from "../utils/normalizers";
+} from "../../mockData/feed/opinionComments";
+import { hydrateCommentThread } from "../shared/hydration";
+import { normalizeCommentShape } from "../shared/normalizers";
 import { getProfileByHandle, hydrateProfileEntry } from "../profile/selectors";
 import {
   resolveAmaQuestions,
@@ -12,6 +12,12 @@ import {
   resolveOpinionPositions,
 } from "./normalizers";
 
+/**
+ * Hydrates an opinion reply into the shared comment contract.
+ *
+ * @param {Object} reply - Raw reply blueprint.
+ * @returns {Object} Hydrated reply comment.
+ */
 const hydrateOpinionReply = (reply) =>
   normalizeCommentShape({
     ...reply,
@@ -19,6 +25,12 @@ const hydrateOpinionReply = (reply) =>
     replies: hydrateCommentThread(reply.replies, hydrateProfileEntry),
   });
 
+/**
+ * Hydrates an opinion comment into the shared comment contract.
+ *
+ * @param {Object} comment - Raw comment blueprint.
+ * @returns {Object} Hydrated top-level comment.
+ */
 const hydrateOpinionComment = (comment) =>
   normalizeCommentShape({
     ...comment,
@@ -26,6 +38,13 @@ const hydrateOpinionComment = (comment) =>
     replies: hydrateCommentThread(comment.replies, hydrateProfileEntry),
   });
 
+/**
+ * Builds deterministic comment ids for opinion comment blueprints.
+ *
+ * @param {Array<Object>} blueprints - Comment blueprints.
+ * @param {string} opinionId - Opinion id used as id prefix.
+ * @returns {Array<Object>} Hydrated comments with opinion-scoped ids.
+ */
 const buildHydratedCommentGroup = (blueprints, opinionId) =>
   blueprints.map((comment) => ({
     ...hydrateOpinionComment(comment),
@@ -36,6 +55,15 @@ const buildHydratedCommentGroup = (blueprints, opinionId) =>
     })),
   }));
 
+/**
+ * Hydrates one opinion into the canonical opinion feed shape.
+ *
+ * Opinion formats share a base record but differ in positions, conclusions, AMA
+ * questions, poll comments, and synthetic engagement stats.
+ *
+ * @param {Object} [opinion={}] - Raw opinion record.
+ * @returns {Object} Hydrated opinion record.
+ */
 export function hydrateOpinion(opinion = {}) {
   const createdByProfile = getProfileByHandle(opinion.createdBy);
   const baseEngagement = Math.max(8, Math.round((opinion.participantCount ?? 0) / 6));

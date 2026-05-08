@@ -1,6 +1,14 @@
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import { LISTS_FEATURED_SOURCES } from "../../../features/lists/repositories/listRepository";
 
+/**
+ * Top-level Settings sections.
+ *
+ * Labels remain translation keys because the controller hydrates them with the
+ * active locale before rendering.
+ *
+ * @type {Array<Object>}
+ */
 export const SETTINGS_MENU = [
   { id: "account", labelKey: "settings.menu.account", icon: "fa-regular fa-user" },
   { id: "privacy", labelKey: "settings.menu.privacy", icon: "fa-solid fa-lock" },
@@ -26,6 +34,14 @@ export const SETTINGS_MENU = [
   { id: "about", labelKey: "settings.menu.about", icon: "fa-regular fa-message" },
 ];
 
+/**
+ * Controls grouped by Settings section.
+ *
+ * Static values and defaults are data contracts consumed by the controller to
+ * build local settings state and render each control type uniformly.
+ *
+ * @type {Record<string, Array<Object>>}
+ */
 export const SETTINGS_BY_SECTION = {
   account: [
     { id: "private-profile", labelKey: "settings.items.privateProfile", type: "toggle", defaultValue: false },
@@ -187,6 +203,14 @@ export const SETTINGS_BY_SECTION = {
   ],
 };
 
+/**
+ * Secondary settings panels opened from drilldown controls.
+ *
+ * Drilldowns share the same control shape as top-level sections so the UI can
+ * render both levels through one hydration path.
+ *
+ * @type {Record<string, Object>}
+ */
 export const SETTINGS_DRILLDOWN = {
   "manage-muted-content": {
     id: "manage-muted-content",
@@ -325,5 +349,16 @@ export const SETTINGS_DRILLDOWN = {
   },
 };
 
+/**
+ * Trend rail data for Settings, hydrated from Explore repository data.
+ *
+ * @type {Array<Object>}
+ */
 export const SETTINGS_TRENDS = getExploreParaTiTopTrends();
+
+/**
+ * Featured profile rail data for Settings.
+ *
+ * @type {Array<Object>}
+ */
 export const SETTINGS_FEATURED_SOURCES = LISTS_FEATURED_SOURCES;

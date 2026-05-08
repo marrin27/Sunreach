@@ -1,9 +1,26 @@
+/**
+ * File extensions treated as video when MIME type metadata is absent.
+ * @type {Array<string>}
+ */
 const VIDEO_EXTENSIONS = [".mp4", ".webm", ".mov", ".m4v", ".ogg", ".ogv", ".m3u8"];
 
+/**
+ * Checks whether a value is an object-like media descriptor.
+ *
+ * @param {*} value - Candidate value.
+ * @returns {boolean} True for non-null objects.
+ */
 function isObject(value) {
   return value !== null && typeof value === "object";
 }
 
+/**
+ * Infers normalized media type from descriptor metadata or URL extension.
+ *
+ * @param {*} candidate - Raw media candidate.
+ * @param {string} resolvedUrl - Resolved media URL.
+ * @returns {string} `video` or `image`.
+ */
 function inferMediaType(candidate, resolvedUrl) {
   const rawType = isObject(candidate) ? candidate.type : null;
 
@@ -27,6 +44,12 @@ function inferMediaType(candidate, resolvedUrl) {
   return "image";
 }
 
+/**
+ * Resolves the best URL field from a media candidate.
+ *
+ * @param {string|Object} candidate - Raw media candidate.
+ * @returns {string} Media URL or empty string.
+ */
 export function resolveMediaUrl(candidate) {
   if (typeof candidate === "string") {
     return candidate;
@@ -39,6 +62,15 @@ export function resolveMediaUrl(candidate) {
   return candidate.url ?? candidate.previewUrl ?? candidate.src ?? candidate.poster ?? "";
 }
 
+/**
+ * Normalizes one media candidate into the shared feed media contract.
+ *
+ * @param {string|Object} candidate - Raw media candidate.
+ * @param {Object} [options={}] - Normalization options.
+ * @param {string} options.idFallback - Fallback id when candidate lacks one.
+ * @param {string} [options.defaultAlt="Contenido adjunto"] - Fallback alt text.
+ * @returns {Object|null} Normalized media item or null without URL.
+ */
 export function normalizeMediaItem(candidate, options = {}) {
   const { idFallback, defaultAlt = "Contenido adjunto" } = options;
   const url = resolveMediaUrl(candidate);
@@ -62,6 +94,14 @@ export function normalizeMediaItem(candidate, options = {}) {
   };
 }
 
+/**
+ * Normalizes one or many media candidates.
+ *
+ * @param {Array|string|Object} input - Media candidate or candidates.
+ * @param {Object} [options={}] - Normalization options.
+ * @param {Function} options.idFactory - Optional id factory by candidate/index.
+ * @returns {Array<Object>} Normalized media items.
+ */
 export function normalizeMediaCollection(input, options = {}) {
   const mediaItems = Array.isArray(input) ? input : input ? [input] : [];
 

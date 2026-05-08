@@ -1,14 +1,45 @@
-import { CURRENT_PROFILE_HANDLE } from "../../../../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import partStyles from "./FeedItemBody.module.css";
 import FeedItemActions from "../../../actions/FeedItemActionsBar";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
 import FeedItemMediaGrid from "../FeedItemMediaGrid/FeedItemMediaGrid";
 import FeedItemLinkPreviews from "../FeedItemLinkPreviews/FeedItemLinkPreviews";
 import FeedVideoPlayer from "../../../media/FeedVideoPlayer";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";
-import { getReputationState } from "../../../../../utils/reputation";
+import { getReputationState } from "../../../news/reputationState";
 
+/**
+ * Renders the shared feed-card body for news-like entities.
+ *
+ * The body owns the card-level media preview, link preview fallback, community
+ * note entry point, and action bar wiring. It receives behavior callbacks from
+ * `FeedItemCard` so body controls can stop propagation without knowing the
+ * route implementation.
+ *
+ * @param {object} props
+ * @param {object} props.item Domain feed entity.
+ * @param {object} props.feedItem Normalized feed-card entity.
+ * @param {string} props.bodyText Text content to render.
+ * @param {Array<object>} props.links Link preview data.
+ * @param {Array<object>} props.normalizedMediaItems Media items for the card
+ * grid.
+ * @param {object} props.styles Adapter CSS class contract.
+ * @param {object} props.config Adapter behavior/render config.
+ * @param {object} props.mappedItem Entity shape used by the action bar.
+ * @param {boolean} props.isInteractive Whether card actions can open detail.
+ * @param {Function} props.handlePrimarySelect Primary detail open callback.
+ * @param {Function} props.handleMediaClick Media click callback.
+ * @param {Function} props.handleDiscussionShortcut Reply/discussion shortcut
+ * callback.
+ * @param {object} props.mediaPlaybackState Persisted playback state by media
+ * id.
+ * @param {Function} props.onMediaPlaybackStateChange Playback state update
+ * callback.
+ * @param {Function} props.onOpenCommunityContribution Community note callback.
+ * @param {Function} props.onEditNews Edit callback for current-user items.
+ * @returns {import("react").ReactElement} Feed-card body.
+ */
 export default function FeedItemBody({
   item,
   feedItem,
@@ -93,7 +124,7 @@ export default function FeedItemBody({
           stats={mappedItem.stats}
           onReply={isInteractive ? () => handleDiscussionShortcut("comentarios") : undefined}
           showDiscussionShortcut={isInteractive}
-          onOpenDiscussion={isInteractive ? () => handleDiscussionShortcut("discursion") : undefined}
+          onOpenContribution={isInteractive ? () => handleDiscussionShortcut("discursion") : undefined}
           showEditShortcut={isInteractive && isCurrentUserItem}
           onEditNews={isInteractive ? onEditNews : undefined}
         />

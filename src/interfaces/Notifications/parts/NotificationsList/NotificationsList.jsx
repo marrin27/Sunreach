@@ -1,6 +1,22 @@
 import styles from "./NotificationsList.module.css";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Renders one notification row.
+ *
+ * Forum notifications are displayed as informational rows here because feed
+ * detail only supports backend-backed news targets. Other notification types
+ * behave as keyboard-accessible buttons into the detail flow.
+ *
+ * @param {Object} props - Row props.
+ * @param {Function} props.t - Translation function.
+ * @param {Object} props.notification - Hydrated notification item.
+ * @param {boolean} props.isSeen - Whether the row has been seen by scroll tracking.
+ * @param {Function} props.onOpenNotification - Opens the target notification detail.
+ * @param {Function} props.onOpenProfile - Opens the notification actor profile.
+ * @param {Function} props.onNotificationKeyDown - Keyboard activation handler.
+ * @returns {import("react").ReactElement} Notification row.
+ */
 function NotificationItem({
   t,
   notification,
@@ -11,6 +27,8 @@ function NotificationItem({
 }) {
   const isForumNotification =
     notification.type === "forums" || notification.type === "foros";
+  // Event text is intentionally generic: notifications should describe the
+  // event and source, not reinterpret or summarize the referenced content.
   const eventText = t(
     `notifications.events.${notification.type}`,
     {},
@@ -62,6 +80,22 @@ function NotificationItem({
   );
 }
 
+/**
+ * Renders the notification list for the active tab.
+ *
+ * Rows expose `data-notification-id` through `NotificationItem`, which lets
+ * `useSeenNotifications` observe visibility without coupling to this component's
+ * internal markup.
+ *
+ * @param {Object} props - List props.
+ * @param {string} props.activeTab - Current tab id.
+ * @param {Array<Object>} props.notifications - Notifications to display.
+ * @param {Set<string>} props.seenNotificationIds - Ids marked as seen.
+ * @param {Function} props.onOpenNotification - Row activation handler.
+ * @param {Function} props.onOpenProfile - Profile activation handler.
+ * @param {Function} props.onNotificationKeyDown - Keyboard activation handler.
+ * @returns {import("react").ReactElement} Notification tab panel.
+ */
 export default function NotificationsList({
   activeTab,
   notifications,

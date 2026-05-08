@@ -1,12 +1,39 @@
 import ProfileActionGroup from "../../../../components/uiUtils/ProfileActionGroup/ProfileActionGroup";
 import IconButton from "../../../../components/uiUtils/IconButton";
-import TagChip from "../../../../components/uiUtils/TagChip";
-import shared from "../../../../styles/PageScaffold.module.css";
-import tagChipStyles from "../../../../styles/TagList.module.css";
-import { buildProfileHeaderData } from "./ProfileHeader.logic";
+import TagChip, { TagChipList } from "../../../../components/uiUtils/TagChip";
+import { buildProfileHeaderData } from "./profileHeaderModel";
 import styles from "./ProfileHeader.module.css";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Renders the profile cover, identity summary, stats, actions, and reputation.
+ *
+ * The component is intentionally presentational: derived labels and normalized
+ * reputation values are supplied by the controller/model layer.
+ *
+ * @param {Object} props - Header props.
+ * @param {Object} props.profile - Current profile entity.
+ * @param {boolean} props.showProfileBackButton - Whether to show the back button.
+ * @param {boolean} props.isOwnProfile - Whether the profile belongs to the current user.
+ * @param {boolean} props.isFollowing - Current follow state.
+ * @param {boolean} props.notificationsEnabled - Current notification state.
+ * @param {Array<Object>} props.profileMenuItems - Secondary menu items.
+ * @param {boolean} props.hasProfileTags - Whether highlight tags exist.
+ * @param {Array<string>} props.profileTags - Highlight tags.
+ * @param {number} props.reputationValue - Reputation value on the 0..120 scale.
+ * @param {string} props.reputationPercent - CSS progress value.
+ * @param {number} props.reputationFrac - Normalized reputation fraction.
+ * @param {Function} props.onBack - Back button callback.
+ * @param {Function} props.onHeaderSearch - Header search callback.
+ * @param {Function} props.onOpenCover - Cover media viewer callback.
+ * @param {Function} props.onOpenAvatar - Avatar media viewer callback.
+ * @param {Function} props.onOpenEditModal - Edit modal callback.
+ * @param {Function} props.onToggleNotifications - Notification toggle callback.
+ * @param {Function} props.onToggleFollow - Follow toggle callback.
+ * @param {Function} props.onOpenReputationDialog - Reputation dialog callback.
+ * @param {Function} props.buildCropImageStyle - Crop-to-CSS helper.
+ * @returns {import("react").ReactElement} Profile header.
+ */
 export default function ProfileHeader({
   profile,
   showProfileBackButton,
@@ -106,6 +133,7 @@ export default function ProfileHeader({
           </div>
           <div className={styles.summaryActions}>
             {isOwnProfile ? (
+              // Current-user profiles expose editing instead of follow controls.
               <button
                 type="button"
                 className={styles.editProfileButton}
@@ -150,14 +178,14 @@ export default function ProfileHeader({
             <p className={styles.profileBio}>{profile.bio}</p>
             <ul className={styles.metaList}>
               <li className={styles.metaItem}>
-                <i className={`fa-solid fa-location-dot ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
+                <i className={`fa-solid fa-location-dot ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
                 <span>{profile.location}</span>
               </li>
               {profile.website ? (
                 <li className={styles.metaItem}>
-                  <i className={`fa-solid fa-link ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
+                  <i className={`fa-solid fa-link ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
                   <a
-                    className={`${styles.metaLink} ${shared.actionLink}`.trim()}
+                    className={`${styles.metaLink} ${styles.actionLink}`.trim()}
                     href={websiteHref}
                     target="_blank"
                     rel="noreferrer"
@@ -168,14 +196,14 @@ export default function ProfileHeader({
               ) : null}
               {profile.email ? (
                 <li className={styles.metaItem}>
-                  <i className={`fa-regular fa-envelope ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
-                  <a className={`${styles.metaLink} ${shared.actionLink}`.trim()} href={`mailto:${profile.email}`}>
+                  <i className={`fa-regular fa-envelope ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
+                  <a className={`${styles.metaLink} ${styles.actionLink}`.trim()} href={`mailto:${profile.email}`}>
                     {profile.email}
                   </a>
                 </li>
               ) : null}
               <li className={styles.metaItem}>
-                <i className={`fa-regular fa-calendar ${shared.metaIcon}`.trim()} aria-hidden="true"></i>
+                <i className={`fa-regular fa-calendar ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
                 <span>{joinedLabel || profile.joined}</span>
               </li>
             </ul>
@@ -210,6 +238,8 @@ export default function ProfileHeader({
                   }}
                 >
                   <input
+                    // A read-only range gives assistive tech a familiar numeric
+                    // control while CSS renders the custom reputation meter.
                     type="range"
                     min="0"
                     max="120"
@@ -228,13 +258,13 @@ export default function ProfileHeader({
           {hasProfileTags ? (
             <div className={styles.tagsBlock}>
               <span className={styles.tagsLabel}>{t("profile.highlights", {}, "Coberturas destacadas")}</span>
-              <ul className={tagChipStyles.chipList}>
+              <TagChipList>
                 {profileTags.map((tag) => (
-                  <li key={`${profile.id}-${tag}`} className={tagChipStyles.chipListItem}>
+                  <TagChipList.Item key={`${profile.id}-${tag}`}>
                     <TagChip label={tag} variant="static" />
-                  </li>
+                  </TagChipList.Item>
                 ))}
-              </ul>
+              </TagChipList>
             </div>
           ) : null}
         </div>

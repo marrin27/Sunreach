@@ -1,8 +1,28 @@
-import { PROFILE_DATASET } from "../../domain/profiles";
-import { normalizeProfileShape } from "../utils/normalizers";
+/**
+ * Profile hydration helpers for canonical profile-backed records.
+ *
+ * This module sits below selectors so fallback generation, registered-profile
+ * normalization, and lightweight identity hydration share one profile contract
+ * without making UI surfaces read mock datasets directly.
+ */
+import { PROFILE_DATASET } from "../../mockData/profiles";
+import { normalizeProfileShape } from "../shared/normalizers";
 
+/**
+ * Maps a stable string to a bounded numeric range.
+ *
+ * Used only to derive deterministic mock profile stats when a dataset entry
+ * does not provide the value explicitly.
+ *
+ * @param {string} input - Stable hash input.
+ * @param {number} maxExclusive - Exclusive upper bound.
+ * @returns {number} Deterministic integer in range.
+ */
 const hashToRange = (input, maxExclusive) => {
   let hash = 0;
+
+  // This is not security-sensitive; it only makes generated mock stats stable
+  // enough that profile cards do not change between renders or test runs.
   for (let index = 0; index < input.length; index += 1) {
     hash = (hash * 31 + input.charCodeAt(index)) >>> 0;
   }
@@ -10,6 +30,16 @@ const hashToRange = (input, maxExclusive) => {
   return maxExclusive === 0 ? 0 : hash % maxExclusive;
 };
 
+/**
+ * Ensures profile stats include the complete profile stats contract.
+ *
+ * `forumMemberships` is derived from the handle only when missing so older
+ * profile fixtures can remain valid without making the value change on every
+ * render or test run.
+ *
+ * @param {Object} [profile={}] - Raw profile record.
+ * @returns {Object} Profile with complete stats fields.
+ */
 export function withForumMemberships(profile = {}) {
   const stats = profile.stats ?? {};
 
@@ -28,13 +58,26 @@ export function withForumMemberships(profile = {}) {
   };
 }
 
+/**
+ * Builds a complete fallback profile for an unknown handle.
+ *
+ * Fallbacks keep UI flows resilient while preserving the canonical profile
+ * shape. Registered profiles should still be resolved from `profiles.js`.
+ *
+ * @param {string} normalizedHandle - Normalized profile handle.
+ * @param {Object} [fallbackProfile={}] - Optional fallback fields.
+ * @returns {Object} Complete fallback profile.
+ */
 export function buildFallbackProfile(normalizedHandle, fallbackProfile = {}) {
+  // Fallback profiles are intentionally complete so profile UI can render while
+  // still making the missing backend registration visible through generic copy.
   const displayName =
     fallbackProfile.displayName ||
     normalizedHandle
       .slice(1)
       .replace(/[-_]/g, " ")
       .replace(/\b\w/g, (char) => char.toUpperCase());
+
   const initials =
     fallbackProfile.initials ||
     displayName
@@ -79,15 +122,30 @@ export function buildFallbackProfile(normalizedHandle, fallbackProfile = {}) {
   });
 }
 
+/**
+ * Resolves and normalizes a registered profile by normalized handle.
+ *
+ * @param {string} normalizedHandle - Normalized profile handle.
+ * @returns {Object|null} Canonical profile or null when not registered.
+ */
 export function resolveRegisteredProfile(normalizedHandle) {
   const registryEntry = PROFILE_DATASET[normalizedHandle];
   return registryEntry ? normalizeProfileShape(withForumMemberships(registryEntry)) : null;
 }
 
+/**
+ * Hydrates profile identity fields for an arbitrary profile-backed entry.
+ *
+ * @param {Object} [entry={}] - Entry containing profile identity fields.
+ * @param {Function} getProfileByHandle - Profile resolver.
+ * @returns {Object} Display identity fields for the entry.
+ */
 export function hydrateProfileEntryWithResolver(entry = {}, getProfileByHandle) {
   const resolvedProfile = getProfileByHandle(entry?.handle, entry ?? {});
 
   if (!resolvedProfile) {
+    // Keep unknown entries minimally renderable, but do not invent full profile
+    // metadata here; full fallbacks are created only by explicit profile flows.
     return {
       displayName: entry?.displayName ?? "",
       handle: entry?.handle ?? "",

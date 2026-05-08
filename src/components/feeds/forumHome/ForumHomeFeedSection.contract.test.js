@@ -7,7 +7,7 @@ describe("ForumHomeFeedSection feed contract", () => {
 
     expect(source).toMatch(/feedBehaviorContract=\{feedBehaviorContract\}/);
     expect(source).not.toMatch(/onSelect=/);
-    expect(source).not.toMatch(/onOpenDiscussion=/);
+    expect(source).not.toMatch(/onOpenContribution=/);
     expect(source).not.toMatch(/buildNewsPath|appendReturnToQuery/);
   });
 });

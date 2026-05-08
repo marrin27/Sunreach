@@ -1,0 +1,75 @@
+/**
+ * Spanish locale namespace for `profile`.
+ *
+ * @type {Record<string, unknown>}
+ */
+const profile = {
+  back: "Volver a la vista anterior",
+  searchInProfile: "Buscar en el perfil",
+  editProfile: "Editar perfil",
+  enableProfileNotifications: "Activar notificaciones del perfil",
+  openProfileMenu: "Abrir menú del perfil",
+  follow: "Seguir",
+  following: "Siguiendo",
+  followAria: "Seguir a {{name}}",
+  unfollowAria: "Dejar de seguir a {{name}}",
+  joinedOn: "Se unió en {{month}} de {{year}}",
+  stats: {
+    news: "Publicaciones",
+    following: "Siguiendo",
+    followerSingular: "Seguidor",
+    followerPlural: "Seguidores",
+    forums: "Foros",
+  },
+  notifyNewPosts: "Notificar nuevas publicaciones",
+  sections: "Secciones del perfil",
+  crop: {
+    squareLabel: "Recorte cuadrado (1:1)",
+    squareAspect: "1 / 1",
+    bannerLabel: "Recorte horizontal (3:1)",
+    bannerAspect: "3 / 1",
+  },
+  reputation: "Reputación",
+  reputationLevel: "Nivel de reputación",
+  userReputation: "Reputación del usuario",
+  reputationDescription:
+    "La reputación va de 0 a 120. Un valor bajo indica noticias falsas o de mala calidad, mientras que un valor alto indica noticias fiables y de buena calidad.",
+  highlights: "Coberturas destacadas",
+  addHighlight: "Añadir",
+  addNews: "Añadir News",
+  addToList: "Añadir a una lista",
+  emptyFollowedRecently: "Sin seguimientos recientes de personas.",
+  recognitions: "Reconocimientos",
+  addRecognition: "Añade tu primer reconocimiento.",
+  recognitionPlaceholder: "Reconocimiento obtenido",
+  removeRecognition: "Eliminar reconocimiento",
+  emptyCoverTags: "Añade tus coberturas más relevantes.",
+  emptyActivity: "Aún no hay actividad pública para mostrar.",
+  emptyLists: "Aún no hay listas públicas para mostrar.",
+  fieldName: "Nombre",
+  fieldBio: "Biografía",
+  fieldLocation: "Ubicación",
+  fieldWebsite: "Sitio web",
+  fieldEmail: "Correo",
+  closeEditorConfirm: "Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?",
+  customizeMediaAria: "Personaliza las imágenes principales de tu perfil",
+  bannerPreviewAlt: "Previsualización del banner",
+  avatarPreviewAlt: "Previsualización del avatar",
+  changeBanner: "Cambiar banner",
+  changeAvatar: "Cambiar avatar",
+  coverageLabel: "Cobertura",
+  coveragePlaceholder: "Cobertura...",
+  removeCoverageAria: "Eliminar cobertura {{name}}",
+  editCoverageAria: "Haz clic para editar la cobertura {{name}}",
+  unfollowTitle: "Dejar de seguir a {{name}}",
+  unfollowDescription:
+    "Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde aquí.",
+  unfollow: "Dejar de seguir",
+  aria: {
+    publications: "Publicaciones del perfil",
+    opinions: "Opiniones del perfil",
+    lists: "Listas del perfil",
+  },
+};
+
+export default profile;

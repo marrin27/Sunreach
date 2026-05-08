@@ -2,10 +2,10 @@
 
 import { use } from "react";
 import { useRouter } from "next/navigation";
-import { ExplorePageRouteStandalone } from "@/app/next/routing/pages/ExplorePageRoute";
-import NextRouteHost from "@/app/next/routing/next/NextRouteHost";
-import { EXPLORE_PATH } from "@/app/next/routing/helpers/routePaths";
-import { buildExploreTabPath } from "@/app/next/routing/helpers/viewRouteHelpers";
+import { ExplorePageRouteStandalone } from "@/application/pages/ExplorePageRoute";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
+import { EXPLORE_PATH } from "@/application/navigation/paths";
+import { buildExploreTabPath } from "@/application/navigation/viewPaths";
 
 export default function ExploreTabRoutePage({ params }) {
   const router = useRouter();

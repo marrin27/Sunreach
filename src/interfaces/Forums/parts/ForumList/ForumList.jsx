@@ -1,9 +1,23 @@
 import TagChip from "../../../../components/uiUtils/TagChip";
 import { formatNumber } from "../../../../utils/numbers";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 import styles from "./ForumList.module.css";
 
+/**
+ * Renders forum cards for overview/search tabs.
+ *
+ * The entire card opens forum detail; member avatars stop propagation and open
+ * profiles directly.
+ *
+ * @param {Object} props - List props.
+ * @param {Array<Object>} props.forums - Forum entities to render.
+ * @param {Function} props.getCurrentRoleLabel - Role chip label resolver.
+ * @param {Function} props.handleOpenForumDetail - Opens forum detail.
+ * @param {Function} props.handleOpenProfile - Opens a member profile.
+ * @param {boolean} [props.showRoleChip=false] - Whether to show current-user role chips.
+ * @returns {import("react").ReactElement} Forum card list.
+ */
 export default function ForumList({ forums, getCurrentRoleLabel, handleOpenForumDetail, handleOpenProfile, showRoleChip = false }) {
   const { t } = useI18n();
   return (

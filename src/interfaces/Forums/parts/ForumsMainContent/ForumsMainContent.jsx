@@ -1,17 +1,35 @@
 import { NewsDetailPanel } from "../../../../components/feeds";
-import ContextNoticeBar from "../../../../components/uiUtils/ContextNoticeBar";
-import { LIMITS } from "../../../../constants/constants";
+import ContextNoticeBar from "../../../../components/bars/ContextNoticeBar";
+import { SEARCH_INPUT_LIMITS } from "../../../../features/search/config/searchLimits";
 import { ForumDetailProvider } from "../../contexts/ForumDetailContext";
 import ForumDetailView from "../../ForumDetail";
 import ForumsHomeTab from "../ForumsHomeTab/ForumsHomeTab";
 import ForumsTopControls from "../ForumsTopControls/ForumsTopControls";
 import ForumList from "../ForumList/ForumList";
 import styles from "./ForumsMainContent.module.css";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
-export default function ForumsMainContent({ detailSelection, filters, forosMainTabs, forosTopicFilters, navigation, refs }) {
+/**
+ * Chooses the active Forums main-column surface.
+ *
+ * Priority is detail forum, then home-feed news detail, then overview/search
+ * tabs. This keeps surface switching in one place while the controller owns the
+ * state behind each branch.
+ *
+ * @param {Object} props - Main content props.
+ * @param {Object} props.detailSelection - Forum/detail selection state.
+ * @param {Object} props.filters - Forums filter and tab state.
+ * @param {Array<Object>} props.forumsMainTabs - Main tab definitions.
+ * @param {Array<Object>} props.forumsTopicFilters - Topic filter definitions.
+ * @param {Object} props.navigation - Navigation handlers.
+ * @param {Object} props.refs - Controller refs.
+ * @returns {import("react").ReactElement} Active Forums main content.
+ */
+export default function ForumsMainContent({ detailSelection, filters, forumsMainTabs, forumsTopicFilters, navigation, refs }) {
   const { t } = useI18n();
   if (detailSelection.activeForum) {
+    // Forum detail reads actions through context to avoid threading moderation,
+    // feed contracts, and route handlers through every detail part.
     return (
       <ForumDetailProvider value={detailSelection.forumDetailContextValue}>
         <ForumDetailView forum={detailSelection.activeForum} />
@@ -20,6 +38,8 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
   }
 
   if (detailSelection.selectedHomeNews) {
+    // Home feed detail remains embedded in Forums so the user returns to the
+    // selected forum feed without losing filter state.
     return (
       <NewsDetailPanel
         news={detailSelection.selectedHomeNews}
@@ -37,15 +57,15 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
         <ForumsTopControls
           activeTab={filters.activeTab}
           activeTopicFilter={filters.activeTopicFilter}
-          forosMainTabs={forosMainTabs}
-          forosTopicFilters={forosTopicFilters}
+          forumsMainTabs={forumsMainTabs}
+          forumsTopicFilters={forumsTopicFilters}
         handleOpenCreateForumModal={detailSelection.handleOpenCreateForumModal}
           handleSearchSubmit={filters.handleSearchSubmit}
           handleSelectTab={filters.handleSelectTab}
           searchValue={filters.searchValue}
           onSelectTopicFilter={filters.setActiveTopicFilter}
           setSearchValue={filters.setSearchValue}
-          searchMaxLength={LIMITS.searchMaxLength}
+          searchMaxLength={SEARCH_INPUT_LIMITS.maxLength}
         />
 
       {filters.forumLimitNotice ? (
@@ -78,7 +98,7 @@ export default function ForumsMainContent({ detailSelection, filters, forosMainT
         />
       ) : filters.activeTab === "my-forums" ? (
         <ForumList
-          forums={detailSelection.forosHomeForums}
+          forums={detailSelection.forumsHomeForums}
           showRoleChip
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}

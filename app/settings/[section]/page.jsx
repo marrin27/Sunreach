@@ -2,9 +2,9 @@
 
 import { use } from "react";
 import { useRouter } from "next/navigation";
-import { SettingsPageRouteStandalone } from "@/app/next/routing/pages/SettingsPageRoute";
-import NextRouteHost from "@/app/next/routing/next/NextRouteHost";
-import { buildSettingsPath } from "@/app/next/routing/helpers/viewRouteHelpers";
+import { SettingsPageRouteStandalone } from "@/application/pages/SettingsPageRoute";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
+import { buildSettingsPath } from "@/application/navigation/viewPaths";
 
 export default function SettingsSectionRoutePage({ params }) {
   const router = useRouter();

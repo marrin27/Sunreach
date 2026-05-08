@@ -1,21 +1,44 @@
 import { useCallback, useRef, useState } from "react";
 
-import { LIMITS } from "../../../../constants/constants";
+import {
+  CROP_RATIO_OPTIONS,
+  findCropOptionByAspect,
+  NEWS_COMPOSER_LIMITS,
+} from "../config/newsComposerConfig";
 import {
   getMediaValidationMessage,
   validateMediaFile,
 } from "../../../../utils/mediaValidation";
-import {
-  CROP_RATIO_OPTIONS,
-  findCropOptionByAspect,
-} from "../NewsComposerModal.helpers";
 
+/**
+ * Releases browser object URLs created for local composer previews.
+ *
+ * @param {string|null} previewUrl Preview URL stored on a composer media item.
+ * @returns {void}
+ */
 function revokeComposerPreviewUrl(previewUrl) {
   if (typeof previewUrl === "string" && previewUrl.startsWith("blob:")) {
     URL.revokeObjectURL(previewUrl);
   }
 }
 
+/**
+ * Owns media selection, validation, local previews, and crop state for the news
+ * composer.
+ *
+ * File validation is intentionally done before draft mutation so invalid media
+ * never enters composer state. Crop updates can target the root entry or a page
+ * entry through the provided updater callbacks.
+ *
+ * @param {object} params
+ * @param {Function} params.showFeedback Feedback dispatcher for validation
+ * errors.
+ * @param {Function} params.updateComposerEntry Updates the active composer
+ * entry.
+ * @param {Function} params.updateComposerEntryByIndex Updates a specific page
+ * entry or the root entry.
+ * @returns {object} Crop state, file input ref, and media action handlers.
+ */
 export default function useNewsComposerMedia({
   showFeedback,
   updateComposerEntry,
@@ -66,7 +89,7 @@ export default function useNewsComposerMedia({
       }
 
       updateComposerEntry((draft) => {
-        const remainingSlots = Math.max(0, LIMITS.newsMediaMaxItems - draft.mediaItems.length);
+        const remainingSlots = Math.max(0, NEWS_COMPOSER_LIMITS.mediaMaxItems - draft.mediaItems.length);
         const filesToInclude = validFiles.slice(0, remainingSlots);
 
         return {

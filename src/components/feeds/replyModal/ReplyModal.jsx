@@ -4,12 +4,27 @@ import IconButton from "../../uiUtils/IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../../utils/date";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
-import { useNewsProfileAction } from "../../../contexts/NewsProfileContext";
-import { useI18n } from "../../../contexts/I18nContext";
-import { resolveNewsedAt } from "../../../repositories/utils/dateContract";
+import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
+import { useI18n } from "@/i18n/I18nContext";
+import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
+
+/**
+ * Renders the modal composer used for replies and evidence-backed contributions.
+ *
+ * The modal supports a plain comment mode and a discussion/contribution mode.
+ * Opinion detail can also pass stance options, but submission remains delegated
+ * to the caller so feed domains can build their own payloads.
+ *
+ * @param {Object} props
+ * @param {boolean} props.isOpen Whether the modal is visible.
+ * @param {Function} [props.onClose] Close callback.
+ * @param {Function} [props.onSubmit] Submit callback.
+ * @param {Object} [props.news] Target news/opinion-shaped entity.
+ * @returns {JSX.Element|null}
+ */
 export default function ReplyModal({
   isOpen,
   onClose,
@@ -51,12 +66,15 @@ export default function ReplyModal({
 
   const autosizeTextarea = (element) => {
     if (!element) return;
+    // Reset before measuring so the textarea can shrink when text is deleted.
     element.style.height = "auto";
     element.style.height = `${element.scrollHeight}px`;
   };
 
   useEffect(() => {
     if (isOpen) {
+      // Reinitialize transient draft state on every open. Persistent reply
+      // state belongs to the caller, not to this modal instance.
       setText("");
       setMode(allowDiscussion && initialMode === "discursion" ? "discursion" : "comentarios");
       setIsAddingLink(false);

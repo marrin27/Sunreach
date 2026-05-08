@@ -1,6 +1,15 @@
 import styles from "./NewsComposerLinkList.module.css";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Displays composer link attachments with optional remove controls.
+ *
+ * @param {object} props
+ * @param {Array<object>} props.links Composer link items.
+ * @param {Function} [props.onRemove] Remove callback for link ids.
+ * @param {boolean} [props.canEdit=false] Whether remove controls are enabled.
+ * @returns {import("react").ReactElement|null} Link list or null when empty.
+ */
 export default function NewsComposerLinkList({ links, onRemove, canEdit = false }) {
   const { t } = useI18n();
   if (!links.length) {

@@ -1,6 +1,15 @@
 import styles from "./HistoryTabs.module.css";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Sticky tablist for History categories.
+ *
+ * @param {Object} props - Tab props.
+ * @param {Array<{id: string, label: string}>} props.tabs - Hydrated tab labels.
+ * @param {string} props.activeTab - Active tab id.
+ * @param {Function} props.onTabChange - Tab change callback.
+ * @returns {import("react").ReactElement} Accessible History tabs.
+ */
 export default function HistoryTabs({ tabs, activeTab, onTabChange }) {
   const { t } = useI18n();
   return (

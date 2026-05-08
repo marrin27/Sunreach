@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { LIMITS } from "../../../../../constants/constants";
 import useModalState from "../../../../../hooks/useModalState";
 import {
   addCoverTagDraft,
@@ -11,9 +10,19 @@ import {
   MAX_PROFILE_TAGS,
   removeCoverTag,
   syncProfilePreviews,
-} from "../ProfileEditorModal.logic";
-import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS } from "../feature-data";
+} from "../profileEditorModel";
+import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS, PROFILE_EDITOR_LIMITS } from "../profileEditorConfig";
 
+/**
+ * Builds the persisted profile payload from the editable draft.
+ *
+ * Transient preview/file fields are removed and collection values are sanitized
+ * before saving back into the in-memory profile repository.
+ *
+ * @param {Object} profile - Original profile entity.
+ * @param {Object} editableProfile - Editable profile draft.
+ * @returns {Object} Profile payload ready to save.
+ */
 function buildSavedProfile(profile, editableProfile) {
   const sanitizedHighlights = Array.isArray(editableProfile.highlights)
     ? editableProfile.highlights.map((highlight) => highlight.trim()).filter(Boolean)
@@ -33,6 +42,12 @@ function buildSavedProfile(profile, editableProfile) {
   };
 }
 
+/**
+ * Converts normalized crop geometry into image CSS.
+ *
+ * @param {Object} crop - Confirmed crop payload.
+ * @returns {Object|undefined} CSS style object for cropped media.
+ */
 export function buildCropImageStyle(crop) {
   if (!crop?.rect) {
     return undefined;
@@ -47,6 +62,18 @@ export function buildCropImageStyle(crop) {
   return style;
 }
 
+/**
+ * Manages profile editor draft state, media uploads, crop modal state, and
+ * editable collections.
+ *
+ * @param {Object} options - Editor form options.
+ * @param {boolean} options.isOpen - Whether the editor is open.
+ * @param {Function} options.onRequestClose - Modal close callback.
+ * @param {Function} options.onSave - Save callback.
+ * @param {Object} options.profile - Profile being edited.
+ * @param {Function} options.t - Translation function.
+ * @returns {Object} Editor state grouped by media, collections, crop, fields, and actions.
+ */
 export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, profile, t }) {
   const avatarFileInputRef = useRef(null);
   const coverFileInputRef = useRef(null);
@@ -68,10 +95,12 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
   const currentCoverTags = editableProfile.tags ?? [];
   const canAddMoreCoverTags = currentCoverTags.length < MAX_PROFILE_TAGS;
   const canAddMoreHighlights =
-    (editableProfile.highlights ?? []).length < LIMITS.profileHighlightsMax;
+    (editableProfile.highlights ?? []).length < PROFILE_EDITOR_LIMITS.highlightsMax;
 
   useEffect(() => {
     if (!isOpen) {
+      // Reset drafts after closing so the next open starts from the latest
+      // canonical profile state rather than stale unsaved edits.
       setEditableProfile(buildEditableProfileSnapshot(profile));
     }
   }, [profile, isOpen]);
@@ -80,6 +109,8 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
     if (!isOpen) {
       return;
     }
+    // Keep previews available when the modal opens with a profile that lacks
+    // draft preview fields, without overwriting explicit user-selected previews.
     setEditableProfile((prev) => syncProfilePreviews(prev, profile));
   }, [isOpen, profile]);
 
@@ -123,6 +154,8 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
         return;
       }
       if (!file.type.startsWith("image/")) {
+        // Reject non-images early; composer media validation is a different
+        // contract and should not be reused for profile crops.
         inputNode.value = "";
         return;
       }
@@ -130,6 +163,8 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       const reader = new FileReader();
       reader.onload = () => {
         if (typeof reader.result === "string") {
+          // Read as a data URL so the crop modal can preview immediately without
+          // introducing temporary object URL lifecycle management.
           handleOpenProfileCropModal(type, reader.result, file.name, file);
         }
       };
@@ -157,7 +192,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
   const handleAddHighlight = useCallback(() => {
     setEditableProfile((prev) => {
       const nextHighlights = prev.highlights ?? [];
-      if (nextHighlights.length >= LIMITS.profileHighlightsMax) {
+      if (nextHighlights.length >= PROFILE_EDITOR_LIMITS.highlightsMax) {
         return prev;
       }
       return { ...prev, highlights: [...nextHighlights, ""] };
@@ -187,6 +222,8 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       if (!result) {
         return prev;
       }
+      // Newly-added tags enter edit mode immediately so empty placeholder tags
+      // are either confirmed or removed by the cancel path.
       setEditingTagIndex(result.nextIndex);
       setTagDraft("");
       setTagInitialValue("");
@@ -254,12 +291,14 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
   }, [onRequestClose]);
 
   const profileFields = [
+    // Field descriptors keep EntityEditorForm generic while this hook owns the
+    // profile-specific labels, limits, and draft mutations.
     {
       id: "profile-display-name",
       label: t("profile.fieldName", {}, "Nombre"),
       type: "text",
       value: editableProfile.displayName,
-      maxLength: LIMITS.profileNameMaxLength,
+      maxLength: PROFILE_EDITOR_LIMITS.nameMaxLength,
       onChange: (event) =>
         setEditableProfile((prev) => ({ ...prev, displayName: event.target.value })),
       layout: "afterMedia",
@@ -270,7 +309,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       type: "textarea",
       value: editableProfile.bio,
       rows: 4,
-      maxLength: LIMITS.profileBioMaxLength,
+      maxLength: PROFILE_EDITOR_LIMITS.bioMaxLength,
       onChange: (event) =>
         setEditableProfile((prev) => ({ ...prev, bio: event.target.value })),
     },
@@ -279,7 +318,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       label: t("profile.fieldLocation", {}, "Ubicación"),
       type: "text",
       value: editableProfile.location,
-      maxLength: LIMITS.profileLocationMaxLength,
+      maxLength: PROFILE_EDITOR_LIMITS.locationMaxLength,
       onChange: (event) =>
         setEditableProfile((prev) => ({ ...prev, location: event.target.value })),
     },
@@ -288,7 +327,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       label: t("profile.fieldWebsite", {}, "Sitio web"),
       type: "url",
       value: editableProfile.website,
-      maxLength: LIMITS.profileWebsiteMaxLength,
+      maxLength: PROFILE_EDITOR_LIMITS.websiteMaxLength,
       onChange: (event) =>
         setEditableProfile((prev) => ({ ...prev, website: event.target.value })),
     },
@@ -297,7 +336,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       label: t("profile.fieldEmail", {}, "Correo"),
       type: "email",
       value: editableProfile.email,
-      maxLength: LIMITS.profileEmailMaxLength,
+      maxLength: PROFILE_EDITOR_LIMITS.emailMaxLength,
       onChange: (event) =>
         setEditableProfile((prev) => ({ ...prev, email: event.target.value })),
     },

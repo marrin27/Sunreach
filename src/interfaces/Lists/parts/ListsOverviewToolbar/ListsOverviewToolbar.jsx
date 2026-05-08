@@ -1,7 +1,17 @@
-import { LIMITS } from "../../../../constants/constants";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { SEARCH_INPUT_LIMITS } from "../../../../features/search/config/searchLimits";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ListsOverviewToolbar.module.css";
 
+/**
+ * Search and bulk-action toolbar for the Lists overview.
+ *
+ * @param {Object} props - Toolbar props.
+ * @param {string} props.listSearchValue - Controlled search value.
+ * @param {Function} props.onChangeSearch - Search change handler.
+ * @param {boolean} props.isBulkDeleteMode - Whether bulk delete mode is active.
+ * @param {number} props.selectedCount - Number of selected lists.
+ * @returns {import("react").ReactElement} Lists overview toolbar.
+ */
 export default function ListsOverviewToolbar({
   listSearchValue,
   onChangeSearch,
@@ -25,7 +35,7 @@ export default function ListsOverviewToolbar({
           placeholder={t("lists.searchSaved")}
           aria-label={t("lists.searchSaved")}
           value={listSearchValue}
-          maxLength={LIMITS.searchMaxLength}
+          maxLength={SEARCH_INPUT_LIMITS.maxLength}
           onChange={(event) => onChangeSearch(event.target.value)}
         />
       </label>

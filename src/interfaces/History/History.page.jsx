@@ -5,17 +5,29 @@ import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../components/
 import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
-import { HISTORY_SOURCES, HISTORY_TABS_DATA } from "../../features/history/repositories/historyRepository";
-import useParallelAsideScroll from "../../utils/useParallelAsideScroll";
-import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
-import { NewsProfileProvider } from "../../contexts/NewsProfileContext";
-import { useI18n } from "../../contexts/I18nContext";
+import { HISTORY_SOURCES } from "../../features/history/repositories/historyRepository";
+import useParallelAsideScroll from "../../hooks/useParallelAsideScroll";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
+import { useI18n } from "@/i18n/I18nContext";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
-import useHistorialController from "./logic/useHistoryController";
+import useHistoryController from "./hooks/useHistoryController";
+import { HISTORY_TABS } from "./feature-data/history.tabs";
 import HistoryTabs from "./parts/HistoryTabs/HistoryTabs";
 import HistoryPeoplePanel from "./parts/HistoryPeoplePanel/HistoryPeoplePanel";
 
-export default function HistorialPage({ onNavigatePath } = {}) {
+/**
+ * History interface.
+ *
+ * Renders recent news/profile activity in the shared three-column shell and can
+ * swap the main list for an embedded `NewsDetailPanel` when route state or feed
+ * actions select a news item.
+ *
+ * @param {Object} [props={}] - Page props.
+ * @param {Function} [props.onNavigatePath] - Route navigation callback.
+ * @returns {import("react").ReactElement} History screen.
+ */
+export default function HistoryPage({ onNavigatePath } = {}) {
   const { t } = useI18n();
   const {
     activeTab,
@@ -37,10 +49,10 @@ export default function HistorialPage({ onNavigatePath } = {}) {
     selectedNews,
     selectedCommentId,
     topExploreTrends,
-  } = useHistorialController({ onNavigatePath });
+  } = useHistoryController({ onNavigatePath });
 
   const hydratedHistoryTabs = useMemo(
-    () => HISTORY_TABS_DATA.map((tab) => ({
+    () => HISTORY_TABS.map((tab) => ({
       ...tab,
       label: t(tab.labelKey, {}, tab.id),
     })),
@@ -64,6 +76,8 @@ export default function HistorialPage({ onNavigatePath } = {}) {
             <section className={styles.historyMain} aria-label={t("history.mainSectionLabel", {}, "Actividad reciente")}>
               <div className={styles.historyScrollArea} ref={scrollContainerRef}>
                 {selectedNews ? (
+                  // Keep detail inside the History main scroll area so close/back
+                  // can restore the list without rebuilding the app shell.
                   <NewsDetailPanel
                     className={styles.historyDetailPanel}
                     news={selectedNews}
@@ -85,6 +99,8 @@ export default function HistorialPage({ onNavigatePath } = {}) {
 
                     <div className={styles.historyBody}>
                       {activeTab === "news" ? (
+                        // Feed behavior is adapter-driven: the list stays generic
+                        // while History owns route snapshots and fallback detail.
                         <section
                           id="history-panel-news"
                           aria-label={t("history.newsHistoryLabel", {}, "Historial de publicaciones")}

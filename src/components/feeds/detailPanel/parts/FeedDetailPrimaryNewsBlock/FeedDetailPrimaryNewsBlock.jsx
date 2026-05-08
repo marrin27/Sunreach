@@ -1,5 +1,14 @@
 import styles from "./FeedDetailPrimaryNewsBlock.module.css";
 
+/**
+ * Renders the primary news block inside the detail panel.
+ *
+ * Active media highlighting is applied here because the primary row and page
+ * rows share the same active-item scroll/focus behavior.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element}
+ */
 export default function FeedDetailPrimaryNewsBlock({
   isActiveNews,
   setActiveItemRef,

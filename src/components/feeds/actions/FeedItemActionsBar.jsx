@@ -2,12 +2,20 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./FeedItemActions.module.css";
 import ListEditorModal from "../../modals/ListEditorModal/ListEditorModal";
-import { useFeedback } from "../../../contexts/FeedbackContext";
+import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useUserLists } from "../../../features/lists/contexts/UserListsContext";
-import { useI18n } from "../../../contexts/I18nContext";
-import { getListDisplayName } from "../../../utils/listLocalization";
+import { useI18n } from "@/i18n/I18nContext";
+import { getListDisplayName } from "../../../features/lists/model/listFormatting";
 import { formatNumber } from "../../../utils/numbers";
 
+/**
+ * Base action contract used by generic feed items.
+ *
+ * `interactive` separates counters such as views from actions that can mutate
+ * local interaction state or open UI.
+ *
+ * @type {Array<{key: string, labelKey: string, icon: string, activeIcon: string, interactive: boolean}>}
+ */
 const ACTION_ITEMS_BASE = [
   {
     key: "replies",
@@ -50,13 +58,36 @@ const TOGGLABLE_KEYS = new Set(["retweets", "likes", "dislikes"]);
 
 const formatCount = (value = 0) => formatNumber(value);
 
+/**
+ * Renders feed item counters, local reaction toggles, save-to-list controls, and
+ * optional edit/discussion shortcuts.
+ *
+ * The component intentionally keeps like/dislike/renew state local for the mock
+ * feed interaction model, while list mutations go through `UserListsContext` so
+ * saved state remains shared across views.
+ *
+ * @param {Object} props - Action bar props.
+ * @param {Object} props.item - Feed item being acted on.
+ * @param {Object} props.stats - Display stats for replies, renews, likes, dislikes, and views.
+ * @param {Function} [props.onReply] - Opens the reply or comment UI.
+ * @param {boolean} [props.showSave=true] - Whether to show the save-to-list control.
+ * @param {boolean} [props.showDiscussionShortcut=false] - Whether to show the contribution shortcut.
+ * @param {Function} [props.onOpenContribution] - Opens the contribution composer.
+ * @param {boolean} [props.showEditShortcut=false] - Whether to show the edit shortcut.
+ * @param {Function} [props.onEditNews] - Opens the edit flow for the current item.
+ * @param {boolean} [props.replyActive=false] - Whether the reply action should appear active.
+ * @param {"horizontal"|"vertical"} [props.layout="horizontal"] - Action layout mode.
+ * @param {"default"|"compact"} [props.variant="default"] - Visual density variant.
+ * @param {Array<Object>} [props.actionItems] - Optional action contract override.
+ * @returns {import("react").ReactElement} Feed action bar.
+ */
 export default function FeedItemActionsBar({
   item,
   stats,
   onReply,
   showSave = true,
   showDiscussionShortcut = false,
-  onOpenDiscussion,
+  onOpenContribution,
   showEditShortcut = false,
   onEditNews,
   replyActive = false,
@@ -381,7 +412,7 @@ export default function FeedItemActionsBar({
               title={t("feed.addContributionLabel", {}, "Añadir aportación")}
               onClick={(event) => {
                 event.stopPropagation();
-                onOpenDiscussion?.();
+                onOpenContribution?.();
               }}
             >
               <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>

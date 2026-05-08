@@ -1,7 +1,16 @@
 import ConfirmationDialog from "../../../../components/uiUtils/ConfirmationDialog";
 import ListEditorModal from "../../../../components/modals/ListEditorModal/ListEditorModal";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Hosts all Lists modals and confirmation dialogs.
+ *
+ * Keeping modal composition here prevents the page render branch from mixing
+ * overview/detail surfaces with destructive confirmation copy.
+ *
+ * @param {Object} props - Modal state and handlers.
+ * @returns {import("react").ReactElement} Lists modal host.
+ */
 export default function ListsModalHost({
   isListEditorOpen,
   editingList,

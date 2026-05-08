@@ -1,8 +1,18 @@
 import {
   DEFAULT_OPINION_CONCLUSIONS,
   DEFAULT_OPINION_POSITIONS,
-} from "../../domain/feed/opinions";
+} from "../../mockData/feed/opinions";
 
+/**
+ * Resolves opinion position rows for non-poll, non-AMA opinion formats.
+ *
+ * @param {Object} [opinion={}] - Raw opinion record.
+ * @param {Object} [config={}] - Opinion format flags.
+ * @param {boolean} [config.hasPoll=false] - Whether the opinion has poll options.
+ * @param {boolean} [config.isAma=false] - Whether the opinion is an AMA.
+ * @param {boolean} [config.isDefaultFormat=false] - Whether the opinion uses default format.
+ * @returns {Array<Object>} Position rows with support counts.
+ */
 export function resolveOpinionPositions(opinion = {}, { hasPoll = false, isAma = false, isDefaultFormat = false } = {}) {
   const basePositions =
     !hasPoll &&
@@ -29,6 +39,16 @@ export function resolveOpinionPositions(opinion = {}, { hasPoll = false, isAma =
   }));
 }
 
+/**
+ * Resolves conclusion rows for opinion formats that support conclusions.
+ *
+ * @param {Object} [opinion={}] - Raw opinion record.
+ * @param {Object} [config={}] - Opinion format flags.
+ * @param {boolean} [config.hasPoll=false] - Whether the opinion has poll options.
+ * @param {boolean} [config.isAma=false] - Whether the opinion is an AMA.
+ * @param {boolean} [config.isDefaultFormat=false] - Whether the opinion uses default format.
+ * @returns {Array<string>} Opinion conclusions.
+ */
 export function resolveOpinionConclusions(opinion = {}, { hasPoll = false, isAma = false, isDefaultFormat = false } = {}) {
   if (hasPoll || isAma || isDefaultFormat) {
     return [];
@@ -39,6 +59,13 @@ export function resolveOpinionConclusions(opinion = {}, { hasPoll = false, isAma
     : DEFAULT_OPINION_CONCLUSIONS;
 }
 
+/**
+ * Resolves AMA questions with opinion-scoped ids.
+ *
+ * @param {Object} [opinion={}] - Raw opinion record.
+ * @param {boolean} [isAma=false] - Whether the opinion is an AMA.
+ * @returns {Array<Object>} AMA questions with stable ids and nullable answers.
+ */
 export function resolveAmaQuestions(opinion = {}, isAma = false) {
   if (!isAma || !Array.isArray(opinion.amaQuestions)) {
     return [];

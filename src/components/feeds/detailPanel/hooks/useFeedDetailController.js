@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import useModalState from "../../../../hooks/useModalState";
-import { useFeedback } from "../../../../contexts/FeedbackContext";
+import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useThreadNoticeVisuals } from "./useThreadNoticeVisuals";
 import { useFeedDetailComments } from "./useFeedDetailComments";
 import { useFeedDetailVisibilityRoot } from "./useFeedDetailVisibilityRoot";
@@ -17,17 +17,34 @@ import {
   getMediaValidationMessage,
   validateMediaFile,
 } from "../../../../utils/mediaValidation";
-import { CURRENT_PROFILE_HANDLE } from "../../../../domain/profiles";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
-import { useMediaPlayback } from "../../../../contexts/MediaPlaybackContext";
-import { useFeedInteraction } from "../../../../contexts/FeedInteractionContext";
-import useFeedRouteBridge from "../../../../app/next/hooks/useFeedRouteBridge";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useMediaPlayback } from "@/components/feeds/media/context/MediaPlaybackContext";
+import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import useFeedRouteBridge from "../../../../features/feeds/routing/useFeedRouteBridge";
+import { useI18n } from "@/i18n/I18nContext";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
+/**
+ * Orchestrates feed detail state, comments, composer, media viewer, and routing.
+ *
+ * This controller keeps the detail panel render component focused on layout by
+ * owning local drafts, discussion validation, comment/reply state, inline media
+ * viewer state, route-synchronized media selection, and scroll persistence.
+ *
+ * @param {Object} config - Detail controller config.
+ * @param {Object|null} config.resolvedNews - Resolved feed entity shown in detail.
+ * @param {Object} config.panelProps - Detail panel behavior props.
+ * @param {Function} config.onMediaSelect - Optional external media select handler.
+ * @param {Function} config.onCreateComment - Optional async comment creation handler.
+ * @param {Function} config.onNewsUpdate - Called when local comments update the entity.
+ * @param {Function} config.onEditNews - Optional edit handler for current-user news.
+ * @param {React.RefObject<HTMLElement>} config.visibilityRootRef - Root used for observers.
+ * @returns {Object} Grouped `state`, `actions`, `derived`, and `refs` for the detail panel.
+ */
 export function useFeedDetailController({
   resolvedNews,
   panelProps,
@@ -676,7 +693,7 @@ export function useFeedDetailController({
   const discussionShortcutProps = shouldShowEditShortcut
     ? { showEditShortcut: true, onEditNews }
     : resolvedAllowDiscussion
-      ? { showDiscussionShortcut: true, onOpenDiscussion: handleOpenReplyModal }
+      ? { showDiscussionShortcut: true, onOpenContribution: handleOpenReplyModal }
       : {};
 
   return {

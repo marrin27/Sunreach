@@ -1,10 +1,24 @@
-import { LIMITS } from "../../../../../constants/constants";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { NEWS_COMPOSER_LIMITS } from "../../config/newsComposerConfig";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./NewsComposerEntriesList.module.css";
 import NewsComposerEntryEditor from "../NewsComposerEntryEditor/NewsComposerEntryEditor";
 import NewsComposerLinkList from "../NewsComposerLinkList/NewsComposerLinkList";
 import NewsComposerMediaGrid from "../NewsComposerMediaGrid/NewsComposerMediaGrid";
 
+/**
+ * Renders the root composer entry and any additional page entries.
+ *
+ * Only the active entry is editable. Inactive entries render as keyboard
+ * selectable previews so multi-page drafts can be reviewed without duplicating
+ * the editor controls for every page.
+ *
+ * @param {object} props
+ * @param {object} props.state Composer state from the controller.
+ * @param {object} props.derived Derived composer values.
+ * @param {object} props.actions Composer action handlers.
+ * @param {object} props.refs Composer refs used by the active editor.
+ * @returns {Array<import("react").ReactElement>} Ordered composer entries.
+ */
 export default function NewsComposerEntriesList({ state, derived, actions, refs }) {
   const { t } = useI18n();
   const { composerDraft } = state;
@@ -13,7 +27,7 @@ export default function NewsComposerEntriesList({ state, derived, actions, refs 
 
   return composerEntries.map(({ entry, pageIndex }) => {
     const isActive = composerDraft.activePageIndex === pageIndex;
-    const limitedMediaItems = entry.mediaItems.slice(0, LIMITS.newsMediaMaxItems);
+    const limitedMediaItems = entry.mediaItems.slice(0, NEWS_COMPOSER_LIMITS.mediaMaxItems);
     const entryLabel = pageIndex == null ? t("composer.pageLabel", { number: 1 }, "Página 1") : t("composer.pageLabel", { number: pageIndex + 2 }, `Página ${pageIndex + 2}`);
     const entryBadgeClassName =
       pageIndex == null ? styles.composerEntryBadgeMaster : styles.composerEntryBadgePage;

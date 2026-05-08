@@ -1,30 +1,39 @@
 import styles from "./Forums.module.css";
-import shared from "../../styles/PageScaffold.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import AsideSearch from "../../components/aside/AsideSearch";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import { ForumProfileProvider } from "./contexts/ForumProfileContext";
-import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import ForumsMainContent from "./parts/ForumsMainContent/ForumsMainContent";
 import ForumEditorModal from "./parts/ForumEditorModal/ForumEditorModal";
-import { useForumsController } from "./logic";
-import { useI18n } from "../../contexts/I18nContext";
+import { useForumsController } from "./hooks";
+import { useI18n } from "@/i18n/I18nContext";
 
-export default function ForosPage(props) {
+/**
+ * Forums interface.
+ *
+ * Composes the forums overview/detail surfaces, shared aside rail, profile
+ * navigation provider, and forum editor modal. State and mutations are owned by
+ * `useForumsController`; this page wires the shell and high-level regions.
+ *
+ * @param {Object} props - Route/controller props.
+ * @returns {import("react").ReactElement} Forums screen.
+ */
+export default function ForumsPage(props) {
   const { t } = useI18n();
   const controller = useForumsController(props);
-  const { refs, topExploreTrends, featuredSources, forosMainTabs, forosTopicFilters, navigation, filters, detailSelection, editorState } = controller;
+  const { refs, topExploreTrends, featuredSources, forumsMainTabs, forumsTopicFilters, navigation, filters, detailSelection, editorState } = controller;
 
   const mainContent = (
-    <section className={styles.forosFeed} aria-label={t("forums.mainSectionLabel", {}, "Foros")}>
-      <div className={shared.scrollArea}>
+    <section className={styles.forumsFeed} aria-label={t("forums.mainSectionLabel", {}, "Foros")}>
+      <div className={styles.scrollArea}>
         <ForumsMainContent
           detailSelection={detailSelection}
           filters={filters}
-          forosMainTabs={forosMainTabs}
-          forosTopicFilters={forosTopicFilters}
+          forumsMainTabs={forumsMainTabs}
+          forumsTopicFilters={forumsTopicFilters}
           navigation={navigation}
           refs={refs}
         />
@@ -36,6 +45,8 @@ export default function ForosPage(props) {
     <>
       <AsideSearch onSubmit={navigation.handleAsideSearchSubmit} />
       {detailSelection.activeForumRules.length ? (
+        // Forum detail is the only Forums surface that adds rules to the aside;
+        // the standard search/trends/sources blocks remain present below.
         <section className={styles.forumRulesCard} aria-label={t("forums.rulesCardLabel", {}, "Normas del foro")}>
           <div className={styles.forumRulesCardHeader}>
             <h2 className={styles.forumRulesCardTitle}>{t("forum.rules", {}, "Normas")}</h2>
@@ -50,7 +61,7 @@ export default function ForosPage(props) {
       <TrendPanel title={t("forums.trendsTitle", {}, "Tendencias")} items={topExploreTrends} />
       <FeaturedSourcesPanel
         title={t("forums.featuredSourcesTitle", {}, "Fuentes destacadas")}
-        titleId="foros-featured-sources-title"
+        titleId="forums-featured-sources-title"
         items={featuredSources}
         headerActionLabel={t("common.viewAllRecommendations", {}, "Ver todas las recomendaciones")}
         onItemClick={(item) => navigation.handleOpenProfile(item)}
@@ -73,8 +84,8 @@ export default function ForosPage(props) {
           aside={asideContent}
           scrollContainerRef={refs.scrollContainerRef}
           asideRef={refs.asideRef}
-          pageClassName={shared.page}
-          layoutClassName={shared.layout}
+          pageClassName={styles.forumsPage}
+          layoutClassName={styles.forumsLayout}
           contentClassName={styles.contentArea}
           asideClassName={styles.rightRail}
         />

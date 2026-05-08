@@ -1,10 +1,20 @@
 import { useState } from "react";
-import { loginWithEmail } from "./login.api";
 import styles from "./Login.module.css";
-import { highlights } from "./feature-data";
-import { useI18n } from "../../contexts/I18nContext";
-import { persistClientAuthToken } from "../../app/next/navigation/authNavigationContract";
+import { LOGIN_HIGHLIGHTS, loginWithEmail } from "./feature-data";
+import { useI18n } from "@/i18n/I18nContext";
+import { persistClientAuthToken } from "@/application/auth/authSession";
 
+/**
+ * Renders the standalone login surface and mock credential flow.
+ *
+ * Authentication is local to this page: successful login stores the client
+ * token and notifies the app shell with the canonical profile returned by the
+ * login API.
+ *
+ * @param {Object} [props]
+ * @param {Function} [props.onLogin] Callback fired after successful login.
+ * @returns {JSX.Element}
+ */
 export default function LoginPage({ onLogin } = {}) {
   const { t } = useI18n();
   const [email, setEmail] = useState("");
@@ -26,6 +36,8 @@ export default function LoginPage({ onLogin } = {}) {
 
     try {
       const res = await loginWithEmail({ email, password });
+      // Persist before notifying the shell so route transitions after login
+      // can immediately read the authenticated client session.
       persistClientAuthToken(res.token);
       if (typeof onLogin === "function") {
         onLogin(res.user);
@@ -64,7 +76,7 @@ export default function LoginPage({ onLogin } = {}) {
               </div>
 
               <div className="d-flex flex-column gap-3">
-                {highlights.map((item) => (
+                {LOGIN_HIGHLIGHTS.map((item) => (
                   <div
                     key={item.title}
                     className="d-flex gap-3 align-items-start p-4 rounded-4 border shadow-sm bg-white"

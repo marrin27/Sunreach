@@ -1,7 +1,16 @@
 import EntityEditorModal, { EntityEditorForm } from "../EntityEditorModal";
-import { LIMITS } from "../../../constants/constants";
-import { useI18n } from "../../../contexts/I18nContext";
+import { LIST_LIMITS } from "../../../features/lists/model/listLimits";
+import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Renders the create/edit modal for user lists.
+ *
+ * The modal uses the generic entity editor form but keeps list-specific limits,
+ * labels, validation, and visibility semantics here in the Lists domain.
+ *
+ * @param {Object} props
+ * @returns {JSX.Element|null}
+ */
 export default function ListEditorModal({
   isOpen,
   title,
@@ -24,13 +33,15 @@ export default function ListEditorModal({
   };
   const isNameEmpty = !safeValues.name?.trim();
 
+  // Field descriptors keep the shared modal generic while allowing Lists to own
+  // its validation and i18n labels.
   const fields = [
     {
       id: "list-title",
       type: "text",
       label: t("lists.editor.fieldName", {}, "Título"),
       value: safeValues.name,
-      maxLength: LIMITS.listTitleMaxLength,
+      maxLength: LIST_LIMITS.titleMaxLength,
       onChange: (event) =>
         onChange?.({ ...safeValues, name: event.target.value }),
       errorText: isNameEmpty ? t("lists.errors.titleRequired", {}, "El titulo no se puede dejar vacio.") : "",
@@ -40,7 +51,7 @@ export default function ListEditorModal({
       type: "textarea",
       label: t("lists.editor.fieldDescription", {}, "Descripción"),
       value: safeValues.description,
-      maxLength: LIMITS.listDescriptionMaxLength,
+      maxLength: LIST_LIMITS.descriptionMaxLength,
       onChange: (event) =>
         onChange?.({ ...safeValues, description: event.target.value }),
     },

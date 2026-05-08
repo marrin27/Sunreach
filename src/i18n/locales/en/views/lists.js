@@ -1,0 +1,82 @@
+/**
+ * English locale namespace for `lists`.
+ *
+ * @type {Record<string, unknown>}
+ */
+const lists = {
+  readLaterName: "Read later",
+  openList: "Open list {{name}}",
+  removeSavedList: "Remove saved list",
+  saveList: "Save list",
+  openFullList: "Open full list",
+  noSavedPosts: "No saved posts yet",
+  meta: {
+    you: "You",
+    unknownAuthor: "Unknown author",
+    visibilityPublic: "Public",
+    visibilityPrivate: "Private",
+    newsCount: "{{count}} news",
+  },
+  errors: {
+    titleRequired: "Title cannot be empty.",
+  },
+  unavailableForDelete: "List unavailable for deletion",
+  selectList: "Select {{name}}",
+  actionsFor: "Actions for {{name}}",
+  showingProfilePosts: "Showing your profile posts",
+  addNewsAria: "Add news to a list",
+  backToList: "Back to list",
+  availablePosts: "Available posts",
+  openFilters: "Open list filters",
+  searchSaved: "Search saved lists",
+  cancelSelection: "Cancel selection",
+  confirmSelection: "Confirm selection",
+  createNew: "Create new list",
+  deleteLists: "Delete lists",
+  backToLists: "Back to your lists",
+  emptyListDetail: "You haven't saved posts in this list yet.",
+  savedPostsIn: "Posts saved in {{name}}",
+  savedPosts: "Saved posts",
+  sortPosts: "Sort posts",
+  sort: {
+    recent: "Most recent first",
+    oldest: "Oldest first",
+    addedRecent: "Recently added",
+    addedFirst: "Added first",
+    popular: "Most popular",
+    manual: "Manual",
+  },
+  detailOf: "Detail of {{name}}",
+  noDescription: "This list doesn't have a description yet.",
+  editList: "Edit list",
+  newList: "New list",
+  saveChanges: "Save changes",
+  createList: "Create list",
+  deleteListTitle: "Delete list \"{{name}}\"",
+  deleteListDescription: "This action cannot be undone. Do you want to delete the list?",
+  removeListTitle: "Remove list \"{{name}}\"",
+  removeListDescription:
+    "This list will stop appearing in your saved collection. Are you sure you want to continue?",
+  deleteSelectedTitle: "Delete selected lists",
+  addNewsMainSectionLabel: "Add news to a list",
+  savedListsMainSectionLabel: "Saved lists",
+  savePostLabel: "Save to lists",
+  sourcesThatFeedListsTitle: "Sources that feed your lists",
+  yourLists: "Your lists",
+  createNewListLabel: "Create new list",
+  goToReadLater: "Go to 'Read later'",
+  feedback: {
+    deleted: "List \"{{name}}\" deleted",
+    removedSaved: "List \"{{name}}\" removed from saved",
+    saved: "List \"{{name}}\" saved",
+    created: "List \"{{name}}\" created",
+    updated: "List \"{{name}}\" updated",
+  },
+  editor: {
+    fieldName: "Title",
+    fieldDescription: "Description",
+    fieldPrivacy: "Privacy",
+  },
+};
+
+export default lists;

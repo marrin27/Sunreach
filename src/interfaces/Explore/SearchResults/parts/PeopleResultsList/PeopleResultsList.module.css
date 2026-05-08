@@ -1,0 +1,108 @@
+.sectionTitle {
+  padding: 0 32px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0 0 16px 0;
+}
+
+.peopleList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0 32px;
+  list-style: none;
+}
+
+.personCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 20px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 18px;
+  background-color: var(--color-primary-soft);
+  transition: border-color var(--transition-base), background-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.personCard:hover,
+.personCard:focus-within {
+  border-color: rgba(var(--color-brand-primary-rgb), 0.35);
+  background-color: var(--color-surface-base);
+  transform: translateY(-1px);
+}
+
+.personProfileButton {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.personProfileButton:focus-visible {
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.28);
+  border-radius: 16px;
+  outline-offset: 3px;
+}
+
+.personAvatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-round);
+  background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary));
+  color: var(--color-white);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.personInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.personName {
+  composes: compactDisplayName from "../../../../../styles/NewsOpinionHeaderBody.module.css";
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.personHandle {
+  composes: compactHandle from "../../../../../styles/NewsOpinionHeaderBody.module.css";
+  font-size: 0.95rem;
+  color: var(--muted-text);
+}
+
+.personBio {
+  font-size: 0.95rem;
+  color: var(--primary-color);
+}
+
+.followButton {
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary));
+  color: var(--color-white);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.followButton:hover,
+.followButton:focus-visible {
+  background: var(--color-brand-primary-strong);
+  outline: none;
+}

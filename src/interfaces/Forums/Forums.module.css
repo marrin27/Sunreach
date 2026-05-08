@@ -1,6 +1,10 @@
-/* ========================================
-   Foros layout shell
-   ======================================== */
+.forumsPage {
+  overflow-x: hidden;
+}
+
+.forumsLayout {
+  --layout-gap: 16px;
+}
 
 .contentArea {
   --three-column-gap: 16px;
@@ -9,7 +13,7 @@
   min-height: 0;
 }
 
-.forosFeed {
+.forumsFeed {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -24,6 +28,13 @@
   background-color: var(--color-surface-base);
   box-shadow: var(--shadow-elevation-xl);
   --sticky-header-offset: 0px;
+}
+
+.scrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 .rightRail {

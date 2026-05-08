@@ -2,10 +2,23 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import styles from "./SecondaryOptionsMenu.module.css";
-import { useI18n } from "../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
 const VIEWPORT_MARGIN = 8;
 
+/**
+ * Renders a portal-based secondary options menu.
+ *
+ * The menu is positioned against the trigger in viewport coordinates so it can
+ * escape clipped feed cards, modals, and scroll containers while still closing
+ * on outside interaction.
+ *
+ * @param {Object} props
+ * @param {string} [props.buttonAriaLabel] Accessible label for the trigger.
+ * @param {string} [props.buttonLabel] Fallback trigger label.
+ * @param {Array<Object>} [props.items=[]] Menu item descriptors.
+ * @returns {JSX.Element}
+ */
 export default function SecondaryOptionsMenu({
   buttonAriaLabel,
   buttonLabel,
@@ -43,6 +56,8 @@ export default function SecondaryOptionsMenu({
       const availableBottom = viewportHeight - buttonRect.bottom - VIEWPORT_MARGIN;
       const availableTop = buttonRect.top - VIEWPORT_MARGIN;
 
+      // Prefer opening upward only when the lower viewport would clip the menu
+      // and the upper side provides more usable space.
       const openUp = availableBottom < menuFullHeight && availableTop > availableBottom;
       const nextTop = openUp
         ? Math.max(VIEWPORT_MARGIN, buttonRect.top - menuFullHeight - 8)

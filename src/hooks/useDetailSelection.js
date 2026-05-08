@@ -1,6 +1,21 @@
 import { useCallback, useState } from "react";
-import { useFeedInteraction } from "../contexts/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 
+/**
+ * Manages detail selection state (news/opinion detail panel).
+ * 
+ * Supports two modes:
+ * - Route-based: delegates to openFeedDetail (routes to detail views)
+ * - Local state: manages selectedId and conversationMode in component state
+ * 
+ * Returns both state values and action methods for controlling the detail panel.
+ * 
+ * @param {Object} config - Configuration object
+ * @param {string} [config.initialSelectedId=null] - Initial selected entity ID
+ * @param {string} [config.initialConversationMode='comentarios'] - Initial conversation mode ('comentarios' or 'discursion')
+ * @param {boolean} [config.routeFirst=true] - If true, prefer route-based detail (openFeedDetail); if false, use local state
+ * @returns {Object} State and action object
+ */
 export function useDetailSelection({
   initialSelectedId = null,
   initialConversationMode = "comentarios",

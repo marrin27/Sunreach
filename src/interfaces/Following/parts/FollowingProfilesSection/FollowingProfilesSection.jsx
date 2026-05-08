@@ -1,7 +1,23 @@
-import avatarIndicatorStyles from "../../../../styles/AvatarPresenceIndicator.module.css";
+import AvatarPresenceIndicator, { VisuallyHidden } from "../../../../components/uiUtils/AvatarPresenceIndicator";
 import styles from "./FollowingProfilesSection.module.css";
-import { useI18n } from "../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Renders the followed profile list and per-profile controls.
+ *
+ * @param {object} props
+ * @param {Array<object>} props.profiles Profiles decorated with follow state.
+ * @param {number} props.followingLimit Maximum followed profiles.
+ * @param {boolean} props.showFollowLimitNotice Whether the limit notice is
+ * visible.
+ * @param {boolean} props.canFollowMore Whether follow actions are available.
+ * @param {Function} props.hasFeedback Feedback lookup callback.
+ * @param {Function} props.onRowClick Row click callback.
+ * @param {Function} props.onOpenProfile Profile open callback.
+ * @param {Function} props.onToggleNotifications Notification toggle callback.
+ * @param {Function} props.onToggleFollowing Follow toggle callback.
+ * @returns {import("react").ReactElement} Profile list section.
+ */
 export default function FollowingProfilesSection({
   profiles,
   followingLimit,
@@ -36,8 +52,10 @@ export default function FollowingProfilesSection({
                 className={styles.profileIdentityButton}
                 onClick={() => onOpenProfile(profile)}
               >
-                <span
-                  className={`${avatarIndicatorStyles.wrapper} ${styles.profileAvatarWrapper}`.trim()}
+                <AvatarPresenceIndicator
+                  className={styles.profileAvatarWrapper}
+                  hasIndicator={profile.hasUnseenContent && profile.isFollowing}
+                  indicatorLabel={t("following.hasNewPosts", { name: profile.displayName }, `${profile.displayName} tiene publicaciones nuevas`)}
                 >
                   {profile.avatarUrl ? (
                     <img
@@ -56,15 +74,7 @@ export default function FollowingProfilesSection({
                     </span>
                   )}
 
-                  {profile.hasUnseenContent && profile.isFollowing ? (
-                    <>
-                      <span className={avatarIndicatorStyles.indicator} aria-hidden="true"></span>
-                      <span className={avatarIndicatorStyles.visuallyHidden}>
-                        {t("following.hasNewPosts", { name: profile.displayName }, `${profile.displayName} tiene publicaciones nuevas`)}
-                      </span>
-                    </>
-                  ) : null}
-                </span>
+                </AvatarPresenceIndicator>
 
                 <span className={styles.profileText}>
                   <span className={styles.profileName}>{profile.displayName}</span>
@@ -92,11 +102,11 @@ export default function FollowingProfilesSection({
                     }`}
                     aria-hidden="true"
                   ></i>
-                  <span className={avatarIndicatorStyles.visuallyHidden}>
+                  <VisuallyHidden>
                     {profile.notificationsEnabled
                       ? t("following.disableAlerts", { name: profile.displayName }, `Desactivar avisos de ${profile.displayName}`)
                       : t("following.enableAlerts", { name: profile.displayName }, `Activar avisos de ${profile.displayName}`)}
-                  </span>
+                  </VisuallyHidden>
                 </button>
 
                 <button
@@ -121,11 +131,11 @@ export default function FollowingProfilesSection({
                       {t("following.unfollow", {}, "Dejar de seguir")}
                     </span>
                   ) : null}
-                  <span className={avatarIndicatorStyles.visuallyHidden}>
+                  <VisuallyHidden>
                     {profile.isFollowing
                       ? t("following.unfollowAria", { name: profile.displayName }, `Dejar de seguir a ${profile.displayName}`)
                       : t("following.followAria", { name: profile.displayName }, `Seguir a ${profile.displayName}`)}
-                  </span>
+                  </VisuallyHidden>
                 </button>
               </div>
             </li>

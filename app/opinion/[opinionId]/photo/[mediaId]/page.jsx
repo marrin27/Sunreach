@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
-import FeedMediaNextPage from "@/app/next/routing/next/FeedMediaNextPage";
+import FeedMediaNextPage from "@/application/routeAdapters/feed/FeedMediaNextPage";
 import {
   resolveMediaSelection,
   resolveMediaReturnPath,
-} from "@/app/next/routing/next/feedMediaRouteUtils";
-import { resolveServerRouteProps } from "@/app/next/routing/next/resolveServerRouteProps";
-import { resolveNonMediaReturnTo } from "@/app/next/routing/next/feedNavigationPaths";
-import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
-import FeedRouteService from "@/app/next/routing/feedRouteService";
+} from "@/application/routeAdapters/feed/feedMediaRouteUtils";
+import { resolveServerRouteProps } from "@/application/routeShell/resolveServerRouteProps";
+import { resolveNonMediaReturnTo } from "@/application/routeAdapters/feed/feedNavigationPaths";
+import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntityRepository";
+import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 
 export default async function OpinionMediaPhotoPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({

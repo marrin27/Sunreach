@@ -19,10 +19,34 @@ export const FEED_INTERACTION_RESULT = {
   noop: "NOOP",
 };
 
+/**
+ * Checks whether a media object has enough identity to be routed or previewed.
+ *
+ * @param {object|null} media Candidate media item.
+ * @returns {boolean} True when the media has an id or URL.
+ */
 function hasMediaIdentity(media) {
   return Boolean(media?.id || media?.url);
 }
 
+/**
+ * Resolves a feed interaction into a declarative result.
+ *
+ * Cards, media, profiles, and action buttons all ask this router before
+ * executing behavior. That keeps cross-view feed semantics consistent: missing
+ * handlers become explicit no-ops instead of ad hoc conditional branches in
+ * every renderer.
+ *
+ * @param {object} [params]
+ * @param {string} params.action Feed interaction action id.
+ * @param {object|null} params.entity Feed entity being interacted with.
+ * @param {object|null} [params.media=null] Media item for media interactions.
+ * @param {object|null} [params.profile=null] Profile for author interactions.
+ * @param {object|null} params.contract Feed behavior contract.
+ * @param {object|null} [params.routeContext=null] Optional route context.
+ * @param {object} params.capabilities Fallback capability flags.
+ * @returns {object} Declarative interaction result consumed by feed renderers.
+ */
 export function resolveFeedInteraction({
   action,
   entity,

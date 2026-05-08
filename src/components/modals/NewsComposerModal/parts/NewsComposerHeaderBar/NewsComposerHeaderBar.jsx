@@ -1,7 +1,21 @@
 import styles from "./NewsComposerHeaderBar.module.css";
 import sharedStyles from "../../styles/NewsComposerShared.module.css";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Renders composer-level mode and audience controls.
+ *
+ * Mode and forum audience can be locked by the controller when editing an
+ * existing entity or when the composer is opened from a forum-specific context.
+ *
+ * @param {object} props
+ * @param {object} props.state Composer state from the controller.
+ * @param {object} props.derived Derived composer flags and labels.
+ * @param {object} props.actions Composer action handlers.
+ * @param {object} props.refs Dropdown trigger/list refs.
+ * @param {object} props.data Static composer data.
+ * @returns {import("react").ReactElement} Header controls row.
+ */
 export default function NewsComposerHeaderBar({ state, derived, actions, refs, data }) {
   const { t } = useI18n();
   const { composerMode, isForumListOpen, forumListStyle, selectedForumIds } = state;

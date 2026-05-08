@@ -1,3 +1,11 @@
+.profilePage {
+  overflow-x: hidden;
+}
+
+.profileLayout {
+  --layout-gap: 16px;
+}
+
 .layoutContentArea {
   --three-column-gap: 16px;
   --three-column-main-gap: 24px;
@@ -29,8 +37,15 @@
   --profile-header-height: 76px;
 }
 
+.scrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
 .viewEmptyMessage {
-  composes: emptyMessage from "./core/ProfileShared.module.css";
+  composes: emptyMessage from "./shared/ProfileShared.module.css";
 }
 
 @media (max-width: 600px) {

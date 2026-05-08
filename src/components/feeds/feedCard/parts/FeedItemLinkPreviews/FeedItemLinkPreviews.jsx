@@ -1,6 +1,20 @@
 import { useMemo } from "react";
-import { getLinkPreviewData } from "../../../../../utils/links";
+import { getLinkPreviewData } from "../../../linkPreviews/linkPreviewData";
 
+/**
+ * Renders normalized link preview cards for a feed item.
+ *
+ * Link metadata is resolved through the shared preview registry so cards,
+ * detail panels, and compact rows display the same title/domain/image for a
+ * URL without duplicating preview fixtures.
+ *
+ * @param {Object} props
+ * @param {Array<string|Object>} [props.links=[]] Raw links from feed attachments.
+ * @param {Object} props.classes CSS class mapping supplied by the host card.
+ * @param {Function} [props.onLinkClick] Optional click handler used to stop row navigation.
+ * @param {number} [props.maxItems=1] Maximum number of preview cards to render.
+ * @returns {JSX.Element|null}
+ */
 export default function FeedItemLinkPreviews({
   links = [],
   classes,

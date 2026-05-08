@@ -4,6 +4,11 @@ function shouldLogFontSizeDebug() {
   return typeof window !== "undefined";
 }
 
+/**
+ * Reads a snapshot of font size related DOM state.
+ *
+ * @returns {Object} Font size debug information.
+ */
 export function readFontSizeDomSnapshot() {
   if (typeof document === "undefined") {
     return {
@@ -24,6 +29,12 @@ export function readFontSizeDomSnapshot() {
   };
 }
 
+/**
+ * Logs font size debug information to the console.
+ *
+ * @param {string} step - Debug step identifier.
+ * @param {Object} [payload={}] - Additional debug payload.
+ */
 export function logFontSizeDebug(step, payload = {}) {
   if (!shouldLogFontSizeDebug()) return;
   console.log(`${FONT_SIZE_DEBUG_PREFIX} ${step}`, payload);

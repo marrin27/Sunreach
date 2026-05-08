@@ -1,13 +1,26 @@
 import { DEFAULT_LOCALE, I18N_STORAGE_KEY } from "../i18n/resources";
 
+/**
+ * App locale ids mapped to Intl locale ids.
+ * @type {Object<string, string>}
+ */
 const LOCALE_TO_INTL = {
   es: "es-ES",
   en: "en-US",
   fr: "fr-FR",
 };
 
+/**
+ * Cached Intl date/time formatters keyed by locale and options.
+ * @type {Map<string, Intl.DateTimeFormat>}
+ */
 const formatterCache = new Map();
 
+/**
+ * Reads the active locale from browser storage with SSR fallback.
+ *
+ * @returns {string} Supported app locale id.
+ */
 function getActiveLocale() {
   if (typeof window === "undefined") {
     return DEFAULT_LOCALE;
@@ -17,6 +30,13 @@ function getActiveLocale() {
   return LOCALE_TO_INTL[storedLocale] ? storedLocale : DEFAULT_LOCALE;
 }
 
+/**
+ * Returns a cached date formatter for locale and options.
+ *
+ * @param {string} locale - App locale id.
+ * @param {Object} options - Intl.DateTimeFormat options.
+ * @returns {Intl.DateTimeFormat} Cached formatter instance.
+ */
 function getFormatter(locale, options) {
   const key = `${locale}:${JSON.stringify(options)}`;
   if (!formatterCache.has(key)) {
@@ -26,11 +46,23 @@ function getFormatter(locale, options) {
   return formatterCache.get(key);
 }
 
+/**
+ * Converts a value into a valid Date instance.
+ *
+ * @param {*} value - Date-like value.
+ * @returns {Date|null} Valid Date or null.
+ */
 function ensureDateInstance(value) {
   const date = value instanceof Date ? value : new Date(value);
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
+/**
+ * Formats a date as an absolute timestamp.
+ *
+ * @param {*} value - Date-like value.
+ * @returns {string} Localized absolute timestamp or empty string.
+ */
 export function formatAbsoluteTime(value) {
   const date = ensureDateInstance(value);
   if (!date) {
@@ -48,6 +80,14 @@ export function formatAbsoluteTime(value) {
   }).format(date);
 }
 
+/**
+ * Formats a date as a compact relative feed timestamp.
+ *
+ * @param {*} value - Date-like value.
+ * @param {Object} [options={}] - Formatting options.
+ * @param {number} [options.now=Date.now()] - Reference time.
+ * @returns {string} Relative label or localized date label.
+ */
 export function formatRelativeTime(value, { now = Date.now() } = {}) {
   const date = ensureDateInstance(value);
   if (!date) {
@@ -91,6 +131,13 @@ export function formatRelativeTime(value, { now = Date.now() } = {}) {
   return yearFormatter.format(date);
 }
 
+/**
+ * Formats a news relative time label with fallback text.
+ *
+ * @param {*} value - Date-like value.
+ * @param {string} [fallback=""] - Fallback label.
+ * @returns {string} Relative time label or fallback.
+ */
 export function formatNewsRelativeTimeLabel(value, fallback = "") {
   const relative = formatRelativeTime(value);
   if (relative) {
@@ -100,6 +147,12 @@ export function formatNewsRelativeTimeLabel(value, fallback = "") {
   return fallback;
 }
 
+/**
+ * Formats a date as month and year.
+ *
+ * @param {*} value - Date-like value.
+ * @returns {string} Localized month/year label or empty string.
+ */
 export function formatCreatedMonthYear(value) {
   const date = ensureDateInstance(value);
   if (!date) {

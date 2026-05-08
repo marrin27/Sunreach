@@ -2,17 +2,26 @@ import styles from "./Notifications.module.css";
 import { useMemo } from "react";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { NewsDetailPanel } from "../../components/feeds";
-import { NOTIFICATION_TABS as notificationsTabs } from "../../features/notifications/repositories/notificationRepository";
-import { useI18n } from "../../contexts/I18nContext";
-import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
-import { NewsProfileProvider } from "../../contexts/NewsProfileContext";
+import { useI18n } from "@/i18n/I18nContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import NotificationsTabs from "./parts/NotificationsTabs/NotificationsTabs";
 import NotificationsList from "./parts/NotificationsList/NotificationsList";
 import NotificationsAside from "./parts/NotificationsAside/NotificationsAside";
-import { useNotificationsController } from "./logic";
+import { useNotificationsController } from "./hooks";
+import { NOTIFICATION_TABS } from "./feature-data/notifications.tabs";
 
-export default function NotificacionesPage() {
+/**
+ * Notifications interface.
+ *
+ * The page switches between a notification list and an embedded `NewsDetailPanel`
+ * while preserving the same three-column shell. The controller owns route
+ * hydration, scroll memory, seen-state, and cross-view navigation.
+ *
+ * @returns {import("react").ReactElement} Notifications screen.
+ */
+export default function NotificationsPage() {
   const { t } = useI18n();
   const controller = useNotificationsController();
   const {
@@ -29,7 +38,7 @@ export default function NotificacionesPage() {
   } = controller;
 
   const hydratedNotificationsTabs = useMemo(
-    () => notificationsTabs.map((tab) => ({
+    () => NOTIFICATION_TABS.map((tab) => ({
       ...tab,
       label: t(tab.labelKey, {}, tab.id),
     })),
@@ -51,6 +60,8 @@ export default function NotificacionesPage() {
             <section className={styles.notificationsMain} aria-label={t("notifications.mainSectionLabel", {}, "Notificaciones")}>
               <div className={styles.notificationsScrollArea} ref={refs.scrollContainerRef}>
                 {selectedNews ? (
+                  // Keep detail in the main Notifications scroll surface so back
+                  // navigation can restore the list without swapping layout shells.
                   <NewsDetailPanel
                     className={styles.notificationsDetailPanel}
                     news={selectedNews}
@@ -66,6 +77,8 @@ export default function NotificacionesPage() {
                       tabs={hydratedNotificationsTabs}
                       activeTab={activeTab}
                       onTabChange={(tabId) => {
+                        // The local controller clears transient detail state, then
+                        // the route updates so reload/back links preserve the tab.
                         detailActions.handleTabChange({ tabId, activeTab, scrollContainerRef: refs.scrollContainerRef });
                         detailActions.handleTabRouteChange(tabId);
                       }}

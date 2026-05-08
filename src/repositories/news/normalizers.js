@@ -1,12 +1,27 @@
-import { NEWS_REFERENCE_DATE } from "../../domain/feed/news";
-import { resolveNewsedAt } from "../utils/dateContract";
+import { NEWS_REFERENCE_DATE } from "../../mockData/feed/news";
+import { resolveNewsedAt } from "../shared/dateContract";
 
+/**
+ * Supported news reputation states.
+ * @type {Array<string>}
+ */
 export const NEWS_REPUTATION_STATES = ["veraz", "no-verificada", "dudosa", "falsa"];
 
 const MINUTE_MS = 60 * 1000;
 const HOUR_MS = 60 * MINUTE_MS;
 const DAY_MS = 24 * HOUR_MS;
 
+/**
+ * Builds deterministic reputation metadata for a news item.
+ *
+ * Existing reputation fields win. Otherwise, the status cycles by index so mock
+ * feeds include varied verification states without hardcoding every item.
+ *
+ * @param {Object} news - Raw or normalized news item.
+ * @param {number} [index=0] - Item position used for fallback status.
+ * @param {string|Date} [referenceTime=NEWS_REFERENCE_DATE] - Reference time for fallback update dates.
+ * @returns {Object} Reputation metadata with `status` and `updatedAt`.
+ */
 export function buildNewsReputation(news, index = 0, referenceTime = NEWS_REFERENCE_DATE) {
   if (!news) {
     return { status: "no-verificada", updatedAt: null };
@@ -31,6 +46,16 @@ export function buildNewsReputation(news, index = 0, referenceTime = NEWS_REFERE
   };
 }
 
+/**
+ * Shifts an ISO date by a millisecond offset.
+ *
+ * Preserves null dates to avoid introducing invalid timestamps in mock data.
+ * Only applies offset when both value and offset are valid.
+ *
+ * @param {string|null} value - ISO date candidate.
+ * @param {number} offsetMs - Millisecond offset.
+ * @returns {string|null} Shifted ISO date or null.
+ */
 function shiftIsoDate(value, offsetMs) {
   if (!value || offsetMs === 0) {
     return value ?? null;
@@ -39,23 +64,40 @@ function shiftIsoDate(value, offsetMs) {
   return new Date(new Date(value).getTime() + offsetMs).toISOString();
 }
 
+/**
+ * Shifts a comment and its replies by a date offset.
+ *
+ * Recursively processes nested reply trees to ensure all timestamps in the
+ * conversation thread are shifted consistently. This maintains relative timing
+ * within discussions while adjusting absolute dates.
+ *
+ * @param {Object} [comment={}] - Raw comment.
+ * @param {number} [offsetMs=0] - Millisecond offset.
+ * @returns {Object} Comment with shifted `newsedAt` values.
+ */
 function shiftComment(comment = {}, offsetMs = 0) {
   const shiftedDate = shiftIsoDate(resolveNewsedAt(comment), offsetMs);
   return {
     ...comment,
-    postedAt: shiftedDate,
     newsedAt: shiftedDate,
+    // Nested replies keep the same offset so thread chronology remains intact.
     replies: Array.isArray(comment.replies)
       ? comment.replies.map((reply) => shiftComment(reply, offsetMs))
       : [],
   };
 }
 
+/**
+ * Shifts a multi-page news entry and comments by a date offset.
+ *
+ * @param {Object} [page={}] - Raw page entry.
+ * @param {number} [offsetMs=0] - Millisecond offset.
+ * @returns {Object} Page with shifted `newsedAt` values.
+ */
 function shiftPage(page = {}, offsetMs = 0) {
   const shiftedDate = shiftIsoDate(resolveNewsedAt(page), offsetMs);
   return {
     ...page,
-    postedAt: shiftedDate,
     newsedAt: shiftedDate,
     comments: Array.isArray(page.comments)
       ? page.comments.map((comment) => shiftComment(comment, offsetMs))
@@ -63,12 +105,24 @@ function shiftPage(page = {}, offsetMs = 0) {
   };
 }
 
+/**
+ * Shifts a news item, comments, replies, and pages by a date offset.
+ *
+ * This function recursively shifts all `newsedAt` timestamps in the news hierarchy:
+ * news → comments → replies, and news → pages → page comments → replies.
+ * Null dates are preserved as null to avoid introducing invalid timestamps.
+ * Used for creating varied mock data with relative time differences.
+ *
+ * @param {Object} [news={}] - Raw news item.
+ * @param {number} [offsetMs=0] - Millisecond offset.
+ * @returns {Object} News item with shifted `newsedAt` values.
+ */
 export function shiftNewsDates(news = {}, offsetMs = 0) {
   const shiftedDate = shiftIsoDate(resolveNewsedAt(news), offsetMs);
   return {
     ...news,
-    postedAt: shiftedDate,
     newsedAt: shiftedDate,
+    // Comments and pages shift together so relative ordering stays realistic.
     comments: Array.isArray(news.comments)
       ? news.comments.map((comment) => shiftComment(comment, offsetMs))
       : [],
@@ -78,8 +132,17 @@ export function shiftNewsDates(news = {}, offsetMs = 0) {
   };
 }
 
+/**
+ * Resolves the offset between a reference date and the dataset seed date.
+ *
+ * @param {string|Date} [referenceDate=NEWS_REFERENCE_DATE] - Target reference date.
+ * @returns {number} Millisecond offset from the dataset seed date.
+ */
 export function resolveNewsDateOffset(referenceDate = NEWS_REFERENCE_DATE) {
   return new Date(referenceDate).getTime() - new Date(NEWS_REFERENCE_DATE).getTime();
 }
 
+/**
+ * Date duration constants used by news mock normalizers.
+ */
 export { DAY_MS, HOUR_MS, MINUTE_MS };

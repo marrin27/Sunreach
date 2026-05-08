@@ -1,8 +1,8 @@
 "use client";
 
-import { SearchPageRouteStandalone } from "@/app/next/routing/pages/SearchPageRoute";
-import RoutePageShell from "@/app/next/routing/next/RoutePageShell";
-import { buildForumsSearchPath } from "@/app/next/routing/helpers/viewRouteHelpers";
+import { SearchPageRouteStandalone } from "@/application/pages/SearchPageRoute";
+import RoutePageShell from "@/application/routeShell/RoutePageShell";
+import { buildForumsSearchPath } from "@/application/navigation/viewPaths";
 
 export default function ForumsSearchRoutePage() {
   return (

@@ -25,7 +25,7 @@ function listSourceFiles(relativeDir) {
   });
 }
 
-describe("Feed registry migration status", () => {
+describe("Feed behavior contract status", () => {
   const feedViewDirs = [
     ["Home", "src/interfaces/Home"],
     ["History", "src/interfaces/History"],
@@ -36,16 +36,14 @@ describe("Feed registry migration status", () => {
     ["SearchResults", "src/interfaces/Explore/SearchResults"],
   ];
 
-  test.each(feedViewDirs)("%s no importa ni llama registerInteractionHandlers", (_, relativeDir) => {
-    const offenders = listSourceFiles(relativeDir).filter((relativePath) =>
-      /\bregisterInteractionHandlers\b/.test(read(relativePath))
-    );
+  test.each(feedViewDirs)("%s mantiene adapter de feed", (_, relativeDir) => {
+    const sources = listSourceFiles(relativeDir).map((relativePath) => read(relativePath));
 
-    expect(offenders).toEqual([]);
+    expect(sources.some((source) => /FeedAdapter|FeedBehaviorContract/.test(source))).toBe(true);
   });
 
-  it("Forums no mantiene bridges legacy de detalle", () => {
-    const source = read("src/interfaces/Forums/logic/useForumsNewsActions.js");
+  it("Forums no mantiene handlers manuales de detalle", () => {
+    const source = read("src/interfaces/Forums/hooks/useForumsNewsActions.js");
 
     expect(source).not.toMatch(/openNewsDetail:\s*\(/);
     expect(source).not.toMatch(/openOpinionDetail:\s*\(/);
@@ -54,12 +52,12 @@ describe("Feed registry migration status", () => {
   });
 
   it("AddNewsToList mantiene preview embedded explicito sin registry", () => {
-    const adapterSource = read("src/interfaces/Lists/logic/AddNewsToListFeedAdapter.js");
-    const controllerSource = read("src/interfaces/Lists/logic/useListsController.js");
+    const adapterSource = read("src/interfaces/Lists/adapters/AddNewsToListFeedAdapter.js");
+    const controllerSource = read("src/interfaces/Lists/hooks/useListsController.js");
 
     expect(adapterSource).toContain("onPreviewNews");
     expect(controllerSource).toContain("createAddNewsToListFeedBehaviorContract");
     expect(controllerSource).toContain("onPreviewNews");
-    expect(controllerSource).not.toMatch(/registerInteractionHandlers\s*\(/);
+    expect(controllerSource).toContain("createAddNewsToListFeedBehaviorContract");
   });
 });

@@ -1,5 +1,17 @@
 import { useCallback } from "react";
 
+/**
+ * Creates a profile navigation callback that preserves the current view state.
+ *
+ * @param {object} [params]
+ * @param {Function} params.onOpenProfile App-level profile navigation callback.
+ * @param {Function} params.rememberState Snapshot builder/persister.
+ * @param {string} [params.originView=""] Origin view id.
+ * @param {string} [params.originSection=""] Origin section label.
+ * @param {{ current: boolean }|null} [params.markRememberedRef=null] Optional
+ * ref marked when navigation stores a snapshot.
+ * @returns {Function} Profile navigation handler.
+ */
 export default function useProfileNavigation({
   onOpenProfile,
   rememberState,
@@ -18,7 +30,7 @@ export default function useProfileNavigation({
       if (markRememberedRef && typeof markRememberedRef === "object") {
         try {
           markRememberedRef.current = true;
-        } catch (e) {
+        } catch {
           // noop
         }
       }

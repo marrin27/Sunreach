@@ -1,7 +1,18 @@
 import { useNewsComposerActions, useNewsComposerState } from "../../context/NewsComposerContext";
 import styles from "./NewsComposerPollOptions.module.css";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Renders poll option controls when the composer is in poll mode.
+ *
+ * Like the footer, this component supports prop overrides for tests and falls
+ * back to composer context for normal modal usage. Existing poll presets are
+ * locked so editing cannot silently change the original poll structure.
+ *
+ * @param {object} props Optional state/action overrides.
+ * @returns {import("react").ReactElement|null} Poll controls, or null outside
+ * poll mode.
+ */
 export default function NewsComposerPollOptions(props) {
   const { t } = useI18n();
   const contextState = useNewsComposerState();

@@ -1,8 +1,19 @@
 import { useCallback } from "react";
 
 /**
- * Estandariza acciones de navegación entre vistas que comparten snapshot +
- * bandera de estado recordado.
+ * Standardizes navigation actions across views with state persistence.
+ * 
+ * Orchestrates navigation, news creation, logout, and search with optional
+ * state snapshot persistence and completion marking.
+ * 
+ * @param {Object} config - Configuration object
+ * @param {Function} [config.rememberState] - Function to build state snapshot
+ * @param {React.MutableRefObject<boolean>} [config.didRememberRef] - Ref tracking state save status
+ * @param {Function} [config.onNavigateSection] - Handler for section navigation
+ * @param {Function} [config.onRequestAddNews] - Handler for news creation request
+ * @param {Function} [config.onLogout] - Handler for logout action
+ * @param {Function} [config.onSubmitGlobalSearch] - Handler for global search
+ * @returns {Object} Navigation action handlers
  */
 export function useViewNavigationActions({
   rememberState,

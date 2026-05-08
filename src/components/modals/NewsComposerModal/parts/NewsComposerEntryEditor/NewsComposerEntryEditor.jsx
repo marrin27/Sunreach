@@ -1,12 +1,27 @@
 import TagChip from "../../../../uiUtils/TagChip";
-import { LIMITS } from "../../../../../constants/constants";
-import { useI18n } from "../../../../../contexts/I18nContext";
+import { NEWS_COMPOSER_LIMITS } from "../../config/newsComposerConfig";
+import { useI18n } from "@/i18n/I18nContext";
 import styles from "./NewsComposerEntryEditor.module.css";
 import NewsComposerFooter from "../NewsComposerFooter/NewsComposerFooter";
 import NewsComposerLinkList from "../NewsComposerLinkList/NewsComposerLinkList";
 import NewsComposerMediaGrid from "../NewsComposerMediaGrid/NewsComposerMediaGrid";
 import NewsComposerPollOptions from "../NewsComposerPollOptions/NewsComposerPollOptions";
 
+/**
+ * Renders the editable controls for the currently active composer entry.
+ *
+ * The editor works for both the root news item and additional pages. Entry
+ * mutations are routed through controller recipes so the same UI can update the
+ * correct draft target without knowing whether it is editing a page.
+ *
+ * @param {object} props
+ * @param {object} props.state Composer state from the controller.
+ * @param {object} props.derived Derived composer values.
+ * @param {object} props.actions Composer action handlers.
+ * @param {object} props.refs DOM refs for focus and textarea sizing.
+ * @param {object} props.entryContext Active entry plus its capped media items.
+ * @returns {import("react").ReactElement} Active entry editor.
+ */
 export default function NewsComposerEntryEditor({ state, derived, actions, refs, entryContext }) {
   const { t } = useI18n();
   const { composerDraft, isFocused, composerMode, opinionType, pollOptions, pollDurationDays, pollAllowsMultiple, pollError, isOpinionTypeListOpen, opinionTypeListStyle } =
@@ -56,7 +71,7 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
           className={styles.composerTextarea}
           placeholder={t("composer.whatsHappening", {}, "¿Qué está pasando?")}
           rows={1}
-          maxLength={LIMITS.newsContentMaxLength}
+          maxLength={NEWS_COMPOSER_LIMITS.contentMaxLength}
           value={entry.contentValue}
           onChange={(event) => {
             const { value } = event.target;
@@ -104,7 +119,6 @@ export default function NewsComposerEntryEditor({ state, derived, actions, refs,
         onRemove={handleRemoveTopic}
         onEditRequest={handleStartTopicEditing}
         placeholder={t("composer.topicPlaceholder", {}, "Escribe la temática...")}
-        maxLength={LIMITS.tagChipMaxLength}
         confirmLabel={t("buttons.save", {}, "Guardar")}
         cancelLabel={t("buttons.cancel", {}, "Cancelar")}
         removeAriaLabel={t("composer.removeTopic", {}, "Quitar temática")}

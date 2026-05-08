@@ -1,0 +1,82 @@
+/**
+ * French locale namespace for `lists`.
+ *
+ * @type {Record<string, unknown>}
+ */
+const lists = {
+  readLaterName: "À lire plus tard",
+  openList: "Ouvrir la liste {{name}}",
+  removeSavedList: "Retirer la liste enregistrée",
+  saveList: "Enregistrer la liste",
+  openFullList: "Ouvrir la liste complète",
+  noSavedPosts: "Aucun message enregistré pour l'instant",
+  meta: {
+    you: "Vous",
+    unknownAuthor: "Auteur inconnu",
+    visibilityPublic: "Public",
+    visibilityPrivate: "Privé",
+    newsCount: "{{count}} news",
+  },
+  errors: {
+    titleRequired: "Le titre ne peut pas être vide.",
+  },
+  unavailableForDelete: "Liste non disponible pour la suppression",
+  selectList: "Sélectionner {{name}}",
+  actionsFor: "Actions pour {{name}}",
+  showingProfilePosts: "Affichage des messages de votre profil",
+  addNewsAria: "Ajouter des news à une liste",
+  backToList: "Retour à la liste",
+  availablePosts: "Messages disponibles",
+  openFilters: "Ouvrir les filtres de listes",
+  searchSaved: "Rechercher dans les listes enregistrées",
+  cancelSelection: "Annuler la sélection",
+  confirmSelection: "Confirmer la sélection",
+  createNew: "Créer une nouvelle liste",
+  deleteLists: "Supprimer les listes",
+  backToLists: "Retour à mes listes",
+  emptyListDetail: "Vous n'avez pas encore enregistré de messages dans cette liste.",
+  savedPostsIn: "Messages enregistrés dans {{name}}",
+  savedPosts: "Messages enregistrés",
+  sortPosts: "Trier les messages",
+  sort: {
+    recent: "Les plus récents en premier",
+    oldest: "Les plus anciens en premier",
+    addedRecent: "Récemment ajoutés",
+    addedFirst: "Ajoutés en premier",
+    popular: "Les plus populaires",
+    manual: "Manuel",
+  },
+  detailOf: "Détail de {{name}}",
+  noDescription: "Cette liste n'a pas encore de description.",
+  editList: "Modifier la liste",
+  newList: "Nouvelle liste",
+  saveChanges: "Enregistrer les modifications",
+  createList: "Créer une liste",
+  deleteListTitle: "Supprimer la liste \"{{name}}\"",
+  deleteListDescription: "Cette action ne peut pas être annulée. Voulez-vous supprimer la liste ?",
+  removeListTitle: "Retirer la liste \"{{name}}\"",
+  removeListDescription:
+    "Cette liste n'apparaîtra plus dans votre collection enregistrée. Êtes-vous sûr de vouloir continuer ?",
+  deleteSelectedTitle: "Supprimer les listes sélectionnées",
+  addNewsMainSectionLabel: "Ajouter des news à une liste",
+  savedListsMainSectionLabel: "Listes enregistrées",
+  savePostLabel: "Enregistrer dans les listes",
+  sourcesThatFeedListsTitle: "Sources qui alimentent vos listes",
+  yourLists: "Vos listes",
+  createNewListLabel: "Créer une nouvelle liste",
+  goToReadLater: "Aller à 'À lire plus tard'",
+  feedback: {
+    deleted: "Liste \"{{name}}\" supprimée",
+    removedSaved: "Liste \"{{name}}\" retirée des enregistrées",
+    saved: "Liste \"{{name}}\" enregistrée",
+    created: "Liste \"{{name}}\" créée",
+    updated: "Liste \"{{name}}\" mise à jour",
+  },
+  editor: {
+    fieldName: "Titre",
+    fieldDescription: "Description",
+    fieldPrivacy: "Confidentialité",
+  },
+};
+
+export default lists;

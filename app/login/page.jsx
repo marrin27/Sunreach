@@ -2,11 +2,11 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { LoginPageRouteStandalone } from "@/app/next/routing/pages/LoginPageRoute";
-import { useUiStore } from "@/app/next/state/uiStore";
-import { resolveAuthFromPath } from "@/app/next/navigation/authNavigationContract";
-import RoutePageShell from "@/app/next/routing/next/RoutePageShell";
-import { HOME_PATH } from "@/app/next/routing/helpers/routePaths";
+import { LoginPageRouteStandalone } from "@/application/pages/LoginPageRoute";
+import { useUiStore } from "@/application/state/uiStore";
+import { resolveAuthFromPath } from "@/application/auth/authSession";
+import RoutePageShell from "@/application/routeShell/RoutePageShell";
+import { HOME_PATH } from "@/application/navigation/paths";
 
 function LoginRouteContent({ searchWithPrefix, replace }) {
   const router = useRouter();

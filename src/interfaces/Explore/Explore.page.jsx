@@ -1,7 +1,7 @@
 import { useMemo, useRef } from "react";
 
 import styles from "./Explore.module.css";
-import sharedStyles from "./core/ExploreShared.module.css";
+import sharedStyles from "./shared/ExploreShared.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TabsNav } from "../../components/menus/TabsNav";
@@ -11,22 +11,33 @@ import {
   exploreTimelines,
   exploreVoiceProfiles,
 } from "../../features/explore/repositories/exploreRepository";
-import { getInitials, getTrendSinceLabelKey } from "../../utils/trends";
-import ExploreSearchBar from "../../components/uiUtils/ExploreSearchBar";
-import { CURRENT_PROFILE_HANDLE } from "../../domain/profiles";
+import { getTrendSinceLabelKey } from "./feature-data/explore.trends";
+import { getInitials } from "../../utils/text";
+import ExploreSearchBar from "../../components/bars/ExploreSearchBar";
+import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../repositories/profile/selectors";
-import { LIMITS } from "../../constants/constants";
-import { buildSearchResultsPath } from "../../app/next/routing/helpers/viewRouteHelpers";
-import useParallelAsideScroll from "../../utils/useParallelAsideScroll";
+import { EXPLORE_LIMITS } from "./feature-data/explore.limits";
+import { buildSearchResultsPath } from "@/application/navigation/viewPaths";
+import useParallelAsideScroll from "../../hooks/useParallelAsideScroll";
 import useProfileNavigation from "../../hooks/useProfileNavigation";
 import useViewNavigationActions from "../../hooks/useViewNavigationActions";
-import { useAppShell } from "../../contexts/AppShellContext";
-import { SidebarActionsProvider } from "../../contexts/SidebarActionsContext";
-import { useViewStateScope } from "../../contexts/ViewStateScopeContext";
-import { useI18n } from "../../contexts/I18nContext";
-import useExploreController from "./logic/useExploreController";
+import { useAppShell } from "@/application/routeShell/context/AppShellContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
+import { useI18n } from "@/i18n/I18nContext";
+import useExploreController from "./hooks/useExploreController";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 
+/**
+ * ExplorePage component.
+ *
+ * Renders the Explore interface with tabs for different content sections, search functionality,
+ * community voices, and trend details. Handles navigation between sections and search results.
+ *
+ * @param {Object} props - Component props.
+ * @param {Function} [props.onOpenTrend] - Callback to open a trend.
+ * @returns {import("react").ReactElement} The ExplorePage component.
+ */
 export default function ExplorePage({
   onOpenTrend,
 }) {
@@ -109,7 +120,7 @@ export default function ExplorePage({
 
   const entriesToDisplay = useMemo(() => {
     const baseEntries = activeTimeline?.entries ?? [];
-    const cappedEntries = baseEntries.slice(0, LIMITS.trendItemsMax);
+    const cappedEntries = baseEntries.slice(0, EXPLORE_LIMITS.trendItemsMax);
     if (cappedEntries.length > 0) {
       return cappedEntries;
     }
@@ -133,7 +144,7 @@ export default function ExplorePage({
         };
       })
       .filter(Boolean)
-      .slice(0, LIMITS.trendItemsMax);
+      .slice(0, EXPLORE_LIMITS.trendItemsMax);
   }, [activeTab, activeTimeline]);
 
   const decoratedTimelineEntries = useMemo(

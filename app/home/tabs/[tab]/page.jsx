@@ -1,10 +1,10 @@
 "use client";
 
 import { use } from "react";
-import { HomePageRouteStandalone } from "@/app/next/routing/pages/HomePageRoute";
-import NextRouteHost from "@/app/next/routing/next/NextRouteHost";
-import { HOME_PATH } from "@/app/next/routing/helpers/routePaths";
-import { buildHomeFeedPath } from "@/app/next/routing/helpers/viewRouteHelpers";
+import { HomePageRouteStandalone } from "@/application/pages/HomePageRoute";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
+import { HOME_PATH } from "@/application/navigation/paths";
+import { buildHomeFeedPath } from "@/application/navigation/viewPaths";
 
 export default function HomeTabRoutePage({ params }) {
   const routeParams = use(params);

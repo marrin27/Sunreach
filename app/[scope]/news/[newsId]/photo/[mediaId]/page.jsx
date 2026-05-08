@@ -1,15 +1,15 @@
 import { notFound } from "next/navigation";
-import FeedMediaNextPage from "@/app/next/routing/next/FeedMediaNextPage";
-import { resolveMediaReturnPath, resolveMediaSelection } from "@/app/next/routing/next/feedMediaRouteUtils";
-import { resolveServerRouteProps } from "@/app/next/routing/next/resolveServerRouteProps";
-import { resolveNonMediaReturnTo } from "@/app/next/routing/next/feedNavigationPaths";
+import FeedMediaNextPage from "@/application/routeAdapters/feed/FeedMediaNextPage";
+import { resolveMediaReturnPath, resolveMediaSelection } from "@/application/routeAdapters/feed/feedMediaRouteUtils";
+import { resolveServerRouteProps } from "@/application/routeShell/resolveServerRouteProps";
+import { resolveNonMediaReturnTo } from "@/application/routeAdapters/feed/feedNavigationPaths";
 import {
   buildScopedEntityDetailPath,
   isEntityInsideScope,
   resolveScopeContext,
-} from "@/app/next/routing/next/scopedRouteUtils";
-import { resolveFeedEntity } from "@/app/next/repositories/feedEntityRepository";
-import FeedRouteService from "@/app/next/routing/feedRouteService";
+} from "@/application/routeAdapters/scope/scopedRouteUtils";
+import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntityRepository";
+import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 
 export default async function ScopedNewsMediaPhotoPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
