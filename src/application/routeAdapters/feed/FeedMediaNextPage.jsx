@@ -7,8 +7,8 @@ import NewsDetailPanel from "@/components/feeds/news/NewsDetailPanel";
 import OpinionDetailPanel from "@/components/feeds/opinion/detailPanel/OpinionDetailPanel";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import { logFeedDebug } from "@/features/feeds/routing/feedDebug";
-import NextRouteHost from "../shell/NextRouteHost";
-import { buildProfileNavigationPath } from "../profile/profileNavigation";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
+import { buildProfileNavigationPath } from "@/application/routeAdapters/profile/profileNavigation";
 import { HOME_PATH } from "@/application/navigation/paths";
 
 /**

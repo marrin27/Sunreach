@@ -1,7 +1,7 @@
 "use client";
 
 import { NotificationsPageRouteStandalone } from "@/application/pages/NotificationsPageRoute";
-import RoutePageShell from "@/application/appRouter/shell/RoutePageShell";
+import RoutePageShell from "@/application/routeShell/RoutePageShell";
 import { NOTIFICATIONS_PATH } from "@/application/navigation/paths";
 
 export default function NotificationsRoutePage() {

@@ -3,7 +3,7 @@
 import { use } from "react";
 import { useRouter } from "next/navigation";
 import { SettingsPageRouteStandalone } from "@/application/pages/SettingsPageRoute";
-import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
 import { buildSettingsPath } from "@/application/navigation/viewPaths";
 
 export default function SettingsSectionRoutePage({ params }) {

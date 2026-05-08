@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
-import FeedMediaNextPage from "@/application/appRouter/feed/FeedMediaNextPage";
-import { resolveMediaReturnPath, resolveMediaSelection } from "@/application/appRouter/feed/feedMediaRouteUtils";
-import { resolveServerRouteProps } from "@/application/appRouter/shell/resolveServerRouteProps";
-import { resolveNonMediaReturnTo } from "@/application/appRouter/feed/feedNavigationPaths";
+import FeedMediaNextPage from "@/application/routeAdapters/feed/FeedMediaNextPage";
+import { resolveMediaReturnPath, resolveMediaSelection } from "@/application/routeAdapters/feed/feedMediaRouteUtils";
+import { resolveServerRouteProps } from "@/application/routeShell/resolveServerRouteProps";
+import { resolveNonMediaReturnTo } from "@/application/routeAdapters/feed/feedNavigationPaths";
 import {
   buildScopedEntityDetailPath,
   isEntityInsideScope,
   resolveScopeContext,
-} from "@/application/appRouter/scope/scopedRouteUtils";
+} from "@/application/routeAdapters/scope/scopedRouteUtils";
 import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntityRepository";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 

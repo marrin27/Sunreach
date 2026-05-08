@@ -4,7 +4,7 @@ import { use, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { getForoByRouteOrId } from "@/features/forums/repositories";
 import { ForumsPageRouteStandalone } from "@/application/pages/ForumsPageRoute";
-import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
 import { FORUMS_PATH } from "@/application/navigation/paths";
 
 function logForumRoutePageDebug(tag, step, payload) {

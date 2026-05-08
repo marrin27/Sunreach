@@ -1,6 +1,6 @@
 "use client";
 
-import ForumRoutePageShell from "../../../_ForumRoutePageShell";
+import ForumRoutePageShell from "@/application/routeAdapters/forums/ForumRoutePageShell";
 import { FORUMS_PATH } from "@/application/navigation/paths";
 import { buildForumPath } from "@/application/navigation/viewPaths";
 

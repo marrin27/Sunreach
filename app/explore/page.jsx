@@ -1,7 +1,7 @@
 "use client";
 
 import { ExplorePageRouteStandalone } from "@/application/pages/ExplorePageRoute";
-import RoutePageShell from "@/application/appRouter/shell/RoutePageShell";
+import RoutePageShell from "@/application/routeShell/RoutePageShell";
 import { EXPLORE_PATH } from "@/application/navigation/paths";
 
 export default function ExploreRoutePage() {

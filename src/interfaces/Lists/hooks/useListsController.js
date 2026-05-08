@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { useAppShell } from "@/application/appRouter/shell/context/AppShellContext";
+import { useAppShell } from "@/application/routeShell/context/AppShellContext";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { useUserLists } from "../../../features/lists/contexts/UserListsContext";

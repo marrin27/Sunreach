@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { LoginPageRouteStandalone } from "@/application/pages/LoginPageRoute";
 import { useUiStore } from "@/application/state/uiStore";
 import { resolveAuthFromPath } from "@/application/auth/authSession";
-import RoutePageShell from "@/application/appRouter/shell/RoutePageShell";
+import RoutePageShell from "@/application/routeShell/RoutePageShell";
 import { HOME_PATH } from "@/application/navigation/paths";
 
 function LoginRouteContent({ searchWithPrefix, replace }) {

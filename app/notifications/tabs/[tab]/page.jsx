@@ -2,7 +2,7 @@
 
 import { use } from "react";
 import { NotificationsPageRouteStandalone } from "@/application/pages/NotificationsPageRoute";
-import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
 import { NOTIFICATIONS_PATH } from "@/application/navigation/paths";
 import { buildNotificationsTabPath } from "@/application/navigation/viewPaths";
 

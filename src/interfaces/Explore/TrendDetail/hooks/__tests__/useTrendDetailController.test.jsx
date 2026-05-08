@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { act, renderHook } from "@testing-library/react";
 
-import { AppShellProvider } from "@/application/appRouter/shell/context/AppShellContext";
+import { AppShellProvider } from "@/application/routeShell/context/AppShellContext";
 import { FeedInteractionProvider, useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { I18nProvider } from "@/i18n/I18nContext";
 import useTrendDetailController from "../useTrendDetailController";

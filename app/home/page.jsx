@@ -1,7 +1,7 @@
 "use client";
 
 import { HomePageRouteStandalone } from "@/application/pages/HomePageRoute";
-import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
 import { HOME_PATH } from "@/application/navigation/paths";
 
 export default function HomeRoutePage() {

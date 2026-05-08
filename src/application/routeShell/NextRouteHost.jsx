@@ -2,10 +2,10 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AppShellProvider } from "@/application/appRouter/shell/context/AppShellContext";
+import { AppShellProvider } from "@/application/routeShell/context/AppShellContext";
 import { FeedInteractionProvider } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { createFeedNavigationContract } from "@/features/feeds/routing/feedNavigationContract";
-import resolveActiveSection from "@/application/appRouter/shell/resolveActiveSection";
+import resolveActiveSection from "@/application/routeShell/resolveActiveSection";
 import { resolveSafeReturnPath } from "@/application/navigation/query";
 import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "@/application/navigation/paths";
 import {
@@ -14,7 +14,7 @@ import {
   getPathForSection,
 } from "@/application/navigation/viewPaths";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { buildProfileNavigationPath } from "../profile/profileNavigation";
+import { buildProfileNavigationPath } from "@/application/routeAdapters/profile/profileNavigation";
 import {
   buildLoginPath,
   clearClientAuthSession,

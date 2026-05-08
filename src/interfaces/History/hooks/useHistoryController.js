@@ -10,7 +10,7 @@ import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useRememberState from "../../../hooks/useRememberState";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
-import { useAppShell } from "@/application/appRouter/shell/context/AppShellContext";
+import { useAppShell } from "@/application/routeShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
 import { buildHistoryTabPath } from "@/application/navigation/viewPaths";

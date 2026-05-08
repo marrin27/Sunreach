@@ -2,7 +2,7 @@
 
 import { use } from "react";
 import { TrendPageRouteStandalone } from "@/application/pages/TrendPageRoute";
-import RoutePageShell from "@/application/appRouter/shell/RoutePageShell";
+import RoutePageShell from "@/application/routeShell/RoutePageShell";
 
 export default function ExploreTrendRoutePage({ params }) {
   const routeParams = use(params);

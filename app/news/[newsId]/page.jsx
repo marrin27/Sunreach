@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import FeedEntityNextPage from "@/application/appRouter/feed/FeedEntityNextPage";
-import { resolveServerRouteProps } from "@/application/appRouter/shell/resolveServerRouteProps";
+import FeedEntityNextPage from "@/application/routeAdapters/feed/FeedEntityNextPage";
+import { resolveServerRouteProps } from "@/application/routeShell/resolveServerRouteProps";
 import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntityRepository";
-import { resolveDetailBackPathFromSearchParams } from "@/application/appRouter/feed/feedNavigationPaths";
+import { resolveDetailBackPathFromSearchParams } from "@/application/routeAdapters/feed/feedNavigationPaths";
 import { ROUTE_PATHS } from "@/application/navigation/paths";
 
 export default async function NewsDetailPage({ params, searchParams }) {

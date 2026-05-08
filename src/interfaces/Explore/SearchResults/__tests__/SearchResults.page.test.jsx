@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 
-import { AppShellProvider } from "@/application/appRouter/shell/context/AppShellContext";
+import { AppShellProvider } from "@/application/routeShell/context/AppShellContext";
 import { ExploreSearchProvider } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
 import { FeedInteractionProvider } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { I18nProvider } from "@/i18n/I18nContext";

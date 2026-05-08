@@ -3,8 +3,8 @@
 import { useCallback } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FeedDetailPanel, OpinionDetailPanel } from "@/components/feeds";
-import NextRouteHost from "../shell/NextRouteHost";
-import { buildProfileNavigationPath } from "../profile/profileNavigation";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
+import { buildProfileNavigationPath } from "@/application/routeAdapters/profile/profileNavigation";
 import { HOME_PATH } from "@/application/navigation/paths";
 
 /**

@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
-import FeedEntityNextPage from "@/application/appRouter/feed/FeedEntityNextPage";
+import FeedEntityNextPage from "@/application/routeAdapters/feed/FeedEntityNextPage";
 import {
   buildScopedDetailBackPath,
   isEntityInsideScope,
   resolveScopeContext,
-} from "@/application/appRouter/scope/scopedRouteUtils";
-import { resolveServerRouteProps } from "@/application/appRouter/shell/resolveServerRouteProps";
+} from "@/application/routeAdapters/scope/scopedRouteUtils";
+import { resolveServerRouteProps } from "@/application/routeShell/resolveServerRouteProps";
 import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntityRepository";
-import { resolveDetailBackPathFromSearchParams } from "@/application/appRouter/feed/feedNavigationPaths";
+import { resolveDetailBackPathFromSearchParams } from "@/application/routeAdapters/feed/feedNavigationPaths";
 
 export default async function ScopedOpinionDetailPage({ params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({

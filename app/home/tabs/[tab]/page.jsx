@@ -2,7 +2,7 @@
 
 import { use } from "react";
 import { HomePageRouteStandalone } from "@/application/pages/HomePageRoute";
-import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
 import { HOME_PATH } from "@/application/navigation/paths";
 import { buildHomeFeedPath } from "@/application/navigation/viewPaths";
 

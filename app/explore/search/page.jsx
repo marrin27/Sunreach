@@ -1,7 +1,7 @@
 "use client";
 
 import { SearchPageRouteStandalone } from "@/application/pages/SearchPageRoute";
-import RoutePageShell from "@/application/appRouter/shell/RoutePageShell";
+import RoutePageShell from "@/application/routeShell/RoutePageShell";
 import { buildSearchResultsPath } from "@/application/navigation/viewPaths";
 
 export default function ExploreSearchRoutePage() {

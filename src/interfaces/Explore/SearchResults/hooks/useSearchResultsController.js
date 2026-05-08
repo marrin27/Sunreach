@@ -7,7 +7,7 @@ import {
 
 import { buildSearchResultsPath } from "@/application/navigation/viewPaths";
 import { communityVoices } from "../../../../features/explore/repositories/exploreRepository";
-import { useAppShell } from "@/application/appRouter/shell/context/AppShellContext";
+import { useAppShell } from "@/application/routeShell/context/AppShellContext";
 import { useExploreSearchContext } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";

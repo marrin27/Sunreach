@@ -3,7 +3,7 @@
 import { use } from "react";
 import { useRouter } from "next/navigation";
 import { ListsPageRouteStandalone } from "@/application/pages/ListsPageRoute";
-import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
 import { buildListPath } from "@/application/navigation/viewPaths";
 
 export default function ListDetailRoutePage({ params }) {

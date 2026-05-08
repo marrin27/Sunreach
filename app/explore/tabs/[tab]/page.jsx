@@ -3,7 +3,7 @@
 import { use } from "react";
 import { useRouter } from "next/navigation";
 import { ExplorePageRouteStandalone } from "@/application/pages/ExplorePageRoute";
-import NextRouteHost from "@/application/appRouter/shell/NextRouteHost";
+import NextRouteHost from "@/application/routeShell/NextRouteHost";
 import { EXPLORE_PATH } from "@/application/navigation/paths";
 import { buildExploreTabPath } from "@/application/navigation/viewPaths";
 
