@@ -13,7 +13,7 @@ import {
 } from "../../features/explore/repositories/exploreRepository";
 import { getTrendSinceLabelKey } from "./feature-data/explore.trends";
 import { getInitials } from "../../utils/text";
-import ExploreSearchBar from "../../components/uiUtils/Bars/ExploreSearchBar";
+import ExploreSearchBar from "../../components/bars/ExploreSearchBar";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../repositories/profile/selectors";
 import { EXPLORE_LIMITS } from "./feature-data/explore.limits";

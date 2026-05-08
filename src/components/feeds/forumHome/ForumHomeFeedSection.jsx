@@ -1,6 +1,6 @@
 import { FEED_ITEM_TYPE, FeedItemList } from "../index";
-import EntityFilterBar from "../../uiUtils/Bars/EntityFilterBar/EntityFilterBar";
-import ContextNoticeBar from "../../uiUtils/Bars/ContextNoticeBar";
+import EntityFilterBar from "../../bars/EntityFilterBar/EntityFilterBar";
+import ContextNoticeBar from "../../bars/ContextNoticeBar";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumHomeFeedSection.module.css";
 

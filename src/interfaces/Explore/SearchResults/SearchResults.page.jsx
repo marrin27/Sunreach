@@ -5,7 +5,7 @@ import { NewsDetailPanel } from "../../../components/feeds";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
 import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
 import { SEARCH_INPUT_LIMITS } from "../../../features/search/config/searchLimits";
-import ExploreSearchBar from "../../../components/uiUtils/Bars/ExploreSearchBar";
+import ExploreSearchBar from "../../../components/bars/ExploreSearchBar";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
