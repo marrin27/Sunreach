@@ -11,27 +11,6 @@ function canUseBrowserRuntime() {
 }
 
 /**
- * Checks whether feed debug logging is enabled.
- *
- * Debug logging is disabled in production, enabled during SSR tests, and can be
- * toggled in the browser through a global flag or localStorage.
- *
- * @returns {boolean} True when debug logs should be emitted.
- */
-function isFeedDebugEnabled() {
-  if (process.env.NODE_ENV === "production") return false;
-  if (!canUseBrowserRuntime()) return true;
-
-  if (window[FEED_DEBUG_GLOBAL_FLAG] === true) return true;
-
-  try {
-    return window.localStorage?.getItem(FEED_DEBUG_STORAGE_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-/**
  * Writes a scoped feed debug log when debug mode is enabled.
  *
  * @param {string} scope - Debug scope name.
@@ -39,14 +18,8 @@ function isFeedDebugEnabled() {
  * @param {*} [payload=null] - Optional debug payload.
  * @returns {void}
  */
-export function logFeedDebug(scope, step, payload = null) {
-  if (!isFeedDebugEnabled()) return;
-  const prefix = `[feed-debug][${scope}] ${step}`;
-  if (payload == null) {
-    console.log(prefix);
-    return;
-  }
-  console.log(prefix, payload);
+export function logFeedDebug() {
+  // noop: feed route diagnostics should not emit browser or test console output.
 }
 
 /**

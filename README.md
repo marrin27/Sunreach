@@ -1,410 +1,178 @@
-# PROJECT_NAME
+# App Noticias
 
-PROJECT_NAME is the frontend of a larger social news platform focused on publishing, discovering and discussing media-based news content.
+App Noticias es una aplicación frontend de noticias sociales construida con Next.js y React. El proyecto organiza la experiencia en feeds, perfiles, foros, listas, notificaciones, historial, seguimiento, búsqueda/exploración y ajustes, usando datos simulados mientras se prepara la integración con servicios reales.
 
-The project is currently frontend-only. The backend has not been implemented yet, so the application uses local JSON files to simulate users, posts, feeds, comments, settings and other application data.
+## Estado del proyecto
 
-The goal of this repository is to become a public, open-source project where contributors can help improve the frontend, architecture, accessibility, internationalization, UI/UX, data handling and future backend integration.
+- Aplicación frontend en desarrollo activo.
+- Backend real, autenticación persistente, subida real de media y moderación productiva todavía no forman parte del repositorio.
+- Los datos de perfiles, news, comentarios, foros, listas, tendencias y notificaciones se simulan desde módulos locales del propio frontend.
+- La aplicación usa el App Router de Next.js en `app/` y encapsula la mayoría de interfaces en `src/interfaces/`.
 
----
+## Stack principal
 
-## Table of Contents
+- **Framework:** Next.js 16.
+- **UI:** React 19.
+- **Lenguaje:** JavaScript y JSX.
+- **Estilos:** CSS global, CSS Modules y CSS tradicional por interfaz/componente.
+- **Rutas:** Next App Router (`app/`).
+- **Datos simulados:** repositorios y mock data locales en `src/repositories/`, `src/features/` y `src/mockData/`.
+- **Internacionalización:** contexto y recursos propios en `src/i18n/`.
+- **Tests:** Jest con `jest-environment-jsdom` y Testing Library.
+- **Gestor de paquetes:** npm.
 
-- [About the Project](#about-the-project)
-- [Current Status](#current-status)
-- [Main Features](#main-features)
-- [Tech Stack](#tech-stack)
-- [Project Scope](#project-scope)
-- [Mock Data](#mock-data)
-- [Getting Started](#getting-started)
-- [Available Scripts](#available-scripts)
-- [Project Structure](#project-structure)
-- [Internationalization](#internationalization)
-- [Accessibility](#accessibility)
-- [Contributing](#contributing)
-- [Roadmap](#roadmap)
-- [Security](#security)
-- [License](#license)
+## Rutas principales
 
----
+| Ruta | Descripción |
+| --- | --- |
+| `/` | Redirige a Inicio. |
+| `/home` | Feed principal de news. |
+| `/explore` | Exploración y tendencias. |
+| `/following` | Perfiles seguidos y actividad relacionada. |
+| `/forums` | Overview de foros, búsquedas y detalle de foro. |
+| `/lists` | Listas guardadas y detalle de lista. |
+| `/notifications` | Notificaciones navegables. |
+| `/history` | Historial de actividad. |
+| `/settings` | Ajustes de usuario, interfaz y accesibilidad. |
+| `/login` | Vista de acceso simulada. |
+| `/news` y rutas con scope | Detalle de contenido y navegación contextual. |
 
-## About the Project
+## Requisitos
 
-PROJECT_NAME is a frontend application for a social news platform inspired by modern content-driven platforms such as social networks, video platforms and news feeds.
+- Node.js `>=20.9.0`.
+- npm `>=10.0.0`.
 
-The application is designed around the idea that news posts should include verifiable or media-based content. A post may include images, videos, links, source references or other supporting information depending on the final product requirements.
+Las versiones recomendadas también están declaradas en `package.json` mediante `engines`.
 
-At this stage, the application does not depend on a real backend. Instead, the frontend consumes local JSON files that simulate the future API responses.
-
-This allows the frontend to evolve independently while the backend architecture is being designed.
-
----
-
-## Current Status
-
-The project is currently in active frontend development.
-
-Implemented or partially implemented areas may include:
-
-- Frontend views and components
-- Simulated feed data
-- Simulated user data
-- Simulated comments
-- Application settings
-- Interface language selection
-- Accessibility-related UI options
-- Initial routing and page structure
-
-Not implemented yet:
-
-- Real backend API
-- Authentication system
-- Database persistence
-- Real media upload system
-- Real moderation system
-- Production-ready deployment pipeline
-
----
-
-## Main Features
-
-Current and planned features include:
-
-- Social news feed
-- Media-based posts
-- User profiles
-- Comments
-- Application settings
-- Interface language selection
-- Accessibility options
-- Mock data layer based on JSON files
-- Future backend API integration
-- Future content verification mechanisms
-- Future moderation and reporting tools
-
----
-
-## Tech Stack
-
-The project is built with:
-
-- React
-- JavaScript or TypeScript
-- CSS / SCSS / Tailwind / CSS Modules / other styling system
-- Local JSON files for mock data
-- Frontend routing
-- Package manager: npm / pnpm / yarn
-
-Update this section according to the real technologies used in the repository.
-
----
-
-## Project Scope
-
-This repository contains only the frontend application.
-
-The backend is not part of this repository yet.
-
-The current goal is to build a clean, maintainable and scalable frontend that can later be connected to a real backend API.
-
-The frontend should be developed with this separation in mind:
-
-- UI components should not depend directly on hardcoded data.
-- Data access should be centralized where possible.
-- Mock JSON data should simulate future API responses.
-- Future backend integration should require minimal changes to the UI layer.
-
----
-
-## Mock Data
-
-Since the backend is not implemented yet, the application uses local JSON files to simulate server data.
-
-Example mock data may include:
-
-```txt
-mock-data/
-├── users.json
-├── posts.json
-├── comments.json
-├── feeds.json
-├── settings.json
-└── notifications.json
-```
-
-The exact structure may be different depending on the current repository.
-
-Mock data should be treated as a temporary replacement for future API responses.
-
-For more information, read:
-
-```txt
-docs/MOCK_DATA.md
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-
-Make sure you have installed:
-
-- Node.js
-- npm, pnpm or yarn
-- Git
-
-Recommended versions:
-
-```txt
-Node.js: >= 18
-Package manager: npm / pnpm / yarn
-```
-
----
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone REPOSITORY_URL
-cd PROJECT_NAME
-```
-
-Install dependencies:
+## Instalación
 
 ```bash
 npm install
 ```
 
-Or, if the project uses pnpm:
-
-```bash
-pnpm install
-```
-
-Or, if the project uses yarn:
-
-```bash
-yarn install
-```
-
----
-
-### Running the Development Server
+## Desarrollo
 
 ```bash
 npm run dev
 ```
 
-Or:
-
-```bash
-pnpm dev
-```
-
-Or:
-
-```bash
-yarn dev
-```
-
-The application should be available at:
+Next.js levantará el servidor de desarrollo, normalmente en:
 
 ```txt
-http://localhost:5173
+http://localhost:3000
 ```
 
-The port may be different depending on the development server configuration.
-
----
-
-## Available Scripts
-
-Update this section according to the real scripts in `package.json`.
+## Scripts disponibles
 
 ```bash
 npm run dev
 ```
 
-Starts the development server.
+Inicia el servidor de desarrollo de Next.js.
 
 ```bash
 npm run build
 ```
 
-Creates a production build.
+Genera una build de producción con `next build`.
 
 ```bash
-npm run preview
+npm run start
 ```
 
-Previews the production build locally.
+Sirve la build de producción con `next start`.
 
 ```bash
 npm run lint
 ```
 
-Runs the linter.
+Ejecuta las comprobaciones estáticas disponibles del repositorio: ausencia de logs de debug en `app/` y `src/`, y validación de límites de CSS del perfil.
 
 ```bash
 npm run test
 ```
 
-Runs the test suite, if available.
+Ejecuta la suite de Jest en modo secuencial.
 
----
-
-## Project Structure
-
-The structure may vary, but the project should follow a clear frontend organization.
-
-Example:
-
-```txt
-src/
-├── assets/
-├── components/
-├── data/
-├── hooks/
-├── layouts/
-├── pages/
-├── routes/
-├── services/
-├── styles/
-├── translations/
-├── types/
-├── utils/
-├── App.jsx
-└── main.jsx
+```bash
+npm run test:watch
 ```
 
-Suggested responsibility of each folder:
+Ejecuta Jest en modo watch.
 
-```txt
-assets/          Static assets such as images, icons and media files.
-components/      Reusable UI components.
-data/            Local mock data or data adapters.
-hooks/           Custom React hooks.
-layouts/         Shared layout structures.
-pages/           Route-level views.
-routes/          Application routing configuration.
-services/        Data access logic and future API integration.
-styles/          Global styles and design tokens.
-translations/    Interface translation files.
-types/           Shared TypeScript types, if TypeScript is used.
-utils/           Generic helper functions.
+```bash
+npm run test:ci
 ```
 
----
+Ejecuta Jest en modo CI.
 
-## Internationalization
-
-The application should support multiple interface languages.
-
-Only static interface text should be translated.
-
-The following content should not be translated by the frontend internationalization system:
-
-- User-generated posts
-- Usernames
-- Feed content
-- Comments
-- External links
-- Database-driven content
-- Mock JSON content that represents future backend data
-
-The language selected in the settings page should affect the application interface.
-
-For more information, read:
-
-```txt
-docs/I18N.md
+```bash
+npm run check:profile-css-boundaries
 ```
 
----
+Comprueba que los estilos del shell de Profile y sus partes no vuelven a acoplarse de forma cruzada.
 
-## Accessibility
-
-Accessibility is an important part of this project.
-
-The application should aim to support:
-
-- Keyboard navigation
-- Visible focus states
-- Sufficient color contrast
-- Reduced motion options
-- Readable font sizes
-- Alternative text for meaningful images
-- Proper semantic HTML
-- ARIA attributes only when necessary
-- Accessible forms and controls
-
-For more information, read:
+## Estructura del repositorio
 
 ```txt
-docs/ACCESSIBILITY.md
+app/                         Rutas de Next.js, layout raíz y providers del App Router.
+docs/                        Documentación de arquitectura, accesibilidad, i18n y datos mock.
+public/                      Assets estáticos servidos por Next.js.
+scripts/                     Comprobaciones internas del repositorio.
+src/application/             Shell de navegación, rutas adaptadoras, estado de vista y providers.
+src/components/              Componentes reutilizables y modales compuestos.
+src/features/                Dominios funcionales y repositorios por feature.
+src/hooks/                   Hooks transversales del frontend.
+src/i18n/                    Contexto, recursos y helpers de traducción.
+src/interfaces/              Vistas principales de la aplicación.
+src/layout/                  Layouts compartidos de pantalla.
+src/mockData/                Datos simulados transversales.
+src/repositories/            Repositorios/selectores del backend simulado.
+src/styles/                  Estilos y tokens compartidos.
+src/utils/                   Utilidades transversales.
 ```
 
----
+## Datos simulados y futura integración
 
-## Contributing
+El proyecto es frontend-only por ahora. Cualquier dato visible debe salir del backend simulado local para mantener una única fuente de verdad:
 
-Contributions are welcome.
+- Perfiles: `src/repositories/profile/`.
+- Dominios como foros, explore o feeds: `src/features/`.
+- Datos mock transversales: `src/mockData/`.
+- Documentación relacionada: `docs/MOCK_DATA.md`.
 
-Before contributing, please read:
+Cuando exista una API real, la intención es sustituir repositorios y adaptadores de datos sin reescribir las interfaces visuales.
 
-```txt
-CONTRIBUTING.md
-CODE_OF_CONDUCT.md
-```
+## Internacionalización
 
-You can contribute by:
+La UI usa recursos propios de i18n en `src/i18n/`. El texto visible de componentes debe obtenerse mediante `t(...)` y no hardcodearse en las vistas. El contenido que representa datos de usuario o backend simulado no se traduce desde la capa de interfaz.
 
-- Fixing bugs
-- Improving documentation
-- Refactoring components
-- Improving accessibility
-- Improving responsive design
-- Adding tests
-- Improving translations
-- Creating new UI components
-- Improving the mock data layer
-- Preparing the frontend for backend integration
+Consulta `docs/I18N.md` para más detalles.
 
----
+## Accesibilidad
 
-## Roadmap
+El proyecto busca mantener navegación por teclado, foco visible, textos alternativos, semántica HTML adecuada y opciones de lectura/accesibilidad desde Ajustes.
 
-The public roadmap is available at:
+Consulta `docs/ACCESSIBILITY.md` para más detalles.
 
-```txt
-ROADMAP.md
-```
+## Calidad y convenciones
 
----
+- Mantener una única fuente de verdad para datos y contratos.
+- Evitar duplicar rutas, modelos o estructuras legacy.
+- No introducir logs de debug en código de aplicación.
+- Mantener la estructura modular documentada en `docs/ARCHITECTURE.md`.
+- Usar `npm run lint` y `npm run test` antes de abrir cambios.
 
-## Security
+## Documentación adicional
 
-If you find a security issue, please do not open a public issue.
+- `docs/ARCHITECTURE.md`
+- `docs/MOCK_DATA.md`
+- `docs/I18N.md`
+- `docs/ACCESSIBILITY.md`
+- `ROADMAP.md`
+- `SECURITY.md`
+- `SUPPORT.md`
 
-Read:
+## Licencia
 
-```txt
-SECURITY.md
-```
-
----
-
-## License
-
-This project is intended to be released as open-source.
-
-Recommended licenses:
-
-- MIT License
-- Apache License 2.0
-- GPLv3, if stronger copyleft protection is desired
-
-The final license should be added in a `LICENSE` file.
+Este proyecto se distribuye bajo licencia MIT. Consulta `LICENSE` para el texto completo.

@@ -84,20 +84,6 @@ const ITEM_TYPE = {
   news: "news",
   opinion: "opinion",
 };
-
-/**
- * Writes development-only feed-card diagnostics.
- *
- * @param {string} step Diagnostic step name.
- * @param {object} payload Debug payload.
- * @returns {void}
- */
-function logFeedCardDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  // eslint-disable-next-line no-console
-  console.log(`[viewport-debug][feed-card] ${step}`, payload);
-}
-
 /**
  * Public guard for rendering a generic feed card.
  *
@@ -324,11 +310,6 @@ function BaseFeedItemCard({
   };
 
   const handleClick = () => {
-    logFeedCardDebug("card-click", {
-      itemId: item?.id ?? null,
-      itemType,
-      isInteractive,
-    });
     executeDetailOpen();
   };
 
@@ -381,14 +362,6 @@ function BaseFeedItemCard({
 
     const selectedMediaItem = aggregatedViewerMediaItems[index] ?? normalizedMediaItems[index] ?? null;
     const canOpenMediaRoute = typeof openFeedDetail === "function";
-    logFeedCardDebug("media-click", {
-      itemId: item?.id ?? null,
-      itemType,
-      mediaId: selectedMediaItem?.id ?? null,
-      mediaType: selectedMediaItem?.type ?? null,
-      isInteractive,
-      canOpenMediaRoute,
-    });
     const mediaInteraction = resolveFeedInteraction({
       action: FEED_INTERACTION_ACTION.media,
       entity: item,

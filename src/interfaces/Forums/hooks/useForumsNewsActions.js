@@ -3,18 +3,6 @@ import { createForumFeedBehaviorContract } from "../adapters/ForumFeedAdapter";
 import { resolveForumRouteContext } from "../routing/forumRouteContext";
 
 /**
- * Writes forum feed debug logs outside production.
- *
- * @param {string} step - Debug step name.
- * @param {*} payload - Debug payload.
- * @returns {void}
- */
-function logForumsFeedDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log("[viewport-debug][forum-detail-feed] " + step, payload);
-}
-
-/**
  * Builds feed behavior handlers for Forum detail news and opinion lists.
  *
  * The hook bridges older local detail selection with the newer feed navigation
@@ -58,18 +46,12 @@ export default function useForumsNewsActions({
         openFeedDetail,
         resolveRouteContext: buildForumRouteContext,
         onFallbackDetail: (opinion) => openOpinionDetail(opinion.id),
-        afterOpen: (opinion, options, { routeContext }) => {
-          logForumsFeedDebug("select-opinion", {
-            opinionId: opinion.id,
-            routeContext,
-            forumId: activeForum?.id ?? null,
-            options,
-          });
+        afterOpen: (opinion) => {
           setSelectedNewsId(null);
           rememberForumsState({ selectedNewsId: null, selectedOpinionId: opinion.id });
         },
       }),
-    [activeForum?.id, buildForumRouteContext, openFeedDetail, openOpinionDetail, rememberForumsState, setSelectedNewsId]
+    [buildForumRouteContext, openFeedDetail, openOpinionDetail, rememberForumsState, setSelectedNewsId]
   );
 
   const handleSelectOpinion = useCallback(
@@ -95,20 +77,13 @@ export default function useForumsNewsActions({
         openFeedDetail,
         resolveRouteContext: buildForumRouteContext,
         onFallbackDetail: (news) => openNewsDetail(news.id),
-        afterOpen: (news, options, { routeContext }) => {
-          logForumsFeedDebug("news:select", {
-            newsId: news.id,
-            activeForumId: activeForum?.id ?? null,
-            routeContext,
-            options,
-          });
+        afterOpen: () => {
           setSelectedOpinionId(null);
           setSelectedNewsId(null);
           rememberForumsState({ selectedNewsId: null, selectedOpinionId: null });
         },
       }),
     [
-      activeForum?.id,
       buildForumRouteContext,
       openFeedDetail,
       openNewsDetail,
@@ -127,12 +102,9 @@ export default function useForumsNewsActions({
   );
 
   const handleCloseNewsDetail = useCallback(() => {
-    logForumsFeedDebug("news-group:close", {
-      activeForumId: activeForum?.id ?? null,
-    });
     setSelectedNewsId(null);
     rememberForumsState({ selectedNewsId: null });
-  }, [activeForum?.id, rememberForumsState, setSelectedNewsId]);
+  }, [rememberForumsState, setSelectedNewsId]);
 
   return {
     handleSelectOpinion,
