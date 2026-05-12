@@ -1,212 +1,157 @@
-## Be consistent
+# 🚀 App Noticias - La Plataforma Definitiva para Compartir y Discutir Noticias
 
-- You must always be consistent. If there is an element you are going to reuse, its style and functionality must be the same.
-- You cannot ignore how an existing element is implemented if you reuse it in another interface or component.
+[![Next.js](https://img.shields.io/badge/Next.js-16.2.2-black)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.2.4-blue)](https://reactjs.org/)
+[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.x-38B2AC)](https://tailwindcss.com/)
+[![Jest](https://img.shields.io/badge/Jest-30.2.0-C21325)](https://jestjs.io/)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933)](https://nodejs.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## The interfaces
+> **App Noticias** es una aplicación web revolucionaria construida con Next.js y React, diseñada para conectar a lectores apasionados con el mundo de las noticias. Ofrece una experiencia inmersiva donde puedes explorar, seguir, discutir y organizar noticias en foros dinámicos, listas personalizadas y feeds personalizados. Inspirada en las mejores prácticas de redes sociales y plataformas de contenido, combina velocidad, modularidad y una interfaz intuitiva para mantenerte informado y conectado.
 
-- Each interface has its own JSX, CSS module, and JS file for data or simulated API calls.
-- It must follow the three-column structure when requested.
-- It must always import `ThreeColumnLayout.module.css`.
-- Interfaces must respect the layout limits and not break them.
+## 🌟 Características Principales
 
-## Technologies
+| Característica | Descripción |
+|---------------|-------------|
+| 🔍 **Explorar** | Descubre noticias trending y fuentes destacadas en tiempo real. |
+| 👥 **Siguiendo** | Sigue perfiles y mantén un feed personalizado de tus intereses. |
+| 🏛️ **Foros** | Participa en discusiones profundas sobre temas específicos. |
+| 📜 **Listas** | Crea y gestiona listas curadas de noticias por temas o autores. |
+| 🔔 **Notificaciones** | Recibe alertas sobre interacciones, menciones y actualizaciones. |
+| 📊 **Historial** | Revisa tu actividad y vuelve a noticias anteriores fácilmente. |
+| 🔒 **Perfiles** | Gestiona tu identidad, biografía y conexiones sociales. |
+| ⚙️ **Configuración** | Personaliza tu experiencia con opciones avanzadas. |
+| 🌐 **Responsive** | Diseño adaptativo que funciona perfectamente en desktop y móvil. |
+| 🚀 **Rendimiento** | Optimizado con Next.js para cargas ultrarrápidas y SEO excelente. |
 
-- Use TailwindCSS for simple styles.
-- Use normal CSS for complex or detailed styles.
+## 🛠️ Tecnologías Utilizadas
 
-## Project structure
+- **Frontend**: Next.js 16, React 19, TailwindCSS
+- **Testing**: Jest, React Testing Library
+- **Internacionalización**: Sistema i18n personalizado
+- **Estado**: Context API y hooks personalizados
+- **Navegación**: Sistema de rutas dinámicas con Next.js
+- **Estilos**: CSS Modules y TailwindCSS para consistencia
+- **Mock Data**: Datos simulados para desarrollo y pruebas
 
-- `/app`: initializes the app, routes, and initial view.
-- `/shared`: elements shared by multiple interfaces.
-- `/components`: more complex reusable pieces.
-- Interfaces never import code from other interfaces.
+## 📦 Instalación y Configuración
 
-## When correcting code or implementing something new
+### Prerrequisitos
+- Node.js 18+ instalado
+- npm o yarn
 
-- Explain changes clearly and in detail.
-- Document the added or modified code explaining its role.
+### Pasos de Instalación
 
-## Visual and functional consistency
+1. **Clona el repositorio**:
+   ```bash
+   git clone https://github.com/marrin27/app_noticias.git
+   cd app_noticias
+   ```
 
-- If a visual element already appears in another interface, copy its style as is.
-- If it must be converted into a reusable component, it will be notified and must be moved to `/components`.
+2. **Instala dependencias**:
+   ```bash
+   npm install
+   ```
 
-## Guide for future restructurings (parts + CSS per file)
+3. **Configura variables de entorno** (opcional):
+   Crea un archivo `.env.local` en la raíz con configuraciones personalizadas.
 
-When restructuring a large interface or component (for example feeds, comments, or detailPanel), use this pattern to avoid regressions:
+4. **Ejecuta en modo desarrollo**:
+   ```bash
+   npm run dev
+   ```
+   La aplicación estará disponible en [http://localhost:3000](http://localhost:3000).
 
-1. **Each `parts/*.jsx` has its associated `parts/*.module.css`**
-   - If `parts/Foo.jsx` exists, `parts/Foo.module.css` must exist.
-   - `Foo.jsx` only consumes classes from `Foo.module.css` for styles specific to the part.
+5. **Construye para producción**:
+   ```bash
+   npm run build
+   npm start
+   ```
 
-2. **The central CSS only defines shared base and contract**
-   - The central CSS (e.g., `FeedItemCard.module.css`) contains common layout, tokens, slots, and shared classes.
-   - Do not put micro-adjustments of a specific part into the central CSS if it already lives in `parts/`.
+## 🎯 Uso
 
-3. **No legacy names or ambiguous aliases**
-   - Maintain a unique contract of classes (`card`, `menuWrapper`, `headerClasses.*`, etc.).
-   - Avoid reintroducing old names or duplicates for "compatibility" if the migration is new-only.
+### Navegación Principal
+- **Inicio**: Feed principal con noticias destacadas.
+- **Explorar**: Busca y descubre contenido nuevo.
+- **Siguiendo**: Tu feed personalizado.
+- **Foros**: Únete a discusiones temáticas.
+- **Listas**: Gestiona colecciones de noticias.
+- **Notificaciones**: Mantente al día con interacciones.
 
-4. **Responsabilidades claras por nivel**
-   - `*.config.js`: mapea datos y clases del contrato.
-   - `parts/*.jsx`: render de cada bloque.
-   - `parts/*.module.css`: estilo local del bloque.
-   - CSS central: estructura común entre tipos (news/opinion).
+### Funcionalidades Avanzadas
+- **Búsqueda Global**: Encuentra noticias, perfiles o foros instantáneamente.
+- **Modo Oscuro**: Interfaz adaptable a tus preferencias.
+- **Comentarios y Reacciones**: Interactúa con el contenido de manera rica.
+- **Listas Colaborativas**: Comparte y colabora en listas de noticias.
 
-5. **Checklist antes de cerrar una reestructuración**
-   - ¿Cada JSX en `parts/` tiene su CSS propio?
-   - ¿El CSS central no absorbió estilos locales de un part?
-   - ¿News y Opinion comparten base visual y solo cambian contenido específico?
-   - ¿Se mantiene navegación de perfil (avatar + nombre) y estados hover/focus?
-   - ¿No se introdujo prop drilling largo (preferir contexto en `shared/contexts`)?
+## 🏗️ Arquitectura del Proyecto
 
-## NewsDetailPanel y news
-
-- Siempre que haya un listado de news en la columna principal, al seleccionar uno debe abrirse `NewsDetailPanel` ocupando toda la columna.
-- Seleccionar un comentario debe abrir el `NewsDetailPanel` con el comentario enfocado.
-
-## Sistema de layout y scroll (NUEVO)
-
-- `contentRegion` es el **único contenedor con scroll real**.
-- Nunca añadas `height`, `overflow`, o `min-height` en `page`, `layout` o `contentRegion`.
-- Si una interfaz necesita scroll interno, debe crear un contenedor hijo dedicado (ej. `feedTimeline`).
-- Entre `contentRegion` y cualquier scroll interno deben existir nodos con:
-  - `min-height: 0`
-  - `overflow: visible`
-  - `flex: 1`
-  - `display: flex; flex-direction: column`
-
-## Tres columnas (NUEVO)
-
-- El ancho lo determina `ThreeColumnLayout.module.css`.
-- No añadas restricciones de ancho/alto en la columna principal.
-- Los feeds o tarjetas van dentro del main, nunca modificando el grid.
-- El aside es sticky y solo funciona si ningún padre impone overflow o height incorrectos.
-
-## Reglas estrictas para evitar regresiones
-
-- Prohibido modificar overflow/height de `contentRegion`.
-- Prohibido mover el ref de scroll al nodo equivocado.
-- Prohibido ajustar manualmente alturas de panels.
-- Obligatorio replicar el patrón de Inicio para vistas con scroll interno.
-
-## Cirugía de Sticky Headers (NUEVO)
-
-### Para que cualquier header sea fijo:
-```css
-position: sticky;
-top: var(--layout-offset, 0px);
-z-index: 10;
-background: #fff;
+```
+src/
+├── application/          # Lógica de aplicación y navegación
+├── components/           # Componentes reutilizables (UI)
+├── features/             # Lógica de negocio por dominio
+├── interfaces/           # Páginas principales (Home, Explore, etc.)
+├── hooks/                # Hooks personalizados
+├── i18n/                 # Internacionalización
+├── layout/               # Layouts globales (ThreeColumn)
+├── mockData/             # Datos simulados para desarrollo
+├── repositories/         # Capa de datos y APIs
+├── styles/               # Estilos globales y temas
+└── utils/                # Utilidades comunes
 ```
 
-### Para que funcione:
-- No debe haber `overflow: hidden` ni `overflow-y: auto` entre el header y `contentRegion`.
-- No debe haber `height: 100%` bloqueando el flujo.
-- Todos los contenedores intermedios deben tener:
-```css
-min-height: 0;
-overflow: visible;
-flex: 1;
-display: flex;
-flex-direction: column;
+### Principios Arquitectónicos
+- **Modularidad**: Cada interfaz es independiente con su propia lógica.
+- **Consistencia**: Estilos y comportamientos uniformes.
+- **Escalabilidad**: Estructura preparada para crecimiento.
+- **Testing**: Cobertura completa con Jest y RTL.
+
+## 🧪 Testing
+
+Ejecuta los tests con:
+```bash
+npm test
 ```
 
-### Patrón correcto:
-```
-contentRegion (scroll real)
- └─ main
-     └─ card/section
-         ├─ stickyHeader
-         └─ scrollableArea (opcional)
+Para modo watch:
+```bash
+npm run test:watch
 ```
 
-### Patrón incorrecto:
-```
-contentRegion
- └─ main
-     └─ card
-         └─ overflow-y: auto  ← rompe sticky
-             └─ stickyHeader
+Para CI:
+```bash
+npm run test:ci
 ```
 
-## Cirugía para interfaces nuevas
+## 🤝 Contribución
 
-1. Estructura base:
-```jsx
-<div className={page}>
-  <div className={layout}>
-    <NavigationSidebar />
-    <div className={`${contentRegion} ${threeColumnLayout}`}>
-      <div className={threeColumnMain}>...</div>
-      <aside className={threeColumnAside}>...</aside>
-    </div>
-  </div>
-</div>
-```
+¡Las contribuciones son bienvenidas! Para contribuir:
 
-2. Dentro del main:
-- `min-height: 0`
-- `overflow: visible`
-- Nunca height fijo
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
 
-3. Sticky header:
-```css
-.myStickyHeader {
-  position: sticky;
-  top: var(--layout-offset, 0px);
-  background: #fff;
-  z-index: 10;
-}
-```
+### Guías de Desarrollo
+- Sigue las reglas en `AGENTS.md` para consistencia.
+- Usa ESLint y Jest para calidad de código.
+- Documenta nuevas funcionalidades.
+- Mantén la cobertura de tests > 80%.
 
-4. Checklist:
-- ¿Hay overflow intermedio?
-- ¿El sticky es hijo del scroll real?
-- ¿Hay min-height:0 en los padres?
+## 📄 Licencia
 
-## Cirugía para componentes nuevos
+Este proyecto está bajo la Licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
 
-### Si necesita scroll propio (como NewsDetailPanel):
-```jsx
-<div className={panel}>
-  <header className={panelHeader}></header>
-  <div className={panelScroll}></div>
-</div>
-```
+## 🙏 Agradecimientos
 
-CSS:
-```css
-.panel {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
-}
+- Inspirado en plataformas líderes de noticias y redes sociales.
+- Comunidad de React y Next.js por herramientas excepcionales.
+- Contribuidores y testers por su valioso feedback.
 
-.panelHeader {
-  position: sticky;
-  top: 0;
-}
+---
 
-.panelScroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-}
-```
+**¡Únete a la revolución de las noticias conectadas!** 🌍📱
 
-### Si depende del scroll global (Explore, Historial, SearchResults):
-- No debe tener scroll propio.
-- Usa `top: var(--layout-offset)`.
-
-## Resumen final
-
-Si un sticky no funciona:
-- Hay un overflow incorrecto.
-- Hay un height incorrecto.
-- El sticky no está en el árbol del scroll real.
-
-Siguiendo estas reglas, cualquier interfaz o componente tendrá sticky headers funcionales sin romper el layout.
+Para preguntas o soporte, abre un issue en GitHub.

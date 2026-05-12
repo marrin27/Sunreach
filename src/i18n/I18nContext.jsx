@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import {
   DEFAULT_LOCALE,
   I18N_STORAGE_KEY,
@@ -31,9 +31,9 @@ function interpolate(message, params = {}) {
   return String(message).replace(/\{\{\s*(\w+)\s*\}\}/g, (_, key) => params[key] ?? "");
 }
 
-function readInitialLocale() {
+function readPersistedLocale() {
   if (typeof window === "undefined") {
-    return DEFAULT_LOCALE;
+    return null;
   }
 
   const persisted = window.localStorage.getItem(I18N_STORAGE_KEY);
@@ -41,11 +41,18 @@ function readInitialLocale() {
     return persisted;
   }
 
-  return DEFAULT_LOCALE;
+  return null;
 }
 
 export function I18nProvider({ children }) {
-  const [locale, setLocaleState] = useState(readInitialLocale);
+  const [locale, setLocaleState] = useState(DEFAULT_LOCALE);
+
+  useEffect(() => {
+    const persistedLocale = readPersistedLocale();
+    if (persistedLocale) {
+      setLocaleState(persistedLocale);
+    }
+  }, []);
 
   const setLocale = useCallback((nextLocale) => {
     if (!SUPPORTED_LOCALES.includes(nextLocale)) {

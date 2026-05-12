@@ -1,9 +1,21 @@
-import { translateStatic } from "../../../i18n/translateStatic";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 
 const VALID_EMAIL = "redaccion@247.com";
 const VALID_PASSWORD = "demo1234";
 const USER_HANDLE = "@tu_redaccion";
+
+export const LOGIN_ERROR_KEYS = {
+  emptyFields: "login.errors.emptyFields",
+  invalidCredentials: "login.errors.invalidCredentials",
+};
+
+class LoginAuthError extends Error {
+  constructor(messageKey) {
+    super(messageKey);
+    this.name = "LoginAuthError";
+    this.messageKey = messageKey;
+  }
+}
 
 /**
  * Authenticates the demo user against the local mock credentials.
@@ -18,14 +30,14 @@ const USER_HANDLE = "@tu_redaccion";
  * @returns {Promise<{token: string, user: Object}>}
  */
 export async function loginWithEmail({ email, password }) {
-  await new Promise((r) => setTimeout(r, 500));
+  await new Promise((resolve) => setTimeout(resolve, 500));
 
   if (!email || !password) {
-    throw new Error(translateStatic("login.errors.emptyFields", {}, "Completa email y contraseña"));
+    throw new LoginAuthError(LOGIN_ERROR_KEYS.emptyFields);
   }
 
   if (email !== VALID_EMAIL || password !== VALID_PASSWORD) {
-    throw new Error(translateStatic("login.errors.invalidCredentials", {}, "Credenciales incorrectas"));
+    throw new LoginAuthError(LOGIN_ERROR_KEYS.invalidCredentials);
   }
 
   const user = getProfileByHandle(USER_HANDLE);

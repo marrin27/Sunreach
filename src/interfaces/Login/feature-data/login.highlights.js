@@ -1,39 +1,27 @@
-import { translateStatic } from "../../../i18n/translateStatic";
-
 /**
- * Marketing highlights rendered on the login page.
+ * Marketing highlight descriptors rendered on the login page.
  *
- * Values are translated at module load time because this is static feature data
- * rather than component state.
+ * Text remains as i18n keys so the page resolves visible copy through `t(...)`.
  *
- * @type {Array<{icon: string, title: string, description: string}>}
+ * @type {Array<{id: string, iconClass: string, titleKey: string, descriptionKey: string}>}
  */
 export const LOGIN_HIGHLIGHTS = [
   {
-    icon: "fa-bolt",
-    title: translateStatic("login.highlights.immediacy.title", {}, "Actualidad inmediata"),
-    description: translateStatic(
-      "login.highlights.immediacy.description",
-      {},
-      "Recibe actualizaciones minuto a minuto sobre política, deportes y entretenimiento en un solo panel."
-    ),
+    id: "immediacy",
+    iconClass: "highlightIconPulse",
+    titleKey: "login.highlights.immediacy.title",
+    descriptionKey: "login.highlights.immediacy.description",
   },
   {
-    icon: "fa-chart-line",
-    title: translateStatic("login.highlights.reliableAnalysis.title", {}, "Análisis confiable"),
-    description: translateStatic(
-      "login.highlights.reliableAnalysis.description",
-      {},
-      "Historias respaldadas por periodistas especializados y verificadas antes de llegar a tu pantalla."
-    ),
+    id: "reliableAnalysis",
+    iconClass: "highlightIconBars",
+    titleKey: "login.highlights.reliableAnalysis.title",
+    descriptionKey: "login.highlights.reliableAnalysis.description",
   },
   {
-    icon: "fa-earth-americas",
-    title: translateStatic("login.highlights.globalCoverage.title", {}, "Cobertura global"),
-    description: translateStatic(
-      "login.highlights.globalCoverage.description",
-      {},
-      "Perspectivas locales e internacionales para entender cómo los acontecimientos impactan a tu región."
-    ),
+    id: "globalCoverage",
+    iconClass: "highlightIconGlobe",
+    titleKey: "login.highlights.globalCoverage.title",
+    descriptionKey: "login.highlights.globalCoverage.description",
   },
 ];

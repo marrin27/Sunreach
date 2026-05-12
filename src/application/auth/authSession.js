@@ -60,16 +60,22 @@ export function buildLoginPath(fromPath = null) {
 }
 
 /**
- * Persists a client auth token in localStorage and a same-site cookie.
+ * Persists a client auth token in browser storage and a same-site cookie.
  *
  * @param {string} token Token value to persist.
+ * @param {object} [options]
+ * @param {boolean} [options.remember=true] Whether to keep the token in localStorage.
  * @returns {void}
  */
-export function persistClientAuthToken(token) {
+export function persistClientAuthToken(token, { remember = true } = {}) {
   if (typeof window === "undefined") return;
   const normalizedToken = String(token ?? "").trim();
   if (!normalizedToken) return;
-  localStorage.setItem("token", normalizedToken);
+  if (remember) {
+    localStorage.setItem("token", normalizedToken);
+  } else {
+    localStorage.removeItem("token");
+  }
   document.cookie = `${AUTH_TOKEN_COOKIE_KEY}=${encodeURIComponent(normalizedToken)}; Path=/; SameSite=Lax`;
 }
 
