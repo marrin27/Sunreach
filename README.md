@@ -1,212 +1,410 @@
-## Be consistent
+# PROJECT_NAME
 
-- You must always be consistent. If there is an element you are going to reuse, its style and functionality must be the same.
-- You cannot ignore how an existing element is implemented if you reuse it in another interface or component.
+PROJECT_NAME is the frontend of a larger social news platform focused on publishing, discovering and discussing media-based news content.
 
-## The interfaces
+The project is currently frontend-only. The backend has not been implemented yet, so the application uses local JSON files to simulate users, posts, feeds, comments, settings and other application data.
 
-- Each interface has its own JSX, CSS module, and JS file for data or simulated API calls.
-- It must follow the three-column structure when requested.
-- It must always import `ThreeColumnLayout.module.css`.
-- Interfaces must respect the layout limits and not break them.
+The goal of this repository is to become a public, open-source project where contributors can help improve the frontend, architecture, accessibility, internationalization, UI/UX, data handling and future backend integration.
 
-## Technologies
+---
 
-- Use TailwindCSS for simple styles.
-- Use normal CSS for complex or detailed styles.
+## Table of Contents
 
-## Project structure
+- [About the Project](#about-the-project)
+- [Current Status](#current-status)
+- [Main Features](#main-features)
+- [Tech Stack](#tech-stack)
+- [Project Scope](#project-scope)
+- [Mock Data](#mock-data)
+- [Getting Started](#getting-started)
+- [Available Scripts](#available-scripts)
+- [Project Structure](#project-structure)
+- [Internationalization](#internationalization)
+- [Accessibility](#accessibility)
+- [Contributing](#contributing)
+- [Roadmap](#roadmap)
+- [Security](#security)
+- [License](#license)
 
-- `/app`: initializes the app, routes, and initial view.
-- `/shared`: elements shared by multiple interfaces.
-- `/components`: more complex reusable pieces.
-- Interfaces never import code from other interfaces.
+---
 
-## When correcting code or implementing something new
+## About the Project
 
-- Explain changes clearly and in detail.
-- Document the added or modified code explaining its role.
+PROJECT_NAME is a frontend application for a social news platform inspired by modern content-driven platforms such as social networks, video platforms and news feeds.
 
-## Visual and functional consistency
+The application is designed around the idea that news posts should include verifiable or media-based content. A post may include images, videos, links, source references or other supporting information depending on the final product requirements.
 
-- If a visual element already appears in another interface, copy its style as is.
-- If it must be converted into a reusable component, it will be notified and must be moved to `/components`.
+At this stage, the application does not depend on a real backend. Instead, the frontend consumes local JSON files that simulate the future API responses.
 
-## Guide for future restructurings (parts + CSS per file)
+This allows the frontend to evolve independently while the backend architecture is being designed.
 
-When restructuring a large interface or component (for example feeds, comments, or detailPanel), use this pattern to avoid regressions:
+---
 
-1. **Each `parts/*.jsx` has its associated `parts/*.module.css`**
-   - If `parts/Foo.jsx` exists, `parts/Foo.module.css` must exist.
-   - `Foo.jsx` only consumes classes from `Foo.module.css` for styles specific to the part.
+## Current Status
 
-2. **The central CSS only defines shared base and contract**
-   - The central CSS (e.g., `FeedItemCard.module.css`) contains common layout, tokens, slots, and shared classes.
-   - Do not put micro-adjustments of a specific part into the central CSS if it already lives in `parts/`.
+The project is currently in active frontend development.
 
-3. **No legacy names or ambiguous aliases**
-   - Maintain a unique contract of classes (`card`, `menuWrapper`, `headerClasses.*`, etc.).
-   - Avoid reintroducing old names or duplicates for "compatibility" if the migration is new-only.
+Implemented or partially implemented areas may include:
 
-4. **Responsabilidades claras por nivel**
-   - `*.config.js`: mapea datos y clases del contrato.
-   - `parts/*.jsx`: render de cada bloque.
-   - `parts/*.module.css`: estilo local del bloque.
-   - CSS central: estructura común entre tipos (news/opinion).
+- Frontend views and components
+- Simulated feed data
+- Simulated user data
+- Simulated comments
+- Application settings
+- Interface language selection
+- Accessibility-related UI options
+- Initial routing and page structure
 
-5. **Checklist antes de cerrar una reestructuración**
-   - ¿Cada JSX en `parts/` tiene su CSS propio?
-   - ¿El CSS central no absorbió estilos locales de un part?
-   - ¿News y Opinion comparten base visual y solo cambian contenido específico?
-   - ¿Se mantiene navegación de perfil (avatar + nombre) y estados hover/focus?
-   - ¿No se introdujo prop drilling largo (preferir contexto en `shared/contexts`)?
+Not implemented yet:
 
-## NewsDetailPanel y news
+- Real backend API
+- Authentication system
+- Database persistence
+- Real media upload system
+- Real moderation system
+- Production-ready deployment pipeline
 
-- Siempre que haya un listado de news en la columna principal, al seleccionar uno debe abrirse `NewsDetailPanel` ocupando toda la columna.
-- Seleccionar un comentario debe abrir el `NewsDetailPanel` con el comentario enfocado.
+---
 
-## Sistema de layout y scroll (NUEVO)
+## Main Features
 
-- `contentRegion` es el **único contenedor con scroll real**.
-- Nunca añadas `height`, `overflow`, o `min-height` en `page`, `layout` o `contentRegion`.
-- Si una interfaz necesita scroll interno, debe crear un contenedor hijo dedicado (ej. `feedTimeline`).
-- Entre `contentRegion` y cualquier scroll interno deben existir nodos con:
-  - `min-height: 0`
-  - `overflow: visible`
-  - `flex: 1`
-  - `display: flex; flex-direction: column`
+Current and planned features include:
 
-## Tres columnas (NUEVO)
+- Social news feed
+- Media-based posts
+- User profiles
+- Comments
+- Application settings
+- Interface language selection
+- Accessibility options
+- Mock data layer based on JSON files
+- Future backend API integration
+- Future content verification mechanisms
+- Future moderation and reporting tools
 
-- El ancho lo determina `ThreeColumnLayout.module.css`.
-- No añadas restricciones de ancho/alto en la columna principal.
-- Los feeds o tarjetas van dentro del main, nunca modificando el grid.
-- El aside es sticky y solo funciona si ningún padre impone overflow o height incorrectos.
+---
 
-## Reglas estrictas para evitar regresiones
+## Tech Stack
 
-- Prohibido modificar overflow/height de `contentRegion`.
-- Prohibido mover el ref de scroll al nodo equivocado.
-- Prohibido ajustar manualmente alturas de panels.
-- Obligatorio replicar el patrón de Inicio para vistas con scroll interno.
+The project is built with:
 
-## Cirugía de Sticky Headers (NUEVO)
+- React
+- JavaScript or TypeScript
+- CSS / SCSS / Tailwind / CSS Modules / other styling system
+- Local JSON files for mock data
+- Frontend routing
+- Package manager: npm / pnpm / yarn
 
-### Para que cualquier header sea fijo:
-```css
-position: sticky;
-top: var(--layout-offset, 0px);
-z-index: 10;
-background: #fff;
+Update this section according to the real technologies used in the repository.
+
+---
+
+## Project Scope
+
+This repository contains only the frontend application.
+
+The backend is not part of this repository yet.
+
+The current goal is to build a clean, maintainable and scalable frontend that can later be connected to a real backend API.
+
+The frontend should be developed with this separation in mind:
+
+- UI components should not depend directly on hardcoded data.
+- Data access should be centralized where possible.
+- Mock JSON data should simulate future API responses.
+- Future backend integration should require minimal changes to the UI layer.
+
+---
+
+## Mock Data
+
+Since the backend is not implemented yet, the application uses local JSON files to simulate server data.
+
+Example mock data may include:
+
+```txt
+mock-data/
+├── users.json
+├── posts.json
+├── comments.json
+├── feeds.json
+├── settings.json
+└── notifications.json
 ```
 
-### Para que funcione:
-- No debe haber `overflow: hidden` ni `overflow-y: auto` entre el header y `contentRegion`.
-- No debe haber `height: 100%` bloqueando el flujo.
-- Todos los contenedores intermedios deben tener:
-```css
-min-height: 0;
-overflow: visible;
-flex: 1;
-display: flex;
-flex-direction: column;
+The exact structure may be different depending on the current repository.
+
+Mock data should be treated as a temporary replacement for future API responses.
+
+For more information, read:
+
+```txt
+docs/MOCK_DATA.md
 ```
 
-### Patrón correcto:
-```
-contentRegion (scroll real)
- └─ main
-     └─ card/section
-         ├─ stickyHeader
-         └─ scrollableArea (opcional)
-```
+---
 
-### Patrón incorrecto:
-```
-contentRegion
- └─ main
-     └─ card
-         └─ overflow-y: auto  ← rompe sticky
-             └─ stickyHeader
-```
+## Getting Started
 
-## Cirugía para interfaces nuevas
+### Prerequisites
 
-1. Estructura base:
-```jsx
-<div className={page}>
-  <div className={layout}>
-    <NavigationSidebar />
-    <div className={`${contentRegion} ${threeColumnLayout}`}>
-      <div className={threeColumnMain}>...</div>
-      <aside className={threeColumnAside}>...</aside>
-    </div>
-  </div>
-</div>
+Make sure you have installed:
+
+- Node.js
+- npm, pnpm or yarn
+- Git
+
+Recommended versions:
+
+```txt
+Node.js: >= 18
+Package manager: npm / pnpm / yarn
 ```
 
-2. Dentro del main:
-- `min-height: 0`
-- `overflow: visible`
-- Nunca height fijo
+---
 
-3. Sticky header:
-```css
-.myStickyHeader {
-  position: sticky;
-  top: var(--layout-offset, 0px);
-  background: #fff;
-  z-index: 10;
-}
+### Installation
+
+Clone the repository:
+
+```bash
+git clone REPOSITORY_URL
+cd PROJECT_NAME
 ```
 
-4. Checklist:
-- ¿Hay overflow intermedio?
-- ¿El sticky es hijo del scroll real?
-- ¿Hay min-height:0 en los padres?
+Install dependencies:
 
-## Cirugía para componentes nuevos
-
-### Si necesita scroll propio (como NewsDetailPanel):
-```jsx
-<div className={panel}>
-  <header className={panelHeader}></header>
-  <div className={panelScroll}></div>
-</div>
+```bash
+npm install
 ```
 
-CSS:
-```css
-.panel {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
-}
+Or, if the project uses pnpm:
 
-.panelHeader {
-  position: sticky;
-  top: 0;
-}
-
-.panelScroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-}
+```bash
+pnpm install
 ```
 
-### Si depende del scroll global (Explore, Historial, SearchResults):
-- No debe tener scroll propio.
-- Usa `top: var(--layout-offset)`.
+Or, if the project uses yarn:
 
-## Resumen final
+```bash
+yarn install
+```
 
-Si un sticky no funciona:
-- Hay un overflow incorrecto.
-- Hay un height incorrecto.
-- El sticky no está en el árbol del scroll real.
+---
 
-Siguiendo estas reglas, cualquier interfaz o componente tendrá sticky headers funcionales sin romper el layout.
+### Running the Development Server
+
+```bash
+npm run dev
+```
+
+Or:
+
+```bash
+pnpm dev
+```
+
+Or:
+
+```bash
+yarn dev
+```
+
+The application should be available at:
+
+```txt
+http://localhost:5173
+```
+
+The port may be different depending on the development server configuration.
+
+---
+
+## Available Scripts
+
+Update this section according to the real scripts in `package.json`.
+
+```bash
+npm run dev
+```
+
+Starts the development server.
+
+```bash
+npm run build
+```
+
+Creates a production build.
+
+```bash
+npm run preview
+```
+
+Previews the production build locally.
+
+```bash
+npm run lint
+```
+
+Runs the linter.
+
+```bash
+npm run test
+```
+
+Runs the test suite, if available.
+
+---
+
+## Project Structure
+
+The structure may vary, but the project should follow a clear frontend organization.
+
+Example:
+
+```txt
+src/
+├── assets/
+├── components/
+├── data/
+├── hooks/
+├── layouts/
+├── pages/
+├── routes/
+├── services/
+├── styles/
+├── translations/
+├── types/
+├── utils/
+├── App.jsx
+└── main.jsx
+```
+
+Suggested responsibility of each folder:
+
+```txt
+assets/          Static assets such as images, icons and media files.
+components/      Reusable UI components.
+data/            Local mock data or data adapters.
+hooks/           Custom React hooks.
+layouts/         Shared layout structures.
+pages/           Route-level views.
+routes/          Application routing configuration.
+services/        Data access logic and future API integration.
+styles/          Global styles and design tokens.
+translations/    Interface translation files.
+types/           Shared TypeScript types, if TypeScript is used.
+utils/           Generic helper functions.
+```
+
+---
+
+## Internationalization
+
+The application should support multiple interface languages.
+
+Only static interface text should be translated.
+
+The following content should not be translated by the frontend internationalization system:
+
+- User-generated posts
+- Usernames
+- Feed content
+- Comments
+- External links
+- Database-driven content
+- Mock JSON content that represents future backend data
+
+The language selected in the settings page should affect the application interface.
+
+For more information, read:
+
+```txt
+docs/I18N.md
+```
+
+---
+
+## Accessibility
+
+Accessibility is an important part of this project.
+
+The application should aim to support:
+
+- Keyboard navigation
+- Visible focus states
+- Sufficient color contrast
+- Reduced motion options
+- Readable font sizes
+- Alternative text for meaningful images
+- Proper semantic HTML
+- ARIA attributes only when necessary
+- Accessible forms and controls
+
+For more information, read:
+
+```txt
+docs/ACCESSIBILITY.md
+```
+
+---
+
+## Contributing
+
+Contributions are welcome.
+
+Before contributing, please read:
+
+```txt
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+```
+
+You can contribute by:
+
+- Fixing bugs
+- Improving documentation
+- Refactoring components
+- Improving accessibility
+- Improving responsive design
+- Adding tests
+- Improving translations
+- Creating new UI components
+- Improving the mock data layer
+- Preparing the frontend for backend integration
+
+---
+
+## Roadmap
+
+The public roadmap is available at:
+
+```txt
+ROADMAP.md
+```
+
+---
+
+## Security
+
+If you find a security issue, please do not open a public issue.
+
+Read:
+
+```txt
+SECURITY.md
+```
+
+---
+
+## License
+
+This project is intended to be released as open-source.
+
+Recommended licenses:
+
+- MIT License
+- Apache License 2.0
+- GPLv3, if stronger copyleft protection is desired
+
+The final license should be added in a `LICENSE` file.
