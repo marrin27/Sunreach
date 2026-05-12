@@ -10,18 +10,6 @@ import { normalizeForumDetailTab, normalizeForumsTab } from "@/application/navig
 import { FORUMS_PATH } from "@/application/navigation/paths";
 
 /**
- * Writes route-hydration diagnostics during development.
- *
- * @param {string} step - Lifecycle step being logged.
- * @param {Object} payload - Debug payload with route and scope values.
- * @returns {void}
- */
-function logForumsRouteDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log("[viewport-debug][forums-route] " + step, payload);
-}
-
-/**
  * Builds the navigation contract passed into the Forums interface.
  *
  * Forum detail screens need both the current path for nested return links and a
@@ -67,8 +55,6 @@ export function ForumsPageRouteView({ pathname, search = "", tab, forumId, forum
     ? `forums:detail:${resolvedForumId}:${resolvedForumTab ?? "opiniones"}`
     : `forums:overview:${resolvedTab ?? "inicio"}:${resolvedTopic ?? "para-ti"}`;
   const routeContract = resolveForumsRouteContract(pathname, search);
-
-  logForumsRouteDebug("render", { tab, forumId, forumTab, resolvedTab, resolvedForumId, resolvedForumTab, resolvedTopic, routeKey });
 
   return (
     <DynamicScopedPageRoute

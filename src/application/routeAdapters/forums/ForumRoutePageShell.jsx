@@ -7,18 +7,10 @@ import { ForumsPageRouteStandalone } from "@/application/pages/ForumsPageRoute";
 import NextRouteHost from "@/application/routeShell/NextRouteHost";
 import { FORUMS_PATH } from "@/application/navigation/paths";
 
-function logForumRoutePageDebug(tag, step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  // eslint-disable-next-line no-console
-  console.log(`[viewport-debug][${tag}] ${step}`, payload);
-}
-
 export default function ForumRoutePageShell({
   params,
-  debugTag,
   getPathname,
   getStandaloneProps,
-  getRedirectPayload,
 }) {
   const router = useRouter();
   const routeParams = use(params);
@@ -26,23 +18,10 @@ export default function ForumRoutePageShell({
   const resolvedForum = forumId ? getForoByRouteOrId(forumId) : null;
   const normalizedForumRouteId = resolvedForum?.routeId ?? null;
   const isInvalidForumRoute = Boolean(forumId) && !resolvedForum;
-
-  logForumRoutePageDebug(debugTag, "resolve", {
-    forumId: forumId ?? null,
-    resolvedForumId: resolvedForum?.id ?? null,
-    resolvedForumRouteId: normalizedForumRouteId,
-    isInvalidForumRoute,
-    ...getRedirectPayload?.({ routeParams, forumId }),
-  });
-
   useEffect(() => {
     if (!isInvalidForumRoute) return;
-    logForumRoutePageDebug(debugTag, "redirect-invalid-forum", {
-      ...getRedirectPayload?.({ routeParams, forumId }),
-      targetPath: FORUMS_PATH,
-    });
     router.replace(FORUMS_PATH);
-  }, [debugTag, forumId, getRedirectPayload, isInvalidForumRoute, routeParams, router]);
+  }, [isInvalidForumRoute, router]);
 
   if (isInvalidForumRoute) return null;
 

@@ -35,11 +35,6 @@ import {
 } from "@/application/navigation/viewPaths";
 import { appendReturnToQuery } from "@/application/navigation/query";
 
-function logForumsDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log("[viewport-debug][forums] " + step, payload);
-}
-
 /**
  * Orchestrates the Forums interface state, navigation, repository data, and editor flows.
  *
@@ -146,7 +141,6 @@ export default function useForumsController({
     setActiveForumId,
     resolvedInitialActiveTopicFilter,
     setActiveTopicFilter,
-    onHydrationDebug: logForumsDebug,
   });
 
 
@@ -204,12 +198,7 @@ export default function useForumsController({
   });
 
   useEffect(() => {
-    if (activeForumId && !activeForum) {
-      logForumsDebug("active-forum-missing-reset", {
-        activeForumId,
-        routeIdentity,
-      });
-      setActiveForumId(null);
+    if (activeForumId && !activeForum) {      setActiveForumId(null);
     }
   }, [activeForum, activeForumId, routeIdentity]);
 
@@ -299,26 +288,14 @@ export default function useForumsController({
     const targetForum = forumId ? getForoByRouteOrId(forumId) ?? activeForum ?? null : null;
     const targetPath = targetForum
       ? appendReturnToQuery(buildForumPath(targetForum.routeId ?? targetForum.id), currentPathForReturn)
-      : detailReturnPath;
-    logForumsDebug("handleForumRouteChange:navigate", {
-      forumId,
-      targetPath,
-      routeForumId: targetForum?.routeId ?? null,
-      resolvedForumId: targetForum?.id ?? null,
-    });
-    onNavigatePath?.(targetPath);
+      : detailReturnPath;    onNavigatePath?.(targetPath);
   }, [activeForum, currentPathForReturn, detailReturnPath, onNavigatePath]);
 
   const handleTabRouteChange = useCallback(
     (tabId, topicId = null) => {
       const targetPath = buildForumsTabPath(tabId, {
         topicId: tabId === "suggested" ? topicId ?? activeTopicFilter : null,
-      });
-      logForumsDebug("handleTabRouteChange:navigate", {
-        tabId,
-        targetPath,
-      });
-      if (targetPath) {
+      });      if (targetPath) {
         onNavigatePath?.(targetPath);
       }
     },
@@ -345,12 +322,6 @@ export default function useForumsController({
         source: "forums",
       },
     });
-
-    logForumsDebug("search:submit", {
-      query,
-      targetPath,
-    });
-
     onNavigatePath?.(targetPath);
   }, [onNavigatePath]);
 

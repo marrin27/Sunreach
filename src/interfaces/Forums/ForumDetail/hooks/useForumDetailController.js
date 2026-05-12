@@ -5,11 +5,6 @@ import { FORUM_ROLE } from "../../../../features/forums/repositories";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
 
-function logForumDetailDebug(step, payload) {
-  if (process.env.NODE_ENV === "production") return;
-  console.log("[viewport-debug][forum-detail-feed] " + step, payload);
-}
-
 /**
  * Coordinates the forum detail screen state that depends on the selected forum,
  * route-driven detail selections, and the current member role.
@@ -351,34 +346,6 @@ export function useForumDetailController({
   useEffect(() => {
     setSelectedNewsNewsId(null);
   }, [selectedNewsId]);
-
-  useEffect(() => {
-    logForumDetailDebug("state", {
-      forumId: forum?.id ?? null,
-      activeTab,
-      selectedOpinionId,
-      selectedNewsId,
-      selectedOpinionItemId,
-      selectedCommunicationItemId,
-      selectedNewsNewsId,
-      hasSelectedOpinion: Boolean(selectedOpinion),
-      hasSelectedNews: Boolean(selectedNews),
-      hasSelectedNewsNews: Boolean(selectedNewsNews),
-    });
-  }, [
-    activeTab,
-    forum?.id,
-    selectedCommunicationItemId,
-    selectedNews,
-    selectedNewsId,
-    selectedNewsNews,
-    newsNews,
-    selectedNewsNewsId,
-    selectedOpinion,
-    selectedOpinionId,
-    selectedOpinionItemId,
-  ]);
-
   return {
     activeTab,
     handleTabChange,
