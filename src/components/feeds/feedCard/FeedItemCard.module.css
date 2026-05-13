@@ -169,10 +169,11 @@
 }
 
 .card {
+  composes: surface from "../shared/FeedItemSurface.module.css";
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--feed-item-header-body-gap);
   padding: 26px 18px 10px;
   border-bottom: 1px solid var(--border-color);
   background-color: var(--color-surface-base);
@@ -203,14 +204,15 @@
 }
 
 .headerContainer {
+  composes: header from "../shared/FeedItemSurface.module.css";
   composes: compactHeader from "../../../styles/NewsOpinionHeaderBody.module.css";
   display: flex;
   align-items: flex-start;
-  gap: 12px;
   min-width: 0;
 }
 
 .headerMetaWrapper {
+  composes: meta from "../shared/FeedItemSurface.module.css";
   composes: compactContent from "../../../styles/NewsOpinionHeaderBody.module.css";
   min-width: 0;
   flex: 1;
@@ -239,6 +241,7 @@
 }
 
 .bodyText {
+  composes: text from "../shared/FeedItemSurface.module.css";
   composes: bodyText from "../../../styles/NewsOpinionHeaderBody.module.css";
 }
 

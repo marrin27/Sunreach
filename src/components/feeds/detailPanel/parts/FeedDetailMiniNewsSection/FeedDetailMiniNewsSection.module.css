@@ -1,12 +1,14 @@
 .miniNewsBlock { 
+    composes: surface from "../../../shared/FeedItemSurface.module.css";
+    --feed-item-text-margin: var(--feed-item-header-body-gap) 0 0;
     padding: 12px 16px 10px; 
     border-bottom:1px solid var(--color-border-soft); 
 }
 
 .miniNewsHeaderRow { 
+    composes: header from "../../../shared/FeedItemSurface.module.css";
     display:flex; 
     align-items:center; 
-    gap:12px; 
 }
 
 .miniNewsAvatarButton { 
@@ -37,10 +39,10 @@
 }
 
 .miniNewsIdentity { 
+    composes: meta from "../../../shared/FeedItemSurface.module.css";
     min-width:0; 
     display:flex; 
     flex-direction:column; 
-    gap:2px; 
 }
 
 .miniNewsMenuWrapper {
@@ -117,7 +119,7 @@
 }
 
 .miniNewsText { 
-    margin:10px 0 0; 
+    composes: text from "../../../shared/FeedItemSurface.module.css";
 }
 
 .miniNewsPageCount{

@@ -1,0 +1,18 @@
+.surface {
+  --feed-item-header-body-gap: 10px;
+  --feed-item-header-avatar-gap: 12px;
+  --feed-item-meta-gap: 2px;
+  --feed-item-text-margin: 0;
+}
+
+.header {
+  gap: var(--feed-item-header-avatar-gap);
+}
+
+.meta {
+  gap: var(--feed-item-meta-gap);
+}
+
+.text {
+  margin: var(--feed-item-text-margin);
+}
