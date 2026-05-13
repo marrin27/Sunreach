@@ -13,7 +13,7 @@ import {
   SETTINGS_FEATURED_SOURCES,
   SETTINGS_MENU,
   SETTINGS_TRENDS,
-} from "../feature-data/settings.data";
+} from "../feature-data";
 
 /**
  * Builds the initial flat settings value map from section and drilldown data.
