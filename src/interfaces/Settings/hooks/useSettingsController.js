@@ -64,13 +64,15 @@ function resolveOptionLabel(t, option) {
 function hydrateItemLabel(t, item) {
   if (!item) return item;
   const label = t(item.labelKey, {}, item.id);
+  const value = item.valueKey ? t(item.valueKey, {}, item.valueKey) : item.value;
   if (!Array.isArray(item.options)) {
-    return { ...item, label };
+    return { ...item, label, value };
   }
 
   return {
     ...item,
     label,
+    value,
     options: item.options.map((option) => ({
       ...option,
       label: resolveOptionLabel(t, option),
@@ -171,7 +173,10 @@ export default function useSettingsController({ onNavigatePath } = {}) {
         const hydratedControl = hydrateItemLabel(t, control);
         return {
           ...hydratedControl,
-          value: settingsState[control.id],
+          value: Object.prototype.hasOwnProperty.call(control, "value") ||
+            Object.prototype.hasOwnProperty.call(control, "valueKey")
+            ? hydratedControl.value
+            : settingsState[control.id],
         };
       }),
     };
