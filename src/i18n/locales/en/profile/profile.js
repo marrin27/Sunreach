@@ -20,6 +20,8 @@ const profile = {
     followerSingular: "Follower",
     followerPlural: "Followers",
     forums: "Forums",
+    forumsMembershipSingular: "in {{count}} forum",
+    forumsMembershipPlural: "in {{count}} forums",
   },
   notifyNewPosts: "Notify new posts",
   sections: "Profile sections",

@@ -86,8 +86,14 @@ export function buildProfileHeaderData(profile, t) {
       },
       {
         id: "forums",
-        value: formatNumber(stats.forumMemberships ?? 0),
-        label: t("profile.stats.forums", {}, "Foros"),
+        value: null,
+        label: t(
+          stats.forumMemberships === 1
+            ? "profile.stats.forumsMembershipSingular"
+            : "profile.stats.forumsMembershipPlural",
+          { count: formatNumber(stats.forumMemberships ?? 0) },
+          "en {{count}} foros"
+        ),
       },
     ],
   };

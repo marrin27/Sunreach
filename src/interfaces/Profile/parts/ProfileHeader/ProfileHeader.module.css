@@ -145,7 +145,19 @@
 .summaryInfo {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+}
+
+.profileLocationRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profilePronouns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .displayRow {
@@ -155,8 +167,10 @@
 }
 
 .profileName {
+  margin: 0;
   font-size: clamp(1.4rem, 2vw, 2rem);
   font-weight: 800;
+  line-height: 1.15;
   color: var(--color-text-primary);
 }
 
@@ -171,8 +185,9 @@
 }
 
 .profileBio {
+  margin: 0;
   font-size: 1rem;
-  line-height: 1.68;
+  line-height: 1.42;
   color: var(--color-text-primary);
 }
 
@@ -194,12 +209,12 @@
   font-size: 0.92rem;
 }
 
-.metaItem i {
-  color: var(--color-static-white);
-}
-
 .metaIcon {
   color: rgba(15, 23, 42, 0.55);
+}
+
+:global([data-theme="dark"]) .metaIcon {
+  color: var(--color-static-white);
 }
 
 .metaLink {
@@ -216,14 +231,14 @@
 
 .statRow {
   display: flex;
-  align-items: center;
-  gap: 24px;
+  align-items: baseline;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
 .statButton {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-2);
   border: none;
   background: none;

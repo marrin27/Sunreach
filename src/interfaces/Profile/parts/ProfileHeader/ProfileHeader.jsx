@@ -209,16 +209,12 @@ export default function ProfileHeader({
             </ul>
           </div>
           <div className={styles.statRow}>
-            {statsItems.slice(0, 3).map((item) => (
+            {statsItems.map((item) => (
               <button key={item.id} type="button" className={styles.statButton}>
-                <strong>{item.value}</strong>
+                {item.value ? <strong>{item.value}</strong> : null}
                 <span>{item.label}</span>
               </button>
             ))}
-            <button key={statsItems[3].id} type="button" className={styles.statButton}>
-              <strong>{statsItems[3].value}</strong>
-              <span>{statsItems[3].label}</span>
-            </button>
           </div>
 
           <div className={styles.reputationBlock}>
