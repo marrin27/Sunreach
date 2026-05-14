@@ -1,0 +1,124 @@
+{
+  "generatedAt": "2026-05-14T15:04:53.596Z",
+  "source": "src/mockData",
+  "currentProfileHandle": "@tu_redaccion",
+  "newsReferenceDate": "2024-10-18T10:15:00.000Z",
+  "notificationNewsSeedDate": "2024-10-18T10:15:00.000Z",
+  "collections": [
+    {
+      "file": "collections/profiles.json",
+      "collection": "profiles",
+      "documents": 12
+    },
+    {
+      "file": "collections/news.json",
+      "collection": "news",
+      "documents": 7
+    },
+    {
+      "file": "collections/opinions.json",
+      "collection": "opinions",
+      "documents": 81
+    },
+    {
+      "file": "collections/opinionPositions.json",
+      "collection": "opinionPositions",
+      "documents": 3
+    },
+    {
+      "file": "collections/opinionConclusions.json",
+      "collection": "opinionConclusions",
+      "documents": 2
+    },
+    {
+      "file": "collections/opinionCommentBlueprints.json",
+      "collection": "opinionCommentBlueprints",
+      "documents": 3
+    },
+    {
+      "file": "collections/pollCommentBlueprints.json",
+      "collection": "pollCommentBlueprints",
+      "documents": 3
+    },
+    {
+      "file": "collections/amaCommentBlueprints.json",
+      "collection": "amaCommentBlueprints",
+      "documents": 4
+    },
+    {
+      "file": "collections/lists.json",
+      "collection": "lists",
+      "documents": 5
+    },
+    {
+      "file": "collections/featuredSources.json",
+      "collection": "featuredSources",
+      "documents": 3
+    },
+    {
+      "file": "collections/exploreTabs.json",
+      "collection": "exploreTabs",
+      "documents": 6
+    },
+    {
+      "file": "collections/exploreTimelines.json",
+      "collection": "exploreTimelines",
+      "documents": 6
+    },
+    {
+      "file": "collections/exploreVoiceProfiles.json",
+      "collection": "exploreVoiceProfiles",
+      "documents": 17
+    },
+    {
+      "file": "collections/followingProfiles.json",
+      "collection": "followingProfiles",
+      "documents": 4
+    },
+    {
+      "file": "collections/followingSuggestions.json",
+      "collection": "followingSuggestions",
+      "documents": 3
+    },
+    {
+      "file": "collections/historyNews.json",
+      "collection": "historyNews",
+      "documents": 3
+    },
+    {
+      "file": "collections/historyPeople.json",
+      "collection": "historyPeople",
+      "documents": 3
+    },
+    {
+      "file": "collections/historySources.json",
+      "collection": "historySources",
+      "documents": 3
+    },
+    {
+      "file": "collections/searchPeopleResults.json",
+      "collection": "searchPeopleResults",
+      "documents": 5
+    },
+    {
+      "file": "collections/searchNewsResults.json",
+      "collection": "searchNewsResults",
+      "documents": 4
+    },
+    {
+      "file": "collections/notificationTemplates.json",
+      "collection": "notificationTemplates",
+      "documents": 11
+    },
+    {
+      "file": "collections/notificationSourceHandles.json",
+      "collection": "notificationSourceHandles",
+      "documents": 5
+    },
+    {
+      "file": "collections/communityVoiceBlueprints.json",
+      "collection": "communityVoiceBlueprints",
+      "documents": 4
+    }
+  ]
+}

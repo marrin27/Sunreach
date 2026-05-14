@@ -1,0 +1,23 @@
+[
+  {
+    "displayName": "Camila Antúnez",
+    "handle": "@CamilaAntunez",
+    "initials": "CA",
+    "avatarUrl": null,
+    "bio": "Periodista en Radio Ciudad que cubre emergencias urbanas minuto a minuto."
+  },
+  {
+    "displayName": "Sala de Situación",
+    "handle": "@SalaSituacion",
+    "initials": "SS",
+    "avatarUrl": null,
+    "bio": "Equipo municipal que coordina reportes oficiales durante contingencias."
+  },
+  {
+    "displayName": "Colectivo Barrios Conectados",
+    "handle": "@BarriosConecta",
+    "initials": "BC",
+    "avatarUrl": null,
+    "bio": "Vecinas y vecinos que comparten avisos comunitarios y necesidades urgentes."
+  }
+]
