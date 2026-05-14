@@ -1,26 +1,26 @@
 [
   {
-    "followerHandle": "@tu_redaccion",
-    "followingHandle": "@agenciaglobal",
-    "status": "active",
-    "source": "following-feed"
+    "_id": "4ca6a3685ad8d9047916e354",
+    "follower": "1b4bac296ff0cde34888e6a6",
+    "following": "db411837b64fd1cd36e9623f",
+    "status": "active"
   },
   {
-    "followerHandle": "@tu_redaccion",
-    "followingHandle": "@BilbaoVigilante",
-    "status": "active",
-    "source": "following-feed"
+    "_id": "dc55a631c0ca1248249f4591",
+    "follower": "1b4bac296ff0cde34888e6a6",
+    "following": "575e8f13e45c19f089180676",
+    "status": "active"
   },
   {
-    "followerHandle": "@tu_redaccion",
-    "followingHandle": "@RadioCosta",
-    "status": "active",
-    "source": "following-feed"
+    "_id": "4832add987016a274d276cfc",
+    "follower": "1b4bac296ff0cde34888e6a6",
+    "following": "c6f85ce142753046b99aecb4",
+    "status": "active"
   },
   {
-    "followerHandle": "@tu_redaccion",
-    "followingHandle": "@SevillaMueve",
-    "status": "active",
-    "source": "following-feed"
+    "_id": "a6d44889e42697c838853d7a",
+    "follower": "1b4bac296ff0cde34888e6a6",
+    "following": "dbb205ccc55c13d239155ab4",
+    "status": "active"
   }
 ]

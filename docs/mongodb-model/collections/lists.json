@@ -1,42 +1,37 @@
 [
   {
-    "slug": "ver-mas-tarde",
+    "_id": "ad75a30f07064795fe39f8da",
     "name": "Ver más tarde",
     "description": "Bloc privado para guardar artículos extensos que quiero revisar con calma durante la semana.",
     "visibility": "private",
-    "createdByHandle": "@agenda_personal",
-    "createdByCurrentUser": true
+    "createdBy": "04318923cb1a8d5099ad4946"
   },
   {
-    "slug": "movilidad-diaria",
+    "_id": "ce74f337cc4e1db8a4c57a67",
     "name": "Movilidad diaria",
     "description": "Recolección de avisos de tráfico, metro y bici pública para tenerlos a mano cada mañana.",
     "visibility": "public",
-    "createdByHandle": "@SevillaMueve",
-    "createdByCurrentUser": false
+    "createdBy": "dbb205ccc55c13d239155ab4"
   },
   {
-    "slug": "cultura-fin-de-semana",
+    "_id": "2b20e984cdedbf51d46c8961",
     "name": "Cultura fin de semana",
     "description": "Eventos, exposiciones y entrevistas para revisar con calma antes del sábado.",
     "visibility": "public",
-    "createdByHandle": "@ritah_foto",
-    "createdByCurrentUser": false
+    "createdBy": "02c1cf529536939002e5cfc3"
   },
   {
-    "slug": "emergencias-locales",
+    "_id": "6d4524fffedb2477e790e4a1",
     "name": "Emergencias locales",
     "description": "Alertas de protección civil y reportes cruzados entre bomberos, policía y vecinos verificadores.",
     "visibility": "public",
-    "createdByHandle": "@civico_alameda",
-    "createdByCurrentUser": false
+    "createdBy": "bf86578bf353c40599ed69be"
   },
   {
-    "slug": "seguimiento-investigaciones",
+    "_id": "3f6c85cc752f8f856eacc7b2",
     "name": "Seguimiento investigaciones",
     "description": "Dossier con reportajes en curso que necesito revisar y contrastar con otras fuentes.",
     "visibility": "public",
-    "createdByHandle": "@marcosvidal",
-    "createdByCurrentUser": false
+    "createdBy": "a2ad1f7b04c2362c23f378a3"
   }
 ]

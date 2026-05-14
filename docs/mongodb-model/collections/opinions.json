@@ -1,11 +1,10 @@
 [
   {
-    "legacyKey": "opinion:opinion-alertas-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "88136ea13d1a97928fee728b",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "alertas-urbanas-en-tiempo-real",
+      "forum": "a7ce46a8cc3d6430e6ce526c",
       "forumOnly": false
     },
     "context": "Se propone coordinar la instalación de sensores en semáforos para reducir tiempos de espera durante emergencias. Compartamos reportes de congestión y datos de tiempos actuales para ajustar la propuesta.",
@@ -24,12 +23,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-alertas-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@BilbaoVigilante",
+    "_id": "656a889818b608ca9cf3d741",
+    "author": "575e8f13e45c19f089180676",
     "scope": {
       "type": "forum",
-      "forumSlug": "alertas-urbanas-en-tiempo-real",
+      "forum": "a7ce46a8cc3d6430e6ce526c",
       "forumOnly": false
     },
     "context": "Necesitamos definir mensajes coordinados cuando haya cortes inesperados. Propongo un repositorio de avisos verificados y un canal único de alertas vecinales.",
@@ -48,12 +46,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-alertas-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@SevillaMueve",
+    "_id": "c9f8ef1c8e728d0b09d8ceec",
+    "author": "dbb205ccc55c13d239155ab4",
     "scope": {
       "type": "forum",
-      "forumSlug": "alertas-urbanas-en-tiempo-real",
+      "forum": "a7ce46a8cc3d6430e6ce526c",
       "forumOnly": false
     },
     "context": "El mapa actual no refleja reportes de madrugada. Compartamos patrones y puntos críticos para reforzar cobertura y verificación.",
@@ -74,46 +71,47 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-alertas-007",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "ef1aa8bd5130aacdced40049",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "alertas-urbanas-en-tiempo-real",
+      "forum": "a7ce46a8cc3d6430e6ce526c",
       "forumOnly": false
     },
     "context": "Necesitamos acordar un criterio único para decidir qué alertas salen primero en el canal principal.",
     "newsedAt": "2024-10-08T12:05:00.000Z",
     "status": "active",
     "participantCount": 128,
+    "media": [],
+    "links": [],
     "poll": {
       "allowMultiple": false,
       "endsAt": "2026-12-05T12:00:00.000Z",
       "options": [
         {
+          "_id": "216434252eceae8a5eb12212",
           "label": "Impacto inmediato en servicios",
           "votes": 36
         },
         {
+          "_id": "b64d7e358501f7de5338163d",
           "label": "Número estimado de afectados",
           "votes": 58
         },
         {
+          "_id": "131ae72e5a7aee43aceb7074",
           "label": "Nivel de verificación disponible",
           "votes": 44
         }
       ]
-    },
-    "media": [],
-    "links": []
+    }
   },
   {
-    "legacyKey": "opinion:opinion-alertas-008",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "b020a931dc189825dfaf373f",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "alertas-urbanas-en-tiempo-real",
+      "forum": "a7ce46a8cc3d6430e6ce526c",
       "forumOnly": false
     },
     "context": "Hoy respondo preguntas sobre cómo estamos organizando las coberturas simultáneas y la verificación de alertas en tiempo real.",
@@ -121,14 +119,23 @@
     "status": "active",
     "participantCount": 214,
     "format": "ama",
+    "media": [
+      {
+        "url": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Centro de control urbano con pantallas de monitoreo."
+      }
+    ],
+    "links": [],
     "amaQuestions": [
       {
+        "_id": "bdf4b4a1c5577dd5471909fc",
         "answer": {
           "text": "Estamos priorizando un checklist único con verificación cruzada y un tablero compartido para evitar duplicidades antes de publicar.",
           "newsedAt": "2024-10-09T12:30:00.000Z",
           "attachments": {
             "links": [
               {
+                "_id": "b43c4a91c0ee49ae30711d2e",
                 "url": "https://www.itu.int/en/ITU-D/Emergency-Telecommunications",
                 "title": "Protocolos de coordinación en emergencias",
                 "image": "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=900&q=80",
@@ -140,15 +147,18 @@
         }
       },
       {
+        "_id": "d82a2ee477bdae2252a859dd",
         "answer": null
       },
       {
+        "_id": "e65f3cd846a52d436a99beff",
         "answer": {
           "text": "El flujo ideal parte de un reporte ciudadano, validación rápida con una fuente oficial y publicación con un hilo de seguimiento visible.",
           "newsedAt": "2024-10-09T12:55:00.000Z",
           "attachments": {
             "media": [
               {
+                "_id": "78b30afddff5f58d0d824a48",
                 "url": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=900&q=80",
                 "alt": "Pantallas de monitoreo en una sala de control."
               }
@@ -156,22 +166,14 @@
           }
         }
       }
-    ],
-    "media": [
-      {
-        "url": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Centro de control urbano con pantallas de monitoreo."
-      }
-    ],
-    "links": []
+    ]
   },
   {
-    "legacyKey": "opinion:opinion-alertas-009",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "a8cba2f408c16ccb5aaad4aa",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "alertas-urbanas-en-tiempo-real",
+      "forum": "a7ce46a8cc3d6430e6ce526c",
       "forumOnly": false
     },
     "context": "Centralizamos actualizaciones rápidas sobre incidencias menores para evitar duplicidades en el canal principal.",
@@ -183,12 +185,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-alertas-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "f8cdeb43356f49f0961a30cb",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "alertas-urbanas-en-tiempo-real",
+      "forum": "a7ce46a8cc3d6430e6ce526c",
       "forumOnly": false
     },
     "context": "Se han registrado retrasos sin confirmación oficial. ¿Cómo unificar fuentes para confirmar y evitar duplicados?",
@@ -204,12 +205,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-alertas-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "2e0982ea2745f6933ef06c18",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "alertas-urbanas-en-tiempo-real",
+      "forum": "a7ce46a8cc3d6430e6ce526c",
       "forumOnly": false
     },
     "context": "Se sugiere un checklist rápido antes de publicar una alerta. Revisemos criterios para no saturar el canal.",
@@ -220,12 +220,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-alertas-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@BilbaoVigilante",
+    "_id": "07ad4ced70ae3d8f9669bb2a",
+    "author": "575e8f13e45c19f089180676",
     "scope": {
       "type": "forum",
-      "forumSlug": "alertas-urbanas-en-tiempo-real",
+      "forum": "a7ce46a8cc3d6430e6ce526c",
       "forumOnly": false
     },
     "context": "Las alertas llegan tarde en zonas periféricas. Compartan turnos y recursos para cubrir estas áreas con mayor rapidez.",
@@ -241,12 +240,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-economia-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "678663a8349c857ea66a7752",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "economia-cotidiana-y-consumo",
+      "forum": "dddb0bf6f2d66ab62f072009",
       "forumOnly": false
     },
     "context": "Reunamos datos de facturas para entender la variación de tarifas. Solo compartiremos rangos para respetar la privacidad.",
@@ -271,12 +269,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-economia-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "2184acbef2ceb8eddf211d33",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "economia-cotidiana-y-consumo",
+      "forum": "dddb0bf6f2d66ab62f072009",
       "forumOnly": false
     },
     "context": "Necesitamos un tablero común para registrar cambios de precio en productos básicos. Propongo una lista de 12 productos y rotación semanal.",
@@ -292,12 +289,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-economia-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "8cb92693489ef1ed87d00b4c",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "economia-cotidiana-y-consumo",
+      "forum": "dddb0bf6f2d66ab62f072009",
       "forumOnly": false
     },
     "context": "Analicemos el impacto del transporte en el gasto familiar. Recojamos datos anónimos y estrategias de ahorro.",
@@ -308,12 +304,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-economia-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@SevillaMueve",
+    "_id": "13f3526314e45ed4b14f19f0",
+    "author": "dbb205ccc55c13d239155ab4",
     "scope": {
       "type": "forum",
-      "forumSlug": "economia-cotidiana-y-consumo",
+      "forum": "dddb0bf6f2d66ab62f072009",
       "forumOnly": false
     },
     "context": "Se propone un kit de compras básicas para comedores escolares. Compartamos proveedores locales y métricas de ahorro.",
@@ -329,12 +324,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-economia-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "4d0750fc2f855fd73b15e4db",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "economia-cotidiana-y-consumo",
+      "forum": "dddb0bf6f2d66ab62f072009",
       "forumOnly": false
     },
     "context": "Tenemos discrepancias entre provincias. Centralicemos comprobaciones y fuentes para mantener transparencia.",
@@ -350,12 +344,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-economia-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "160b1a250c63a63c6b40536a",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "economia-cotidiana-y-consumo",
+      "forum": "dddb0bf6f2d66ab62f072009",
       "forumOnly": false
     },
     "context": "Se propone un formato de encuesta de 4 preguntas para identificar prioridades de ahorro en hogares vulnerables.",
@@ -366,12 +359,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-clima-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "65bb4f961099bf08e45c8316",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "clima-extremo-y-emergencias",
+      "forum": "b035a26cee0aaa63c318a75c",
       "forumOnly": false
     },
     "context": "Necesitamos mapear rutas peatonales seguras para lluvias severas. Compartan fotos y puntos de evacuación usados.",
@@ -396,12 +388,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-clima-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "23fb6a3989bba26545d79397",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "clima-extremo-y-emergencias",
+      "forum": "b035a26cee0aaa63c318a75c",
       "forumOnly": false
     },
     "context": "Se requiere un inventario actualizado de refugios disponibles y su capacidad real durante emergencias.",
@@ -417,12 +408,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-clima-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@BilbaoVigilante",
+    "_id": "77a34195a85f788cfeae5404",
+    "author": "575e8f13e45c19f089180676",
     "scope": {
       "type": "forum",
-      "forumSlug": "clima-extremo-y-emergencias",
+      "forum": "b035a26cee0aaa63c318a75c",
       "forumOnly": false
     },
     "context": "Necesitamos recopilar reportes estructurados de daños tras tormentas para acelerar las reparaciones.",
@@ -433,12 +423,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-clima-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@SevillaMueve",
+    "_id": "21df88954c8701d7a0e5d7be",
+    "author": "dbb205ccc55c13d239155ab4",
     "scope": {
       "type": "forum",
-      "forumSlug": "clima-extremo-y-emergencias",
+      "forum": "b035a26cee0aaa63c318a75c",
       "forumOnly": false
     },
     "context": "¿Podemos coordinar sensores de viento comunitarios? Compartamos modelos de bajo coste y protocolos de reporte.",
@@ -459,12 +448,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-clima-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "a88519bfdc975a9a56716f78",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "clima-extremo-y-emergencias",
+      "forum": "b035a26cee0aaa63c318a75c",
       "forumOnly": false
     },
     "context": "Proponemos un formato estándar para reportes en apps comunitarias. Necesitamos consensuar etiquetas comunes.",
@@ -475,12 +463,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-clima-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "7763aa52580adf55ea33a061",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "clima-extremo-y-emergencias",
+      "forum": "b035a26cee0aaa63c318a75c",
       "forumOnly": false
     },
     "context": "Recopilemos niveles de cauce y puntos críticos antes de cada episodio de lluvia intensa.",
@@ -491,12 +478,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-movilidad-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@SevillaMueve",
+    "_id": "eec7d872379bd115a6efdb33",
+    "author": "dbb205ccc55c13d239155ab4",
     "scope": {
       "type": "forum",
-      "forumSlug": "movilidad-urbana-y-transporte",
+      "forum": "bae4cb6a5ce37a8925246ab6",
       "forumOnly": false
     },
     "context": "Se evalúa habilitar carriles temporales para buses en las avenidas principales. Necesitamos datos de flujo por tramo.",
@@ -512,12 +498,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-movilidad-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@BilbaoVigilante",
+    "_id": "c2e89eddfd69e7f9a3080c7e",
+    "author": "575e8f13e45c19f089180676",
     "scope": {
       "type": "forum",
-      "forumSlug": "movilidad-urbana-y-transporte",
+      "forum": "bae4cb6a5ce37a8925246ab6",
       "forumOnly": false
     },
     "context": "Compilamos ubicaciones de paradas con poca accesibilidad. Necesitamos fotos y tiempos estimados de intervención.",
@@ -533,12 +518,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-movilidad-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "ed7f2fb70d33c0d69e88ecef",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "movilidad-urbana-y-transporte",
+      "forum": "bae4cb6a5ce37a8925246ab6",
       "forumOnly": false
     },
     "context": "¿Cómo conectar estaciones de bicicleta pública con nodos de metro? Compartamos datos de demanda.",
@@ -549,12 +533,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-movilidad-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "56a2402c9090c76691411fc9",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "movilidad-urbana-y-transporte",
+      "forum": "bae4cb6a5ce37a8925246ab6",
       "forumOnly": false
     },
     "context": "Se reconfigurarán tres calles principales. Necesitamos validar alternativas y señalizaciones temporales.",
@@ -570,12 +553,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-movilidad-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@SevillaMueve",
+    "_id": "2e044dbf3ec4268c46fa7be9",
+    "author": "dbb205ccc55c13d239155ab4",
     "scope": {
       "type": "forum",
-      "forumSlug": "movilidad-urbana-y-transporte",
+      "forum": "bae4cb6a5ce37a8925246ab6",
       "forumOnly": false
     },
     "context": "Propuesta de rutas seguras para centros educativos. Compartamos puntos críticos y recomendaciones.",
@@ -591,12 +573,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-movilidad-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@BilbaoVigilante",
+    "_id": "add20175adb32cbee3ea1b70",
+    "author": "575e8f13e45c19f089180676",
     "scope": {
       "type": "forum",
-      "forumSlug": "movilidad-urbana-y-transporte",
+      "forum": "bae4cb6a5ce37a8925246ab6",
       "forumOnly": false
     },
     "context": "Necesitamos correlacionar datos de tráfico con mediciones de calidad del aire. Se buscan estaciones ciudadanas.",
@@ -607,12 +588,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-internacional-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "2972ae67e8a0f741b185fce3",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "escala-internacional",
+      "forum": "c137f100945ca49b53e8cb49",
       "forumOnly": false
     },
     "context": "Compartamos resúmenes verificables de los acuerdos internacionales recientes y sus implicaciones locales.",
@@ -633,12 +613,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-internacional-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "67c2b32ffce1af56220cf54b",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "escala-internacional",
+      "forum": "c137f100945ca49b53e8cb49",
       "forumOnly": false
     },
     "context": "Necesitamos un tablero de cronogramas y compromisos de las próximas cumbres multilaterales.",
@@ -649,12 +628,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-internacional-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "87c8e6668886691a11f3cc90",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "escala-internacional",
+      "forum": "c137f100945ca49b53e8cb49",
       "forumOnly": false
     },
     "context": "Lista compartida de fuentes fiables para validar datos geopolíticos en tiempo real.",
@@ -670,12 +648,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-internacional-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "09b82debbe95b1a42283f593",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "escala-internacional",
+      "forum": "c137f100945ca49b53e8cb49",
       "forumOnly": false
     },
     "context": "Necesitamos un protocolo de alerta rápida para crisis humanitarias. Compartamos contactos y criterios.",
@@ -691,12 +668,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-internacional-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "27b1687378fe69e05820a07e",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "escala-internacional",
+      "forum": "c137f100945ca49b53e8cb49",
       "forumOnly": false
     },
     "context": "Se requiere un calendario actualizado con hitos electorales relevantes en Europa y LATAM.",
@@ -707,12 +683,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-internacional-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "95f224f43968664670cb592e",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "escala-internacional",
+      "forum": "c137f100945ca49b53e8cb49",
       "forumOnly": false
     },
     "context": "Debatamos impactos en comercio local tras nuevas regulaciones internacionales. Necesitamos cifras y casos.",
@@ -723,12 +698,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-barrios-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@BilbaoVigilante",
+    "_id": "f23cd35e3eb4c7b6c778432c",
+    "author": "575e8f13e45c19f089180676",
     "scope": {
       "type": "forum",
-      "forumSlug": "barrios-seguros",
+      "forum": "a36dedcfcb35d0934417f1b0",
       "forumOnly": false
     },
     "context": "Propongo un calendario común para patrullajes voluntarios y coordinación con fuerzas de seguridad.",
@@ -739,12 +713,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-barrios-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@SevillaMueve",
+    "_id": "81147535933c959cbbfbc1a6",
+    "author": "dbb205ccc55c13d239155ab4",
     "scope": {
       "type": "forum",
-      "forumSlug": "barrios-seguros",
+      "forum": "a36dedcfcb35d0934417f1b0",
       "forumOnly": false
     },
     "context": "Necesitamos definir canales de alerta específicos para personas mayores que viven solas.",
@@ -760,12 +733,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-barrios-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "2bbcd150c124e42bad956198",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "barrios-seguros",
+      "forum": "a36dedcfcb35d0934417f1b0",
       "forumOnly": false
     },
     "context": "Identifiquemos parques con iluminación deficiente y definamos prioridades de intervención.",
@@ -781,12 +753,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-barrios-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@BilbaoVigilante",
+    "_id": "8af6722142f1654e78b9fb1a",
+    "author": "575e8f13e45c19f089180676",
     "scope": {
       "type": "forum",
-      "forumSlug": "barrios-seguros",
+      "forum": "a36dedcfcb35d0934417f1b0",
       "forumOnly": false
     },
     "context": "Se buscan rutas alternativas y bien iluminadas para bicicletas por la noche.",
@@ -797,12 +768,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-barrios-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "9e7ceacd19a4a2c78234900a",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "barrios-seguros",
+      "forum": "a36dedcfcb35d0934417f1b0",
       "forumOnly": false
     },
     "context": "Listado de comercios que ofrecen apoyo a vecinos en situaciones de emergencia.",
@@ -813,12 +783,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-barrios-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@SevillaMueve",
+    "_id": "d8b28f682ad29c7e45eef0ec",
+    "author": "dbb205ccc55c13d239155ab4",
     "scope": {
       "type": "forum",
-      "forumSlug": "barrios-seguros",
+      "forum": "a36dedcfcb35d0934417f1b0",
       "forumOnly": false
     },
     "context": "Analicemos herramientas de mensajería segura para alertas comunitarias.",
@@ -834,12 +803,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-cultura-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "64dd48de5e2fa2b5a9cf7734",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "cultura-local-y-agendas",
+      "forum": "c4883b444b12ba6c4d7fb066",
       "forumOnly": false
     },
     "context": "Construyamos un tablero semanal con horarios verificados para eventos culturales locales.",
@@ -855,12 +823,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-cultura-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "1327140b6408a35d17585886",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "cultura-local-y-agendas",
+      "forum": "c4883b444b12ba6c4d7fb066",
       "forumOnly": false
     },
     "context": "Necesitamos definir criterios para cubrir festivales locales y validar asistencia real.",
@@ -871,12 +838,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-cultura-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "7a2b3422eaffc743fd4c6137",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "cultura-local-y-agendas",
+      "forum": "c4883b444b12ba6c4d7fb066",
       "forumOnly": false
     },
     "context": "Recojamos información sobre exposiciones itinerantes para evitar duplicidades.",
@@ -887,12 +853,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-cultura-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "353bc59dc00aa17586728655",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "cultura-local-y-agendas",
+      "forum": "c4883b444b12ba6c4d7fb066",
       "forumOnly": false
     },
     "context": "Se requiere una lista de contactos de salas para verificar aforos antes de publicar.",
@@ -903,12 +868,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-cultura-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "5de9d09d753bb446e8e8a17d",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "cultura-local-y-agendas",
+      "forum": "c4883b444b12ba6c4d7fb066",
       "forumOnly": false
     },
     "context": "Generemos un directorio básico de artistas locales para entrevistas comunitarias.",
@@ -919,12 +883,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-cultura-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "21b2ebb8b562cba6847bc7c0",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "cultura-local-y-agendas",
+      "forum": "c4883b444b12ba6c4d7fb066",
       "forumOnly": false
     },
     "context": "Mapear ferias editoriales con fechas confirmadas y contactos de prensa.",
@@ -935,12 +898,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-deporte-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "b18fa70391a803faa5c50290",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "deporte-comunitario",
+      "forum": "e723a2d3f72a0286d35267d4",
       "forumOnly": false
     },
     "context": "Necesitamos un calendario unificado con horarios confirmados de ligas locales.",
@@ -960,12 +922,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-deporte-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@SevillaMueve",
+    "_id": "6f90857e1b3eefafc60460ca",
+    "author": "dbb205ccc55c13d239155ab4",
     "scope": {
       "type": "forum",
-      "forumSlug": "deporte-comunitario",
+      "forum": "e723a2d3f72a0286d35267d4",
       "forumOnly": false
     },
     "context": "Coordinar equipos para cubrir torneos escolares sin solapamientos.",
@@ -976,12 +937,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-deporte-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@BilbaoVigilante",
+    "_id": "aef02386e5f16cfd63371928",
+    "author": "575e8f13e45c19f089180676",
     "scope": {
       "type": "forum",
-      "forumSlug": "deporte-comunitario",
+      "forum": "e723a2d3f72a0286d35267d4",
       "forumOnly": false
     },
     "context": "Listado de instalaciones con horarios, tarifas y accesibilidad.",
@@ -992,12 +952,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-deporte-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "72ed31dbcfd8594be338c1e0",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "deporte-comunitario",
+      "forum": "e723a2d3f72a0286d35267d4",
       "forumOnly": false
     },
     "context": "Actualizar protocolos de seguridad para eventos deportivos comunitarios.",
@@ -1008,12 +967,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-deporte-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "e872c19e7759d62792432a51",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "deporte-comunitario",
+      "forum": "e723a2d3f72a0286d35267d4",
       "forumOnly": false
     },
     "context": "Reunamos información sobre becas deportivas para jóvenes en barrios con menos recursos.",
@@ -1024,12 +982,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-deporte-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@SevillaMueve",
+    "_id": "d75f673f6e0de1ba6f33c863",
+    "author": "dbb205ccc55c13d239155ab4",
     "scope": {
       "type": "forum",
-      "forumSlug": "deporte-comunitario",
+      "forum": "e723a2d3f72a0286d35267d4",
       "forumOnly": false
     },
     "context": "Necesitamos más visibilidad para equipos femeninos. Propuesta de cobertura semanal.",
@@ -1040,12 +997,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-investigacion-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "b60b61711199b9d72e7691e0",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "investigacion-publica",
+      "forum": "3d8332a04ac7fb93c0b3b2c4",
       "forumOnly": false
     },
     "context": "Organizar un repositorio con documentos abiertos para investigaciones públicas en curso.",
@@ -1061,12 +1017,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-investigacion-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "b5b64b7433298ce008c9d236",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "investigacion-publica",
+      "forum": "3d8332a04ac7fb93c0b3b2c4",
       "forumOnly": false
     },
     "context": "Definamos un checklist para validación de datos públicos antes de publicar.",
@@ -1077,12 +1032,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-investigacion-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "a78f37e6e5ddbac1bd8d899b",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "investigacion-publica",
+      "forum": "3d8332a04ac7fb93c0b3b2c4",
       "forumOnly": false
     },
     "context": "Necesitamos un tablero de seguimiento de contrataciones públicas recientes y enlaces oficiales.",
@@ -1098,12 +1052,11 @@
     ]
   },
   {
-    "legacyKey": "opinion:opinion-investigacion-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "5029115183e3182da96590a8",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "investigacion-publica",
+      "forum": "3d8332a04ac7fb93c0b3b2c4",
       "forumOnly": false
     },
     "context": "Compartamos fuentes municipales que tengan datos abiertos actualizados.",
@@ -1114,12 +1067,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-investigacion-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "8ca647488adbcfb6593fd242",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "investigacion-publica",
+      "forum": "3d8332a04ac7fb93c0b3b2c4",
       "forumOnly": false
     },
     "context": "Debatamos prácticas para proteger fuentes ciudadanas en investigaciones sensibles.",
@@ -1130,12 +1082,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-investigacion-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "2f4ef05dfc969cf8a6d0d7d5",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "investigacion-publica",
+      "forum": "3d8332a04ac7fb93c0b3b2c4",
       "forumOnly": false
     },
     "context": "Consolidemos solicitudes de transparencia en curso para evitar duplicidades.",
@@ -1146,12 +1097,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-vivienda-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@BilbaoVigilante",
+    "_id": "69d6e67b2c1b692a8ab1da20",
+    "author": "575e8f13e45c19f089180676",
     "scope": {
       "type": "forum",
-      "forumSlug": "vivienda-y-ciudad",
+      "forum": "27328325fa8bb5081d5251a9",
       "forumOnly": false
     },
     "context": "Se propone un mapa con rangos de alquiler por distrito. Compartamos datos verificados y fuentes oficiales.",
@@ -1167,12 +1117,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-vivienda-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@SevillaMueve",
+    "_id": "b9d0c7aa59ae387e6ce999d6",
+    "author": "dbb205ccc55c13d239155ab4",
     "scope": {
       "type": "forum",
-      "forumSlug": "vivienda-y-ciudad",
+      "forum": "27328325fa8bb5081d5251a9",
       "forumOnly": false
     },
     "context": "Se necesita un registro de promociones públicas con fechas de inscripción.",
@@ -1183,12 +1132,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-vivienda-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "83f4e9afd4aaf5333b8770a7",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "vivienda-y-ciudad",
+      "forum": "27328325fa8bb5081d5251a9",
       "forumOnly": false
     },
     "context": "Revisemos protocolos de acompañamiento en casos de desalojo.",
@@ -1199,12 +1147,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-vivienda-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "195ac103c4dc839a7625a0a7",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "vivienda-y-ciudad",
+      "forum": "27328325fa8bb5081d5251a9",
       "forumOnly": false
     },
     "context": "Compartamos experiencias de vivienda cooperativa y contactos clave.",
@@ -1215,12 +1162,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-vivienda-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@BilbaoVigilante",
+    "_id": "070411e1fdeb41aae855b170",
+    "author": "575e8f13e45c19f089180676",
     "scope": {
       "type": "forum",
-      "forumSlug": "vivienda-y-ciudad",
+      "forum": "27328325fa8bb5081d5251a9",
       "forumOnly": false
     },
     "context": "Necesitamos datos de impacto de vivienda turística en barrios céntricos.",
@@ -1231,12 +1177,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-vivienda-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "5b2a536dffb9406249910627",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "vivienda-y-ciudad",
+      "forum": "27328325fa8bb5081d5251a9",
       "forumOnly": false
     },
     "context": "Debatamos mecanismos de mediación para conflictos vecinales en comunidades.",
@@ -1247,12 +1192,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-salud-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "630f3f3c657e76121d612222",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "salud-publica-y-bienestar",
+      "forum": "4963e4633b2a2c0cf58bde06",
       "forumOnly": false
     },
     "context": "Centralicemos alertas tempranas sobre brotes locales con datos verificados.",
@@ -1263,12 +1207,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-salud-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "b3cf3ff53a4f85917978e31e",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "salud-publica-y-bienestar",
+      "forum": "4963e4633b2a2c0cf58bde06",
       "forumOnly": false
     },
     "context": "Necesitamos mapear canales de atención primaria con horarios y contactos.",
@@ -1279,12 +1222,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-salud-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "2e5be3eb39dd34111afefdb5",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "salud-publica-y-bienestar",
+      "forum": "4963e4633b2a2c0cf58bde06",
       "forumOnly": false
     },
     "context": "Definamos una red de voluntariado sanitario con protocolos de actuación.",
@@ -1295,12 +1237,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-salud-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "2544283231d2da416ed9f1a7",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "salud-publica-y-bienestar",
+      "forum": "4963e4633b2a2c0cf58bde06",
       "forumOnly": false
     },
     "context": "Listado de recursos comunitarios de bienestar y salud mental.",
@@ -1311,12 +1252,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-salud-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "67661ce810dd6f5347214b32",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "salud-publica-y-bienestar",
+      "forum": "4963e4633b2a2c0cf58bde06",
       "forumOnly": false
     },
     "context": "Coordinar centros de apoyo para emergencias con capacidad y ubicación.",
@@ -1327,12 +1267,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-salud-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "e57d4df47ff48c8d2b8394c9",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "salud-publica-y-bienestar",
+      "forum": "4963e4633b2a2c0cf58bde06",
       "forumOnly": false
     },
     "context": "Compartamos datos de campañas de vacunación y cobertura en barrios.",
@@ -1343,12 +1282,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-innovacion-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "804859566a51ba4da4bdbcd7",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "innovacion-local",
+      "forum": "a2c7986e9783b942fc4bf6ab",
       "forumOnly": false
     },
     "context": "Consolidemos pilotos tecnológicos en barrios y criterios de evaluación.",
@@ -1364,12 +1302,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-innovacion-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "b8bb88a66daafda6f8cc09f9",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "innovacion-local",
+      "forum": "a2c7986e9783b942fc4bf6ab",
       "forumOnly": false
     },
     "context": "Definamos un calendario de laboratorios ciudadanos con objetivos claros.",
@@ -1380,12 +1317,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-innovacion-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "9101593ab8334a55dcb4a3ca",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "innovacion-local",
+      "forum": "a2c7986e9783b942fc4bf6ab",
       "forumOnly": false
     },
     "context": "Listado de mentores disponibles para proyectos cívicos innovadores.",
@@ -1396,12 +1332,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-innovacion-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "2cb2f29962b782993f693517",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "innovacion-local",
+      "forum": "a2c7986e9783b942fc4bf6ab",
       "forumOnly": false
     },
     "context": "Se propone un ciclo de eventos de prototipado rápido para soluciones cívicas.",
@@ -1412,12 +1347,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-innovacion-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "8cec3bfee322f9472518342c",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "innovacion-local",
+      "forum": "a2c7986e9783b942fc4bf6ab",
       "forumOnly": false
     },
     "context": "Compartamos casos de éxito de innovación local para inspirar nuevos proyectos.",
@@ -1428,12 +1362,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-innovacion-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "6969523222339ba5563cf521",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "innovacion-local",
+      "forum": "a2c7986e9783b942fc4bf6ab",
       "forumOnly": false
     },
     "context": "Identifiquemos necesidades tecnológicas prioritarias en comunidades locales.",
@@ -1444,12 +1377,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-deportes-de-elite-001",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "554f44a6b5496a40a4f54ff5",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "deportes-de-elite",
+      "forum": "7fc7c7b397d1c5bfa964ca3c",
       "forumOnly": false
     },
     "context": "Necesitamos un calendario con competencias internacionales y responsables de cobertura.",
@@ -1465,12 +1397,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-deportes-de-elite-002",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "b4bd2236d66d6a5ad42a4084",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "deportes-de-elite",
+      "forum": "7fc7c7b397d1c5bfa964ca3c",
       "forumOnly": false
     },
     "context": "Compartamos métricas públicas de rendimiento para análisis comparativos.",
@@ -1481,12 +1412,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-deportes-de-elite-003",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "c252d649a4cc64e395581347",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "deportes-de-elite",
+      "forum": "7fc7c7b397d1c5bfa964ca3c",
       "forumOnly": false
     },
     "context": "Identifiquemos partidos clave para cobertura en tiempo real.",
@@ -1497,12 +1427,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-deportes-de-elite-004",
-    "source": "canonical-opinion",
-    "authorHandle": "@agenciaglobal",
+    "_id": "aad8c255dc3e3bd9d7d5fc29",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "deportes-de-elite",
+      "forum": "7fc7c7b397d1c5bfa964ca3c",
       "forumOnly": false
     },
     "context": "Debatamos protocolos de prensa para acceso a competiciones internacionales.",
@@ -1513,12 +1442,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-deportes-de-elite-005",
-    "source": "canonical-opinion",
-    "authorHandle": "@tu_redaccion",
+    "_id": "7d26ace2de016fe741f373f0",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "deportes-de-elite",
+      "forum": "7fc7c7b397d1c5bfa964ca3c",
       "forumOnly": false
     },
     "context": "Necesitamos mayor cobertura de deportes emergentes en circuitos internacionales.",
@@ -1529,12 +1457,11 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:opinion-deportes-de-elite-006",
-    "source": "canonical-opinion",
-    "authorHandle": "@RadioCosta",
+    "_id": "43c8d98532d4efc7e26410da",
+    "author": "c6f85ce142753046b99aecb4",
     "scope": {
       "type": "forum",
-      "forumSlug": "deportes-de-elite",
+      "forum": "7fc7c7b397d1c5bfa964ca3c",
       "forumOnly": false
     },
     "context": "Propuesta para coordinar entrevistas con atletas tras eventos clave.",
@@ -1545,19 +1472,17 @@
     "links": []
   },
   {
-    "legacyKey": "opinion:alertas-urbanas-en-tiempo-real-communication-seed-1",
-    "source": "forum-communication",
-    "authorHandle": "@BilbaoVigilante",
+    "_id": "8fd2d8ac678e5bf9b8525765",
+    "author": "575e8f13e45c19f089180676",
     "scope": {
       "type": "forum",
-      "forumSlug": "alertas-urbanas-en-tiempo-real",
+      "forum": "a7ce46a8cc3d6430e6ce526c",
       "forumOnly": true
     },
     "context": "Comunicado de moderación: durante la alerta de tráfico priorizaremos incidencias verificadas con ubicación exacta para evitar duplicados.",
     "newsedAt": "2026-01-12T08:30:00.000Z",
     "status": "active",
     "format": "default",
-    "handle": "@BilbaoVigilante",
     "stats": {
       "replies": 6,
       "retweets": 2,
@@ -1568,19 +1493,17 @@
     "forumOnly": true
   },
   {
-    "legacyKey": "opinion:economia-cotidiana-y-consumo-communication-seed-1",
-    "source": "forum-communication",
-    "authorHandle": "@agenciaglobal",
+    "_id": "45c9e4f26fb1761714bd5664",
+    "author": "db411837b64fd1cd36e9623f",
     "scope": {
       "type": "forum",
-      "forumSlug": "economia-cotidiana-y-consumo",
+      "forum": "dddb0bf6f2d66ab62f072009",
       "forumOnly": true
     },
     "context": "Comunicado oficial: el hilo de tarifas energéticas se centraliza en una sola publicación para consolidar fuentes y actualizaciones horarias.",
     "newsedAt": "2026-01-11T16:10:00.000Z",
     "status": "active",
     "format": "default",
-    "handle": "@agenciaglobal",
     "stats": {
       "replies": 9,
       "retweets": 4,
@@ -1591,19 +1514,17 @@
     "forumOnly": true
   },
   {
-    "legacyKey": "opinion:clima-extremo-y-emergencias-communication-seed-1",
-    "source": "forum-communication",
-    "authorHandle": "@tu_redaccion",
+    "_id": "d435cd251a20d0870b4a476f",
+    "author": "1b4bac296ff0cde34888e6a6",
     "scope": {
       "type": "forum",
-      "forumSlug": "clima-extremo-y-emergencias",
+      "forum": "b035a26cee0aaa63c318a75c",
       "forumOnly": true
     },
     "context": "Comunicación de moderación: en episodios de viento fuerte marcad si la vía está cortada o solo parcialmente afectada para mejorar el mapa compartido.",
     "newsedAt": "2026-01-10T11:45:00.000Z",
     "status": "active",
     "format": "default",
-    "handle": "@tu_redaccion",
     "stats": {
       "replies": 4,
       "retweets": 1,

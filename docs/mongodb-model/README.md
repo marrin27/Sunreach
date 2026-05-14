@@ -1,31 +1,29 @@
 # Modelo MongoDB propuesto
 
-Esta carpeta reorganiza los mock data en colecciones orientadas a backend, separadas de la exportacion plana de `docs/mock-data-json`. No modifica la app ni los datos fuente.
+Esta carpeta reorganiza los mock data en colecciones orientadas a backend. No modifica la app ni los datos fuente.
 
-## Colecciones
+## Identificadores y relaciones
 
-- `profiles`: perfiles raiz. Clave natural de migracion: `handle`.
-- `forums`: foros raiz. Clave natural de migracion: `slug`.
-- `forumMemberships`: relacion perfil-foro con rol y estado.
-- `news`: publicaciones tipo news de perfil o foro mediante `scope.type`.
-- `opinions`: opiniones/debates y comunicaciones oficiales de foro mediante `scope.type` y `format`.
-- `comments`: comentarios y respuestas normalizados fuera de news/opinions.
-- `reactions`: eventos de likes/dislikes/retweets. Vacio porque el mock solo trae contadores.
-- `lists` y `listItems`: metadata de listas y relacion lista-contenido.
-- `follows`: relaciones de seguimiento disponibles en el mock.
-- `notifications`: templates normalizados para el usuario mock.
-- `reports`: reportes de moderacion. Vacio porque el mock solo simula respuesta.
-- `userSettings`: configuracion inicial minima del usuario mock.
+Todos los documentos principales incluyen `_id` MongoDB-compatible de 24 caracteres hexadecimales. Las relaciones estan resueltas con esos `_id`, sin `legacyKey` ni claves auxiliares de staging.
 
-## Identificadores
+Relaciones principales:
 
-Los JSON no incluyen `_id` ni `id`. MongoDB generara `_id` al importar. Para poder resolver relaciones durante la migracion se conservan claves naturales:
+- `news.author` -> `profiles._id`
+- `news.scope.forum` -> `forums._id` cuando aplica
+- `opinions.author` -> `profiles._id`
+- `opinions.scope.forum` -> `forums._id` cuando aplica
+- `comments.target` -> `news._id` u `opinions._id` segun `targetType`
+- `comments.parentComment` -> `comments._id` para respuestas
+- `forumMemberships.profile` -> `profiles._id`
+- `forumMemberships.forum` -> `forums._id`
+- `listItems.list` -> `lists._id`
+- `listItems.content` -> `news._id` u `opinions._id`
+- `follows.follower` / `follows.following` -> `profiles._id`
+- `notifications.recipient` / `notifications.actor` -> `profiles._id`
 
-- `handle` para perfiles.
-- `slug` / `forumSlug` para foros.
-- `legacyKey` / `targetLegacyKey` / `contentLegacyKey` para mapear contenido importado desde mocks.
+## Nota de consistencia
 
-En una migracion real, puedes importar primero estas colecciones como staging y despues resolver esas claves a ObjectId con scripts de backend.
+Algunos mocks referencian handles que no estaban en el dataset canonico de perfiles. Para evitar relaciones nulas, se han creado perfiles minimos para esos handles dentro de `profiles.json`. La lista exacta aparece en `metadata.json` como `generatedProfiles`.
 
 ## Importacion
 

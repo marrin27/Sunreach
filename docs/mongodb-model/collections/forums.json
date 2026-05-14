@@ -1,12 +1,12 @@
 [
   {
-    "slug": "alertas-urbanas-en-tiempo-real",
-    "routeSlug": "alertas+urbanas+en+tiempo+real",
+    "_id": "a7ce46a8cc3d6430e6ce526c",
     "title": "Alertas urbanas en tiempo real",
     "description": "Red coordinada para reportar cortes de tráfico, incidencias vecinales y servicios esenciales en cada distrito.",
+    "routeSlug": "alertas+urbanas+en+tiempo+real",
     "bannerUrl": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Panel luminoso de tráfico urbano durante la noche.",
-    "createdByHandle": "@tu_redaccion",
+    "createdBy": "1b4bac296ff0cde34888e6a6",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 2840,
     "discussionCount": 68,
@@ -24,16 +24,16 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   },
   {
-    "slug": "economia-cotidiana-y-consumo",
-    "routeSlug": "economia+cotidiana+y+consumo",
+    "_id": "dddb0bf6f2d66ab62f072009",
     "title": "Economía cotidiana y consumo",
     "description": "Seguimiento compartido de precios, consumo responsable y cambios en tarifas energéticas que afectan al día a día.",
+    "routeSlug": "economia+cotidiana+y+consumo",
     "bannerUrl": "https://images.unsplash.com/photo-1518459031867-a89b944bffe4?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Persona revisando gráficos económicos en una tableta.",
-    "createdByHandle": "@agenciaglobal",
+    "createdBy": "db411837b64fd1cd36e9623f",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1920,
     "discussionCount": 42,
@@ -50,16 +50,16 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   },
   {
-    "slug": "clima-extremo-y-emergencias",
-    "routeSlug": "clima+extremo+y+emergencias",
+    "_id": "b035a26cee0aaa63c318a75c",
     "title": "Clima extremo y emergencias",
     "description": "Canal para alertas meteorológicas, rutas seguras y reportes de daños tras tormentas.",
+    "routeSlug": "clima+extremo+y+emergencias",
     "bannerUrl": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Nubes de tormenta sobre una ciudad costera.",
-    "createdByHandle": "@RadioCosta",
+    "createdBy": "c6f85ce142753046b99aecb4",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 3210,
     "discussionCount": 75,
@@ -77,16 +77,16 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   },
   {
-    "slug": "movilidad-urbana-y-transporte",
-    "routeSlug": "movilidad+urbana+y+transporte",
+    "_id": "bae4cb6a5ce37a8925246ab6",
     "title": "Movilidad urbana y transporte",
     "description": "Mesa abierta para analizar cambios en líneas de transporte, cortes y planes de movilidad sostenible.",
+    "routeSlug": "movilidad+urbana+y+transporte",
     "bannerUrl": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Cruce urbano con tráfico y señalización luminosa.",
-    "createdByHandle": "@SevillaMueve",
+    "createdBy": "dbb205ccc55c13d239155ab4",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1675,
     "discussionCount": 39,
@@ -103,16 +103,16 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   },
   {
-    "slug": "escala-internacional",
-    "routeSlug": "escala+internacional",
+    "_id": "c137f100945ca49b53e8cb49",
     "title": "Escala internacional",
     "description": "Cobertura colaborativa de cumbres, acuerdos multilaterales y coyunturas que impactan en Europa.",
+    "routeSlug": "escala+internacional",
     "bannerUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Sala de conferencias con personas en una mesa redonda.",
-    "createdByHandle": "@agenciaglobal",
+    "createdBy": "db411837b64fd1cd36e9623f",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 2450,
     "discussionCount": 58,
@@ -128,16 +128,16 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   },
   {
-    "slug": "barrios-seguros",
-    "routeSlug": "barrios+seguros",
+    "_id": "a36dedcfcb35d0934417f1b0",
     "title": "Barrios seguros",
     "description": "Mapa colaborativo de incidencias, alertas de seguridad y rutas de apoyo vecinal.",
+    "routeSlug": "barrios+seguros",
     "bannerUrl": "https://images.unsplash.com/photo-1486308510493-aa64833637b9?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Mapa urbano iluminado sobre una mesa de trabajo.",
-    "createdByHandle": "@BilbaoVigilante",
+    "createdBy": "575e8f13e45c19f089180676",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 980,
     "discussionCount": 21,
@@ -154,16 +154,16 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   },
   {
-    "slug": "cultura-local-y-agendas",
-    "routeSlug": "cultura+local+y+agendas",
+    "_id": "c4883b444b12ba6c4d7fb066",
     "title": "Cultura local y agendas",
     "description": "Agenda compartida de festivales, exposiciones y encuentros culturales con verificación de horarios.",
+    "routeSlug": "cultura+local+y+agendas",
     "bannerUrl": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Escenario con luces de evento cultural.",
-    "createdByHandle": "@RadioCosta",
+    "createdBy": "c6f85ce142753046b99aecb4",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1265,
     "discussionCount": 34,
@@ -179,16 +179,16 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   },
   {
-    "slug": "deporte-comunitario",
-    "routeSlug": "deporte+comunitario",
+    "_id": "e723a2d3f72a0286d35267d4",
     "title": "Deporte comunitario",
     "description": "Seguimiento de ligas locales, clubes de barrio y cobertura de eventos deportivos con participación ciudadana.",
+    "routeSlug": "deporte+comunitario",
     "bannerUrl": "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Campo deportivo iluminado al atardecer.",
-    "createdByHandle": "@tu_redaccion",
+    "createdBy": "1b4bac296ff0cde34888e6a6",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1540,
     "discussionCount": 29,
@@ -204,16 +204,16 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   },
   {
-    "slug": "investigacion-publica",
-    "routeSlug": "investigacion+publica",
+    "_id": "3d8332a04ac7fb93c0b3b2c4",
     "title": "Investigación pública",
     "description": "Espacio para compartir hallazgos, documentos abiertos y procesos de verificación colaborativa.",
+    "routeSlug": "investigacion+publica",
     "bannerUrl": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Mesa con documentos y portátiles durante una investigación.",
-    "createdByHandle": "@agenciaglobal",
+    "createdBy": "db411837b64fd1cd36e9623f",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 2110,
     "discussionCount": 51,
@@ -230,16 +230,16 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   },
   {
-    "slug": "vivienda-y-ciudad",
-    "routeSlug": "vivienda+y+ciudad",
+    "_id": "27328325fa8bb5081d5251a9",
     "title": "Vivienda y ciudad",
     "description": "Conversación sobre alquileres, vivienda pública y reportes de nuevas promociones urbanas.",
+    "routeSlug": "vivienda+y+ciudad",
     "bannerUrl": "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Bloques de viviendas en un barrio urbano.",
-    "createdByHandle": "@BilbaoVigilante",
+    "createdBy": "575e8f13e45c19f089180676",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1435,
     "discussionCount": 26,
@@ -256,16 +256,16 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   },
   {
-    "slug": "salud-publica-y-bienestar",
-    "routeSlug": "salud+publica+y+bienestar",
+    "_id": "4963e4633b2a2c0cf58bde06",
     "title": "Salud pública y bienestar",
     "description": "Resumenes diarios de campañas, alertas sanitarias y recursos comunitarios verificados.",
+    "routeSlug": "salud+publica+y+bienestar",
     "bannerUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Profesionales de salud en un pasillo hospitalario.",
-    "createdByHandle": "@RadioCosta",
+    "createdBy": "c6f85ce142753046b99aecb4",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1750,
     "discussionCount": 33,
@@ -281,16 +281,16 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   },
   {
-    "slug": "innovacion-local",
-    "routeSlug": "innovacion+local",
+    "_id": "a2c7986e9783b942fc4bf6ab",
     "title": "Innovación local",
     "description": "Buenas prácticas de innovación cívica, pilotos tecnológicos y laboratorios ciudadanos.",
+    "routeSlug": "innovacion+local",
     "bannerUrl": "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Mesa con prototipos tecnológicos y portátiles.",
-    "createdByHandle": "@tu_redaccion",
+    "createdBy": "1b4bac296ff0cde34888e6a6",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1180,
     "discussionCount": 19,
@@ -307,16 +307,16 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   },
   {
-    "slug": "deportes-de-elite",
-    "routeSlug": "deportes+de+elite",
+    "_id": "7fc7c7b397d1c5bfa964ca3c",
     "title": "Deportes de élite",
     "description": "Cobertura cruzada de competiciones internacionales, análisis de rendimiento y agenda de partidos.",
+    "routeSlug": "deportes+de+elite",
     "bannerUrl": "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Estadio iluminado durante una competición.",
-    "createdByHandle": "@agenciaglobal",
+    "createdBy": "db411837b64fd1cd36e9623f",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 2380,
     "discussionCount": 47,
@@ -333,6 +333,6 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedHandles": []
+    "bannedProfiles": []
   }
 ]
