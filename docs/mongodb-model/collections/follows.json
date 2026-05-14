@@ -1,0 +1,26 @@
+[
+  {
+    "followerHandle": "@tu_redaccion",
+    "followingHandle": "@agenciaglobal",
+    "status": "active",
+    "source": "following-feed"
+  },
+  {
+    "followerHandle": "@tu_redaccion",
+    "followingHandle": "@BilbaoVigilante",
+    "status": "active",
+    "source": "following-feed"
+  },
+  {
+    "followerHandle": "@tu_redaccion",
+    "followingHandle": "@RadioCosta",
+    "status": "active",
+    "source": "following-feed"
+  },
+  {
+    "followerHandle": "@tu_redaccion",
+    "followingHandle": "@SevillaMueve",
+    "status": "active",
+    "source": "following-feed"
+  }
+]

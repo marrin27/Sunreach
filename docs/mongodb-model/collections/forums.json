@@ -1,0 +1,338 @@
+[
+  {
+    "slug": "alertas-urbanas-en-tiempo-real",
+    "routeSlug": "alertas+urbanas+en+tiempo+real",
+    "title": "Alertas urbanas en tiempo real",
+    "description": "Red coordinada para reportar cortes de tráfico, incidencias vecinales y servicios esenciales en cada distrito.",
+    "bannerUrl": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Panel luminoso de tráfico urbano durante la noche.",
+    "createdByHandle": "@tu_redaccion",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 2840,
+    "discussionCount": 68,
+    "tabs": [
+      "para-ti",
+      "nacional",
+      "sociedad"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con alertas urbanas en tiempo real.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  },
+  {
+    "slug": "economia-cotidiana-y-consumo",
+    "routeSlug": "economia+cotidiana+y+consumo",
+    "title": "Economía cotidiana y consumo",
+    "description": "Seguimiento compartido de precios, consumo responsable y cambios en tarifas energéticas que afectan al día a día.",
+    "bannerUrl": "https://images.unsplash.com/photo-1518459031867-a89b944bffe4?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Persona revisando gráficos económicos en una tableta.",
+    "createdByHandle": "@agenciaglobal",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 1920,
+    "discussionCount": 42,
+    "tabs": [
+      "para-ti",
+      "nacional"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con economía cotidiana y consumo.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  },
+  {
+    "slug": "clima-extremo-y-emergencias",
+    "routeSlug": "clima+extremo+y+emergencias",
+    "title": "Clima extremo y emergencias",
+    "description": "Canal para alertas meteorológicas, rutas seguras y reportes de daños tras tormentas.",
+    "bannerUrl": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Nubes de tormenta sobre una ciudad costera.",
+    "createdByHandle": "@RadioCosta",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 3210,
+    "discussionCount": 75,
+    "tabs": [
+      "para-ti",
+      "sociedad",
+      "internacional"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con clima extremo y emergencias.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  },
+  {
+    "slug": "movilidad-urbana-y-transporte",
+    "routeSlug": "movilidad+urbana+y+transporte",
+    "title": "Movilidad urbana y transporte",
+    "description": "Mesa abierta para analizar cambios en líneas de transporte, cortes y planes de movilidad sostenible.",
+    "bannerUrl": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Cruce urbano con tráfico y señalización luminosa.",
+    "createdByHandle": "@SevillaMueve",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 1675,
+    "discussionCount": 39,
+    "tabs": [
+      "nacional",
+      "sociedad"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con movilidad urbana y transporte.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  },
+  {
+    "slug": "escala-internacional",
+    "routeSlug": "escala+internacional",
+    "title": "Escala internacional",
+    "description": "Cobertura colaborativa de cumbres, acuerdos multilaterales y coyunturas que impactan en Europa.",
+    "bannerUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Sala de conferencias con personas en una mesa redonda.",
+    "createdByHandle": "@agenciaglobal",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 2450,
+    "discussionCount": 58,
+    "tabs": [
+      "internacional"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con escala internacional.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  },
+  {
+    "slug": "barrios-seguros",
+    "routeSlug": "barrios+seguros",
+    "title": "Barrios seguros",
+    "description": "Mapa colaborativo de incidencias, alertas de seguridad y rutas de apoyo vecinal.",
+    "bannerUrl": "https://images.unsplash.com/photo-1486308510493-aa64833637b9?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Mapa urbano iluminado sobre una mesa de trabajo.",
+    "createdByHandle": "@BilbaoVigilante",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 980,
+    "discussionCount": 21,
+    "tabs": [
+      "sociedad",
+      "nacional"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con barrios seguros.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  },
+  {
+    "slug": "cultura-local-y-agendas",
+    "routeSlug": "cultura+local+y+agendas",
+    "title": "Cultura local y agendas",
+    "description": "Agenda compartida de festivales, exposiciones y encuentros culturales con verificación de horarios.",
+    "bannerUrl": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Escenario con luces de evento cultural.",
+    "createdByHandle": "@RadioCosta",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 1265,
+    "discussionCount": 34,
+    "tabs": [
+      "cultura"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con cultura local y agendas.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  },
+  {
+    "slug": "deporte-comunitario",
+    "routeSlug": "deporte+comunitario",
+    "title": "Deporte comunitario",
+    "description": "Seguimiento de ligas locales, clubes de barrio y cobertura de eventos deportivos con participación ciudadana.",
+    "bannerUrl": "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Campo deportivo iluminado al atardecer.",
+    "createdByHandle": "@tu_redaccion",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 1540,
+    "discussionCount": 29,
+    "tabs": [
+      "deportes"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con deporte comunitario.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  },
+  {
+    "slug": "investigacion-publica",
+    "routeSlug": "investigacion+publica",
+    "title": "Investigación pública",
+    "description": "Espacio para compartir hallazgos, documentos abiertos y procesos de verificación colaborativa.",
+    "bannerUrl": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Mesa con documentos y portátiles durante una investigación.",
+    "createdByHandle": "@agenciaglobal",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 2110,
+    "discussionCount": 51,
+    "tabs": [
+      "para-ti",
+      "nacional"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con investigación pública.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  },
+  {
+    "slug": "vivienda-y-ciudad",
+    "routeSlug": "vivienda+y+ciudad",
+    "title": "Vivienda y ciudad",
+    "description": "Conversación sobre alquileres, vivienda pública y reportes de nuevas promociones urbanas.",
+    "bannerUrl": "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Bloques de viviendas en un barrio urbano.",
+    "createdByHandle": "@BilbaoVigilante",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 1435,
+    "discussionCount": 26,
+    "tabs": [
+      "sociedad",
+      "nacional"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con vivienda y ciudad.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  },
+  {
+    "slug": "salud-publica-y-bienestar",
+    "routeSlug": "salud+publica+y+bienestar",
+    "title": "Salud pública y bienestar",
+    "description": "Resumenes diarios de campañas, alertas sanitarias y recursos comunitarios verificados.",
+    "bannerUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Profesionales de salud en un pasillo hospitalario.",
+    "createdByHandle": "@RadioCosta",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 1750,
+    "discussionCount": 33,
+    "tabs": [
+      "sociedad"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con salud pública y bienestar.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  },
+  {
+    "slug": "innovacion-local",
+    "routeSlug": "innovacion+local",
+    "title": "Innovación local",
+    "description": "Buenas prácticas de innovación cívica, pilotos tecnológicos y laboratorios ciudadanos.",
+    "bannerUrl": "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Mesa con prototipos tecnológicos y portátiles.",
+    "createdByHandle": "@tu_redaccion",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 1180,
+    "discussionCount": 19,
+    "tabs": [
+      "cultura",
+      "sociedad"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con innovación local.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  },
+  {
+    "slug": "deportes-de-elite",
+    "routeSlug": "deportes+de+elite",
+    "title": "Deportes de élite",
+    "description": "Cobertura cruzada de competiciones internacionales, análisis de rendimiento y agenda de partidos.",
+    "bannerUrl": "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
+    "bannerAlt": "Estadio iluminado durante una competición.",
+    "createdByHandle": "@agenciaglobal",
+    "createdAt": "2024-01-15T09:00:00.000Z",
+    "memberCount": 2380,
+    "discussionCount": 47,
+    "tabs": [
+      "deportes",
+      "internacional"
+    ],
+    "rules": [
+      "Publica contenido verificable y relacionado con deportes de élite.",
+      "Usa un lenguaje respetuoso en opiniones y respuestas.",
+      "Evita duplicados; añade contexto nuevo antes de publicar.",
+      "No compartas datos personales ni información sensible.",
+      "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
+      "No utilices títulos engañosos ni fuera de contexto.",
+      "Señala claramente cuando una publicación sea actualización de otra."
+    ],
+    "bannedHandles": []
+  }
+]

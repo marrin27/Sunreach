@@ -1,0 +1,275 @@
+[
+  {
+    "forumSlug": "alertas-urbanas-en-tiempo-real",
+    "profileHandle": "@tu_redaccion",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.038Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "alertas-urbanas-en-tiempo-real",
+    "profileHandle": "@BilbaoVigilante",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.041Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "alertas-urbanas-en-tiempo-real",
+    "profileHandle": "@SevillaMueve",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.041Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "economia-cotidiana-y-consumo",
+    "profileHandle": "@agenciaglobal",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.043Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "economia-cotidiana-y-consumo",
+    "profileHandle": "@RadioCosta",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.043Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "economia-cotidiana-y-consumo",
+    "profileHandle": "@tu_redaccion",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.043Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "clima-extremo-y-emergencias",
+    "profileHandle": "@RadioCosta",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.044Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "clima-extremo-y-emergencias",
+    "profileHandle": "@tu_redaccion",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.044Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "clima-extremo-y-emergencias",
+    "profileHandle": "@agenciaglobal",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.044Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "movilidad-urbana-y-transporte",
+    "profileHandle": "@SevillaMueve",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.044Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "movilidad-urbana-y-transporte",
+    "profileHandle": "@BilbaoVigilante",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.044Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "movilidad-urbana-y-transporte",
+    "profileHandle": "@tu_redaccion",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.044Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "escala-internacional",
+    "profileHandle": "@agenciaglobal",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.045Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "escala-internacional",
+    "profileHandle": "@tu_redaccion",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.045Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "escala-internacional",
+    "profileHandle": "@RadioCosta",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.045Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "barrios-seguros",
+    "profileHandle": "@BilbaoVigilante",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.045Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "barrios-seguros",
+    "profileHandle": "@SevillaMueve",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.046Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "barrios-seguros",
+    "profileHandle": "@tu_redaccion",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.046Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "cultura-local-y-agendas",
+    "profileHandle": "@RadioCosta",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.046Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "cultura-local-y-agendas",
+    "profileHandle": "@agenciaglobal",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.046Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "cultura-local-y-agendas",
+    "profileHandle": "@tu_redaccion",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.046Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "deporte-comunitario",
+    "profileHandle": "@tu_redaccion",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.046Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "deporte-comunitario",
+    "profileHandle": "@SevillaMueve",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.046Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "deporte-comunitario",
+    "profileHandle": "@BilbaoVigilante",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.046Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "investigacion-publica",
+    "profileHandle": "@agenciaglobal",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.047Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "investigacion-publica",
+    "profileHandle": "@RadioCosta",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.047Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "investigacion-publica",
+    "profileHandle": "@tu_redaccion",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.047Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "vivienda-y-ciudad",
+    "profileHandle": "@BilbaoVigilante",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.047Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "vivienda-y-ciudad",
+    "profileHandle": "@SevillaMueve",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.047Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "vivienda-y-ciudad",
+    "profileHandle": "@tu_redaccion",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.047Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "salud-publica-y-bienestar",
+    "profileHandle": "@RadioCosta",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.048Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "salud-publica-y-bienestar",
+    "profileHandle": "@agenciaglobal",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.048Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "salud-publica-y-bienestar",
+    "profileHandle": "@tu_redaccion",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.048Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "innovacion-local",
+    "profileHandle": "@tu_redaccion",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.048Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "innovacion-local",
+    "profileHandle": "@agenciaglobal",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.048Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "innovacion-local",
+    "profileHandle": "@RadioCosta",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.048Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "deportes-de-elite",
+    "profileHandle": "@agenciaglobal",
+    "role": "admin",
+    "memberSince": "2026-05-14T16:35:36.049Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "deportes-de-elite",
+    "profileHandle": "@tu_redaccion",
+    "role": "moderador",
+    "memberSince": "2026-05-14T16:35:36.049Z",
+    "status": "active"
+  },
+  {
+    "forumSlug": "deportes-de-elite",
+    "profileHandle": "@BilbaoVigilante",
+    "role": "miembro",
+    "memberSince": "2026-05-14T16:35:36.049Z",
+    "status": "active"
+  }
+]

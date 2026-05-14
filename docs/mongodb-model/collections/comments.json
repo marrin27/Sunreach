@@ -1,0 +1,1336 @@
+[
+  {
+    "legacyKey": "comment:1-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:1",
+    "parentLegacyKey": null,
+    "authorHandle": "@laracampos",
+    "handle": "@laracampos",
+    "newsedAt": "2024-10-18T08:53:00.000Z",
+    "text": "Ojo al dato: el borrador incluye objetivos vinculantes de eficiencia. Esto puede cambiar el plan de inversiones de las eléctricas en 2024.",
+    "likes": 214,
+    "dislikes": 4,
+    "isVerified": true
+  },
+  {
+    "legacyKey": "comment:1-1-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:1",
+    "parentLegacyKey": "comment:1-1",
+    "authorHandle": "@datahub_energy",
+    "handle": "@datahub_energy",
+    "newsedAt": "2024-10-18T09:01:00.000Z",
+    "text": "Estamos actualizando la hoja de cálculo en vivo con el detalle de consumo previsto por país.",
+    "likes": 61,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:1-1-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:1",
+    "parentLegacyKey": "comment:1-1",
+    "authorHandle": "@maria_grid",
+    "handle": "@maria_grid",
+    "newsedAt": "2024-10-18T09:04:00.000Z",
+    "text": "Las comercializadoras ya piden webinar urgente con la CNMC para saber cómo reportar el nuevo tope.",
+    "likes": 43,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:1-1-3",
+    "targetType": "news",
+    "targetLegacyKey": "news:1",
+    "parentLegacyKey": "comment:1-1",
+    "authorHandle": "@ec_publica",
+    "handle": "@ec_publica",
+    "newsedAt": "2024-10-18T09:06:00.000Z",
+    "text": "Si fijan revisión trimestral habrá que reescribir todos los presupuestos autonómicos de energía.",
+    "likes": 52,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:1-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:1",
+    "parentLegacyKey": null,
+    "authorHandle": "@gabrielstream",
+    "handle": "@gabrielstream",
+    "newsedAt": "2024-10-18T09:07:00.000Z",
+    "text": "¿Algún país se opuso? Porque si Alemania duda, esto no pasa del titular.",
+    "likes": 131,
+    "dislikes": 12
+  },
+  {
+    "legacyKey": "comment:1-2-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:1",
+    "parentLegacyKey": "comment:1-2",
+    "authorHandle": "@an_brussels",
+    "handle": "@an_brussels",
+    "newsedAt": "2024-10-18T09:09:00.000Z",
+    "text": "Polonia pidió salvaguarda para industrias intensivas. Alemania se sumó si hay auditoría semestral.",
+    "likes": 38,
+    "dislikes": 4
+  },
+  {
+    "legacyKey": "comment:1-2-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:1",
+    "parentLegacyKey": "comment:1-2",
+    "authorHandle": "@foro_ener",
+    "handle": "@foro_ener",
+    "newsedAt": "2024-10-18T09:12:00.000Z",
+    "text": "Atentos al anexo tercero: fija cupo de importaciones LNG con prima especial hasta marzo.",
+    "likes": 29,
+    "dislikes": 3
+  },
+  {
+    "legacyKey": "comment:1-3",
+    "targetType": "news",
+    "targetLegacyKey": "news:1",
+    "parentLegacyKey": null,
+    "authorHandle": "@psinfiltro",
+    "handle": "@psinfiltro",
+    "newsedAt": "2024-10-18T09:16:00.000Z",
+    "text": "El compromiso real será cuánto inviertan en infraestructura para almacenamiento. Seguimos el minuto a minuto.",
+    "likes": 87,
+    "dislikes": 3
+  },
+  {
+    "legacyKey": "comment:1-3-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:1",
+    "parentLegacyKey": "comment:1-3",
+    "authorHandle": "@almacena_datos",
+    "handle": "@almacena_datos",
+    "newsedAt": "2024-10-18T09:20:00.000Z",
+    "text": "El borrador fija 2.400 millones para depósitos subterráneos. Falta ver cómo lo financian.",
+    "likes": 41,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:1-d1",
+    "targetType": "news",
+    "targetLegacyKey": "news:1",
+    "parentLegacyKey": null,
+    "authorHandle": "@nodoverifica",
+    "handle": "@nodoverifica",
+    "newsedAt": "2024-10-18T09:21:00.000Z",
+    "text": "Cruce de datos con las actas preliminares muestra cifras distintas a las difundidas en la rueda de prensa.",
+    "likes": 64,
+    "dislikes": 1,
+    "mode": "discursion",
+    "intent": "refutar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
+          "alt": "Tabla de consumo energético comparado"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:1-d2",
+    "targetType": "news",
+    "targetLegacyKey": "news:1",
+    "parentLegacyKey": null,
+    "authorHandle": "@ec_publica",
+    "handle": "@ec_publica",
+    "newsedAt": "2024-10-18T09:23:00.000Z",
+    "text": "Resumen visual del precio tope por mercados mayoristas frente al consumo residencial en el último trimestre.",
+    "likes": 41,
+    "dislikes": 1,
+    "mode": "discursion",
+    "intent": "aclarar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Gráfico de tope del gas por país"
+        },
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Comparativa de consumo eléctrico semanal"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:2-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:2",
+    "parentLegacyKey": null,
+    "authorHandle": "@helenapitlane",
+    "handle": "@helenapitlane",
+    "newsedAt": "2024-10-18T06:51:00.000Z",
+    "text": "El nuevo piso reduce 0.18s por vuelta según telemetría interna. Van con todo para cerrar subcampeonato.",
+    "likes": 256,
+    "dislikes": 8
+  },
+  {
+    "legacyKey": "comment:2-1-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:2",
+    "parentLegacyKey": "comment:2-1",
+    "authorHandle": "@tobiracing",
+    "handle": "@tobiracing",
+    "newsedAt": "2024-10-18T07:03:00.000Z",
+    "text": "Confirmado en la planilla FIA: sensor en eje trasero para estudiar degradación en stint largo.",
+    "likes": 48,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:2-1-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:2",
+    "parentLegacyKey": "comment:2-1",
+    "authorHandle": "@boxeslatam",
+    "handle": "@boxeslatam",
+    "newsedAt": "2024-10-18T07:09:00.000Z",
+    "text": "La telemetría filtrada muestra mejora de tracción en curva 11. McLaren lo probará en simulador nocturno.",
+    "likes": 32,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:2-1-3",
+    "targetType": "news",
+    "targetLegacyKey": "news:2",
+    "parentLegacyKey": "comment:2-1",
+    "authorHandle": "@pitwall_ing",
+    "handle": "@pitwall_ing",
+    "newsedAt": "2024-10-18T07:15:00.000Z",
+    "text": "Atentos a los sensores de presión: si llueve en Austin tocará recalibrar el ala trasera.",
+    "likes": 27,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:2-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:2",
+    "parentLegacyKey": null,
+    "authorHandle": "@mlanewsa",
+    "handle": "@mlanewsa",
+    "newsedAt": "2024-10-18T07:15:00.000Z",
+    "text": "Ferrari probó algo similar en Monza y terminaron desmontándolo. O se adaptan rápido o pierden viernes entero.",
+    "likes": 142,
+    "dislikes": 17
+  },
+  {
+    "legacyKey": "comment:2-2-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:2",
+    "parentLegacyKey": "comment:2-2",
+    "authorHandle": "@racingdata",
+    "handle": "@racingdata",
+    "newsedAt": "2024-10-18T07:21:00.000Z",
+    "text": "La correlación túnel-pista fue 0.78 en Monza. Si McLaren clava Austin, Ferrari tendrá que copiar mapa.",
+    "likes": 24,
+    "dislikes": 3
+  },
+  {
+    "legacyKey": "comment:2-3",
+    "targetType": "news",
+    "targetLegacyKey": "news:2",
+    "parentLegacyKey": null,
+    "authorHandle": "@ctiming",
+    "handle": "@ctiming",
+    "newsedAt": "2024-10-18T07:45:00.000Z",
+    "text": "Horner dijo en la radio que mirarán onboard de Norris para Qualy. Esto ya es guerra fría aerodinámica.",
+    "likes": 119,
+    "dislikes": 9
+  },
+  {
+    "legacyKey": "comment:2-3-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:2",
+    "parentLegacyKey": "comment:2-3",
+    "authorHandle": "@fangarage",
+    "handle": "@fangarage",
+    "newsedAt": "2024-10-18T07:57:00.000Z",
+    "text": "Checo también pidió cámara térmica. Quieren ver cómo gestiona McLaren el blistering.",
+    "likes": 21,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:2-3-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:2",
+    "parentLegacyKey": "comment:2-3",
+    "authorHandle": "@lauraovercut",
+    "handle": "@lauraovercut",
+    "newsedAt": "2024-10-18T08:09:00.000Z",
+    "text": "Si cae safety temprano, la estrategia de Norris es doble parada. Se filtró briefing interno.",
+    "likes": 19,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:2-d1",
+    "targetType": "news",
+    "targetLegacyKey": "news:2",
+    "parentLegacyKey": null,
+    "authorHandle": "@boxdata",
+    "handle": "@boxdata",
+    "newsedAt": "2024-10-18T08:03:00.000Z",
+    "text": "Comparativa de cargas muestra que el nuevo piso gana velocidad media sin penalizar degradación en tanda larga.",
+    "likes": 51,
+    "dislikes": 2,
+    "mode": "discursion",
+    "intent": "aclarar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+          "alt": "Gráfico de rendimiento de monoplaza"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:2-d2",
+    "targetType": "news",
+    "targetLegacyKey": "news:2",
+    "parentLegacyKey": null,
+    "authorHandle": "@an_brussels",
+    "handle": "@an_brussels",
+    "newsedAt": "2024-10-18T07:57:00.000Z",
+    "text": "Datos de telemetría filtrada señalan pérdida de tracción al salir de curva 11 con el ala actual.",
+    "likes": 36,
+    "dislikes": 4,
+    "mode": "discursion",
+    "intent": "refutar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Mapa de calor de telemetría en Austin"
+        },
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1200&q=80&sat=-50",
+          "alt": "Comparativa de trazadas en sector dos"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:3-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:3",
+    "parentLegacyKey": null,
+    "authorHandle": "@mapasurbanos",
+    "handle": "@mapasurbanos",
+    "newsedAt": "2024-10-18T03:27:00.000Z",
+    "text": "El mapa comparativo 2019 vs 2023 es brutal. Gracias por liberar los datos en CSV.",
+    "likes": 401,
+    "dislikes": 6
+  },
+  {
+    "legacyKey": "comment:3-1-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:3",
+    "parentLegacyKey": "comment:3-1",
+    "authorHandle": "@geolab_io",
+    "handle": "@geolab_io",
+    "newsedAt": "2024-10-18T03:45:00.000Z",
+    "text": "Importamos las capas a QGIS y ya vemos correlación con licencias turísticas.",
+    "likes": 58,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:3-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:3",
+    "parentLegacyKey": null,
+    "authorHandle": "@irene_housing",
+    "handle": "@irene_housing",
+    "newsedAt": "2024-10-18T04:03:00.000Z",
+    "text": "Ya tengo cita con inquilinos para comentar el reportaje. Las cifras por barrio explican por qué suben los desahucios.",
+    "likes": 318,
+    "dislikes": 11
+  },
+  {
+    "legacyKey": "comment:3-2-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:3",
+    "parentLegacyKey": "comment:3-2",
+    "authorHandle": "@frentevecinal",
+    "handle": "@frentevecinal",
+    "newsedAt": "2024-10-18T04:21:00.000Z",
+    "text": "Vamos a usarlo en la asamblea del sábado. Gracias por el acceso anticipado.",
+    "likes": 77,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:3-2-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:3",
+    "parentLegacyKey": "comment:3-2",
+    "authorHandle": "@obsalquiler",
+    "handle": "@obsalquiler",
+    "newsedAt": "2024-10-18T04:33:00.000Z",
+    "text": "El dataset incluye hipotecas por distrito. Eso permite cruzar con los desalojos de 2022.",
+    "likes": 49,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:3-3",
+    "targetType": "news",
+    "targetLegacyKey": "news:3",
+    "parentLegacyKey": null,
+    "authorHandle": "@nuriReporter",
+    "handle": "@nuriReporter",
+    "newsedAt": "2024-10-18T04:45:00.000Z",
+    "text": "Dejen fijo el gráfico de inversión extranjera. Da contexto a la historia de Airbnb en Latinoamérica.",
+    "likes": 195,
+    "dislikes": 5
+  },
+  {
+    "legacyKey": "comment:3-3-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:3",
+    "parentLegacyKey": "comment:3-3",
+    "authorHandle": "@datos_turismo",
+    "handle": "@datos_turismo",
+    "newsedAt": "2024-10-18T05:03:00.000Z",
+    "text": "Les mandamos comparativa con Lisboa y Ciudad de México para complementar la historia.",
+    "likes": 33,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:3-d1",
+    "targetType": "news",
+    "targetLegacyKey": "news:3",
+    "parentLegacyKey": null,
+    "authorHandle": "@geolab_io",
+    "handle": "@geolab_io",
+    "newsedAt": "2024-10-18T05:09:00.000Z",
+    "text": "Mapa de calor de licencias turísticas sobrepuestos al padrón. Incluye capas editables para contrastar.",
+    "likes": 89,
+    "dislikes": 2,
+    "mode": "discursion",
+    "intent": "aclarar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Mapa de calor con licencias turísticas"
+        },
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1451186859696-371d9477be93?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Comparativa de barrios con más vivienda turística"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:3-d2",
+    "targetType": "news",
+    "targetLegacyKey": "news:3",
+    "parentLegacyKey": null,
+    "authorHandle": "@frentevecinal",
+    "handle": "@frentevecinal",
+    "newsedAt": "2024-10-18T05:21:00.000Z",
+    "text": "En el dataset falta la serie histórica previa a 2017, así que contrastamos con registros municipales y cambian los totales.",
+    "likes": 63,
+    "dislikes": 7,
+    "mode": "discursion",
+    "intent": "refutar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1483356256511-b48749959172?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Tabla comparativa de viviendas turísticas 2015-2023"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:4-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:4",
+    "parentLegacyKey": null,
+    "authorHandle": "@meteoourense",
+    "handle": "@meteoourense",
+    "newsedAt": "2024-10-18T09:47:00.000Z",
+    "text": "Confirmamos ráfagas de 90 km/h en la estación del puerto. Subimos vídeo en breve.",
+    "likes": 173,
+    "dislikes": 3
+  },
+  {
+    "legacyKey": "comment:4-1-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:4",
+    "parentLegacyKey": "comment:4-1",
+    "authorHandle": "@alertas_gal",
+    "handle": "@alertas_gal",
+    "newsedAt": "2024-10-18T09:49:00.000Z",
+    "text": "Protección Civil despliega generadores en A Gudiña. Aviso naranja hasta las 05:00.",
+    "likes": 36,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:4-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:4",
+    "parentLegacyKey": null,
+    "authorHandle": "@camilatrafic",
+    "handle": "@camilatrafic",
+    "newsedAt": "2024-10-18T09:51:00.000Z",
+    "text": "La A-52 ya tiene desvío preventivo. Eviten salir si no es imprescindible.",
+    "likes": 142,
+    "dislikes": 7
+  },
+  {
+    "legacyKey": "comment:4-2-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:4",
+    "parentLegacyKey": "comment:4-2",
+    "authorHandle": "@dgt_noroeste",
+    "handle": "@dgt_noroeste",
+    "newsedAt": "2024-10-18T09:53:00.000Z",
+    "text": "Se habilita carril reversible entre Verín y Xinzo. Actualizaremos cada 30 minutos.",
+    "likes": 28,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:4-3",
+    "targetType": "news",
+    "targetLegacyKey": "news:4",
+    "parentLegacyKey": null,
+    "authorHandle": "@edumeteo",
+    "handle": "@edumeteo",
+    "newsedAt": "2024-10-18T09:55:00.000Z",
+    "text": "Gracias por el radar en tiempo real. La celda llega a Ponferrada a las 23:40 según modelo WRF.",
+    "likes": 121,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:4-3-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:4",
+    "parentLegacyKey": "comment:4-3",
+    "authorHandle": "@radarcastilla",
+    "handle": "@radarcastilla",
+    "newsedAt": "2024-10-18T09:57:00.000Z",
+    "text": "El modelo ICON coincide con WRF. Se espera granizo mediano en El Bierzo.",
+    "likes": 23,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:4-3-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:4",
+    "parentLegacyKey": "comment:4-3",
+    "authorHandle": "@meteolugo",
+    "handle": "@meteolugo",
+    "newsedAt": "2024-10-18T09:59:00.000Z",
+    "text": "Nuestra estación marca 12 litros en 20 minutos. Alerta en comarcas interiores.",
+    "likes": 19,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:4-d1",
+    "targetType": "news",
+    "targetLegacyKey": "news:4",
+    "parentLegacyKey": null,
+    "authorHandle": "@radarcastilla",
+    "handle": "@radarcastilla",
+    "newsedAt": "2024-10-18T10:00:00.000Z",
+    "text": "Secuencia del radar mostrando la celda que cruza el Bierzo. Incluimos acumulado previsto y ráfagas.",
+    "likes": 54,
+    "dislikes": 1,
+    "mode": "discursion",
+    "intent": "aclarar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1476611338391-6f395a0ebc71?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Mapa de radar con acumulados previstos"
+        },
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Ráfagas de viento en el frente frío"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:4-d2",
+    "targetType": "news",
+    "targetLegacyKey": "news:4",
+    "parentLegacyKey": null,
+    "authorHandle": "@alertas_gal",
+    "handle": "@alertas_gal",
+    "newsedAt": "2024-10-18T10:03:00.000Z",
+    "text": "El modelo AROME rebaja la intensidad en Lugo; el aviso rojo no aplica al interior según últimos pases.",
+    "likes": 37,
+    "dislikes": 5,
+    "mode": "discursion",
+    "intent": "refutar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1502303756782-975c768d6563?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Salida modelo AROME sobre Galicia"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:5-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:5",
+    "parentLegacyKey": null,
+    "authorHandle": "@noeliacodes",
+    "handle": "@noeliacodes",
+    "newsedAt": "2024-10-17T15:15:00.000Z",
+    "text": "Esto obliga a TikTok a mover ficha en disclosure. Revisen la letra pequeña: penalización si ocultas procedencia.",
+    "likes": 267,
+    "dislikes": 15,
+    "isVerified": true
+  },
+  {
+    "legacyKey": "comment:5-1-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:5",
+    "parentLegacyKey": "comment:5-1",
+    "authorHandle": "@legaltechnow",
+    "handle": "@legaltechnow",
+    "newsedAt": "2024-10-17T15:33:00.000Z",
+    "text": "El contrato piloto obliga a etiquetar antes de las 24 horas o se suspende la cuenta publicitaria.",
+    "likes": 46,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:5-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:5",
+    "parentLegacyKey": null,
+    "authorHandle": "@streaming_ins",
+    "handle": "@streaming_ins",
+    "newsedAt": "2024-10-17T15:51:00.000Z",
+    "text": "Las agencias ya piden dashboard compartido para revisar cuántas piezas detectó la IA. Buen paso.",
+    "likes": 189,
+    "dislikes": 9
+  },
+  {
+    "legacyKey": "comment:5-2-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:5",
+    "parentLegacyKey": "comment:5-2",
+    "authorHandle": "@martech_club",
+    "handle": "@martech_club",
+    "newsedAt": "2024-10-17T16:09:00.000Z",
+    "text": "Meta incluirá alerta push para creativos cuando el clasificador marque una historia como IA.",
+    "likes": 28,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:5-3",
+    "targetType": "news",
+    "targetLegacyKey": "news:5",
+    "parentLegacyKey": null,
+    "authorHandle": "@javier_mod",
+    "handle": "@javier_mod",
+    "newsedAt": "2024-10-17T16:21:00.000Z",
+    "text": "Trabajo en el piloto. El etiquetado se añade en menos de 45 segundos tras subir la historia.",
+    "likes": 165,
+    "dislikes": 6
+  },
+  {
+    "legacyKey": "comment:5-3-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:5",
+    "parentLegacyKey": "comment:5-3",
+    "authorHandle": "@iapolicies",
+    "handle": "@iapolicies",
+    "newsedAt": "2024-10-17T16:45:00.000Z",
+    "text": "¿Aplicará también a reels patrocinados? El documento interno lo deja en manos del anunciante.",
+    "likes": 24,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:5-d1",
+    "targetType": "news",
+    "targetLegacyKey": "news:5",
+    "parentLegacyKey": null,
+    "authorHandle": "@legaltechnow",
+    "handle": "@legaltechnow",
+    "newsedAt": "2024-10-17T16:51:00.000Z",
+    "text": "Publicamos captura del contrato piloto donde se detalla el campo obligatorio para marcar IA.",
+    "likes": 72,
+    "dislikes": 3,
+    "mode": "discursion",
+    "intent": "aclarar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Captura de contrato piloto de etiquetado IA"
+        },
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Detalle de cláusulas de disclosure"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:5-d2",
+    "targetType": "news",
+    "targetLegacyKey": "news:5",
+    "parentLegacyKey": null,
+    "authorHandle": "@iapolicies",
+    "handle": "@iapolicies",
+    "newsedAt": "2024-10-17T17:03:00.000Z",
+    "text": "El documento interno contradice el tiempo de 45 segundos: en pruebas tardó casi 3 minutos.",
+    "likes": 58,
+    "dislikes": 6,
+    "mode": "discursion",
+    "intent": "refutar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80&sat=-20",
+          "alt": "Captura de cronómetro del flujo de etiquetado"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:6-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:6",
+    "parentLegacyKey": null,
+    "authorHandle": "@agenda_indie",
+    "handle": "@agenda_indie",
+    "newsedAt": "2024-10-18T00:27:00.000Z",
+    "text": "Se agotan los abonos de domingo. El streaming será vía app municipal y YouTube simultáneo.",
+    "likes": 203,
+    "dislikes": 5
+  },
+  {
+    "legacyKey": "comment:6-1-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:6",
+    "parentLegacyKey": "comment:6-1",
+    "authorHandle": "@ticketradar",
+    "handle": "@ticketradar",
+    "newsedAt": "2024-10-18T00:45:00.000Z",
+    "text": "Confirman segunda tanda de entradas el viernes a las 10:00. Venta sólo online.",
+    "likes": 31,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:6-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:6",
+    "parentLegacyKey": null,
+    "authorHandle": "@lupeenvivo",
+    "handle": "@lupeenvivo",
+    "newsedAt": "2024-10-18T01:09:00.000Z",
+    "text": "Necesitamos mapa de escenarios. ¿Lo publican mañana?",
+    "likes": 118,
+    "dislikes": 7
+  },
+  {
+    "legacyKey": "comment:6-2-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:6",
+    "parentLegacyKey": "comment:6-2",
+    "authorHandle": "@culturajoven",
+    "handle": "@culturajoven",
+    "newsedAt": "2024-10-18T01:21:00.000Z",
+    "text": "El área de prensa dijo que suben PDF interactivo con accesos y horarios nocturnos.",
+    "likes": 22,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:6-2-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:6",
+    "parentLegacyKey": "comment:6-2",
+    "authorHandle": "@mapafestival",
+    "handle": "@mapafestival",
+    "newsedAt": "2024-10-18T01:27:00.000Z",
+    "text": "Preparando versión en Google Maps con rutas accesibles. La compartimos en unas horas.",
+    "likes": 18,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:6-3",
+    "targetType": "news",
+    "targetLegacyKey": "news:6",
+    "parentLegacyKey": null,
+    "authorHandle": "@santiagocrew",
+    "handle": "@santiagocrew",
+    "newsedAt": "2024-10-18T01:33:00.000Z",
+    "text": "El documental del año pasado quedó libre en Vimeo. Buenísima decisión sumar archivo.",
+    "likes": 149,
+    "dislikes": 6
+  },
+  {
+    "legacyKey": "comment:6-3-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:6",
+    "parentLegacyKey": "comment:6-3",
+    "authorHandle": "@archivosonidos",
+    "handle": "@archivosonidos",
+    "newsedAt": "2024-10-18T01:51:00.000Z",
+    "text": "Estamos remasterizando los shows de Trueno de 2022. Van a quedar en 4K.",
+    "likes": 26,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:6-d1",
+    "targetType": "news",
+    "targetLegacyKey": "news:6",
+    "parentLegacyKey": null,
+    "authorHandle": "@mapafestival",
+    "handle": "@mapafestival",
+    "newsedAt": "2024-10-18T01:45:00.000Z",
+    "text": "Aquí va el plano interactivo con accesos, baños y puntos accesibles. Incluimos miniatura para cada escenario.",
+    "likes": 84,
+    "dislikes": 2,
+    "mode": "discursion",
+    "intent": "aclarar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1523419400524-21184e9b30d8?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Plano general del festival"
+        },
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Detalle de escenarios y accesos"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:6-d2",
+    "targetType": "news",
+    "targetLegacyKey": "news:6",
+    "parentLegacyKey": null,
+    "authorHandle": "@agenda_indie",
+    "handle": "@agenda_indie",
+    "newsedAt": "2024-10-18T01:57:00.000Z",
+    "text": "El PDF oficial no incluye los showcases de medianoche. Añadimos captura del cronograma que envió producción.",
+    "likes": 57,
+    "dislikes": 5,
+    "mode": "discursion",
+    "intent": "refutar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1519304754480-3f6f3f6a6519?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Cronograma alternativo con showcases"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:7-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": null,
+    "authorHandle": "@RadioCosta",
+    "handle": "@RadioCosta",
+    "newsedAt": "2024-10-18T04:21:00.000Z",
+    "text": "Confirmen si en el feed limpio va incluido el audio de sala o solo la mezcla de comentaristas.",
+    "likes": 42,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:7-1-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": "comment:7-1",
+    "authorHandle": "@agenciaglobal",
+    "handle": "@agenciaglobal",
+    "newsedAt": "2024-10-18T04:27:00.000Z",
+    "text": "Enviamos dos pistas: la mezcla internacional y el ambiente de sala independiente.",
+    "likes": 33,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:7-1-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": "comment:7-1",
+    "authorHandle": "@laracampos",
+    "handle": "@laracampos",
+    "newsedAt": "2024-10-18T04:33:00.000Z",
+    "text": "¿Podéis incluir metadata de idioma en el canal de descripción? Facilita a las radios locales.",
+    "likes": 21,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:7-2",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": null,
+    "authorHandle": "@SevillaMueve",
+    "handle": "@SevillaMueve",
+    "newsedAt": "2024-10-18T04:39:00.000Z",
+    "text": "En el plano cenital se ven tres focos con parpadeo. ¿Es deliberado o un fallo del dimmer?",
+    "likes": 18,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:7-2-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": "comment:7-2",
+    "authorHandle": "@agenciaglobal",
+    "handle": "@agenciaglobal",
+    "newsedAt": "2024-10-18T04:45:00.000Z",
+    "text": "Era una prueba de balance. Ajustamos a 24fps para evitar flicker en emisión.",
+    "likes": 15,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:7-3",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": null,
+    "authorHandle": "@an_brussels",
+    "handle": "@an_brussels",
+    "newsedAt": "2024-10-18T04:51:00.000Z",
+    "text": "Gracias por compartir el bruto. Vamos a sincronizar subtítulos en francés y neerlandés.",
+    "likes": 27,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:7-3-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": "comment:7-3",
+    "authorHandle": "@datahub_energy",
+    "handle": "@datahub_energy",
+    "newsedAt": "2024-10-18T05:03:00.000Z",
+    "text": "Subimos guía de marcas de tiempo en el drive compartido para facilitar el autogenerado.",
+    "likes": 13,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:7-4",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": null,
+    "authorHandle": "@foro_ener",
+    "handle": "@foro_ener",
+    "newsedAt": "2024-10-18T05:06:00.000Z",
+    "text": "¿Podéis fijar un marcador en el minuto 02:10 donde arranca la intervención del portavoz?",
+    "likes": 19,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:7-5",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": null,
+    "authorHandle": "@archivosonidos",
+    "handle": "@archivosonidos",
+    "newsedAt": "2024-10-18T05:15:00.000Z",
+    "text": "Si mantenéis la claqueta en plano inicial, podemos alinear los stems de inmediato.",
+    "likes": 24,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:7-5-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": "comment:7-5",
+    "authorHandle": "@agenciaglobal",
+    "handle": "@agenciaglobal",
+    "newsedAt": "2024-10-18T05:21:00.000Z",
+    "text": "La mantenemos fija en los tres bloques y añadimos texto de referencia.",
+    "likes": 16,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:7-6",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": null,
+    "authorHandle": "@psinfiltro",
+    "handle": "@psinfiltro",
+    "newsedAt": "2024-10-18T05:24:00.000Z",
+    "text": "En el modo con comentarios se ve perfecta la señal, gracias. Dejamos marcadores de los mejores momentos.",
+    "likes": 31,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:7-d1",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": null,
+    "authorHandle": "@RadioCosta",
+    "handle": "@RadioCosta",
+    "newsedAt": "2024-10-18T05:33:00.000Z",
+    "text": "Compartimos captura del feed limpio con doble pista y timecodes para sindicaciones.",
+    "likes": 44,
+    "dislikes": 1,
+    "mode": "discursion",
+    "intent": "aclarar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Captura del feed limpio con timecodes"
+        },
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Detalle de pistas de audio del directo"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:7-d2",
+    "targetType": "news",
+    "targetLegacyKey": "news:7",
+    "parentLegacyKey": null,
+    "authorHandle": "@SevillaMueve",
+    "handle": "@SevillaMueve",
+    "newsedAt": "2024-10-18T05:39:00.000Z",
+    "text": "Los focos siguen parpadeando en el plano cenital. Compartimos fotograma que lo muestra.",
+    "likes": 28,
+    "dislikes": 4,
+    "mode": "discursion",
+    "intent": "refutar",
+    "attachments": {
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1433838552652-f9a46b332c40?auto=format&fit=crop&w=1400&q=80",
+          "alt": "Fotograma con parpadeo en focos"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "legacyKey": "comment:ag-001-c1",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": null,
+    "authorHandle": "@laracampos",
+    "handle": "@laracampos",
+    "newsedAt": "2024-10-18T08:05:00.000Z",
+    "text": "Ojo al impacto regional del mecanismo. Están revisando contratos marco con comercializadoras locales en menos de 48 h.",
+    "likes": 214,
+    "dislikes": 4,
+    "isVerified": true
+  },
+  {
+    "legacyKey": "comment:ag-001-c1-r1",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c1",
+    "authorHandle": "@datahub_energy",
+    "handle": "@datahub_energy",
+    "newsedAt": "2024-10-18T08:12:00.000Z",
+    "text": "Tablero actualizado con las series horarias, añadimos comparativa con el trimestre anterior.",
+    "likes": 61,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:ag-001-c1-r2",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c1",
+    "authorHandle": "@maria_grid",
+    "handle": "@maria_grid",
+    "newsedAt": "2024-10-18T08:18:00.000Z",
+    "text": "Las comunidades energéticas piden sesión técnica esta tarde. Abrimos hilo colaborativo para preguntas.",
+    "likes": 43,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:ag-001-c1-r3",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c1",
+    "authorHandle": "@RadioCosta",
+    "handle": "@RadioCosta",
+    "newsedAt": "2024-10-18T08:24:00.000Z",
+    "text": "Estamos recopilando testimonios en directo. ¿Algún enlace fiable a los borradores técnicos?",
+    "likes": 29,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:ag-001-c1-r4",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c1",
+    "authorHandle": "@BilbaoMov",
+    "handle": "@BilbaoMov",
+    "newsedAt": "2024-10-18T08:26:00.000Z",
+    "text": "Hemos visto picos de demanda en estaciones clave. Subiremos un gráfico de aforos a mediodía.",
+    "likes": 22,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:ag-001-c1-r5",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c1",
+    "authorHandle": "@psinfiltro",
+    "handle": "@psinfiltro",
+    "newsedAt": "2024-10-18T08:31:00.000Z",
+    "text": "Actualizamos la pieza con la letra pequeña de los contratos. Hay cláusulas espejo en tres regiones.",
+    "likes": 51,
+    "dislikes": 3
+  },
+  {
+    "legacyKey": "comment:ag-001-c1-r6",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c1",
+    "authorHandle": "@an_brussels",
+    "handle": "@an_brussels",
+    "newsedAt": "2024-10-18T08:35:00.000Z",
+    "text": "Enviamos captura del anexo 4. Hay un glosario con métricas de resiliencia energética.",
+    "likes": 34,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:ag-001-c1-r7",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c1",
+    "authorHandle": "@radardeportivo",
+    "handle": "@radardeportivo",
+    "newsedAt": "2024-10-18T08:38:00.000Z",
+    "text": "En el circuito vimos protocolos similares para cortes de energía. ¿Algún paralelismo que podamos mencionar?",
+    "likes": 17,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:ag-001-c1-r8",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c1",
+    "authorHandle": "@laracampos",
+    "handle": "@laracampos",
+    "newsedAt": "2024-10-18T08:42:00.000Z",
+    "text": "Añadimos checklist de preguntas para la rueda de prensa. Incluye salvaguardas y plazos.",
+    "likes": 46,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:ag-001-c1-r9",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c1",
+    "authorHandle": "@datahub_energy",
+    "handle": "@datahub_energy",
+    "newsedAt": "2024-10-18T08:45:00.000Z",
+    "text": "Nuevo cuadro interactivo con escenarios de consumo. Importante: las hipótesis de base están documentadas.",
+    "likes": 39,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:ag-001-c1-r10",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c1",
+    "authorHandle": "@maria_grid",
+    "handle": "@maria_grid",
+    "newsedAt": "2024-10-18T08:48:00.000Z",
+    "text": "Ojo con la sección de alertas tempranas: se priorizarán nodos críticos urbanos.",
+    "likes": 28,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:ag-001-c2",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": null,
+    "authorHandle": "@psinfiltro",
+    "handle": "@psinfiltro",
+    "newsedAt": "2024-10-18T08:02:00.000Z",
+    "text": "Confirmado: la cláusula de emergencia contempla revisar los cupos de importación LNG cada 90 días.",
+    "likes": 87,
+    "dislikes": 3
+  },
+  {
+    "legacyKey": "comment:ag-001-c2-r1",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c2",
+    "authorHandle": "@an_brussels",
+    "handle": "@an_brussels",
+    "newsedAt": "2024-10-18T08:10:00.000Z",
+    "text": "Ese anexo detalla qué industrias tendrán acceso prioritario. Subimos extracto al drive comunitario.",
+    "likes": 38,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:ag-001-c2-r2",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c2",
+    "authorHandle": "@RadioCosta",
+    "handle": "@RadioCosta",
+    "newsedAt": "2024-10-18T08:14:00.000Z",
+    "text": "¿Algún calendario preliminar para las revisiones trimestrales? Estamos preparando cobertura regional.",
+    "likes": 19,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:ag-001-c2-r3",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c2",
+    "authorHandle": "@BilbaoMov",
+    "handle": "@BilbaoMov",
+    "newsedAt": "2024-10-18T08:16:00.000Z",
+    "text": "Enviamos métricas de consumo para la red de transporte. Pueden servir como caso de estrés.",
+    "likes": 21,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:ag-001-c2-r4",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c2",
+    "authorHandle": "@psinfiltro",
+    "handle": "@psinfiltro",
+    "newsedAt": "2024-10-18T08:19:00.000Z",
+    "text": "Tenemos acceso al borrador legal. Si alguien necesita revisar la cláusula de emergencia, avisad.",
+    "likes": 33,
+    "dislikes": 2
+  },
+  {
+    "legacyKey": "comment:ag-001-c2-r5",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c2",
+    "authorHandle": "@an_brussels",
+    "handle": "@an_brussels",
+    "newsedAt": "2024-10-18T08:22:00.000Z",
+    "text": "El anexo 6 habla de interoperabilidad con sistemas municipales. Subimos notas al drive.",
+    "likes": 27,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:ag-001-c2-r6",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c2",
+    "authorHandle": "@radardeportivo",
+    "handle": "@radardeportivo",
+    "newsedAt": "2024-10-18T08:25:00.000Z",
+    "text": "En campeonatos usamos matrices de contingencia. ¿Podrían servir como modelo para la priorización?",
+    "likes": 14,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:ag-001-c2-r7",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c2",
+    "authorHandle": "@laracampos",
+    "handle": "@laracampos",
+    "newsedAt": "2024-10-18T08:28:00.000Z",
+    "text": "Hay un cuadro de seguimiento ciudadano en marcha. Añadimos preguntas sobre impacto en tarifas.",
+    "likes": 25,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:ag-001-c2-r8",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c2",
+    "authorHandle": "@datahub_energy",
+    "handle": "@datahub_energy",
+    "newsedAt": "2024-10-18T08:33:00.000Z",
+    "text": "Subimos un CSV con los escenarios de importación. Incluye supuestos y fuentes.",
+    "likes": 31,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:ag-001-c2-r9",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c2",
+    "authorHandle": "@maria_grid",
+    "handle": "@maria_grid",
+    "newsedAt": "2024-10-18T08:36:00.000Z",
+    "text": "Recordad que el plan piloto empieza en tres nodos críticos. Compartiremos métricas de arranque.",
+    "likes": 23,
+    "dislikes": 0
+  },
+  {
+    "legacyKey": "comment:ag-001-c2-r10",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-001",
+    "parentLegacyKey": "comment:ag-001-c2",
+    "authorHandle": "@RadioCosta",
+    "handle": "@RadioCosta",
+    "newsedAt": "2024-10-18T08:40:00.000Z",
+    "text": "Dejamos un formulario para que oyentes envíen incidencias de suministro. Lo abrimos a las 10:00.",
+    "likes": 18,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:ag-002-c1",
+    "targetType": "news",
+    "targetLegacyKey": "news:ag-002",
+    "parentLegacyKey": null,
+    "authorHandle": "@BilbaoMov",
+    "handle": "@BilbaoMov",
+    "newsedAt": "2024-10-18T09:05:00.000Z",
+    "text": "Añadimos mapa colaborativo con las paradas en servicio y los refuerzos de autobús lanzadera.",
+    "likes": 54,
+    "dislikes": 1
+  },
+  {
+    "legacyKey": "comment:comment-ver-1",
+    "targetType": "news",
+    "targetLegacyKey": "news:news-ver-1",
+    "parentLegacyKey": null,
+    "authorHandle": "@lucia_duque",
+    "text": "Buen resumen. Importante que aclaren el presupuesto adicional para los alcorques.",
+    "newsedAt": "2024-04-17T08:03:00Z",
+    "likes": 15,
+    "dislikes": 0,
+    "handle": "@lucia_duque"
+  }
+]

@@ -1,0 +1,129 @@
+[
+  {
+    "legacyKey": "notification:notif-001",
+    "recipientHandle": "@tu_redaccion",
+    "actorHandle": null,
+    "source": {
+      "kind": "news",
+      "newsLegacyKey": "news:1"
+    },
+    "type": "subscriptions",
+    "eventText": "Nueva publicación"
+  },
+  {
+    "legacyKey": "notification:notif-002",
+    "recipientHandle": "@tu_redaccion",
+    "actorHandle": null,
+    "source": {
+      "kind": "news",
+      "newsLegacyKey": "news:6"
+    },
+    "type": "subscriptions",
+    "eventText": "Nueva publicación"
+  },
+  {
+    "legacyKey": "notification:notif-003",
+    "recipientHandle": "@tu_redaccion",
+    "actorHandle": null,
+    "source": {
+      "kind": "news",
+      "newsLegacyKey": "news:3"
+    },
+    "type": "subscriptions",
+    "eventText": "Nueva publicación"
+  },
+  {
+    "legacyKey": "notification:notif-004",
+    "recipientHandle": "@tu_redaccion",
+    "actorHandle": null,
+    "source": {
+      "kind": "reply",
+      "newsLegacyKey": "news:1",
+      "commentLegacyKey": "comment:1-1",
+      "replyLegacyKey": "comment:1-1-1"
+    },
+    "type": "replies",
+    "eventText": "Respondió a tu comentario"
+  },
+  {
+    "legacyKey": "notification:notif-005",
+    "recipientHandle": "@tu_redaccion",
+    "actorHandle": null,
+    "source": {
+      "kind": "reply",
+      "newsLegacyKey": "news:3",
+      "commentLegacyKey": "comment:3-2",
+      "replyLegacyKey": "comment:3-2-1"
+    },
+    "type": "replies",
+    "eventText": "Respondió a tu comentario"
+  },
+  {
+    "legacyKey": "notification:notif-006",
+    "recipientHandle": "@tu_redaccion",
+    "actorHandle": null,
+    "source": {
+      "kind": "reply",
+      "newsLegacyKey": "news:7",
+      "commentLegacyKey": "comment:7-1",
+      "replyLegacyKey": "comment:7-1-1"
+    },
+    "type": "replies",
+    "eventText": "Respondió a tu comentario"
+  },
+  {
+    "legacyKey": "notification:notif-007",
+    "recipientHandle": "@tu_redaccion",
+    "actorHandle": null,
+    "source": {
+      "kind": "news",
+      "newsLegacyKey": "news:4"
+    },
+    "type": "mentions",
+    "eventText": "Te mencionó en una publicación"
+  },
+  {
+    "legacyKey": "notification:notif-008",
+    "recipientHandle": "@tu_redaccion",
+    "actorHandle": null,
+    "source": {
+      "kind": "news",
+      "newsLegacyKey": "news:5"
+    },
+    "type": "mentions",
+    "eventText": "Te mencionó en una publicación"
+  },
+  {
+    "legacyKey": "notification:notif-009",
+    "recipientHandle": "@tu_redaccion",
+    "actorHandle": null,
+    "source": {
+      "kind": "news",
+      "newsLegacyKey": "news:7"
+    },
+    "type": "subscriptions",
+    "eventText": "Nueva publicación"
+  },
+  {
+    "legacyKey": "notification:notif-010",
+    "recipientHandle": "@tu_redaccion",
+    "actorHandle": "@SalaSituacion",
+    "source": {
+      "kind": "news",
+      "newsLegacyKey": "news:6"
+    },
+    "type": "forums",
+    "eventText": "Nueva actualización en tu foro"
+  },
+  {
+    "legacyKey": "notification:notif-011",
+    "recipientHandle": "@tu_redaccion",
+    "actorHandle": "@MonitorCiudad",
+    "source": {
+      "kind": "news",
+      "newsLegacyKey": "news:4"
+    },
+    "type": "forums",
+    "eventText": "Nuevo aviso en tu foro"
+  }
+]

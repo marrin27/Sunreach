@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "ver-mas-tarde",
+    "name": "Ver más tarde",
+    "description": "Bloc privado para guardar artículos extensos que quiero revisar con calma durante la semana.",
+    "visibility": "private",
+    "createdByHandle": "@agenda_personal",
+    "createdByCurrentUser": true
+  },
+  {
+    "slug": "movilidad-diaria",
+    "name": "Movilidad diaria",
+    "description": "Recolección de avisos de tráfico, metro y bici pública para tenerlos a mano cada mañana.",
+    "visibility": "public",
+    "createdByHandle": "@SevillaMueve",
+    "createdByCurrentUser": false
+  },
+  {
+    "slug": "cultura-fin-de-semana",
+    "name": "Cultura fin de semana",
+    "description": "Eventos, exposiciones y entrevistas para revisar con calma antes del sábado.",
+    "visibility": "public",
+    "createdByHandle": "@ritah_foto",
+    "createdByCurrentUser": false
+  },
+  {
+    "slug": "emergencias-locales",
+    "name": "Emergencias locales",
+    "description": "Alertas de protección civil y reportes cruzados entre bomberos, policía y vecinos verificadores.",
+    "visibility": "public",
+    "createdByHandle": "@civico_alameda",
+    "createdByCurrentUser": false
+  },
+  {
+    "slug": "seguimiento-investigaciones",
+    "name": "Seguimiento investigaciones",
+    "description": "Dossier con reportajes en curso que necesito revisar y contrastar con otras fuentes.",
+    "visibility": "public",
+    "createdByHandle": "@marcosvidal",
+    "createdByCurrentUser": false
+  }
+]
