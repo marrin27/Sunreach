@@ -11,33 +11,47 @@ export { FOROS_FEATURED_SOURCES, FORUM_ROLE } from "./seed";
 export {
   canCreateOrJoinMoreForums,
   getAllForos,
+  listAllForos,
   getForoById,
+  fetchForoById,
   getForoByRouteOrId,
   getForoByRouteId,
   getForoRules,
   getForosByMemberHandle,
   getForosForTab,
+  listForosForTab,
   getForumMemberLimit,
   getForumRoleForHandle,
 } from "./selectors";
 export {
   createForum,
+  createForumRemote,
   moderateForumMember,
+  moderateForumMemberRemote,
   setForumMemberRole,
+  updateForumMemberRole,
   toggleForumMembership,
+  toggleForumMembershipRemote,
   transferForumAdmin,
+  transferForumAdminRole,
   updateForum,
+  updateForumRemote,
 } from "./mutations";
 export {
   getForoCommunicationItems,
   getForoNewsItems,
+  listForoNewsItems,
   getForoOpinionItems,
+  listForoOpinionItems,
   getForoOpinions,
+  listForoOpinions,
   getForoPublications,
+  listForoPublications,
   publishForoCommunication,
   publishForoDraftOpinion,
   publishForoDraftPublication,
   reportForumContent,
+  createForumContentReport,
 } from "./content";
 
 export { buildForumHomeFeedData, decorateForumNewsForFeed } from "./homeFeed";

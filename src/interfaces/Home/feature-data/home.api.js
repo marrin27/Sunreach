@@ -3,19 +3,6 @@ import { buildMockNews } from "../../../repositories/news/selectors";
 import { CURRENT_USER } from "./home.data";
 
 /**
- * Simulates network latency for mock-mode Home API calls.
- *
- * @param {*} result Value to resolve.
- * @param {number} [delay=400] Delay in milliseconds.
- * @returns {Promise<*>}
- */
-function simulateLatency(result, delay = 400) {
-  return new Promise((resolve) => {
-    setTimeout(() => resolve(result), delay);
-  });
-}
-
-/**
  * Fetches backend health/status for Home.
  *
  * @returns {Promise<Object|null>} Status payload returned by the configured API.
@@ -34,7 +21,7 @@ export async function fetchStatus() {
  */
 export async function listNews() {
   if (isMockApiMode()) {
-    return simulateLatency(buildMockNews());
+    return buildMockNews();
   }
 
   try {
@@ -49,7 +36,7 @@ export async function listNews() {
       console.warn("Falling back to mock news list", error);
     }
 
-    return simulateLatency(buildMockNews());
+    return buildMockNews();
   }
 }
 
@@ -130,7 +117,7 @@ export async function createNews(payload) {
       : [],
   };
 
-  return simulateLatency(mockNews);
+  return mockNews;
 }
 
 /**
@@ -176,5 +163,5 @@ export async function createNewsComment(newsId, payload) {
     },
   };
 
-  return simulateLatency(mockComment);
+  return mockComment;
 }

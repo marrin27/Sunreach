@@ -9,6 +9,7 @@ import {
   SEARCH_NEWS_RESULTS_DATASET,
 } from "../../../mockData/search";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 
 /**
  * Hydrates one people-search result from the canonical profile repository.
@@ -61,6 +62,20 @@ export function getSearchPeopleResults() {
 }
 
 /**
+ * Retrieves people search results from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} People search results.
+ */
+export function listSearchPeopleResults() {
+  return resolveApiOrMock({
+    path: "/search/people",
+    mockResolver: getSearchPeopleResults,
+    validate: isArrayPayload,
+    fallbackLabel: "people search",
+  });
+}
+
+/**
  * Retrieves compact profile suggestions for search autocomplete surfaces.
  *
  * @returns {Array<Object>} First four hydrated people results.
@@ -76,6 +91,20 @@ export function getSearchSuggestionProfiles() {
  */
 export function getSearchNewsResults() {
   return SEARCH_NEWS_RESULTS_DATASET.map(hydrateSearchNews);
+}
+
+/**
+ * Retrieves news search results from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} News search results.
+ */
+export function listSearchNewsResults() {
+  return resolveApiOrMock({
+    path: "/search/news",
+    mockResolver: getSearchNewsResults,
+    validate: isArrayPayload,
+    fallbackLabel: "news search",
+  });
 }
 
 /**

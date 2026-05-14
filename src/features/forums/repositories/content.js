@@ -1,6 +1,7 @@
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { getOpinionsByForumId } from "../../../repositories/opinion/selectors";
+import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 import {
   annotateOpinionWithRole,
   annotateNewsWithRole,
@@ -120,6 +121,20 @@ export const getForoOpinions = (forumId) => {
 };
 
 /**
+ * Retrieves forum opinions from the backend or mock repository.
+ *
+ * @param {string} forumId Canonical forum id.
+ * @returns {Promise<Array<Object>>} Forum opinion records.
+ */
+export const listForoOpinions = (forumId) =>
+  resolveApiOrMock({
+    path: `/forums/${encodeURIComponent(forumId ?? "")}/opinions`,
+    mockResolver: () => getForoOpinions(forumId),
+    validate: isArrayPayload,
+    fallbackLabel: "forum opinions",
+  });
+
+/**
  * Retrieves forum publications from member timelines and draft entries.
  *
  * Member timeline items are deduplicated by news id, enriched with forum scope
@@ -173,6 +188,20 @@ export const getForoPublications = (forumId) => {
 
   return Array.from(publicationsIndex.values()).sort(sortByPostedAtDesc);
 };
+
+/**
+ * Retrieves forum publications from the backend or mock repository.
+ *
+ * @param {string} forumId Canonical forum id.
+ * @returns {Promise<Array<Object>>} Forum publication records.
+ */
+export const listForoPublications = (forumId) =>
+  resolveApiOrMock({
+    path: `/forums/${encodeURIComponent(forumId ?? "")}/publications`,
+    mockResolver: () => getForoPublications(forumId),
+    validate: isArrayPayload,
+    fallbackLabel: "forum publications",
+  });
 
 /**
  * Groups forum publications into compact feed items.
@@ -271,6 +300,20 @@ export const getForoNewsItems = (forumId) => {
 };
 
 /**
+ * Retrieves grouped forum news from the backend or mock repository.
+ *
+ * @param {string} forumId Canonical forum id.
+ * @returns {Promise<Array<Object>>} Grouped forum news records.
+ */
+export const listForoNewsItems = (forumId) =>
+  resolveApiOrMock({
+    path: `/forums/${encodeURIComponent(forumId ?? "")}/news`,
+    mockResolver: () => getForoNewsItems(forumId),
+    validate: isArrayPayload,
+    fallbackLabel: "forum news",
+  });
+
+/**
  * Retrieves grouped forum opinion items for the Forum detail opinion tab.
  *
  * @param {string} forumId - Canonical forum id.
@@ -280,6 +323,20 @@ export const getForoOpinionItems = (forumId) => {
   const opinions = getForoOpinions(forumId);
   return buildForoOpinionItems(forumId, opinions);
 };
+
+/**
+ * Retrieves grouped forum opinion items from the backend or mock repository.
+ *
+ * @param {string} forumId Canonical forum id.
+ * @returns {Promise<Array<Object>>} Grouped opinion records.
+ */
+export const listForoOpinionItems = (forumId) =>
+  resolveApiOrMock({
+    path: `/forums/${encodeURIComponent(forumId ?? "")}/opinion-items`,
+    mockResolver: () => getForoOpinionItems(forumId),
+    validate: isArrayPayload,
+    fallbackLabel: "forum opinion items",
+  });
 
 /**
  * Publishes an official forum communication from an admin or moderator.
@@ -359,3 +416,17 @@ export const reportForumContent = ({
   if (!forumId || !contentId || !reporterHandle) return { success: false };
   return { success: true, reportId: `${forumId}-${contentType}-${contentId}-${Date.now()}` };
 };
+
+/**
+ * Creates a forum content report through the backend or mock repository.
+ *
+ * @param {Object} payload Report payload.
+ * @returns {Promise<Object>} Report result.
+ */
+export const createForumContentReport = (payload = {}) =>
+  resolveApiOrMock({
+    path: "/forums/reports",
+    mockResolver: () => reportForumContent(payload),
+    validate: isObjectPayload,
+    fallbackLabel: "forum report",
+  });

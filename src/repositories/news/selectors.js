@@ -1,6 +1,7 @@
 import { NEWS_DATASET, NEWS_REFERENCE_DATE } from "../../mockData/feed/news";
 import { hydrateNews } from "./hydration";
 import { resolveNewsDateOffset, shiftNewsDates } from "./normalizers";
+import { isArrayPayload, resolveApiOrMock } from "../shared/apiRepository";
 
 /**
  * Builds hydrated mock news relative to a reference date.
@@ -21,4 +22,19 @@ export function buildMockNews(referenceDate = NEWS_REFERENCE_DATE) {
       referenceTime: referenceDate,
     })
   );
+}
+
+/**
+ * Retrieves canonical news from the backend or mock repository.
+ *
+ * @param {string|Date} [referenceDate=NEWS_REFERENCE_DATE] Mock reference date.
+ * @returns {Promise<Array<Object>>} Hydrated news records.
+ */
+export function listCanonicalNews(referenceDate = NEWS_REFERENCE_DATE) {
+  return resolveApiOrMock({
+    path: "/news",
+    mockResolver: () => buildMockNews(referenceDate),
+    validate: isArrayPayload,
+    fallbackLabel: "canonical news",
+  });
 }

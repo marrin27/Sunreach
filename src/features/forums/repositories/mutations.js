@@ -1,6 +1,7 @@
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
+import { isObjectPayload, mutateApiOrMock } from "../../../repositories/shared/apiRepository";
 import {
   buildForumRules,
   getEligibleAdminReplacement,
@@ -62,6 +63,21 @@ export const setForumMemberRole = ({
 };
 
 /**
+ * Changes a forum member role through the backend or mock repository.
+ *
+ * @param {Object} payload Role update payload.
+ * @returns {Promise<Object>} Mutation result.
+ */
+export const updateForumMemberRole = (payload = {}) =>
+  mutateApiOrMock({
+    path: `/forums/${encodeURIComponent(payload.forumId ?? "")}/members/role`,
+    payload,
+    mockResolver: () => setForumMemberRole(payload),
+    validate: isObjectPayload,
+    fallbackLabel: "forum member role",
+  });
+
+/**
  * Transfers admin ownership to an existing forum moderator.
  *
  * The previous admin is kept in the forum as a moderator so the forum always
@@ -100,6 +116,21 @@ export const transferForumAdmin = ({
   targetMember.role = FORUM_ROLE.ADMIN;
   return { success: true, forum };
 };
+
+/**
+ * Transfers forum admin ownership through the backend or mock repository.
+ *
+ * @param {Object} payload Transfer payload.
+ * @returns {Promise<Object>} Mutation result.
+ */
+export const transferForumAdminRole = (payload = {}) =>
+  mutateApiOrMock({
+    path: `/forums/${encodeURIComponent(payload.forumId ?? "")}/admin/transfer`,
+    payload,
+    mockResolver: () => transferForumAdmin(payload),
+    validate: isObjectPayload,
+    fallbackLabel: "forum admin transfer",
+  });
 
 /**
  * Removes or bans a member from a forum.
@@ -147,6 +178,21 @@ export const moderateForumMember = ({
   }
   return { success: true, forum };
 };
+
+/**
+ * Moderates a forum member through the backend or mock repository.
+ *
+ * @param {Object} payload Moderation payload.
+ * @returns {Promise<Object>} Mutation result.
+ */
+export const moderateForumMemberRemote = (payload = {}) =>
+  mutateApiOrMock({
+    path: `/forums/${encodeURIComponent(payload.forumId ?? "")}/members/moderate`,
+    payload,
+    mockResolver: () => moderateForumMember(payload),
+    validate: isObjectPayload,
+    fallbackLabel: "forum member moderation",
+  });
 
 /**
  * Joins or leaves a forum for a profile handle.
@@ -215,6 +261,21 @@ export const toggleForumMembership = ({
   forum.memberCount += 1;
   return { success: true, status: "joined", forum };
 };
+
+/**
+ * Toggles forum membership through the backend or mock repository.
+ *
+ * @param {Object} payload Membership payload.
+ * @returns {Promise<Object>} Mutation result.
+ */
+export const toggleForumMembershipRemote = (payload = {}) =>
+  mutateApiOrMock({
+    path: `/forums/${encodeURIComponent(payload.forumId ?? "")}/membership`,
+    payload,
+    mockResolver: () => toggleForumMembership(payload),
+    validate: isObjectPayload,
+    fallbackLabel: "forum membership",
+  });
 
 /**
  * Creates a new forum in the simulated backend.
@@ -290,6 +351,21 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
 };
 
 /**
+ * Creates a forum through the backend or mock repository.
+ *
+ * @param {Object} payload Forum creation payload.
+ * @returns {Promise<Object|null>} Created forum or null.
+ */
+export const createForumRemote = (payload = {}) =>
+  mutateApiOrMock({
+    path: "/forums",
+    payload,
+    mockResolver: () => createForum(payload),
+    validate: (value) => value === null || isObjectPayload(value),
+    fallbackLabel: "forum creation",
+  });
+
+/**
  * Updates admin-editable forum metadata.
  *
  * Only forum admins can update title, description, rules, or banner fields.
@@ -327,3 +403,18 @@ export const updateForum = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, pat
 
   return { success: true, forum };
 };
+
+/**
+ * Updates a forum through the backend or mock repository.
+ *
+ * @param {Object} payload Forum update payload.
+ * @returns {Promise<Object>} Mutation result.
+ */
+export const updateForumRemote = (payload = {}) =>
+  mutateApiOrMock({
+    path: `/forums/${encodeURIComponent(payload.forumId ?? "")}`,
+    payload,
+    mockResolver: () => updateForum(payload),
+    validate: isObjectPayload,
+    fallbackLabel: "forum update",
+  });

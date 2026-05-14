@@ -13,6 +13,7 @@ import {
 } from "../../../mockData/notifications";
 import { hydrateProfileCollection } from "../../../repositories/shared/hydration";
 import { normalizeNotificationShape } from "../../../repositories/shared/normalizers";
+import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 import { getProfileByHandle, hydrateProfileEntry } from "../../../repositories/profile/selectors";
 import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
 
@@ -158,6 +159,20 @@ export function getNotificationNews() {
 }
 
 /**
+ * Retrieves notification-linked news from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Notification news pool.
+ */
+export function listNotificationNews() {
+  return resolveApiOrMock({
+    path: "/notifications/news",
+    mockResolver: getNotificationNews,
+    validate: isArrayPayload,
+    fallbackLabel: "notification news",
+  });
+}
+
+/**
  * Retrieves hydrated notification items for the Notifications interface.
  *
  * @returns {Array<Object>} Valid notifications with profile-backed identity fields.
@@ -168,6 +183,20 @@ export function getNotificationItems() {
   return NOTIFICATION_TEMPLATES.map((template) => resolveNotificationPayload(template, news))
     .filter(isNotificationValid)
     .map(hydrateNotification);
+}
+
+/**
+ * Retrieves notifications from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Hydrated notification records.
+ */
+export function listNotificationItems() {
+  return resolveApiOrMock({
+    path: "/notifications",
+    mockResolver: getNotificationItems,
+    validate: isArrayPayload,
+    fallbackLabel: "notifications",
+  });
 }
 
 /**
@@ -191,6 +220,20 @@ export function getNotificationSources() {
       })),
     hydrateProfileEntry
   );
+}
+
+/**
+ * Retrieves notification source profiles from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Hydrated notification source entries.
+ */
+export function listNotificationSources() {
+  return resolveApiOrMock({
+    path: "/notifications/sources",
+    mockResolver: getNotificationSources,
+    validate: isArrayPayload,
+    fallbackLabel: "notification sources",
+  });
 }
 
 /**

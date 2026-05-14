@@ -7,6 +7,7 @@ import {
   withForumMemberships,
 } from "./hydration";
 import { normalizeProfileHandle } from "./normalizers";
+import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "../shared/apiRepository";
 
 /**
  * Retrieves every registered profile in canonical shape.
@@ -17,6 +18,20 @@ export function getAllProfiles() {
   return Object.values(PROFILE_DATASET).map((profile) =>
     normalizeProfileShape(withForumMemberships(profile))
   );
+}
+
+/**
+ * Retrieves all profiles from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Normalized profile records.
+ */
+export function listAllProfiles() {
+  return resolveApiOrMock({
+    path: "/profiles",
+    mockResolver: getAllProfiles,
+    validate: isArrayPayload,
+    fallbackLabel: "profiles",
+  });
 }
 
 /**
@@ -48,6 +63,27 @@ export function getProfileByHandle(handle, fallbackProfile = {}) {
   }
 
   return normalizeProfileShape(buildFallbackProfile(normalizedHandle, safeFallback));
+}
+
+/**
+ * Retrieves one profile by handle from the backend or mock repository.
+ *
+ * @param {string} handle Profile handle candidate.
+ * @param {Object} [fallbackProfile={}] Fallback profile fields.
+ * @returns {Promise<Object|null>} Profile record or null.
+ */
+export function fetchProfileByHandle(handle, fallbackProfile = {}) {
+  const normalizedHandle = normalizeProfileHandle(handle, fallbackProfile.handle);
+  if (!normalizedHandle) {
+    return Promise.resolve(null);
+  }
+
+  return resolveApiOrMock({
+    path: `/profiles/${encodeURIComponent(normalizedHandle)}`,
+    mockResolver: () => getProfileByHandle(normalizedHandle, fallbackProfile),
+    validate: (payload) => payload === null || isObjectPayload(payload),
+    fallbackLabel: "profile",
+  });
 }
 
 /**

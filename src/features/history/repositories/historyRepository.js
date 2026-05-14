@@ -4,6 +4,7 @@ import {
   HISTORY_SOURCES_DATASET,
 } from "../../../mockData/history";
 import { hydrateProfileEntry } from "../../../repositories/profile/selectors";
+import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 
 /**
  * Hydrates a profile-backed history entry.
@@ -62,6 +63,20 @@ export function getHistoryNews() {
 }
 
 /**
+ * Retrieves history news from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} History news entries.
+ */
+export function listHistoryNews() {
+  return resolveApiOrMock({
+    path: "/history/news",
+    mockResolver: getHistoryNews,
+    validate: isArrayPayload,
+    fallbackLabel: "history news",
+  });
+}
+
+/**
  * Retrieves hydrated profile entries shown in History.
  *
  * @returns {Array<Object>} Recently viewed profile entries.
@@ -71,12 +86,40 @@ export function getHistoryPeople() {
 }
 
 /**
+ * Retrieves history people from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Recently viewed profile entries.
+ */
+export function listHistoryPeople() {
+  return resolveApiOrMock({
+    path: "/history/people",
+    mockResolver: getHistoryPeople,
+    validate: isArrayPayload,
+    fallbackLabel: "history people",
+  });
+}
+
+/**
  * Retrieves hydrated source entries shown in History.
  *
  * @returns {Array<Object>} Recently viewed source entries.
  */
 export function getHistorySources() {
   return HISTORY_SOURCES_DATASET.map(hydrateThreadEntry);
+}
+
+/**
+ * Retrieves history sources from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Recently viewed source entries.
+ */
+export function listHistorySources() {
+  return resolveApiOrMock({
+    path: "/history/sources",
+    mockResolver: getHistorySources,
+    validate: isArrayPayload,
+    fallbackLabel: "history sources",
+  });
 }
 
 /**

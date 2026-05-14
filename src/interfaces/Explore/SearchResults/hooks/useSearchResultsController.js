@@ -3,10 +3,20 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
 } from "react";
 
 import { buildSearchResultsPath } from "@/application/navigation/viewPaths";
-import { communityVoices } from "../../../../features/explore/repositories/exploreRepository";
+import {
+  communityVoices,
+  listCommunityVoices,
+} from "../../../../features/explore/repositories/exploreRepository";
+import {
+  SEARCH_NEWS_RESULTS,
+  SEARCH_PEOPLE_RESULTS,
+  listSearchNewsResults,
+  listSearchPeopleResults,
+} from "../../../../features/search/repositories/searchRepository";
 import { useAppShell } from "@/application/routeShell/context/AppShellContext";
 import { useExploreSearchContext } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
@@ -71,6 +81,9 @@ export default function useSearchResultsController() {
     closeDetail,
   } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
   const { openFeedDetail } = useFeedInteraction();
+  const [searchPeopleResults, setSearchPeopleResults] = useState(SEARCH_PEOPLE_RESULTS);
+  const [searchNewsResults, setSearchNewsResults] = useState(SEARCH_NEWS_RESULTS);
+  const [featuredSourceVoices, setFeaturedSourceVoices] = useState(communityVoices);
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } =
     useScrollRestore({
@@ -84,7 +97,40 @@ export default function useSearchResultsController() {
   });
   useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
 
-  const searchDataset = useMemo(() => buildSearchResultDataset(), []);
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadSearchData() {
+      const [people, news, voices] = await Promise.all([
+        listSearchPeopleResults(),
+        listSearchNewsResults(),
+        listCommunityVoices(),
+      ]);
+
+      if (!isActive) {
+        return;
+      }
+
+      setSearchPeopleResults(people);
+      setSearchNewsResults(news);
+      setFeaturedSourceVoices(voices);
+    }
+
+    loadSearchData();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
+  const searchDataset = useMemo(
+    () =>
+      buildSearchResultDataset({
+        people: searchPeopleResults,
+        news: searchNewsResults,
+      }),
+    [searchNewsResults, searchPeopleResults]
+  );
   const activeResultSet = useMemo(
     () =>
       selectSearchTabResultSet({
@@ -199,7 +245,7 @@ export default function useSearchResultsController() {
 
   const featuredSources = useMemo(
     () =>
-      communityVoices.map((voice) => ({
+      featuredSourceVoices.map((voice) => ({
         id: voice.id,
         displayName: voice.name,
         handle: voice.handle,
@@ -207,7 +253,7 @@ export default function useSearchResultsController() {
         description: voice.bio,
         avatarColor: voice.accent,
       })),
-    []
+    [featuredSourceVoices]
   );
 
   const handleFeaturedSourceClick = useCallback(

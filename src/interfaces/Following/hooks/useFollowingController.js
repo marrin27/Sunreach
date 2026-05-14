@@ -9,6 +9,10 @@ import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import useFollowingDerivedData from "./useFollowingDerivedData";
 import useFollowingDetailActions from "./useFollowingDetailActions";
 import useFollowingNavigation from "./useFollowingNavigation";
+import {
+  FOLLOWING_PROFILES,
+  listFollowingProfiles,
+} from "../../../features/following/repositories/followingRepository";
 
 /**
  * Coordinates the Following interface.
@@ -50,8 +54,26 @@ export default function useFollowingController() {
   usePersistOnUnmount({ didRememberRef, persist: rememberFollowingState });
 
   const [profilePreferences, setProfilePreferences] = useState(() => ({}));
+  const [followingProfiles, setFollowingProfiles] = useState(FOLLOWING_PROFILES);
 
-  const derivedData = useFollowingDerivedData({ profilePreferences });
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadFollowingProfiles() {
+      const profiles = await listFollowingProfiles();
+      if (isActive) {
+        setFollowingProfiles(profiles);
+      }
+    }
+
+    loadFollowingProfiles();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
+  const derivedData = useFollowingDerivedData({ followingProfiles, profilePreferences });
 
   useEffect(() => {
     if (Object.keys(profilePreferences).length === 0) {

@@ -8,6 +8,7 @@ import {
   LISTS_FEATURED_SOURCES_DATASET,
   LISTS_OVERVIEW_DATASET,
 } from "../../../mockData/lists";
+import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 import { hydrateNewsCollection, hydrateProfileCollection } from "../../../repositories/shared/hydration";
 import { normalizeListShape } from "../../../repositories/shared/normalizers";
 import { hydrateProfileEntry } from "../../../repositories/profile/selectors";
@@ -45,6 +46,20 @@ export function getListsOverview() {
 }
 
 /**
+ * Retrieves lists from the configured backend or the local mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Hydrated list records.
+ */
+export function listListsOverview() {
+  return resolveApiOrMock({
+    path: "/lists",
+    mockResolver: getListsOverview,
+    validate: isArrayPayload,
+    fallbackLabel: "lists",
+  });
+}
+
+/**
  * Finds a hydrated list by id.
  *
  * @param {string|number} id - List id to resolve.
@@ -66,6 +81,20 @@ export function getFeaturedSources() {
     LISTS_FEATURED_SOURCES_DATASET,
     hydrateProfileEntry
   );
+}
+
+/**
+ * Retrieves featured list sources from the configured backend or mock data.
+ *
+ * @returns {Promise<Array<Object>>} Hydrated featured source entries.
+ */
+export function listFeaturedSources() {
+  return resolveApiOrMock({
+    path: "/lists/featured-sources",
+    mockResolver: getFeaturedSources,
+    validate: isArrayPayload,
+    fallbackLabel: "list featured sources",
+  });
 }
 
 /**

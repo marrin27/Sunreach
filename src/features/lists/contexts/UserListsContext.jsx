@@ -1,7 +1,7 @@
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 import { LIST_LIMITS } from "../model/listLimits";
-import { LISTS_OVERVIEW } from "../repositories/listRepository";
+import { LISTS_OVERVIEW, listListsOverview } from "../repositories/listRepository";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 
@@ -55,6 +55,25 @@ export function UserListsProvider({ children }) {
   const [lists, setLists] = useState(() =>
     LISTS_OVERVIEW.slice(0, LIST_LIMITS.maxCount).map(normalizeList)
   );
+
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadLists() {
+      const repositoryLists = await listListsOverview();
+      if (!isActive) {
+        return;
+      }
+
+      setLists(repositoryLists.slice(0, LIST_LIMITS.maxCount).map(normalizeList));
+    }
+
+    loadLists();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   const currentProfile = useMemo(
     () => getProfileByHandle(CURRENT_PROFILE_HANDLE),

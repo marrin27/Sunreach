@@ -2,6 +2,7 @@ import { OPINIONS_DATASET } from "../../mockData/feed/opinions";
 import { normalizeProfileHandle } from "../profile/normalizers";
 import { hydrateOpinion } from "./hydration";
 import { toNewsTimestamp } from "../shared/dateContract";
+import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "../shared/apiRepository";
 
 /**
  * Hydrated opinion index keyed by opinion id.
@@ -10,6 +11,29 @@ import { toNewsTimestamp } from "../shared/dateContract";
 const OPINIONS_INDEX = new Map(
   OPINIONS_DATASET.map((opinion) => [opinion.id, hydrateOpinion(opinion)])
 );
+
+/**
+ * Retrieves every canonical opinion in hydrated shape.
+ *
+ * @returns {Array<Object>} Hydrated opinions.
+ */
+export function getAllOpinions() {
+  return Array.from(OPINIONS_INDEX.values());
+}
+
+/**
+ * Retrieves canonical opinions from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Hydrated opinions.
+ */
+export function listAllOpinions() {
+  return resolveApiOrMock({
+    path: "/opinions",
+    mockResolver: getAllOpinions,
+    validate: isArrayPayload,
+    fallbackLabel: "opinions",
+  });
+}
 
 /**
  * Retrieves forum-scoped opinions sorted newest first.
@@ -63,4 +87,23 @@ export function getOpinionById(opinionId) {
   }
 
   return OPINIONS_INDEX.get(opinionId) ?? null;
+}
+
+/**
+ * Retrieves one opinion by id from the backend or mock repository.
+ *
+ * @param {string|number} opinionId Opinion id.
+ * @returns {Promise<Object|null>} Opinion record or null.
+ */
+export function fetchOpinionById(opinionId) {
+  if (!opinionId) {
+    return Promise.resolve(null);
+  }
+
+  return resolveApiOrMock({
+    path: `/opinions/${encodeURIComponent(opinionId)}`,
+    mockResolver: () => getOpinionById(opinionId),
+    validate: (payload) => payload === null || isObjectPayload(payload),
+    fallbackLabel: "opinion",
+  });
 }

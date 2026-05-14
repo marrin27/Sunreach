@@ -1,10 +1,13 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import {
   NOTIFICATION_ITEMS,
   NOTIFICATION_NEWS,
   NOTIFICATION_SOURCES,
+  listNotificationItems,
+  listNotificationNews,
+  listNotificationSources,
 } from "../../../features/notifications/repositories/notificationRepository";
 import {
   buildNotifications,
@@ -23,13 +26,42 @@ import {
  * @returns {{newsById: Map<string, Object>, filteredNotifications: Array<Object>, topExploreTrends: Array<Object>, notificationSources: Array<Object>}} Derived notification data.
  */
 export default function useNotificationsDerivedData({ activeTab }) {
-  const newsById = useMemo(() => buildNewsById(NOTIFICATION_NEWS), []);
+  const [notificationNews, setNotificationNews] = useState(NOTIFICATION_NEWS);
+  const [notificationItems, setNotificationItems] = useState(NOTIFICATION_ITEMS);
+  const [notificationSources, setNotificationSources] = useState(NOTIFICATION_SOURCES);
+  const newsById = useMemo(() => buildNewsById(notificationNews), [notificationNews]);
   const timeReference = useMemo(() => Date.now(), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadNotificationsData() {
+      const [nextNews, nextItems, nextSources] = await Promise.all([
+        listNotificationNews(),
+        listNotificationItems(),
+        listNotificationSources(),
+      ]);
+
+      if (!isActive) {
+        return;
+      }
+
+      setNotificationNews(nextNews);
+      setNotificationItems(nextItems);
+      setNotificationSources(nextSources);
+    }
+
+    loadNotificationsData();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   const notifications = useMemo(
-    () => buildNotifications(NOTIFICATION_ITEMS, timeReference),
-    [timeReference]
+    () => buildNotifications(notificationItems, timeReference),
+    [notificationItems, timeReference]
   );
 
   const filteredNotifications = useMemo(
@@ -41,6 +73,6 @@ export default function useNotificationsDerivedData({ activeTab }) {
     newsById,
     filteredNotifications,
     topExploreTrends,
-    notificationSources: NOTIFICATION_SOURCES,
+    notificationSources,
   };
 }

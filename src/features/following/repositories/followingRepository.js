@@ -10,6 +10,7 @@ import {
   FOLLOWING_SUGGESTIONS_DATASET,
 } from "../../../mockData/following";
 import { hydrateProfileEntry } from "../../../repositories/profile/selectors";
+import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 
 /**
  * Retrieves profiles followed by the current user.
@@ -24,6 +25,20 @@ export function getFollowingProfiles() {
 }
 
 /**
+ * Retrieves followed profiles from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Hydrated followed profiles.
+ */
+export function listFollowingProfiles() {
+  return resolveApiOrMock({
+    path: "/following/profiles",
+    mockResolver: getFollowingProfiles,
+    validate: isArrayPayload,
+    fallbackLabel: "following profiles",
+  });
+}
+
+/**
  * Retrieves suggested profiles for the Following view.
  *
  * @returns {Array<Object>} Hydrated suggested profile records.
@@ -33,6 +48,20 @@ export function getFollowingSuggestions() {
     ...profile,
     ...hydrateProfileEntry(profile),
   }));
+}
+
+/**
+ * Retrieves following suggestions from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Hydrated suggested profiles.
+ */
+export function listFollowingSuggestions() {
+  return resolveApiOrMock({
+    path: "/following/suggestions",
+    mockResolver: getFollowingSuggestions,
+    validate: isArrayPayload,
+    fallbackLabel: "following suggestions",
+  });
 }
 
 /**

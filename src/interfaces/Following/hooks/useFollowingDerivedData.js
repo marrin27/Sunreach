@@ -13,23 +13,30 @@ import {
  * Builds derived read models for the Following interface.
  *
  * @param {object} params
+ * @param {Array<object>} params.followingProfiles Repository profile records.
  * @param {object} params.profilePreferences Mutable preferences keyed by
  * profile id.
  * @returns {object} Profile defaults, rendered profiles, limit state, and aside
  * trends.
  */
-export default function useFollowingDerivedData({ profilePreferences }) {
+export default function useFollowingDerivedData({
+  followingProfiles = FOLLOWING_PROFILES,
+  profilePreferences,
+}) {
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
-  const profileDefaults = useMemo(() => buildProfileDefaults(FOLLOWING_PROFILES), []);
+  const profileDefaults = useMemo(
+    () => buildProfileDefaults(followingProfiles),
+    [followingProfiles]
+  );
 
   const initialProfilePreferences = useMemo(
-    () => buildInitialProfilePreferences(FOLLOWING_PROFILES),
-    []
+    () => buildInitialProfilePreferences(followingProfiles),
+    [followingProfiles]
   );
 
   const profiles = useMemo(
-    () => buildFollowingProfiles(FOLLOWING_PROFILES, profilePreferences),
-    [profilePreferences]
+    () => buildFollowingProfiles(followingProfiles, profilePreferences),
+    [followingProfiles, profilePreferences]
   );
 
   const followingCount = useMemo(

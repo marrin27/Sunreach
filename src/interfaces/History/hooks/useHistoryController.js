@@ -12,7 +12,12 @@ import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { useAppShell } from "@/application/routeShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
-import { HISTORY_PEOPLE, HISTORY_NEWS } from "../../../features/history/repositories/historyRepository";
+import {
+  HISTORY_PEOPLE,
+  HISTORY_NEWS,
+  listHistoryNews,
+  listHistoryPeople,
+} from "../../../features/history/repositories/historyRepository";
 import { buildHistoryTabPath } from "@/application/navigation/viewPaths";
 import { createHistoryFeedBehaviorContract } from "../adapters/HistoryFeedAdapter";
 import { createHistorySnapshot, persistHistorySnapshot } from "../state/historySnapshot";
@@ -69,12 +74,17 @@ export function useHistoryController({ onNavigatePath } = {}) {
   const [selectedNewsId, setSelectedNewsId] = useState(resolvedInitialSelectedNewsId);
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
+  const [historyNews, setHistoryNews] = useState(HISTORY_NEWS);
+  const [historyPeople, setHistoryPeople] = useState(HISTORY_PEOPLE);
 
   const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
-  const limitedHistoryNews = useMemo(() => HISTORY_NEWS.slice(0, HISTORY_LIMITS.maxNews), []);
+  const limitedHistoryNews = useMemo(
+    () => historyNews.slice(0, HISTORY_LIMITS.maxNews),
+    [historyNews]
+  );
   const limitedHistoryPeople = useMemo(
-    () => HISTORY_PEOPLE.slice(0, HISTORY_LIMITS.maxPeople),
-    []
+    () => historyPeople.slice(0, HISTORY_LIMITS.maxPeople),
+    [historyPeople]
   );
 
   const scrollContainerRef = useRef(null);
@@ -90,6 +100,30 @@ export function useHistoryController({ onNavigatePath } = {}) {
   const hydratedRouteRef = useRef(null);
   const snapshotSignatureRef = useRef(null);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadHistoryData() {
+      const [nextNews, nextPeople] = await Promise.all([
+        listHistoryNews(),
+        listHistoryPeople(),
+      ]);
+
+      if (!isActive) {
+        return;
+      }
+
+      setHistoryNews(nextNews);
+      setHistoryPeople(nextPeople);
+    }
+
+    loadHistoryData();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (hydratedRouteRef.current === routeIdentity) {

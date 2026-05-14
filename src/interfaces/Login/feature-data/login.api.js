@@ -1,4 +1,5 @@
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import http, { isMockApiMode } from "@/api/httpClient";
 
 const VALID_EMAIL = "redaccion@247.com";
 const VALID_PASSWORD = "demo1234";
@@ -20,16 +21,12 @@ class LoginAuthError extends Error {
 /**
  * Authenticates the demo user against the local mock credentials.
  *
- * This module returns the canonical current-user profile from the profile
- * repository so authenticated state and profile screens share the same
- * identity data.
- *
  * @param {Object} credentials
  * @param {string} credentials.email Email entered by the user.
  * @param {string} credentials.password Password entered by the user.
  * @returns {Promise<{token: string, user: Object}>}
  */
-export async function loginWithEmail({ email, password }) {
+async function loginWithMockCredentials({ email, password }) {
   await new Promise((resolve) => setTimeout(resolve, 500));
 
   if (!email || !password) {
@@ -46,4 +43,39 @@ export async function loginWithEmail({ email, password }) {
     token: "mock.jwt." + Date.now(),
     user,
   };
+}
+
+/**
+ * Authenticates a user through the configured API or the local mock fallback.
+ *
+ * Real API mode expects `POST /auth/login` to return `{ token, user }`. During
+ * local development, failed real requests fall back to mock credentials so the
+ * app remains usable while the backend is absent.
+ *
+ * @param {Object} credentials
+ * @param {string} credentials.email Email entered by the user.
+ * @param {string} credentials.password Password entered by the user.
+ * @returns {Promise<{token: string, user: Object}>}
+ */
+export async function loginWithEmail({ email, password }) {
+  if (!email || !password) {
+    throw new LoginAuthError(LOGIN_ERROR_KEYS.emptyFields);
+  }
+
+  if (!isMockApiMode()) {
+    try {
+      const data = await http.post("/auth/login", { email, password });
+      if (!data?.token || !data?.user) {
+        throw new Error("La respuesta de la API no es valida");
+      }
+
+      return data;
+    } catch (error) {
+      if (process.env.NODE_ENV !== "production") {
+        console.warn("Using mock login implementation", error);
+      }
+    }
+  }
+
+  return loginWithMockCredentials({ email, password });
 }

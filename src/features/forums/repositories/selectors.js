@@ -1,5 +1,6 @@
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
+import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 import { MAX_FORUM_RULES } from "./constants";
 import { FOROS_BY_TAB, FOROS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./seed";
 
@@ -36,11 +37,38 @@ export const getForosForTab = (tabId) => {
 };
 
 /**
+ * Retrieves forums for a tab from the backend or mock repository.
+ *
+ * @param {string} tabId Forum tab id.
+ * @returns {Promise<Array<Object>>} Forum records.
+ */
+export const listForosForTab = (tabId) =>
+  resolveApiOrMock({
+    path: `/forums/tabs/${encodeURIComponent(tabId ?? "")}`,
+    mockResolver: () => getForosForTab(tabId),
+    validate: isArrayPayload,
+    fallbackLabel: "forums tab",
+  });
+
+/**
  * Retrieves every hydrated forum in repository order.
  *
  * @returns {Array<Object>} All forum records from the simulated backend index.
  */
 export const getAllForos = () => Array.from(FOROS_INDEX.values());
+
+/**
+ * Retrieves every forum from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Forum records.
+ */
+export const listAllForos = () =>
+  resolveApiOrMock({
+    path: "/forums",
+    mockResolver: getAllForos,
+    validate: isArrayPayload,
+    fallbackLabel: "forums",
+  });
 
 /**
  * Finds a forum by its canonical repository id.
@@ -53,6 +81,25 @@ export const getForoById = (forumId) => {
     return null;
   }
   return FOROS_INDEX.get(forumId) ?? null;
+};
+
+/**
+ * Retrieves one forum by id from the backend or mock repository.
+ *
+ * @param {string} forumId Canonical forum id.
+ * @returns {Promise<Object|null>} Forum record or null.
+ */
+export const fetchForoById = (forumId) => {
+  if (!forumId) {
+    return Promise.resolve(null);
+  }
+
+  return resolveApiOrMock({
+    path: `/forums/${encodeURIComponent(forumId)}`,
+    mockResolver: () => getForoById(forumId),
+    validate: (payload) => payload === null || isObjectPayload(payload),
+    fallbackLabel: "forum",
+  });
 };
 
 /**

@@ -8,6 +8,11 @@
 import * as exploreData from "../../../mockData/explore";
 import { COMMUNITY_VOICE_BLUEPRINTS } from "../../../mockData/communityVoices";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import {
+  isArrayPayload,
+  isObjectPayload,
+  resolveApiOrMock,
+} from "../../../repositories/shared/apiRepository";
 
 /**
  * Retrieves Explore tab definitions.
@@ -16,6 +21,20 @@ import { getProfileByHandle } from "../../../repositories/profile/selectors";
  */
 export function getExploreTabs() {
   return exploreData.exploreTabs;
+}
+
+/**
+ * Retrieves Explore tabs from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Explore tab records.
+ */
+export function listExploreTabs() {
+  return resolveApiOrMock({
+    path: "/explore/tabs",
+    mockResolver: getExploreTabs,
+    validate: isArrayPayload,
+    fallbackLabel: "explore tabs",
+  });
 }
 
 /**
@@ -28,12 +47,40 @@ export function getExploreTimelines() {
 }
 
 /**
+ * Retrieves Explore timelines from the backend or mock repository.
+ *
+ * @returns {Promise<Object<string, Object>>} Explore timelines by tab id.
+ */
+export function listExploreTimelines() {
+  return resolveApiOrMock({
+    path: "/explore/timelines",
+    mockResolver: getExploreTimelines,
+    validate: isObjectPayload,
+    fallbackLabel: "explore timelines",
+  });
+}
+
+/**
  * Retrieves voice profile blueprints used by Explore.
  *
  * @returns {Array<Object>} Explore voice profile entries.
  */
 export function getExploreVoiceProfiles() {
   return exploreData.exploreVoiceProfiles;
+}
+
+/**
+ * Retrieves Explore voice profiles from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Explore voice profile entries.
+ */
+export function listExploreVoiceProfiles() {
+  return resolveApiOrMock({
+    path: "/explore/voice-profiles",
+    mockResolver: getExploreVoiceProfiles,
+    validate: isArrayPayload,
+    fallbackLabel: "explore voice profiles",
+  });
 }
 
 /**
@@ -62,6 +109,20 @@ export function getCommunityVoices() {
 }
 
 /**
+ * Retrieves community voices from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} Hydrated community voice entries.
+ */
+export function listCommunityVoices() {
+  return resolveApiOrMock({
+    path: "/explore/community-voices",
+    mockResolver: getCommunityVoices,
+    validate: isArrayPayload,
+    fallbackLabel: "community voices",
+  });
+}
+
+/**
  * Retrieves compact top-trend records from the personalized Explore timeline.
  *
  * @param {number} [limit=3] - Maximum number of trends to return.
@@ -78,6 +139,21 @@ export function getExploreParaTiTopTrends(limit = 3) {
     topic: trend.topic,
     meta: trend.activity ?? trend.description ?? "",
   }));
+}
+
+/**
+ * Retrieves compact Explore trends from the backend or mock repository.
+ *
+ * @param {number} [limit=3] Maximum number of trends to return.
+ * @returns {Promise<Array<Object>>} Compact trend records.
+ */
+export function listExploreParaTiTopTrends(limit = 3) {
+  return resolveApiOrMock({
+    path: `/explore/top-trends?limit=${encodeURIComponent(limit)}`,
+    mockResolver: () => getExploreParaTiTopTrends(limit),
+    validate: isArrayPayload,
+    fallbackLabel: "explore top trends",
+  });
 }
 
 /**
