@@ -21,7 +21,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "agendacultural",
+    "email": "agendacultural@news-social.local",
+    "emailNormalized": "agendacultural@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "6c5ec078f2ea207272b5eed4",
@@ -45,7 +50,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "bilbaomov",
+    "email": "bilbaomov@news-social.local",
+    "emailNormalized": "bilbaomov@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "575e8f13e45c19f089180676",
@@ -76,7 +86,12 @@
       "Movilidad urbana",
       "Alertas climáticas",
       "Redes de apoyo"
-    ]
+    ],
+    "handleNormalized": "bilbaovigilante",
+    "email": "bilbaovigilante@news-social.local",
+    "emailNormalized": "bilbaovigilante@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "22740ac635304388439b8c93",
@@ -100,7 +115,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "bomberossevilla",
+    "email": "bomberossevilla@news-social.local",
+    "emailNormalized": "bomberossevilla@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "b63e8a4099eabda19559d6fa",
@@ -124,7 +144,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "dgta_andalucia",
+    "email": "dgta_andalucia@news-social.local",
+    "emailNormalized": "dgta_andalucia@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "30305127bca70d47aa2cb7ff",
@@ -148,7 +173,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "diariofrontera",
+    "email": "diariofrontera@news-social.local",
+    "emailNormalized": "diariofrontera@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "8d45a8fe0e8e52448d05e6fe",
@@ -172,7 +202,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "emergencias112",
+    "email": "emergencias112@news-social.local",
+    "emailNormalized": "emergencias112@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "bc18a034f7a39cff9086d5b5",
@@ -196,7 +231,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "metrosev",
+    "email": "metrosev@news-social.local",
+    "emailNormalized": "metrosev@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "9b32b29b7a66d47215f9cc08",
@@ -220,7 +260,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "monitorciudad",
+    "email": "monitorciudad@news-social.local",
+    "emailNormalized": "monitorciudad@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "b43bd5942bae05eba8f22065",
@@ -244,7 +289,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "pcsevilla",
+    "email": "pcsevilla@news-social.local",
+    "emailNormalized": "pcsevilla@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "c6f85ce142753046b99aecb4",
@@ -275,7 +325,12 @@
       "Alertas marítimas",
       "Redes de apoyo",
       "Voluntariado costero"
-    ]
+    ],
+    "handleNormalized": "radiocosta",
+    "email": "radiocosta@news-social.local",
+    "emailNormalized": "radiocosta@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "d3e7c1cf841a28cf9c394674",
@@ -299,7 +354,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "revistaagora",
+    "email": "revistaagora@news-social.local",
+    "emailNormalized": "revistaagora@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "6c1120f6cadf3d1887ecf0cd",
@@ -323,7 +383,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "salasituacion",
+    "email": "salasituacion@news-social.local",
+    "emailNormalized": "salasituacion@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "bac4c5a221687ec259f6c452",
@@ -347,7 +412,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "salud_24h",
+    "email": "salud_24h@news-social.local",
+    "emailNormalized": "salud_24h@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "dbb205ccc55c13d239155ab4",
@@ -378,7 +448,12 @@
       "Movilidad urbana",
       "Datos abiertos",
       "Accesibilidad"
-    ]
+    ],
+    "handleNormalized": "sevillamueve",
+    "email": "sevillamueve@news-social.local",
+    "emailNormalized": "sevillamueve@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "db411837b64fd1cd36e9623f",
@@ -411,7 +486,11 @@
       "Coberturas globales",
       "Verificación",
       "Redes colaborativas"
-    ]
+    ],
+    "handleNormalized": "agenciaglobal",
+    "emailNormalized": "contacto@agenciaglobal.media",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "c724d16dc127260a581d5530",
@@ -435,7 +514,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "agenda_indie",
+    "email": "agenda_indie@news-social.local",
+    "emailNormalized": "agenda_indie@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "04318923cb1a8d5099ad4946",
@@ -459,7 +543,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "agenda_personal",
+    "email": "agenda_personal@news-social.local",
+    "emailNormalized": "agenda_personal@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "d870d27440b0eef130129282",
@@ -483,7 +572,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "alertas_gal",
+    "email": "alertas_gal@news-social.local",
+    "emailNormalized": "alertas_gal@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "2c21db6b464b281e438ccb7a",
@@ -507,7 +601,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "almacena_datos",
+    "email": "almacena_datos@news-social.local",
+    "emailNormalized": "almacena_datos@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "83aae3dade38385a0130f444",
@@ -531,7 +630,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "an_brussels",
+    "email": "an_brussels@news-social.local",
+    "emailNormalized": "an_brussels@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "a4f5ce978d6bc862aab3fecd",
@@ -555,7 +659,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "archivosonidos",
+    "email": "archivosonidos@news-social.local",
+    "emailNormalized": "archivosonidos@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "ccb6c69057ebf561432c7023",
@@ -579,7 +688,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "boxdata",
+    "email": "boxdata@news-social.local",
+    "emailNormalized": "boxdata@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "7deadf2c8674ba6ce02f3b77",
@@ -603,7 +717,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "boxeslatam",
+    "email": "boxeslatam@news-social.local",
+    "emailNormalized": "boxeslatam@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "b602d2004f7093c7cdc8b81d",
@@ -627,7 +746,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "camilatrafic",
+    "email": "camilatrafic@news-social.local",
+    "emailNormalized": "camilatrafic@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "bf86578bf353c40599ed69be",
@@ -651,7 +775,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "civico_alameda",
+    "email": "civico_alameda@news-social.local",
+    "emailNormalized": "civico_alameda@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "72e601b5e1a440a2e3dc11ec",
@@ -676,7 +805,14 @@
     "highlights": [
       "Panel de alertas costeras",
       "Mapas de precipitaciones"
-    ]
+    ],
+    "handleNormalized": "clima_directo",
+    "email": "clima_directo@news-social.local",
+    "emailNormalized": "clima_directo@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true,
+    "reputation": 0,
+    "tags": []
   },
   {
     "_id": "7cb3e3293d6202a00ce969e7",
@@ -700,7 +836,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "ctiming",
+    "email": "ctiming@news-social.local",
+    "emailNormalized": "ctiming@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "6766d05e9a3ca911ad810502",
@@ -724,7 +865,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "culturajoven",
+    "email": "culturajoven@news-social.local",
+    "emailNormalized": "culturajoven@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "f8262bf29d5bab6f02e226c0",
@@ -749,7 +895,14 @@
     "highlights": [
       "Festival Sonidos del Barrio",
       "Guía de espacios comunitarios"
-    ]
+    ],
+    "handleNormalized": "culturaurbana",
+    "email": "culturaurbana@news-social.local",
+    "emailNormalized": "culturaurbana@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true,
+    "reputation": 0,
+    "tags": []
   },
   {
     "_id": "ff6744895cf32a3406500804",
@@ -773,7 +926,14 @@
     },
     "highlights": [
       "Dashboard de consumo europeo"
-    ]
+    ],
+    "handleNormalized": "datahub_energy",
+    "email": "datahub_energy@news-social.local",
+    "emailNormalized": "datahub_energy@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true,
+    "reputation": 0,
+    "tags": []
   },
   {
     "_id": "ebe67a9c9916f5c51815801a",
@@ -797,7 +957,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "datapublica",
+    "email": "datapublica@news-social.local",
+    "emailNormalized": "datapublica@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "bda88df372fbce04f6d1bf35",
@@ -821,7 +986,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "datos_turismo",
+    "email": "datos_turismo@news-social.local",
+    "emailNormalized": "datos_turismo@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "466ff85fe9bbc85947777679",
@@ -845,7 +1015,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "dgt_noroeste",
+    "email": "dgt_noroeste@news-social.local",
+    "emailNormalized": "dgt_noroeste@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "c9e80284943f64c167736e30",
@@ -869,7 +1044,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "ec_publica",
+    "email": "ec_publica@news-social.local",
+    "emailNormalized": "ec_publica@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "2606a105e6253e6eda1c341d",
@@ -893,7 +1073,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "edumeteo",
+    "email": "edumeteo@news-social.local",
+    "emailNormalized": "edumeteo@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "9c499681e3c84d80644fb57a",
@@ -917,7 +1102,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "energia_vecinal",
+    "email": "energia_vecinal@news-social.local",
+    "emailNormalized": "energia_vecinal@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "148adf668acd69c893e2d7c7",
@@ -941,7 +1131,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "fangarage",
+    "email": "fangarage@news-social.local",
+    "emailNormalized": "fangarage@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "0377233f0125c88564dbf64b",
@@ -965,7 +1160,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "festival_cercano",
+    "email": "festival_cercano@news-social.local",
+    "emailNormalized": "festival_cercano@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "396bf322f22d4f76f93c4904",
@@ -989,7 +1189,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "foro_ener",
+    "email": "foro_ener@news-social.local",
+    "emailNormalized": "foro_ener@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "09dcbcab606c6116f0b8291b",
@@ -1013,7 +1218,14 @@
     },
     "highlights": [
       "Asambleas abiertas semanales"
-    ]
+    ],
+    "handleNormalized": "frentevecinal",
+    "email": "frentevecinal@news-social.local",
+    "emailNormalized": "frentevecinal@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true,
+    "reputation": 0,
+    "tags": []
   },
   {
     "_id": "52b1c62b7fc66e9545a645d9",
@@ -1037,7 +1249,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "gabrielstream",
+    "email": "gabrielstream@news-social.local",
+    "emailNormalized": "gabrielstream@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "702b3aa980b95d30bb3bb6cc",
@@ -1061,7 +1278,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "geolab_io",
+    "email": "geolab_io@news-social.local",
+    "emailNormalized": "geolab_io@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "5b3bffe2ac9072c9ad967b78",
@@ -1085,7 +1307,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "helenapitlane",
+    "email": "helenapitlane@news-social.local",
+    "emailNormalized": "helenapitlane@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "141aa5d0a69831fce15923e4",
@@ -1109,7 +1336,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "iapolicies",
+    "email": "iapolicies@news-social.local",
+    "emailNormalized": "iapolicies@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "011a2bf548675c624fdfce38",
@@ -1134,7 +1366,14 @@
     "highlights": [
       "Especial vivienda turística 2024",
       "Base de datos abierta de alquileres municipales"
-    ]
+    ],
+    "handleNormalized": "investigacionciudadana",
+    "email": "investigacionciudadana@news-social.local",
+    "emailNormalized": "investigacionciudadana@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true,
+    "reputation": 0,
+    "tags": []
   },
   {
     "_id": "952ddabf4002d2b7ff375edd",
@@ -1158,7 +1397,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "irene_housing",
+    "email": "irene_housing@news-social.local",
+    "emailNormalized": "irene_housing@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "86238060d38e0c56a41f03af",
@@ -1182,7 +1426,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "javier_mod",
+    "email": "javier_mod@news-social.local",
+    "emailNormalized": "javier_mod@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "fbcc3a4ddd658bc97cbc25ff",
@@ -1206,7 +1455,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "lamiravecinal",
+    "email": "lamiravecinal@news-social.local",
+    "emailNormalized": "lamiravecinal@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "a829bc0a5a494bb9920197e7",
@@ -1230,7 +1484,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "laracampos",
+    "email": "laracampos@news-social.local",
+    "emailNormalized": "laracampos@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "fd68da78b2f4e6558df293a0",
@@ -1254,7 +1513,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "lauraovercut",
+    "email": "lauraovercut@news-social.local",
+    "emailNormalized": "lauraovercut@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "5834a80517a307cbbee24c55",
@@ -1278,7 +1542,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "legaltechnow",
+    "email": "legaltechnow@news-social.local",
+    "emailNormalized": "legaltechnow@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "f92dac7cdeece157159ce34e",
@@ -1302,7 +1571,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "lucia_duque",
+    "email": "lucia_duque@news-social.local",
+    "emailNormalized": "lucia_duque@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "e1803b70dcf1bef28e29499c",
@@ -1326,7 +1600,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "lupeenvivo",
+    "email": "lupeenvivo@news-social.local",
+    "emailNormalized": "lupeenvivo@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "0d32bfcd2cce5f8804887dbc",
@@ -1350,7 +1629,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "mapafestival",
+    "email": "mapafestival@news-social.local",
+    "emailNormalized": "mapafestival@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "0ad89678181a1c61806c02ce",
@@ -1374,7 +1658,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "mapasurbanos",
+    "email": "mapasurbanos@news-social.local",
+    "emailNormalized": "mapasurbanos@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "a2ad1f7b04c2362c23f378a3",
@@ -1398,7 +1687,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "marcosvidal",
+    "email": "marcosvidal@news-social.local",
+    "emailNormalized": "marcosvidal@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "84284f03cc5472fb332cab36",
@@ -1422,7 +1716,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "maria_grid",
+    "email": "maria_grid@news-social.local",
+    "emailNormalized": "maria_grid@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "84f5abc5480927bdfd753627",
@@ -1446,7 +1745,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "martech_club",
+    "email": "martech_club@news-social.local",
+    "emailNormalized": "martech_club@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "1b5e0b5ddd18ad80a8480da2",
@@ -1470,7 +1774,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "meteolugo",
+    "email": "meteolugo@news-social.local",
+    "emailNormalized": "meteolugo@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "70c5d83d7f88ef37de960afc",
@@ -1494,7 +1803,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "meteoourense",
+    "email": "meteoourense@news-social.local",
+    "emailNormalized": "meteoourense@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "170548de8ffa1607a52f2e4a",
@@ -1518,7 +1832,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "mlanewsa",
+    "email": "mlanewsa@news-social.local",
+    "emailNormalized": "mlanewsa@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "3acee4e0f2843df846c06203",
@@ -1542,7 +1861,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "nodoverifica",
+    "email": "nodoverifica@news-social.local",
+    "emailNormalized": "nodoverifica@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "b96abe60eedd10a7f825ae98",
@@ -1566,7 +1890,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "noeliacodes",
+    "email": "noeliacodes@news-social.local",
+    "emailNormalized": "noeliacodes@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "a8f35d66192b6bf2a7ce74cd",
@@ -1590,7 +1919,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "nurireporter",
+    "email": "nurireporter@news-social.local",
+    "emailNormalized": "nurireporter@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "30d3ffd1c643770b6868c390",
@@ -1614,7 +1948,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "ob_digital",
+    "email": "ob_digital@news-social.local",
+    "emailNormalized": "ob_digital@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "2a748ee14556b0d488cd8d6b",
@@ -1638,7 +1977,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "obsalquiler",
+    "email": "obsalquiler@news-social.local",
+    "emailNormalized": "obsalquiler@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "4cdc5e4b635ea30630e12c4b",
@@ -1662,7 +2006,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "pitwall_ing",
+    "email": "pitwall_ing@news-social.local",
+    "emailNormalized": "pitwall_ing@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "5d438b2effe7d161fab220bd",
@@ -1686,7 +2035,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "psinfiltro",
+    "email": "psinfiltro@news-social.local",
+    "emailNormalized": "psinfiltro@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "f831b050615356459eced397",
@@ -1710,7 +2064,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "racingdata",
+    "email": "racingdata@news-social.local",
+    "emailNormalized": "racingdata@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "44140f4f82e49e57ee942312",
@@ -1734,7 +2093,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "radarcastilla",
+    "email": "radarcastilla@news-social.local",
+    "emailNormalized": "radarcastilla@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "cbf35ddc569a6e107efbab5e",
@@ -1760,7 +2124,13 @@
     "highlights": [
       "Cobertura premiada del Gran Premio de Singapur 2023",
       "Podcast semanal de ingeniería aplicada al deporte"
-    ]
+    ],
+    "handleNormalized": "radardeportivo",
+    "email": "radardeportivo@news-social.local",
+    "emailNormalized": "radardeportivo@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true,
+    "tags": []
   },
   {
     "_id": "c6a9c1cc6f5354ab906ac442",
@@ -1784,7 +2154,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "red_maca",
+    "email": "red_maca@news-social.local",
+    "emailNormalized": "red_maca@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "02c1cf529536939002e5cfc3",
@@ -1808,7 +2183,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "ritah_foto",
+    "email": "ritah_foto@news-social.local",
+    "emailNormalized": "ritah_foto@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "05fda4310979f5abe2c614c4",
@@ -1832,7 +2212,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "santiagocrew",
+    "email": "santiagocrew@news-social.local",
+    "emailNormalized": "santiagocrew@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "552f5bcb2ac54185648906a7",
@@ -1856,7 +2241,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "sevilla_bici",
+    "email": "sevilla_bici@news-social.local",
+    "emailNormalized": "sevilla_bici@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "9928af70172e3e99b97e5ba5",
@@ -1880,7 +2270,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "streaming_ins",
+    "email": "streaming_ins@news-social.local",
+    "emailNormalized": "streaming_ins@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "866b719a32d1d6e5462fcd76",
@@ -1904,7 +2299,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "taxialminuto",
+    "email": "taxialminuto@news-social.local",
+    "emailNormalized": "taxialminuto@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "ed6e57f4638e605161a6dfc2",
@@ -1928,7 +2328,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "teatro_encuentro",
+    "email": "teatro_encuentro@news-social.local",
+    "emailNormalized": "teatro_encuentro@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "d287bd4a05e97f68874afa3e",
@@ -1953,7 +2358,14 @@
     "highlights": [
       "Etiquetado IA en redes",
       "Guías de ciberseguridad pública"
-    ]
+    ],
+    "handleNormalized": "tecnofiles",
+    "email": "tecnofiles@news-social.local",
+    "emailNormalized": "tecnofiles@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true,
+    "reputation": 0,
+    "tags": []
   },
   {
     "_id": "285bb35d0824ed7d1664abca",
@@ -1977,7 +2389,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "territorio_analitico",
+    "email": "territorio_analitico@news-social.local",
+    "emailNormalized": "territorio_analitico@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "c388a0a080425cf99d2d6861",
@@ -2001,7 +2418,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "ticketradar",
+    "email": "ticketradar@news-social.local",
+    "emailNormalized": "ticketradar@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "27273aa4b10a6a65703b9c55",
@@ -2025,7 +2447,12 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "tobiracing",
+    "email": "tobiracing@news-social.local",
+    "emailNormalized": "tobiracing@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "1b4bac296ff0cde34888e6a6",
@@ -2057,7 +2484,11 @@
       "Guardias verificadas",
       "Alertas urbanas",
       "Coberturas ciudadanas"
-    ]
+    ],
+    "handleNormalized": "tu_redaccion",
+    "emailNormalized": "contacto@noticias247.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   },
   {
     "_id": "ddebf87a4c128b557ddbf177",
@@ -2081,6 +2512,11 @@
     },
     "reputation": 0,
     "highlights": [],
-    "tags": []
+    "tags": [],
+    "handleNormalized": "urbanabcn",
+    "email": "urbanabcn@news-social.local",
+    "emailNormalized": "urbanabcn@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "isActive": true
   }
 ]
