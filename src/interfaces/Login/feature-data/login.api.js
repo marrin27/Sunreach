@@ -1,10 +1,8 @@
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { CURRENT_PROFILE_HANDLE } from "../../../repositories/profile/currentUser";
 import { normalizeProfileShape } from "../../../repositories/shared/normalizers";
 import http, { isMockApiMode } from "@/api/httpClient";
 
-const VALID_EMAIL = "redaccion@247.com";
-const VALID_PASSWORD = "demo1234";
-const USER_HANDLE = "@tu_redaccion";
 const MIN_PASSWORD_LENGTH = 8;
 
 export const LOGIN_ERROR_KEYS = {
@@ -21,7 +19,7 @@ class LoginAuthError extends Error {
 }
 
 /**
- * Authenticates the demo user against the local mock credentials.
+ * Creates a permissive local mock session when the real backend is disabled.
  *
  * @param {Object} credentials
  * @param {string} credentials.identifier Email or handle entered by the user.
@@ -31,18 +29,11 @@ class LoginAuthError extends Error {
 async function loginWithMockCredentials({ identifier, password }) {
   await new Promise((resolve) => setTimeout(resolve, 500));
 
-  if (!identifier || !password) {
+  if (!identifier?.trim() || !password || password.length < MIN_PASSWORD_LENGTH) {
     throw new LoginAuthError(LOGIN_ERROR_KEYS.emptyFields);
   }
 
-  const normalizedIdentifier = String(identifier).trim();
-  const validIdentifiers = new Set([VALID_EMAIL, USER_HANDLE, USER_HANDLE.replace(/^@/, "")]);
-
-  if (!validIdentifiers.has(normalizedIdentifier) || password !== VALID_PASSWORD) {
-    throw new LoginAuthError(LOGIN_ERROR_KEYS.invalidCredentials);
-  }
-
-  const user = getProfileByHandle(USER_HANDLE);
+  const user = getProfileByHandle(CURRENT_PROFILE_HANDLE);
 
   return {
     token: "mock.jwt." + Date.now(),
