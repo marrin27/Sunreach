@@ -3,6 +3,7 @@ import { ROUTE_PATHS } from "@/application/navigation/paths";
 
 export const AUTH_FROM_QUERY_KEY = "from";
 export const AUTH_TOKEN_COOKIE_KEY = "app_token";
+export const AUTH_USER_STORAGE_KEY = "app_auth_user";
 
 /**
  * Converts router state into a return-path candidate.
@@ -67,7 +68,7 @@ export function buildLoginPath(fromPath = null) {
  * @param {boolean} [options.remember=true] Whether to keep the token in localStorage.
  * @returns {void}
  */
-export function persistClientAuthToken(token, { remember = true } = {}) {
+export function persistClientAuthToken(token, { remember = true, user = null } = {}) {
   if (typeof window === "undefined") return;
   const normalizedToken = String(token ?? "").trim();
   if (!normalizedToken) return;
@@ -76,7 +77,27 @@ export function persistClientAuthToken(token, { remember = true } = {}) {
   } else {
     localStorage.removeItem("token");
   }
+  if (user && typeof user === "object") {
+    persistClientAuthUser(user);
+  }
   document.cookie = `${AUTH_TOKEN_COOKIE_KEY}=${encodeURIComponent(normalizedToken)}; Path=/; SameSite=Lax`;
+}
+
+/**
+ * Persists the authenticated user returned by the backend.
+ *
+ * @param {Object} user Authenticated public profile.
+ * @returns {void}
+ */
+export function persistClientAuthUser(user) {
+  if (typeof window === "undefined") return;
+  if (!user || typeof user !== "object" || Array.isArray(user)) return;
+
+  try {
+    localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(user));
+  } catch {
+    localStorage.removeItem(AUTH_USER_STORAGE_KEY);
+  }
 }
 
 /**
@@ -87,6 +108,7 @@ export function persistClientAuthToken(token, { remember = true } = {}) {
 export function clearClientAuthSession() {
   if (typeof window === "undefined") return;
   localStorage.removeItem("token");
+  localStorage.removeItem(AUTH_USER_STORAGE_KEY);
   document.cookie = `${AUTH_TOKEN_COOKIE_KEY}=; Path=/; Max-Age=0; SameSite=Lax`;
 }
 
@@ -98,4 +120,22 @@ export function clearClientAuthSession() {
 export function hasClientAuthSession() {
   if (typeof window === "undefined") return false;
   return document.cookie.split(";").some((entry) => entry.trim().startsWith(`${AUTH_TOKEN_COOKIE_KEY}=`));
+}
+
+/**
+ * Reads the profile returned by the auth backend from browser storage.
+ *
+ * @returns {Object|null} Stored authenticated user, or null when unavailable.
+ */
+export function readClientAuthUser() {
+  if (typeof window === "undefined") return null;
+
+  try {
+    const stored = localStorage.getItem(AUTH_USER_STORAGE_KEY);
+    if (!stored) return null;
+    const parsed = JSON.parse(stored);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
 }

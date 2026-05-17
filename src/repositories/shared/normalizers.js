@@ -117,7 +117,7 @@ export function normalizeProfileShape(profile = {}) {
   const safeProfile = toObject(profile);
   return {
     ...safeProfile,
-    id: String(safeProfile.id ?? ""),
+    id: String(safeProfile.id ?? safeProfile._id ?? ""),
     displayName: safeProfile.displayName ?? "",
     handle: safeProfile.handle ?? "",
     initials: safeProfile.initials ?? "",

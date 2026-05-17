@@ -1,0 +1,55 @@
+# Backend TODO from frontend temporary logic
+
+Este documento lista comportamientos que el frontend mantiene solo de forma temporal mientras no exista endpoint. Cuando el backend exponga el endpoint correspondiente, la logica debe eliminarse del frontend y quedar como llamada a API mas adaptacion DTO/UI.
+
+## Regla global
+
+- El frontend puede validar campos simples para UX: requerido, longitud, formato basico.
+- El frontend no debe normalizar valores que el backend ya normaliza, como emails o handles en login.
+- El backend debe ser la fuente de verdad para permisos, limites persistentes, ids definitivos, conteos oficiales y reglas de negocio.
+
+## Auth
+
+- `src/interfaces/Login/feature-data/login.api.js`
+  - Temporal: mock local de credenciales cuando `NEXT_PUBLIC_API_MODE=mock`.
+  - Backend esperado: `POST /api/v1/auth/login` valida y normaliza `identifier`, valida password y devuelve `accessToken`, `tokenType`, `expiresIn`, `user`.
+  - Estado actual con endpoint: en modo real el frontend solo valida presencia y longitud minima de password; envia `identifier` sin normalizar.
+
+- `src/application/auth/authApi.js`
+  - Backend esperado: `GET /api/v1/auth/me` devuelve el perfil publico autenticado.
+  - Frontend permitido: adaptar `_id` a `id` y guardar snapshot cliente para render inicial.
+
+## Home / News
+
+- `src/interfaces/Home/feature-data/home.api.js`
+  - Temporal: genera news mock con `id`, `newsedAt`, stats iniciales, attachments y paginas cuando falla o no existe backend.
+  - Backend esperado:
+    - `GET /api/v1/news` lista news ya ordenadas/paginadas segun contrato.
+    - `POST /api/v1/news` crea news, asigna id definitivo, autor autenticado, fecha, stats iniciales y attachments.
+    - `POST /api/v1/news/{newsId}/comments` crea comentario con id, autor, fecha, stats y attachments.
+  - Pendiente: en modo real no deberia caer a mock para mutaciones.
+
+## Forums
+
+- `src/features/forums/repositories/mutations.js`
+  - Temporal: decide permisos de admin/moderador, bans, expulsiones, transferencia de admin, altas/bajas, limites y cambios de metadatos.
+  - Backend esperado:
+    - Endpoints de miembros/roles que validen actor autenticado y jerarquia.
+    - Endpoint de join/leave que aplique limites, bans y reemplazo de admin.
+    - Endpoint de creacion/edicion de foro que genere id, reglas normalizadas, admin inicial y contadores.
+  - Pendiente: al existir endpoints reales, el frontend debe enviar intenciones y renderizar la respuesta, no mutar reglas localmente.
+
+## Lists
+
+- `src/features/lists/contexts/UserListsContext.jsx`
+  - Temporal: crea ids de listas, aplica limites, guarda/elimina news en listas, edita y elimina listas en estado cliente.
+  - Backend esperado:
+    - Endpoints para listar listas del usuario, crear lista, editar lista, eliminar lista, guardar news en lista y quitar news de lista.
+    - Backend aplica limites de cantidad de listas y news por lista.
+  - Pendiente: mantener estado optimista solo si revierte ante error; la fuente de verdad debe ser la respuesta del backend.
+
+## Repositories with mock fallback
+
+- `src/repositories/shared/apiRepository.js`
+  - Temporal: `resolveApiOrMock` y `mutateApiOrMock` vuelven a mock si falla la API.
+  - Backend esperado: cuando cada dominio tenga endpoints reales estables, los fallos deben exponerse a UI en modo real en lugar de ocultarse con mock.

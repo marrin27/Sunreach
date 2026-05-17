@@ -63,17 +63,17 @@ export default function LoginPage({ onLogin } = {}) {
 
           <form className={styles.form} onSubmit={actions.handleSubmit} noValidate>
             <div className={styles.fieldGroup}>
-              <label htmlFor="email" className={styles.fieldLabel}>
+              <label htmlFor="identifier" className={styles.fieldLabel}>
                 {t("login.emailLabel")}
               </label>
               <input
-                id="email"
+                id="identifier"
                 className={styles.textInput}
-                type="email"
+                type="text"
                 placeholder={t("login.emailPlaceholder")}
-                autoComplete="email"
-                value={form.email}
-                onChange={(event) => actions.setEmail(event.target.value)}
+                autoComplete="username"
+                value={form.identifier}
+                onChange={(event) => actions.setIdentifier(event.target.value)}
               />
             </div>
 

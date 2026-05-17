@@ -541,3 +541,14 @@ Antes de mover codigo, revisar los imports reales:
 - Si la clasificacion no es evidente, no mover por mover: documentar la duda o dejarlo estable hasta que exista una decision de dominio.
 
 Objetivo: evitar helpers globales falsos, reducir acoplamiento accidental y mantener cada comportamiento cerca de quien lo posee.
+
+---
+
+# 20. Contrato Frontend/Backend y Responsabilidades Temporales
+
+- El frontend solo puede implementar reglas propias de backend cuando no exista endpoint disponible para esa operacion.
+- En cuanto exista endpoint, la regla de negocio, mutacion, generacion de ids, permisos, limites persistentes, conteos oficiales y validaciones de autoridad deben eliminarse del frontend y delegarse al backend.
+- Las funciones temporales que simulen comportamiento de backend deben documentarse en `docs/BACKEND_TODO.md`, indicando archivo frontend, comportamiento actual y endpoint/regla esperada.
+- El frontend no debe normalizar datos que el backend ya normaliza. En peticiones al backend debe enviar el valor introducido por el usuario, salvo validaciones locales simples y evidentes de formato o UX.
+- Permitido en frontend: comprobar campos obligatorios, longitud minima/maxima, formato basico facilmente verificable, estado optimista reversible, adaptacion DTO->modelo UI y normalizacion de compatibilidad como `_id` -> `id`.
+- Prohibido en frontend cuando haya backend real: normalizar emails/handles antes de enviarlos, decidir permisos finales, aplicar reglas de negocio persistentes, generar identificadores definitivos, calcular contadores oficiales o crear entidades relacionadas que pertenezcan al dominio del backend.

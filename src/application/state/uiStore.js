@@ -1,6 +1,10 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { logFontSizeDebug, readFontSizeDomSnapshot } from "@/utils/debug/fontSizeDebug";
-import { hasClientAuthSession } from "@/application/auth/authSession";
+import { fetchAuthenticatedUser } from "@/application/auth/authApi";
+import {
+  hasClientAuthSession,
+  persistClientAuthUser,
+} from "@/application/auth/authSession";
 
 const UiStoreContext = createContext(null);
 
@@ -89,7 +93,22 @@ export function UiStoreProvider({ children }) {
   const [fontSize, setFontSizeState] = useState(() => getCurrentFontSize());
 
   useEffect(() => {
-    setIsAuthenticated(hasClientAuthSession());
+    const hasSession = hasClientAuthSession();
+    let isMounted = true;
+    setIsAuthenticated(hasSession);
+
+    if (hasSession) {
+      fetchAuthenticatedUser()
+        .then((user) => {
+          if (!isMounted) return;
+          persistClientAuthUser(user);
+        })
+        .catch(() => {});
+    }
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   useEffect(() => {

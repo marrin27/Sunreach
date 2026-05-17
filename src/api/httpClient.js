@@ -1,6 +1,6 @@
 import { getEnv } from "@/config/env";
 
-const DEFAULT_BASE_URL = "http://localhost:3001/api";
+const DEFAULT_BASE_URL = "http://localhost:8000/api/v1";
 const DEFAULT_TIMEOUT = 15000;
 
 /**

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { persistClientAuthToken } from "@/application/auth/authSession";
 import { useI18n } from "@/i18n/I18nContext";
-import { LOGIN_HIGHLIGHTS, loginWithEmail } from "../feature-data";
+import { LOGIN_HIGHLIGHTS, loginRequest } from "../feature-data";
 
 /**
  * Owns login form state and the mock credential submit flow.
@@ -12,7 +12,7 @@ import { LOGIN_HIGHLIGHTS, loginWithEmail } from "../feature-data";
  */
 export function useLoginController({ onLogin } = {}) {
   const { t } = useI18n();
-  const [email, setEmail] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
@@ -39,7 +39,7 @@ export function useLoginController({ onLogin } = {}) {
     [t]
   );
 
-  const canSubmit = Boolean(email.trim() && password.trim());
+  const canSubmit = Boolean(identifier.trim() && password.trim().length >= 8);
 
   async function handleSubmit(event) {
     event?.preventDefault();
@@ -51,8 +51,8 @@ export function useLoginController({ onLogin } = {}) {
     setError("");
 
     try {
-      const res = await loginWithEmail({ email, password });
-      persistClientAuthToken(res.token, { remember: rememberMe });
+      const res = await loginRequest({ identifier, password });
+      persistClientAuthToken(res.token, { remember: rememberMe, user: res.user });
       onLogin?.(res.user);
     } catch (err) {
       setError(err?.messageKey ? t(err.messageKey) : err?.message || t("login.errors.auth"));
@@ -63,7 +63,7 @@ export function useLoginController({ onLogin } = {}) {
 
   return {
     form: {
-      email,
+      identifier,
       password,
       showPassword,
       rememberMe,
@@ -74,7 +74,7 @@ export function useLoginController({ onLogin } = {}) {
     highlights,
     featuredTags,
     actions: {
-      setEmail,
+      setIdentifier,
       setPassword,
       setRememberMe,
       togglePasswordVisibility: () => setShowPassword((current) => !current),

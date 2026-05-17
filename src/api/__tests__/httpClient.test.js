@@ -23,7 +23,7 @@ describe("httpClient", () => {
 
     expect(getApiMode()).toBe("mock");
     expect(isMockApiMode()).toBe(true);
-    expect(getApiBaseUrl()).toBe("http://localhost:3001/api");
+    expect(getApiBaseUrl()).toBe("http://localhost:8000/api/v1");
   });
 
   it("uses public API configuration when provided", () => {
