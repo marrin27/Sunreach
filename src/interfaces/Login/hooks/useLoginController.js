@@ -3,6 +3,7 @@ import {
   clearClientAuthSession,
   persistClientAuthToken,
 } from "@/application/auth/authSession";
+import { fetchAuthenticatedUser } from "@/application/auth/authApi";
 import { useI18n } from "@/i18n/I18nContext";
 import { LOGIN_HIGHLIGHTS, loginRequest } from "../feature-data";
 
@@ -42,7 +43,7 @@ export function useLoginController({ onLogin } = {}) {
     [t]
   );
 
-  const canSubmit = Boolean(identifier.trim() && password.trim().length >= 8);
+  const canSubmit = Boolean(identifier.trim() && password.length >= 8);
 
   async function handleSubmit(event) {
     event?.preventDefault();
@@ -57,8 +58,11 @@ export function useLoginController({ onLogin } = {}) {
     try {
       const res = await loginRequest({ identifier, password });
       persistClientAuthToken(res.token, { remember: rememberMe, user: res.user });
-      onLogin?.(res.user);
+      const verifiedUser = await fetchAuthenticatedUser();
+      persistClientAuthToken(res.token, { remember: rememberMe, user: verifiedUser });
+      onLogin?.(verifiedUser);
     } catch (err) {
+      clearClientAuthSession();
       setError(err?.messageKey ? t(err.messageKey) : err?.message || t("login.errors.auth"));
     } finally {
       setLoading(false);

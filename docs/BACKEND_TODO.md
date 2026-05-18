@@ -11,9 +11,10 @@ Este documento lista comportamientos que el frontend mantiene solo de forma temp
 ## Auth
 
 - `src/interfaces/Login/feature-data/login.api.js`
-  - Temporal: mock local de credenciales cuando `NEXT_PUBLIC_API_MODE=mock`.
+  - Estado actual: integrado con backend real, sin mock local de credenciales.
   - Backend esperado: `POST /api/v1/auth/login` valida y normaliza `identifier`, valida password y devuelve `accessToken`, `tokenType`, `expiresIn`, `user`.
-  - Estado actual con endpoint: en modo real el frontend solo valida presencia y longitud minima de password; envia `identifier` sin normalizar.
+  - Frontend actual: solo valida presencia y longitud minima de password; envia `identifier` sin normalizar y sin `Authorization` previo.
+  - Frontend actual: solo navega despues de verificar el token recibido con `GET /api/v1/auth/me`.
 
 - `src/application/auth/authApi.js`
   - Backend esperado: `GET /api/v1/auth/me` devuelve el perfil publico autenticado.

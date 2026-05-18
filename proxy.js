@@ -11,15 +11,6 @@ function isStaticPath(pathname = "") {
     || /\.[a-zA-Z0-9]+$/.test(pathname);
 }
 
-function resolveSafeInternalPath(candidate, fallback = "/home") {
-  if (typeof candidate !== "string") return fallback;
-  const trimmed = candidate.trim();
-  if (!trimmed.startsWith("/")) return fallback;
-  if (trimmed.startsWith("//")) return fallback;
-  if (/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed)) return fallback;
-  return trimmed;
-}
-
 export function proxy(request) {
   const { pathname, search } = request.nextUrl;
 
@@ -34,13 +25,6 @@ export function proxy(request) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set(AUTH_FROM_QUERY_KEY, `${pathname}${search}`);
     return NextResponse.redirect(loginUrl);
-  }
-
-  if (hasAuthCookie && pathname === "/login") {
-    const fromParam = request.nextUrl.searchParams.get(AUTH_FROM_QUERY_KEY);
-    const targetPath = resolveSafeInternalPath(fromParam, "/home");
-    const targetUrl = new URL(targetPath, request.url);
-    return NextResponse.redirect(targetUrl);
   }
 
   return NextResponse.next();

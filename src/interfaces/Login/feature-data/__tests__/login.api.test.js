@@ -1,4 +1,4 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http from "@/api/httpClient";
 import { loginRequest } from "../login.api";
 
 jest.mock("@/api/httpClient", () => ({
@@ -6,7 +6,6 @@ jest.mock("@/api/httpClient", () => ({
   default: {
     post: jest.fn(),
   },
-  isMockApiMode: jest.fn(),
 }));
 
 describe("loginRequest", () => {
@@ -14,7 +13,6 @@ describe("loginRequest", () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    isMockApiMode.mockReturnValue(false);
     warnSpy = jest.spyOn(console, "warn").mockImplementation(() => {});
   });
 

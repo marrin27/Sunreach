@@ -95,6 +95,12 @@ export function UiStoreProvider({ children }) {
   const [fontSize, setFontSizeState] = useState(() => getCurrentFontSize());
 
   useEffect(() => {
+    const isLoginPath = typeof window !== "undefined" && window.location.pathname === "/login";
+    if (isLoginPath) {
+      setIsAuthenticated(false);
+      return undefined;
+    }
+
     const hasSession = hasClientAuthSession();
     let isMounted = true;
     setIsAuthenticated(hasSession);

@@ -1,30 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { LoginPageRouteStandalone } from "@/application/pages/LoginPageRoute";
-import { useUiStore } from "@/application/state/uiStore";
-import { resolveAuthFromPath } from "@/application/auth/authSession";
 import RoutePageShell from "@/application/routeShell/RoutePageShell";
-import { HOME_PATH } from "@/application/navigation/paths";
 
 function LoginRouteContent({ searchWithPrefix, replace }) {
-  const router = useRouter();
-  const { isAuthenticated } = useUiStore();
-
-  useEffect(() => {
-    if (!isAuthenticated) return;
-    const targetPath = resolveAuthFromPath({
-      search: searchWithPrefix,
-      fallbackPath: HOME_PATH,
-    });
-    router.replace(targetPath);
-  }, [isAuthenticated, router, searchWithPrefix]);
-
-  if (isAuthenticated) {
-    return null;
-  }
-
   return (
     <LoginPageRouteStandalone
       search={searchWithPrefix}

@@ -1,153 +1,194 @@
-# Guia de transicion frontend -> backend
+# Guia practica para conectar frontend a endpoints reales
 
-Este documento explica como migrar una parte del proyecto desde logica simulada en frontend a endpoints reales de backend. Usa Auth/Login como ejemplo concreto porque ya se aplico esta transicion.
+Objetivo del documento: responder "si ya tengo un endpoint real, que tengo que tocar en el frontend para conectarlo bien, eliminar la simulacion local y verificar que funciona".
 
-## Regla principal
+Usa esta guia cada vez que un endpoint de backend ya exista y quieras conectar una parte concreta del frontend.
 
-El frontend puede simular comportamiento de backend solo mientras no exista endpoint. Cuando el backend expone un endpoint para esa operacion, el frontend debe eliminar la regla local y quedarse con:
+## Resultado esperado
 
-- Construccion de request.
-- Validaciones simples de UX.
-- Llamada HTTP.
-- Adaptacion minima de DTO backend a modelo UI.
-- Renderizado de loading/error/success.
+Al terminar una migracion:
 
-El backend debe quedarse con:
+- El componente no llama al backend directamente.
+- La llamada vive en una funcion `.api.js`, repositorio o modulo de dominio.
+- El frontend envia el DTO que espera el backend.
+- El frontend no normaliza campos que ya normaliza el backend.
+- El frontend no conserva reglas de negocio que ya hace backend.
+- Los errores reales no caen a mock silenciosamente.
+- La UI solo navega o confirma exito cuando la respuesta backend es valida.
+- Las simulaciones que queden estan documentadas en `docs/BACKEND_TODO.md`.
 
-- Validacion real de credenciales.
-- Normalizacion de identificadores, emails y handles.
-- Permisos.
-- Reglas de negocio.
-- Persistencia.
-- Ids definitivos.
-- Conteos oficiales.
-- Limites persistentes.
+## Paso 0: recopila el contrato backend
 
-## Plantilla de migracion
+Antes de tocar codigo, escribe estos datos:
 
-Para migrar cualquier dominio:
-
-1. Localiza la funcion frontend que hoy simula backend.
-2. Identifica si existe endpoint equivalente.
-3. Separa mock y real:
-   - Mock: solo para `NEXT_PUBLIC_API_MODE=mock`.
-   - Real: llama al endpoint y no cae a mock si falla.
-4. Elimina validaciones de negocio del frontend si ya las hace backend.
-5. Mantiene solo validaciones triviales de formulario.
-6. Crea una funcion de adaptacion de response si el contrato backend no coincide 1:1 con la UI.
-7. Mueve llamadas HTTP a un archivo `.api.js`, repositorio o modulo de auth, nunca directamente al JSX.
-8. Documenta cualquier simulacion pendiente en `docs/BACKEND_TODO.md`.
-9. Ejecuta tests/build.
-
-## Caso aplicado: Login
-
-### Contrato backend
-
-Endpoint real:
-
-```http
-POST /api/v1/auth/login
+```text
+Metodo:
+Ruta:
+Request body:
+Response success:
+Response error:
+Necesita Authorization:
+Debe refrescar/validar sesion despues:
 ```
 
-Request:
+Ejemplo Login:
 
-```json
-{
-  "identifier": "@BilbaoVigilante",
-  "password": "stringst"
+```text
+Metodo: POST
+Ruta: /api/v1/auth/login
+Request body: { identifier, password }
+Response success: { accessToken, tokenType, expiresIn, user }
+Response error: 401 Invalid credentials, 422 Validation error
+Necesita Authorization: no
+Debe refrescar/validar sesion despues: si, GET /api/v1/auth/me
+```
+
+## Paso 1: localiza el punto de entrada UI
+
+Busca donde el usuario dispara la accion.
+
+Ejemplo Login:
+
+```text
+src/interfaces/Login/hooks/useLoginController.js
+```
+
+Funcion:
+
+```js
+async function handleSubmit(event) {
+  ...
 }
 ```
 
-Response:
+Ese hook no debe contener detalles del backend como `accessToken`, URL absoluta o `fetch`. Su trabajo es:
 
-```json
-{
-  "accessToken": "string",
-  "tokenType": "bearer",
-  "expiresIn": 0,
-  "user": {
-    "_id": "string",
-    "displayName": "string",
-    "handle": "string"
-  }
-}
+- Leer estado del formulario.
+- Llamar a una funcion API.
+- Manejar loading/error.
+- Persistir o actualizar estado si la API responde bien.
+
+## Paso 2: localiza o crea el archivo API/repositorio
+
+La llamada al endpoint debe vivir en el minimo subarbol comun real.
+
+Ejemplos:
+
+```text
+Login/Auth global:
+src/interfaces/Login/feature-data/login.api.js
+src/application/auth/authApi.js
+
+Home/News:
+src/interfaces/Home/feature-data/home.api.js
+
+Listas:
+src/features/lists/repositories/listRepository.js
+
+Foros:
+src/features/forums/repositories/*
 ```
 
-Endpoint de sesion:
+Regla:
 
-```http
-GET /api/v1/auth/me
-```
+No pongas `fetch(...)` dentro de `.jsx`. Si encuentras llamadas directas en componentes, muevelas a `.api.js` o repositorio.
 
-## Paso 1: configurar base HTTP
+## Paso 3: usa `httpClient`
 
-Archivo:
+Archivo central:
 
 ```text
 src/api/httpClient.js
 ```
 
-Objetivo:
-
-- Centralizar URL base.
-- Enviar JSON.
-- Adjuntar `Authorization` cuando exista token.
-
-Codigo relevante:
-
-```js
-const DEFAULT_BASE_URL = "http://localhost:8000/api/v1";
-```
-
-La ruta real se construye aqui:
+El cliente construye la URL final:
 
 ```js
 const url = path.startsWith("http") ? path : `${getApiBaseUrl()}${path}`;
 ```
 
-Por eso esta llamada:
+Por eso:
 
 ```js
 http.post("/auth/login", payload);
 ```
 
-se convierte en:
+con:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+```
+
+llama a:
 
 ```text
 http://localhost:8000/api/v1/auth/login
 ```
 
-El token se adjunta en el mismo cliente:
+### Endpoints publicos
+
+Si el endpoint no debe llevar token, pasa `{ auth: false }`.
+
+Ejemplo Login:
 
 ```js
-if (token && !normalizedHeaders.has("Authorization")) {
-  normalizedHeaders.set("Authorization", `Bearer ${token}`);
+const data = await http.post("/auth/login", {
+  identifier: identifierValue,
+  password: passwordValue,
+}, {
+  auth: false,
+});
+```
+
+Esto evita que un token viejo viaje en `Authorization`.
+
+### Endpoints privados
+
+Si el endpoint necesita token, no pases nada especial. `httpClient` adjunta `Authorization` por defecto:
+
+```js
+const data = await http.get("/auth/me");
+```
+
+## Paso 4: construye el request sin hacer trabajo de backend
+
+El frontend puede validar campos simples para UX:
+
+```js
+if (!identifierValue.trim() || !passwordValue || passwordValue.length < MIN_PASSWORD_LENGTH) {
+  throw new LoginAuthError(LOGIN_ERROR_KEYS.emptyFields);
 }
 ```
 
-Regla para futuras migraciones:
+Pero no debe transformar campos que el backend ya normaliza.
 
-No usar `fetch` directo en componentes. Crear una funcion API/repositorio y dejar que `httpClient` gestione base URL, headers y JSON.
-
-## Paso 2: sustituir credenciales legacy por endpoint real
-
-Archivo:
-
-```text
-src/interfaces/Login/feature-data/login.api.js
-```
-
-Funcion migrada:
+Correcto:
 
 ```js
-export async function loginRequest({ identifier, password }) {
-  ...
-}
+const identifierValue = typeof identifier === "string" ? identifier : "";
+
+await http.post("/auth/login", {
+  identifier: identifierValue,
+  password: passwordValue,
+}, {
+  auth: false,
+});
 ```
 
-### Antes
+Incorrecto:
 
-El frontend tenia comportamiento legacy de este tipo:
+```js
+const identifierValue = String(identifier).trim().toLowerCase();
+const normalized = identifierValue.startsWith("@") ? identifierValue : `@${identifierValue}`;
+```
+
+Motivo: el backend ya decide si el identificador es email, handle con `@` o handle sin `@`.
+
+## Paso 5: elimina la simulacion local si el endpoint ya existe
+
+Cuando existe endpoint real, borra el flujo local equivalente.
+
+Ejemplo Login, codigo legacy a eliminar:
 
 ```js
 const VALID_EMAIL = "redaccion@247.com";
@@ -158,100 +199,42 @@ if (email !== VALID_EMAIL || password !== VALID_PASSWORD) {
 }
 ```
 
-Problema:
-
-- El frontend estaba decidiendo si las credenciales eran validas.
-- Eso es responsabilidad del backend.
-- Impedia entrar con usuarios reales.
-
-### Despues
-
-En modo real, el frontend solo valida presencia y longitud minima de password:
-
-```js
-const identifierValue = typeof identifier === "string" ? identifier : "";
-const passwordValue = typeof password === "string" ? password : "";
-
-if (!identifierValue.trim() || !passwordValue || passwordValue.length < MIN_PASSWORD_LENGTH) {
-  throw new LoginAuthError(LOGIN_ERROR_KEYS.emptyFields);
-}
-```
-
-Despues envia al backend el `identifier` tal como lo escribio el usuario:
-
-```js
-const data = await http.post("/auth/login", {
-  identifier: identifierValue,
-  password: passwordValue,
-});
-```
-
-Importante:
-
-- Se usa `trim()` solo para saber si el campo esta vacio.
-- No se envia `identifierValue.trim()`.
-- No se normaliza email.
-- No se quita ni anade `@`.
-- No se decide si el usuario existe.
-
-Eso lo hace el backend.
-
-## Paso 3: mantener mock solo como modo mock
-
-Archivo:
-
-```text
-src/interfaces/Login/feature-data/login.api.js
-```
-
-Funcion:
-
-```js
-async function loginWithMockCredentials({ identifier, password }) {
-  ...
-}
-```
-
-Uso:
+Tambien eliminar patrones de fallback como:
 
 ```js
 if (!isMockApiMode()) {
   // llamada real
 }
 
-return loginWithMockCredentials({
-  identifier: identifierValue,
-  password: passwordValue,
-});
+return loginWithMockCredentials(...);
 ```
 
-Regla:
-
-- Si `NEXT_PUBLIC_API_MODE=real`, una caida del endpoint no debe autenticar con mock.
-- Si `NEXT_PUBLIC_API_MODE=mock`, el mock mantiene la app usable sin backend.
-
-En login real, si falla la API:
+Estado correcto para Login:
 
 ```js
-catch (error) {
-  if (process.env.NODE_ENV !== "production") {
-    console.warn("Login API request failed", error);
-  }
-  throw error;
+export async function loginRequest({ identifier, password }) {
+  ...
+  const data = await http.post("/auth/login", {
+    identifier: identifierValue,
+    password: passwordValue,
+  }, {
+    auth: false,
+  });
+  return normalizeLoginResponse(data);
 }
 ```
 
-Esto evita falsos positivos: no parece que el login funciona cuando el backend realmente ha fallado.
+Regla general:
 
-## Paso 4: adaptar response backend al contrato UI
+- Si el backend ya tiene endpoint, el frontend no debe decidir el resultado final.
+- Si el endpoint falla en modo real, la UI debe mostrar error.
+- No se debe "rescatar" la accion con mock.
 
-Archivo:
+## Paso 6: adapta la response en el borde
 
-```text
-src/interfaces/Login/feature-data/login.api.js
-```
+Si el backend devuelve un DTO distinto al modelo que usa la UI, adapta justo despues de recibirlo.
 
-Funcion:
+Ejemplo Login:
 
 ```js
 function normalizeLoginResponse(payload = {}) {
@@ -259,7 +242,7 @@ function normalizeLoginResponse(payload = {}) {
   const user = payload.user ? normalizeProfileShape(payload.user) : null;
 
   if (!token || !user) {
-    throw new Error("La respuesta de la API no es valida");
+    throw new LoginAuthError(LOGIN_ERROR_KEYS.auth);
   }
 
   return {
@@ -271,13 +254,6 @@ function normalizeLoginResponse(payload = {}) {
 }
 ```
 
-Por que existe:
-
-- Backend devuelve `accessToken`.
-- El frontend ya usa internamente `token`.
-- Cambiar toda la app para renombrar `token` no aporta valor.
-- La adaptacion se hace en el borde de API.
-
 Permitido:
 
 ```js
@@ -288,215 +264,239 @@ _id -> id
 No permitido:
 
 ```js
-identifier -> email normalizado
-handle sin @ -> handle con @
-roles calculados localmente
-credenciales validadas localmente
+calcular permisos finales
+inventar ids definitivos
+crear contadores oficiales
+normalizar identifier/email/handle de dominio
 ```
 
-## Paso 5: persistir sesion en una capa de auth
+## Paso 7: trata errores no positivos
 
-Archivo:
+`httpClient` lanza error cuando `response.ok` es falso. Por tanto, una respuesta `401`, `403`, `422` o `500` no llega como exito.
 
-```text
-src/application/auth/authSession.js
-```
-
-Funciones:
+Ejemplo Login:
 
 ```js
-persistClientAuthToken(token, { remember, user });
-persistClientAuthUser(user);
-clearClientAuthSession();
-readClientAuthUser();
+function isRejectedAuthResponse(error) {
+  return [400, 401, 403, 422].includes(Number(error?.status ?? error?.response?.status ?? 0));
+}
 ```
 
-Uso desde login:
+Uso:
 
-Archivo:
-
-```text
-src/interfaces/Login/hooks/useLoginController.js
+```js
+catch (error) {
+  if (isRejectedAuthResponse(error)) {
+    throw new LoginAuthError(LOGIN_ERROR_KEYS.invalidCredentials);
+  }
+  throw error;
+}
 ```
 
-Fragmento:
+Regla:
+
+- `401/403`: no autenticar, no navegar, limpiar sesion si aplica.
+- `422`: mostrar error de validacion o error generico de formulario.
+- `200` con payload incompleto: tratar como error inesperado.
+- `500/network`: mostrar error tecnico/generico.
+
+## Paso 8: decide si hace falta una verificacion posterior
+
+Algunos endpoints devuelven exito, pero conviene validar estado real antes de navegar o confirmar.
+
+Ejemplo Login:
+
+1. `POST /auth/login` devuelve `accessToken`.
+2. El frontend guarda temporalmente ese token.
+3. El frontend llama a `GET /auth/me`.
+4. Solo navega si `/auth/me` devuelve usuario valido.
+
+Codigo:
 
 ```js
 const res = await loginRequest({ identifier, password });
 persistClientAuthToken(res.token, { remember: rememberMe, user: res.user });
-onLogin?.(res.user);
+const verifiedUser = await fetchAuthenticatedUser();
+persistClientAuthToken(res.token, { remember: rememberMe, user: verifiedUser });
+onLogin?.(verifiedUser);
 ```
 
-Por que:
-
-- El hook de UI no conoce `accessToken`.
-- El hook solo recibe el contrato interno `{ token, user }`.
-- La persistencia queda fuera del JSX y fuera del formulario.
-
-## Paso 6: crear endpoint de sesion autenticada
-
-Archivo creado:
-
-```text
-src/application/auth/authApi.js
-```
-
-Funcion:
+Si falla:
 
 ```js
-export async function fetchAuthenticatedUser() {
-  const payload = await http.get("/auth/me");
-  return normalizeProfileShape(payload);
+catch (err) {
+  clearClientAuthSession();
+  setError(...);
 }
 ```
 
-Por que se creo:
+Regla:
 
-- `/auth/me` pertenece a auth global, no a la interfaz Login.
-- Puede usarse al arrancar la app, en Settings, perfil propio, guards, etc.
-- Evita duplicar `http.get("/auth/me")` por varias vistas.
+No navegues antes de tener una respuesta backend suficiente para considerar completada la accion.
 
-## Paso 7: hidratar usuario al arrancar app
+## Paso 9: revisa guards, rutas y redirecciones
 
-Archivo:
+Con backend real, una cookie vieja no significa sesion valida.
+
+Ejemplo Login:
+
+Archivos revisados:
 
 ```text
+proxy.js
+app/login/page.jsx
 src/application/state/uiStore.js
 ```
 
-Fragmento:
+Estado correcto:
 
-```js
-const hasSession = hasClientAuthSession();
-setIsAuthenticated(hasSession);
+- `proxy.js` redirige rutas privadas sin cookie hacia `/login`.
+- `proxy.js` no redirige `/login` a `/home` solo por existir cookie.
+- `app/login/page.jsx` permite abrir `/login` manualmente aunque exista sesion.
+- `uiStore.js` no llama a `/auth/me` al abrir `/login` antes de hacer submit.
 
-if (hasSession) {
-  fetchAuthenticatedUser()
-    .then((user) => {
-      if (!isMounted) return;
-      persistClientAuthUser(user);
-    })
-    .catch(() => {});
-}
-```
+Regla:
 
-Responsabilidad:
+Las rutas publicas deben poder abrirse manualmente. Las rutas privadas pueden usar guard.
 
-- Si hay cookie/token, pedir al backend el usuario real.
-- Guardar snapshot de usuario para render inicial.
+## Paso 10: documenta la deuda temporal
 
-Lo que no hace:
-
-- No valida permisos.
-- No reinterpreta roles.
-- No decide si el token es valido de verdad. El backend lo decide al responder `/auth/me`.
-
-## Paso 8: adaptar perfil backend a modelo UI
-
-Archivo:
-
-```text
-src/repositories/shared/normalizers.js
-```
-
-Fragmento:
-
-```js
-id: String(safeProfile.id ?? safeProfile._id ?? ""),
-```
-
-Por que:
-
-- Mongo/backend puede devolver `_id`.
-- La UI usa `id`.
-- Esta adaptacion no cambia reglas de negocio; solo compatibiliza modelos.
-
-## Paso 9: documentar deuda temporal
-
-Archivo:
+Si queda alguna parte simulada porque aun no hay endpoint, anota en:
 
 ```text
 docs/BACKEND_TODO.md
 ```
 
-Que se documenta ahi:
+Formato recomendado:
 
-- Archivo frontend con logica temporal.
-- Que comportamiento simula.
-- Que endpoint backend debe sustituirlo.
-- Que hay que borrar cuando el endpoint exista.
+```md
+## Dominio
+
+- `ruta/al/archivo.js`
+  - Temporal: que simula hoy el frontend.
+  - Backend esperado: endpoint y regla que debe cubrirlo.
+  - Pendiente: que codigo frontend hay que borrar cuando exista endpoint.
+```
 
 Ejemplo:
 
 ```md
-## Home / News
+## Lists
 
-- `src/interfaces/Home/feature-data/home.api.js`
-  - Temporal: genera news mock con `id`, `newsedAt`, stats iniciales...
-  - Backend esperado:
-    - `GET /api/v1/news`
-    - `POST /api/v1/news`
-    - `POST /api/v1/news/{newsId}/comments`
-  - Pendiente: en modo real no deberia caer a mock para mutaciones.
+- `src/features/lists/contexts/UserListsContext.jsx`
+  - Temporal: crea ids de listas, aplica limites, guarda/elimina news en listas.
+  - Backend esperado: endpoints para crear, editar, eliminar y guardar news en listas.
+  - Pendiente: backend aplica limites; frontend mantiene solo estado optimista reversible.
 ```
 
-## Checklist para migrar otro endpoint
+## Paso 11: escribe pruebas de contrato frontend
 
-Usa esta lista antes de cerrar una migracion:
+Minimo recomendado:
 
-- [ ] Existe contrato backend claro: metodo, ruta, request, response.
-- [ ] La llamada vive en `.api.js`, repositorio o modulo de dominio, no en JSX.
-- [ ] La ruta se pasa como relativa a `httpClient`: `"/auth/login"`, no URL completa en componente.
-- [ ] El frontend no normaliza datos que el backend ya normaliza.
-- [ ] El frontend valida solo cosas simples: requerido, longitud, formato basico.
-- [ ] La response se adapta en una funcion clara de borde.
-- [ ] En modo real, los errores reales no caen silenciosamente a mock.
-- [ ] El mock queda solo para `NEXT_PUBLIC_API_MODE=mock`.
-- [ ] Si se elimina una regla frontend, se borra el codigo legacy asociado.
-- [ ] Si queda simulacion temporal, se anota en `docs/BACKEND_TODO.md`.
-- [ ] Se ejecuta test/build.
+- La funcion llama a la ruta correcta.
+- El body enviado respeta el DTO backend.
+- Los campos no se normalizan si backend los normaliza.
+- Los errores `401/422` no devuelven exito.
+- Un `200` con payload incompleto falla.
+- Los endpoints publicos no mandan `Authorization`.
 
-## Como reconocer codigo que debe moverse al backend
-
-Debe moverse si ves codigo frontend que:
-
-- Comprueba si un usuario tiene permiso real.
-- Decide roles de admin/moderador.
-- Genera ids definitivos.
-- Aplica limites persistentes.
-- Actualiza contadores oficiales.
-- Decide si una entidad existe de verdad.
-- Normaliza email/handle/identifier de dominio.
-- Crea relaciones persistentes entre entidades.
-
-Puede quedarse si:
-
-- Solo adapta nombres para la UI.
-- Solo prepara request.
-- Solo muestra estado visual.
-- Solo valida campos simples antes de enviar.
-- Solo mantiene estado optimista reversible.
-
-## Resumen del patron
-
-El patron correcto es:
+Ejemplo Login:
 
 ```text
-Componente/Hooks UI
-  -> funcion API/repositorio del dominio
+src/interfaces/Login/feature-data/__tests__/login.api.test.js
+src/api/__tests__/httpClient.test.js
+```
+
+Casos cubiertos:
+
+```text
+POST /auth/login envia { identifier, password }
+identifier se envia tal como lo escribio el usuario
+auth: false evita Authorization viejo
+401 rechaza sin devolver sesion
+200 sin token/user rechaza como error inesperado
+```
+
+## Paso 12: interpreta logs del backend
+
+Cuando frontend y backend estan en origen distinto, veras preflight CORS:
+
+```text
+OPTIONS /api/v1/auth/login 200
+POST /api/v1/auth/login 401
+```
+
+Eso es correcto para credenciales incorrectas.
+
+Flujo correcto con credenciales correctas:
+
+```text
+OPTIONS /api/v1/auth/login 200
+POST /api/v1/auth/login 200
+GET /api/v1/auth/me 200
+```
+
+Si aparece `GET /api/v1/auth/me` al abrir `/login` antes de hacer submit, revisar:
+
+```text
+src/application/state/uiStore.js
+```
+
+Login no debe hidratar sesiones viejas automaticamente.
+
+## Checklist final
+
+Antes de dar por terminada una conexion a endpoint real:
+
+- [ ] Tengo metodo, ruta, request y response del endpoint.
+- [ ] La llamada no esta en JSX.
+- [ ] La llamada usa `httpClient`.
+- [ ] La ruta es relativa: `"/auth/login"`, no URL hardcodeada en componente.
+- [ ] Si es endpoint publico, usa `{ auth: false }`.
+- [ ] Si es endpoint privado, permite `Authorization` por defecto.
+- [ ] El frontend no normaliza campos que normaliza backend.
+- [ ] El frontend solo valida requerido/longitud/formato simple.
+- [ ] Se elimino mock/fallback si el endpoint ya existe.
+- [ ] La response se adapta en una funcion de borde.
+- [ ] Los errores HTTP no pasan como exito.
+- [ ] El exito no navega/confirma antes de tener payload valido.
+- [ ] Las rutas publicas siguen siendo accesibles manualmente.
+- [ ] Si queda simulacion temporal, esta en `docs/BACKEND_TODO.md`.
+- [ ] Hay tests del caso feliz, errores y payload inesperado.
+- [ ] `npm.cmd run build` pasa.
+
+## Señales de que aun hay trabajo de backend en frontend
+
+Mueve o elimina esa logica cuando exista endpoint si ves:
+
+- Validacion real de credenciales.
+- Normalizacion de email/handle/identifier.
+- Calculo de permisos o roles.
+- Generacion de ids definitivos.
+- Limites persistentes.
+- Conteos oficiales.
+- Creacion de relaciones entre entidades.
+- Fallback a mock en modo real.
+
+## Patron correcto
+
+```text
+UI hook/componente
+  -> API/repositorio del dominio
   -> httpClient
   -> backend
   -> adaptador DTO/UI
-  -> estado/render
+  -> estado/render/navegacion
 ```
 
-El patron que hay que evitar es:
+## Patron incorrecto
 
 ```text
-Componente/Hooks UI
-  -> reglas de negocio
-  -> permisos
-  -> ids
-  -> mock en modo real
-  -> render
+UI hook/componente
+  -> fetch directo
+  -> reglas de negocio locales
+  -> permisos locales
+  -> ids locales definitivos
+  -> fallback mock en modo real
+  -> navegacion como si fuera exito
 ```
