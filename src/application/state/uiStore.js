@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { logFontSizeDebug, readFontSizeDomSnapshot } from "@/utils/debug/fontSizeDebug";
 import { fetchAuthenticatedUser } from "@/application/auth/authApi";
 import {
+  buildLoginPath,
+  clearClientAuthSession,
   hasClientAuthSession,
   persistClientAuthUser,
 } from "@/application/auth/authSession";
@@ -103,7 +105,16 @@ export function UiStoreProvider({ children }) {
           if (!isMounted) return;
           persistClientAuthUser(user);
         })
-        .catch(() => {});
+        .catch(() => {
+          if (!isMounted) return;
+          clearClientAuthSession();
+          setIsAuthenticated(false);
+
+          if (typeof window !== "undefined" && window.location.pathname !== "/login") {
+            const currentPath = `${window.location.pathname}${window.location.search}`;
+            window.location.replace(buildLoginPath(currentPath));
+          }
+        });
     }
 
     return () => {

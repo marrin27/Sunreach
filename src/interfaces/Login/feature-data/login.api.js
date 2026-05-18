@@ -8,6 +8,7 @@ const MIN_PASSWORD_LENGTH = 8;
 export const LOGIN_ERROR_KEYS = {
   emptyFields: "login.errors.emptyFields",
   invalidCredentials: "login.errors.invalidCredentials",
+  auth: "login.errors.auth",
 };
 
 class LoginAuthError extends Error {
@@ -16,6 +17,10 @@ class LoginAuthError extends Error {
     this.name = "LoginAuthError";
     this.messageKey = messageKey;
   }
+}
+
+function isRejectedAuthResponse(error) {
+  return [400, 401, 403, 422].includes(Number(error?.status ?? error?.response?.status ?? 0));
 }
 
 /**
@@ -52,7 +57,7 @@ function normalizeLoginResponse(payload = {}) {
   const user = payload.user ? normalizeProfileShape(payload.user) : null;
 
   if (!token || !user) {
-    throw new Error("La respuesta de la API no es valida");
+    throw new LoginAuthError(LOGIN_ERROR_KEYS.auth);
   }
 
   return {
@@ -87,11 +92,16 @@ export async function loginRequest({ identifier, password }) {
       const data = await http.post("/auth/login", {
         identifier: identifierValue,
         password: passwordValue,
+      }, {
+        auth: false,
       });
       return normalizeLoginResponse(data);
     } catch (error) {
       if (process.env.NODE_ENV !== "production") {
         console.warn("Login API request failed", error);
+      }
+      if (isRejectedAuthResponse(error)) {
+        throw new LoginAuthError(LOGIN_ERROR_KEYS.invalidCredentials);
       }
       throw error;
     }

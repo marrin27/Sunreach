@@ -3,6 +3,16 @@ import { getEnv } from "@/config/env";
 const DEFAULT_BASE_URL = "http://localhost:8000/api/v1";
 const DEFAULT_TIMEOUT = 15000;
 
+export class HttpRequestError extends Error {
+  constructor(message, { status = 0, payload = null, response = null } = {}) {
+    super(message);
+    this.name = "HttpRequestError";
+    this.status = status;
+    this.payload = payload;
+    this.response = response;
+  }
+}
+
 /**
  * Resolves the public API mode used by repository adapters.
  *
@@ -72,6 +82,24 @@ function withTimeout(promise, timeout = DEFAULT_TIMEOUT) {
   });
 }
 
+function resolveErrorMessage(status, payload) {
+  if (payload && typeof payload === "object") {
+    if (typeof payload.detail === "string") {
+      return payload.detail;
+    }
+
+    if (Array.isArray(payload.detail) && payload.detail[0]?.msg) {
+      return payload.detail[0].msg;
+    }
+
+    if (typeof payload.message === "string") {
+      return payload.message;
+    }
+  }
+
+  return `Solicitud fallida con estado ${status}`;
+}
+
 /**
  * Sends an authenticated request to the configured API base URL.
  *
@@ -84,14 +112,15 @@ function withTimeout(promise, timeout = DEFAULT_TIMEOUT) {
  * @param {HeadersInit} [config.headers={}] Extra headers.
  * @param {*} [config.body] Request body.
  * @param {number} [config.timeout] Timeout override.
+ * @param {boolean} [config.auth=true] Whether to attach the stored bearer token.
  * @returns {Promise<Response>}
  */
-export async function request(path, { method = "GET", headers = {}, body, timeout } = {}) {
+export async function request(path, { method = "GET", headers = {}, body, timeout, auth = true } = {}) {
   const url = path.startsWith("http") ? path : `${getApiBaseUrl()}${path}`;
   const token = getStoredAuthToken();
   const normalizedHeaders = new Headers(headers);
 
-  if (token && !normalizedHeaders.has("Authorization")) {
+  if (auth && token && !normalizedHeaders.has("Authorization")) {
     normalizedHeaders.set("Authorization", `Bearer ${token}`);
   }
 
@@ -112,9 +141,12 @@ export async function request(path, { method = "GET", headers = {}, body, timeou
   );
 
   if (!response.ok) {
-    const error = new Error(`Solicitud fallida con estado ${response.status}`);
-    error.response = response;
-    throw error;
+    const payload = await parseJson(response).catch(() => null);
+    throw new HttpRequestError(resolveErrorMessage(response.status, payload), {
+      status: response.status,
+      payload,
+      response,
+    });
   }
 
   return response;

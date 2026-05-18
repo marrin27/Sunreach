@@ -61,4 +61,21 @@ describe("httpClient", () => {
     expect(config.headers.get("Authorization")).toBe("Bearer token-123");
     expect(config.headers.get("Content-Type")).toBe("application/json");
   });
+
+  it("can skip bearer auth for public endpoints", async () => {
+    process.env.NEXT_PUBLIC_API_URL = "https://api.example.test/v1";
+    localStorage.setItem("token", "token-123");
+    global.fetch.mockResolvedValue({
+      ok: true,
+      headers: {
+        get: (header) => (header === "content-type" ? "application/json" : null),
+      },
+      json: async () => ({ ok: true }),
+    });
+
+    await httpClient.post("/auth/login", { identifier: "@user", password: "password1" }, { auth: false });
+
+    const [, config] = global.fetch.mock.calls[0];
+    expect(config.headers.has("Authorization")).toBe(false);
+  });
 });

@@ -1,5 +1,8 @@
 import { useMemo, useState } from "react";
-import { persistClientAuthToken } from "@/application/auth/authSession";
+import {
+  clearClientAuthSession,
+  persistClientAuthToken,
+} from "@/application/auth/authSession";
 import { useI18n } from "@/i18n/I18nContext";
 import { LOGIN_HIGHLIGHTS, loginRequest } from "../feature-data";
 
@@ -49,6 +52,7 @@ export function useLoginController({ onLogin } = {}) {
 
     setLoading(true);
     setError("");
+    clearClientAuthSession();
 
     try {
       const res = await loginRequest({ identifier, password });
