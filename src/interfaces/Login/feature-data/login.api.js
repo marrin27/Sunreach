@@ -25,20 +25,24 @@ function isRejectedAuthResponse(error) {
  * Converts the auth API response into the frontend session contract.
  *
  * @param {Object} [payload={}] Backend LoginResponse payload.
- * @returns {{token: string, tokenType: string, expiresIn: number, user: Object}}
+ * @returns {{accessToken: string, token: string, refreshToken: string, tokenType: string, expiresIn: number, refreshExpiresIn: number, user: Object}}
  */
 function normalizeLoginResponse(payload = {}) {
   const token = String(payload.accessToken ?? payload.token ?? "").trim();
+  const refreshToken = String(payload.refreshToken ?? "").trim();
   const user = payload.user ? normalizeProfileShape(payload.user) : null;
 
-  if (!token || !user) {
+  if (!token || !refreshToken || !user) {
     throw new LoginAuthError(LOGIN_ERROR_KEYS.auth);
   }
 
   return {
+    accessToken: token,
     token,
+    refreshToken,
     tokenType: payload.tokenType ?? "bearer",
     expiresIn: Number(payload.expiresIn ?? 0),
+    refreshExpiresIn: Number(payload.refreshExpiresIn ?? 0),
     user,
   };
 }
@@ -47,7 +51,7 @@ function normalizeLoginResponse(payload = {}) {
  * Authenticates a user through the configured backend API.
  *
  * Real API mode expects `POST /auth/login` to receive `{ identifier, password }`
- * and return `{ accessToken, tokenType, expiresIn, user }`.
+ * and return `{ accessToken, refreshToken, tokenType, expiresIn, refreshExpiresIn, user }`.
  *
  * @param {Object} credentials
  * @param {string} credentials.identifier Email or handle entered by the user.

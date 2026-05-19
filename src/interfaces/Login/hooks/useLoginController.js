@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   clearClientAuthSession,
-  persistClientAuthToken,
+  persistClientAuthSession,
 } from "@/application/auth/authSession";
 import { fetchAuthenticatedUser } from "@/application/auth/authApi";
 import { useI18n } from "@/i18n/I18nContext";
@@ -57,9 +57,9 @@ export function useLoginController({ onLogin } = {}) {
 
     try {
       const res = await loginRequest({ identifier, password });
-      persistClientAuthToken(res.token, { remember: rememberMe, user: res.user });
+      persistClientAuthSession(res, { remember: rememberMe });
       const verifiedUser = await fetchAuthenticatedUser();
-      persistClientAuthToken(res.token, { remember: rememberMe, user: verifiedUser });
+      persistClientAuthSession({ ...res, user: verifiedUser }, { remember: rememberMe });
       onLogin?.(verifiedUser);
     } catch (err) {
       clearClientAuthSession();

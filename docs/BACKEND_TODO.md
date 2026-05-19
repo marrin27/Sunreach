@@ -12,9 +12,11 @@ Este documento lista comportamientos que el frontend mantiene solo de forma temp
 
 - `src/interfaces/Login/feature-data/login.api.js`
   - Estado actual: integrado con backend real, sin mock local de credenciales.
-  - Backend esperado: `POST /api/v1/auth/login` valida y normaliza `identifier`, valida password y devuelve `accessToken`, `tokenType`, `expiresIn`, `user`.
+  - Backend esperado: `POST /api/v1/auth/login` valida y normaliza `identifier`, valida password y devuelve `accessToken`, `refreshToken`, `tokenType`, `expiresIn`, `refreshExpiresIn`, `user`.
   - Frontend actual: solo valida presencia y longitud minima de password; envia `identifier` sin normalizar y sin `Authorization` previo.
   - Frontend actual: solo navega despues de verificar el token recibido con `GET /api/v1/auth/me`.
+  - Frontend actual: refresca access token con `POST /api/v1/auth/refresh` tras un `401` en request autenticada.
+  - Frontend actual: revoca sesion con `POST /api/v1/auth/logout` usando `refreshToken`.
 
 - `src/application/auth/authApi.js`
   - Backend esperado: `GET /api/v1/auth/me` devuelve el perfil publico autenticado.

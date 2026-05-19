@@ -15,9 +15,9 @@ import {
 } from "@/application/navigation/viewPaths";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { buildProfileNavigationPath } from "@/application/routeAdapters/profile/profileNavigation";
+import { logoutAuthenticatedSession } from "@/application/auth/authApi";
 import {
   buildLoginPath,
-  clearClientAuthSession,
   hasClientAuthSession,
 } from "@/application/auth/authSession";
 
@@ -95,8 +95,9 @@ function NextRouteHostContent({ children }) {
         router.push(targetPath);
       },
       onLogout: () => {
-        clearClientAuthSession();
-        router.push(LOGIN_PATH);
+        logoutAuthenticatedSession().finally(() => {
+          router.push(LOGIN_PATH);
+        });
       },
       onRequestAddNews: () => {},
       onOpenProfile: (profileOrEvent, maybeProfile) => {

@@ -37,7 +37,7 @@ Ejemplo Login:
 Metodo: POST
 Ruta: /api/v1/auth/login
 Request body: { identifier, password }
-Response success: { accessToken, tokenType, expiresIn, user }
+Response success: { accessToken, refreshToken, tokenType, expiresIn, refreshExpiresIn, user }
 Response error: 401 Invalid credentials, 422 Validation error
 Necesita Authorization: no
 Debe refrescar/validar sesion despues: si, GET /api/v1/auth/me
@@ -306,7 +306,7 @@ Algunos endpoints devuelven exito, pero conviene validar estado real antes de na
 
 Ejemplo Login:
 
-1. `POST /auth/login` devuelve `accessToken`.
+1. `POST /auth/login` devuelve `accessToken` y `refreshToken`.
 2. El frontend guarda temporalmente ese token.
 3. El frontend llama a `GET /auth/me`.
 4. Solo navega si `/auth/me` devuelve usuario valido.
@@ -444,6 +444,66 @@ src/application/state/uiStore.js
 
 Login no debe hidratar sesiones viejas automaticamente.
 
+## Paso 13: adapta refresh token y logout si existen
+
+Si backend expone refresh token, el frontend debe persistir el par de tokens y refrescar el access token cuando caduque.
+
+Contrato usado:
+
+```http
+POST /api/v1/auth/refresh
+```
+
+```json
+{
+  "refreshToken": "TOKEN_REFRESH_ACTUAL"
+}
+```
+
+```json
+{
+  "accessToken": "NUEVO_ACCESS_TOKEN",
+  "refreshToken": "NUEVO_REFRESH_TOKEN",
+  "tokenType": "bearer",
+  "expiresIn": 900,
+  "refreshExpiresIn": 2592000
+}
+```
+
+Logout:
+
+```http
+POST /api/v1/auth/logout
+```
+
+```json
+{
+  "refreshToken": "TOKEN_REFRESH_ACTUAL"
+}
+```
+
+Archivos:
+
+```text
+src/application/auth/authSession.js
+src/api/httpClient.js
+src/application/auth/authApi.js
+```
+
+Responsabilidades:
+
+- `authSession.js` guarda `accessToken`, `refreshToken`, expiraciones y usuario.
+- `httpClient.js` si recibe `401` en una request autenticada llama a `/auth/refresh` y reintenta una vez.
+- `authApi.js` envia `/auth/logout` con `refreshToken` y limpia la sesion local.
+
+Reglas:
+
+- `/auth/login`, `/auth/refresh` y `/auth/logout` no deben enviar `Authorization` viejo.
+- Si refresh falla, limpiar sesion local.
+- Si la request reintentada vuelve a fallar, mostrar el error real.
+- Si `rememberMe` esta activo, guardar tokens en `localStorage`.
+- Si `rememberMe` no esta activo, guardar tokens en `sessionStorage`.
+
 ## Checklist final
 
 Antes de dar por terminada una conexion a endpoint real:
@@ -461,6 +521,8 @@ Antes de dar por terminada una conexion a endpoint real:
 - [ ] Los errores HTTP no pasan como exito.
 - [ ] El exito no navega/confirma antes de tener payload valido.
 - [ ] Las rutas publicas siguen siendo accesibles manualmente.
+- [ ] Si hay refresh token, `401` refresca access token y reintenta una sola vez.
+- [ ] Logout llama al endpoint de backend si hay refresh token.
 - [ ] Si queda simulacion temporal, esta en `docs/BACKEND_TODO.md`.
 - [ ] Hay tests del caso feliz, errores y payload inesperado.
 - [ ] `npm.cmd run build` pasa.

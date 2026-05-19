@@ -78,4 +78,51 @@ describe("httpClient", () => {
     const [, config] = global.fetch.mock.calls[0];
     expect(config.headers.has("Authorization")).toBe(false);
   });
+
+  it("refreshes the access token and retries an authenticated request on 401", async () => {
+    process.env.NEXT_PUBLIC_API_URL = "https://api.example.test/v1";
+    localStorage.setItem("token", "expired-token");
+    localStorage.setItem("app_refresh_token", "refresh-token");
+    global.fetch
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 401,
+        headers: {
+          get: (header) => (header === "content-type" ? "application/json" : null),
+        },
+        json: async () => ({ detail: "expired" }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        headers: {
+          get: (header) => (header === "content-type" ? "application/json" : null),
+        },
+        json: async () => ({
+          accessToken: "new-token",
+          refreshToken: "new-refresh-token",
+          tokenType: "bearer",
+          expiresIn: 900,
+          refreshExpiresIn: 2592000,
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        headers: {
+          get: (header) => (header === "content-type" ? "application/json" : null),
+        },
+        json: async () => ({ ok: true }),
+      });
+
+    const data = await httpClient.get("/auth/me");
+
+    expect(data).toEqual({ ok: true });
+    expect(global.fetch).toHaveBeenCalledTimes(3);
+    expect(global.fetch.mock.calls[1][0]).toBe("https://api.example.test/v1/auth/refresh");
+    expect(global.fetch.mock.calls[1][1].body).toBe(JSON.stringify({ refreshToken: "refresh-token" }));
+    expect(global.fetch.mock.calls[2][1].headers.get("Authorization")).toBe("Bearer new-token");
+    expect(localStorage.getItem("token")).toBe("new-token");
+    expect(localStorage.getItem("app_refresh_token")).toBe("new-refresh-token");
+  });
 });

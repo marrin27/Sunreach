@@ -23,8 +23,10 @@ describe("loginRequest", () => {
   it("posts the backend login payload without normalizing the identifier", async () => {
     http.post.mockResolvedValue({
       accessToken: "token-123",
+      refreshToken: "refresh-123",
       tokenType: "bearer",
       expiresIn: 3600,
+      refreshExpiresIn: 2592000,
       user: {
         _id: "user-1",
         displayName: "Bilbao Vigilante",
@@ -45,8 +47,10 @@ describe("loginRequest", () => {
     });
     expect(result).toMatchObject({
       token: "token-123",
+      refreshToken: "refresh-123",
       tokenType: "bearer",
       expiresIn: 3600,
+      refreshExpiresIn: 2592000,
       user: {
         id: "user-1",
         handle: "@BilbaoVigilante",

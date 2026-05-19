@@ -1,7 +1,15 @@
 import { getEnv } from "@/config/env";
+import {
+  clearClientAuthSession,
+  isClientAuthRemembered,
+  persistClientAuthSession,
+  readClientAccessToken,
+  readClientRefreshToken,
+} from "@/application/auth/authSession";
 
 const DEFAULT_BASE_URL = "http://localhost:8000/api/v1";
 const DEFAULT_TIMEOUT = 15000;
+let refreshPromise = null;
 
 export class HttpRequestError extends Error {
   constructor(message, { status = 0, payload = null, response = null } = {}) {
@@ -49,14 +57,6 @@ export function getApiBaseUrl() {
  *
  * @returns {string|null} Stored token, or null outside the browser.
  */
-function getStoredAuthToken() {
-  if (typeof localStorage === "undefined") {
-    return null;
-  }
-
-  return localStorage.getItem("token");
-}
-
 /**
  * Wraps a request promise with a timeout.
  *
@@ -100,24 +100,7 @@ function resolveErrorMessage(status, payload) {
   return `Solicitud fallida con estado ${status}`;
 }
 
-/**
- * Sends an authenticated request to the configured API base URL.
- *
- * JSON headers are added only for non-FormData payloads so media upload flows
- * can let the browser provide multipart boundaries.
- *
- * @param {string} path Relative API path or absolute URL.
- * @param {Object} [config]
- * @param {string} [config.method="GET"] HTTP method.
- * @param {HeadersInit} [config.headers={}] Extra headers.
- * @param {*} [config.body] Request body.
- * @param {number} [config.timeout] Timeout override.
- * @param {boolean} [config.auth=true] Whether to attach the stored bearer token.
- * @returns {Promise<Response>}
- */
-export async function request(path, { method = "GET", headers = {}, body, timeout, auth = true } = {}) {
-  const url = path.startsWith("http") ? path : `${getApiBaseUrl()}${path}`;
-  const token = getStoredAuthToken();
+function buildRequestHeaders({ headers = {}, body, auth = true, token = null } = {}) {
   const normalizedHeaders = new Headers(headers);
 
   if (auth && token && !normalizedHeaders.has("Authorization")) {
@@ -131,14 +114,92 @@ export async function request(path, { method = "GET", headers = {}, body, timeou
     normalizedHeaders.set("Content-Type", "application/json");
   }
 
+  return normalizedHeaders;
+}
+
+async function refreshClientAuthSession(timeout) {
+  const refreshToken = readClientRefreshToken();
+  if (!refreshToken) {
+    throw new HttpRequestError("No refresh token available", { status: 401 });
+  }
+
   const response = await withTimeout(
-    fetch(url, {
-      method,
-      headers: normalizedHeaders,
-      body: hasBody && !isFormData ? JSON.stringify(body) : body,
+    fetch(`${getApiBaseUrl()}/auth/refresh`, {
+      method: "POST",
+      headers: new Headers({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ refreshToken }),
     }),
     timeout
   );
+
+  const payload = await parseJson(response).catch(() => null);
+  if (!response.ok) {
+    clearClientAuthSession();
+    throw new HttpRequestError(resolveErrorMessage(response.status, payload), {
+      status: response.status,
+      payload,
+      response,
+    });
+  }
+
+  if (!payload?.accessToken) {
+    clearClientAuthSession();
+    throw new HttpRequestError("La respuesta de refresh no es valida", {
+      status: 401,
+      payload,
+      response,
+    });
+  }
+
+  persistClientAuthSession(payload, { remember: isClientAuthRemembered() });
+  return payload.accessToken;
+}
+
+function refreshClientAuthSessionOnce(timeout) {
+  if (!refreshPromise) {
+    refreshPromise = refreshClientAuthSession(timeout).finally(() => {
+      refreshPromise = null;
+    });
+  }
+
+  return refreshPromise;
+}
+
+/**
+ * Sends an authenticated request to the configured API base URL.
+ *
+ * JSON headers are added only for non-FormData payloads so media upload flows
+ * can let the browser provide multipart boundaries.
+ *
+ * @param {string} path Relative API path or absolute URL.
+ * @param {Object} [config]
+ * @param {string} [config.method="GET"] HTTP method.
+ * @param {HeadersInit} [config.headers={}] Extra headers.
+ * @param {*} [config.body] Request body.
+ * @param {number} [config.timeout] Timeout override.
+ * @param {boolean} [config.auth=true] Whether to attach the stored bearer token.
+ * @param {boolean} [config.retryOnAuth=true] Whether to refresh and retry once on 401.
+ * @returns {Promise<Response>}
+ */
+export async function request(path, { method = "GET", headers = {}, body, timeout, auth = true, retryOnAuth = true } = {}) {
+  const url = path.startsWith("http") ? path : `${getApiBaseUrl()}${path}`;
+  const hasBody = body !== undefined && body !== null;
+  const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
+  const buildFetchConfig = (token) => ({
+    method,
+    headers: buildRequestHeaders({ headers, body, auth, token }),
+    body: hasBody && !isFormData ? JSON.stringify(body) : body,
+  });
+
+  let response = await withTimeout(
+    fetch(url, buildFetchConfig(readClientAccessToken())),
+    timeout
+  );
+
+  if (response.status === 401 && auth && retryOnAuth) {
+    const refreshedAccessToken = await refreshClientAuthSessionOnce(timeout);
+    response = await withTimeout(fetch(url, buildFetchConfig(refreshedAccessToken)), timeout);
+  }
 
   if (!response.ok) {
     const payload = await parseJson(response).catch(() => null);
