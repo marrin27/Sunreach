@@ -25,12 +25,19 @@ Este documento lista comportamientos que el frontend mantiene solo de forma temp
 ## Home / News
 
 - `src/interfaces/Home/feature-data/home.api.js`
-  - Temporal: genera news mock con `id`, `newsedAt`, stats iniciales, attachments y paginas cuando falla o no existe backend.
+  - Estado actual: `listNews()` ya esta integrado con `GET /api/v1/feeds?source=users&types=news&limit=50` en modo real.
+  - Frontend permitido: adaptar el envelope del feed (`items[].entity`, `author`, `forum`, `entityId`) al contrato UI de news, incluyendo compatibilidad `_id` -> `id`.
+  - Frontend actual: en modo real no cae a mock si `/feeds` falla o devuelve un contrato invalido; el error se expone al estado de Home.
+- `src/interfaces/Home/hooks/useHomeFeedState.js`
+  - Estado actual: la pestana `following` carga `/feeds` con `source=users`; la pestana `forums` carga `/feeds` con `source=forums`.
+  - Frontend temporal permitido: el filtro visual por foro dentro de Home se deriva de `items[].forum` porque el contrato actual de `/feeds` no incluye un parametro de filtrado por foro concreto.
+  - Backend esperado si se quiere filtrar en servidor: parametro estable para foro, por ejemplo `forumId` o `forum`.
+  - Temporal: `createNews()` genera news mock con `id`, `newsedAt`, stats iniciales, attachments y paginas cuando falla o no existe backend.
+  - Temporal: `createNewsComment()` genera comentario mock cuando falla o no existe backend.
   - Backend esperado:
-    - `GET /api/v1/news` lista news ya ordenadas/paginadas segun contrato.
     - `POST /api/v1/news` crea news, asigna id definitivo, autor autenticado, fecha, stats iniciales y attachments.
     - `POST /api/v1/news/{newsId}/comments` crea comentario con id, autor, fecha, stats y attachments.
-  - Pendiente: en modo real no deberia caer a mock para mutaciones.
+  - Pendiente: en modo real no deberia caer a mock para mutaciones cuando existan endpoints reales de publicar y comentar.
 
 ## Forums
 

@@ -1,6 +1,81 @@
 import http, { isMockApiMode } from "./home.http";
+import { normalizeNewsShape } from "../../../repositories/shared/normalizers";
 import { buildMockNews } from "../../../repositories/news/selectors";
 import { CURRENT_USER } from "./home.data";
+import { HOME_LIMITS } from "./home.limits";
+
+const HOME_FEED_SOURCE = "users";
+const HOME_FEED_TYPES = ["news"];
+
+function buildFeedPath({
+  source = HOME_FEED_SOURCE,
+  types = HOME_FEED_TYPES,
+  limit = HOME_LIMITS.newsFeedMaxNews,
+  cursor,
+} = {}) {
+  const params = new URLSearchParams();
+  params.set("source", source);
+  params.set("limit", String(limit));
+
+  const safeTypes = Array.isArray(types) ? types : [];
+  safeTypes.forEach((type) => {
+    params.append("types", type);
+  });
+
+  if (cursor) {
+    params.set("cursor", cursor);
+  }
+
+  return `/feeds?${params.toString()}`;
+}
+
+function normalizeFeedForum(forum = null) {
+  if (!forum || typeof forum !== "object" || Array.isArray(forum)) {
+    return null;
+  }
+
+  return {
+    ...forum,
+    id: String(forum.id ?? forum._id ?? ""),
+    title: forum.title ?? "",
+    routeSlug: forum.routeSlug ?? "",
+    bannerUrl: forum.bannerUrl ?? null,
+    bannerAlt: forum.bannerAlt ?? "",
+  };
+}
+
+/**
+ * Adapts a backend feed envelope item to the current Home news contract.
+ *
+ * Backend owns entity data and author identity. Frontend only maps transport
+ * fields (`entityId`, `_id`) into the UI shape expected by existing feed cards.
+ *
+ * @param {Object} item Feed item returned by `GET /api/v1/feeds`.
+ * @returns {Object} Normalized news entity.
+ */
+export function adaptFeedItemToNews(item = {}) {
+  const entity =
+    item?.entity && typeof item.entity === "object" && !Array.isArray(item.entity)
+      ? item.entity
+      : {};
+  const author =
+    item?.author && typeof item.author === "object" && !Array.isArray(item.author)
+      ? item.author
+      : {};
+
+  return normalizeNewsShape({
+    ...entity,
+    id: String(entity.id ?? entity._id ?? item.entityId ?? ""),
+    newsedAt: entity.newsedAt ?? item.newsedAt ?? null,
+    displayName: entity.displayName ?? author.displayName ?? "",
+    handle: entity.handle ?? author.handle ?? "",
+    initials: entity.initials ?? author.initials ?? "",
+    avatarUrl: entity.avatarUrl ?? author.avatarUrl ?? null,
+    avatarColor: entity.avatarColor ?? author.avatarColor ?? null,
+    isVerified: entity.isVerified ?? author.isVerified ?? false,
+    forum: normalizeFeedForum(item.forum ?? entity.forum),
+  });
+}
 
 /**
  * Fetches backend health/status for Home.
@@ -12,32 +87,24 @@ export async function fetchStatus() {
 }
 
 /**
- * Lists Home news with a mock fallback.
+ * Lists Home news.
  *
- * Real API mode is allowed to fall back to canonical mock news during local
- * development so the app remains usable while the backend is absent.
+ * Mock mode uses canonical mock news. Real mode calls the backend feed endpoint
+ * and surfaces backend/contract failures to the Home loading state.
  *
  * @returns {Promise<Array<Object>>} News entities for the Home feed.
  */
-export async function listNews() {
+export async function listNews(options = {}) {
   if (isMockApiMode()) {
     return buildMockNews();
   }
 
-  try {
-    const data = await http.get("/news");
-    if (!Array.isArray(data)) {
-      throw new Error("La respuesta de la API no es válida");
-    }
-
-    return data;
-  } catch (error) {
-    if (process.env.NODE_ENV !== "production") {
-      console.warn("Falling back to mock news list", error);
-    }
-
-    return buildMockNews();
+  const data = await http.get(buildFeedPath(options));
+  if (!Array.isArray(data?.items)) {
+    throw new Error("La respuesta de feeds no es valida");
   }
+
+  return data.items.map(adaptFeedItemToNews);
 }
 
 /**
@@ -54,7 +121,7 @@ export async function createNews(payload) {
     try {
       const data = await http.post("/news", payload);
       if (!data) {
-        throw new Error("La respuesta de la API no es válida");
+        throw new Error("La respuesta de la API no es valida");
       }
 
       return data;
@@ -132,7 +199,7 @@ export async function createNewsComment(newsId, payload) {
     try {
       const data = await http.post(`/news/${newsId}/comments`, payload);
       if (!data) {
-        throw new Error("La respuesta de la API no es válida");
+        throw new Error("La respuesta de la API no es valida");
       }
 
       return data;

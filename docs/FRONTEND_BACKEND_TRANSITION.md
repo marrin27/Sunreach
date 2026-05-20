@@ -261,6 +261,89 @@ accessToken -> token
 _id -> id
 ```
 
+Ejemplo Home con `GET /api/v1/feeds`:
+
+```text
+src/interfaces/Home/feature-data/home.api.js
+```
+
+El backend devuelve un envelope de feed:
+
+```json
+{
+  "items": [
+    {
+      "entityType": "news",
+      "entityId": "news-1",
+      "newsedAt": "2026-05-20T10:00:00.000Z",
+      "entity": {
+        "text": "Aviso ciudadano"
+      },
+      "author": {
+        "_id": "user-1",
+        "displayName": "Alerta Ciudadana Bilbao",
+        "handle": "@BilbaoVigilante"
+      }
+    }
+  ]
+}
+```
+
+Home no debe renderizar directamente ese envelope. Primero se adapta en el borde:
+
+```js
+export function adaptFeedItemToNews(item = {}) {
+  const entity = item?.entity && typeof item.entity === "object" ? item.entity : {};
+  const author = item?.author && typeof item.author === "object" ? item.author : {};
+
+  return normalizeNewsShape({
+    ...entity,
+    id: String(entity.id ?? entity._id ?? item.entityId ?? ""),
+    newsedAt: entity.newsedAt ?? item.newsedAt ?? null,
+    displayName: entity.displayName ?? author.displayName ?? "",
+    handle: entity.handle ?? author.handle ?? "",
+  });
+}
+```
+
+Y `listNews()` llama al endpoint real:
+
+```js
+export async function listNews() {
+  if (isMockApiMode()) {
+    return buildMockNews();
+  }
+
+  const data = await http.get("/feeds?source=users&limit=50&types=news");
+  if (!Array.isArray(data?.items)) {
+    throw new Error("La respuesta de feeds no es valida");
+  }
+
+  return data.items.map(adaptFeedItemToNews);
+}
+```
+
+Aqui la adaptacion permitida es solo DTO -> UI: `entityId` pasa a `id`, `_id` puede pasar a `id`, y `author` rellena los campos visuales que las cards ya esperan. El frontend no decide permisos, orden oficial, contadores oficiales ni visibilidad del feed.
+
+La conexion no queda completa hasta que el hook que pinta la vista use esa API segun el estado real de la interfaz:
+
+```text
+src/interfaces/Home/hooks/useHomeFeedState.js
+```
+
+```js
+const activeFeedSource =
+  activeFeedTab === HOME_FEED_TAB_IDS.forums ? "forums" : "users";
+
+const data = await listNews({
+  source: activeFeedSource,
+  types: ["news"],
+  limit: HOME_LIMITS.newsFeedMaxNews,
+});
+```
+
+Esto es lo que hace que al entrar en Home se pida `source=users` y que al cambiar a la pestana Foros se pida `source=forums`. Si solo modificas el archivo `.api.js` pero el hook sigue leyendo repositorios locales, el backend no vera ninguna llamada real.
+
 No permitido:
 
 ```js

@@ -1,18 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { HOME_LIMITS } from "../feature-data/home.limits";
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { FOLLOWING_PROFILES } from "../../../features/following/repositories/followingRepository";
-import { buildForumHomeFeedData } from "../../../features/forums/repositories";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
-import { normalizeHomeFeedTab } from "@/application/navigation/tabs/homeFeedTabs";
+import {
+  HOME_FEED_TAB_IDS,
+  normalizeHomeFeedTab,
+} from "@/application/navigation/tabs/homeFeedTabs";
 import {
   buildFollowingProfileIndex,
   buildSubscriptions,
   decorateNews,
   filterTimelineNews,
-  listNews,
 } from "../feature-data";
+import { listNews } from "../feature-data/home.api";
 
 /**
  * Owns Home feed loading and derived feed collections.
@@ -34,7 +35,8 @@ export default function useHomeFeedState({
   initialActiveFeedTab = "following",
   routeIdentity = "home:following",
 }) {
-  const [newsCollection, setNewsCollection] = useState([]);
+  const [userNewsCollection, setUserNewsCollection] = useState([]);
+  const [forumNewsCollection, setForumNewsCollection] = useState([]);
   const [isLoadingNews, setIsLoadingNews] = useState(true);
   const [newsError, setNewsError] = useState(null);
   const [timeReference, setTimeReference] = useState(() => Date.now());
@@ -43,9 +45,24 @@ export default function useHomeFeedState({
   const [activeForumFeedId, setActiveForumFeedId] = useState(null);
   const hydratedFeedRouteRef = useRef(null);
 
+  const activeFeedSource =
+    activeFeedTab === HOME_FEED_TAB_IDS.forums ? "forums" : "users";
+  const activeNewsCollection =
+    activeFeedSource === "forums" ? forumNewsCollection : userNewsCollection;
+
   const news = useMemo(
-    () => newsCollection.map((news) => decorateNews(news, timeReference)),
-    [newsCollection, timeReference]
+    () => activeNewsCollection.map((news) => decorateNews(news, timeReference)),
+    [activeNewsCollection, timeReference]
+  );
+
+  const userNews = useMemo(
+    () => userNewsCollection.map((news) => decorateNews(news, timeReference)),
+    [userNewsCollection, timeReference]
+  );
+
+  const forumNews = useMemo(
+    () => forumNewsCollection.map((news) => decorateNews(news, timeReference)),
+    [forumNewsCollection, timeReference]
   );
 
   const followingProfileIndex = useMemo(
@@ -56,11 +73,11 @@ export default function useHomeFeedState({
   const subscriptions = useMemo(
     () =>
       buildSubscriptions(
-        newsCollection,
+        userNewsCollection,
         followingProfileIndex,
         normalizeProfileHandle
       ),
-    [newsCollection, followingProfileIndex]
+    [userNewsCollection, followingProfileIndex]
   );
 
   const activeSubscription = useMemo(
@@ -69,19 +86,54 @@ export default function useHomeFeedState({
   );
 
   const timelineNews = useMemo(
-    () => filterTimelineNews(news, activeSubscriptionId),
-    [news, activeSubscriptionId]
+    () => filterTimelineNews(userNews, activeSubscriptionId),
+    [userNews, activeSubscriptionId]
   );
-  const forumHomeFeedData = useMemo(
+
+  const feedForumItems = useMemo(() => {
+    const map = new Map();
+
+    forumNewsCollection.forEach((entry) => {
+      const forum = entry?.forum;
+      const id = String(forum?.id ?? forum?._id ?? forum?.routeSlug ?? "");
+      if (!id || map.has(id)) {
+        return;
+      }
+
+      const title = forum.title ?? forum.routeSlug ?? id;
+      map.set(id, {
+        id,
+        title,
+        displayName: title,
+        initials: title
+          .split(" ")
+          .slice(0, 2)
+          .map((token) => token[0])
+          .join("")
+          .toUpperCase(),
+        avatarUrl: forum.bannerUrl ?? null,
+      });
+    });
+
+    return Array.from(map.values());
+  }, [forumNewsCollection]);
+
+  const activeForumFeed = useMemo(
+    () => feedForumItems.find((forum) => forum.id === activeForumFeedId) ?? null,
+    [activeForumFeedId, feedForumItems]
+  );
+
+  const homeFeedNews = useMemo(
     () =>
-      buildForumHomeFeedData({
-        currentUserHandle: normalizeProfileHandle(CURRENT_PROFILE_HANDLE),
-        activeForumFeedId,
-        nowRef: timeReference,
-      }),
-    [activeForumFeedId, timeReference]
+      activeForumFeedId
+        ? forumNews.filter((entry) => {
+            const forum = entry?.forum;
+            const id = String(forum?.id ?? forum?._id ?? forum?.routeSlug ?? "");
+            return id === activeForumFeedId;
+          })
+        : forumNews,
+    [activeForumFeedId, forumNews]
   );
-  const { activeForumFeed, feedForumItems, homeFeedNews } = forumHomeFeedData;
 
   useEffect(() => {
     // `initialActiveFeedTab` is route-derived, while tab clicks are local. Rehydrate
@@ -107,14 +159,22 @@ export default function useHomeFeedState({
       setNewsError(null);
 
       try {
-        const data = await listNews();
+        const data = await listNews({
+          source: activeFeedSource,
+          types: ["news"],
+          limit: HOME_LIMITS.newsFeedMaxNews,
+        });
         if (!isActive) {
           return;
         }
 
-        // Home intentionally caps the hydrated mock feed here instead of in the
-        // repository so other views can request the full backend-like dataset.
-        setNewsCollection(data.slice(0, HOME_LIMITS.newsFeedMaxNews));
+        const cappedData = data.slice(0, HOME_LIMITS.newsFeedMaxNews);
+        if (activeFeedSource === "forums") {
+          setForumNewsCollection(cappedData);
+        } else {
+          setUserNewsCollection(cappedData);
+        }
+
         setTimeReference(Date.now());
       } catch (error) {
         if (!isActive) {
@@ -138,14 +198,14 @@ export default function useHomeFeedState({
     return () => {
       isActive = false;
     };
-  }, [shouldRenderFullLayout]);
+  }, [activeFeedSource, shouldRenderFullLayout]);
 
   const appendPublishedNews = (createdNews) => {
     if (!createdNews?.id) {
       return;
     }
 
-    setNewsCollection((previous) => [createdNews, ...previous]);
+    setUserNewsCollection((previous) => [createdNews, ...previous]);
     setTimeReference(Date.now());
   };
 
@@ -154,7 +214,10 @@ export default function useHomeFeedState({
       return;
     }
 
-    setNewsCollection((previous) =>
+    setUserNewsCollection((previous) =>
+      previous.map((entry) => (entry.id === updatedNews.id ? updatedNews : entry))
+    );
+    setForumNewsCollection((previous) =>
       previous.map((entry) => (entry.id === updatedNews.id ? updatedNews : entry))
     );
     setTimeReference(Date.now());
