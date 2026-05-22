@@ -15,11 +15,13 @@ El objetivo es preservar el comportamiento uniforme de la aplicaciÃ³n en todas
 
 ## 2. Estructura de las Interfaces
 
-Cada interfaz debe dividirse de forma estricta en tres archivos:
+Cada interfaz debe seguir el contrato modular de la seccion 17. Como minimo,
+la composicion visual se separa de estilos, logica y acceso a datos:
 
-1. **`.jsx`** â€” Estructura y renderizado.
-2. **`.css`** â€” Estilos especÃ­ficos de la interfaz.
-3. **`.js`** â€” LÃ³gica de datos, llamadas API y datos de prueba.
+1. **`{NombreVista}.page.jsx`** - Estructura y renderizado.
+2. **`{NombreVista}.module.css`** - Estilos especificos de la interfaz.
+3. **`hooks/`** - Estado y coordinacion de la vista.
+4. **`feature-data/`** - API, selectors, limites y adaptadores de datos de la vista.
 
 Reglas adicionales:
 
@@ -27,7 +29,8 @@ Reglas adicionales:
   `src/styles/ThreeColumnLayout.module.css`.
 - No se deben superar los lÃ­mites de ancho ni las reglas definidas por dicho layout.
 - Las interfaces **no pueden importar elementos desde otras interfaces**.
-- Los elementos compartidos van en `shared/`.  
+- Los elementos compartidos se ubican por minimo subarbol comun real segun la
+  seccion 19.  
 - Los elementos compuestos y reutilizables van en `components/` y mantienen la misma estructura que las interfaces.
 
 ---
@@ -44,8 +47,9 @@ Reglas adicionales:
 - `app/`  
   Inicializa la aplicaciÃ³n, muestra la interfaz inicial y gestiona el sistema de rutas.
 
-- `shared/`  
-  Almacena elementos reutilizables entre distintas vistas (estilos comunes, hooks, utilities, layouts globales).
+- `components/`, `features/`, `application/` y carpetas locales de interfaz
+  alojan elementos compartidos segun su propietario semantico y su minimo
+  subarbol comun real.
 
 - `components/`
   Contiene componentes reutilizables compuestos por elementos mÃ¡s pequeÃ±os.
@@ -274,7 +278,7 @@ Objetivo: el tab cambia por interacciÃ³n del usuario sin ser â€œpisadoâ�
 # Recordatorio adicional
 
 - No aÃ±adir etiquetas o textos explicativos nuevos a menos que el usuario lo solicite de forma explÃ­cita.
-- Toda etiqueta visible en UI (incluyendo headers de modales en modo ediciÃ³n/creaciÃ³n, placeholders, empty states y textos de fallback) debe salir de `shared/i18n/locales/*` mediante `t(...)`; no se permite texto hardcodeado en componentes.
+- Toda etiqueta visible en UI (incluyendo headers de modales en modo ediciÃ³n/creaciÃ³n, placeholders, empty states y textos de fallback) debe salir de `src/i18n/locales/*` mediante `t(...)`; no se permite texto hardcodeado en componentes.
 - Evitar el uso de estilos de â€œcartaâ€ en modales o composiciones nuevas; mantener superficies lisas y consistentes con el compositor de NewsDetailPanel.
 - Al crear compositores (incluidos modales), replica la estructura y comportamiento del compositor de NewsDetailPanel: lÃ­nea separadora pegada al campo, crecimiento automÃ¡tico del textarea y acciones alineadas.
 - En notificaciones, el texto principal debe ser automÃ¡tico y genÃ©rico (evento + origen), nunca un resumen interpretativo del contenido.
@@ -417,10 +421,10 @@ No es un problema de React, layout ni datos.
 Para evitar regresiones en nuevas vistas/componentes/interfaces, se establece como regla global:
 
 - **Evitar pasar props en cadena** (abuelo â†’ padre â†’ hijo â†’ nieto) cuando el dato o acciÃ³n no sea exclusivo del nivel intermedio.
-- Si un dato o handler se consume en mÃºltiples ramas o a mÃ¡s de un nivel de profundidad, moverlo a **Context/Provider** en `shared/contexts`.
+- Si un dato o handler se consume en mÃºltiples ramas o a mÃ¡s de un nivel de profundidad, moverlo a un **Context/Provider** del minimo subarbol comun real.
 - Los componentes intermedios no deben reenviar callbacks que no usan directamente; en su lugar, el consumidor final debe leer desde contexto.
 - Mantener **compatibilidad progresiva**: en refactors, permitir fallback por props solo durante transiciÃ³n, priorizando contexto en nuevas implementaciones.
-- Al crear nuevas interfaces, definir desde el inicio su capa de estado compartido con Provider local de vista (o contexto compartido en `shared/`) si existen acciones transversales.
+- Al crear nuevas interfaces, definir desde el inicio su capa de estado compartido con Provider local de vista o de dominio si existen acciones transversales.
 - Antes de cerrar una tarea, revisar explÃ­citamente rutas largas de props en componentes clave (listas, paneles de detalle, modales y sidebars).
 
 Objetivo: evitar acoplamiento innecesario, simplificar mantenimiento y prevenir reintroducciÃ³n de prop drilling.
@@ -432,7 +436,7 @@ Objetivo: evitar acoplamiento innecesario, simplificar mantenimiento y prevenir 
 Para mÃ³dulos de gran tamaÃ±o, se define una organizaciÃ³n obligatoria por responsabilidad:
 
 - Los mÃ³dulos grandes deben separarse en subdirectorios `parts/`, agrupando cada parte por dominio o responsabilidad concreta.
-- Cada `part` debe usar estilos locales (`Part.module.css`) o, de forma explÃ­cita y justificada, un mÃ³dulo compartido en `shared/`.
+- Cada `part` debe usar estilos locales (`Part.module.css`) o, de forma explÃ­cita y justificada, un modulo de estilos situado en su minimo subarbol comun real.
 - Queda prohibido importar estilos desde el CSS central de la interfaz hacia `parts`, y tambiÃ©n desde `parts` hacia el CSS central.
 - PatrÃ³n de referencia: filosofÃ­a modular tipo `components/modals/NewsComposerModal/parts`.
 - Criterio de revisiÃ³n final obligatorio: **sin imports cruzados de CSS central entre `parts`**.
@@ -446,10 +450,36 @@ Para mÃ³dulos de gran tamaÃ±o, se define una organizaciÃ³n obligatoria por
 
 Para evitar inconsistencias estructurales, **todas las interfaces deben seguir un patrÃ³n Ãºnico**:
 
+## Prueba de Localizacion
+
+Antes de crear, mover o mantener codigo relacionado con una responsabilidad,
+hay que comprobar esta pregunta:
+
+> "Un desarrollador que solo vea la estructura de directorios, los nombres de
+> archivo y el contenido de esos archivos, puede localizar donde anadir,
+> modificar o eliminar esta responsabilidad manteniendo el patron del resto?"
+
+Si la respuesta es negativa:
+
+- La ubicacion, el nombre o la frontera de responsabilidad son inconsistentes.
+- No se conserva la inconsistencia porque ya exista.
+- Se corrige en el cambio actual cuando el alcance es local y seguro.
+- Si la correccion exige una migracion amplia, se documenta la deuda y se evita
+  extender el patron ambiguo.
+
+Para endpoints:
+
+- Una API consumida solo por una interfaz vive en
+  `src/interfaces/{Vista}/feature-data/{vista}.api.js`.
+- Una API de dominio consumida por varias vistas vive en `src/features/{dominio}/`
+  o en el repositorio de dominio correspondiente.
+- Un repositorio generico no debe absorber llamadas especificas de una vista
+  solo porque ya trabaje con la misma entidad.
+
 ## Naming Consistente
 
 - **Archivo principal:** SIEMPRE `{NombreVista}.page.jsx` (nunca `{NombreVista}Page.jsx`)
-- **LÃ³gica:** `logic/use{NombreVista}Controller.js` (nunca `*.logic.js` suelto en raÃ­z)
+- **LÃ³gica:** `hooks/use{NombreVista}Controller.js` (nunca `*.logic.js` suelto en raÃ­z)
 - **Datos:** `feature-data/{nombreVista}.*.js` (selectors, api, repository)
 - **Componentes internos:** `parts/{Componente}/{Componente}.jsx` (nunca en raÃ­z)
 
@@ -460,7 +490,7 @@ src/interfaces/{NombreVista}/
 â”œâ”€â”€ {NombreVista}.page.jsx          # Componente principal
 â”œâ”€â”€ {NombreVista}.module.css
 â”œâ”€â”€ index.js
-â”œâ”€â”€ logic/
+â”œâ”€â”€ hooks/
 â”‚   â”œâ”€â”€ index.js                    # Barrel export
 â”‚   â”œâ”€â”€ use{NombreVista}Controller.js
 â”‚   â”œâ”€â”€ use{NombreVista}State.js
@@ -481,7 +511,7 @@ src/interfaces/{NombreVista}/
 ## Regla de Migraciones
 
 - Fase 1: Unificar naming (`.page.jsx` para todas)
-- Fase 2: Mover lÃ³gica dispersa a `logic/` con barrel exports
+- Fase 2: Mover lÃ³gica dispersa a `hooks/` con barrel exports
 - Fase 3: Simplificar wrappers `app/pages/*Route.jsx` (eliminar ceremoniales)
 - Fase 4: Linting anti-regresiÃ³n (detectar desviaciones del patrÃ³n)
 

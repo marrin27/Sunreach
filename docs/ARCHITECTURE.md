@@ -6,11 +6,13 @@ This document explains the current frontend architecture of PROJECT_NAME and the
 
 ## Overview
 
-PROJECT_NAME is currently a frontend-only application.
+PROJECT_NAME is transitioning from local mock repositories to real backend
+endpoints. Some flows already call the backend and other flows still use local
+data while their endpoints do not exist.
 
-The backend has not been implemented yet. Because of that, the application uses local JSON files to simulate API responses.
-
-The architecture should make it easy to replace mock data with real API calls in the future.
+The architecture must make each transition explicit: a real endpoint replaces
+the equivalent frontend simulation at its data boundary, while temporary mock
+responsibilities stay documented in `docs/BACKEND_TODO.md`.
 
 ---
 
@@ -26,7 +28,12 @@ The application should avoid mixing:
 - Mock data structure
 - Future API integration logic
 
-A component should not need to know whether the data comes from a JSON file, an API endpoint or another data source.
+A component should not need to know whether the data comes from mock data, an
+API endpoint or another data source.
+
+The directory structure must also reveal ownership. A developer should be able
+to locate where a responsibility is added, changed or removed from directory
+names, file names and file contents without relying on project history.
 
 ---
 
@@ -95,9 +102,9 @@ This layer is responsible for retrieving and preparing data.
 Examples:
 
 ```txt
-services/
-api/
-adapters/
+interfaces/{View}/feature-data/{view}.api.js
+features/{domain}/repositories/
+api/httpClient.js
 ```
 
 Responsibilities:
@@ -111,14 +118,24 @@ Responsibilities:
 Example:
 
 ```js
-// postService.js
-export async function getPosts() {
-  // Current implementation may read mock data.
-  // Future implementation may call a backend API.
+// interfaces/Home/feature-data/home.api.js
+export async function listNews() {
+  // Mock mode may read local data.
+  // Real mode calls the feed endpoint.
 }
 ```
 
-The UI should use `getPosts()` instead of importing `posts.json` directly everywhere.
+The UI should call the data boundary instead of importing mock datasets or
+transport clients directly.
+
+Placement rules:
+
+- An endpoint used only by one interface lives in that interface `feature-data/`
+  directory.
+- A domain contract shared by unrelated interfaces lives under the owning
+  `features/{domain}/` repository or module.
+- Generic selectors and repositories do not absorb view-specific endpoints just
+  because they use the same entity.
 
 ---
 
@@ -241,7 +258,8 @@ Settings state
 Authentication state
 ```
 
-Authentication state is not currently implemented.
+Authentication state lives in the application auth layer and real protected
+requests go through the shared HTTP client.
 
 ---
 

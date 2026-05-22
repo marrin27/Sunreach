@@ -7,7 +7,9 @@ Una feature no es una pantalla. Una pantalla vive en `src/interfaces/{Vista}`. U
 ## Criterio de ubicacion
 
 - Usar `src/features/{dominio}` cuando el comportamiento pertenece a un dominio de producto y tiene consumidores fuera de una sola interfaz.
-- Usar `src/interfaces/{Vista}/feature-data` cuando el dato es configuracion local de una vista: tabs, limites, orden visual, opciones de UI o selectores propios de esa pantalla.
+- Usar `src/interfaces/{Vista}/feature-data` cuando el contrato pertenece solo a
+  una vista: tabs, limites, orden visual, opciones de UI, selectores locales o
+  llamadas API que inicializan/mutan solo esa interfaz.
 - Usar `src/repositories/{entidad}` para entidades canonicas globales del backend simulado: perfiles, news, opiniones y contratos compartidos de hidratacion/normalizacion.
 - No mover codigo a `features` solo por comodidad. Si todos los consumidores estan dentro de una interfaz, debe quedarse dentro de esa interfaz.
 

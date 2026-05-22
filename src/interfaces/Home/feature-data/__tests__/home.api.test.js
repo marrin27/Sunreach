@@ -1,7 +1,7 @@
-import http, { isMockApiMode } from "../home.http";
+import http, { isMockApiMode } from "@/api/httpClient";
 import { adaptFeedItemToNews, listNews } from "../home.api";
 
-jest.mock("../home.http", () => ({
+jest.mock("@/api/httpClient", () => ({
   __esModule: true,
   default: {
     get: jest.fn(),

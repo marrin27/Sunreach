@@ -1,4 +1,4 @@
-import http, { isMockApiMode } from "./home.http";
+import http, { isMockApiMode } from "@/api/httpClient";
 import { buildMockNews } from "../../../repositories/news/selectors";
 import { adaptFeedEnvelopeItemToNews } from "../../../features/feeds/repositories/feedEnvelopeAdapter";
 import { CURRENT_USER } from "./home.data";

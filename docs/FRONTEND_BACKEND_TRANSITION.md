@@ -9,7 +9,10 @@ Usa esta guia cada vez que un endpoint de backend ya exista y quieras conectar u
 Al terminar una migracion:
 
 - El componente no llama al backend directamente.
-- La llamada vive en una funcion `.api.js`, repositorio o modulo de dominio.
+- La llamada vive en el archivo que la estructura permite localizar sin conocer
+  la historia del codigo: `.api.js` de la interfaz si solo esa vista consume el
+  endpoint, o repositorio/modulo de dominio si varias vistas comparten ese
+  contrato.
 - El frontend envia el DTO que espera el backend.
 - El frontend no normaliza campos que ya normaliza el backend.
 - El frontend no conserva reglas de negocio que ya hace backend.
@@ -89,9 +92,12 @@ Foros:
 src/features/forums/repositories/*
 ```
 
-Regla:
+Reglas:
 
-No pongas `fetch(...)` dentro de `.jsx`. Si encuentras llamadas directas en componentes, muevelas a `.api.js` o repositorio.
+- No pongas `fetch(...)` dentro de `.jsx`. Si encuentras llamadas directas en componentes, muevelas a `.api.js` o repositorio.
+- Si el endpoint inicializa o muta solo una interfaz, usa `src/interfaces/{Vista}/feature-data/{vista}.api.js`.
+- Si el mismo contrato pertenece a un dominio y tiene consumidores en varias vistas, colocalo en `src/features/{dominio}/` o en su repositorio de dominio.
+- No metas una llamada especifica de vista en un selector o repositorio generico solo porque ya trata esa entidad.
 
 ## Paso 3: usa `httpClient`
 

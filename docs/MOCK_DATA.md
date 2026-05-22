@@ -1,8 +1,11 @@
 # Mock Data
 
-This project currently uses local JSON files to simulate backend data.
+This project still uses local JSON files for flows whose backend endpoint has
+not been integrated yet.
 
-The backend has not been implemented yet, so mock data is used to build and test the frontend before real API integration.
+Mock data remains useful during the transition to real API integration, but it
+must not hide failures for endpoints that are already treated as real backend
+contracts.
 
 ---
 
