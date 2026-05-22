@@ -10,12 +10,14 @@ describe("buildProfileNavigationPath", () => {
     expect(path).toBe("/@radardeportivo?returnTo=%2Fhistory%2Ftabs%2Fnews");
   });
 
-  it("rechaza handles no registrados para evitar rutas ambiguas", () => {
+  it("mantiene userId para que perfiles de feeds backend carguen su endpoint", () => {
     const path = buildProfileNavigationPath(
-      { handle: "@metropolitana24h" },
+      { handle: "@metropolitana24h", authorId: "user-backend-24" },
       { currentPath: "/history/tabs/news" }
     );
 
-    expect(path).toBeNull();
+    expect(path).toBe(
+      "/@metropolitana24h?userId=user-backend-24&returnTo=%2Fhistory%2Ftabs%2Fnews"
+    );
   });
 });

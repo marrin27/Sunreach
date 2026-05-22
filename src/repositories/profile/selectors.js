@@ -8,6 +8,8 @@ import {
 } from "./hydration";
 import { normalizeProfileHandle } from "./normalizers";
 import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "../shared/apiRepository";
+import http, { isMockApiMode } from "@/api/httpClient";
+import { adaptFeedEnvelopeItemToNews } from "@/features/feeds/repositories/feedEnvelopeAdapter";
 
 /**
  * Retrieves every registered profile in canonical shape.
@@ -83,6 +85,38 @@ export function fetchProfileByHandle(handle, fallbackProfile = {}) {
     mockResolver: () => getProfileByHandle(normalizedHandle, fallbackProfile),
     validate: (payload) => payload === null || isObjectPayload(payload),
     fallbackLabel: "profile",
+  });
+}
+
+/**
+ * Retrieves a backend user profile with the first news page for Profile.
+ *
+ * @param {string} userId Backend user identifier.
+ * @param {Object} [fallbackProfile={}] Mock-mode profile fallback.
+ * @returns {Promise<Object|null>} Profile record with `timeline` recent news.
+ */
+export async function fetchUserProfileById(userId, fallbackProfile = {}) {
+  const safeUserId = String(userId ?? "").trim();
+  if (!safeUserId) {
+    return null;
+  }
+
+  if (isMockApiMode()) {
+    return getProfileByHandle(fallbackProfile?.handle, fallbackProfile);
+  }
+
+  const payload = await http.get(`/users/${encodeURIComponent(safeUserId)}`);
+  if (!isObjectPayload(payload) || !isObjectPayload(payload.user)) {
+    throw new Error("La respuesta de user profile no es valida");
+  }
+
+  return normalizeProfileShape({
+    ...payload.user,
+    timeline: Array.isArray(payload.recentNews)
+      ? payload.recentNews.map(adaptFeedEnvelopeItemToNews)
+      : [],
+    hasMoreNews: payload.hasMoreNews === true,
+    recentNewsLimit: Number(payload.recentNewsLimit ?? 0),
   });
 }
 

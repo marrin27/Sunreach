@@ -11,7 +11,11 @@ describe("scopedRouteUtils", () => {
     });
   });
 
-  it("rechaza handles no registrados", () => {
-    expect(resolveScopeContext("@metropolitana24h")).toBeNull();
+  it("acepta handles backend que aun no estan en fixtures", () => {
+    expect(resolveScopeContext("@metropolitana24h")).toEqual({
+      scopeType: "profile",
+      scopeSegment: "@metropolitana24h",
+      handle: "@metropolitana24h",
+    });
   });
 });

@@ -10,6 +10,7 @@ import useProfileDerivedData from "./useProfileDerivedData";
 import useProfileDetailActions from "./useProfileDetailActions";
 import useProfileNavigation from "./useProfileViewNavigation";
 import { buildProfileTabPath } from "@/application/navigation/viewPaths";
+import { buildPathWithQuery } from "@/application/navigation/query";
 
 /**
  * Coordinates Profile page state, route-backed tabs, scroll memory, and actions.
@@ -28,6 +29,7 @@ import { buildProfileTabPath } from "@/application/navigation/viewPaths";
  */
 export default function useProfileController({
   profileHandle,
+  profileUserId,
   fallbackProfile,
   initialScrollTop = 0,
   initialActiveTab = "news",
@@ -45,6 +47,7 @@ export default function useProfileController({
 
   const derivedData = useProfileDerivedData({
     profileHandle,
+    profileUserId,
     fallbackProfile,
     showFeedback,
   });
@@ -118,9 +121,13 @@ export default function useProfileController({
       // remount the page before React commits the local tab update.
       rememberProfileState({ activeTab: tabId });
       setActiveTab(tabId);
-      navigate(buildProfileTabPath(profileHandle, tabId));
+      navigate(
+        buildPathWithQuery(buildProfileTabPath(profileHandle, tabId), {
+          userId: derivedData.resolvedProfileUserId,
+        })
+      );
     },
-    [navigate, profileHandle, rememberProfileState]
+    [derivedData.resolvedProfileUserId, navigate, profileHandle, rememberProfileState]
   );
 
   return {

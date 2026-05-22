@@ -1,6 +1,6 @@
 import http, { isMockApiMode } from "./home.http";
-import { normalizeNewsShape } from "../../../repositories/shared/normalizers";
 import { buildMockNews } from "../../../repositories/news/selectors";
+import { adaptFeedEnvelopeItemToNews } from "../../../features/feeds/repositories/feedEnvelopeAdapter";
 import { CURRENT_USER } from "./home.data";
 import { HOME_LIMITS } from "./home.limits";
 
@@ -29,21 +29,6 @@ function buildFeedPath({
   return `/feeds?${params.toString()}`;
 }
 
-function normalizeFeedForum(forum = null) {
-  if (!forum || typeof forum !== "object" || Array.isArray(forum)) {
-    return null;
-  }
-
-  return {
-    ...forum,
-    id: String(forum.id ?? forum._id ?? ""),
-    title: forum.title ?? "",
-    routeSlug: forum.routeSlug ?? "",
-    bannerUrl: forum.bannerUrl ?? null,
-    bannerAlt: forum.bannerAlt ?? "",
-  };
-}
-
 /**
  * Adapts a backend feed envelope item to the current Home news contract.
  *
@@ -54,27 +39,7 @@ function normalizeFeedForum(forum = null) {
  * @returns {Object} Normalized news entity.
  */
 export function adaptFeedItemToNews(item = {}) {
-  const entity =
-    item?.entity && typeof item.entity === "object" && !Array.isArray(item.entity)
-      ? item.entity
-      : {};
-  const author =
-    item?.author && typeof item.author === "object" && !Array.isArray(item.author)
-      ? item.author
-      : {};
-
-  return normalizeNewsShape({
-    ...entity,
-    id: String(entity.id ?? entity._id ?? item.entityId ?? ""),
-    newsedAt: entity.newsedAt ?? item.newsedAt ?? null,
-    displayName: entity.displayName ?? author.displayName ?? "",
-    handle: entity.handle ?? author.handle ?? "",
-    initials: entity.initials ?? author.initials ?? "",
-    avatarUrl: entity.avatarUrl ?? author.avatarUrl ?? null,
-    avatarColor: entity.avatarColor ?? author.avatarColor ?? null,
-    isVerified: entity.isVerified ?? author.isVerified ?? false,
-    forum: normalizeFeedForum(item.forum ?? entity.forum),
-  });
+  return adaptFeedEnvelopeItemToNews(item);
 }
 
 /**

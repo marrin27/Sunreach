@@ -183,4 +183,33 @@ describe("Feed styles contract", () => {
     );
     expect(onOpenDetail).not.toHaveBeenCalled();
   });
+
+  test("author click conserva userId backend para abrir profile", () => {
+    const onOpenProfile = jest.fn();
+    const backendNews = {
+      ...baseNews,
+      id: "news-backend-author",
+      displayName: "Radar Deportivo",
+      handle: "@radardeportivo",
+      authorId: "backend-user-7",
+      createdBy: {
+        id: "backend-user-7",
+        displayName: "Radar Deportivo",
+        handle: "@radardeportivo",
+        initials: "RD",
+      },
+    };
+    const { getAllByRole } = renderWithProviders(
+      <NewsCard news={backendNews} onOpenProfile={onOpenProfile} />
+    );
+
+    fireEvent.click(getAllByRole("button", { name: /abrir perfil/i })[0]);
+
+    expect(onOpenProfile).toHaveBeenCalledWith(
+      expect.objectContaining({
+        handle: "@radardeportivo",
+        userId: "backend-user-7",
+      })
+    );
+  });
 });

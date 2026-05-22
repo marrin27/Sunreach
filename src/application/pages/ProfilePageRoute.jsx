@@ -13,10 +13,15 @@ import ProfilePage from "@/interfaces/Profile";
  * @param {string} [props.initialActiveTab="news"] Initial tab from route/search state.
  * @returns {JSX.Element}
  */
-export function ProfilePageRouteStandalone({ profileHandle, initialActiveTab = "news" }) {
+export function ProfilePageRouteStandalone({
+  profileHandle,
+  profileUserId,
+  initialActiveTab = "news",
+}) {
   return (
     <ProfilePage
       profileHandle={profileHandle}
+      profileUserId={profileUserId}
       fallbackProfile={null}
       showProfileBackButton
       initialActiveTab={initialActiveTab}

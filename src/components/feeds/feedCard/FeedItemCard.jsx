@@ -335,10 +335,24 @@ function BaseFeedItemCard({
     const profileSource =
       maybeProfile ?? (hasEventShape ? item.createdBy ?? item : eventOrProfile) ?? item.createdBy ?? item;
     const resolvedProfile = getProfileByHandle(profileSource?.handle, profileSource);
+    const sourceUserId =
+      profileSource?.userId ??
+      profileSource?.authorId ??
+      (profileSource !== item ? profileSource?.id ?? profileSource?._id : null) ??
+      item?.authorId ??
+      item?.createdBy?.id ??
+      item?.createdBy?._id ??
+      null;
+    const profileForNavigation = resolvedProfile
+      ? {
+          ...resolvedProfile,
+          ...(sourceUserId ? { userId: sourceUserId } : {}),
+        }
+      : profileSource;
     const interaction = resolveFeedInteraction({
       action: FEED_INTERACTION_ACTION.profile,
       entity: item,
-      profile: resolvedProfile ?? profileSource,
+      profile: profileForNavigation,
       contract: behaviorContract,
       capabilities: {
         canOpenProfile: Boolean(onOpenProfile ?? config.onOpenProfile ?? contextOpenProfile),
@@ -350,11 +364,11 @@ function BaseFeedItemCard({
     }
 
     if (hasEventShape) {
-      interaction.contract.onOpenProfile(eventOrProfile, resolvedProfile ?? profileSource);
+      interaction.contract.onOpenProfile(eventOrProfile, profileForNavigation);
       return;
     }
 
-    interaction.contract.onOpenProfile(resolvedProfile ?? profileSource);
+    interaction.contract.onOpenProfile(profileForNavigation);
   };
 
   const handleMediaClick = (event, index = 0) => {

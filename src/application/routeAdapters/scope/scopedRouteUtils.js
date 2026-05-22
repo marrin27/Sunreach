@@ -1,6 +1,5 @@
 import { getForoByRouteId } from "@/features/forums/repositories";
 import { normalizeProfileHandle } from "@/repositories/profile/normalizers";
-import { hasProfileHandle } from "@/repositories/profile/selectors";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import { normalizeForumScope, parseScopeSegment } from "@/application/navigation/scopes";
 import {
@@ -76,9 +75,9 @@ function toRouteContext(scopeContext) {
 /**
  * Resolves a scoped route param into profile or forum context.
  *
- * Profile scopes must reference registered handles. Forum scopes must resolve to
- * existing forums, preventing scoped catch-all routes from stealing reserved app
- * paths or invalid entities.
+ * Profile scopes accept normalized handles from either backend users or local
+ * fixtures. Forum scopes must still resolve to existing forums, preventing
+ * scoped catch-all routes from stealing reserved app paths.
  *
  * @param {string} scopeParam - Scope route segment.
  * @returns {Object|null} Resolved scope context.
@@ -90,10 +89,6 @@ export function resolveScopeContext(scopeParam) {
   if (parsedScope.scopeType === "handle") {
     const normalizedHandle = normalizeProfileHandle(parsedScope.handle);
     if (!normalizedHandle) {
-      return null;
-    }
-
-    if (!hasProfileHandle(normalizedHandle)) {
       return null;
     }
 

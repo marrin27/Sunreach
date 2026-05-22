@@ -39,6 +39,15 @@ Este documento lista comportamientos que el frontend mantiene solo de forma temp
     - `POST /api/v1/news/{newsId}/comments` crea comentario con id, autor, fecha, stats y attachments.
   - Pendiente: en modo real no deberia caer a mock para mutaciones cuando existan endpoints reales de publicar y comentar.
 
+## Profile
+
+- `src/repositories/profile/selectors.js`
+  - Estado actual: `fetchUserProfileById()` carga `GET /api/v1/users/{user_id}` y adapta `user` + `recentNews` al perfil UI con `timeline` inicial.
+  - Frontend permitido: adaptar `_id` -> `id` y cada envelope de `recentNews` al contrato de feed que ya pintan las cards.
+- `src/interfaces/Profile/hooks/useProfileDerivedData.js`
+  - Estado actual: usa el endpoint cuando la navegacion trae `?userId=...`; los clicks desde feeds backend conservan el id de `author` para construir esa ruta.
+  - Pendiente backend: definir endpoint/parametros de paginacion para cargar mas news del perfil cuando `hasMoreNews` sea `true`.
+
 ## Forums
 
 - `src/features/forums/repositories/mutations.js`

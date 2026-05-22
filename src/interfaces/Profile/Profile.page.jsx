@@ -35,6 +35,7 @@ import { useI18n } from "@/i18n/I18nContext";
 export default function ProfilePage({
   showProfileBackButton = false,
   profileHandle,
+  profileUserId,
   fallbackProfile,
   initialScrollTop = 0,
   initialActiveTab = "news",
@@ -52,6 +53,7 @@ export default function ProfilePage({
 
   const controller = useProfileController({
     profileHandle,
+    profileUserId,
     fallbackProfile,
     initialScrollTop: scopedInitials.initialScrollTop,
     initialActiveTab: scopedInitials.initialActiveTab,

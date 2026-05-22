@@ -1,7 +1,10 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import {
+  fetchUserProfileById,
+  getProfileByHandle,
+} from "../../../repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
 
@@ -20,6 +23,7 @@ import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu
  */
 export default function useProfileDerivedData({
   profileHandle,
+  profileUserId,
   fallbackProfile,
   showFeedback,
 }) {
@@ -30,10 +34,45 @@ export default function useProfileDerivedData({
 
   // Profiles are always resolved through the canonical profile repository; the
   // fallback only covers transient route state while the repository is consulted.
-  const profile = useMemo(
+  const localProfile = useMemo(
     () => getProfileByHandle(normalizedHandle, fallbackProfile),
     [normalizedHandle, fallbackProfile]
   );
+  const resolvedProfileUserId = String(
+    profileUserId ?? fallbackProfile?.id ?? fallbackProfile?._id ?? ""
+  ).trim();
+  const [profile, setProfile] = useState(localProfile);
+
+  useEffect(() => {
+    setProfile(localProfile);
+  }, [localProfile]);
+
+  useEffect(() => {
+    if (!resolvedProfileUserId) {
+      return undefined;
+    }
+
+    let isActive = true;
+
+    fetchUserProfileById(resolvedProfileUserId, {
+      ...fallbackProfile,
+      handle: normalizedHandle ?? fallbackProfile?.handle,
+    })
+      .then((backendProfile) => {
+        if (isActive) {
+          setProfile(backendProfile);
+        }
+      })
+      .catch(() => {
+        if (isActive) {
+          setProfile(null);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [fallbackProfile, normalizedHandle, resolvedProfileUserId]);
 
   const isOwnProfile = normalizedHandle === normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
   const profileDisplayName = profile?.displayName ?? "este perfil";
@@ -63,6 +102,7 @@ export default function useProfileDerivedData({
 
   return {
     normalizedHandle,
+    resolvedProfileUserId,
     profile,
     isOwnProfile,
     profileDisplayName,

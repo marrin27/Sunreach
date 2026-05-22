@@ -1,8 +1,11 @@
-import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/navigation/query";
+import {
+  appendReturnToQuery,
+  buildPathWithQuery,
+  resolveSafeReturnPath,
+} from "@/application/navigation/query";
 import { HOME_PATH } from "@/application/navigation/paths";
 import { buildProfilePath } from "@/application/navigation/viewPaths";
 import { normalizeProfileHandle } from "@/repositories/profile/normalizers";
-import { hasProfileHandle } from "@/repositories/profile/selectors";
 
 /**
  * Removes display-only handle syntax before profile normalization.
@@ -22,8 +25,9 @@ function normalizeHandle(value) {
  * Builds a profile path with a safe return target.
  *
  * Profile navigation accepts full profile objects and nested creator payloads.
- * The target is only produced when the normalized handle exists in the profile
- * repository, which prevents UI cards from navigating to invented identities.
+ * Backend feed authors can carry `userId`/`authorId` even when the handle is not
+ * present in local fixtures, so a normalized handle is enough for routing and
+ * the backend user id is forwarded as query state when available.
  *
  * @param {Object} profile - Profile-like object or entity with `createdBy`.
  * @param {Object} [options={}] - Navigation options.
@@ -35,11 +39,21 @@ export function buildProfileNavigationPath(profile, options = {}) {
   const rawHandle = normalizeHandle(profile?.handle ?? profile?.createdBy?.handle ?? null);
   const normalizedHandle = normalizeProfileHandle(rawHandle);
 
-  if (!normalizedHandle || !hasProfileHandle(normalizedHandle)) {
+  if (!normalizedHandle) {
     return null;
   }
 
-  const profilePath = buildProfilePath(normalizedHandle);
+  const userId =
+    profile?.userId ??
+    profile?.authorId ??
+    profile?.createdBy?.id ??
+    profile?.createdBy?._id ??
+    profile?.id ??
+    profile?._id ??
+    null;
+  const profilePath = buildPathWithQuery(buildProfilePath(normalizedHandle), {
+    userId,
+  });
   const currentPath = resolveSafeReturnPath(options.currentPath, options.fallbackPath ?? HOME_PATH);
   return appendReturnToQuery(profilePath, currentPath) ?? profilePath;
 }
