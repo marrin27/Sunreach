@@ -212,4 +212,31 @@ describe("Feed styles contract", () => {
       })
     );
   });
+
+  test("author click no promociona id local de createdBy a userId backend", () => {
+    const onOpenProfile = jest.fn();
+    const fixtureNews = {
+      ...baseNews,
+      id: "news-fixture-author",
+      displayName: "Sevilla Mueve",
+      handle: "@sevillamueve",
+      createdBy: {
+        id: "sevilla-mueve",
+        displayName: "Sevilla Mueve",
+        handle: "@sevillamueve",
+        initials: "SM",
+      },
+    };
+    const { getAllByRole } = renderWithProviders(
+      <NewsCard news={fixtureNews} onOpenProfile={onOpenProfile} />
+    );
+
+    fireEvent.click(getAllByRole("button", { name: /abrir perfil/i })[0]);
+
+    expect(onOpenProfile).toHaveBeenCalledWith(
+      expect.not.objectContaining({
+        userId: "sevilla-mueve",
+      })
+    );
+  });
 });

@@ -1,5 +1,5 @@
 import http, { isMockApiMode } from "@/api/httpClient";
-import { fetchUserProfileById } from "../selectors";
+import { fetchProfilePageByUserId } from "../profile.api";
 
 jest.mock("@/api/httpClient", () => ({
   __esModule: true,
@@ -9,13 +9,13 @@ jest.mock("@/api/httpClient", () => ({
   isMockApiMode: jest.fn(),
 }));
 
-describe("fetchUserProfileById", () => {
+describe("fetchProfilePageByUserId", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     isMockApiMode.mockReturnValue(false);
   });
 
-  it("loads the backend user profile and adapts recent feed news", async () => {
+  it("loads the backend Profile payload and adapts recent feed news", async () => {
     http.get.mockResolvedValue({
       user: {
         _id: "user-1",
@@ -49,7 +49,7 @@ describe("fetchUserProfileById", () => {
       recentNewsLimit: 10,
     });
 
-    const profile = await fetchUserProfileById("user-1");
+    const profile = await fetchProfilePageByUserId("user-1");
 
     expect(http.get).toHaveBeenCalledWith("/users/user-1");
     expect(profile).toMatchObject({
@@ -73,7 +73,7 @@ describe("fetchUserProfileById", () => {
       recentNews: [],
     });
 
-    await expect(fetchUserProfileById("user-1")).rejects.toThrow(
+    await expect(fetchProfilePageByUserId("user-1")).rejects.toThrow(
       "La respuesta de user profile no es valida"
     );
   });

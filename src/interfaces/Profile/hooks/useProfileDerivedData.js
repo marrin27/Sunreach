@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import {
-  fetchUserProfileById,
-  getProfileByHandle,
-} from "../../../repositories/profile/selectors";
+import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
+import { fetchProfilePageByUserId } from "../feature-data";
 
 /**
  * Builds repository-backed profile data and derived display values.
@@ -38,9 +36,9 @@ export default function useProfileDerivedData({
     () => getProfileByHandle(normalizedHandle, fallbackProfile),
     [normalizedHandle, fallbackProfile]
   );
-  const resolvedProfileUserId = String(
-    profileUserId ?? fallbackProfile?.id ?? fallbackProfile?._id ?? ""
-  ).trim();
+  // `profileUserId` is an explicit backend identity carried by the route.
+  // Local fallback profiles use fixture ids that are not valid `/users/{id}` ids.
+  const resolvedProfileUserId = String(profileUserId ?? "").trim();
   const [profile, setProfile] = useState(localProfile);
 
   useEffect(() => {
@@ -54,7 +52,7 @@ export default function useProfileDerivedData({
 
     let isActive = true;
 
-    fetchUserProfileById(resolvedProfileUserId, {
+    fetchProfilePageByUserId(resolvedProfileUserId, {
       ...fallbackProfile,
       handle: normalizedHandle ?? fallbackProfile?.handle,
     })

@@ -338,9 +338,8 @@ function BaseFeedItemCard({
     const sourceUserId =
       profileSource?.userId ??
       profileSource?.authorId ??
-      (profileSource !== item ? profileSource?.id ?? profileSource?._id : null) ??
+      profileSource?._id ??
       item?.authorId ??
-      item?.createdBy?.id ??
       item?.createdBy?._id ??
       null;
     const profileForNavigation = resolvedProfile

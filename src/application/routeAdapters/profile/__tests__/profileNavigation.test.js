@@ -20,4 +20,13 @@ describe("buildProfileNavigationPath", () => {
       "/@metropolitana24h?userId=user-backend-24&returnTo=%2Fhistory%2Ftabs%2Fnews"
     );
   });
+
+  it("no manda ids locales de fixtures al endpoint backend de users", () => {
+    const path = buildProfileNavigationPath(
+      { id: "sevilla-mueve", handle: "@sevillamueve" },
+      { currentPath: "/forums" }
+    );
+
+    expect(path).toBe("/@sevillamueve?returnTo=%2Fforums");
+  });
 });

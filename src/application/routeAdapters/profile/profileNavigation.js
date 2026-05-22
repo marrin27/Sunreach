@@ -46,9 +46,7 @@ export function buildProfileNavigationPath(profile, options = {}) {
   const userId =
     profile?.userId ??
     profile?.authorId ??
-    profile?.createdBy?.id ??
     profile?.createdBy?._id ??
-    profile?.id ??
     profile?._id ??
     null;
   const profilePath = buildPathWithQuery(buildProfilePath(normalizedHandle), {
