@@ -8,17 +8,16 @@ import { createFeedNavigationContract } from "@/features/feeds/routing/feedNavig
 import resolveActiveSection from "@/application/routeShell/resolveActiveSection";
 import { resolveSafeReturnPath } from "@/application/navigation/query";
 import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "@/application/navigation/paths";
+import { buildTrendPath, getPathForSection } from "@/application/navigation/viewPaths";
 import {
-  buildProfilePath,
-  buildTrendPath,
-  getPathForSection,
-} from "@/application/navigation/viewPaths";
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { buildProfileNavigationPath } from "@/application/routeAdapters/profile/profileNavigation";
+  buildAuthenticatedProfileNavigationPath,
+  buildProfileNavigationPath,
+} from "@/application/routeAdapters/profile/profileNavigation";
 import { logoutAuthenticatedSession } from "@/application/auth/authApi";
 import {
   buildLoginPath,
   hasClientAuthSession,
+  readClientAuthUser,
 } from "@/application/auth/authSession";
 
 /**
@@ -31,7 +30,7 @@ function normalizeSectionPath(section) {
   const normalized = String(section ?? "").trim();
   if (!normalized) return null;
   if (normalized.toLowerCase() === "perfil" || normalized.toLowerCase() === "profile") {
-    return buildProfilePath(CURRENT_PROFILE_HANDLE);
+    return buildAuthenticatedProfileNavigationPath(readClientAuthUser());
   }
   return getPathForSection(normalized);
 }
@@ -81,6 +80,8 @@ function NextRouteHostContent({ children }) {
 
   const appShellValue = useMemo(() => {
     const returnToParam = searchParams.get("returnTo");
+    const authenticatedUser = readClientAuthUser();
+    const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
     const activeSection = resolveActiveSection({
       pathname,
       state: null,
@@ -114,7 +115,10 @@ function NextRouteHostContent({ children }) {
         const returnPath = resolveSafeReturnPath(returnToParam, HOME_PATH);
         router.replace(returnPath);
       },
-      isProfileNavActive: false,
+      isProfileNavActive:
+        Boolean(authenticatedUserId) &&
+        pathname.startsWith("/@") &&
+        searchParams.get("userId") === authenticatedUserId,
       onOpenTrend: (trendId) => router.push(buildTrendPath(trendId)),
       onCloseTrend: () => router.push(EXPLORE_PATH),
       pendingSearchQuery,

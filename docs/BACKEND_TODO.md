@@ -45,7 +45,7 @@ Este documento lista comportamientos que el frontend mantiene solo de forma temp
   - Estado actual: `fetchProfilePageByUserId()` carga `GET /api/v1/users/{user_id}` y adapta `user` + `recentNews` al perfil UI con `timeline` inicial.
   - Frontend permitido: adaptar `_id` -> `id` y cada envelope de `recentNews` al contrato de feed que ya pintan las cards.
 - `src/interfaces/Profile/hooks/useProfileDerivedData.js`
-  - Estado actual: usa el endpoint cuando la navegacion trae `?userId=...`; los clicks desde feeds backend conservan el id de `author` para construir esa ruta.
+  - Estado actual: usa el endpoint cuando la navegacion trae `?userId=...`; la entrada `Perfil` del sidebar usa el `id` del usuario autenticado guardado por auth y los clicks desde feeds backend conservan el id de `author` para construir esa ruta.
   - Limite actual: perfiles abiertos desde fixtures que solo tienen `id` local/handle no deben llamar `/users/{user_id}` con ese id local.
   - Backend esperado para eliminar ese limite: las fuentes reales que abren perfiles deben devolver `author._id`, o debe existir un endpoint estable de perfil por handle.
   - Pendiente backend: definir endpoint/parametros de paginacion para cargar mas news del perfil cuando `hasMoreNews` sea `true`.

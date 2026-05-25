@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
+import { readClientAuthUser } from "@/application/auth/authSession";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
@@ -39,11 +40,15 @@ export default function useProfileDerivedData({
   // `profileUserId` is an explicit backend identity carried by the route.
   // Local fallback profiles use fixture ids that are not valid `/users/{id}` ids.
   const resolvedProfileUserId = String(profileUserId ?? "").trim();
-  const [profile, setProfile] = useState(localProfile);
+  const [profile, setProfile] = useState(() =>
+    resolvedProfileUserId ? null : localProfile
+  );
 
   useEffect(() => {
-    setProfile(localProfile);
-  }, [localProfile]);
+    if (!resolvedProfileUserId) {
+      setProfile(localProfile);
+    }
+  }, [localProfile, resolvedProfileUserId]);
 
   useEffect(() => {
     if (!resolvedProfileUserId) {
@@ -72,7 +77,14 @@ export default function useProfileDerivedData({
     };
   }, [fallbackProfile, normalizedHandle, resolvedProfileUserId]);
 
-  const isOwnProfile = normalizedHandle === normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+  const authenticatedUser = readClientAuthUser();
+  const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
+  const authenticatedHandle = normalizeProfileHandle(authenticatedUser?.handle);
+  const isOwnProfile = authenticatedUserId && resolvedProfileUserId
+    ? authenticatedUserId === resolvedProfileUserId
+    : authenticatedHandle
+      ? authenticatedHandle === normalizedHandle
+      : normalizedHandle === normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
   const profileDisplayName = profile?.displayName ?? "este perfil";
   const profileInitialFollowing = profile?.isFollowing ?? false;
   const profileNotificationsEnabled = profile?.notificationsEnabled ?? false;

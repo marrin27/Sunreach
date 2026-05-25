@@ -111,7 +111,7 @@
     {
       "file": "collections/reactions.json",
       "collection": "reactions",
-      "documents": 0
+      "documents": 14
     },
     {
       "file": "collections/lists.json",
@@ -136,7 +136,7 @@
     {
       "file": "collections/reports.json",
       "collection": "reports",
-      "documents": 0
+      "documents": 3
     },
     {
       "file": "collections/userSettings.json",

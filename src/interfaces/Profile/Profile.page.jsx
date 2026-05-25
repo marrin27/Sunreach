@@ -131,6 +131,7 @@ export default function ProfilePage({
           onTabChange={handlers.handleTimelineTabChange}
           onRememberState={rememberProfileState}
           profile={profile}
+          isOwnProfile={derivedData.isOwnProfile}
           onEditNews={handlers.handleEditTimelineEntry}
           onOpenProfile={navigation.handleProfileOpen}
           onDetailVisibilityChange={setIsTimelineDetailOpen}

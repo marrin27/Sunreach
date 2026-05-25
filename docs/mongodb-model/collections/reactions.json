@@ -1,1 +1,142 @@
-[]
+[
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d80",
+    "targetType": "news",
+    "postId": "01c78b40fbfeae0893bbc4db",
+    "userId": "575e8f13e45c19f089180676",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T10:01:00.000Z",
+    "updatedAt": "2026-05-22T10:01:00.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d81",
+    "targetType": "news",
+    "postId": "01c78b40fbfeae0893bbc4db",
+    "userId": "6c5ec078f2ea207272b5eed4",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T10:03:18.000Z",
+    "updatedAt": "2026-05-22T10:03:18.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d82",
+    "targetType": "news",
+    "postId": "81e30d89d3745215da2f4caa",
+    "userId": "3aa3eeb630a866f644d20075",
+    "kind": "vote",
+    "value": -1,
+    "createdAt": "2026-05-22T10:07:42.000Z",
+    "updatedAt": "2026-05-22T10:08:10.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d83",
+    "targetType": "news",
+    "postId": "4250ba085ad5fb8fe6167e7f",
+    "userId": "22740ac635304388439b8c93",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T10:11:27.000Z",
+    "updatedAt": "2026-05-22T10:11:27.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d84",
+    "targetType": "news",
+    "postId": "4250ba085ad5fb8fe6167e7f",
+    "userId": "575e8f13e45c19f089180676",
+    "kind": "vote",
+    "value": -1,
+    "createdAt": "2026-05-22T10:13:02.000Z",
+    "updatedAt": "2026-05-22T10:13:02.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d85",
+    "targetType": "news",
+    "postId": "45c86fc602c28ccbf04ceda7",
+    "userId": "6c5ec078f2ea207272b5eed4",
+    "kind": "repost",
+    "value": 1,
+    "createdAt": "2026-05-22T10:17:35.000Z",
+    "updatedAt": "2026-05-22T10:17:35.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d86",
+    "targetType": "news",
+    "postId": "45c86fc602c28ccbf04ceda7",
+    "userId": "3aa3eeb630a866f644d20075",
+    "kind": "repost",
+    "value": 1,
+    "createdAt": "2026-05-22T10:19:04.000Z",
+    "updatedAt": "2026-05-22T10:19:04.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d87",
+    "targetType": "news",
+    "postId": "59e4c518ce4ebbc39864c89d",
+    "userId": "575e8f13e45c19f089180676",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T10:24:51.000Z",
+    "updatedAt": "2026-05-22T10:24:51.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d88",
+    "targetType": "news",
+    "postId": "2defa3de3b85c9cb7cb07284",
+    "userId": "22740ac635304388439b8c93",
+    "kind": "vote",
+    "value": -1,
+    "createdAt": "2026-05-22T10:31:16.000Z",
+    "updatedAt": "2026-05-22T10:31:16.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d89",
+    "targetType": "news",
+    "postId": "8e66f0257c0a12d4d672043c",
+    "userId": "6c5ec078f2ea207272b5eed4",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T10:36:09.000Z",
+    "updatedAt": "2026-05-22T10:36:09.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d8a",
+    "targetType": "news",
+    "postId": "70befaa8439de53f3e284862",
+    "userId": "3aa3eeb630a866f644d20075",
+    "kind": "repost",
+    "value": 1,
+    "createdAt": "2026-05-22T10:42:30.000Z",
+    "updatedAt": "2026-05-22T10:42:30.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d8b",
+    "targetType": "news",
+    "postId": "a602c3bc0a9e08519be6883d",
+    "userId": "575e8f13e45c19f089180676",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T10:48:55.000Z",
+    "updatedAt": "2026-05-22T10:48:55.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d8c",
+    "targetType": "news",
+    "postId": "01c78b40fbfeae0893bbc4db",
+    "userId": "575e8f13e45c19f089180676",
+    "kind": "repost",
+    "value": 1,
+    "createdAt": "2026-05-22T10:52:21.000Z",
+    "updatedAt": "2026-05-22T10:52:21.000Z"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d8d",
+    "targetType": "news",
+    "postId": "81e30d89d3745215da2f4caa",
+    "userId": "575e8f13e45c19f089180676",
+    "kind": "repost",
+    "value": 1,
+    "createdAt": "2026-05-22T10:55:03.000Z",
+    "updatedAt": "2026-05-22T10:55:03.000Z"
+  }
+]

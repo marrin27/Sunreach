@@ -55,3 +55,25 @@ export function buildProfileNavigationPath(profile, options = {}) {
   const currentPath = resolveSafeReturnPath(options.currentPath, options.fallbackPath ?? HOME_PATH);
   return appendReturnToQuery(profilePath, currentPath) ?? profilePath;
 }
+
+/**
+ * Builds the sidebar route for the authenticated account profile.
+ *
+ * Auth user snapshots carry a backend profile id normalized as `id`; that id is
+ * explicit here so Profile can call `/users/{user_id}` without treating generic
+ * fixture ids as backend identities.
+ *
+ * @param {Object|null} authenticatedUser Public auth user snapshot.
+ * @returns {string|null} Own-profile route with backend user id, or null.
+ */
+export function buildAuthenticatedProfileNavigationPath(authenticatedUser) {
+  const rawHandle = normalizeHandle(authenticatedUser?.handle);
+  const normalizedHandle = normalizeProfileHandle(rawHandle);
+  const userId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
+
+  if (!normalizedHandle || !userId) {
+    return null;
+  }
+
+  return buildPathWithQuery(buildProfilePath(normalizedHandle), { userId });
+}

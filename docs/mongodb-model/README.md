@@ -20,6 +20,41 @@ Relaciones principales:
 - `listItems.content` -> `news._id` u `opinions._id`
 - `follows.follower` / `follows.following` -> `profiles._id`
 - `notifications.recipient` / `notifications.actor` -> `profiles._id`
+- `reactions.postId` -> `news._id` u `opinions._id` segun `targetType`
+- `reactions.userId` -> `profiles._id`
+- `reports.postId` -> `news._id` u `opinions._id` segun `targetType`
+- `reports.userId` -> `profiles._id`
+
+## Reacciones de feed
+
+`collections/reactions.json` recoge interacciones publicas y reversibles sobre
+un feed:
+
+- `kind: "vote"` con `value: 1` representa like.
+- `kind: "vote"` con `value: -1` representa dislike.
+- `kind: "repost"` con `value: 1` representa repost.
+
+Likes y dislikes son excluyentes porque comparten el mismo documento logico
+`(targetType, postId, userId, kind: "vote")`; cambiar de like a dislike debe
+actualizar `value`, no crear otro documento.
+
+Reposts son independientes del voto y tambien unicos por usuario/feed:
+`(targetType, postId, userId, kind: "repost")`.
+
+Indices recomendados:
+
+```js
+db.reactions.createIndex(
+  { targetType: 1, postId: 1, userId: 1, kind: 1 },
+  { unique: true }
+);
+
+db.reactions.createIndex({ targetType: 1, postId: 1, kind: 1 });
+db.reactions.createIndex({ userId: 1, kind: 1, createdAt: -1 });
+```
+
+Los reportes viven separados en `collections/reports.json` porque pertenecen a
+moderacion, no a contadores publicos de engagement.
 
 ## Nota de consistencia
 

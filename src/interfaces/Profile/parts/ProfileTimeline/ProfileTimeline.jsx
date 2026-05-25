@@ -22,6 +22,7 @@ import { getListDisplayName } from "../../../../features/lists/model/listFormatt
  * @param {Function} props.onTabChange - Parent tab change callback.
  * @param {Function} props.onRememberState - Parent state persistence callback.
  * @param {Object} props.profile - Current profile entity.
+ * @param {boolean} props.isOwnProfile - Whether this timeline belongs to the auth user.
  * @param {Function} props.onEditNews - News/opinion edit callback.
  * @param {Function} props.onOpenProfile - Profile navigation callback.
  * @param {Function} props.onDetailVisibilityChange - Reports embedded detail visibility.
@@ -32,6 +33,7 @@ export default function ProfileTimeline({
   onTabChange,
   onRememberState,
   profile,
+  isOwnProfile: profileIsOwnProfile,
   onEditNews,
   onOpenProfile,
   onDetailVisibilityChange,
@@ -54,6 +56,7 @@ export default function ProfileTimeline({
     handleToggleSaveList,
   } = useProfileTimelineController({
     profile,
+    isOwnProfile: profileIsOwnProfile,
     activeTab,
     onTabChange,
     onRememberState,

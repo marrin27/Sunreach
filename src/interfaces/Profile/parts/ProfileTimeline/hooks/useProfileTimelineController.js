@@ -29,6 +29,7 @@ import { buildProfileTabPath } from "@/application/navigation/viewPaths";
  */
 export default function useProfileTimelineController({
   profile,
+  isOwnProfile: explicitIsOwnProfile,
   activeTab,
   onTabChange,
   onRememberState,
@@ -53,7 +54,9 @@ export default function useProfileTimelineController({
 
   const normalizedProfileHandle = profile?.handle?.toLowerCase() ?? "";
   const isOwnProfile =
-    normalizedProfileHandle === CURRENT_PROFILE_HANDLE.toLowerCase();
+    typeof explicitIsOwnProfile === "boolean"
+      ? explicitIsOwnProfile
+      : normalizedProfileHandle === CURRENT_PROFILE_HANDLE.toLowerCase();
 
   const timelineEntries = useMemo(() => profile?.timeline ?? [], [profile?.timeline]);
 

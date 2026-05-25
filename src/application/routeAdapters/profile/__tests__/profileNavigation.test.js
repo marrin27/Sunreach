@@ -1,4 +1,7 @@
-import { buildProfileNavigationPath } from "../profileNavigation";
+import {
+  buildAuthenticatedProfileNavigationPath,
+  buildProfileNavigationPath,
+} from "../profileNavigation";
 
 describe("buildProfileNavigationPath", () => {
   it("incluye returnTo con la ruta actual al abrir un perfil", () => {
@@ -28,5 +31,14 @@ describe("buildProfileNavigationPath", () => {
     );
 
     expect(path).toBe("/@sevillamueve?returnTo=%2Fforums");
+  });
+
+  it("construye la ruta de perfil propio con el id backend de auth", () => {
+    const path = buildAuthenticatedProfileNavigationPath({
+      id: "575e8f13e45c19f089180676",
+      handle: "@BilbaoVigilante",
+    });
+
+    expect(path).toBe("/@bilbaovigilante?userId=575e8f13e45c19f089180676");
   });
 });
