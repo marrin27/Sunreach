@@ -309,21 +309,24 @@
 }
 
 .passwordInput {
-  padding-right: 96px;
+  padding-right: 52px;
 }
 
 .passwordToggle {
   position: absolute;
   top: 50%;
-  right: 8px;
-  min-width: 76px;
-  min-height: 34px;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-round);
   background: transparent;
   color: var(--color-text-primary);
-  font-weight: 700;
   cursor: pointer;
+  transform: translateY(-50%);
 }
 
 .passwordToggle:hover,

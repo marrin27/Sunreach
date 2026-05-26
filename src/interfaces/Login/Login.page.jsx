@@ -100,8 +100,16 @@ export default function LoginPage({ onLogin } = {}) {
                       ? t("login.hidePasswordAria")
                       : t("login.showPasswordAria")
                   }
+                  title={
+                    form.showPassword
+                      ? t("login.hidePasswordAria")
+                      : t("login.showPasswordAria")
+                  }
                 >
-                  {form.showPassword ? t("login.hidePassword") : t("login.showPassword")}
+                  <i
+                    className={form.showPassword ? "fa-regular fa-eye-slash" : "fa-regular fa-eye"}
+                    aria-hidden="true"
+                  />
                 </button>
               </div>
             </div>

@@ -143,7 +143,14 @@ export default function useHomeNavigationState({
       }
 
       const resolvedProfile = getProfileByHandle(item.handle, item);
-      handleProfileOpen(resolvedProfile ?? item);
+      handleProfileOpen(
+        resolvedProfile
+          ? {
+              ...resolvedProfile,
+              ...(item.userId ? { userId: item.userId } : {}),
+            }
+          : item
+      );
     },
     [handleProfileOpen]
   );

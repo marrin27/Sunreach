@@ -253,6 +253,18 @@ const httpClient = {
     const response = await request(path, { ...config, method: "POST", body: data });
     return parseJson(response);
   },
+
+  /**
+   * Sends a DELETE request and returns the parsed JSON body when present.
+   *
+   * @param {string} path Relative API path or absolute URL.
+   * @param {Object} [config] Request config.
+   * @returns {Promise<Object|Array|null>}
+   */
+  async delete(path, config = {}) {
+    const response = await request(path, { ...config, method: "DELETE" });
+    return parseJson(response);
+  },
 };
 
 export default httpClient;

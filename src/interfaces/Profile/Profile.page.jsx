@@ -72,7 +72,11 @@ export default function ProfilePage({
     const emptyMain = (
       <section className={styles.layoutProfileFeed} aria-label={t("messages.unavailableProfile", {}, "Perfil no disponible")}>
         <div className={styles.scrollArea}>
-          <div className={styles.viewEmptyMessage}>{t("messages.profileNotFound", {}, "No se pudo localizar el perfil solicitado.")}</div>
+          <div className={styles.viewEmptyMessage}>
+            {derivedData.isProfileLoading
+              ? t("profile.loading", {}, "Cargando perfil...")
+              : t("messages.profileNotFound", {}, "No se pudo localizar el perfil solicitado.")}
+          </div>
         </div>
       </section>
     );

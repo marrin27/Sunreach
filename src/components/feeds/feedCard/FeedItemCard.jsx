@@ -2,6 +2,11 @@ import { useMemo, useState } from "react";
 
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
+import {
+  deleteFeedItemVote,
+  repostFeedItem,
+  voteFeedItem,
+} from "@/features/feeds/repositories/feedReactionsApi";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader/FeedItemHeader";
@@ -158,6 +163,7 @@ function BaseFeedItemCard({
 }) {
   const styles = config.styles;
   const itemType = config.type ?? "news";
+  const reactionPostId = feedItem?.id ?? item?.id ?? item?._id;
 
   validateFeedStylesContract(styles, itemType);
   const mediaItems = useMemo(
@@ -415,6 +421,25 @@ function BaseFeedItemCard({
     setIsReplyModalOpen(false);
   };
 
+  const handleVoteFeedItem = ({ value }) =>
+    voteFeedItem({
+      entityType: itemType,
+      postId: reactionPostId,
+      value,
+    });
+
+  const handleDeleteFeedItemVote = () =>
+    deleteFeedItemVote({
+      entityType: itemType,
+      postId: reactionPostId,
+    });
+
+  const handleRepostFeedItem = () =>
+    repostFeedItem({
+      entityType: itemType,
+      postId: reactionPostId,
+    });
+
   const mappedItem = config.mapToActionsItem?.(item, feedItem) ?? item;
   const header = config.buildHeader?.({ item, feedItem }) ?? {};
   const bodyText = config.getBodyText?.({ item, feedItem }) ?? feedItem.text;
@@ -471,6 +496,9 @@ function BaseFeedItemCard({
         onMediaPlaybackStateChange={handleMediaPlaybackStateChange}
         onOpenCommunityContribution={handleOpenCommunityContribution}
         onEditNews={onEditNews}
+        onVoteFeedItem={handleVoteFeedItem}
+        onDeleteFeedItemVote={handleDeleteFeedItemVote}
+        onRepostFeedItem={handleRepostFeedItem}
       />
 
       {mediaViewer.isMediaViewerOpen && config.DetailPanelComponent ? (

@@ -7,6 +7,10 @@ import { normalizeProfileHandle } from "../../../repositories/profile/normalizer
 import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
 import { fetchProfilePageByUserId } from "../feature-data";
 
+function isMongoObjectId(value) {
+  return /^[a-f0-9]{24}$/i.test(String(value ?? "").trim());
+}
+
 /**
  * Builds repository-backed profile data and derived display values.
  *
@@ -37,15 +41,23 @@ export default function useProfileDerivedData({
     () => getProfileByHandle(normalizedHandle, fallbackProfile),
     [normalizedHandle, fallbackProfile]
   );
-  // `profileUserId` is an explicit backend identity carried by the route.
-  // Local fallback profiles use fixture ids that are not valid `/users/{id}` ids.
-  const resolvedProfileUserId = String(profileUserId ?? "").trim();
+  const localBackendUserId = isMongoObjectId(localProfile?._id)
+    ? localProfile._id
+    : isMongoObjectId(localProfile?.id)
+      ? localProfile.id
+      : "";
+  const explicitProfileUserId = String(profileUserId ?? "").trim();
+  const resolvedProfileUserId = explicitProfileUserId || localBackendUserId;
   const [profile, setProfile] = useState(() =>
     resolvedProfileUserId ? null : localProfile
   );
+  const [isProfileLoading, setIsProfileLoading] = useState(Boolean(resolvedProfileUserId));
+  const [profileLoadError, setProfileLoadError] = useState(null);
 
   useEffect(() => {
     if (!resolvedProfileUserId) {
+      setIsProfileLoading(false);
+      setProfileLoadError(null);
       setProfile(localProfile);
     }
   }, [localProfile, resolvedProfileUserId]);
@@ -56,6 +68,8 @@ export default function useProfileDerivedData({
     }
 
     let isActive = true;
+    setIsProfileLoading(true);
+    setProfileLoadError(null);
 
     fetchProfilePageByUserId(resolvedProfileUserId, {
       ...fallbackProfile,
@@ -64,18 +78,23 @@ export default function useProfileDerivedData({
       .then((backendProfile) => {
         if (isActive) {
           setProfile(backendProfile);
+          setIsProfileLoading(false);
         }
       })
-      .catch(() => {
+      .catch((error) => {
         if (isActive) {
-          setProfile(null);
+          setProfileLoadError(error);
+          setProfile(localProfile);
+          setIsProfileLoading(false);
+          // eslint-disable-next-line no-console
+          console.warn("Profile backend load failed", error);
         }
       });
 
     return () => {
       isActive = false;
     };
-  }, [fallbackProfile, normalizedHandle, resolvedProfileUserId]);
+  }, [fallbackProfile, localProfile, normalizedHandle, resolvedProfileUserId]);
 
   const authenticatedUser = readClientAuthUser();
   const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
@@ -113,6 +132,8 @@ export default function useProfileDerivedData({
   return {
     normalizedHandle,
     resolvedProfileUserId,
+    isProfileLoading,
+    profileLoadError,
     profile,
     isOwnProfile,
     profileDisplayName,

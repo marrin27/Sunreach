@@ -38,6 +38,9 @@ import { getReputationState } from "../../../news/reputationState";
  * callback.
  * @param {Function} props.onOpenCommunityContribution Community note callback.
  * @param {Function} props.onEditNews Edit callback for current-user items.
+ * @param {Function} props.onVoteFeedItem Vote mutation callback.
+ * @param {Function} props.onDeleteFeedItemVote Vote deletion callback.
+ * @param {Function} props.onRepostFeedItem Repost mutation callback.
  * @returns {import("react").ReactElement} Feed-card body.
  */
 export default function FeedItemBody({
@@ -57,6 +60,9 @@ export default function FeedItemBody({
   onMediaPlaybackStateChange,
   onOpenCommunityContribution,
   onEditNews,
+  onVoteFeedItem,
+  onDeleteFeedItemVote,
+  onRepostFeedItem,
 }) {
   const { t } = useI18n();
   const reputationState = getReputationState(item);
@@ -127,6 +133,9 @@ export default function FeedItemBody({
           onOpenContribution={isInteractive ? () => handleDiscussionShortcut("discursion") : undefined}
           showEditShortcut={isInteractive && isCurrentUserItem}
           onEditNews={isInteractive ? onEditNews : undefined}
+          onVoteFeedItem={onVoteFeedItem}
+          onDeleteFeedItemVote={onDeleteFeedItemVote}
+          onRepostFeedItem={onRepostFeedItem}
         />
       </div>
     </div>

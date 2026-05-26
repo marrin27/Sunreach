@@ -6,6 +6,8 @@ import useHomeFeedState from "./useHomeFeedState";
 import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
 import { buildHomeFeedPath } from "@/application/navigation/viewPaths";
+import { isMockApiMode } from "@/api/httpClient";
+import { buildHomeSourcesFromFeed, HOME_SOURCES } from "../feature-data";
 
 /**
  * Coordinates the Home interface.
@@ -107,6 +109,10 @@ export default function useHomeController({
     composer.closeComposer(options);
   }, [composer]);
 
+  const featuredSources = isMockApiMode()
+    ? HOME_SOURCES
+    : buildHomeSourcesFromFeed(feedState.homeFeedNews);
+
   return {
     shouldRenderFullLayout,
     composerForumContext,
@@ -127,6 +133,7 @@ export default function useHomeController({
     activeForumFeedId: feedState.activeForumFeedId,
     feedForumItems: feedState.feedForumItems,
     homeFeedNews: feedState.homeFeedNews,
+    featuredSources,
     topExploreTrends: navigation.topExploreTrends,
     isModalOpen: composer.isModalOpen,
     activeComposerPreset: composer.activeComposerPreset,

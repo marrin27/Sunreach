@@ -18,7 +18,6 @@ import { useI18n } from "@/i18n/I18nContext";
 import { HOME_FEED_TABS, normalizeHomeFeedTab } from "@/application/navigation/tabs/homeFeedTabs";
 import {
   CURRENT_USER,
-  HOME_SOURCES,
 } from "./feature-data";
 import { useHomeController } from "./hooks";
 
@@ -89,6 +88,7 @@ export default function HomePage({
     activeForumFeedId,
     feedForumItems,
     homeFeedNews,
+    featuredSources,
     topExploreTrends,
     isModalOpen,
     activeComposerPreset,
@@ -251,7 +251,7 @@ export default function HomePage({
       <FeaturedSourcesPanel
         title={t("home.featuredSourcesTitle", {}, "Fuentes destacadas")}
         titleId="home-featured-sources-title"
-        items={HOME_SOURCES}
+        items={featuredSources}
         headerActionLabel={t("home.viewAllSources", {}, "Ver todas")}
         onHeaderAction={handleOpenSubscriptionsPanel}
         onItemClick={handleOpenFeaturedSourceProfile}

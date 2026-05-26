@@ -58,6 +58,119 @@ const TOGGLABLE_KEYS = new Set(["retweets", "likes", "dislikes"]);
 
 const formatCount = (value = 0) => formatNumber(value);
 
+function buildNextInteractionState(previous, key) {
+  if (key === "likes") {
+    const nextActive = !previous.likes.active;
+    const dislikeWasActive = previous.dislikes.active;
+
+    return {
+      ...previous,
+      likes: {
+        active: nextActive,
+        count: Math.max((previous.likes.count ?? 0) + (nextActive ? 1 : -1), 0),
+      },
+      dislikes:
+        dislikeWasActive && nextActive
+          ? {
+              active: false,
+              count: Math.max((previous.dislikes.count ?? 0) - 1, 0),
+            }
+          : previous.dislikes,
+    };
+  }
+
+  if (key === "dislikes") {
+    const nextActive = !previous.dislikes.active;
+    const likeWasActive = previous.likes.active;
+
+    return {
+      ...previous,
+      dislikes: {
+        active: nextActive,
+        count: Math.max((previous.dislikes.count ?? 0) + (nextActive ? 1 : -1), 0),
+      },
+      likes:
+        likeWasActive && nextActive
+          ? {
+              active: false,
+              count: Math.max((previous.likes.count ?? 0) - 1, 0),
+            }
+          : previous.likes,
+    };
+  }
+
+  if (key === "retweets") {
+    const nextActive = !previous.retweets.active;
+
+    return {
+      ...previous,
+      retweets: {
+        active: nextActive,
+        count: Math.max((previous.retweets.count ?? 0) + (nextActive ? 1 : -1), 0),
+      },
+    };
+  }
+
+  return previous;
+}
+
+function getVoteValueFromAction(key) {
+  if (key === "likes") {
+    return 1;
+  }
+
+  if (key === "dislikes") {
+    return -1;
+  }
+
+  return 0;
+}
+
+function buildVoteStateFromResponse(previous, value) {
+  const numericValue = Number(value);
+  const nextLikesActive = numericValue === 1;
+  const nextDislikesActive = numericValue === -1;
+
+  return {
+    ...previous,
+    likes: {
+      active: nextLikesActive,
+      count: Math.max(
+        (previous.likes.count ?? 0) +
+          (nextLikesActive && !previous.likes.active ? 1 : 0) -
+          (!nextLikesActive && previous.likes.active ? 1 : 0),
+        0
+      ),
+    },
+    dislikes: {
+      active: nextDislikesActive,
+      count: Math.max(
+        (previous.dislikes.count ?? 0) +
+          (nextDislikesActive && !previous.dislikes.active ? 1 : 0) -
+          (!nextDislikesActive && previous.dislikes.active ? 1 : 0),
+        0
+      ),
+    },
+  };
+}
+
+function buildRepostStateFromResponse(previous, value) {
+  const nextActive = Number(value) === 1;
+
+  return {
+    ...previous,
+    retweets: {
+      active: nextActive,
+      count: Math.max(
+        (previous.retweets.count ?? 0) +
+          (nextActive && !previous.retweets.active ? 1 : 0) -
+          (!nextActive && previous.retweets.active ? 1 : 0),
+        0
+      ),
+    },
+  };
+}
+
 /**
  * Renders feed item counters, local reaction toggles, save-to-list controls, and
  * optional edit/discussion shortcuts.
@@ -75,6 +188,9 @@ const formatCount = (value = 0) => formatNumber(value);
  * @param {Function} [props.onOpenContribution] - Opens the contribution composer.
  * @param {boolean} [props.showEditShortcut=false] - Whether to show the edit shortcut.
  * @param {Function} [props.onEditNews] - Opens the edit flow for the current item.
+ * @param {Function} [props.onVoteFeedItem] - Persists like/dislike vote changes.
+ * @param {Function} [props.onDeleteFeedItemVote] - Removes the current vote.
+ * @param {Function} [props.onRepostFeedItem] - Persists repost changes.
  * @param {boolean} [props.replyActive=false] - Whether the reply action should appear active.
  * @param {"horizontal"|"vertical"} [props.layout="horizontal"] - Action layout mode.
  * @param {"default"|"compact"} [props.variant="default"] - Visual density variant.
@@ -90,6 +206,9 @@ export default function FeedItemActionsBar({
   onOpenContribution,
   showEditShortcut = false,
   onEditNews,
+  onVoteFeedItem,
+  onDeleteFeedItemVote,
+  onRepostFeedItem,
   replyActive = false,
   layout = "horizontal",
   variant = "default",
@@ -114,6 +233,7 @@ export default function FeedItemActionsBar({
   const { showFeedback } = useFeedback();
   const [isSaveMenuOpen, setIsSaveMenuOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [pendingInteractionKey, setPendingInteractionKey] = useState(null);
   const [listDraft, setListDraft] = useState({
     name: "",
     description: "",
@@ -191,69 +311,55 @@ export default function FeedItemActionsBar({
 
   const isSaved = feedItem?.id ? isNewsSaved(feedItem.id) : false;
 
-  const toggleInteraction = (key) => {
-    setInteractions((previous) => {
-      if (key === "likes") {
-        const nextActive = !previous.likes.active;
-        const dislikeWasActive = previous.dislikes.active;
+  const toggleInteraction = async (key) => {
+    if (pendingInteractionKey) {
+      return;
+    }
 
-        return {
-          ...previous,
-          likes: {
-            active: nextActive,
-            count: Math.max(
-              (previous.likes.count ?? 0) + (nextActive ? 1 : -1),
-              0
-            ),
-          },
-          dislikes: dislikeWasActive && nextActive
-            ? {
-                active: false,
-                count: Math.max((previous.dislikes.count ?? 0) - 1, 0),
-              }
-            : previous.dislikes,
-        };
+    const previousInteractions = interactions;
+    const nextInteractions = buildNextInteractionState(previousInteractions, key);
+    setInteractions(nextInteractions);
+
+    const isVoteRemoval =
+      (key === "likes" && previousInteractions.likes.active) ||
+      (key === "dislikes" && previousInteractions.dislikes.active);
+    const mutation =
+      key === "retweets"
+        ? () => onRepostFeedItem?.({ item: feedItem })
+        : isVoteRemoval
+          ? () => onDeleteFeedItemVote?.({ item: feedItem })
+          : () =>
+              onVoteFeedItem?.({
+                item: feedItem,
+                value: getVoteValueFromAction(key),
+              });
+
+    if (typeof mutation !== "function") {
+      return;
+    }
+
+    setPendingInteractionKey(key);
+
+    try {
+      const response = await mutation();
+
+      if ((key === "likes" || key === "dislikes") && response?.value !== undefined) {
+        setInteractions(buildVoteStateFromResponse(previousInteractions, response.value));
       }
 
-      if (key === "dislikes") {
-        const nextActive = !previous.dislikes.active;
-        const likeWasActive = previous.likes.active;
-
-        return {
-          ...previous,
-          dislikes: {
-            active: nextActive,
-            count: Math.max(
-              (previous.dislikes.count ?? 0) + (nextActive ? 1 : -1),
-              0
-            ),
-          },
-          likes: likeWasActive && nextActive
-            ? {
-                active: false,
-                count: Math.max((previous.likes.count ?? 0) - 1, 0),
-              }
-            : previous.likes,
-        };
+      if (key === "retweets" && response?.value !== undefined) {
+        setInteractions(buildRepostStateFromResponse(previousInteractions, response.value));
       }
-
-      if (key === "retweets") {
-        const nextActive = !previous.retweets.active;
-
-        return {
-          ...previous,
-          retweets: {
-            active: nextActive,
-            count: Math.max(
-              (previous.retweets.count ?? 0) + (nextActive ? 1 : -1),
-              0
-            ),
-          },
-        };
-      }
-
-      return previous;
-    });
+    } catch (error) {
+      setInteractions(previousInteractions);
+      showFeedback({
+        message: t("feed.actions.error", {}, "No se pudo completar la accion."),
+      });
+      // eslint-disable-next-line no-console
+      console.warn("Feed interaction failed", error);
+    } finally {
+      setPendingInteractionKey(null);
+    }
   };
 
   const handleToggleSaveMenu = (event) => {
@@ -345,6 +451,7 @@ export default function FeedItemActionsBar({
           const isActive = isReplyAction ? replyActive : isTogglable ? state.active : false;
           const count = isTogglable ? state.count : stats?.[key] ?? 0;
           const iconClass = isActive ? activeIcon : icon;
+          const isPending = pendingInteractionKey === key;
 
           const handleClick = (event) => {
             if (!interactive) {
@@ -372,7 +479,9 @@ export default function FeedItemActionsBar({
                 aria-label={`${label} (${formatCount(count)})`}
                 title={label}
                 onClick={handleClick}
+                disabled={isPending}
                 aria-pressed={isTogglable ? isActive : undefined}
+                aria-busy={isPending || undefined}
                 aria-haspopup={isReplyAction ? "dialog" : undefined}
                 data-action={key}
               >
