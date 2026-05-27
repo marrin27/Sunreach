@@ -1,314 +1,314 @@
 [
   {
     "_id": "013a8e0cdf5a279df43f91fa",
-    "forum": "a7ce46a8cc3d6430e6ce526c",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.015Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "a7ce46a8cc3d6430e6ce526c",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "4baf1d22c30eb34953c979e3",
-    "forum": "a7ce46a8cc3d6430e6ce526c",
-    "profile": "575e8f13e45c19f089180676",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.021Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "a7ce46a8cc3d6430e6ce526c",
+    "userId": "575e8f13e45c19f089180676"
   },
   {
     "_id": "eeed02fe7582b2a5b743553e",
-    "forum": "a7ce46a8cc3d6430e6ce526c",
-    "profile": "dbb205ccc55c13d239155ab4",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.022Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "a7ce46a8cc3d6430e6ce526c",
+    "userId": "dbb205ccc55c13d239155ab4"
   },
   {
     "_id": "61df2547a08ee157c3da53d8",
-    "forum": "dddb0bf6f2d66ab62f072009",
-    "profile": "db411837b64fd1cd36e9623f",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.025Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "dddb0bf6f2d66ab62f072009",
+    "userId": "db411837b64fd1cd36e9623f"
   },
   {
     "_id": "b9597a5d277f22e292224cb1",
-    "forum": "dddb0bf6f2d66ab62f072009",
-    "profile": "c6f85ce142753046b99aecb4",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.026Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "dddb0bf6f2d66ab62f072009",
+    "userId": "c6f85ce142753046b99aecb4"
   },
   {
     "_id": "0cf9aeacf262a9e336d52e46",
-    "forum": "dddb0bf6f2d66ab62f072009",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.026Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "dddb0bf6f2d66ab62f072009",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "91dcf580b74e540e2644298e",
-    "forum": "b035a26cee0aaa63c318a75c",
-    "profile": "c6f85ce142753046b99aecb4",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.027Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "b035a26cee0aaa63c318a75c",
+    "userId": "c6f85ce142753046b99aecb4"
   },
   {
     "_id": "434b2b82480e215e5a47860f",
-    "forum": "b035a26cee0aaa63c318a75c",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.027Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "b035a26cee0aaa63c318a75c",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "0b7da6422333cde5bbe26030",
-    "forum": "b035a26cee0aaa63c318a75c",
-    "profile": "db411837b64fd1cd36e9623f",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.027Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "b035a26cee0aaa63c318a75c",
+    "userId": "db411837b64fd1cd36e9623f"
   },
   {
     "_id": "80c14579d3306cadf4e022f4",
-    "forum": "bae4cb6a5ce37a8925246ab6",
-    "profile": "dbb205ccc55c13d239155ab4",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.027Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "bae4cb6a5ce37a8925246ab6",
+    "userId": "dbb205ccc55c13d239155ab4"
   },
   {
     "_id": "cafe5190eccf4902e4661576",
-    "forum": "bae4cb6a5ce37a8925246ab6",
-    "profile": "575e8f13e45c19f089180676",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.027Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "bae4cb6a5ce37a8925246ab6",
+    "userId": "575e8f13e45c19f089180676"
   },
   {
     "_id": "2992adbe2af3b80b62e3b55d",
-    "forum": "bae4cb6a5ce37a8925246ab6",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.028Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "bae4cb6a5ce37a8925246ab6",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "6b1c6795b8a30946bdf3c212",
-    "forum": "c137f100945ca49b53e8cb49",
-    "profile": "db411837b64fd1cd36e9623f",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.028Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "c137f100945ca49b53e8cb49",
+    "userId": "db411837b64fd1cd36e9623f"
   },
   {
     "_id": "129af593e8c453890fcce3ca",
-    "forum": "c137f100945ca49b53e8cb49",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.028Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "c137f100945ca49b53e8cb49",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "953df4025a6ec4280a9d37fe",
-    "forum": "c137f100945ca49b53e8cb49",
-    "profile": "c6f85ce142753046b99aecb4",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.028Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "c137f100945ca49b53e8cb49",
+    "userId": "c6f85ce142753046b99aecb4"
   },
   {
     "_id": "0148ff43ae6a9eb14aa6e56f",
-    "forum": "a36dedcfcb35d0934417f1b0",
-    "profile": "575e8f13e45c19f089180676",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.028Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "a36dedcfcb35d0934417f1b0",
+    "userId": "575e8f13e45c19f089180676"
   },
   {
     "_id": "2def0219851f13affe0c29e4",
-    "forum": "a36dedcfcb35d0934417f1b0",
-    "profile": "dbb205ccc55c13d239155ab4",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.028Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "a36dedcfcb35d0934417f1b0",
+    "userId": "dbb205ccc55c13d239155ab4"
   },
   {
     "_id": "bced0387983e5afa78476f88",
-    "forum": "a36dedcfcb35d0934417f1b0",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.028Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "a36dedcfcb35d0934417f1b0",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "a8675d8adf64726038da3640",
-    "forum": "c4883b444b12ba6c4d7fb066",
-    "profile": "c6f85ce142753046b99aecb4",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.029Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "c4883b444b12ba6c4d7fb066",
+    "userId": "c6f85ce142753046b99aecb4"
   },
   {
     "_id": "006b19f3c087e844bfe09075",
-    "forum": "c4883b444b12ba6c4d7fb066",
-    "profile": "db411837b64fd1cd36e9623f",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.029Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "c4883b444b12ba6c4d7fb066",
+    "userId": "db411837b64fd1cd36e9623f"
   },
   {
     "_id": "e3999d240f6063e33ab13509",
-    "forum": "c4883b444b12ba6c4d7fb066",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.029Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "c4883b444b12ba6c4d7fb066",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "1e3ac60c87aa7575256f0734",
-    "forum": "e723a2d3f72a0286d35267d4",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.029Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "e723a2d3f72a0286d35267d4",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "67b12e9b95ad89b301fd432b",
-    "forum": "e723a2d3f72a0286d35267d4",
-    "profile": "dbb205ccc55c13d239155ab4",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.029Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "e723a2d3f72a0286d35267d4",
+    "userId": "dbb205ccc55c13d239155ab4"
   },
   {
     "_id": "9cb2b5a6f77cf12c6ac856ba",
-    "forum": "e723a2d3f72a0286d35267d4",
-    "profile": "575e8f13e45c19f089180676",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.029Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "e723a2d3f72a0286d35267d4",
+    "userId": "575e8f13e45c19f089180676"
   },
   {
     "_id": "06a3312c58c8deb301703c12",
-    "forum": "3d8332a04ac7fb93c0b3b2c4",
-    "profile": "db411837b64fd1cd36e9623f",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.030Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "3d8332a04ac7fb93c0b3b2c4",
+    "userId": "db411837b64fd1cd36e9623f"
   },
   {
     "_id": "eb7dcc1658996bfa05f23ffd",
-    "forum": "3d8332a04ac7fb93c0b3b2c4",
-    "profile": "c6f85ce142753046b99aecb4",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.030Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "3d8332a04ac7fb93c0b3b2c4",
+    "userId": "c6f85ce142753046b99aecb4"
   },
   {
     "_id": "2f8ed1fe5df905952e181f48",
-    "forum": "3d8332a04ac7fb93c0b3b2c4",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.030Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "3d8332a04ac7fb93c0b3b2c4",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "f52d2a51e61e5f72c2ca9f0a",
-    "forum": "27328325fa8bb5081d5251a9",
-    "profile": "575e8f13e45c19f089180676",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.030Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "27328325fa8bb5081d5251a9",
+    "userId": "575e8f13e45c19f089180676"
   },
   {
     "_id": "c7976535e477480d36ab8f9e",
-    "forum": "27328325fa8bb5081d5251a9",
-    "profile": "dbb205ccc55c13d239155ab4",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.030Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "27328325fa8bb5081d5251a9",
+    "userId": "dbb205ccc55c13d239155ab4"
   },
   {
     "_id": "ddac003ff6452d051f53d2bb",
-    "forum": "27328325fa8bb5081d5251a9",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.030Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "27328325fa8bb5081d5251a9",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "58d907f1b1170db24d4d4836",
-    "forum": "4963e4633b2a2c0cf58bde06",
-    "profile": "c6f85ce142753046b99aecb4",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.031Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "4963e4633b2a2c0cf58bde06",
+    "userId": "c6f85ce142753046b99aecb4"
   },
   {
     "_id": "7499eabfb0ce88745dab3c67",
-    "forum": "4963e4633b2a2c0cf58bde06",
-    "profile": "db411837b64fd1cd36e9623f",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.031Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "4963e4633b2a2c0cf58bde06",
+    "userId": "db411837b64fd1cd36e9623f"
   },
   {
     "_id": "eb371ba2dd47d7b6d50ca4db",
-    "forum": "4963e4633b2a2c0cf58bde06",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.031Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "4963e4633b2a2c0cf58bde06",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "8c5f18ec9bd5bfddec42f995",
-    "forum": "a2c7986e9783b942fc4bf6ab",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.031Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "a2c7986e9783b942fc4bf6ab",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "79b8824a7be1c20ec95fe7b1",
-    "forum": "a2c7986e9783b942fc4bf6ab",
-    "profile": "db411837b64fd1cd36e9623f",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.031Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "a2c7986e9783b942fc4bf6ab",
+    "userId": "db411837b64fd1cd36e9623f"
   },
   {
     "_id": "641d102504bbac3551d8a0ba",
-    "forum": "a2c7986e9783b942fc4bf6ab",
-    "profile": "c6f85ce142753046b99aecb4",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.031Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "a2c7986e9783b942fc4bf6ab",
+    "userId": "c6f85ce142753046b99aecb4"
   },
   {
     "_id": "4771280c912c53d98585c59c",
-    "forum": "7fc7c7b397d1c5bfa964ca3c",
-    "profile": "db411837b64fd1cd36e9623f",
     "role": "admin",
     "memberSince": "2026-05-14T17:00:03.032Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "7fc7c7b397d1c5bfa964ca3c",
+    "userId": "db411837b64fd1cd36e9623f"
   },
   {
     "_id": "7af3f23ea43e6ecc2cd34069",
-    "forum": "7fc7c7b397d1c5bfa964ca3c",
-    "profile": "1b4bac296ff0cde34888e6a6",
     "role": "moderador",
     "memberSince": "2026-05-14T17:00:03.032Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "7fc7c7b397d1c5bfa964ca3c",
+    "userId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "c2253de990c20a05e1bf6a70",
-    "forum": "7fc7c7b397d1c5bfa964ca3c",
-    "profile": "575e8f13e45c19f089180676",
     "role": "miembro",
     "memberSince": "2026-05-14T17:00:03.032Z",
-    "status": "active"
+    "status": "active",
+    "forumId": "7fc7c7b397d1c5bfa964ca3c",
+    "userId": "575e8f13e45c19f089180676"
   }
 ]

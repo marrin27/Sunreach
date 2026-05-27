@@ -6,7 +6,6 @@
     "routeSlug": "alertas+urbanas+en+tiempo+real",
     "bannerUrl": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Panel luminoso de tráfico urbano durante la noche.",
-    "createdBy": "1b4bac296ff0cde34888e6a6",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 2840,
     "discussionCount": 68,
@@ -24,7 +23,8 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "dddb0bf6f2d66ab62f072009",
@@ -33,7 +33,6 @@
     "routeSlug": "economia+cotidiana+y+consumo",
     "bannerUrl": "https://images.unsplash.com/photo-1518459031867-a89b944bffe4?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Persona revisando gráficos económicos en una tableta.",
-    "createdBy": "db411837b64fd1cd36e9623f",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1920,
     "discussionCount": 42,
@@ -50,7 +49,8 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "db411837b64fd1cd36e9623f"
   },
   {
     "_id": "b035a26cee0aaa63c318a75c",
@@ -59,7 +59,6 @@
     "routeSlug": "clima+extremo+y+emergencias",
     "bannerUrl": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Nubes de tormenta sobre una ciudad costera.",
-    "createdBy": "c6f85ce142753046b99aecb4",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 3210,
     "discussionCount": 75,
@@ -77,7 +76,8 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "c6f85ce142753046b99aecb4"
   },
   {
     "_id": "bae4cb6a5ce37a8925246ab6",
@@ -86,7 +86,6 @@
     "routeSlug": "movilidad+urbana+y+transporte",
     "bannerUrl": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Cruce urbano con tráfico y señalización luminosa.",
-    "createdBy": "dbb205ccc55c13d239155ab4",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1675,
     "discussionCount": 39,
@@ -103,7 +102,8 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "dbb205ccc55c13d239155ab4"
   },
   {
     "_id": "c137f100945ca49b53e8cb49",
@@ -112,7 +112,6 @@
     "routeSlug": "escala+internacional",
     "bannerUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Sala de conferencias con personas en una mesa redonda.",
-    "createdBy": "db411837b64fd1cd36e9623f",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 2450,
     "discussionCount": 58,
@@ -128,7 +127,8 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "db411837b64fd1cd36e9623f"
   },
   {
     "_id": "a36dedcfcb35d0934417f1b0",
@@ -137,7 +137,6 @@
     "routeSlug": "barrios+seguros",
     "bannerUrl": "https://images.unsplash.com/photo-1486308510493-aa64833637b9?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Mapa urbano iluminado sobre una mesa de trabajo.",
-    "createdBy": "575e8f13e45c19f089180676",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 980,
     "discussionCount": 21,
@@ -154,7 +153,8 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "575e8f13e45c19f089180676"
   },
   {
     "_id": "c4883b444b12ba6c4d7fb066",
@@ -163,7 +163,6 @@
     "routeSlug": "cultura+local+y+agendas",
     "bannerUrl": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Escenario con luces de evento cultural.",
-    "createdBy": "c6f85ce142753046b99aecb4",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1265,
     "discussionCount": 34,
@@ -179,7 +178,8 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "c6f85ce142753046b99aecb4"
   },
   {
     "_id": "e723a2d3f72a0286d35267d4",
@@ -188,7 +188,6 @@
     "routeSlug": "deporte+comunitario",
     "bannerUrl": "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Campo deportivo iluminado al atardecer.",
-    "createdBy": "1b4bac296ff0cde34888e6a6",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1540,
     "discussionCount": 29,
@@ -204,7 +203,8 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "3d8332a04ac7fb93c0b3b2c4",
@@ -213,7 +213,6 @@
     "routeSlug": "investigacion+publica",
     "bannerUrl": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Mesa con documentos y portátiles durante una investigación.",
-    "createdBy": "db411837b64fd1cd36e9623f",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 2110,
     "discussionCount": 51,
@@ -230,7 +229,8 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "db411837b64fd1cd36e9623f"
   },
   {
     "_id": "27328325fa8bb5081d5251a9",
@@ -239,7 +239,6 @@
     "routeSlug": "vivienda+y+ciudad",
     "bannerUrl": "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Bloques de viviendas en un barrio urbano.",
-    "createdBy": "575e8f13e45c19f089180676",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1435,
     "discussionCount": 26,
@@ -256,7 +255,8 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "575e8f13e45c19f089180676"
   },
   {
     "_id": "4963e4633b2a2c0cf58bde06",
@@ -265,7 +265,6 @@
     "routeSlug": "salud+publica+y+bienestar",
     "bannerUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Profesionales de salud en un pasillo hospitalario.",
-    "createdBy": "c6f85ce142753046b99aecb4",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1750,
     "discussionCount": 33,
@@ -281,7 +280,8 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "c6f85ce142753046b99aecb4"
   },
   {
     "_id": "a2c7986e9783b942fc4bf6ab",
@@ -290,7 +290,6 @@
     "routeSlug": "innovacion+local",
     "bannerUrl": "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Mesa con prototipos tecnológicos y portátiles.",
-    "createdBy": "1b4bac296ff0cde34888e6a6",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 1180,
     "discussionCount": 19,
@@ -307,7 +306,8 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "1b4bac296ff0cde34888e6a6"
   },
   {
     "_id": "7fc7c7b397d1c5bfa964ca3c",
@@ -316,7 +316,6 @@
     "routeSlug": "deportes+de+elite",
     "bannerUrl": "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
     "bannerAlt": "Estadio iluminado durante una competición.",
-    "createdBy": "db411837b64fd1cd36e9623f",
     "createdAt": "2024-01-15T09:00:00.000Z",
     "memberCount": 2380,
     "discussionCount": 47,
@@ -333,6 +332,7 @@
       "No utilices títulos engañosos ni fuera de contexto.",
       "Señala claramente cuando una publicación sea actualización de otra."
     ],
-    "bannedProfiles": []
+    "bannedProfiles": [],
+    "createdByUserId": "db411837b64fd1cd36e9623f"
   }
 ]

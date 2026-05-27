@@ -2,16 +2,43 @@ import { LISTS_FEATURED_SOURCES_DATASET, LISTS_OVERVIEW_DATASET } from "../lists
 import { normalizeListShape, normalizeNewsShape, normalizeProfileShape } from "../../repositories/shared/normalizers";
 import { PROFILE_DATASET } from "../profiles";
 import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../features/feeds/repositories/feedDocumentRepository";
+import commentsCollection from "../../../docs/mongodb-model/collections/comments.json";
+import reactionsCollection from "../../../docs/mongodb-model/collections/reactions.json";
+import reportsCollection from "../../../docs/mongodb-model/collections/reports.json";
+import listItemsCollection from "../../../docs/mongodb-model/collections/listItems.json";
+import notificationsCollection from "../../../docs/mongodb-model/collections/notifications.json";
+import profilesCollection from "../../../docs/mongodb-model/collections/profiles.json";
+import forumsCollection from "../../../docs/mongodb-model/collections/forums.json";
+import listsCollection from "../../../docs/mongodb-model/collections/lists.json";
+import forumMembershipsCollection from "../../../docs/mongodb-model/collections/forumMemberships.json";
+import followsCollection from "../../../docs/mongodb-model/collections/follows.json";
+import userSettingsCollection from "../../../docs/mongodb-model/collections/userSettings.json";
 
 const FORBIDDEN_LEGACY_FIELDS = new Set(["time", "minutesAgo", "postedAt", "newsedAt", "retweets", "replies", "forumOnly", "scope", "author"]);
+const FORBIDDEN_DEPENDENT_COLLECTION_FIELDS = new Set([
+  "targetType",
+  "target",
+  "postId",
+  "contentType",
+  "content",
+  "recipient",
+  "actor",
+  "profile",
+  "forum",
+  "follower",
+  "following",
+  "createdBy",
+  "addedBy",
+  "list",
+]);
 
 function isObject(value) {
   return value && typeof value === "object" && !Array.isArray(value);
 }
 
-function collectForbiddenFieldViolations(value, path = "root") {
+function collectForbiddenFieldViolations(value, path = "root", forbiddenFields = FORBIDDEN_LEGACY_FIELDS) {
   if (Array.isArray(value)) {
-    return value.flatMap((entry, index) => collectForbiddenFieldViolations(entry, `${path}[${index}]`));
+    return value.flatMap((entry, index) => collectForbiddenFieldViolations(entry, `${path}[${index}]`, forbiddenFields));
   }
 
   if (!isObject(value)) {
@@ -19,12 +46,12 @@ function collectForbiddenFieldViolations(value, path = "root") {
   }
 
   const currentViolations = Object.keys(value)
-    .filter((key) => FORBIDDEN_LEGACY_FIELDS.has(key))
+    .filter((key) => forbiddenFields.has(key))
     .filter((key) => !(key === "scope" && path.endsWith(".visibility")))
     .map((key) => `${path}.${key}`);
 
   const nestedViolations = Object.entries(value).flatMap(([key, nestedValue]) =>
-    collectForbiddenFieldViolations(nestedValue, `${path}.${key}`)
+    collectForbiddenFieldViolations(nestedValue, `${path}.${key}`, forbiddenFields)
   );
 
   return [...currentViolations, ...nestedViolations];
@@ -216,6 +243,99 @@ describe("schema governance contract", () => {
           expect(feed.container.type).toBe("forum");
         }
       }
+    });
+  });
+
+  test("valida relaciones de colecciones dependientes contra feeds", () => {
+    const feedIds = new Set(listFeedDocuments().map((feed) => feed._id));
+    const profileIds = new Set(profilesCollection.map((profile) => profile._id));
+    const forumIds = new Set(forumsCollection.map((forum) => forum._id));
+    const listIds = new Set(listsCollection.map((list) => list._id));
+    const commentIds = new Set(commentsCollection.map((comment) => comment._id));
+    const dependentCollections = {
+      comments: commentsCollection,
+      reactions: reactionsCollection,
+      reports: reportsCollection,
+      listItems: listItemsCollection,
+      notifications: notificationsCollection,
+      forums: forumsCollection,
+      lists: listsCollection,
+      forumMemberships: forumMembershipsCollection,
+      follows: followsCollection,
+      userSettings: userSettingsCollection,
+    };
+
+    const legacyViolations = Object.entries(dependentCollections).flatMap(([collectionName, collection]) =>
+      collectForbiddenFieldViolations(collection, collectionName, FORBIDDEN_DEPENDENT_COLLECTION_FIELDS)
+    );
+
+    expect(legacyViolations).toEqual([]);
+
+    commentsCollection.forEach((comment, index) => {
+      expect(feedIds.has(comment.feedId)).toBe(true);
+      expect(profileIds.has(comment.authorId)).toBe(true);
+      if (comment.parentComment !== null) {
+        expect(commentIds.has(comment.parentComment)).toBe(true);
+      }
+      expect(typeof comment.newsedAt).toBe("undefined");
+      expectStringField(comment, "createdAt", `comments[${index}]`);
+      expectStringField(comment, "updatedAt", `comments[${index}]`);
+    });
+
+    reactionsCollection.forEach((reaction) => {
+      expect(feedIds.has(reaction.feedId)).toBe(true);
+      expect(profileIds.has(reaction.userId)).toBe(true);
+    });
+
+    reportsCollection.forEach((report) => {
+      expect(feedIds.has(report.feedId)).toBe(true);
+      expect(profileIds.has(report.userId)).toBe(true);
+    });
+
+    listItemsCollection.forEach((item) => {
+      expect(listIds.has(item.listId)).toBe(true);
+      expect(feedIds.has(item.feedId)).toBe(true);
+      expect(profileIds.has(item.addedByUserId)).toBe(true);
+    });
+
+    notificationsCollection.forEach((notification) => {
+      expect(profileIds.has(notification.recipientId)).toBe(true);
+      if (notification.actorId !== null) {
+        expect(profileIds.has(notification.actorId)).toBe(true);
+      }
+      if (notification.source?.feedId) {
+        expect(notification.source.kind).not.toBe("news");
+        expect(notification.source.kind).not.toBe("opinion");
+        expect(feedIds.has(notification.source.feedId)).toBe(true);
+      }
+      if (notification.source?.commentId) {
+        expect(commentIds.has(notification.source.commentId)).toBe(true);
+      }
+      if (notification.source?.replyId) {
+        expect(commentIds.has(notification.source.replyId)).toBe(true);
+      }
+    });
+
+    forumsCollection.forEach((forum) => {
+      expect(profileIds.has(forum.createdByUserId)).toBe(true);
+    });
+
+    listsCollection.forEach((list) => {
+      expect(profileIds.has(list.createdByUserId)).toBe(true);
+    });
+
+    forumMembershipsCollection.forEach((membership) => {
+      expect(forumIds.has(membership.forumId)).toBe(true);
+      expect(profileIds.has(membership.userId)).toBe(true);
+    });
+
+    followsCollection.forEach((follow) => {
+      expect(profileIds.has(follow.followerId)).toBe(true);
+      expect(profileIds.has(follow.followingId)).toBe(true);
+    });
+
+    userSettingsCollection.forEach((settings) => {
+      expect(profileIds.has(settings.userId)).toBe(true);
     });
   });
 

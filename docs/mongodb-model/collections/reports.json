@@ -1,35 +1,32 @@
 [
   {
     "_id": "8fd4e1c2f3a5b6c7d809a7f0",
-    "targetType": "news",
-    "postId": "45c86fc602c28ccbf04ceda7",
     "userId": "6c5ec078f2ea207272b5eed4",
     "reason": "misinformation",
     "details": "El contenido atribuye datos de trafico a una fuente que no aparece enlazada.",
     "status": "pending",
     "createdAt": "2026-05-22T10:17:35.000Z",
-    "updatedAt": "2026-05-22T10:17:35.000Z"
+    "updatedAt": "2026-05-22T10:17:35.000Z",
+    "feedId": "45c86fc602c28ccbf04ceda7"
   },
   {
     "_id": "8fd4e1c2f3a5b6c7d809a7f1",
-    "targetType": "news",
-    "postId": "45c86fc602c28ccbf04ceda7",
     "userId": "3aa3eeb630a866f644d20075",
     "reason": "spam",
     "details": "Publicacion repetida con enlace promocional no relacionado.",
     "status": "reviewing",
     "createdAt": "2026-05-22T10:19:04.000Z",
-    "updatedAt": "2026-05-22T11:02:22.000Z"
+    "updatedAt": "2026-05-22T11:02:22.000Z",
+    "feedId": "45c86fc602c28ccbf04ceda7"
   },
   {
     "_id": "8fd4e1c2f3a5b6c7d809a7f2",
-    "targetType": "news",
-    "postId": "70befaa8439de53f3e284862",
     "userId": "3aa3eeb630a866f644d20075",
     "reason": "harassment",
     "details": "El texto contiene acusaciones personales sin evidencia verificable.",
     "status": "dismissed",
     "createdAt": "2026-05-22T10:42:30.000Z",
-    "updatedAt": "2026-05-22T12:15:44.000Z"
+    "updatedAt": "2026-05-22T12:15:44.000Z",
+    "feedId": "70befaa8439de53f3e284862"
   }
 ]

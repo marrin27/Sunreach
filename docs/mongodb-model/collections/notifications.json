@@ -1,129 +1,129 @@
 [
   {
     "_id": "a341a29cbbe05c6e157f481b",
-    "recipient": "1b4bac296ff0cde34888e6a6",
-    "actor": null,
     "source": {
-      "kind": "news",
-      "news": "01c78b40fbfeae0893bbc4db"
+      "kind": "feed",
+      "feedId": "01c78b40fbfeae0893bbc4db"
     },
     "type": "subscriptions",
-    "eventText": "Nueva publicación"
+    "eventText": "Nueva publicación",
+    "recipientId": "1b4bac296ff0cde34888e6a6",
+    "actorId": null
   },
   {
     "_id": "6860778efb0c54859b576aaa",
-    "recipient": "1b4bac296ff0cde34888e6a6",
-    "actor": null,
     "source": {
-      "kind": "news",
-      "news": "2defa3de3b85c9cb7cb07284"
+      "kind": "feed",
+      "feedId": "2defa3de3b85c9cb7cb07284"
     },
     "type": "subscriptions",
-    "eventText": "Nueva publicación"
+    "eventText": "Nueva publicación",
+    "recipientId": "1b4bac296ff0cde34888e6a6",
+    "actorId": null
   },
   {
     "_id": "8be7e54cf8c6ba4e50735608",
-    "recipient": "1b4bac296ff0cde34888e6a6",
-    "actor": null,
     "source": {
-      "kind": "news",
-      "news": "4250ba085ad5fb8fe6167e7f"
+      "kind": "feed",
+      "feedId": "4250ba085ad5fb8fe6167e7f"
     },
     "type": "subscriptions",
-    "eventText": "Nueva publicación"
+    "eventText": "Nueva publicación",
+    "recipientId": "1b4bac296ff0cde34888e6a6",
+    "actorId": null
   },
   {
     "_id": "371c0e8189428b3be62815d7",
-    "recipient": "1b4bac296ff0cde34888e6a6",
-    "actor": null,
     "source": {
       "kind": "reply",
-      "news": "01c78b40fbfeae0893bbc4db",
-      "comment": "7460e4c2af1b61cd49fa90e3",
-      "reply": "b38f932ace4be9e6880176f0"
+      "feedId": "01c78b40fbfeae0893bbc4db",
+      "commentId": "7460e4c2af1b61cd49fa90e3",
+      "replyId": "b38f932ace4be9e6880176f0"
     },
     "type": "replies",
-    "eventText": "Respondió a tu comentario"
+    "eventText": "Respondió a tu comentario",
+    "recipientId": "1b4bac296ff0cde34888e6a6",
+    "actorId": null
   },
   {
     "_id": "000d3d6dcf38ad539df61fc9",
-    "recipient": "1b4bac296ff0cde34888e6a6",
-    "actor": null,
     "source": {
       "kind": "reply",
-      "news": "4250ba085ad5fb8fe6167e7f",
-      "comment": "5a66ed0dfffd064aeaeee70f",
-      "reply": "00804645e84114bfff817abd"
+      "feedId": "4250ba085ad5fb8fe6167e7f",
+      "commentId": "5a66ed0dfffd064aeaeee70f",
+      "replyId": "00804645e84114bfff817abd"
     },
     "type": "replies",
-    "eventText": "Respondió a tu comentario"
+    "eventText": "Respondió a tu comentario",
+    "recipientId": "1b4bac296ff0cde34888e6a6",
+    "actorId": null
   },
   {
     "_id": "b88d98e8fed87b6e2150de2f",
-    "recipient": "1b4bac296ff0cde34888e6a6",
-    "actor": null,
     "source": {
       "kind": "reply",
-      "news": "8e66f0257c0a12d4d672043c",
-      "comment": "96cf3318595ba47e2f54f57b",
-      "reply": "0a89c00d37078920aa0c15b0"
+      "feedId": "8e66f0257c0a12d4d672043c",
+      "commentId": "96cf3318595ba47e2f54f57b",
+      "replyId": "0a89c00d37078920aa0c15b0"
     },
     "type": "replies",
-    "eventText": "Respondió a tu comentario"
+    "eventText": "Respondió a tu comentario",
+    "recipientId": "1b4bac296ff0cde34888e6a6",
+    "actorId": null
   },
   {
     "_id": "442215e8e2cf4862b20d4b2d",
-    "recipient": "1b4bac296ff0cde34888e6a6",
-    "actor": null,
     "source": {
-      "kind": "news",
-      "news": "45c86fc602c28ccbf04ceda7"
+      "kind": "feed",
+      "feedId": "45c86fc602c28ccbf04ceda7"
     },
     "type": "mentions",
-    "eventText": "Te mencionó en una publicación"
+    "eventText": "Te mencionó en una publicación",
+    "recipientId": "1b4bac296ff0cde34888e6a6",
+    "actorId": null
   },
   {
     "_id": "22fe76ce31be36466d79a70b",
-    "recipient": "1b4bac296ff0cde34888e6a6",
-    "actor": null,
     "source": {
-      "kind": "news",
-      "news": "59e4c518ce4ebbc39864c89d"
+      "kind": "feed",
+      "feedId": "59e4c518ce4ebbc39864c89d"
     },
     "type": "mentions",
-    "eventText": "Te mencionó en una publicación"
+    "eventText": "Te mencionó en una publicación",
+    "recipientId": "1b4bac296ff0cde34888e6a6",
+    "actorId": null
   },
   {
     "_id": "ef094aaa878d985de9504cc7",
-    "recipient": "1b4bac296ff0cde34888e6a6",
-    "actor": null,
     "source": {
-      "kind": "news",
-      "news": "8e66f0257c0a12d4d672043c"
+      "kind": "feed",
+      "feedId": "8e66f0257c0a12d4d672043c"
     },
     "type": "subscriptions",
-    "eventText": "Nueva publicación"
+    "eventText": "Nueva publicación",
+    "recipientId": "1b4bac296ff0cde34888e6a6",
+    "actorId": null
   },
   {
     "_id": "b7aa4b539240590dd27ce615",
-    "recipient": "1b4bac296ff0cde34888e6a6",
-    "actor": "6c1120f6cadf3d1887ecf0cd",
     "source": {
-      "kind": "news",
-      "news": "2defa3de3b85c9cb7cb07284"
+      "kind": "feed",
+      "feedId": "2defa3de3b85c9cb7cb07284"
     },
     "type": "forums",
-    "eventText": "Nueva actualización en tu foro"
+    "eventText": "Nueva actualización en tu foro",
+    "recipientId": "1b4bac296ff0cde34888e6a6",
+    "actorId": "6c1120f6cadf3d1887ecf0cd"
   },
   {
     "_id": "867bdba81a178538fc2961d5",
-    "recipient": "1b4bac296ff0cde34888e6a6",
-    "actor": "9b32b29b7a66d47215f9cc08",
     "source": {
-      "kind": "news",
-      "news": "45c86fc602c28ccbf04ceda7"
+      "kind": "feed",
+      "feedId": "45c86fc602c28ccbf04ceda7"
     },
     "type": "forums",
-    "eventText": "Nuevo aviso en tu foro"
+    "eventText": "Nuevo aviso en tu foro",
+    "recipientId": "1b4bac296ff0cde34888e6a6",
+    "actorId": "9b32b29b7a66d47215f9cc08"
   }
 ]

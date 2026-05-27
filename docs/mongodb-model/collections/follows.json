@@ -1,26 +1,26 @@
 [
   {
     "_id": "4ca6a3685ad8d9047916e354",
-    "follower": "1b4bac296ff0cde34888e6a6",
-    "following": "db411837b64fd1cd36e9623f",
-    "status": "active"
+    "status": "active",
+    "followerId": "1b4bac296ff0cde34888e6a6",
+    "followingId": "db411837b64fd1cd36e9623f"
   },
   {
     "_id": "dc55a631c0ca1248249f4591",
-    "follower": "1b4bac296ff0cde34888e6a6",
-    "following": "575e8f13e45c19f089180676",
-    "status": "active"
+    "status": "active",
+    "followerId": "1b4bac296ff0cde34888e6a6",
+    "followingId": "575e8f13e45c19f089180676"
   },
   {
     "_id": "4832add987016a274d276cfc",
-    "follower": "1b4bac296ff0cde34888e6a6",
-    "following": "c6f85ce142753046b99aecb4",
-    "status": "active"
+    "status": "active",
+    "followerId": "1b4bac296ff0cde34888e6a6",
+    "followingId": "c6f85ce142753046b99aecb4"
   },
   {
     "_id": "a6d44889e42697c838853d7a",
-    "follower": "1b4bac296ff0cde34888e6a6",
-    "following": "dbb205ccc55c13d239155ab4",
-    "status": "active"
+    "status": "active",
+    "followerId": "1b4bac296ff0cde34888e6a6",
+    "followingId": "dbb205ccc55c13d239155ab4"
   }
 ]

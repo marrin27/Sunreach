@@ -12,17 +12,23 @@ Relaciones principales:
 - `feeds.container.id` -> `profiles._id` cuando `container.type` es `user`
 - `feeds.container.id` -> `forums._id` cuando `container.type` es `forum`
 - `feeds.publicId` es el identificador corto estable usado en URL.
-- `comments.target` -> `feeds._id` segun `targetType`
+- `comments.feedId` -> `feeds._id`
+- `comments.authorId` -> `profiles._id`
 - `comments.parentComment` -> `comments._id` para respuestas
-- `forumMemberships.profile` -> `profiles._id`
-- `forumMemberships.forum` -> `forums._id`
-- `listItems.list` -> `lists._id`
-- `listItems.content` -> `feeds._id`
-- `follows.follower` / `follows.following` -> `profiles._id`
-- `notifications.recipient` / `notifications.actor` -> `profiles._id`
-- `reactions.postId` -> `feeds._id` segun `targetType`
+- `forums.createdByUserId` -> `profiles._id`
+- `lists.createdByUserId` -> `profiles._id`
+- `forumMemberships.userId` -> `profiles._id`
+- `forumMemberships.forumId` -> `forums._id`
+- `listItems.listId` -> `lists._id`
+- `listItems.feedId` -> `feeds._id`
+- `listItems.addedByUserId` -> `profiles._id`
+- `follows.followerId` / `follows.followingId` -> `profiles._id`
+- `notifications.recipientId` / `notifications.actorId` -> `profiles._id`
+- `notifications.source.feedId` -> `feeds._id`
+- `notifications.source.commentId` / `notifications.source.replyId` -> `comments._id`
+- `reactions.feedId` -> `feeds._id`
 - `reactions.userId` -> `profiles._id`
-- `reports.postId` -> `feeds._id` segun `targetType`
+- `reports.feedId` -> `feeds._id`
 - `reports.userId` -> `profiles._id`
 
 ## Reacciones de feed
@@ -35,21 +41,21 @@ un feed:
 - `kind: "repost"` con `value: 1` representa repost.
 
 Likes y dislikes son excluyentes porque comparten el mismo documento logico
-`(targetType, postId, userId, kind: "vote")`; cambiar de like a dislike debe
-actualizar `value`, no crear otro documento.
+`(feedId, userId, kind: "vote")`; cambiar de like a dislike debe actualizar
+`value`, no crear otro documento.
 
 Reposts son independientes del voto y tambien unicos por usuario/feed:
-`(targetType, postId, userId, kind: "repost")`.
+`(feedId, userId, kind: "repost")`.
 
 Indices recomendados:
 
 ```js
 db.reactions.createIndex(
-  { targetType: 1, postId: 1, userId: 1, kind: 1 },
+  { feedId: 1, userId: 1, kind: 1 },
   { unique: true }
 );
 
-db.reactions.createIndex({ targetType: 1, postId: 1, kind: 1 });
+db.reactions.createIndex({ feedId: 1, kind: 1 });
 db.reactions.createIndex({ userId: 1, kind: 1, createdAt: -1 });
 ```
 
