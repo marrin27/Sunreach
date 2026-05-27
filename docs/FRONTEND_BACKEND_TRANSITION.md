@@ -119,6 +119,68 @@ Por eso:
 http.post("/auth/login", payload);
 ```
 
+## Ejemplo: migrar una entidad mock a un modelo backend
+
+Cuando el backend cambia el modelo de datos, no basta con cambiar una card. Hay
+que separar fuente canonica, adaptador temporal y ruta publica.
+
+Ejemplo aplicado a feeds:
+
+```text
+Antes:
+src/mockData/feed/news/*
+src/mockData/feed/opinions/*
+app/news/[newsId]/page.jsx
+app/opinion/[opinionId]/page.jsx
+app/[scope]/news/[newsId]/page.jsx
+
+Ahora:
+docs/mongodb-model/collections/feeds.json
+src/features/feeds/repositories/feedDocumentRepository.js
+app/u/[ownerSlug]/[feedType]/[publicId]/page.jsx
+app/f/[ownerSlug]/[feedType]/[publicId]/page.jsx
+```
+
+La regla practica es:
+
+1. Crear o elegir la coleccion canonica que replica backend.
+2. Crear un repositorio de dominio que lea esa coleccion.
+3. Crear adaptadores DTO -> UI solo para mantener la UI actual mientras se
+   migra.
+4. Cambiar los selectors antiguos para que consuman el repositorio nuevo.
+5. Cambiar el servicio central de rutas para que genere el contrato backend.
+6. Eliminar las pages antiguas cuando ya no deban ser rutas principales.
+
+Fragmento clave:
+
+```js
+// src/features/feeds/repositories/feedDocumentRepository.js
+export function getFeedRouteParts(feed = {}) {
+  const scope = getFeedRouteScope(feed);
+  const ownerSlug = getFeedOwnerSlug(feed);
+  const feedType = normalizeFeedType(feed.type);
+  const publicId = String(feed.publicId ?? "").trim();
+
+  if (!scope || !ownerSlug || !feedType || !publicId) {
+    return null;
+  }
+
+  return { scope, ownerSlug, feedType, publicId };
+}
+```
+
+Y el selector antiguo no debe seguir importando la coleccion vieja:
+
+```js
+// src/repositories/news/selectors.js
+const newsFeeds = listFeedDocuments().filter((feed) => feed.type === "news");
+return newsFeeds.map((feed) => adaptFeedDocumentToUiEntity(feed));
+```
+
+Eso permite que una UI vieja siga leyendo `newsedAt`, `replies` o `retweets`
+por compatibilidad, pero esos campos ya salen de un adaptador. La fuente real es
+`publishedAt`, `comments` y `reposts` dentro de `feeds`.
+
 con:
 
 ```env

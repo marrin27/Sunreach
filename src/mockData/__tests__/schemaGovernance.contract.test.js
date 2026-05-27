@@ -1,9 +1,9 @@
 import { LISTS_FEATURED_SOURCES_DATASET, LISTS_OVERVIEW_DATASET } from "../lists";
 import { normalizeListShape, normalizeNewsShape, normalizeProfileShape } from "../../repositories/shared/normalizers";
 import { PROFILE_DATASET } from "../profiles";
-import { NEWS_DATASET } from "../feed/news";
+import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../features/feeds/repositories/feedDocumentRepository";
 
-const FORBIDDEN_NEWS_FIELDS = new Set(["time", "createdAt", "minutesAgo", "postedAt"]);
+const FORBIDDEN_LEGACY_FIELDS = new Set(["time", "minutesAgo", "postedAt", "newsedAt", "retweets", "replies", "forumOnly", "scope", "author"]);
 
 function isObject(value) {
   return value && typeof value === "object" && !Array.isArray(value);
@@ -19,7 +19,8 @@ function collectForbiddenFieldViolations(value, path = "root") {
   }
 
   const currentViolations = Object.keys(value)
-    .filter((key) => FORBIDDEN_NEWS_FIELDS.has(key))
+    .filter((key) => FORBIDDEN_LEGACY_FIELDS.has(key))
+    .filter((key) => !(key === "scope" && path.endsWith(".visibility")))
     .map((key) => `${path}.${key}`);
 
   const nestedViolations = Object.entries(value).flatMap(([key, nestedValue]) =>
@@ -140,13 +141,24 @@ function expectListContract(list, path) {
   });
 }
 
+function expectFeedPageContract(page, path) {
+  expectStringField(page, "_id", path);
+  expect(typeof page.publicId).toBe("undefined");
+  expect(typeof page.authorId).toBe("undefined");
+  expect(typeof page.stats).toBe("undefined");
+  expectStringField(page, "text", path);
+  expect(isObject(page.attachments)).toBe(true);
+  expect(Array.isArray(page.attachments.links)).toBe(true);
+  expect(Array.isArray(page.attachments.media)).toBe(true);
+  expectStringField(page, "createdAt", path);
+  expectStringField(page, "updatedAt", path);
+  expectStringField(page, "publishedAt", path);
+}
+
 describe("schema governance contract", () => {
-  test("rechaza campos fuera del contrato de news en datasets canonicos", () => {
+  test("rechaza campos legacy de news/opinions en la coleccion canonica feeds", () => {
     const canonicalSources = {
-      profiles: PROFILE_DATASET,
-      news: NEWS_DATASET,
-      listsOverview: LISTS_OVERVIEW_DATASET,
-      listsFeaturedSources: LISTS_FEATURED_SOURCES_DATASET,
+      feeds: listFeedDocuments(),
     };
 
     const violations = Object.entries(canonicalSources).flatMap(([sourceName, sourceValue]) =>
@@ -154,6 +166,57 @@ describe("schema governance contract", () => {
     );
 
     expect(violations).toEqual([]);
+  });
+
+  test("valida contrato canonico de feeds", () => {
+    listFeedDocuments().forEach((feed, feedIndex) => {
+      const path = `feeds[${feedIndex}]`;
+      expectStringField(feed, "_id", path);
+      expectStringField(feed, "publicId", path);
+      expect(["news", "opinion"]).toContain(feed.type);
+      expectStringField(feed, "authorId", path);
+      expect(isObject(feed.container)).toBe(true);
+      expect(["user", "forum"]).toContain(feed.container.type);
+      expectStringField(feed.container, "id", `${path}.container`);
+      expectStringField(feed, "text", path);
+      expect(isObject(feed.attachments)).toBe(true);
+      expect(Array.isArray(feed.attachments.links)).toBe(true);
+      expect(Array.isArray(feed.attachments.media)).toBe(true);
+      expect(isObject(feed.stats)).toBe(true);
+      ["likes", "dislikes", "comments", "reposts", "views"].forEach((statKey) => {
+        expectNumberField(feed.stats, statKey, `${path}.stats`);
+      });
+      expect(isObject(feed.visibility)).toBe(true);
+      expect(["published", "draft", "archived", "deleted"]).toContain(feed.status);
+      expectStringField(feed, "createdAt", path);
+      expectStringField(feed, "updatedAt", path);
+      expectStringField(feed, "publishedAt", path);
+
+      if (feed.type === "news") {
+        expect(feed.visibility.scope).toBe("global");
+        expect(isObject(feed.newsData)).toBe(true);
+        expect(Array.isArray(feed.newsData.pages)).toBe(true);
+        feed.newsData.pages.forEach((page, pageIndex) => {
+          expectFeedPageContract(page, `${path}.newsData.pages[${pageIndex}]`);
+        });
+        expect(feed.opinionData).toBeNull();
+      } else {
+        expect(["followers", "forum"]).toContain(feed.visibility.scope);
+        expect(feed.newsData).toBeNull();
+        expect(isObject(feed.opinionData)).toBe(true);
+        if (Array.isArray(feed.opinionData.pages)) {
+          feed.opinionData.pages.forEach((page, pageIndex) => {
+            expectFeedPageContract(page, `${path}.opinionData.pages[${pageIndex}]`);
+          });
+        }
+        if (feed.visibility.scope === "followers") {
+          expect(feed.container.type).toBe("user");
+        }
+        if (feed.visibility.scope === "forum") {
+          expect(feed.container.type).toBe("forum");
+        }
+      }
+    });
   });
 
   test("valida contrato normalizado de perfiles", () => {
@@ -164,8 +227,8 @@ describe("schema governance contract", () => {
   });
 
   test("valida contrato normalizado de news y comentarios", () => {
-    NEWS_DATASET.forEach((news, newsIndex) => {
-      const normalized = normalizeNewsShape(news);
+    listFeedDocuments().filter((feed) => feed.type === "news").forEach((feed, newsIndex) => {
+      const normalized = normalizeNewsShape(adaptFeedDocumentToUiEntity(feed));
       expectNewsContract(normalized, `news[${newsIndex}]`);
     });
   });

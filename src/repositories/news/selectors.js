@@ -1,7 +1,7 @@
-import { NEWS_DATASET, NEWS_REFERENCE_DATE } from "../../mockData/feed/news";
 import { hydrateNews } from "./hydration";
-import { resolveNewsDateOffset, shiftNewsDates } from "./normalizers";
+import { NEWS_REFERENCE_DATE, resolveNewsDateOffset, shiftNewsDates } from "./normalizers";
 import { isArrayPayload, resolveApiOrMock } from "../shared/apiRepository";
+import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../features/feeds/repositories/feedDocumentRepository";
 
 /**
  * Builds hydrated mock news relative to a reference date.
@@ -15,13 +15,15 @@ import { isArrayPayload, resolveApiOrMock } from "../shared/apiRepository";
  */
 export function buildMockNews(referenceDate = NEWS_REFERENCE_DATE) {
   const offsetMs = resolveNewsDateOffset(referenceDate);
+  const newsFeeds = listFeedDocuments().filter((feed) => feed.type === "news");
 
-  return NEWS_DATASET.map((news, index) =>
-    hydrateNews(shiftNewsDates(news, offsetMs), {
+  return newsFeeds.map((feed, index) => {
+    const news = adaptFeedDocumentToUiEntity(feed);
+    return hydrateNews(shiftNewsDates(news, offsetMs), {
       index,
       referenceTime: referenceDate,
-    })
-  );
+    });
+  });
 }
 
 /**

@@ -10,6 +10,7 @@ import { buildRouteTextToken } from "@/application/navigation/textTokens";
 import { ROUTE_PATHS } from "@/application/navigation/paths";
 import { normalizeForumScope, parseScopeSegment } from "@/application/navigation/scopes";
 import { hasProfileHandle } from "@/repositories/profile/selectors";
+import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "@/features/feeds/repositories/feedDocumentRepository";
 
 /**
  * Normalizes media route type values to the supported route tokens.
@@ -19,6 +20,32 @@ import { hasProfileHandle } from "@/repositories/profile/selectors";
  */
 function normalizeMediaType(value) {
   return String(value).toLowerCase() === "video" ? "video" : "photo";
+}
+
+function buildUnifiedEntityPath(entity = null) {
+  const routeParts = getFeedRouteParts(entity ?? {});
+  if (!routeParts) return null;
+
+  return ROUTE_PATHS.feedDetail(
+    routeParts.scope,
+    routeParts.ownerSlug,
+    routeParts.feedType,
+    normalizeScopedSegment(routeParts.publicId)
+  );
+}
+
+function buildUnifiedMediaPath(entity = null, mediaId, mediaType = "photo") {
+  const routeParts = getFeedRouteParts(entity ?? {});
+  if (!routeParts || !mediaId) return null;
+
+  return ROUTE_PATHS.feedMedia(
+    routeParts.scope,
+    routeParts.ownerSlug,
+    routeParts.feedType,
+    normalizeScopedSegment(routeParts.publicId),
+    normalizeMediaType(mediaType),
+    normalizeScopedSegment(mediaId)
+  );
 }
 
 /**
@@ -248,6 +275,9 @@ function buildScopedEntityPath(base = {}, entityType, entityId) {
 export function buildDetailPath({ entityType, entityId, routeContext = null, entity = null } = {}) {
   if (!entityType || !entityId) return null;
 
+  const unified = buildUnifiedEntityPath(entity);
+  if (unified) return unified;
+
   const scope = deriveScope({ entityType, entity, routeContext });
   const scoped = buildScopedEntityPath(scope, entityType, entityId);
   if (scoped) return scoped;
@@ -333,6 +363,9 @@ export function buildMediaPath({
 
   if (!entityType || !entityId || !mediaId) return null;
 
+  const unified = buildUnifiedMediaPath(entity, mediaId, mediaType);
+  if (unified) return unified;
+
   const scope = deriveScope({ entityType, entity, routeContext });
   const scoped = buildScopedMediaPath(scope, entityType, entityId, mediaId, mediaType);
   if (scoped) return scoped;
@@ -370,6 +403,19 @@ export function buildMediaPathFromDetailPath(basePath, mediaId, mediaType = "pho
   if (!mediaId) return path;
 
   const normalizedMediaType = normalizeMediaType(mediaType);
+
+  const unifiedMatch = String(path).match(/^\/(u|f)\/([^/]+)\/(news|opinion)\/([^/?#]+)/);
+  if (unifiedMatch) {
+    const [, scope, ownerSlug, feedType, publicId] = unifiedMatch;
+    return ROUTE_PATHS.feedMedia(
+      scope,
+      ownerSlug,
+      feedType,
+      publicId,
+      normalizedMediaType,
+      normalizeScopedSegment(mediaId)
+    );
+  }
 
   // Re-parse existing detail paths instead of appending blindly so scoped URLs
   // keep their canonical forum/profile normalization.
@@ -413,6 +459,28 @@ export function buildMediaPathFromDetailPath(basePath, mediaId, mediaType = "pho
 export function parseDetailPath(pathname = "") {
   const [path, query = ""] = String(pathname).split("?");
   const mediaId = new URLSearchParams(query).get("media");
+
+  const unifiedMediaMatch = path.match(/^\/(u|f)\/([^/]+)\/(news|opinion)\/([^/?#]+)\/(video|photo)\/([^/?#]+)$/);
+  if (unifiedMediaMatch) {
+    const [, scope, ownerSlug, type, publicId, mediaType, scopedMediaId] = unifiedMediaMatch;
+    if (!normalizeRouteScope(scope) || !normalizeFeedType(type)) return null;
+    const params =
+      type === "opinion"
+        ? { opinionId: publicId, publicId, ownerSlug, mediaId: scopedMediaId, mediaType, scope }
+        : { newsId: publicId, publicId, ownerSlug, mediaId: scopedMediaId, mediaType, scope };
+    return { type, params };
+  }
+
+  const unifiedDetailMatch = path.match(/^\/(u|f)\/([^/]+)\/(news|opinion)\/([^/?#]+)$/);
+  if (unifiedDetailMatch) {
+    const [, scope, ownerSlug, type, publicId] = unifiedDetailMatch;
+    if (!normalizeRouteScope(scope) || !normalizeFeedType(type)) return null;
+    const params =
+      type === "opinion"
+        ? { opinionId: publicId, publicId, ownerSlug, mediaId, scope }
+        : { newsId: publicId, publicId, ownerSlug, mediaId, scope };
+    return { type, params };
+  }
 
   // Match media routes before detail routes; the detail pattern is a prefix of
   // media paths and would otherwise hide path-based photo/video ids.

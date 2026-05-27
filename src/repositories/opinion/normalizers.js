@@ -1,7 +1,13 @@
-import {
-  DEFAULT_OPINION_CONCLUSIONS,
-  DEFAULT_OPINION_POSITIONS,
-} from "../../mockData/feed/opinions";
+const DEFAULT_OPINION_POSITIONS = [
+  { id: "a-favor", label: "A favor" },
+  { id: "en-contra", label: "En contra" },
+  { id: "neutral", label: "Neutral" },
+];
+
+const DEFAULT_OPINION_CONCLUSIONS = [
+  { id: "align-sources", label: "Alinear las fuentes antes de publicar." },
+  { id: "define-responsibles", label: "Definir responsables por turno para validar incidencias." },
+];
 
 /**
  * Resolves opinion position rows for non-poll, non-AMA opinion formats.

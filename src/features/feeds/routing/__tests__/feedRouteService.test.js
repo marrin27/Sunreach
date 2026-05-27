@@ -1,4 +1,5 @@
 import FeedRouteService from "../feedRouteService";
+import { listFeedDocuments, getFeedRouteParts } from "../../repositories/feedDocumentRepository";
 
 const entity = {
   id: "news-1",
@@ -7,6 +8,45 @@ const entity = {
 };
 
 describe("FeedRouteService", () => {
+  it("builds canonical feed routes from container and publicId", () => {
+    const feed = listFeedDocuments().find((item) => item.type === "news" && item.container?.type === "user");
+    const routeParts = getFeedRouteParts(feed);
+
+    expect(routeParts).toBeTruthy();
+    expect(
+      FeedRouteService.buildDetailPath({
+        entityType: feed.type,
+        entityId: feed.publicId,
+        entity: feed,
+      })
+    ).toBe(`/${routeParts.scope}/${routeParts.ownerSlug}/${routeParts.feedType}/${routeParts.publicId}`);
+  });
+
+  it("parses canonical feed detail and media routes", () => {
+    expect(FeedRouteService.parseDetailPath("/u/mario/news/A7x92LpQ")).toEqual({
+      type: "news",
+      params: {
+        newsId: "A7x92LpQ",
+        publicId: "A7x92LpQ",
+        ownerSlug: "mario",
+        mediaId: null,
+        scope: "u",
+      },
+    });
+
+    expect(FeedRouteService.parseMediaPath("/f/ciberseguridad/opinion/P91xQa2/photo/m1")).toEqual({
+      type: "opinion",
+      params: {
+        opinionId: "P91xQa2",
+        publicId: "P91xQa2",
+        ownerSlug: "ciberseguridad",
+        mediaId: "m1",
+        mediaType: "photo",
+        scope: "f",
+      },
+    });
+  });
+
   it("misma entidad + mismo scope produce la misma URL desde cualquier origen", () => {
     const scope = { handle: "@tu_redaccion", forum: "foro-tech", scopeType: "handle" };
     const origins = ["home", "profile", "forum", "history", "explore"];

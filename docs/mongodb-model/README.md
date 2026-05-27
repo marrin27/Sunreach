@@ -8,21 +8,21 @@ Todos los documentos principales incluyen `_id` MongoDB-compatible de 24 caracte
 
 Relaciones principales:
 
-- `news.author` -> `profiles._id`
-- `news.scope.forum` -> `forums._id` cuando aplica
-- `opinions.author` -> `profiles._id`
-- `opinions.scope.forum` -> `forums._id` cuando aplica
-- `comments.target` -> `news._id` u `opinions._id` segun `targetType`
+- `feeds.authorId` -> `profiles._id`
+- `feeds.container.id` -> `profiles._id` cuando `container.type` es `user`
+- `feeds.container.id` -> `forums._id` cuando `container.type` es `forum`
+- `feeds.publicId` es el identificador corto estable usado en URL.
+- `comments.target` -> `feeds._id` segun `targetType`
 - `comments.parentComment` -> `comments._id` para respuestas
 - `forumMemberships.profile` -> `profiles._id`
 - `forumMemberships.forum` -> `forums._id`
 - `listItems.list` -> `lists._id`
-- `listItems.content` -> `news._id` u `opinions._id`
+- `listItems.content` -> `feeds._id`
 - `follows.follower` / `follows.following` -> `profiles._id`
 - `notifications.recipient` / `notifications.actor` -> `profiles._id`
-- `reactions.postId` -> `news._id` u `opinions._id` segun `targetType`
+- `reactions.postId` -> `feeds._id` segun `targetType`
 - `reactions.userId` -> `profiles._id`
-- `reports.postId` -> `news._id` u `opinions._id` segun `targetType`
+- `reports.postId` -> `feeds._id` segun `targetType`
 - `reports.userId` -> `profiles._id`
 
 ## Reacciones de feed
@@ -55,6 +55,35 @@ db.reactions.createIndex({ userId: 1, kind: 1, createdAt: -1 });
 
 Los reportes viven separados en `collections/reports.json` porque pertenecen a
 moderacion, no a contadores publicos de engagement.
+
+## Coleccion `feeds`
+
+`collections/feeds.json` sustituye a las colecciones separadas de `news` y
+`opinions` para los mocks que simulan MongoDB. Cada documento distingue el tipo
+con `type: "news" | "opinion"`.
+
+Reglas del modelo:
+
+- Si `type` es `news`, `visibility.scope` es siempre `global`, `newsData`
+  existe y `opinionData` es `null`.
+- Si `type` es `opinion`, `visibility.scope` solo puede ser `followers` o
+  `forum`, `opinionData` existe y `newsData` es `null`.
+- Las opiniones `followers` pertenecen normalmente a `container.type: "user"`.
+- Las opiniones `forum` pertenecen a `container.type: "forum"`.
+- Las noticias pueden vivir en usuario o foro, pero siguen siendo globales.
+- Las `pages` dentro de `newsData` u `opinionData` no son feeds
+  independientes: no tienen `publicId`, `authorId` ni `stats` propios. Heredan
+  autor, ruta publica y engagement del feed principal.
+
+Contrato de URL:
+
+```text
+/u/{profile.handleNormalized}/{news|opinion}/{feed.publicId}
+/f/{forum.routeSlug}/{news|opinion}/{feed.publicId}
+```
+
+El frontend debe construir estas rutas desde `container`, no desde campos
+legacy como `scope` o `forumOnly`.
 
 ## Nota de consistencia
 

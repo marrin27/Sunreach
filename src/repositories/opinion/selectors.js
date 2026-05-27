@@ -1,16 +1,22 @@
-import { OPINIONS_DATASET } from "../../mockData/feed/opinions";
 import { normalizeProfileHandle } from "../profile/normalizers";
-import { hydrateOpinion } from "./hydration";
 import { toNewsTimestamp } from "../shared/dateContract";
 import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "../shared/apiRepository";
+import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../features/feeds/repositories/feedDocumentRepository";
+
+function normalizeForumToken(value) {
+  return decodeURIComponent(String(value ?? "").trim().toLowerCase()).replace(/\+/g, "-");
+}
 
 /**
- * Hydrated opinion index keyed by opinion id.
- * @type {Map<string, Object>}
+ * Retrieves every opinion from the unified feed mock collection.
+ *
+ * @returns {Array<Object>} Opinion UI entities adapted from feed documents.
  */
-const OPINIONS_INDEX = new Map(
-  OPINIONS_DATASET.map((opinion) => [opinion.id, hydrateOpinion(opinion)])
-);
+function buildMockOpinions() {
+  return listFeedDocuments()
+    .filter((feed) => feed.type === "opinion")
+    .map(adaptFeedDocumentToUiEntity);
+}
 
 /**
  * Retrieves every canonical opinion in hydrated shape.
@@ -18,7 +24,7 @@ const OPINIONS_INDEX = new Map(
  * @returns {Array<Object>} Hydrated opinions.
  */
 export function getAllOpinions() {
-  return Array.from(OPINIONS_INDEX.values());
+  return buildMockOpinions();
 }
 
 /**
@@ -46,8 +52,11 @@ export function getOpinionsByForumId(forumId) {
     return [];
   }
 
-  return Array.from(OPINIONS_INDEX.values())
-    .filter((opinion) => opinion.forumId === forumId)
+  return buildMockOpinions()
+    .filter((opinion) => {
+      if (opinion.forumId === forumId) return true;
+      return normalizeForumToken(opinion.forum?.routeSlug ?? opinion.forum?.routeId) === normalizeForumToken(forumId);
+    })
     .sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
 }
 
@@ -64,7 +73,7 @@ export function getOpinionsByProfileHandle(profileHandle) {
 
   const normalizedHandle = normalizeProfileHandle(profileHandle);
 
-  return Array.from(OPINIONS_INDEX.values())
+  return buildMockOpinions()
     .filter((opinion) => {
       const opinionHandle = normalizeProfileHandle(
         opinion.createdBy?.handle,
@@ -86,7 +95,14 @@ export function getOpinionById(opinionId) {
     return null;
   }
 
-  return OPINIONS_INDEX.get(opinionId) ?? null;
+  return (
+    buildMockOpinions().find(
+      (opinion) =>
+        String(opinion.id) === String(opinionId) ||
+        String(opinion._id) === String(opinionId) ||
+        String(opinion.publicId) === String(opinionId)
+    ) ?? null
+  );
 }
 
 /**

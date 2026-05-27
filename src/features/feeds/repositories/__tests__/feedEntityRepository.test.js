@@ -1,8 +1,9 @@
 import { resolveFeedEntity } from "../feedEntityRepository";
 import { getOpinionById } from "../../../../repositories/opinion/selectors";
 import { buildMockNews } from "../../../../repositories/news/selectors";
-import { getForosForTab, getForoById, getForoNewsItems, getForoOpinionItems, getForoPublications } from "../../../../features/forums/repositories";
+import { getForosForTab, getForoById, getForoNewsItems, getForoPublications } from "../../../../features/forums/repositories";
 import { getHistoryNews } from "../../../../features/history/repositories/historyRepository";
+import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../feedDocumentRepository";
 
 describe("feedEntityRepository", () => {
   it("resolves a news by id", () => {
@@ -14,22 +15,22 @@ describe("feedEntityRepository", () => {
   });
 
   it("resolves an opinion by id from global opinions", () => {
-    const existingOpinion = getOpinionById("opinion-alertas-001");
+    const opinionFeed = listFeedDocuments().find((feed) => feed.type === "opinion");
+    const existingOpinion = getOpinionById(opinionFeed.publicId);
     expect(existingOpinion).not.toBeNull();
 
     const result = resolveFeedEntity("opinion", existingOpinion.id);
     expect(result).toEqual(existingOpinion);
   });
 
-  it("resolves an opinion from foro opinion groups when not global", () => {
-    const foroId = getForosForTab("inicio")[0]?.id;
-    expect(foroId).toBeTruthy();
+  it("resolves a unified forum opinion by public id", () => {
+    const opinionFeed = listFeedDocuments().find(
+      (feed) => feed.type === "opinion" && feed.container?.type === "forum"
+    );
+    expect(opinionFeed).toBeTruthy();
 
-    const opinionGroup = getForoOpinionItems(foroId)[0];
-    expect(opinionGroup).toBeTruthy();
-
-    const result = resolveFeedEntity("opinion", opinionGroup.id);
-    expect(result).toEqual(opinionGroup);
+    const result = resolveFeedEntity("opinion", opinionFeed.publicId);
+    expect(result).toEqual(adaptFeedDocumentToUiEntity(opinionFeed));
   });
 
   it("resolves news by id from foro news groups when not news-level", () => {

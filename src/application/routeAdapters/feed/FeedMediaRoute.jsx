@@ -1,53 +1,51 @@
 import { notFound } from "next/navigation";
 import FeedMediaNextPage from "@/application/routeAdapters/feed/FeedMediaNextPage";
-import {
-  resolveMediaSelection,
-  resolveMediaReturnPath,
-} from "@/application/routeAdapters/feed/feedMediaRouteUtils";
 import { resolveServerRouteProps } from "@/application/routeShell/resolveServerRouteProps";
+import { resolveFeedRouteEntity } from "@/features/feeds/repositories/feedDocumentRepository";
+import { resolveMediaSelection, resolveMediaReturnPath } from "@/application/routeAdapters/feed/feedMediaRouteUtils";
 import { resolveNonMediaReturnTo } from "@/application/routeAdapters/feed/feedNavigationPaths";
-import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntityRepository";
-import FeedRouteService from "@/features/feeds/routing/feedRouteService";
+import { ROUTE_PATHS } from "@/application/navigation/paths";
 
-export default async function NewsMediaPhotoPage({ params, searchParams }) {
+export default async function FeedMediaRoute({ scope, params, searchParams }) {
   const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
     params,
     searchParams,
   });
-  const newsId = resolvedParams?.newsId;
-  const mediaId = resolvedParams?.mediaId;
-  const entity = resolveFeedEntity("news", newsId);
 
-  if (!newsId || !mediaId || !entity) {
+  const ownerSlug = resolvedParams?.ownerSlug;
+  const feedType = resolvedParams?.feedType;
+  const publicId = resolvedParams?.publicId;
+  const mediaId = resolvedParams?.mediaId;
+  const resolved = resolveFeedRouteEntity({ scope, ownerSlug, feedType, publicId });
+
+  if (!resolved || !mediaId) {
     notFound();
   }
 
   const { mediaItems, activeIndex } = resolveMediaSelection({
-    entityType: "news",
-    entity,
+    entityType: resolved.entityType,
+    entity: resolved.entity,
     mediaId,
   });
 
-  if (activeIndex < 0) {
+  if (!mediaItems.length || activeIndex < 0) {
     notFound();
   }
 
-  const fallbackPath = FeedRouteService.buildDetailPath({
-    entityType: "news",
-    entityId: newsId,
-  });
+  const detailPath = ROUTE_PATHS.feedDetail(scope, ownerSlug, feedType, publicId);
   const returnPath = resolveMediaReturnPath({
     nonMediaReturnTo: resolveNonMediaReturnTo(resolvedSearchParams),
-    fallbackPath,
-    entityType: "news",
-    entityId: newsId,
+    fallbackPath: detailPath,
+    entityType: resolved.entityType,
+    entityId: publicId,
   });
+
   const search = new URLSearchParams(resolvedSearchParams ?? {}).toString();
 
   return (
     <FeedMediaNextPage
-      entityType="news"
-      entity={entity}
+      entityType={resolved.entityType}
+      entity={resolved.entity}
       mediaItems={mediaItems}
       initialActiveIndex={activeIndex}
       returnPath={returnPath}

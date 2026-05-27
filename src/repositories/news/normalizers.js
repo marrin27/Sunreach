@@ -1,5 +1,6 @@
-import { NEWS_REFERENCE_DATE } from "../../mockData/feed/news";
 import { resolveNewsedAt } from "../shared/dateContract";
+
+export const NEWS_REFERENCE_DATE = "2024-10-18T12:00:00.000Z";
 
 /**
  * Supported news reputation states.

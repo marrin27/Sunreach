@@ -94,14 +94,9 @@
       "documents": 39
     },
     {
-      "file": "collections/news.json",
-      "collection": "news",
-      "documents": 50
-    },
-    {
-      "file": "collections/opinions.json",
-      "collection": "opinions",
-      "documents": 84
+      "file": "collections/feeds.json",
+      "collection": "feeds",
+      "documents": 134
     },
     {
       "file": "collections/comments.json",

@@ -18,6 +18,10 @@ import {
   getForoPublications,
 } from "@/features/forums/repositories";
 import { getAllProfiles } from "@/repositories/profile/selectors";
+import {
+  findFeedByIdOrPublicId,
+  adaptFeedDocumentToUiEntity,
+} from "@/features/feeds/repositories/feedDocumentRepository";
 
 /**
  * Resolves the canonical forum id from a feed route scope context.
@@ -186,6 +190,11 @@ function findForumOpinionGroupById(opinionId, options = {}) {
  */
 export function resolveFeedEntity(type, id, options = {}) {
   if (!type || !id) return null;
+
+  const unifiedFeed = findFeedByIdOrPublicId(type, id);
+  if (unifiedFeed) {
+    return adaptFeedDocumentToUiEntity(unifiedFeed);
+  }
 
   if (type === "news") {
     return findForumNewsById(id, options) ?? findNewsById(id);

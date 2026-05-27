@@ -29,6 +29,20 @@ export const ROUTE_PATHS = {
   forumDetailTab: (forumId = ":forumId", forumTab = ":forumTab") => `/forums/${forumId}/tabs/${forumTab}`,
   profile: (handle = ":handle") => `/${handle}`,
   profileTab: (handle = ":handle", tab = ":tab") => `/${handle}/tabs/${tab}`,
+  feedDetail: (
+    scope = ":scope",
+    ownerSlug = ":ownerSlug",
+    feedType = ":feedType",
+    publicId = ":publicId"
+  ) => `/${scope}/${ownerSlug}/${feedType}/${publicId}`,
+  feedMedia: (
+    scope = ":scope",
+    ownerSlug = ":ownerSlug",
+    feedType = ":feedType",
+    publicId = ":publicId",
+    mediaType = ":mediaType",
+    mediaId = ":mediaId"
+  ) => `/${scope}/${ownerSlug}/${feedType}/${publicId}/${mediaType}/${mediaId}`,
   newsDetail: (newsId = ":newsId") => `/news/${newsId}`,
   scopedNewsDetail: (scope = ":scope", newsId = ":newsId") =>
     `/${scope}/news/${newsId}`,
