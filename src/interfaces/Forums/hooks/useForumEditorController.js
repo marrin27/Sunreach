@@ -3,6 +3,8 @@ import { useCallback, useMemo, useState } from "react";
 import { canCreateOrJoinMoreForums, createForum, getForoById, getForumMemberLimit, MAX_FORUM_RULES, updateForum } from "../../../features/forums/repositories";
 import { useI18n } from "@/i18n/I18nContext";
 import { EMPTY_FORUM_DRAFT, FORUM_BANNER_ASPECTS } from "../feature-data/forums.config";
+import { isMockApiMode } from "@/api/httpClient";
+import { uploadMediaFile } from "@/features/media/repositories";
 
 /**
  * Manages create/edit forum modal state and persistence actions.
@@ -39,6 +41,7 @@ export default function useForumEditorController({
   const [editingForumId, setEditingForumId] = useState(null);
   const [isForumEditorModalOpen, setIsForumEditorModalOpen] = useState(false);
   const [forumLimitNotice, setForumLimitNotice] = useState("");
+  const [isSavingForum, setIsSavingForum] = useState(false);
   const [createForumCropState, setCreateForumCropState] = useState(null);
   const [createForumDraft, setCreateForumDraft] = useState(EMPTY_FORUM_DRAFT);
 
@@ -100,6 +103,7 @@ export default function useForumEditorController({
       setCreateForumCropState({
         previewUrl,
         name: file.name,
+        file,
         aspectOptions: FORUM_BANNER_ASPECTS,
         autoOption: "banner",
         initialCrop: createForumDraft.bannerCrop ?? null,
@@ -112,10 +116,11 @@ export default function useForumEditorController({
     setCreateForumDraft((current) => ({
       ...current,
       bannerPreview: cropResult?.previewUrl ?? current.bannerPreview,
+      bannerFile: createForumCropState?.file ?? current.bannerFile,
       bannerCrop: cropResult,
     }));
     setCreateForumCropState(null);
-  }, []);
+  }, [createForumCropState?.file]);
 
   const handleAddForumRule = useCallback(() => {
     setCreateForumDraft((current) => {
@@ -165,12 +170,30 @@ export default function useForumEditorController({
     [showFeedback, t]
   );
 
-  const handleSaveForum = useCallback(() => {
+  const handleSaveForum = useCallback(async () => {
+    if (isSavingForum) {
+      return;
+    }
+
     const sanitizedTitle = createForumDraft.title.trim();
     const sanitizedRules = (createForumDraft.rules ?? []).map((rule) => rule.trim()).filter(Boolean);
 
     if (!sanitizedTitle) {
       showFeedback?.({ message: t("forums.emptyNameError", {}, "El nombre del foro no puede estar vacío.") });
+      return;
+    }
+
+    setIsSavingForum(true);
+    let persistedBannerUrl = createForumDraft.bannerPreview ?? createForumDraft.bannerUrl;
+    try {
+      if (!isMockApiMode() && typeof fetch === "function" && createForumDraft.bannerFile) {
+        const media = await uploadMediaFile(createForumDraft.bannerFile);
+        persistedBannerUrl = media?.url ?? persistedBannerUrl;
+      }
+    } catch (error) {
+      console.error("No se pudo subir el banner del foro", error);
+      showFeedback?.({ message: t("forums.updateError", {}, "No se pudo editar el foro.") });
+      setIsSavingForum(false);
       return;
     }
 
@@ -181,31 +204,34 @@ export default function useForumEditorController({
         patch: {
           title: sanitizedTitle,
           description: createForumDraft.description.trim(),
-          bannerUrl: createForumDraft.bannerPreview ?? createForumDraft.bannerUrl,
+          bannerUrl: persistedBannerUrl,
           rules: sanitizedRules,
         },
       });
 
       if (!result?.success) {
         showFeedback?.({ message: t("forums.updateError", {}, "No se pudo editar el foro.") });
+        setIsSavingForum(false);
         return;
       }
 
       setForumContentVersion((current) => current + 1);
       handleCloseForumEditorModal();
       showFeedback?.({ message: t("forums.updated", {}, "Foro actualizado.") });
+      setIsSavingForum(false);
       return;
     }
 
     const createdForum = createForum({
       title: sanitizedTitle,
       description: createForumDraft.description.trim(),
-      bannerUrl: createForumDraft.bannerPreview ?? createForumDraft.bannerUrl,
+      bannerUrl: persistedBannerUrl,
       createdBy: currentUserHandle,
       rules: sanitizedRules,
     });
 
     if (!createdForum) {
+      setIsSavingForum(false);
       setForumLimitNotice(t("forums.limitReached", { limit: getForumMemberLimit() }, `Has alcanzado el límite de ${getForumMemberLimit()} foros.`));
       return;
     }
@@ -222,12 +248,14 @@ export default function useForumEditorController({
       selectedNewsId: null,
       selectedOpinionId: null,
     });
+    setIsSavingForum(false);
   }, [
     createForumDraft,
     currentUserHandle,
     editingForumId,
     forumEditorMode,
     handleCloseForumEditorModal,
+    isSavingForum,
     rememberForumsState,
     setActiveForumId,
     setActiveTab,
@@ -244,6 +272,7 @@ export default function useForumEditorController({
     forumEditorState: {
       maxForumRules: MAX_FORUM_RULES,
       isForumEditorModalOpen,
+      isSavingForum,
       forumEditorMode,
       createForumDraft,
       createForumCropState,

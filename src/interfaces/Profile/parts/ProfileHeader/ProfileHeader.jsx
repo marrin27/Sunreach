@@ -212,7 +212,17 @@ export default function ProfileHeader({
             {statsItems.map((item) => (
               <button key={item.id} type="button" className={styles.statButton}>
                 {item.value ? <strong>{item.value}</strong> : null}
-                <span>{item.label}</span>
+                <span>
+                  {item.emphasizedValue ? (
+                    <>
+                      {item.labelPrefix}
+                      <strong>{item.emphasizedValue}</strong>
+                      {item.labelSuffix}
+                    </>
+                  ) : (
+                    item.label
+                  )}
+                </span>
               </button>
             ))}
           </div>

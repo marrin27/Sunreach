@@ -98,15 +98,29 @@ export function markComposerDraftValidation(draft = {}, { shouldRequireAttachmen
  * @returns {Array<object>} Serializable media payload.
  */
 export function buildComposerMediaPayload(mediaItems = []) {
-  return mediaItems.map((item) => ({
-    id: item.id,
-    name: item.name,
-    type: item.type,
-    previewUrl: item.previewUrl,
-    aspectRatio: item.aspectRatio ?? null,
-    objectFit: item.objectFit ?? null,
-    crop: item.crop ?? null,
-  }));
+  return mediaItems.map((item) => {
+    const payload = {
+      id: item.id,
+      name: item.name,
+      type: item.type,
+      previewUrl: item.previewUrl,
+      aspectRatio: item.aspectRatio ?? null,
+      objectFit: item.objectFit ?? null,
+      crop: item.crop ?? null,
+    };
+
+    if (item.mediaId ?? item.metadata?.id) {
+      payload.mediaId = item.mediaId ?? item.metadata.id;
+    }
+    if (item.url) {
+      payload.url = item.url;
+    }
+    if (item.metadata) {
+      payload.metadata = item.metadata;
+    }
+
+    return payload;
+  });
 }
 
 /**

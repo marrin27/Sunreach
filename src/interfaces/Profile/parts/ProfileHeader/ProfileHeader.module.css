@@ -256,6 +256,10 @@
   color: var(--muted-text);
 }
 
+.statButton span strong {
+  color: var(--color-text-primary);
+}
+
 .statButton[aria-pressed="true"] strong {
   color: var(--color-brand-primary);
 }

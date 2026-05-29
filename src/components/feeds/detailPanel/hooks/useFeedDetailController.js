@@ -17,6 +17,7 @@ import {
   getMediaValidationMessage,
   validateMediaFile,
 } from "../../../../utils/mediaValidation";
+import { uploadMediaFile } from "../../../../features/media/repositories";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
 import { useMediaPlayback } from "@/components/feeds/media/context/MediaPlaybackContext";
@@ -482,15 +483,30 @@ export function useFeedDetailController({
     const invalidFiles = validationResults.filter((result) => !result.isValid);
     invalidFiles.forEach((result) => showFeedback?.({ message: getMediaValidationMessage(result.file, result.reason) }));
 
-    const selectedItems = validFiles.map((result, index) => {
-      const previewUrl = URL.createObjectURL(result.file);
+    const uploadResults = await Promise.all(
+      validFiles.map(async (result) => {
+        try {
+          const media = await uploadMediaFile(result.file);
+          return { ...result, media };
+        } catch (error) {
+          console.error("No se pudo subir el archivo multimedia", error);
+          showFeedback?.({ message: getMediaValidationMessage(result.file, "format") });
+          return null;
+        }
+      })
+    );
+
+    const selectedItems = uploadResults.filter(Boolean).map((result, index) => {
+      const previewUrl = result.media?.url ?? URL.createObjectURL(result.file);
       const isVideo = result.file.type?.startsWith("video");
       return {
-        id: `discussion-media-${Date.now()}-${index}`,
+        id: result.media?.id ?? `discussion-media-${Date.now()}-${index}`,
+        mediaId: result.media?.id ?? null,
         url: previewUrl,
         previewUrl,
         type: isVideo ? "video" : "image",
         name: result.file.name,
+        metadata: result.media ?? null,
         aspectRatio: result.aspectRatio ?? null,
         objectFit: result.objectFit ?? null,
       };

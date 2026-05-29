@@ -91,6 +91,31 @@ Contrato de URL:
 El frontend debe construir estas rutas desde `container`, no desde campos
 legacy como `scope` o `forumOnly`.
 
+## Media simulada
+
+Los mocks no apuntan a CDNs externos para imagenes, videos o audios. Cualquier
+campo de media (`avatarUrl`, `coverImage`, `bannerUrl`, `attachments.media.url`,
+`poster` o preview `image`) usa el servidor multimedia simulado:
+
+```text
+http://localhost:8000/simulated-media/{media_type}/{year}/{month}/{media_id}.{extension}
+```
+
+Ejemplos validos:
+
+```text
+http://localhost:8000/simulated-media/images/2026/05/8f3a2c1e9d4b4a0aa9c8f1e2d3c4b5a6.jpg
+http://localhost:8000/simulated-media/videos/2026/05/8f3a2c1e9d4b4a0aa9c8f1e2d3c4b5a6.mp4
+http://localhost:8000/simulated-media/audios/2026/05/8f3a2c1e9d4b4a0aa9c8f1e2d3c4b5a6.mp3
+```
+
+Los enlaces externos de `attachments.links.url` se mantienen como URLs reales
+porque representan fuentes, no ficheros multimedia alojados.
+
+`profiles.avatarColor` no existe en la coleccion Mongo simulada. Si un avatar
+no tiene imagen o falla la carga, el color de fallback lo decide la UI, no el
+documento de perfil.
+
 ## Nota de consistencia
 
 Algunos mocks referencian handles que no estaban en el dataset canonico de perfiles. Para evitar relaciones nulas, se han creado perfiles minimos para esos handles dentro de `profiles.json`. La lista exacta aparece en `metadata.json` como `generatedProfiles`.

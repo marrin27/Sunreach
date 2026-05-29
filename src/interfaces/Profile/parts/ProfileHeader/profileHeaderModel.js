@@ -55,6 +55,16 @@ export function buildProfileHeaderData(profile, t) {
   const safeProfile = profile ?? {};
   const stats = safeProfile.stats ?? {};
   const followersCount = stats.followers ?? 0;
+  const forumMembershipsCount = formatNumber(stats.forumMemberships ?? 0);
+  const forumMembershipsLabel = t(
+    stats.forumMemberships === 1
+      ? "profile.stats.forumsMembershipSingular"
+      : "profile.stats.forumsMembershipPlural",
+    { count: forumMembershipsCount },
+    "en {{count}} foros"
+  );
+  const [forumMembershipsLabelPrefix = "", forumMembershipsLabelSuffix = ""] =
+    forumMembershipsLabel.split(forumMembershipsCount);
 
   return {
     profileDisplayName: safeProfile.displayName ?? t("profile.thisProfile", {}, "este perfil"),
@@ -87,13 +97,10 @@ export function buildProfileHeaderData(profile, t) {
       {
         id: "forums",
         value: null,
-        label: t(
-          stats.forumMemberships === 1
-            ? "profile.stats.forumsMembershipSingular"
-            : "profile.stats.forumsMembershipPlural",
-          { count: formatNumber(stats.forumMemberships ?? 0) },
-          "en {{count}} foros"
-        ),
+        label: forumMembershipsLabel,
+        emphasizedValue: forumMembershipsCount,
+        labelPrefix: forumMembershipsLabelPrefix,
+        labelSuffix: forumMembershipsLabelSuffix,
       },
     ],
   };

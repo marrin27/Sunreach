@@ -12,6 +12,8 @@ import {
   syncProfilePreviews,
 } from "../profileEditorModel";
 import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS, PROFILE_EDITOR_LIMITS } from "../profileEditorConfig";
+import { isMockApiMode } from "@/api/httpClient";
+import { uploadMediaFile } from "@/features/media/repositories";
 
 /**
  * Builds the persisted profile payload from the editable draft.
@@ -31,6 +33,20 @@ function buildSavedProfile(profile, editableProfile) {
     ? editableProfile.tags.map((tag) => tag.trim()).filter(Boolean)
     : [];
   const { avatarPreview, coverPreview, avatarFile, coverFile, ...profileFields } = editableProfile;
+  const shouldUploadMedia = !isMockApiMode() && typeof fetch === "function";
+  if (shouldUploadMedia && (avatarFile || coverFile)) {
+    return Promise.all([
+      avatarFile ? uploadMediaFile(avatarFile) : Promise.resolve(null),
+      coverFile ? uploadMediaFile(coverFile) : Promise.resolve(null),
+    ]).then(([avatarMedia, coverMedia]) => ({
+      ...profile,
+      ...profileFields,
+      avatarUrl: avatarMedia?.url ?? avatarPreview ?? null,
+      coverImage: coverMedia?.url ?? coverPreview ?? profile?.coverImage ?? null,
+      highlights: sanitizedHighlights,
+      tags: sanitizedTags,
+    }));
+  }
 
   return {
     ...profile,
@@ -84,6 +100,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
   const [editingTagIndex, setEditingTagIndex] = useState(null);
   const [tagDraft, setTagDraft] = useState("");
   const [tagInitialValue, setTagInitialValue] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
   const {
     preset: profileCropModal,
     openModal: openProfileCropModalState,
@@ -184,10 +201,22 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
     [handleImageFileChange]
   );
 
-  const handleSave = useCallback(() => {
-    onSave(buildSavedProfile(profile, editableProfile));
-    onRequestClose();
-  }, [editableProfile, onRequestClose, onSave, profile]);
+  const handleSave = useCallback(async () => {
+    if (isSaving) {
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      const nextProfile = buildSavedProfile(profile, editableProfile);
+      onSave(typeof nextProfile?.then === "function" ? await nextProfile : nextProfile);
+      onRequestClose();
+    } catch (error) {
+      console.error("No se pudo guardar el perfil", error);
+    } finally {
+      setIsSaving(false);
+    }
+  }, [editableProfile, isSaving, onRequestClose, onSave, profile]);
 
   const handleAddHighlight = useCallback(() => {
     setEditableProfile((prev) => {
@@ -375,6 +404,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       closeProfileCropModalState,
     },
     profileFields,
+    isSaving,
     handleClose,
     handleSave,
   };

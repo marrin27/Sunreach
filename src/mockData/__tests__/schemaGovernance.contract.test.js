@@ -31,6 +31,9 @@ const FORBIDDEN_DEPENDENT_COLLECTION_FIELDS = new Set([
   "addedBy",
   "list",
 ]);
+const SIMULATED_MEDIA_URL_PATTERN =
+  /^http:\/\/localhost:8000\/simulated-media\/(images|videos|audios)\/\d{4}\/\d{2}\/[a-f0-9]{32}\.(jpg|png|webp|gif|avif|mp4|webm|mov|mp3|wav|ogg)$/;
+const EXTERNAL_MEDIA_HOST_PATTERN = /(?:images\.unsplash\.com|interactive-examples\.mdn\.mozilla\.net\/media)/i;
 
 function isObject(value) {
   return value && typeof value === "object" && !Array.isArray(value);
@@ -166,6 +169,18 @@ function expectListContract(list, path) {
   list.news.forEach((news, newsIndex) => {
     expectNewsContract(news, `${path}.news[${newsIndex}]`, { requireHydratedIdentity: false });
   });
+}
+
+function collectStringValues(value, path = "root") {
+  if (Array.isArray(value)) {
+    return value.flatMap((entry, index) => collectStringValues(entry, `${path}[${index}]`));
+  }
+
+  if (isObject(value)) {
+    return Object.entries(value).flatMap(([key, nestedValue]) => collectStringValues(nestedValue, `${path}.${key}`));
+  }
+
+  return typeof value === "string" ? [{ path, value }] : [];
 }
 
 function expectFeedPageContract(page, path) {
@@ -336,6 +351,34 @@ describe("schema governance contract", () => {
 
     userSettingsCollection.forEach((settings) => {
       expect(profileIds.has(settings.userId)).toBe(true);
+    });
+  });
+
+  test("valida contrato de media simulada y perfiles sin avatarColor", () => {
+    const mediaBackedCollections = {
+      feeds: listFeedDocuments(),
+      comments: commentsCollection,
+      forums: forumsCollection,
+      profiles: profilesCollection,
+    };
+
+    const externalMediaUrls = Object.entries(mediaBackedCollections).flatMap(([collectionName, collection]) =>
+      collectStringValues(collection, collectionName)
+        .filter(({ value }) => EXTERNAL_MEDIA_HOST_PATTERN.test(value))
+        .map(({ path, value }) => `${path}: ${value}`)
+    );
+    const invalidSimulatedMediaUrls = Object.entries(mediaBackedCollections).flatMap(([collectionName, collection]) =>
+      collectStringValues(collection, collectionName)
+        .filter(({ value }) => value.includes("/simulated-media/"))
+        .filter(({ value }) => !SIMULATED_MEDIA_URL_PATTERN.test(value))
+        .map(({ path, value }) => `${path}: ${value}`)
+    );
+
+    expect(externalMediaUrls).toEqual([]);
+    expect(invalidSimulatedMediaUrls).toEqual([]);
+
+    profilesCollection.forEach((profile) => {
+      expect(typeof profile.avatarColor).toBe("undefined");
     });
   });
 

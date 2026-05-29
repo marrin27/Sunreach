@@ -52,6 +52,7 @@ export default function ForumEditorModal({ editorState, refs }) {
           title={formState.mode === "edit" ? t("forums.editForum", {}, "Editar foro") : t("forums.createForum", {}, "Crear foro")}
           titleId="create-forum-title"
           onRequestClose={formState.onClose}
+          isSaving={editorState.isSavingForum}
           primaryAction={{
             label: formState.mode === "edit" ? t("lists.saveChanges", {}, "Guardar cambios") : t("forums.createForum", {}, "Crear foro"),
             onClick: formState.onSave,

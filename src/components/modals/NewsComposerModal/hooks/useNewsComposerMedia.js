@@ -9,6 +9,7 @@ import {
   getMediaValidationMessage,
   validateMediaFile,
 } from "../../../../utils/mediaValidation";
+import { uploadMediaFile } from "../../../../features/media/repositories";
 
 /**
  * Releases browser object URLs created for local composer previews.
@@ -88,19 +89,38 @@ export default function useNewsComposerMedia({
         });
       }
 
+      const uploadResults = await Promise.all(
+        validFiles.map(async (result) => {
+          try {
+            const media = await uploadMediaFile(result.file);
+            return { ...result, media };
+          } catch (error) {
+            console.error("No se pudo subir el archivo multimedia", error);
+            showFeedback?.({
+              message: getMediaValidationMessage(result.file, "format"),
+            });
+            return null;
+          }
+        })
+      );
+      const uploadedFiles = uploadResults.filter(Boolean);
+
       updateComposerEntry((draft) => {
         const remainingSlots = Math.max(0, NEWS_COMPOSER_LIMITS.mediaMaxItems - draft.mediaItems.length);
-        const filesToInclude = validFiles.slice(0, remainingSlots);
+        const filesToInclude = uploadedFiles.slice(0, remainingSlots);
 
         return {
           ...draft,
           mediaItems: [
             ...draft.mediaItems,
             ...filesToInclude.map((result, index) => ({
-              id: `${Date.now()}-modal-${index}`,
+              id: result.media?.id ?? `${Date.now()}-modal-${index}`,
+              mediaId: result.media?.id ?? null,
               name: result.file.name,
               type: result.file.type.startsWith("video") ? "video" : "image",
-              previewUrl: URL.createObjectURL(result.file),
+              url: result.media?.url ?? null,
+              previewUrl: result.media?.url ?? URL.createObjectURL(result.file),
+              metadata: result.media ?? null,
               aspectRatio: result.aspectRatio ?? null,
               objectFit: result.objectFit ?? null,
             })),

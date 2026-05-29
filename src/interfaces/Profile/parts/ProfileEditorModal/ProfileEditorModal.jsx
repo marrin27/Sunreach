@@ -28,6 +28,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
     collections,
     crop,
     profileFields,
+    isSaving,
     handleClose,
     handleSave,
   } = useProfileEditorForm({ isOpen, onRequestClose, onSave, profile, t });
@@ -40,6 +41,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
           title={t("profile.editProfile", {}, "Editar perfil")}
           titleId="edit-profile-title"
           onRequestClose={handleClose}
+          isSaving={isSaving}
           primaryAction={{
             label: t("lists.saveChanges", {}, "Guardar cambios"),
             onClick: handleSave,
