@@ -21,6 +21,8 @@ export default function FeedDetailBody({
   conversationHeader,
   commentComposer,
   preparedComments,
+  parentCommentsPaginationSentinelRef,
+  repliesPaginationSentinelRef,
   commentThreadVisibilityProps,
   threadNotice,
   onDismissThreadNotice,
@@ -51,6 +53,8 @@ export default function FeedDetailBody({
             {preparedComments.length ? (
               <FeedItemComments
                 comments={preparedComments}
+                paginationSentinelRef={parentCommentsPaginationSentinelRef}
+                replyPaginationSentinelRef={repliesPaginationSentinelRef}
                 {...commentThreadVisibilityProps}
                 threadNotice={threadNotice}
                 onDismissThreadNotice={onDismissThreadNotice}

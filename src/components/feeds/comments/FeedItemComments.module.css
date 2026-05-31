@@ -57,6 +57,12 @@
   list-style: none;
 }
 
+.paginationSentinel {
+  width: 100%;
+  height: 1px;
+  pointer-events: none;
+}
+
 
 .commentListItem {
   list-style: none;

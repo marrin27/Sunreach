@@ -276,6 +276,8 @@ export function FeedDetailPanel({
             resolvedCommentComposerExtras={resolvedCommentComposerExtras}
             resolvedRenderAfterNews={resolvedRenderAfterNews}
             preparedComments={derived.preparedComments}
+            parentCommentsPaginationSentinelRef={refs.parentCommentsPaginationSentinelRef}
+            repliesPaginationSentinelRef={refs.repliesPaginationSentinelRef}
             commentThreadVisibilityProps={commentThreadVisibilityProps}
             threadNotice={state.threadNotice}
             onDismissThreadNotice={actions.handleThreadNoticeDismiss}

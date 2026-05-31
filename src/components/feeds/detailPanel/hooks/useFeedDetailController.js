@@ -23,6 +23,11 @@ import { normalizeProfileHandle } from "../../../../repositories/profile/normali
 import { useMediaPlayback } from "@/components/feeds/media/context/MediaPlaybackContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import useFeedRouteBridge from "../../../../features/feeds/routing/useFeedRouteBridge";
+import { useAutomaticPagination, mergeUniquePageItems } from "../../../../features/feeds/pagination";
+import {
+  fetchFeedCommentRepliesPage,
+  fetchFeedParentCommentsPage,
+} from "../../../../features/feeds/repositories/feedPaginationApi";
 import { useI18n } from "@/i18n/I18nContext";
 
 const CURRENT_USER_INITIALS = "TU";
@@ -85,6 +90,13 @@ export function useFeedDetailController({
   const [discussionLinkDraft, setDiscussionLinkDraft] = useState("");
   const [replyDrafts, setReplyDrafts] = useState({});
   const [localReplies, setLocalReplies] = useState({});
+  const [parentCommentsPagination, setParentCommentsPagination] = useState({
+    nextCursor: null,
+    hasMore: false,
+    isLoading: false,
+    error: null,
+  });
+  const [repliesPaginationByCommentId, setRepliesPaginationByCommentId] = useState({});
   const [isComposerInView, setIsComposerInView] = useState(true);
   const [threadNotice, setThreadNotice] = useState(null);
   const [isThreadNoticeDocked, setIsThreadNoticeDocked] = useState(false);
@@ -135,6 +147,15 @@ export function useFeedDetailController({
 
   const scrollKey = `news-detail-scroll:${currentNews?.id ?? "unknown"}`;
   const isDiscussionMode = resolvedAllowDiscussion && conversationMode === "discursion";
+  const feedRouteParams = currentNews?.feedRouteParams ?? resolvedNews?.feedRouteParams ?? null;
+  const selectedCommentPagination = selectedCommentId
+    ? repliesPaginationByCommentId[selectedCommentId] ?? {
+        nextCursor: commentDetails.selectedComment?.repliesNextCursor ?? null,
+        hasMore: Boolean(commentDetails.selectedComment?.hasMoreReplies),
+        isLoading: false,
+        error: null,
+      }
+    : null;
 
   const { visibilityRootEl, visibilityRootMargin } = useFeedDetailVisibilityRoot({
     newsId: currentNews?.id,
@@ -290,6 +311,24 @@ export function useFeedDetailController({
     setDiscussionLinkDraft("");
     setReplyDrafts({});
     setLocalReplies({});
+    setParentCommentsPagination({
+      nextCursor: resolvedNews?.parentCommentsNextCursor ?? null,
+      hasMore: Boolean(resolvedNews?.hasMoreParentComments),
+      isLoading: false,
+      error: null,
+    });
+    setRepliesPaginationByCommentId(
+      (resolvedNews?.comments ?? []).reduce((acc, comment) => {
+        if (!comment?.id) return acc;
+        acc[comment.id] = {
+          nextCursor: comment.repliesNextCursor ?? null,
+          hasMore: Boolean(comment.hasMoreReplies),
+          isLoading: false,
+          error: null,
+        };
+        return acc;
+      }, {})
+    );
     setThreadNotice(null);
     if (autoFocusComposer && nextMode === "discursion") {
       requestAnimationFrame(() => focusInlineComposer());
@@ -303,6 +342,130 @@ export function useFeedDetailController({
     resolvedNews,
     setSelectedCommentId,
   ]);
+
+  const loadNextParentCommentsPage = useCallback(async ({ cursor } = {}) => {
+    if (!feedRouteParams || parentCommentsPagination.isLoading || !parentCommentsPagination.hasMore) {
+      return;
+    }
+
+    setParentCommentsPagination((previous) => ({
+      ...previous,
+      isLoading: true,
+      error: null,
+    }));
+
+    try {
+      const page = await fetchFeedParentCommentsPage(feedRouteParams, {
+        cursor: cursor ?? parentCommentsPagination.nextCursor,
+      });
+
+      setCurrentNews((previous) => {
+        if (!previous) return previous;
+        return {
+          ...previous,
+          comments: mergeUniquePageItems(previous.comments ?? [], page.items, (comment) => comment?._id ?? comment?.id),
+          parentCommentsNextCursor: page.nextCursor,
+          hasMoreParentComments: page.hasMore,
+        };
+      });
+
+      setParentCommentsPagination({
+        nextCursor: page.nextCursor,
+        hasMore: page.hasMore,
+        isLoading: false,
+        error: null,
+      });
+    } catch (error) {
+      setParentCommentsPagination((previous) => ({
+        ...previous,
+        isLoading: false,
+        error,
+      }));
+      throw error;
+    }
+  }, [
+    feedRouteParams,
+    parentCommentsPagination.hasMore,
+    parentCommentsPagination.isLoading,
+    parentCommentsPagination.nextCursor,
+  ]);
+
+  const loadNextRepliesPage = useCallback(async ({ cursor } = {}) => {
+    const commentId = selectedCommentId;
+    const pagination = commentId ? repliesPaginationByCommentId[commentId] : null;
+    if (!feedRouteParams || !commentId || pagination?.isLoading || !pagination?.hasMore) {
+      return;
+    }
+
+    setRepliesPaginationByCommentId((previous) => ({
+      ...previous,
+      [commentId]: {
+        ...(previous[commentId] ?? {}),
+        isLoading: true,
+        error: null,
+      },
+    }));
+
+    try {
+      const page = await fetchFeedCommentRepliesPage(feedRouteParams, commentId, {
+        cursor: cursor ?? pagination.nextCursor,
+      });
+
+      setCurrentNews((previous) => {
+        if (!previous) return previous;
+        return {
+          ...previous,
+          comments: (previous.comments ?? []).map((comment) => {
+            if (String(comment.id) !== String(commentId)) return comment;
+            return {
+              ...comment,
+              replies: mergeUniquePageItems(comment.replies ?? [], page.items, (reply) => reply?._id ?? reply?.id),
+              repliesNextCursor: page.nextCursor,
+              hasMoreReplies: page.hasMore,
+            };
+          }),
+        };
+      });
+
+      setRepliesPaginationByCommentId((previous) => ({
+        ...previous,
+        [commentId]: {
+          nextCursor: page.nextCursor,
+          hasMore: page.hasMore,
+          isLoading: false,
+          error: null,
+        },
+      }));
+    } catch (error) {
+      setRepliesPaginationByCommentId((previous) => ({
+        ...previous,
+        [commentId]: {
+          ...(previous[commentId] ?? {}),
+          isLoading: false,
+          error,
+        },
+      }));
+      throw error;
+    }
+  }, [feedRouteParams, repliesPaginationByCommentId, selectedCommentId]);
+
+  const parentCommentsPaginationObserver = useAutomaticPagination({
+    enabled: Boolean(feedRouteParams && parentCommentsPagination.nextCursor) && conversationMode !== "discursion",
+    hasMore: parentCommentsPagination.hasMore,
+    isLoading: parentCommentsPagination.isLoading,
+    cursor: parentCommentsPagination.nextCursor,
+    loadNextPage: loadNextParentCommentsPage,
+    root: scrollRef,
+  });
+
+  const repliesPaginationObserver = useAutomaticPagination({
+    enabled: Boolean(feedRouteParams && selectedCommentId && selectedCommentPagination?.nextCursor),
+    hasMore: Boolean(selectedCommentPagination?.hasMore),
+    isLoading: Boolean(selectedCommentPagination?.isLoading),
+    cursor: selectedCommentPagination?.nextCursor ?? null,
+    loadNextPage: loadNextRepliesPage,
+    root: scrollRef,
+  });
 
   useEffect(() => {
     if (!selectedCommentId) return setThreadNotice(null);
@@ -781,6 +944,8 @@ export function useFeedDetailController({
       selectedComment: commentDetails.selectedComment,
       selectedReplies: commentDetails.selectedReplies,
       commentThreadContextValue: commentDetails.commentThreadContextValue,
+      parentCommentsPagination,
+      repliesPaginationByCommentId,
       newsPages,
       discussionShortcutProps,
       buildDetailInlineMediaItems,
@@ -791,6 +956,8 @@ export function useFeedDetailController({
       commentComposerRef,
       scrollRef,
       threadNoticeBarRef,
+      parentCommentsPaginationSentinelRef: parentCommentsPaginationObserver.sentinelRef,
+      repliesPaginationSentinelRef: repliesPaginationObserver.sentinelRef,
       focusInlineComposer,
       handleThreadNoticeVisuals,
     },

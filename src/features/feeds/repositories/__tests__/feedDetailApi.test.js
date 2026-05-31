@@ -83,6 +83,12 @@ describe("feed detail api", () => {
         id: "A7x92LpQ",
         entityId: "feed-1",
         publicId: "A7x92LpQ",
+        feedRouteParams: {
+          scope: "u",
+          ownerSlug: "mario",
+          feedType: "news",
+          publicId: "A7x92LpQ",
+        },
         newsedAt: "2026-05-31T07:41:16.147Z",
         publishedAt: "2026-05-31T07:41:16.147Z",
         text: "Detalle de feed",

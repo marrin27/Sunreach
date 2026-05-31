@@ -35,6 +35,9 @@ function adaptParentComment(comment = {}) {
     mode: comment.mode ?? "comentarios",
     intent: comment.intent ?? null,
     replies: Array.isArray(comment.replies) ? comment.replies : [],
+    repliesLimit: Number(comment.repliesLimit ?? 0),
+    repliesNextCursor: comment.repliesNextCursor ?? comment.nextRepliesCursor ?? null,
+    hasMoreReplies: Boolean(comment.hasMoreReplies),
     attachments: {
       media: Array.isArray(comment.attachments?.media) ? comment.attachments.media : [],
       links: Array.isArray(comment.attachments?.links) ? comment.attachments.links : [],
@@ -42,7 +45,7 @@ function adaptParentComment(comment = {}) {
   };
 }
 
-function adaptFeedDetailResponse(data = {}) {
+function adaptFeedDetailResponse(data = {}, routeParams = {}) {
   const item = data?.item;
   if (!item || typeof item !== "object") {
     throw new Error("La respuesta de detalle de feed no es valida");
@@ -70,10 +73,17 @@ function adaptFeedDetailResponse(data = {}) {
     entityType,
     entity: {
       ...detailEntity,
+      feedRouteParams: {
+        scope: routeParams.scope ?? data.scope ?? null,
+        ownerSlug: routeParams.ownerSlug ?? data.ownerSlug ?? null,
+        feedType: routeParams.feedType ?? entityType,
+        publicId: routeParams.publicId ?? detailEntity.publicId ?? detailEntity.id ?? null,
+      },
       comments: Array.isArray(data.parentComments)
         ? data.parentComments.map(adaptParentComment)
         : [],
       parentCommentsLimit: Number(data.parentCommentsLimit ?? 0),
+      parentCommentsNextCursor: data.parentCommentsNextCursor ?? data.nextParentCommentsCursor ?? null,
       hasMoreParentComments: Boolean(data.hasMoreParentComments),
     },
   };
@@ -102,7 +112,7 @@ export async function fetchFeedRouteDetail(routeParams = {}) {
   if (!path) return null;
 
   const data = await http.get(path, { auth: false, retryOnAuth: false });
-  return adaptFeedDetailResponse(data);
+  return adaptFeedDetailResponse(data, routeParams);
 }
 
 export { adaptFeedDetailResponse, buildFeedDetailPath };

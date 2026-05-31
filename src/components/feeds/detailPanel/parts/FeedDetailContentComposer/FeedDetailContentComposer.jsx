@@ -27,6 +27,8 @@ export default function FeedDetailContentComposer({
   resolvedCommentComposerExtras,
   resolvedRenderAfterNews,
   preparedComments,
+  parentCommentsPaginationSentinelRef,
+  repliesPaginationSentinelRef,
   commentThreadVisibilityProps,
   threadNotice,
   onDismissThreadNotice,
@@ -150,6 +152,8 @@ export default function FeedDetailContentComposer({
       conversationHeader={conversationHeader}
       commentComposer={commentComposer}
       preparedComments={preparedComments}
+      parentCommentsPaginationSentinelRef={parentCommentsPaginationSentinelRef}
+      repliesPaginationSentinelRef={repliesPaginationSentinelRef}
       commentThreadVisibilityProps={commentThreadVisibilityProps}
       threadNotice={threadNotice}
       onDismissThreadNotice={onDismissThreadNotice}

@@ -39,6 +39,8 @@ import styles from "./FeedItemComments.module.css";
  * @param {Object} [props.replyReactions] - Reply reaction state keyed by comment id and reply id.
  * @param {Function} [props.onThreadNoticeChange] - Reports whether the active thread notice should show.
  * @param {Function} [props.onThreadNoticeVisuals] - Reports scroll-derived notice CSS variables.
+ * @param {import("react").RefObject<HTMLElement>} [props.paginationSentinelRef] - Sentinel for loading older parent comments.
+ * @param {import("react").RefObject<HTMLElement>} [props.replyPaginationSentinelRef] - Sentinel for loading more replies in the active thread.
  * @param {Object|null} [props.threadNotice] - Current thread notice payload.
  * @param {Function} [props.onDismissThreadNotice] - Closes the active thread notice.
  * @param {HTMLElement|null} [props.visibilityRoot] - Explicit scroll root for notice calculations.
@@ -64,6 +66,8 @@ function FeedItemCommentsContent({
   renderReactionButtons: renderReactionButtonsProp,
   onThreadNoticeChange,
   onThreadNoticeVisuals,
+  paginationSentinelRef,
+  replyPaginationSentinelRef,
   threadNotice,
   onDismissThreadNotice,
   visibilityRoot,
@@ -410,6 +414,7 @@ function FeedItemCommentsContent({
                     activeReplyTarget={activeReplyTarget}
                     activeThreadContainerRef={activeThreadContainerRef}
                     threadSentinelRef={threadSentinelRef}
+                    replyPaginationSentinelRef={replyPaginationSentinelRef}
                     onOpenProfile={resolvedOpenProfile}
                     renderAvatar={(avatarProps) => <CommentAvatar {...avatarProps} />}
                     renderMeta={(entry) => renderCommentMeta(entry, resolvedOpenProfile, t)}
@@ -426,6 +431,7 @@ function FeedItemCommentsContent({
             );
           })}
         </ul>
+        <div ref={paginationSentinelRef} className={styles.paginationSentinel} aria-hidden="true" />
       </div>
     </section>
   );

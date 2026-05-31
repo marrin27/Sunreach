@@ -17,6 +17,7 @@ import threadStyles from "./FeedItemCommentThread.module.css";
  * @param {Object|null} props.activeReplyTarget - Current reply composer target.
  * @param {import("react").RefObject<HTMLElement>} props.activeThreadContainerRef - Ref used by thread notice calculations.
  * @param {import("react").RefObject<HTMLElement>} props.threadSentinelRef - Ref for the scroll sentinel element.
+ * @param {import("react").RefObject<HTMLElement>} [props.replyPaginationSentinelRef] - Ref for loading the next reply page.
  * @param {Function} [props.onOpenProfile] - Profile navigation callback.
  * @param {Function} props.renderAvatar - Avatar render delegate.
  * @param {Function} props.renderMeta - Metadata render delegate.
@@ -36,6 +37,7 @@ export default function FeedItemCommentThread({
   activeReplyTarget,
   activeThreadContainerRef,
   threadSentinelRef,
+  replyPaginationSentinelRef,
   onOpenProfile,
   renderAvatar,
   renderMeta,
@@ -103,6 +105,7 @@ export default function FeedItemCommentThread({
       ) : (
         <p className={threadStyles.commentReplyEmpty}>{t('comments.noRepliesYet', {}, 'No hay respuestas aún')}</p>
       )}
+      <div ref={replyPaginationSentinelRef} className={threadStyles.replyPaginationSentinel} aria-hidden="true" />
     </div>
   );
 }
