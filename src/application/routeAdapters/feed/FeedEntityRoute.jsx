@@ -3,7 +3,7 @@ import FeedEntityNextPage from "@/application/routeAdapters/feed/FeedEntityNextP
 import { resolveServerRouteProps } from "@/application/routeShell/resolveServerRouteProps";
 import { resolveDetailBackPathFromSearchParams } from "@/application/routeAdapters/feed/feedNavigationPaths";
 import { ROUTE_PATHS } from "@/application/navigation/paths";
-import { resolveFeedRouteEntity } from "@/features/feeds/repositories/feedDocumentRepository";
+import { fetchFeedRouteDetail } from "@/features/feeds/repositories/feedDetailApi";
 
 /**
  * Common resolver for canonical feed detail routes.
@@ -20,7 +20,16 @@ export default async function FeedEntityRoute({ scope, params, searchParams }) {
   const ownerSlug = resolvedParams?.ownerSlug;
   const feedType = resolvedParams?.feedType;
   const publicId = resolvedParams?.publicId;
-  const resolved = resolveFeedRouteEntity({ scope, ownerSlug, feedType, publicId });
+  let resolved = null;
+
+  try {
+    resolved = await fetchFeedRouteDetail({ scope, ownerSlug, feedType, publicId });
+  } catch (error) {
+    if (process.env.NODE_ENV !== "production") {
+      console.error("Failed to resolve feed detail route", error);
+    }
+    notFound();
+  }
 
   if (!resolved) {
     notFound();

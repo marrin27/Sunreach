@@ -85,6 +85,48 @@ export function getFeedRouteScope(feed = {}) {
   return null;
 }
 
+function normalizeUserOwnerSlug(value) {
+  const slug = String(value ?? "").trim().replace(/^@+/, "").toLowerCase();
+  return slug || null;
+}
+
+function resolveBackendEnvelopeRouteParts(feed = {}) {
+  const publicId = String(feed.publicId ?? "").trim();
+  const feedType = normalizeFeedType(feed.type ?? feed.entityType);
+  if (!publicId || !feedType) {
+    return null;
+  }
+
+  const forumSlug = String(feed.forum?.routeSlug ?? feed.forum?.routeId ?? "").trim();
+  if (forumSlug) {
+    return {
+      scope: "f",
+      ownerSlug: forumSlug,
+      feedType,
+      publicId,
+    };
+  }
+
+  const ownerSlug = normalizeUserOwnerSlug(
+    feed.createdBy?.handleNormalized ??
+      feed.createdBy?.handle ??
+      feed.author?.handleNormalized ??
+      feed.author?.handle ??
+      feed.handle
+  );
+
+  if (!ownerSlug) {
+    return null;
+  }
+
+  return {
+    scope: "u",
+    ownerSlug,
+    feedType,
+    publicId,
+  };
+}
+
 export function getFeedRouteParts(feed = {}) {
   const scope = getFeedRouteScope(feed);
   const ownerSlug = getFeedOwnerSlug(feed);
@@ -92,7 +134,7 @@ export function getFeedRouteParts(feed = {}) {
   const publicId = String(feed.publicId ?? "").trim();
 
   if (!scope || !ownerSlug || !feedType || !publicId) {
-    return null;
+    return resolveBackendEnvelopeRouteParts(feed);
   }
 
   return { scope, ownerSlug, feedType, publicId };

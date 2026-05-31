@@ -22,6 +22,40 @@ describe("FeedRouteService", () => {
     ).toBe(`/${routeParts.scope}/${routeParts.ownerSlug}/${routeParts.feedType}/${routeParts.publicId}`);
   });
 
+  it("builds canonical backend envelope routes without local container data", () => {
+    expect(
+      FeedRouteService.buildDetailPath({
+        entityType: "news",
+        entityId: "feed-1",
+        entity: {
+          id: "A7x92LpQ",
+          entityId: "feed-1",
+          publicId: "A7x92LpQ",
+          type: "news",
+          createdBy: {
+            handle: "@BilbaoVigilante",
+          },
+        },
+      })
+    ).toBe("/u/bilbaovigilante/news/A7x92LpQ");
+
+    expect(
+      FeedRouteService.buildDetailPath({
+        entityType: "opinion",
+        entityId: "feed-2",
+        entity: {
+          id: "P91xQa2",
+          entityId: "feed-2",
+          publicId: "P91xQa2",
+          type: "opinion",
+          forum: {
+            routeSlug: "ciberseguridad",
+          },
+        },
+      })
+    ).toBe("/f/ciberseguridad/opinion/P91xQa2");
+  });
+
   it("parses canonical feed detail and media routes", () => {
     expect(FeedRouteService.parseDetailPath("/u/mario/news/A7x92LpQ")).toEqual({
       type: "news",

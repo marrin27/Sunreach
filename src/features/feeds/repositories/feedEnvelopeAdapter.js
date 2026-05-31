@@ -38,6 +38,18 @@ function normalizeFeedAuthor(author = null) {
   };
 }
 
+function normalizeFeedStats(stats = {}) {
+  const safeStats = toObject(stats);
+  return {
+    ...safeStats,
+    replies: Number(safeStats.replies ?? safeStats.comments ?? 0),
+    retweets: Number(safeStats.retweets ?? safeStats.reposts ?? 0),
+    likes: Number(safeStats.likes ?? 0),
+    dislikes: Number(safeStats.dislikes ?? 0),
+    views: Number(safeStats.views ?? 0),
+  };
+}
+
 /**
  * Adapts a backend feed envelope item to the current news UI contract.
  *
@@ -47,11 +59,19 @@ function normalizeFeedAuthor(author = null) {
 export function adaptFeedEnvelopeItemToNews(item = {}) {
   const entity = toObject(item?.entity);
   const author = normalizeFeedAuthor(item?.author);
+  const publishedAt = entity.publishedAt ?? item.publishedAt ?? entity.newsedAt ?? item.newsedAt ?? null;
+  const entityId = String(entity.id ?? entity._id ?? item.entityId ?? "");
+  const publicId = String(entity.publicId ?? item.publicId ?? "");
 
   return normalizeNewsShape({
     ...entity,
-    id: String(entity.id ?? entity._id ?? item.entityId ?? ""),
-    newsedAt: entity.newsedAt ?? item.newsedAt ?? null,
+    id: publicId || entityId,
+    _id: entity._id ?? item.entityId,
+    entityId,
+    publicId,
+    type: entity.type ?? item.entityType ?? "news",
+    newsedAt: publishedAt,
+    publishedAt,
     displayName: entity.displayName ?? author?.displayName ?? "",
     handle: entity.handle ?? author?.handle ?? "",
     initials: entity.initials ?? author?.initials ?? "",
@@ -60,7 +80,15 @@ export function adaptFeedEnvelopeItemToNews(item = {}) {
     isVerified: entity.isVerified ?? author?.isVerified ?? false,
     authorId: entity.authorId ?? author?.id ?? "",
     createdBy: entity.createdBy ?? author,
+    tone: entity.tone ?? entity.newsData?.tone ?? "",
+    pages: Array.isArray(entity.pages)
+      ? entity.pages
+      : Array.isArray(entity.newsData?.pages)
+        ? entity.newsData.pages
+        : Array.isArray(entity.opinionData?.pages)
+          ? entity.opinionData.pages
+          : [],
+    stats: normalizeFeedStats(entity.stats),
     forum: normalizeFeedForum(item.forum ?? entity.forum),
   });
 }
-

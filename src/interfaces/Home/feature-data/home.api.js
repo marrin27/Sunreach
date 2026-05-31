@@ -73,7 +73,8 @@ export async function listNews(options = {}) {
 }
 
 /**
- * Creates a news item through the configured API or mock implementation.
+ * Creates a news item through the configured API, or through local data only
+ * when mock mode is explicitly enabled.
  *
  * Mock creation preserves the global news shape, including `newsedAt`,
  * attachment buckets, stats, and optional multi-page composer payloads.
@@ -83,18 +84,12 @@ export async function listNews(options = {}) {
  */
 export async function createNews(payload) {
   if (!isMockApiMode()) {
-    try {
-      const data = await http.post("/news", payload);
-      if (!data) {
-        throw new Error("La respuesta de la API no es valida");
-      }
-
-      return data;
-    } catch (error) {
-      if (process.env.NODE_ENV !== "production") {
-        console.warn("Using mock createNews implementation", error);
-      }
+    const data = await http.post("/news", payload);
+    if (!data) {
+      throw new Error("La respuesta de la API no es valida");
     }
+
+    return data;
   }
 
   const newsedAt = new Date().toISOString();
@@ -161,18 +156,12 @@ export async function createNews(payload) {
  */
 export async function createNewsComment(newsId, payload) {
   if (!isMockApiMode()) {
-    try {
-      const data = await http.post(`/news/${newsId}/comments`, payload);
-      if (!data) {
-        throw new Error("La respuesta de la API no es valida");
-      }
-
-      return data;
-    } catch (error) {
-      if (process.env.NODE_ENV !== "production") {
-        console.warn("Using mock createNewsComment implementation", error);
-      }
+    const data = await http.post(`/news/${newsId}/comments`, payload);
+    if (!data) {
+      throw new Error("La respuesta de la API no es valida");
     }
+
+    return data;
   }
 
   const newsedAt = new Date().toISOString();

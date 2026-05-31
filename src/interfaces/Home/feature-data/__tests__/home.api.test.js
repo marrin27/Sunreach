@@ -21,11 +21,14 @@ describe("home feed api", () => {
         {
           entityType: "news",
           entityId: "news-1",
-          newsedAt: "2026-05-20T10:00:00.000Z",
+          publicId: "A7x92LpQ",
+          publishedAt: "2026-05-20T10:00:00.000Z",
           entity: {
             text: "Aviso ciudadano",
             stats: {
               likes: 3,
+              comments: 2,
+              reposts: 1,
               views: 18,
             },
           },
@@ -59,7 +62,9 @@ describe("home feed api", () => {
     expect(params.getAll("types")).toEqual(["news"]);
     expect(result).toEqual([
       expect.objectContaining({
-        id: "news-1",
+        id: "A7x92LpQ",
+        entityId: "news-1",
+        publicId: "A7x92LpQ",
         displayName: "Alerta Ciudadana Bilbao",
         handle: "@BilbaoVigilante",
         initials: "AB",
@@ -68,10 +73,12 @@ describe("home feed api", () => {
         isVerified: true,
         text: "Aviso ciudadano",
         newsedAt: "2026-05-20T10:00:00.000Z",
+        publishedAt: "2026-05-20T10:00:00.000Z",
         stats: expect.objectContaining({
           likes: 3,
+          replies: 2,
+          retweets: 1,
           views: 18,
-          replies: 0,
         }),
       }),
     ]);
@@ -86,7 +93,8 @@ describe("home feed api", () => {
   it("adapts forum metadata without treating it as authoritative business logic", () => {
     const result = adaptFeedItemToNews({
       entityId: "news-2",
-      newsedAt: "2026-05-20T11:00:00.000Z",
+      publicId: "K29mLp8",
+      publishedAt: "2026-05-20T11:00:00.000Z",
       entity: {
         text: "Publicado en foro",
       },
@@ -104,7 +112,10 @@ describe("home feed api", () => {
     });
 
     expect(result).toMatchObject({
-      id: "news-2",
+      id: "K29mLp8",
+      entityId: "news-2",
+      publicId: "K29mLp8",
+      newsedAt: "2026-05-20T11:00:00.000Z",
       text: "Publicado en foro",
       forum: {
         id: "forum-1",
