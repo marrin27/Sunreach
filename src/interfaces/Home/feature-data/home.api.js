@@ -1,33 +1,12 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { buildMockNews } from "../../../repositories/news/selectors";
 import { adaptFeedEnvelopeItemToNews } from "../../../features/feeds/repositories/feedEnvelopeAdapter";
+import { buildFeedListPath } from "../../../features/feeds/repositories/feedPaginationApi";
 import { CURRENT_USER } from "./home.data";
 import { HOME_LIMITS } from "./home.limits";
 
 const HOME_FEED_SOURCE = "users";
 const HOME_FEED_TYPES = ["news"];
-
-function buildFeedPath({
-  source = HOME_FEED_SOURCE,
-  types = HOME_FEED_TYPES,
-  limit = HOME_LIMITS.newsFeedMaxNews,
-  cursor,
-} = {}) {
-  const params = new URLSearchParams();
-  params.set("source", source);
-  params.set("limit", String(limit));
-
-  const safeTypes = Array.isArray(types) ? types : [];
-  safeTypes.forEach((type) => {
-    params.append("types", type);
-  });
-
-  if (cursor) {
-    params.set("cursor", cursor);
-  }
-
-  return `/feeds?${params.toString()}`;
-}
 
 /**
  * Adapts a backend feed envelope item to the current Home news contract.
@@ -64,7 +43,14 @@ export async function listNews(options = {}) {
     return buildMockNews();
   }
 
-  const data = await http.get(buildFeedPath(options));
+  const data = await http.get(
+    buildFeedListPath({
+      source: HOME_FEED_SOURCE,
+      types: HOME_FEED_TYPES,
+      limit: HOME_LIMITS.newsFeedMaxNews,
+      ...options,
+    })
+  );
   if (!Array.isArray(data?.items)) {
     throw new Error("La respuesta de feeds no es valida");
   }
@@ -84,12 +70,7 @@ export async function listNews(options = {}) {
  */
 export async function createNews(payload) {
   if (!isMockApiMode()) {
-    const data = await http.post("/news", payload);
-    if (!data) {
-      throw new Error("La respuesta de la API no es valida");
-    }
-
-    return data;
+    throw new Error("La creacion de feeds no esta conectada a un endpoint backend vigente.");
   }
 
   const newsedAt = new Date().toISOString();
@@ -156,12 +137,7 @@ export async function createNews(payload) {
  */
 export async function createNewsComment(newsId, payload) {
   if (!isMockApiMode()) {
-    const data = await http.post(`/news/${newsId}/comments`, payload);
-    if (!data) {
-      throw new Error("La respuesta de la API no es valida");
-    }
-
-    return data;
+    throw new Error("La creacion de comentarios no esta conectada a un endpoint backend vigente.");
   }
 
   const newsedAt = new Date().toISOString();

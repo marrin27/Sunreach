@@ -128,15 +128,15 @@ Ejemplo aplicado a feeds:
 
 ```text
 Antes:
-src/mockData/feed/news/*
-src/mockData/feed/opinions/*
-app/news/[newsId]/page.jsx
-app/opinion/[opinionId]/page.jsx
-app/[scope]/news/[newsId]/page.jsx
+dos modelos separados: news y opinions
+rutas separadas de detalle por tipo de contenido
+helpers repartidos entre repositorios de datos y navegacion
 
 Ahora:
 docs/mongodb-model/collections/feeds.json
 src/features/feeds/repositories/feedDocumentRepository.js
+src/features/feeds/routing/feedRouteParams.js
+src/features/feeds/routing/feedRouteService.js
 app/u/[ownerSlug]/[feedType]/[publicId]/page.jsx
 app/f/[ownerSlug]/[feedType]/[publicId]/page.jsx
 ```
@@ -148,13 +148,13 @@ La regla practica es:
 3. Crear adaptadores DTO -> UI solo para mantener la UI actual mientras se
    migra.
 4. Cambiar los selectors antiguos para que consuman el repositorio nuevo.
-5. Cambiar el servicio central de rutas para que genere el contrato backend.
-6. Eliminar las pages antiguas cuando ya no deban ser rutas principales.
+5. Cambiar el servicio central de rutas para que genere solo el contrato backend.
+6. Eliminar builders, parsers y pages antiguas cuando ya no deban ser rutas principales.
 
 Fragmento clave:
 
 ```js
-// src/features/feeds/repositories/feedDocumentRepository.js
+// src/features/feeds/routing/feedRouteParams.js
 export function getFeedRouteParts(feed = {}) {
   const scope = getFeedRouteScope(feed);
   const ownerSlug = getFeedOwnerSlug(feed);
@@ -168,6 +168,33 @@ export function getFeedRouteParts(feed = {}) {
   return { scope, ownerSlug, feedType, publicId };
 }
 ```
+
+El repositorio de documento no debe ser tambien el propietario de la sintaxis de
+URL. Si varias vistas abren feeds, la ruta vive en `features/feeds/routing`:
+
+```js
+// src/features/feeds/routing/feedRouteService.js
+buildDetailPath(feed, context) {
+  const parts = getFeedRouteParts({ ...feed, routeContext: context });
+  if (!parts) return null;
+
+  return `/${parts.scope}/${encodeURIComponent(parts.ownerSlug)}/${parts.feedType}/${encodeURIComponent(parts.publicId)}`;
+}
+```
+
+Con backend real, las llamadas de detalle y reacciones usan la misma identidad
+publica de ruta:
+
+```text
+GET    /api/v1/feeds/{u|f}/{ownerSlug}/{news|opinion}/{publicId}
+POST   /api/v1/feeds/{u|f}/{ownerSlug}/{news|opinion}/{publicId}/vote
+DELETE /api/v1/feeds/{u|f}/{ownerSlug}/{news|opinion}/{publicId}/vote
+POST   /api/v1/feeds/{u|f}/{ownerSlug}/{news|opinion}/{publicId}/repost
+```
+
+No se deben conservar variantes antiguas como contrato activo. Si una funcion no
+puede construir `scope`, `ownerSlug`, `feedType` y `publicId`, debe devolver
+`null` o error controlado, no inventar una ruta vieja.
 
 Y el selector antiguo no debe seguir importando la coleccion vieja:
 

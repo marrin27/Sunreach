@@ -12,10 +12,10 @@ describe("FeedRouteService cross-view route parity", () => {
     );
 
     expect(new Set(builders).size).toBe(1);
-    expect(builders[0]).toBe("/@radardeportivo/news/news-1");
+    expect(builders[0]).toBe("/u/radardeportivo/news/news-1");
   });
 
-  it("misma entidad global desde Home/History/Search mantiene estructura consistente", () => {
+  it("no construye rutas sin propietario canonico", () => {
     const paths = ["home", "history", "search"].map(() =>
       FeedRouteService.buildDetailPath({
         entityType: "news",
@@ -24,17 +24,17 @@ describe("FeedRouteService cross-view route parity", () => {
     );
 
     expect(new Set(paths).size).toBe(1);
-    expect(paths[0]).toBe("/news/news-1");
+    expect(paths[0]).toBeNull();
   });
 
-  it("no crea scope de perfil con handles no registrados en entidades de historial", () => {
+  it("no crea rutas con handles no registrados en entidades de historial", () => {
     expect(
       FeedRouteService.buildDetailPath({
         entityType: "news",
         entityId: "historial-news-1",
         entity: { id: "historial-news-1", handle: "@Metropolitana24h" },
       })
-    ).toBe("/news/historial-news-1");
+    ).toBeNull();
   });
 
   it("Profile usa scope de handle y ForumDetail usa scope de foro", () => {
@@ -44,7 +44,7 @@ describe("FeedRouteService cross-view route parity", () => {
         entityId: "news-1",
         routeContext: { handle: "radardeportivo", scopeType: "handle" },
       })
-    ).toBe("/@radardeportivo/news/news-1");
+    ).toBe("/u/radardeportivo/news/news-1");
 
     expect(
       FeedRouteService.buildDetailPath({
@@ -52,15 +52,15 @@ describe("FeedRouteService cross-view route parity", () => {
         entityId: "news-1",
         routeContext: { forum: "foro-tech", scopeType: "forum" },
       })
-    ).toBe("/foro-tech/news/news-1");
+    ).toBe("/f/foro-tech/news/news-1");
   });
 
   it("ListDetail y AddNewsToList conservan originPath con returnTo", () => {
-    expect(FeedRouteService.appendReturnTo("/news/news-1", "/lists/lista-1")).toBe(
-      "/news/news-1?returnTo=%2Flists%2Flista-1"
+    expect(FeedRouteService.appendReturnTo("/u/radardeportivo/news/news-1", "/lists/lista-1")).toBe(
+      "/u/radardeportivo/news/news-1?returnTo=%2Flists%2Flista-1"
     );
-    expect(FeedRouteService.appendReturnTo("/news/news-1/photo/media-1", "/lists/lista-1")).toBe(
-      "/news/news-1/photo/media-1?returnTo=%2Flists%2Flista-1"
+    expect(FeedRouteService.appendReturnTo("/u/radardeportivo/news/news-1/photo/media-1", "/lists/lista-1")).toBe(
+      "/u/radardeportivo/news/news-1/photo/media-1?returnTo=%2Flists%2Flista-1"
     );
   });
 
@@ -75,8 +75,10 @@ describe("FeedRouteService cross-view route parity", () => {
       type: "opinion",
       params: {
         opinionId: "opinion-1",
+        publicId: "opinion-1",
+        ownerSlug: "radardeportivo",
         mediaId: null,
-        scope: "@radardeportivo",
+        scope: "u",
       },
     });
   });
@@ -94,9 +96,11 @@ describe("FeedRouteService cross-view route parity", () => {
       type: "news",
       params: {
         newsId: "news-1",
+        publicId: "news-1",
+        ownerSlug: "foro-tech",
         mediaId: "media-1",
         mediaType: "video",
-        scope: "foro-tech",
+        scope: "f",
       },
     });
   });

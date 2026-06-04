@@ -21,7 +21,7 @@ import {
 } from "../viewPaths";
 
 describe("FeedRouteService and viewPaths", () => {
-  it("FeedRouteService uses one scope (@handle or forum) for news/opinion", () => {
+  it("FeedRouteService uses the unified u/f scope for news/opinion", () => {
     expect(
       FeedRouteService.buildDetailPath({
         entityType: "news",
@@ -31,7 +31,7 @@ describe("FeedRouteService and viewPaths", () => {
           forum: "Alertas urbanas en tiempo real",
         },
       })
-    ).toBe("/@tu_redaccion/news/news-1");
+    ).toBe("/u/tu_redaccion/news/news-1");
 
     expect(
       FeedRouteService.buildDetailPath({
@@ -41,7 +41,7 @@ describe("FeedRouteService and viewPaths", () => {
           forum: "Alertas urbanas en tiempo real",
         },
       })
-    ).toBe("/alertas+urbanas+en+tiempo+real/opinion/op-1");
+    ).toBe("/f/alertas+urbanas+en+tiempo+real/opinion/op-1");
   });
 
   it("prioritizes forum name when routeContext sets scopeType forum", () => {
@@ -55,21 +55,21 @@ describe("FeedRouteService and viewPaths", () => {
           scopeType: "forum",
         },
       })
-    ).toBe("/alertas+urbanas+en+tiempo+real/news/news-99");
+    ).toBe("/f/alertas+urbanas+en+tiempo+real/news/news-99");
   });
 
-  it("generates /video|/photo segments from scoped and direct routes", () => {
+  it("generates /video|/photo segments from unified routes only", () => {
     expect(
       FeedRouteService.buildMediaPathFromDetailPath(
-        "/@tu_redaccion/news/news-1",
+        "/u/tu_redaccion/news/news-1",
         "media-1",
         "video"
       )
-    ).toBe("/@tu_redaccion/news/news-1/video/media-1");
+    ).toBe("/u/tu_redaccion/news/news-1/video/media-1");
 
     expect(
-      FeedRouteService.buildMediaPathFromDetailPath("/news/news-1", "media-2", "photo")
-    ).toBe("/news/news-1/photo/media-2");
+      FeedRouteService.buildMediaPathFromDetailPath("/invalid/feed-path", "media-2", "photo")
+    ).toBeNull();
   });
 
   it("serializes search routes with centralized spacing separators", () => {
@@ -127,33 +127,30 @@ describe("FeedRouteService and viewPaths", () => {
     ).toBe("/history/tabs/news?newsId=historial-news-2&conversation=discursion");
   });
 
-  it("recognizes scoped detail and media route segments", () => {
-    expect(FeedRouteService.parseDetailPath("/@tu_redaccion/news/news-1")).toEqual({
+  it("recognizes unified detail and media route segments", () => {
+    expect(FeedRouteService.parseDetailPath("/u/tu_redaccion/news/news-1")).toEqual({
       type: "news",
       params: {
         newsId: "news-1",
+        publicId: "news-1",
+        ownerSlug: "tu_redaccion",
         mediaId: null,
-        scope: "@tu_redaccion",
+        scope: "u",
       },
     });
 
-    expect(FeedRouteService.parseDetailPath("/alertas-urbanas/opinion/op-1/photo/media-9")).toEqual({
+    expect(FeedRouteService.parseDetailPath("/f/alertas-urbanas/opinion/op-1/photo/media-9")).toEqual({
       type: "opinion",
       params: {
         opinionId: "op-1",
+        publicId: "op-1",
+        ownerSlug: "alertas-urbanas",
         mediaId: "media-9",
         mediaType: "photo",
-        scope: "alertas-urbanas",
+        scope: "f",
       },
     });
 
-    expect(FeedRouteService.parseDetailPath("/news/news-3/video/media-22")).toEqual({
-      type: "news",
-      params: {
-        newsId: "news-3",
-        mediaId: "media-22",
-        mediaType: "video",
-      },
-    });
+    expect(FeedRouteService.parseDetailPath("/invalid/feed-path/video/media-22")).toBeNull();
   });
 });

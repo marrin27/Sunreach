@@ -76,7 +76,7 @@ describe("useHomeInteractions", () => {
   });
 
   it("no pisa el detail abierto cuando cambia initialSelectedNewsId sin cambiar entidad de ruta", () => {
-    mockLocation = { pathname: "/news/news-1", search: "" };
+    mockLocation = { pathname: "/u/radardeportivo/news/news-1", search: "" };
 
     const { result, rerender } = renderHook(
       ({ initialSelectedNewsId }) =>
@@ -123,7 +123,7 @@ describe("useHomeInteractions", () => {
       }
     );
 
-    mockLocation = { pathname: "/news/news-1", search: "" };
+    mockLocation = { pathname: "/u/radardeportivo/news/news-1", search: "" };
     rerender({ initialSelectedNewsId: "news-1" });
 
     act(() => {

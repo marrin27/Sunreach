@@ -1,4 +1,5 @@
 import httpClient from "@/api/httpClient";
+import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../routing/feedRouteParams";
 
 const SUPPORTED_ENTITY_TYPES = new Set(["news", "opinion"]);
 const SUPPORTED_VOTE_VALUES = new Set([-1, 1]);
@@ -23,6 +24,70 @@ function resolvePostId(postId) {
   return normalizedPostId;
 }
 
+function resolveOwnerSlug(ownerSlug) {
+  const normalizedOwnerSlug = String(ownerSlug ?? "").trim();
+
+  if (!normalizedOwnerSlug) {
+    throw new Error("El propietario del feed es obligatorio.");
+  }
+
+  return normalizedOwnerSlug;
+}
+
+function resolveRouteParams({
+  entity,
+  routeParams,
+  scope,
+  ownerSlug,
+  feedType,
+  publicId,
+  entityType,
+  postId,
+} = {}) {
+  const explicitRouteParams = {
+    scope: scope ?? routeParams?.scope ?? entity?.feedRouteParams?.scope,
+    ownerSlug: ownerSlug ?? routeParams?.ownerSlug ?? entity?.feedRouteParams?.ownerSlug,
+    feedType:
+      feedType ??
+      routeParams?.feedType ??
+      entity?.feedRouteParams?.feedType ??
+      entityType ??
+      entity?.type ??
+      entity?.entityType,
+    publicId:
+      publicId ??
+      routeParams?.publicId ??
+      entity?.feedRouteParams?.publicId ??
+      entity?.publicId ??
+      postId,
+  };
+
+  const resolvedFromEntity = entity ? getFeedRouteParts(entity) : null;
+  const resolvedScope =
+    normalizeRouteScope(explicitRouteParams.scope) ?? resolvedFromEntity?.scope;
+  const resolvedOwnerSlug =
+    String(explicitRouteParams.ownerSlug ?? resolvedFromEntity?.ownerSlug ?? "").trim();
+  const resolvedFeedType =
+    normalizeFeedType(explicitRouteParams.feedType) ?? resolvedFromEntity?.feedType;
+  const resolvedPublicId =
+    String(explicitRouteParams.publicId ?? resolvedFromEntity?.publicId ?? "").trim();
+
+  if (!resolvedScope || !resolvedOwnerSlug || !resolvedFeedType || !resolvedPublicId) {
+    throw new Error("No se pudo resolver la ruta publica del feed.");
+  }
+
+  return {
+    scope: resolvedScope,
+    ownerSlug: resolveOwnerSlug(resolvedOwnerSlug),
+    feedType: resolveEntityType(resolvedFeedType),
+    publicId: resolvePostId(resolvedPublicId),
+  };
+}
+
+function buildFeedReactionPath(routeParams, action) {
+  return `/feeds/${encodeURIComponent(routeParams.scope)}/${encodeURIComponent(routeParams.ownerSlug)}/${encodeURIComponent(routeParams.feedType)}/${encodeURIComponent(routeParams.publicId)}/${action}`;
+}
+
 function resolveVoteValue(value) {
   const numericValue = Number(value);
 
@@ -45,39 +110,31 @@ export function normalizeFeedReactionResponse(payload = {}) {
   };
 }
 
-export async function voteFeedItem({ entityType, postId, value }) {
-  const safeEntityType = resolveEntityType(entityType);
-  const safePostId = resolvePostId(postId);
-  const safeValue = resolveVoteValue(value);
-  const payload = await httpClient.post(
-    `/feeds/${safeEntityType}/${encodeURIComponent(safePostId)}/vote`,
-    { value: safeValue }
-  );
+export async function voteFeedItem(options = {}) {
+  const routeParams = resolveRouteParams(options);
+  const safeValue = resolveVoteValue(options.value);
+  const payload = await httpClient.post(buildFeedReactionPath(routeParams, "vote"), {
+    value: safeValue,
+  });
 
   return normalizeFeedReactionResponse(payload);
 }
 
-export async function deleteFeedItemVote({ entityType, postId }) {
-  const safeEntityType = resolveEntityType(entityType);
-  const safePostId = resolvePostId(postId);
-  await httpClient.delete(
-    `/feeds/${safeEntityType}/${encodeURIComponent(safePostId)}/vote`
-  );
+export async function deleteFeedItemVote(options = {}) {
+  const routeParams = resolveRouteParams(options);
+  await httpClient.delete(buildFeedReactionPath(routeParams, "vote"));
 
   return normalizeFeedReactionResponse({
-    postId: safePostId,
-    entityType: safeEntityType,
+    postId: routeParams.publicId,
+    entityType: routeParams.feedType,
     kind: "vote",
     value: 0,
   });
 }
 
-export async function repostFeedItem({ entityType, postId }) {
-  const safeEntityType = resolveEntityType(entityType);
-  const safePostId = resolvePostId(postId);
-  const payload = await httpClient.post(
-    `/feeds/${safeEntityType}/${encodeURIComponent(safePostId)}/repost`
-  );
+export async function repostFeedItem(options = {}) {
+  const routeParams = resolveRouteParams(options);
+  const payload = await httpClient.post(buildFeedReactionPath(routeParams, "repost"));
 
   return normalizeFeedReactionResponse(payload);
 }

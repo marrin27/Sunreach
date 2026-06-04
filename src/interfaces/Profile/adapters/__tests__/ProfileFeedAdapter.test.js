@@ -39,7 +39,7 @@ describe("ProfileFeedAdapter", () => {
         entityId: news.id,
         routeContext,
       })
-    ).toBe("/@radardeportivo/news/profile-news-1");
+    ).toBe("/u/radardeportivo/news/profile-news-1");
   });
 
   it("opinion card-click resuelve detalle scoped de perfil", () => {

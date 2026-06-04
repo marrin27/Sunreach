@@ -34,10 +34,12 @@ Este documento lista comportamientos que el frontend mantiene solo de forma temp
   - Backend esperado si se quiere filtrar en servidor: parametro estable para foro, por ejemplo `forumId` o `forum`.
   - Temporal: `createNews()` genera news mock con `id`, `newsedAt`, stats iniciales, attachments y paginas cuando falla o no existe backend.
   - Temporal: `createNewsComment()` genera comentario mock cuando falla o no existe backend.
-  - Backend esperado:
-    - `POST /api/v1/news` crea news, asigna id definitivo, autor autenticado, fecha, stats iniciales y attachments.
-    - `POST /api/v1/news/{newsId}/comments` crea comentario con id, autor, fecha, stats y attachments.
-  - Pendiente: en modo real no deberia caer a mock para mutaciones cuando existan endpoints reales de publicar y comentar.
+  - Estado actual: `createNews()` funciona solo en modo mock; en modo real falla explicitamente hasta tener endpoint vigente.
+  - Estado actual: `createNewsComment()` funciona solo en modo mock; en modo real falla explicitamente hasta tener endpoint vigente.
+  - Backend esperado o contrato a confirmar:
+    - Endpoint actual para crear un feed `news` dentro del modelo unificado `feeds`.
+    - Endpoint actual para crear comentarios de un feed usando la ruta publica o `feedId`.
+  - Regla de migracion: cuando el contrato exacto exista, estas mutaciones deben moverse a `src/features/feeds/repositories/`, usar rutas `/feeds...`, y `Home` solo debe invocarlas como consumidor de dominio.
 
 ## Profile
 
@@ -72,5 +74,6 @@ Este documento lista comportamientos que el frontend mantiene solo de forma temp
 ## Repositories with mock fallback
 
 - `src/repositories/shared/apiRepository.js`
-  - Temporal: `resolveApiOrMock` y `mutateApiOrMock` vuelven a mock si falla la API.
-  - Backend esperado: cuando cada dominio tenga endpoints reales estables, los fallos deben exponerse a UI en modo real en lugar de ocultarse con mock.
+  - Estado actual: `resolveApiOrMock` y `mutateApiOrMock` usan mocks solo cuando `NEXT_PUBLIC_API_MODE=mock`.
+  - En modo real, los errores del backend se propagan a la UI y no se ocultan con datos mock.
+  - Pendiente frontend: eliminar llamadas legacy a endpoints que ya no existan y mover cada API a su dominio/interfaz correspondiente.

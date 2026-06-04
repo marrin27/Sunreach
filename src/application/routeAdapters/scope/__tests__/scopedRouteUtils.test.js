@@ -15,7 +15,7 @@ describe("scopedRouteUtils", () => {
         "news",
         "news-22"
       )
-    ).toBe("/foro-tech/news/news-22");
+    ).toBe("/f/foro-tech/news/news-22");
   });
 
   it("normaliza scope de foro con '+' a routeId estable", () => {

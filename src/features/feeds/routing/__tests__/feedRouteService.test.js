@@ -1,5 +1,6 @@
 import FeedRouteService from "../feedRouteService";
-import { listFeedDocuments, getFeedRouteParts } from "../../repositories/feedDocumentRepository";
+import { listFeedDocuments } from "../../repositories/feedDocumentRepository";
+import { getFeedRouteParts } from "../feedRouteParams";
 
 const entity = {
   id: "news-1",
@@ -94,7 +95,7 @@ describe("FeedRouteService", () => {
     );
 
     expect(new Set(paths).size).toBe(1);
-    expect(paths[0]).toBe("/@tu_redaccion/news/news-1");
+    expect(paths[0]).toBe("/u/tu_redaccion/news/news-1");
   });
 
   it("build/parse roundtrip para detalle", () => {
@@ -104,13 +105,15 @@ describe("FeedRouteService", () => {
       routeContext: { forum: "foro-tech", scopeType: "forum" },
     });
 
-    expect(path).toBe("/foro-tech/opinion/op-1");
+    expect(path).toBe("/f/foro-tech/opinion/op-1");
     expect(FeedRouteService.parseDetailPath(path)).toEqual({
       type: "opinion",
       params: {
         opinionId: "op-1",
+        publicId: "op-1",
+        ownerSlug: "foro-tech",
         mediaId: null,
-        scope: "foro-tech",
+        scope: "f",
       },
     });
   });
@@ -124,14 +127,16 @@ describe("FeedRouteService", () => {
       routeContext: { handle: "@tu_redaccion", scopeType: "handle" },
     });
 
-    expect(path).toBe("/@tu_redaccion/news/news-1/video/media-1");
+    expect(path).toBe("/u/tu_redaccion/news/news-1/video/media-1");
     expect(FeedRouteService.parseMediaPath(path)).toEqual({
       type: "news",
       params: {
         newsId: "news-1",
+        publicId: "news-1",
+        ownerSlug: "tu_redaccion",
         mediaId: "media-1",
         mediaType: "video",
-        scope: "@tu_redaccion",
+        scope: "u",
       },
     });
   });
@@ -143,7 +148,7 @@ describe("FeedRouteService", () => {
         entityId: "news-1",
         routeContext: { forum: "foro-tech", scopeType: "forum" },
       })
-    ).toBe("/foro-tech/news/news-1");
+    ).toBe("/f/foro-tech/news/news-1");
 
     expect(
       FeedRouteService.buildDetailPath({
@@ -151,19 +156,19 @@ describe("FeedRouteService", () => {
         entityId: "news-1",
         routeContext: { handle: "@tu_redaccion", scopeType: "handle" },
       })
-    ).toBe("/@tu_redaccion/news/news-1");
+    ).toBe("/u/tu_redaccion/news/news-1");
 
     expect(
       FeedRouteService.buildDetailPath({
         entityType: "news",
         entityId: "news-1",
       })
-    ).toBe("/news/news-1");
+    ).toBeNull();
   });
 
   it("returnTo se conserva correctamente", () => {
-    expect(FeedRouteService.appendReturnTo("/news/news-1", "/history/tabs/news")).toBe(
-      "/news/news-1?returnTo=%2Fhistory%2Ftabs%2Fnews"
+    expect(FeedRouteService.appendReturnTo("/u/tu_redaccion/news/news-1", "/history/tabs/news")).toBe(
+      "/u/tu_redaccion/news/news-1?returnTo=%2Fhistory%2Ftabs%2Fnews"
     );
     expect(FeedRouteService.resolveReturnTo("//evil.example", "/home")).toBe("/home");
   });

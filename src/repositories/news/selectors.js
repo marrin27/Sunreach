@@ -1,6 +1,5 @@
 import { hydrateNews } from "./hydration";
 import { NEWS_REFERENCE_DATE, resolveNewsDateOffset, shiftNewsDates } from "./normalizers";
-import { isArrayPayload, resolveApiOrMock } from "../shared/apiRepository";
 import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../features/feeds/repositories/feedDocumentRepository";
 
 /**
@@ -23,20 +22,5 @@ export function buildMockNews(referenceDate = NEWS_REFERENCE_DATE) {
       index,
       referenceTime: referenceDate,
     });
-  });
-}
-
-/**
- * Retrieves canonical news from the backend or mock repository.
- *
- * @param {string|Date} [referenceDate=NEWS_REFERENCE_DATE] Mock reference date.
- * @returns {Promise<Array<Object>>} Hydrated news records.
- */
-export function listCanonicalNews(referenceDate = NEWS_REFERENCE_DATE) {
-  return resolveApiOrMock({
-    path: "/news",
-    mockResolver: () => buildMockNews(referenceDate),
-    validate: isArrayPayload,
-    fallbackLabel: "canonical news",
   });
 }

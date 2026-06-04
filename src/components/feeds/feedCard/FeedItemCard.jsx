@@ -423,6 +423,7 @@ function BaseFeedItemCard({
 
   const handleVoteFeedItem = ({ value }) =>
     voteFeedItem({
+      entity: item,
       entityType: itemType,
       postId: reactionPostId,
       value,
@@ -430,12 +431,14 @@ function BaseFeedItemCard({
 
   const handleDeleteFeedItemVote = () =>
     deleteFeedItemVote({
+      entity: item,
       entityType: itemType,
       postId: reactionPostId,
     });
 
   const handleRepostFeedItem = () =>
     repostFeedItem({
+      entity: item,
       entityType: itemType,
       postId: reactionPostId,
     });

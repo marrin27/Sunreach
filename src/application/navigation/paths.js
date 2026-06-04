@@ -43,28 +43,6 @@ export const ROUTE_PATHS = {
     mediaType = ":mediaType",
     mediaId = ":mediaId"
   ) => `/${scope}/${ownerSlug}/${feedType}/${publicId}/${mediaType}/${mediaId}`,
-  newsDetail: (newsId = ":newsId") => `/news/${newsId}`,
-  scopedNewsDetail: (scope = ":scope", newsId = ":newsId") =>
-    `/${scope}/news/${newsId}`,
-  scopedNewsMedia: (
-    scope = ":scope",
-    newsId = ":newsId",
-    mediaType = ":mediaType",
-    mediaId = ":mediaId"
-  ) => `/${scope}/news/${newsId}/${mediaType}/${mediaId}`,
-  scopedOpinionDetail: (scope = ":scope", opinionId = ":opinionId") =>
-    `/${scope}/opinion/${opinionId}`,
-  scopedOpinionMedia: (
-    scope = ":scope",
-    opinionId = ":opinionId",
-    mediaType = ":mediaType",
-    mediaId = ":mediaId"
-  ) => `/${scope}/opinion/${opinionId}/${mediaType}/${mediaId}`,
-  opinionDetail: (opinionId = ":opinionId") => `/opinion/${opinionId}`,
-  opinionMedia: (opinionId = ":opinionId", mediaType = ":mediaType", mediaId = ":mediaId") =>
-    `/opinion/${opinionId}/${mediaType}/${mediaId}`,
-  newsMedia: (newsId = ":newsId", mediaType = ":mediaType", mediaId = ":mediaId") =>
-    `/news/${newsId}/${mediaType}/${mediaId}`,
 };
 
 /**

@@ -26,7 +26,7 @@ describe("useFeedRouteBridge integración por vista", () => {
   const cases = [
     { view: "Home", pathname: "/home", search: "" },
     { view: "Foros", pathname: "/forums", search: "" },
-    { view: "ForosDetail", pathname: "/forums/news/forum-1", search: "" },
+    { view: "ForosDetail", pathname: "/forums/forum-1/tabs/news", search: "" },
     { view: "Historial", pathname: "/history/tabs/news", search: "" },
     { view: "Listas", pathname: "/lists", search: "" },
     { view: "Explore/SearchResults", pathname: "/explore", search: "?q=ia" },
@@ -48,6 +48,7 @@ describe("useFeedRouteBridge integración por vista", () => {
         latestScrollTopRef,
         closeFeedMedia,
         selectedEntityType: "news",
+        routeContext: { handle: "tu_redaccion", scopeType: "handle" },
       })
     );
 
@@ -56,7 +57,7 @@ describe("useFeedRouteBridge integración por vista", () => {
     });
 
     expect(mockNavigate).toHaveBeenLastCalledWith(
-      expect.stringContaining("/news/news-1/photo/news-1-media-main?nonMediaReturnTo=")
+      expect.stringContaining("/u/tu_redaccion/news/news-1/photo/news-1-media-main?nonMediaReturnTo=")
     );
 
     act(() => {
@@ -68,7 +69,7 @@ describe("useFeedRouteBridge integración por vista", () => {
     );
     expect(scrollContainerRef.current.scrollTop).toBe(412);
     expect(mockNavigate).toHaveBeenCalledWith(
-      expect.stringContaining("/news/news-1/photo/news-1-media-main?nonMediaReturnTo=")
+      expect.stringContaining("/u/tu_redaccion/news/news-1/photo/news-1-media-main?nonMediaReturnTo=")
     );
   });
 
@@ -83,6 +84,7 @@ describe("useFeedRouteBridge integración por vista", () => {
           selectedEntityType: "news",
           scrollContainerRef,
           latestScrollTopRef: { current: 200 },
+          routeContext: { handle: "tu_redaccion", scopeType: "handle" },
         }),
       {
         initialProps: {
@@ -95,7 +97,7 @@ describe("useFeedRouteBridge integración por vista", () => {
       result.current.handleMediaViewerRouteChange("news-1-media-main");
     });
 
-    mockLocation = { pathname: "/news/news-2", search: "?media=news-1-media-main" };
+    mockLocation = { pathname: "/u/tu_redaccion/news/news-2/photo/news-1-media-main", search: "" };
     scrollContainerRef.current.scrollTop = 0;
     rerender({ selectedNewsId: "news-2" });
 
@@ -110,7 +112,7 @@ describe("useFeedRouteBridge integración por vista", () => {
   });
 
   it("preserva scope en fallback de cierre cuando no hay returnTo en la ruta actual", () => {
-    mockLocation = { pathname: "/@radardeportivo/news/news-1", search: "" };
+    mockLocation = { pathname: "/u/radardeportivo/news/news-1", search: "" };
 
     const { result } = renderHook(() =>
       useFeedRouteBridge({
@@ -123,13 +125,13 @@ describe("useFeedRouteBridge integración por vista", () => {
       result.current.handleMediaViewerRouteClose();
     });
 
-    expect(mockNavigate).toHaveBeenLastCalledWith("/@radardeportivo/news/news-1", {
+    expect(mockNavigate).toHaveBeenLastCalledWith("/u/radardeportivo/news/news-1", {
       replace: true,
     });
   });
 
-  it("normaliza scope de foro con '+' al cerrar media", () => {
-    mockLocation = { pathname: "/alertas+urbanas+en+tiempo+real/news/news-1", search: "" };
+  it("preserva scope de foro al cerrar media", () => {
+    mockLocation = { pathname: "/f/alertas+urbanas+en+tiempo+real/news/news-1", search: "" };
 
     const { result } = renderHook(() =>
       useFeedRouteBridge({
@@ -142,7 +144,7 @@ describe("useFeedRouteBridge integración por vista", () => {
       result.current.handleMediaViewerRouteClose();
     });
 
-    expect(mockNavigate).toHaveBeenLastCalledWith("/alertas+urbanas+en+tiempo+real/news/news-1", {
+    expect(mockNavigate).toHaveBeenLastCalledWith("/f/alertas+urbanas+en+tiempo+real/news/news-1", {
       replace: true,
     });
   });

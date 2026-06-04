@@ -1,22 +1,6 @@
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/navigation/query";
 import { logFeedDebug } from "./feedDebug";
-import { parseScopeSegment } from "@/application/navigation/scopes";
-
-/**
- * Converts a parsed scope segment into feed route context.
- *
- * @param {string} scope - Scoped route segment.
- * @returns {Object|null} Handle/forum route context, or null.
- */
-function resolveRouteContextFromScope(scope) {
-  const parsedScope = parseScopeSegment(scope);
-  if (!parsedScope) return null;
-  if (parsedScope.scopeType === "handle") {
-    return { handle: parsedScope.handle, scopeType: "handle" };
-  }
-  return { forum: parsedScope.scopeSegment, scopeType: "forum" };
-}
 
 /**
  * Resolves the entity id from a parsed feed route.
@@ -37,9 +21,9 @@ function resolveEntityIdFromRoute(parsedRoute, fallbackEntityId) {
 /**
  * Sanitizes a return path so media routes close back to non-media detail routes.
  *
- * Media viewers may be opened from path-based media routes or legacy `?media=`
- * query routes. This helper strips media state while preserving scoped detail
- * context and rejecting unsafe return paths.
+ * Media viewers are opened from unified path-based media routes. This helper
+ * strips media state while preserving the unified detail context and rejecting
+ * unsafe return paths.
  *
  * @param {Object} config - Return path config.
  * @param {string} config.candidatePath - Return path candidate.
@@ -81,20 +65,21 @@ export function sanitizeNonMediaReturnPath({
   if (hasMediaSegment) {
     const routeEntityType = parsedRoute?.type ?? entityType;
     const routeEntityId = resolveEntityIdFromRoute(parsedRoute, entityId);
-    const scopedRouteContext =
-      resolveRouteContextFromScope(parsedRoute?.params?.scope) ?? routeContext;
-    const detailPath = FeedRouteService.buildDetailPath({
-      entityType: routeEntityType,
-      entityId: routeEntityId,
-      routeContext: scopedRouteContext,
-    });
+    const detailPath =
+      parsedRoute?.params?.scope && parsedRoute?.params?.ownerSlug && parsedRoute?.params?.publicId
+        ? `/${parsedRoute.params.scope}/${parsedRoute.params.ownerSlug}/${routeEntityType}/${parsedRoute.params.publicId}`
+        : FeedRouteService.buildDetailPath({
+            entityType: routeEntityType,
+            entityId: routeEntityId,
+            routeContext,
+          });
     const resolvedPath = resolveSafeReturnPath(detailPath, fallbackPath);
     logFeedDebug("non-media-return", "resolved-from-media-segment", {
       safeCandidatePath,
       resolvedPath,
       routeEntityType,
       routeEntityId,
-      scopedRouteContext,
+      routeContext,
     });
     return resolvedPath;
   }

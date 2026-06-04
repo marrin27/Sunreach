@@ -433,6 +433,10 @@ export function createFeedNavigationContract({
           mediaType: options.mediaType ?? "photo",
         })
       : detailPath;
+    if (!rawTargetPath) {
+      return null;
+    }
+
     const targetPath = FeedRouteService.appendReturnTo(rawTargetPath, originPath);
     if (!targetPath) {
       return null;

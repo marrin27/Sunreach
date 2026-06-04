@@ -155,12 +155,12 @@ export function buildScopedEntityDetailPath(scopeContext, entityType, entityId) 
 /**
  * Builds the path used when returning from scoped detail.
  *
- * Falls back to an unscoped detail path when a scoped route cannot be built.
+ * Returns null when the unified owner-scoped route cannot be built.
  *
  * @param {Object} scopeContext - Resolved profile/forum scope context.
  * @param {string} entityType - Feed entity type.
  * @param {string|number} entityId - Feed entity id.
- * @returns {string|null} Scoped or unscoped detail path.
+ * @returns {string|null} Unified detail path.
  */
 export function buildScopedDetailBackPath(scopeContext, entityType, entityId) {
   const scopedEntityPath = buildScopedEntityDetailPath(scopeContext, entityType, entityId);

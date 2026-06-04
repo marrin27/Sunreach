@@ -8,7 +8,6 @@ import {
 import { buildPathWithQuery, readNavigationContext } from "@/application/navigation/query";
 import { sanitizeNonMediaReturnPath } from "@/features/feeds/routing/nonMediaReturnPath";
 import { logFeedDebug } from "@/features/feeds/routing/feedDebug";
-import { parseScopeSegment } from "@/application/navigation/scopes";
 
 const debugRouteBridge = (step, payload) =>
   logFeedDebug("route-bridge", step, payload);
@@ -60,17 +59,23 @@ export default function useFeedRouteBridge({
     if (routeContext) return routeContext;
 
     const scopedSegment = currentParsedDetailRoute?.params?.scope;
-    if (!scopedSegment) return null;
+    const ownerSlug = currentParsedDetailRoute?.params?.ownerSlug;
+    if (!scopedSegment || !ownerSlug) return null;
 
-    const parsedScope = parseScopeSegment(scopedSegment);
-    if (!parsedScope) return null;
-
-    if (parsedScope.scopeType === "handle") {
-      return { handle: parsedScope.handle, scopeType: "handle" };
+    if (scopedSegment === "u") {
+      return { handle: ownerSlug, scopeType: "handle" };
     }
 
-    return { forum: parsedScope.scopeSegment, scopeType: "forum" };
-  }, [currentParsedDetailRoute?.params?.scope, routeContext]);
+    if (scopedSegment === "f") {
+      return { forum: ownerSlug, scopeType: "forum" };
+    }
+
+    return null;
+  }, [
+    currentParsedDetailRoute?.params?.ownerSlug,
+    currentParsedDetailRoute?.params?.scope,
+    routeContext,
+  ]);
   const isCurrentPathMediaViewerRoute = useMemo(() => {
     if (currentPath.includes("/video/") || currentPath.includes("/photo/") || currentPath.includes("?media=")) {
       return true;

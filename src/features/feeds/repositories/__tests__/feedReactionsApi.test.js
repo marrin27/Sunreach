@@ -32,14 +32,19 @@ describe("feedReactionsApi", () => {
     });
 
     const result = await voteFeedItem({
-      entityType: "news",
-      postId: "news-1",
+      scope: "u",
+      ownerSlug: "agendacultural",
+      feedType: "news",
+      publicId: "news-1",
       value: 1,
     });
 
-    expect(httpClient.post).toHaveBeenCalledWith("/feeds/news/news-1/vote", {
-      value: 1,
-    });
+    expect(httpClient.post).toHaveBeenCalledWith(
+      "/feeds/u/agendacultural/news/news-1/vote",
+      {
+        value: 1,
+      }
+    );
     expect(result).toEqual({
       postId: "news-1",
       userId: "user-1",
@@ -61,11 +66,17 @@ describe("feedReactionsApi", () => {
     });
 
     const result = await repostFeedItem({
-      entityType: "opinion",
-      postId: "opinion-1",
+      routeParams: {
+        scope: "f",
+        ownerSlug: "ciberseguridad",
+        feedType: "opinion",
+        publicId: "opinion-1",
+      },
     });
 
-    expect(httpClient.post).toHaveBeenCalledWith("/feeds/opinion/opinion-1/repost");
+    expect(httpClient.post).toHaveBeenCalledWith(
+      "/feeds/f/ciberseguridad/opinion/opinion-1/repost"
+    );
     expect(result).toMatchObject({
       postId: "opinion-1",
       userId: "user-1",
@@ -79,11 +90,18 @@ describe("feedReactionsApi", () => {
     httpClient.delete.mockResolvedValueOnce(null);
 
     const result = await deleteFeedItemVote({
-      entityType: "news",
-      postId: "news-1",
+      entity: {
+        publicId: "news-1",
+        type: "news",
+        createdBy: {
+          handle: "@AgendaCultural",
+        },
+      },
     });
 
-    expect(httpClient.delete).toHaveBeenCalledWith("/feeds/news/news-1/vote");
+    expect(httpClient.delete).toHaveBeenCalledWith(
+      "/feeds/u/agendacultural/news/news-1/vote"
+    );
     expect(result).toEqual({
       postId: "news-1",
       userId: null,
@@ -97,10 +115,22 @@ describe("feedReactionsApi", () => {
 
   it("validates supported entity types and vote values before sending", async () => {
     await expect(
-      voteFeedItem({ entityType: "forum", postId: "news-1", value: 1 })
-    ).rejects.toThrow("Tipo de feed no soportado");
+      voteFeedItem({
+        scope: "x",
+        ownerSlug: "agendacultural",
+        feedType: "news",
+        publicId: "news-1",
+        value: 1,
+      })
+    ).rejects.toThrow("No se pudo resolver la ruta publica del feed.");
     await expect(
-      voteFeedItem({ entityType: "news", postId: "news-1", value: 0 })
+      voteFeedItem({
+        scope: "u",
+        ownerSlug: "agendacultural",
+        feedType: "news",
+        publicId: "news-1",
+        value: 0,
+      })
     ).rejects.toThrow("El valor del voto debe ser -1 o 1.");
     expect(httpClient.post).not.toHaveBeenCalled();
   });

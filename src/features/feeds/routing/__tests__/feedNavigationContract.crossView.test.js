@@ -29,10 +29,10 @@ describe("feedNavigationContract cross-view regression", () => {
   };
 
   it.each([
-    ["Home", "Inicio", null, "home", "/news/news-1"],
-    ["Foros", "Foros", null, "forums", "/news/news-1"],
-    ["Listas", "Listas", null, "lists", "/news/news-1"],
-    ["Perfil", "Perfil", "@tu_redaccion", "profile:@tu_redaccion", "/news/news-1"],
+    ["Home", "Inicio", null, "home", "/u/tu_redaccion/news/news-1"],
+    ["Foros", "Foros", null, "forums", "/u/tu_redaccion/news/news-1"],
+    ["Listas", "Listas", null, "lists", "/u/tu_redaccion/news/news-1"],
+    ["Perfil", "Perfil", "@tu_redaccion", "profile:@tu_redaccion", "/u/tu_redaccion/news/news-1"],
   ])(
     "%s: primer click abre detalle canónico y preserva origin snapshot",
     (_label, section, handle, expectedOriginKey, expectedPath) => {
@@ -40,7 +40,7 @@ describe("feedNavigationContract cross-view regression", () => {
 
       const detailOrigin = contract.openFeedDetail({
         entityType: "news",
-        entity: { id: "news-1" },
+        entity: { id: "news-1", handle: "@tu_redaccion" },
       });
 
       expect(detailOrigin).toEqual(
@@ -73,12 +73,12 @@ describe("feedNavigationContract cross-view regression", () => {
 
     contract.openFeedDetail({
       entityType: "news",
-      entity: { id: "news-1" },
+      entity: { id: "news-1", handle: "@tu_redaccion" },
       options: { mediaId: "media-main" },
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
-      expect.stringContaining("/news/news-1/photo/media-main"),
+      expect.stringContaining("/u/tu_redaccion/news/news-1/photo/media-main"),
       expect.objectContaining({
         state: expect.objectContaining({
           detailOrigin: expect.objectContaining({
@@ -97,17 +97,17 @@ describe("feedNavigationContract cross-view regression", () => {
   it("resuelve rutas canónicas para opinion y news", () => {
     const { contract, navigateToPath } = setup("Foros");
 
-    contract.openFeedDetail({ entityType: "opinion", entity: { id: "op-9" } });
-    contract.openFeedDetail({ entityType: "news", entity: { id: "news-7" } });
+    contract.openFeedDetail({ entityType: "opinion", entity: { id: "op-9", handle: "@tu_redaccion" } });
+    contract.openFeedDetail({ entityType: "news", entity: { id: "news-7", handle: "@tu_redaccion" } });
 
     expect(navigateToPath).toHaveBeenNthCalledWith(
       1,
-      expect.stringContaining("/opinion/op-9"),
+      expect.stringContaining("/u/tu_redaccion/opinion/op-9"),
       expect.objectContaining({ state: expect.any(Object) })
     );
     expect(navigateToPath).toHaveBeenNthCalledWith(
       2,
-      expect.stringContaining("/news/news-7"),
+      expect.stringContaining("/u/tu_redaccion/news/news-7"),
       expect.objectContaining({ state: expect.any(Object) })
     );
   });
@@ -121,7 +121,7 @@ describe("feedNavigationContract cross-view regression", () => {
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
-      expect.stringContaining("/@tu_redaccion/news/news-33"),
+      expect.stringContaining("/u/tu_redaccion/news/news-33"),
       expect.objectContaining({ state: expect.any(Object) })
     );
   });
@@ -140,7 +140,7 @@ describe("feedNavigationContract cross-view regression", () => {
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
-      expect.stringContaining("/foro-alertas-urbanas/news/news-44"),
+      expect.stringContaining("/f/foro-alertas-urbanas/news/news-44"),
       expect.objectContaining({ state: expect.any(Object) })
     );
   });
@@ -159,7 +159,7 @@ describe("feedNavigationContract cross-view regression", () => {
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
-      expect.stringContaining("/foro-tech/news/forum-news-77"),
+      expect.stringContaining("/f/foro-tech/news/forum-news-77"),
       expect.objectContaining({ state: expect.any(Object) })
     );
   });
@@ -176,7 +176,7 @@ describe("feedNavigationContract cross-view regression", () => {
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
-      expect.stringContaining("/@tu_redaccion/news/forum-news-without-forum"),
+      expect.stringContaining("/u/tu_redaccion/news/forum-news-without-forum"),
       expect.objectContaining({ state: expect.any(Object) })
     );
   });

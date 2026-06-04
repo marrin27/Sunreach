@@ -3,14 +3,14 @@
  *
  * This module owns the URL contract for news/opinion detail and media routes.
  * Feed adapters call into it instead of composing paths locally, which keeps
- * profile-scoped, forum-scoped, and legacy unscoped routes compatible.
+ * user-owned and forum-owned feed URLs consistent.
  */
 import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/navigation/query";
 import { buildRouteTextToken } from "@/application/navigation/textTokens";
 import { ROUTE_PATHS } from "@/application/navigation/paths";
-import { normalizeForumScope, parseScopeSegment } from "@/application/navigation/scopes";
+import { normalizeForumScope } from "@/application/navigation/scopes";
 import { hasProfileHandle } from "@/repositories/profile/selectors";
-import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "@/features/feeds/repositories/feedDocumentRepository";
+import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "@/features/feeds/routing/feedRouteParams";
 
 /**
  * Normalizes media route type values to the supported route tokens.
@@ -45,6 +45,65 @@ function buildUnifiedMediaPath(entity = null, mediaId, mediaType = "photo") {
     normalizeScopedSegment(routeParts.publicId),
     normalizeMediaType(mediaType),
     normalizeScopedSegment(mediaId)
+  );
+}
+
+function normalizeCanonicalOwnerSlugFromScope(base = {}) {
+  if (base?.scopeType === "forum") {
+    return {
+      scope: "f",
+      ownerSlug: base?.forum ? normalizeForumScope(base.forum) : null,
+    };
+  }
+
+  const normalizedHandle = normalizeHandleSegment(base?.handle);
+  if (normalizedHandle) {
+    return {
+      scope: "u",
+      ownerSlug: normalizedHandle.replace(/^@+/, "").toLowerCase(),
+    };
+  }
+
+  const normalizedForum = base?.forum ? normalizeForumScope(base.forum) : null;
+  if (normalizedForum) {
+    return {
+      scope: "f",
+      ownerSlug: normalizedForum,
+    };
+  }
+
+  return null;
+}
+
+function buildCanonicalScopedEntityPath(base = {}, entityType, entityId) {
+  const scopeParts = normalizeCanonicalOwnerSlugFromScope(base);
+  const feedType = normalizeFeedType(entityType);
+  const publicId = normalizeScopedSegment(entityId);
+
+  if (!scopeParts?.scope || !scopeParts?.ownerSlug || !feedType || !publicId) {
+    return null;
+  }
+
+  return ROUTE_PATHS.feedDetail(scopeParts.scope, scopeParts.ownerSlug, feedType, publicId);
+}
+
+function buildCanonicalScopedMediaPath(base = {}, entityType, entityId, mediaId, mediaType = "photo") {
+  const scopeParts = normalizeCanonicalOwnerSlugFromScope(base);
+  const feedType = normalizeFeedType(entityType);
+  const publicId = normalizeScopedSegment(entityId);
+  const safeMediaId = normalizeScopedSegment(mediaId);
+
+  if (!scopeParts?.scope || !scopeParts?.ownerSlug || !feedType || !publicId || !safeMediaId) {
+    return null;
+  }
+
+  return ROUTE_PATHS.feedMedia(
+    scopeParts.scope,
+    scopeParts.ownerSlug,
+    feedType,
+    publicId,
+    normalizeMediaType(mediaType),
+    safeMediaId
   );
 }
 
@@ -218,25 +277,6 @@ export function deriveScope({ entityType, entity = null, routeContext = null } =
 }
 
 /**
- * Builds the URL scope segment from a derived scope object.
- *
- * @param {Object} [base={}] - Scope object containing handle/forum/scopeType.
- * @returns {string|null} Route segment for scoped detail and media paths.
- */
-function resolveScopeSegment(base = {}) {
-  const normalizedHandle = normalizeHandleSegment(base?.handle);
-  const normalizedForum = base?.forum ? normalizeForumScope(base.forum) : null;
-
-  // `scopeType` controls precedence, not availability. A forum-scoped entity may
-  // still carry author metadata, but the route segment must remain forum-first.
-  if (base?.scopeType === "forum") {
-    return normalizedForum ?? normalizedHandle;
-  }
-
-  return normalizedHandle ?? normalizedForum;
-}
-
-/**
  * Builds a scoped detail path for supported feed entity types.
  *
  * @param {Object} [base={}] - Scope object.
@@ -244,26 +284,11 @@ function resolveScopeSegment(base = {}) {
  * @param {string|number} entityId - Feed entity id.
  * @returns {string|null} Scoped detail path or null.
  */
-function buildScopedEntityPath(base = {}, entityType, entityId) {
-  const scope = resolveScopeSegment(base);
-  if (!scope || !entityId) return null;
-
-  if (entityType === "news") {
-    return ROUTE_PATHS.scopedNewsDetail(scope, normalizeScopedSegment(entityId));
-  }
-
-  if (entityType === "opinion") {
-    return ROUTE_PATHS.scopedOpinionDetail(scope, normalizeScopedSegment(entityId));
-  }
-
-  return null;
-}
-
 /**
  * Builds the canonical detail route for a feed entity.
  *
- * Scoped routes are preferred when a handle or forum scope can be derived. The
- * unscoped `/news/:id` and `/opinion/:id` routes remain as fallback contracts.
+ * New navigation only emits unified `/u|f/{ownerSlug}/{news|opinion}/{publicId}`
+ * paths. Older feed detail URL shapes are not generated or parsed here.
  *
  * @param {Object} config - Detail path config.
  * @param {string} config.entityType - Feed entity type.
@@ -279,20 +304,7 @@ export function buildDetailPath({ entityType, entityId, routeContext = null, ent
   if (unified) return unified;
 
   const scope = deriveScope({ entityType, entity, routeContext });
-  const scoped = buildScopedEntityPath(scope, entityType, entityId);
-  if (scoped) return scoped;
-
-  // Unscoped routes are kept as a compatibility fallback for surfaces that only
-  // know the entity id, such as older saved route state or direct mock fixtures.
-  if (entityType === "news") {
-    return ROUTE_PATHS.newsDetail(normalizeScopedSegment(entityId));
-  }
-
-  if (entityType === "opinion") {
-    return ROUTE_PATHS.opinionDetail(normalizeScopedSegment(entityId));
-  }
-
-  return null;
+  return buildCanonicalScopedEntityPath(scope, entityType, entityId);
 }
 
 /**
@@ -305,33 +317,6 @@ export function buildDetailPath({ entityType, entityId, routeContext = null, ent
  * @param {string} [mediaType="photo"] - Media route type.
  * @returns {string|null} Scoped media path or null.
  */
-function buildScopedMediaPath(base = {}, entityType, entityId, mediaId, mediaType = "photo") {
-  const scope = resolveScopeSegment(base);
-  if (!scope || !entityId || !mediaId) return null;
-
-  const normalizedMediaType = normalizeMediaType(mediaType);
-
-  if (entityType === "news") {
-    return ROUTE_PATHS.scopedNewsMedia(
-      scope,
-      normalizeScopedSegment(entityId),
-      normalizedMediaType,
-      normalizeScopedSegment(mediaId)
-    );
-  }
-
-  if (entityType === "opinion") {
-    return ROUTE_PATHS.scopedOpinionMedia(
-      scope,
-      normalizeScopedSegment(entityId),
-      normalizedMediaType,
-      normalizeScopedSegment(mediaId)
-    );
-  }
-
-  return null;
-}
-
 /**
  * Builds the canonical media route for a feed entity.
  *
@@ -367,27 +352,7 @@ export function buildMediaPath({
   if (unified) return unified;
 
   const scope = deriveScope({ entityType, entity, routeContext });
-  const scoped = buildScopedMediaPath(scope, entityType, entityId, mediaId, mediaType);
-  if (scoped) return scoped;
-
-  const normalizedMediaType = normalizeMediaType(mediaType);
-  if (entityType === "news") {
-    return ROUTE_PATHS.newsMedia(
-      normalizeScopedSegment(entityId),
-      normalizedMediaType,
-      normalizeScopedSegment(mediaId)
-    );
-  }
-
-  if (entityType === "opinion") {
-    return ROUTE_PATHS.opinionMedia(
-      normalizeScopedSegment(entityId),
-      normalizedMediaType,
-      normalizeScopedSegment(mediaId)
-    );
-  }
-
-  return null;
+  return buildCanonicalScopedMediaPath(scope, entityType, entityId, mediaId, mediaType);
 }
 
 /**
@@ -417,41 +382,14 @@ export function buildMediaPathFromDetailPath(basePath, mediaId, mediaType = "pho
     );
   }
 
-  // Re-parse existing detail paths instead of appending blindly so scoped URLs
-  // keep their canonical forum/profile normalization.
-  const scopedMatch = String(path).match(/^\/([^/]+)\/(news|opinion)\/([^/?#]+)/);
-  if (scopedMatch) {
-    const [, scope, type, entityId] = scopedMatch;
-    const parsedScope = parseScopeSegment(scope);
-    const scopeContext =
-      parsedScope?.scopeType === "handle"
-        ? { handle: parsedScope.handle, scopeType: "handle" }
-        : parsedScope?.scopeType === "forum"
-          ? { forum: parsedScope.scopeSegment, scopeType: "forum" }
-          : null;
-    const scoped = buildScopedMediaPath(scopeContext, type, entityId, mediaId, normalizedMediaType);
-    if (scoped) return scoped;
-  }
-
-  const detailMatch = String(path).match(/^\/(news|opinion)\/([^/?#]+)/);
-  if (detailMatch) {
-    const [, type, entityId] = detailMatch;
-    return buildMediaPath({
-      entityType: type,
-      entityId,
-      mediaId,
-      mediaType: normalizedMediaType,
-    });
-  }
-
-  return `${path.replace(/\/$/, "")}/${normalizedMediaType}/${normalizeScopedSegment(mediaId)}`;
+  return null;
 }
 
 /**
  * Parses a detail or media detail pathname into route parameters.
  *
- * Supports scoped and unscoped news/opinion routes, including legacy query media
- * ids and path-based `photo`/`video` media ids.
+ * Supports only the unified `/u|f/{ownerSlug}/{news|opinion}/{publicId}` detail
+ * and media routes.
  *
  * @param {string} [pathname=""] - Pathname with optional query string.
  * @returns {Object|null} Parsed route type and params, or null when not a feed detail path.
@@ -482,50 +420,7 @@ export function parseDetailPath(pathname = "") {
     return { type, params };
   }
 
-  // Match media routes before detail routes; the detail pattern is a prefix of
-  // media paths and would otherwise hide path-based photo/video ids.
-  const scopedMediaMatch = path.match(/^\/([^/]+)\/(news|opinion)\/([^/?#]+)\/(video|photo)\/([^/?#]+)$/);
-  if (scopedMediaMatch) {
-    const [, scope, type, id, mediaType, scopedMediaId] = scopedMediaMatch;
-    const params =
-      type === "opinion"
-        ? { opinionId: id, mediaId: scopedMediaId, mediaType, scope }
-        : { newsId: id, mediaId: scopedMediaId, mediaType, scope };
-    return { type, params };
-  }
-
-  const scopedDetailMatch = path.match(/^\/([^/]+)\/(news|opinion)\/([^/?#]+)$/);
-  if (scopedDetailMatch) {
-    const [, scope, type, id] = scopedDetailMatch;
-    const params =
-      type === "opinion"
-        ? { opinionId: id, mediaId, scope }
-        : { newsId: id, mediaId, scope };
-    return { type, params };
-  }
-
-  const mediaMatch = path.match(/^\/(opinion|news)\/([^/?#]+)\/(video|photo)\/([^/?#]+)$/);
-  if (mediaMatch) {
-    const [, type, id, mediaType, pathMediaId] = mediaMatch;
-    const params =
-      type === "opinion"
-        ? { opinionId: id, mediaId: pathMediaId, mediaType }
-        : { newsId: id, mediaId: pathMediaId, mediaType };
-    return { type, params };
-  }
-
-  const match = path.match(/^\/(news|opinion)\/([^/?#]+)/);
-  if (!match) return null;
-
-  // Query `?media=` is the legacy media contract. It is parsed only after
-  // path-based media routes so canonical `/photo/:mediaId` paths win.
-  const type = match[1];
-  const id = match[2];
-  const params =
-    type === "opinion"
-      ? { opinionId: id, mediaId }
-      : { newsId: id, mediaId };
-  return { type, params };
+  return null;
 }
 
 /**

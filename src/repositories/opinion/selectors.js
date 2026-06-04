@@ -1,6 +1,5 @@
 import { normalizeProfileHandle } from "../profile/normalizers";
 import { toNewsTimestamp } from "../shared/dateContract";
-import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "../shared/apiRepository";
 import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../features/feeds/repositories/feedDocumentRepository";
 
 function normalizeForumToken(value) {
@@ -25,20 +24,6 @@ function buildMockOpinions() {
  */
 export function getAllOpinions() {
   return buildMockOpinions();
-}
-
-/**
- * Retrieves canonical opinions from the backend or mock repository.
- *
- * @returns {Promise<Array<Object>>} Hydrated opinions.
- */
-export function listAllOpinions() {
-  return resolveApiOrMock({
-    path: "/opinions",
-    mockResolver: getAllOpinions,
-    validate: isArrayPayload,
-    fallbackLabel: "opinions",
-  });
 }
 
 /**
@@ -103,23 +88,4 @@ export function getOpinionById(opinionId) {
         String(opinion.publicId) === String(opinionId)
     ) ?? null
   );
-}
-
-/**
- * Retrieves one opinion by id from the backend or mock repository.
- *
- * @param {string|number} opinionId Opinion id.
- * @returns {Promise<Object|null>} Opinion record or null.
- */
-export function fetchOpinionById(opinionId) {
-  if (!opinionId) {
-    return Promise.resolve(null);
-  }
-
-  return resolveApiOrMock({
-    path: `/opinions/${encodeURIComponent(opinionId)}`,
-    mockResolver: () => getOpinionById(opinionId),
-    validate: (payload) => payload === null || isObjectPayload(payload),
-    fallbackLabel: "opinion",
-  });
 }

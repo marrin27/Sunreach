@@ -9,8 +9,9 @@ import {
   FOLLOWING_PROFILES_DATASET,
   FOLLOWING_SUGGESTIONS_DATASET,
 } from "../../../mockData/following";
+import http, { isMockApiMode } from "../../../api/httpClient";
 import { hydrateProfileEntry } from "../../../repositories/profile/selectors";
-import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
+import { normalizeProfileShape } from "../../../repositories/shared/normalizers";
 
 /**
  * Retrieves profiles followed by the current user.
@@ -29,13 +30,17 @@ export function getFollowingProfiles() {
  *
  * @returns {Promise<Array<Object>>} Hydrated followed profiles.
  */
-export function listFollowingProfiles() {
-  return resolveApiOrMock({
-    path: "/following/profiles",
-    mockResolver: getFollowingProfiles,
-    validate: isArrayPayload,
-    fallbackLabel: "following profiles",
-  });
+export async function listFollowingProfiles() {
+  if (isMockApiMode()) {
+    return getFollowingProfiles();
+  }
+
+  const payload = await http.get("/users");
+  if (!Array.isArray(payload?.items)) {
+    throw new Error("La respuesta de usuarios seguidos no es valida");
+  }
+
+  return payload.items.map(normalizeProfileShape);
 }
 
 /**
@@ -55,13 +60,8 @@ export function getFollowingSuggestions() {
  *
  * @returns {Promise<Array<Object>>} Hydrated suggested profiles.
  */
-export function listFollowingSuggestions() {
-  return resolveApiOrMock({
-    path: "/following/suggestions",
-    mockResolver: getFollowingSuggestions,
-    validate: isArrayPayload,
-    fallbackLabel: "following suggestions",
-  });
+export async function listFollowingSuggestions() {
+  return getFollowingSuggestions();
 }
 
 /**

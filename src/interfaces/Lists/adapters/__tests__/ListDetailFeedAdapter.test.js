@@ -14,7 +14,7 @@ import { createListDetailFeedBehaviorContract } from "../ListDetailFeedAdapter";
 describe("ListDetailFeedAdapter", () => {
   it("card-click abre detalle con returnTo de lista", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
-    const news = { id: "list-news-1" };
+    const news = { id: "list-news-1", handle: "@radardeportivo" };
     const contract = createListDetailFeedBehaviorContract({
       openFeedDetail,
       originPath: "/lists/lista-1",
@@ -29,8 +29,8 @@ describe("ListDetailFeedAdapter", () => {
         originPath: "/lists/lista-1",
       },
     });
-    expect(FeedRouteService.appendReturnTo("/news/list-news-1", "/lists/lista-1")).toBe(
-      "/news/list-news-1?returnTo=%2Flists%2Flista-1"
+    expect(FeedRouteService.appendReturnTo("/u/radardeportivo/news/list-news-1", "/lists/lista-1")).toBe(
+      "/u/radardeportivo/news/list-news-1?returnTo=%2Flists%2Flista-1"
     );
   });
 
