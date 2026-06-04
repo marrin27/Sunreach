@@ -1,10 +1,8 @@
-"use client";
-
-import { use, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { getForoByRouteOrId } from "@/features/forums/repositories";
 import { ForumsPageRouteStandalone } from "@/application/pages/ForumsPageRoute";
-import NextRouteHost from "@/application/routeShell/NextRouteHost";
+import BrowserRouteHost from "@/application/routeShell/BrowserRouteHost";
 import { FORUMS_PATH } from "@/application/navigation/paths";
 
 export default function ForumRoutePageShell({
@@ -12,16 +10,17 @@ export default function ForumRoutePageShell({
   getPathname,
   getStandaloneProps,
 }) {
-  const router = useRouter();
-  const routeParams = use(params);
+  const navigate = useNavigate();
+  const routerParams = useParams();
+  const routeParams = params ?? routerParams;
   const forumId = routeParams?.forumId;
   const resolvedForum = forumId ? getForoByRouteOrId(forumId) : null;
   const normalizedForumRouteId = resolvedForum?.routeId ?? null;
   const isInvalidForumRoute = Boolean(forumId) && !resolvedForum;
   useEffect(() => {
     if (!isInvalidForumRoute) return;
-    router.replace(FORUMS_PATH);
-  }, [isInvalidForumRoute, router]);
+    navigate(FORUMS_PATH, { replace: true });
+  }, [isInvalidForumRoute, navigate]);
 
   if (isInvalidForumRoute) return null;
 
@@ -29,13 +28,13 @@ export default function ForumRoutePageShell({
   const standaloneProps = getStandaloneProps?.({ normalizedForumRouteId, routeParams }) ?? {};
 
   return (
-    <NextRouteHost>
+    <BrowserRouteHost>
       <ForumsPageRouteStandalone
         pathname={pathname}
         forumId={normalizedForumRouteId}
-        onNavigatePath={(targetPath) => router.push(targetPath)}
+        onNavigatePath={(targetPath) => navigate(targetPath)}
         {...standaloneProps}
       />
-    </NextRouteHost>
+    </BrowserRouteHost>
   );
 }

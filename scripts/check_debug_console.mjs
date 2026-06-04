@@ -1,7 +1,8 @@
+import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
-const ROOTS = ["app", "src"];
+const ROOTS = ["src"];
 const EXTENSIONS = new Set([".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx"]);
 const FORBIDDEN_PATTERNS = [
   { label: "viewport debug marker", pattern: /viewport-debug/ },
@@ -27,7 +28,8 @@ async function collectFiles(directory) {
   return files;
 }
 
-const checkedFiles = (await Promise.all(ROOTS.map(collectFiles))).flat();
+const existingRoots = ROOTS.filter((root) => existsSync(root));
+const checkedFiles = (await Promise.all(existingRoots.map(collectFiles))).flat();
 const violations = [];
 
 for (const file of checkedFiles) {
@@ -49,4 +51,4 @@ if (violations.length > 0) {
   process.exit(1);
 }
 
-console.log(`✅ No debug console output found in ${checkedFiles.length} app/source files`);
+console.log(`No debug console output found in ${checkedFiles.length} source files`);

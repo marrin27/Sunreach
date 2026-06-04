@@ -1,14 +1,12 @@
-"use client";
-
 import { useCallback } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useLocation, useNavigate } from "react-router-dom";
 import { FeedDetailPanel, OpinionDetailPanel } from "@/components/feeds";
-import NextRouteHost from "@/application/routeShell/NextRouteHost";
+import BrowserRouteHost from "@/application/routeShell/BrowserRouteHost";
 import { buildProfileNavigationPath } from "@/application/routeAdapters/profile/profileNavigation";
 import { HOME_PATH } from "@/application/navigation/paths";
 
 /**
- * FeedEntityNextPage component.
+ * FeedEntityBrowserPage component.
  *
  * Renders a standalone route host for feed entity detail pages.
  * Supports opinion detail and generic feed detail panels, plus profile navigation.
@@ -19,31 +17,31 @@ import { HOME_PATH } from "@/application/navigation/paths";
  * @param {string|null} [props.fallbackBackPath=null] - Fallback path when closing the detail.
  * @returns {import("react").ReactElement} The feed entity route page.
  */
-export default function FeedEntityNextPage({ entityType, entity, fallbackBackPath = null }) {
-  const router = useRouter();
-  const pathname = usePathname() ?? "";
-  const searchParams = useSearchParams();
+export default function FeedEntityBrowserPage({ entityType, entity, fallbackBackPath = null }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const pathname = location.pathname ?? "";
+  const search = location.search ?? "";
 
   const handleBack = useCallback(() => {
-    router.replace(fallbackBackPath ?? HOME_PATH);
-  }, [fallbackBackPath, router]);
+    navigate(fallbackBackPath ?? HOME_PATH, { replace: true });
+  }, [fallbackBackPath, navigate]);
 
   const handleOpenProfile = useCallback(
     (profile) => {
-      const searchText = searchParams?.toString?.() ?? "";
-      const currentPath = `${pathname}${searchText ? `?${searchText}` : ""}`;
+      const currentPath = `${pathname}${search}`;
       const profilePath = buildProfileNavigationPath(profile, {
         currentPath,
         fallbackPath: fallbackBackPath ?? HOME_PATH,
       });
       if (!profilePath) return;
-      router.push(profilePath);
+      navigate(profilePath);
     },
-    [fallbackBackPath, pathname, router, searchParams]
+    [fallbackBackPath, navigate, pathname, search]
   );
 
   return (
-    <NextRouteHost>
+    <BrowserRouteHost>
       {entityType === "opinion" ? (
         <OpinionDetailPanel opinion={entity} onBack={handleBack} onOpenProfile={handleOpenProfile} disableRouteShell={false} />
       ) : (
@@ -57,6 +55,6 @@ export default function FeedEntityNextPage({ entityType, entity, fallbackBackPat
           disableRouteShell={false}
         />
       )}
-    </NextRouteHost>
+    </BrowserRouteHost>
   );
 }

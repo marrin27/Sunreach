@@ -3,16 +3,16 @@ import { render } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import FeedItemList from "./FeedItemList";
 
-const newsCardMock = jest.fn(() => null);
+const mockNewsCard = jest.fn(() => null);
 
-jest.mock("../news/NewsCard", () => (props) => newsCardMock(props));
-jest.mock("../opinion/card/OpinionCard", () => (props) => newsCardMock(props));
+jest.mock("../news/NewsCard", () => (props) => mockNewsCard(props));
+jest.mock("../opinion/card/OpinionCard", () => (props) => mockNewsCard(props));
 
 const renderWithI18n = (ui) => render(<I18nProvider>{ui}</I18nProvider>);
 
 describe("FeedItemList contract boundary", () => {
   beforeEach(() => {
-    newsCardMock.mockClear();
+    mockNewsCard.mockClear();
   });
 
   it("entrega feedBehaviorContract como superficie semantica unica", () => {
@@ -26,12 +26,12 @@ describe("FeedItemList contract boundary", () => {
       />
     );
 
-    expect(newsCardMock).toHaveBeenCalledWith(
+    expect(mockNewsCard).toHaveBeenCalledWith(
       expect.objectContaining({
         feedBehaviorContract: contract,
       })
     );
-    expect(newsCardMock.mock.calls[0][0]).not.toHaveProperty("onSelect");
+    expect(mockNewsCard.mock.calls[0][0]).not.toHaveProperty("onSelect");
   });
 
   it("mantiene props visuales y acciones internas explicitas", () => {
@@ -49,7 +49,7 @@ describe("FeedItemList contract boundary", () => {
       />
     );
 
-    expect(newsCardMock).toHaveBeenCalledWith(
+    expect(mockNewsCard).toHaveBeenCalledWith(
       expect.objectContaining({
         onEditNews,
         onOpenProfile,

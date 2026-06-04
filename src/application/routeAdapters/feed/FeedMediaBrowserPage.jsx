@@ -1,18 +1,16 @@
-"use client";
-
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useLocation, useNavigate } from "react-router-dom";
 import { FeedMediaViewer } from "@/components/feeds/media/FeedMediaViewer";
 import NewsDetailPanel from "@/components/feeds/news/NewsDetailPanel";
 import OpinionDetailPanel from "@/components/feeds/opinion/detailPanel/OpinionDetailPanel";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import { logFeedDebug } from "@/features/feeds/routing/feedDebug";
-import NextRouteHost from "@/application/routeShell/NextRouteHost";
+import BrowserRouteHost from "@/application/routeShell/BrowserRouteHost";
 import { buildProfileNavigationPath } from "@/application/routeAdapters/profile/profileNavigation";
 import { HOME_PATH } from "@/application/navigation/paths";
 
 /**
- * FeedMediaNextPage component.
+ * FeedMediaBrowserPage component.
  *
  * Renders the media viewer route for a feed entity, handling navigation,
  * active media index, profile opening, and safe closing paths.
@@ -26,7 +24,7 @@ import { HOME_PATH } from "@/application/navigation/paths";
  * @param {string} [props.search=""] - Search query string to preserve.
  * @returns {import("react").ReactElement} The feed media route page.
  */
-export default function FeedMediaNextPage({
+export default function FeedMediaBrowserPage({
   entityType = "news",
   entity,
   mediaItems,
@@ -34,8 +32,9 @@ export default function FeedMediaNextPage({
   returnPath,
   search = "",
 }) {
-  const router = useRouter();
-  const pathname = usePathname() ?? "";
+  const navigate = useNavigate();
+  const location = useLocation();
+  const pathname = location.pathname ?? "";
   const [activeIndex, setActiveIndex] = useState(initialActiveIndex);
   const normalizedSearch = String(search ?? "");
   const searchWithPrefix = normalizedSearch
@@ -51,8 +50,8 @@ export default function FeedMediaNextPage({
       activeIndex,
       activeMediaId: mediaItems?.[activeIndex]?.id ?? null,
     });
-    router.replace(returnPath ?? HOME_PATH);
-  }, [activeIndex, mediaItems, pathname, returnPath, router]);
+    navigate(returnPath ?? HOME_PATH, { replace: true });
+  }, [activeIndex, mediaItems, navigate, pathname, returnPath]);
 
   const handleOpenProfile = useCallback(
     (profile) => {
@@ -62,9 +61,9 @@ export default function FeedMediaNextPage({
         fallbackPath: returnPath ?? HOME_PATH,
       });
       if (!profilePath) return;
-      router.push(profilePath);
+      navigate(profilePath);
     },
-    [pathname, returnPath, router, searchWithPrefix]
+    [navigate, pathname, returnPath, searchWithPrefix]
   );
 
   const activeMediaItem = useMemo(() => {
@@ -95,9 +94,9 @@ export default function FeedMediaNextPage({
         nextPathWithQuery,
         selectedMediaId: nextMediaItem.id,
       });
-      router.replace(nextPathWithQuery);
+      navigate(nextPathWithQuery, { replace: true });
     },
-    [pathname, returnPath, router, searchWithPrefix]
+    [navigate, pathname, returnPath, searchWithPrefix]
   );
 
   const handleNext = useCallback(() => {
@@ -133,7 +132,7 @@ export default function FeedMediaNextPage({
   }, [activeIndex, currentRouteMediaId, mediaItems, navigateToMediaPath, pathname]);
 
   return (
-    <NextRouteHost>
+    <BrowserRouteHost>
       <FeedMediaViewer
         item={entity}
         mediaItems={mediaItems}
@@ -165,6 +164,6 @@ export default function FeedMediaNextPage({
             : null
         }
       />
-    </NextRouteHost>
+    </BrowserRouteHost>
   );
 }

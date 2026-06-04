@@ -1,32 +1,26 @@
 import { useCallback, useMemo } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useLocation, useNavigate } from "react-router-dom";
 
 /**
- * Adapts Next navigation hooks to the app's location contract.
+ * Adapts browser navigation hooks to the app's location contract.
  *
  * @returns {Object} Current pathname, search string, and null state placeholder.
  */
 export function useClientLocation() {
-  const pathname = usePathname() ?? "/";
-  const searchParams = useSearchParams();
-
-  const search = useMemo(() => {
-    const query = searchParams?.toString() ?? "";
-    return query ? `?${query}` : "";
-  }, [searchParams]);
+  const location = useLocation();
 
   return useMemo(
     () => ({
-      pathname,
-      search,
-      state: null,
+      pathname: location.pathname || "/",
+      search: location.search || "",
+      state: location.state ?? null,
     }),
-    [pathname, search]
+    [location.pathname, location.search, location.state]
   );
 }
 
 /**
- * Adapts Next router navigation to the app's navigate callback contract.
+ * Adapts React Router navigation to the app's navigate callback contract.
  *
  * Supports `navigate(-1)` for back navigation and `{ replace: true }` for route
  * replacement, matching the subset used by feed/detail navigation.
@@ -34,27 +28,20 @@ export function useClientLocation() {
  * @returns {Function} Navigation callback.
  */
 export function useClientNavigate() {
-  const router = useRouter();
+  const navigate = useNavigate();
 
   return useCallback(
     (target, options = {}) => {
       if (typeof target === "number") {
-        if (target === -1) {
-          router.back();
-        }
+        navigate(target);
         return;
       }
 
       const normalizedTarget = String(target ?? "").trim();
       if (!normalizedTarget) return;
 
-      if (options?.replace) {
-        router.replace(normalizedTarget);
-        return;
-      }
-
-      router.push(normalizedTarget);
+      navigate(normalizedTarget, { replace: Boolean(options?.replace) });
     },
-    [router]
+    [navigate]
   );
 }

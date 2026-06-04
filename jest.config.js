@@ -1,16 +1,12 @@
-const nextJest = require("next/jest");
-
-const createJestConfig = nextJest({
-  dir: "./",
-});
-
-const customJestConfig = {
+module.exports = {
   testEnvironment: "jest-environment-jsdom",
   setupFilesAfterEnv: ["<rootDir>/src/setupTests.js"],
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
+    "\\.(css|less|sass|scss)$": "<rootDir>/src/test-utils/styleMock.js",
   },
-  testPathIgnorePatterns: ["<rootDir>/.next/", "<rootDir>/node_modules/"],
+  transform: {
+    "^.+\\.[jt]sx?$": "babel-jest",
+  },
+  testPathIgnorePatterns: ["<rootDir>/node_modules/"],
 };
-
-module.exports = createJestConfig(customJestConfig);

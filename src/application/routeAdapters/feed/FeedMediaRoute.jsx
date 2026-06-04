@@ -1,25 +1,20 @@
-import { notFound } from "next/navigation";
-import FeedMediaNextPage from "@/application/routeAdapters/feed/FeedMediaNextPage";
-import { resolveServerRouteProps } from "@/application/routeShell/resolveServerRouteProps";
+import FeedMediaBrowserPage from "@/application/routeAdapters/feed/FeedMediaBrowserPage";
 import { resolveFeedRouteEntity } from "@/features/feeds/repositories/feedDocumentRepository";
 import { resolveMediaSelection, resolveMediaReturnPath } from "@/application/routeAdapters/feed/feedMediaRouteUtils";
 import { resolveNonMediaReturnTo } from "@/application/routeAdapters/feed/feedNavigationPaths";
 import { ROUTE_PATHS } from "@/application/navigation/paths";
+import NotFoundPage from "@/interfaces/NotFound";
 
-export default async function FeedMediaRoute({ scope, params, searchParams }) {
-  const { params: resolvedParams, searchParams: resolvedSearchParams } = await resolveServerRouteProps({
-    params,
-    searchParams,
-  });
-
-  const ownerSlug = resolvedParams?.ownerSlug;
-  const feedType = resolvedParams?.feedType;
-  const publicId = resolvedParams?.publicId;
-  const mediaId = resolvedParams?.mediaId;
+export default function FeedMediaRoute({ scope, params, searchParams }) {
+  const resolvedSearchParams = searchParams ?? {};
+  const ownerSlug = params?.ownerSlug;
+  const feedType = params?.feedType;
+  const publicId = params?.publicId;
+  const mediaId = params?.mediaId;
   const resolved = resolveFeedRouteEntity({ scope, ownerSlug, feedType, publicId });
 
   if (!resolved || !mediaId) {
-    notFound();
+    return <NotFoundPage />;
   }
 
   const { mediaItems, activeIndex } = resolveMediaSelection({
@@ -29,7 +24,7 @@ export default async function FeedMediaRoute({ scope, params, searchParams }) {
   });
 
   if (!mediaItems.length || activeIndex < 0) {
-    notFound();
+    return <NotFoundPage />;
   }
 
   const detailPath = ROUTE_PATHS.feedDetail(scope, ownerSlug, feedType, publicId);
@@ -43,7 +38,7 @@ export default async function FeedMediaRoute({ scope, params, searchParams }) {
   const search = new URLSearchParams(resolvedSearchParams ?? {}).toString();
 
   return (
-    <FeedMediaNextPage
+    <FeedMediaBrowserPage
       entityType={resolved.entityType}
       entity={resolved.entity}
       mediaItems={mediaItems}
