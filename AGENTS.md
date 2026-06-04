@@ -582,3 +582,12 @@ Objetivo: evitar helpers globales falsos, reducir acoplamiento accidental y mant
 - El frontend no debe normalizar datos que el backend ya normaliza. En peticiones al backend debe enviar el valor introducido por el usuario, salvo validaciones locales simples y evidentes de formato o UX.
 - Permitido en frontend: comprobar campos obligatorios, longitud minima/maxima, formato basico facilmente verificable, estado optimista reversible, adaptacion DTO->modelo UI y normalizacion de compatibilidad como `_id` -> `id`.
 - Prohibido en frontend cuando haya backend real: normalizar emails/handles antes de enviarlos, decidir permisos finales, aplicar reglas de negocio persistentes, generar identificadores definitivos, calcular contadores oficiales o crear entidades relacionadas que pertenezcan al dominio del backend.
+
+## Regla critica: usuarios seguidos y feed de Home
+
+- Home no puede convertir "todos los usuarios/perfiles existentes" en "usuarios seguidos".
+- Si existe endpoint de seguidos o feed personalizado, la lista de usuarios seguidos debe salir exclusivamente del backend autenticado, por ejemplo `GET /api/v1/users` o `GET /api/v1/feeds?source=users`.
+- Los datasets globales de perfiles (`profiles`, `PROFILE_DATASET`, fixtures o mocks completos) solo pueden usarse para hidratar identidad visual de entidades ya recibidas, no para decidir a quien sigue el usuario logueado.
+- En `src/interfaces/Home/hooks/useHomeFeedState.js`, el tab "Siguiendo" debe construir `subscriptions` y `timelineNews` a partir de `listFollowingProfiles()` y del feed recibido; nunca a partir de una constante global de mocks como si representara al usuario autenticado.
+- En modo real, si falla la carga de usuarios seguidos o del feed personalizado, se muestra error/estado vacio controlado; no se debe hacer fallback a todos los perfiles.
+- Antes de tocar Home, Following, feeds o repositorios de perfiles, revisar que ningun cambio sustituye una lista autenticada por `getAllProfiles()`, `PROFILE_DATASET` o cualquier coleccion global.

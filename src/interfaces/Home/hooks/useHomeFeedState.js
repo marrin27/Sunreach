@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { HOME_LIMITS } from "../feature-data/home.limits";
-import { FOLLOWING_PROFILES } from "../../../features/following/repositories/followingRepository";
+import { listFollowingProfiles } from "../../../features/following/repositories/followingRepository";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
 import {
   HOME_FEED_TAB_IDS,
@@ -39,6 +39,7 @@ export default function useHomeFeedState({
   const [forumNewsCollection, setForumNewsCollection] = useState([]);
   const [isLoadingNews, setIsLoadingNews] = useState(true);
   const [newsError, setNewsError] = useState(null);
+  const [followingProfiles, setFollowingProfiles] = useState([]);
   const [timeReference, setTimeReference] = useState(() => Date.now());
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   const [activeFeedTab, setActiveFeedTab] = useState(normalizeHomeFeedTab(initialActiveFeedTab));
@@ -66,18 +67,37 @@ export default function useHomeFeedState({
   );
 
   const followingProfileIndex = useMemo(
-    () => buildFollowingProfileIndex(FOLLOWING_PROFILES),
-    []
+    () => buildFollowingProfileIndex(followingProfiles),
+    [followingProfiles]
+  );
+
+  const userNewsFromFollowedProfiles = useMemo(
+    () =>
+      userNewsCollection.filter((entry) => {
+        const normalizedHandle = entry.handle
+          ? normalizeProfileHandle(entry.handle, entry.id)
+          : null;
+
+        return Boolean(
+          (normalizedHandle && followingProfileIndex.get(normalizedHandle)) ||
+            followingProfileIndex.get(entry.authorId) ||
+            followingProfileIndex.get(entry.id) ||
+            (entry.displayName
+              ? followingProfileIndex.get(String(entry.displayName).toLowerCase())
+              : null)
+        );
+      }),
+    [followingProfileIndex, userNewsCollection]
   );
 
   const subscriptions = useMemo(
     () =>
       buildSubscriptions(
-        userNewsCollection,
+        userNewsFromFollowedProfiles,
         followingProfileIndex,
         normalizeProfileHandle
       ),
-    [userNewsCollection, followingProfileIndex]
+    [userNewsFromFollowedProfiles, followingProfileIndex]
   );
 
   const activeSubscription = useMemo(
@@ -86,8 +106,12 @@ export default function useHomeFeedState({
   );
 
   const timelineNews = useMemo(
-    () => filterTimelineNews(userNews, activeSubscriptionId),
-    [userNews, activeSubscriptionId]
+    () =>
+      filterTimelineNews(
+        userNewsFromFollowedProfiles.map((news) => decorateNews(news, timeReference)),
+        activeSubscriptionId
+      ),
+    [activeSubscriptionId, timeReference, userNewsFromFollowedProfiles]
   );
 
   const feedForumItems = useMemo(() => {
@@ -154,6 +178,24 @@ export default function useHomeFeedState({
 
     let isActive = true;
 
+    const loadFollowingProfiles = async () => {
+      try {
+        const profiles = await listFollowingProfiles();
+        if (!isActive) {
+          return;
+        }
+
+        setFollowingProfiles(Array.isArray(profiles) ? profiles : []);
+      } catch (error) {
+        if (!isActive) {
+          return;
+        }
+
+        console.error("Failed to load followed users", error);
+        setFollowingProfiles([]);
+      }
+    };
+
     const loadNews = async () => {
       setIsLoadingNews(true);
       setNewsError(null);
@@ -191,6 +233,7 @@ export default function useHomeFeedState({
       }
     };
 
+    loadFollowingProfiles();
     loadNews();
 
     // The repository is synchronous today, but the effect keeps the async guard
