@@ -31,5 +31,28 @@ export default defineConfig(({ mode }) => {
         "@": path.resolve(__dirname, "src"),
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            const normalizedId = id.replace(/\\/g, "/");
+            if (normalizedId.includes("/node_modules/")) {
+              return "vendor";
+            }
+            if (normalizedId.includes("/src/i18n/")) {
+              return "i18n";
+            }
+            if (
+              normalizedId.includes("/src/application/state/") ||
+              normalizedId.includes("/src/application/auth/") ||
+              normalizedId.includes("/src/application/routeShell/")
+            ) {
+              return "app-state";
+            }
+            return null;
+          },
+        },
+      },
+    },
   };
 });

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AppShellProvider } from "@/application/routeShell/context/AppShellContext";
 import { FeedInteractionProvider } from "@/components/feeds/behavior/context/FeedInteractionContext";
-import { createFeedNavigationContract } from "@/features/feeds/routing/feedNavigationContract";
 import resolveActiveSection from "@/application/routeShell/resolveActiveSection";
 import { resolveSafeReturnPath } from "@/application/navigation/query";
 import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "@/application/navigation/paths";
@@ -39,6 +38,18 @@ function resolveProfileFromOpenArgs(profileOrEvent, maybeProfile) {
   return profileOrEvent ?? maybeProfile ?? null;
 }
 
+function createDisabledFeedNavigationContract() {
+  const closeFeedSelection = ({ fallbackPath = HOME_PATH } = {}) => fallbackPath;
+
+  return {
+    openFeedDetail: () => null,
+    openFeedMedia: () => null,
+    closeFeedSelection,
+    closeFeedDetail: closeFeedSelection,
+    closeFeedMedia: closeFeedSelection,
+  };
+}
+
 export default function BrowserRouteHost({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -48,6 +59,9 @@ export default function BrowserRouteHost({ children }) {
   const searchText = search.replace(/^\?/, "");
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
+  const [feedNavigationContract, setFeedNavigationContract] = useState(() =>
+    createDisabledFeedNavigationContract()
+  );
 
   useEffect(() => {
     if (pathname === LOGIN_PATH || hasClientAuthSession()) return;
@@ -113,17 +127,26 @@ export default function BrowserRouteHost({ children }) {
     };
   }, [navigate, pathname, pendingSearchInput, pendingSearchQuery, search, searchParams]);
 
-  const feedNavigationContract = useMemo(
-    () =>
-      createFeedNavigationContract({
-        activeSection: appShellValue.activeSection,
-        navigateToPath: (targetPath, navigateOptions = {}) => {
-          if (!targetPath) return;
-          navigate(targetPath, { replace: Boolean(navigateOptions?.replace) });
-        },
-      }),
-    [appShellValue.activeSection, navigate]
-  );
+  useEffect(() => {
+    let isMounted = true;
+
+    import("@/features/feeds/routing/feedNavigationContract").then((module) => {
+      if (!isMounted) return;
+      setFeedNavigationContract(() =>
+        module.createFeedNavigationContract({
+          activeSection: appShellValue.activeSection,
+          navigateToPath: (targetPath, navigateOptions = {}) => {
+            if (!targetPath) return;
+            navigate(targetPath, { replace: Boolean(navigateOptions?.replace) });
+          },
+        })
+      );
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [appShellValue.activeSection, navigate]);
 
   return (
     <AppShellProvider value={appShellValue}>

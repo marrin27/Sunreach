@@ -1,25 +1,44 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import BrowserRouteHost from "@/application/routeShell/BrowserRouteHost";
 import { HOME_PATH, ROUTE_PATHS } from "@/application/navigation/paths";
-import { buildForumPath, buildHomeFeedPath, buildSearchResultsPath } from "@/application/navigation/viewPaths";
-import { resolveReservedScopePath, resolveReservedScopeTabPath, resolveScopeContext } from "@/application/routeAdapters/scope/scopedRouteUtils";
-import HomePageRoute from "@/application/pages/HomePageRoute";
-import { HomePageRouteStandalone } from "@/application/pages/HomePageRoute";
-import { ExplorePageRouteStandalone } from "@/application/pages/ExplorePageRoute";
-import { SearchPageRouteStandalone } from "@/application/pages/SearchPageRoute";
-import { TrendPageRouteStandalone } from "@/application/pages/TrendPageRoute";
-import { ForumsPageRouteStandalone } from "@/application/pages/ForumsPageRoute";
-import { FollowingPageRouteStandalone } from "@/application/pages/FollowingPageRoute";
-import { HistoryPageRouteStandalone } from "@/application/pages/HistoryPageRoute";
-import { NotificationsPageRouteStandalone } from "@/application/pages/NotificationsPageRoute";
-import { ListsPageRouteStandalone } from "@/application/pages/ListsPageRoute";
-import { SettingsPageRouteStandalone } from "@/application/pages/SettingsPageRoute";
-import { LoginPageRouteStandalone } from "@/application/pages/LoginPageRoute";
-import { ProfilePageRouteStandalone } from "@/application/pages/ProfilePageRoute";
-import FeedEntityRoute from "@/application/routeAdapters/feed/FeedEntityRoute";
-import FeedMediaRoute from "@/application/routeAdapters/feed/FeedMediaRoute";
-import NotFoundPage from "@/interfaces/NotFound";
-import { getForoByRouteOrId } from "@/features/forums/repositories";
+import { buildHomeFeedPath, buildSearchResultsPath } from "@/application/navigation/viewPaths";
+
+const HomePageRoute = lazy(() => import("@/application/pages/HomePageRoute"));
+const HomePageRouteStandalone = lazy(() =>
+  import("@/application/pages/HomePageRoute").then((module) => ({ default: module.HomePageRouteStandalone }))
+);
+const ExplorePageRouteStandalone = lazy(() =>
+  import("@/application/pages/ExplorePageRoute").then((module) => ({ default: module.ExplorePageRouteStandalone }))
+);
+const SearchPageRouteStandalone = lazy(() =>
+  import("@/application/pages/SearchPageRoute").then((module) => ({ default: module.SearchPageRouteStandalone }))
+);
+const TrendPageRouteStandalone = lazy(() =>
+  import("@/application/pages/TrendPageRoute").then((module) => ({ default: module.TrendPageRouteStandalone }))
+);
+const FollowingPageRouteStandalone = lazy(() =>
+  import("@/application/pages/FollowingPageRoute").then((module) => ({ default: module.FollowingPageRouteStandalone }))
+);
+const HistoryPageRouteStandalone = lazy(() =>
+  import("@/application/pages/HistoryPageRoute").then((module) => ({ default: module.HistoryPageRouteStandalone }))
+);
+const NotificationsPageRouteStandalone = lazy(() =>
+  import("@/application/pages/NotificationsPageRoute").then((module) => ({ default: module.NotificationsPageRouteStandalone }))
+);
+const ListsPageRouteStandalone = lazy(() =>
+  import("@/application/pages/ListsPageRoute").then((module) => ({ default: module.ListsPageRouteStandalone }))
+);
+const SettingsPageRouteStandalone = lazy(() =>
+  import("@/application/pages/SettingsPageRoute").then((module) => ({ default: module.SettingsPageRouteStandalone }))
+);
+const LoginPageRouteStandalone = lazy(() =>
+  import("@/application/pages/LoginPageRoute").then((module) => ({ default: module.LoginPageRouteStandalone }))
+);
+const ForumsRoute = lazy(() => import("@/application/router/routes/ForumsRoute"));
+const ScopedProfileRoute = lazy(() => import("@/application/router/routes/ScopedProfileRoute"));
+const FeedEntityRouteHost = lazy(() => import("@/application/router/routes/FeedEntityRouteHost"));
+const NotFoundPage = lazy(() => import("@/interfaces/NotFound"));
 
 function useCurrentRoute() {
   const location = useLocation();
@@ -103,35 +122,6 @@ function TrendRoute() {
   );
 }
 
-function ForumsRoute({ mode }) {
-  const navigate = useNavigate();
-  const route = useCurrentRoute();
-  const params = useParams();
-  const routeForum = params.forumId ? getForoByRouteOrId(params.forumId) : null;
-
-  if (params.forumId && !routeForum) {
-    return <Navigate to={ROUTE_PATHS.forums} replace />;
-  }
-
-  const forumId = routeForum?.routeId ?? undefined;
-  const pathname = forumId ? buildForumPath(forumId, params.tab) : route.pathname;
-  const tab = mode === "overview-tab" ? params.tab : undefined;
-  const forumTab = mode === "forum-tab" ? params.tab : undefined;
-
-  return (
-    <HostedRoute>
-      <ForumsPageRouteStandalone
-        pathname={pathname}
-        search={route.searchWithPrefix}
-        tab={tab}
-        forumId={forumId}
-        forumTab={forumTab}
-        onNavigatePath={(targetPath) => navigate(targetPath)}
-      />
-    </HostedRoute>
-  );
-}
-
 function HistoryRoute() {
   const navigate = useNavigate();
   const route = useCurrentRoute();
@@ -198,81 +188,40 @@ function LoginRoute() {
   );
 }
 
-function ScopedProfileRoute({ withTab = false }) {
-  const [searchParams] = useSearchParams();
-  const params = useParams();
-  const reservedPath = withTab
-    ? resolveReservedScopeTabPath(params.scope, params.tab)
-    : resolveReservedScopePath(params.scope);
-
-  if (reservedPath) {
-    return <Navigate to={reservedPath} replace />;
-  }
-
-  const scopeContext = resolveScopeContext(params.scope);
-  if (!scopeContext || scopeContext.scopeType !== "profile") {
-    return (
-      <HostedRoute>
-        <NotFoundPage />
-      </HostedRoute>
-    );
-  }
-
-  return (
-    <HostedRoute>
-      <ProfilePageRouteStandalone
-        profileHandle={scopeContext.handle}
-        profileUserId={searchParams.get("userId") ?? undefined}
-        initialActiveTab={withTab ? params.tab : "news"}
-      />
-    </HostedRoute>
-  );
-}
-
-function FeedEntityRouteHost({ scope, media = false }) {
-  const [searchParams] = useSearchParams();
-  const params = useParams();
-  const searchParamsObject = Object.fromEntries(searchParams.entries());
-
-  return media ? (
-    <FeedMediaRoute scope={scope} params={params} searchParams={searchParamsObject} />
-  ) : (
-    <FeedEntityRoute scope={scope} params={params} searchParams={searchParamsObject} />
-  );
-}
-
 export default function AppRouter() {
   return (
-    <Routes>
-      <Route path="/" element={<Navigate to={HOME_PATH} replace />} />
-      <Route path="/login" element={<LoginRoute />} />
-      <Route path="/home" element={<HostedRoute><HomePageRoute /></HostedRoute>} />
-      <Route path="/home/tabs/:tab" element={<HomeTabRoute />} />
-      <Route path="/explore" element={<ExploreRoute />} />
-      <Route path="/explore/tabs/:tab" element={<ExploreTabRoute />} />
-      <Route path="/explore/search" element={<SearchRoute scope="explore" />} />
-      <Route path="/explore/trend/:trendId" element={<TrendRoute />} />
-      <Route path="/forums" element={<ForumsRoute />} />
-      <Route path="/forums/tabs/:tab" element={<ForumsRoute mode="overview-tab" />} />
-      <Route path="/forums/search" element={<SearchRoute scope="forums" />} />
-      <Route path="/forums/:forumId" element={<ForumsRoute mode="forum" />} />
-      <Route path="/forums/:forumId/tabs/:tab" element={<ForumsRoute mode="forum-tab" />} />
-      <Route path="/following" element={<HostedRoute><FollowingPageRouteStandalone /></HostedRoute>} />
-      <Route path="/history" element={<HistoryRoute />} />
-      <Route path="/history/tabs/:tab" element={<HistoryRoute />} />
-      <Route path="/notifications" element={<NotificationsRoute />} />
-      <Route path="/notifications/tabs/:tab" element={<NotificationsRoute />} />
-      <Route path="/lists" element={<ListsRoute />} />
-      <Route path="/lists/:listId" element={<ListsRoute />} />
-      <Route path="/settings" element={<SettingsRoute />} />
-      <Route path="/settings/:section" element={<SettingsRoute />} />
-      <Route path="/u/:ownerSlug/:feedType/:publicId" element={<FeedEntityRouteHost scope="u" />} />
-      <Route path="/u/:ownerSlug/:feedType/:publicId/:mediaType/:mediaId" element={<FeedEntityRouteHost scope="u" media />} />
-      <Route path="/f/:ownerSlug/:feedType/:publicId" element={<FeedEntityRouteHost scope="f" />} />
-      <Route path="/f/:ownerSlug/:feedType/:publicId/:mediaType/:mediaId" element={<FeedEntityRouteHost scope="f" media />} />
-      <Route path="/:scope/tabs/:tab" element={<ScopedProfileRoute withTab />} />
-      <Route path="/:scope" element={<ScopedProfileRoute />} />
-      <Route path="*" element={<HostedRoute><NotFoundPage /></HostedRoute>} />
-    </Routes>
+    <Suspense fallback={null}>
+      <Routes>
+        <Route path="/" element={<Navigate to={HOME_PATH} replace />} />
+        <Route path="/login" element={<LoginRoute />} />
+        <Route path="/home" element={<HostedRoute><HomePageRoute /></HostedRoute>} />
+        <Route path="/home/tabs/:tab" element={<HomeTabRoute />} />
+        <Route path="/explore" element={<ExploreRoute />} />
+        <Route path="/explore/tabs/:tab" element={<ExploreTabRoute />} />
+        <Route path="/explore/search" element={<SearchRoute scope="explore" />} />
+        <Route path="/explore/trend/:trendId" element={<TrendRoute />} />
+        <Route path="/forums" element={<ForumsRoute />} />
+        <Route path="/forums/tabs/:tab" element={<ForumsRoute mode="overview-tab" />} />
+        <Route path="/forums/search" element={<SearchRoute scope="forums" />} />
+        <Route path="/forums/:forumId" element={<ForumsRoute mode="forum" />} />
+        <Route path="/forums/:forumId/tabs/:tab" element={<ForumsRoute mode="forum-tab" />} />
+        <Route path="/following" element={<HostedRoute><FollowingPageRouteStandalone /></HostedRoute>} />
+        <Route path="/history" element={<HistoryRoute />} />
+        <Route path="/history/tabs/:tab" element={<HistoryRoute />} />
+        <Route path="/notifications" element={<NotificationsRoute />} />
+        <Route path="/notifications/tabs/:tab" element={<NotificationsRoute />} />
+        <Route path="/lists" element={<ListsRoute />} />
+        <Route path="/lists/:listId" element={<ListsRoute />} />
+        <Route path="/settings" element={<SettingsRoute />} />
+        <Route path="/settings/:section" element={<SettingsRoute />} />
+        <Route path="/u/:ownerSlug/:feedType/:publicId" element={<FeedEntityRouteHost scope="u" />} />
+        <Route path="/u/:ownerSlug/:feedType/:publicId/:mediaType/:mediaId" element={<FeedEntityRouteHost scope="u" media />} />
+        <Route path="/f/:ownerSlug/:feedType/:publicId" element={<FeedEntityRouteHost scope="f" />} />
+        <Route path="/f/:ownerSlug/:feedType/:publicId/:mediaType/:mediaId" element={<FeedEntityRouteHost scope="f" media />} />
+        <Route path="/:scope/tabs/:tab" element={<ScopedProfileRoute withTab />} />
+        <Route path="/:scope" element={<ScopedProfileRoute />} />
+        <Route path="*" element={<HostedRoute><NotFoundPage /></HostedRoute>} />
+      </Routes>
+    </Suspense>
   );
 }
