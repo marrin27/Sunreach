@@ -2,7 +2,7 @@
  * @file Defines the global provider stack mounted around every application route.
  */
 import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
-import { UserListsProvider } from "@/features/lists/contexts/UserListsContext";
+import { UserListsProvider } from "@/features/lists/contexts";
 import { MediaPlaybackProvider } from "@/components/feeds/media/context/MediaPlaybackContext";
 import { I18nProvider } from "@/i18n/I18nContext";
 import { UiStoreProvider } from "@/application/state/uiStore";

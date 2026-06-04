@@ -1,5 +1,5 @@
 import FeedMediaBrowserPage from "@/application/routeAdapters/feed/FeedMediaBrowserPage";
-import { resolveFeedRouteEntity } from "@/features/feeds/repositories/feedDocumentRepository";
+import { resolveFeedRouteEntity } from "@/features/feeds/repositories";
 import { resolveMediaSelection, resolveMediaReturnPath } from "@/application/routeAdapters/feed/feedMediaRouteUtils";
 import { resolveNonMediaReturnTo } from "@/application/routeAdapters/feed/feedNavigationPaths";
 import { ROUTE_PATHS } from "@/application/navigation/paths";

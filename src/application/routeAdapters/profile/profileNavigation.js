@@ -5,7 +5,7 @@ import {
 } from "@/application/navigation/query";
 import { HOME_PATH } from "@/application/navigation/paths";
 import { buildProfilePath } from "@/application/navigation/viewPaths";
-import { normalizeProfileHandle } from "@/repositories/profile/normalizers";
+import { normalizeProfileHandle } from "@/repositories/profile";
 
 /**
  * Removes display-only handle syntax before profile normalization.

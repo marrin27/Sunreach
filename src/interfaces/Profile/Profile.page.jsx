@@ -6,7 +6,7 @@ import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import { OpinionProfileProvider } from "@/components/feeds/profileActions/OpinionProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { getProfileByHandle } from "../../repositories/profile/selectors";
+import { getProfileByHandle } from "@/repositories/profile";
 import { ProfileAsideRail, ProfileHeader, ProfileTimeline } from "./parts";
 import ProfileEditorModal from "./parts/ProfileEditorModal";
 import { useProfileController } from "./hooks";

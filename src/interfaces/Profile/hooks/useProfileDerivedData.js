@@ -2,8 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { readClientAuthUser } from "@/application/auth/authSession";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
-import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
+import { getProfileByHandle, normalizeProfileHandle } from "@/repositories/profile";
 import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
 import { fetchProfilePageByUserId } from "../feature-data";
 

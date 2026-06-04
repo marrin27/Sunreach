@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import useDetailSelection from "../../../../../hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "../../../../../features/lists/repositories/listRepository";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { getOpinionsByProfileHandle } from "../../../../../repositories/opinion/selectors";
+import { getOpinionsByProfileHandle } from "@/repositories/opinion";
 import { getListDisplayName } from "../../../../../features/lists/model/listFormatting";
 import { createProfileFeedBehaviorContract } from "../../../adapters/ProfileFeedAdapter";
 import { buildProfileTabPath } from "@/application/navigation/viewPaths";

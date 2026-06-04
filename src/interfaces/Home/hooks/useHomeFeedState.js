@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { HOME_LIMITS } from "../feature-data/home.limits";
 import { listFollowingProfiles } from "../../../features/following/repositories/followingRepository";
-import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
+import { normalizeProfileHandle } from "@/repositories/profile";
 import {
   HOME_FEED_TAB_IDS,
   normalizeHomeFeedTab,

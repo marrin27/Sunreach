@@ -13,8 +13,7 @@ import { useViewStateScope } from "@/application/state/context/ViewStateScopeCon
 import { resolveViewStateScopeInitials } from "@/application/state/context/viewStateScope.helpers";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
-import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
+import { getProfileByHandle, normalizeProfileHandle } from "@/repositories/profile";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
 import { useI18n } from "@/i18n/I18nContext";
 import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";

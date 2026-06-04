@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { getProfileByHandle } from "@/repositories/profile";
 import useViewNavigationActions from "../../../hooks/useViewNavigationActions";
 
 /**

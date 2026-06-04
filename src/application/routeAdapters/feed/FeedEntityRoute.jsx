@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import FeedEntityBrowserPage from "@/application/routeAdapters/feed/FeedEntityBrowserPage";
 import { resolveDetailBackPathFromSearchParams } from "@/application/routeAdapters/feed/feedNavigationPaths";
 import { ROUTE_PATHS } from "@/application/navigation/paths";
-import { fetchFeedRouteDetail } from "@/features/feeds/repositories/feedDetailApi";
+import { fetchFeedRouteDetail } from "@/features/feeds/repositories";
 import NotFoundPage from "@/interfaces/NotFound";
 
 /**

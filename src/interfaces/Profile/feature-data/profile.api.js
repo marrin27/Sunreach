@@ -1,7 +1,7 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { adaptFeedEnvelopeItemToNews } from "@/features/feeds/repositories/feedEnvelopeAdapter";
-import { getProfileByHandle } from "@/repositories/profile/selectors";
-import { normalizeProfileShape } from "@/repositories/shared/normalizers";
+import { getProfileByHandle } from "@/repositories/profile";
+import { normalizeProfileShape } from "@/repositories/shared";
 import { isObjectPayload } from "@/repositories/shared/apiRepository";
 
 /**

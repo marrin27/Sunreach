@@ -1,5 +1,5 @@
 import { getForoByRouteId } from "@/features/forums/repositories";
-import { normalizeProfileHandle } from "@/repositories/profile/normalizers";
+import { normalizeProfileHandle } from "@/repositories/profile";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import { normalizeForumScope, parseScopeSegment } from "@/application/navigation/scopes";
 import {

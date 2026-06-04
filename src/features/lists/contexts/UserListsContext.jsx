@@ -2,8 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 import { LIST_LIMITS } from "../model/listLimits";
 import { LISTS_OVERVIEW, listListsOverview } from "../repositories/listRepository";
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "@/repositories/profile";
 
 const UserListsContext = createContext();
 

@@ -1,6 +1,6 @@
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { buildMockNews } from "../../../../repositories/news/selectors";
-import { getProfileByHandle, hydrateProfileEntry } from "../../../../repositories/profile/selectors";
+import { buildMockNews } from "@/repositories/news";
+import { getProfileByHandle, hydrateProfileEntry } from "@/repositories/profile";
 import { toNewsTimestamp } from "../../../../repositories/shared/dateContract";
 import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
 

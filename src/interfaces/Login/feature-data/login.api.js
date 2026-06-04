@@ -1,4 +1,4 @@
-import { normalizeProfileShape } from "../../../repositories/shared/normalizers";
+import { normalizeProfileShape } from "@/repositories/shared";
 import http from "@/api/httpClient";
 
 const MIN_PASSWORD_LENGTH = 8;

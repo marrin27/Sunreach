@@ -1,5 +1,5 @@
 import { formatRelativeTime } from "../../../utils/date";
-import { normalizeProfileHandle as normalizeProfileHandleFromDataset } from "../../../repositories/profile/normalizers";
+import { normalizeProfileHandle as normalizeProfileHandleFromDataset } from "@/repositories/profile";
 import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
 
 /**

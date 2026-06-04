@@ -1,5 +1,5 @@
 import { LISTS_FEATURED_SOURCES_DATASET, LISTS_OVERVIEW_DATASET } from "../lists";
-import { normalizeListShape, normalizeNewsShape, normalizeProfileShape } from "../../repositories/shared/normalizers";
+import { normalizeListShape, normalizeNewsShape, normalizeProfileShape } from "@/repositories/shared";
 import { PROFILE_DATASET } from "../profiles";
 import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../features/feeds/repositories/feedDocumentRepository";
 import commentsCollection from "../../../docs/mongodb-model/collections/comments.json";

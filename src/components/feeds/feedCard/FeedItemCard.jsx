@@ -6,7 +6,7 @@ import {
   deleteFeedItemVote,
   repostFeedItem,
   voteFeedItem,
-} from "@/features/feeds/repositories/feedReactionsApi";
+} from "@/features/feeds/repositories";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader/FeedItemHeader";
