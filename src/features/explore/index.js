@@ -6,3 +6,4 @@
  */
 
 export * from "./repositories/index.js";
+export * from "./model/index.js";

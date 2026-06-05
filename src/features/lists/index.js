@@ -7,3 +7,4 @@
 
 export * from "./repositories/index.js";
 export * from "./contexts/index.js";
+export * from "./model/index.js";

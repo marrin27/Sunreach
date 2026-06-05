@@ -8,3 +8,4 @@
 export * from "./repositories/index.js";
 export * from "./routing/index.js";
 export * from "./pagination/index.js";
+export * from "./model/index.js";
