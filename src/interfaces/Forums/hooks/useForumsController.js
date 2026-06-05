@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { getForoById, getForoByRouteOrId } from "../../../features/forums/repositories";
 import { FORUMS_FEATURED_SOURCES, FORUMS_MAIN_TABS, FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
-import { useAppShell } from "@/application/routeShell/context/AppShellContext";
+import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useDetailSelection from "../../../hooks/useDetailSelection";
 import useRememberState from "../../../hooks/useRememberState";
@@ -14,7 +14,7 @@ import { resolveViewStateScopeInitials } from "@/application/state/context/viewS
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle, normalizeProfileHandle } from "@/repositories/profile";
-import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
+import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import { useI18n } from "@/i18n/I18nContext";
 import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import {

@@ -9,7 +9,7 @@ import NewsComposerModal from "../../components/modals/NewsComposerModal";
 import EntityFilterBar from "../../components/bars/EntityFilterBar/EntityFilterBar";
 import ContextNoticeBar from "../../components/bars/ContextNoticeBar";
 import { TabsNav } from "../../components/menus/TabsNav";
-import { useAppShell } from "@/application/routeShell/context/AppShellContext";
+import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";

@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { useAppShell } from "@/application/routeShell/context/AppShellContext";
+import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import useProfileNavigation from "@/hooks/useProfileNavigation";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 

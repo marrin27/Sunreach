@@ -1,4 +1,4 @@
-import { LISTS_FEATURED_SOURCES } from "../../../features/lists/repositories/listRepository";
+import { LISTS_FEATURED_SOURCES } from "../../../features/lists/repositories/lists.repository";
 export { CURRENT_USER } from "../../../repositories/profile/currentUser";
 
 /**

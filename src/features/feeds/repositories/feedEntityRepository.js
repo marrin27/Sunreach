@@ -7,7 +7,7 @@
  */
 import { buildMockNews } from "@/repositories/news/selectors";
 import { getOpinionById } from "@/repositories/opinion/selectors";
-import { getListsOverview } from "@/features/lists/repositories/listRepository";
+import { getListsOverview } from "@/features/lists/repositories/lists.repository";
 import { getNotificationNews } from "@/features/notifications/repositories/notificationRepository";
 import { getHistoryNews } from "@/features/history/repositories/historyRepository";
 import {

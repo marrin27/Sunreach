@@ -3,14 +3,14 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
+import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import { HISTORY_LIMITS } from "../feature-data/history.limits";
 import { getProfileByHandle } from "@/repositories/profile";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useRememberState from "../../../hooks/useRememberState";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
-import { useAppShell } from "@/application/routeShell/context/AppShellContext";
+import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import {
   HISTORY_PEOPLE,

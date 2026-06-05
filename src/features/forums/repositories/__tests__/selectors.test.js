@@ -1,7 +1,7 @@
 import {
   canCreateOrJoinMoreForums,
   getForosByMemberHandle,
-} from "../selectors";
+} from "../forums.selectors";
 
 describe("forums repository selectors", () => {
   it("resolves forum memberships with normalized profile handles", () => {

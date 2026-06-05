@@ -5,7 +5,7 @@ import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInte
 import { useUserLists } from "../../../../../features/lists/contexts/UserListsContext";
 import { useI18n } from "@/i18n/I18nContext";
 import useDetailSelection from "../../../../../hooks/useDetailSelection";
-import { LISTS_OVERVIEW } from "../../../../../features/lists/repositories/listRepository";
+import { LISTS_OVERVIEW } from "../../../../../features/lists/repositories/lists.repository";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getOpinionsByProfileHandle } from "@/repositories/opinion";
 import { getListDisplayName } from "../../../../../features/lists/model/listFormatting";

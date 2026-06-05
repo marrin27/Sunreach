@@ -9,7 +9,7 @@ import {
   communityVoices,
   exploreTimelines,
   exploreVoiceProfiles,
-} from "../../../../features/explore/repositories/exploreRepository";
+} from "../../../../features/explore/repositories/explore.repository";
 import {
   buildTrendDetailNarrative,
   findTrendById,
@@ -27,7 +27,7 @@ import useRememberState from "../../../../hooks/useRememberState";
 import usePersistOnUnmount from "../../../../hooks/usePersistOnUnmount";
 import useDetailSelection from "../../../../hooks/useDetailSelection";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
-import { useAppShell } from "@/application/routeShell/context/AppShellContext";
+import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { translateStatic } from "../../../../i18n/translateStatic";
 import { ROUTE_PATHS } from "@/application/navigation/paths";

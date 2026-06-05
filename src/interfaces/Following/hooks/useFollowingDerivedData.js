@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { FOLLOWING_LIMITS } from "../feature-data/following.limits";
 import { FOLLOWING_PROFILES } from "../../../features/following/repositories/followingRepository";
-import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
+import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import {
   buildFollowingProfiles,
   buildInitialProfilePreferences,

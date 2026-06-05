@@ -15,7 +15,7 @@ import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import {
   SEARCH_SUGGESTION_PROFILES as searchSuggestionProfiles,
   listSearchPeopleResults,
-} from "../../../features/search/repositories/searchRepository";
+} from "../../../features/search/repositories/search.repository";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "../../../features/search/config/searchSuggestionQuickActions";
 import { buildExploreTabPath, buildSearchResultsPath } from "@/application/navigation/viewPaths";
 import { buildSearchSuggestionEntries } from "../../../features/search/model/searchSuggestions";

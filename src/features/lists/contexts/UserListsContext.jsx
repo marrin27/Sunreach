@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 import { LIST_LIMITS } from "../model/listLimits";
-import { LISTS_OVERVIEW, listListsOverview } from "../repositories/listRepository";
+import { LISTS_OVERVIEW, listListsOverview } from "../repositories/lists.repository";
 import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "@/repositories/profile";
 
 const UserListsContext = createContext();

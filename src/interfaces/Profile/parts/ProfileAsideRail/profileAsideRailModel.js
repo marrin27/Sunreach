@@ -1,4 +1,4 @@
-import { getExploreParaTiTopTrends } from "../../../../features/explore/repositories/exploreRepository";
+import { getExploreParaTiTopTrends } from "../../../../features/explore/repositories/explore.repository";
 
 /**
  * Returns the standard trend items used in the Profile aside rail.

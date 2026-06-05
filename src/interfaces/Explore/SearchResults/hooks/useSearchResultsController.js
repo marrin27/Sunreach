@@ -10,14 +10,14 @@ import { buildSearchResultsPath } from "@/application/navigation/viewPaths";
 import {
   communityVoices,
   listCommunityVoices,
-} from "../../../../features/explore/repositories/exploreRepository";
+} from "../../../../features/explore/repositories/explore.repository";
 import {
   SEARCH_NEWS_RESULTS,
   SEARCH_PEOPLE_RESULTS,
   listSearchNewsResults,
   listSearchPeopleResults,
-} from "../../../../features/search/repositories/searchRepository";
-import { useAppShell } from "@/application/routeShell/context/AppShellContext";
+} from "../../../../features/search/repositories/search.repository";
+import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useExploreSearchContext } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";

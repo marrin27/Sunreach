@@ -1,4 +1,4 @@
-import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "../../../../features/search/repositories/searchRepository";
+import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "../../../../features/search/repositories/search.repository";
 import { translateStatic } from "../../../../i18n/translateStatic";
 import { toNewsTimestamp } from "../../../../repositories/shared/dateContract";
 

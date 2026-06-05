@@ -1,7 +1,7 @@
 import { Navigate, useParams, useSearchParams } from "react-router-dom";
-import BrowserRouteHost from "@/application/routeShell/BrowserRouteHost";
-import { resolveReservedScopePath, resolveReservedScopeTabPath, resolveScopeContext } from "@/application/routeAdapters/scope/scopedRouteUtils";
-import { ProfilePageRouteStandalone } from "@/application/pages/ProfilePageRoute";
+import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
+import { resolveReservedScopePath, resolveReservedScopeTabPath, resolveScopeContext } from "@/application/routeBridges/scope/scopedRouteUtils";
+import { ProfileViewRouteStandalone } from "@/application/routes/ProfileRoute";
 import NotFoundPage from "@/interfaces/NotFound";
 
 export default function ScopedProfileRoute({ withTab = false }) {
@@ -26,7 +26,7 @@ export default function ScopedProfileRoute({ withTab = false }) {
 
   return (
     <BrowserRouteHost>
-      <ProfilePageRouteStandalone
+      <ProfileViewRouteStandalone
         profileHandle={scopeContext.handle}
         profileUserId={searchParams.get("userId") ?? undefined}
         initialActiveTab={withTab ? params.tab : "news"}

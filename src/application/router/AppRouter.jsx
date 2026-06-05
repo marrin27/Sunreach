@@ -1,39 +1,39 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import BrowserRouteHost from "@/application/routeShell/BrowserRouteHost";
+import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { HOME_PATH, ROUTE_PATHS } from "@/application/navigation/paths";
 import { buildHomeFeedPath, buildSearchResultsPath } from "@/application/navigation/viewPaths";
 
-const HomePageRoute = lazy(() => import("@/application/pages/HomePageRoute"));
-const HomePageRouteStandalone = lazy(() =>
-  import("@/application/pages/HomePageRoute").then((module) => ({ default: module.HomePageRouteStandalone }))
+const HomeViewRoute = lazy(() => import("@/application/routes/HomeRoute"));
+const HomeViewRouteStandalone = lazy(() =>
+  import("@/application/routes/HomeRoute").then((module) => ({ default: module.HomeViewRouteStandalone }))
 );
-const ExplorePageRouteStandalone = lazy(() =>
-  import("@/application/pages/ExplorePageRoute").then((module) => ({ default: module.ExplorePageRouteStandalone }))
+const ExploreViewRouteStandalone = lazy(() =>
+  import("@/application/routes/ExploreRoute").then((module) => ({ default: module.ExploreViewRouteStandalone }))
 );
-const SearchPageRouteStandalone = lazy(() =>
-  import("@/application/pages/SearchPageRoute").then((module) => ({ default: module.SearchPageRouteStandalone }))
+const SearchViewRouteStandalone = lazy(() =>
+  import("@/application/routes/SearchRoute").then((module) => ({ default: module.SearchViewRouteStandalone }))
 );
-const TrendPageRouteStandalone = lazy(() =>
-  import("@/application/pages/TrendPageRoute").then((module) => ({ default: module.TrendPageRouteStandalone }))
+const TrendViewRouteStandalone = lazy(() =>
+  import("@/application/routes/TrendRoute").then((module) => ({ default: module.TrendViewRouteStandalone }))
 );
-const FollowingPageRouteStandalone = lazy(() =>
-  import("@/application/pages/FollowingPageRoute").then((module) => ({ default: module.FollowingPageRouteStandalone }))
+const FollowingViewRouteStandalone = lazy(() =>
+  import("@/application/routes/FollowingRoute").then((module) => ({ default: module.FollowingViewRouteStandalone }))
 );
-const HistoryPageRouteStandalone = lazy(() =>
-  import("@/application/pages/HistoryPageRoute").then((module) => ({ default: module.HistoryPageRouteStandalone }))
+const HistoryViewRouteStandalone = lazy(() =>
+  import("@/application/routes/HistoryRoute").then((module) => ({ default: module.HistoryViewRouteStandalone }))
 );
-const NotificationsPageRouteStandalone = lazy(() =>
-  import("@/application/pages/NotificationsPageRoute").then((module) => ({ default: module.NotificationsPageRouteStandalone }))
+const NotificationsViewRouteStandalone = lazy(() =>
+  import("@/application/routes/NotificationsRoute").then((module) => ({ default: module.NotificationsViewRouteStandalone }))
 );
-const ListsPageRouteStandalone = lazy(() =>
-  import("@/application/pages/ListsPageRoute").then((module) => ({ default: module.ListsPageRouteStandalone }))
+const ListsViewRouteStandalone = lazy(() =>
+  import("@/application/routes/ListsRoute").then((module) => ({ default: module.ListsViewRouteStandalone }))
 );
-const SettingsPageRouteStandalone = lazy(() =>
-  import("@/application/pages/SettingsPageRoute").then((module) => ({ default: module.SettingsPageRouteStandalone }))
+const SettingsViewRouteStandalone = lazy(() =>
+  import("@/application/routes/SettingsRoute").then((module) => ({ default: module.SettingsViewRouteStandalone }))
 );
-const LoginPageRouteStandalone = lazy(() =>
-  import("@/application/pages/LoginPageRoute").then((module) => ({ default: module.LoginPageRouteStandalone }))
+const LoginViewRouteStandalone = lazy(() =>
+  import("@/application/routes/LoginRoute").then((module) => ({ default: module.LoginRouteStandalone }))
 );
 const ForumsRoute = lazy(() => import("@/application/router/routes/ForumsRoute"));
 const ScopedProfileRoute = lazy(() => import("@/application/router/routes/ScopedProfileRoute"));
@@ -58,7 +58,7 @@ function HomeTabRoute() {
   const { tab } = useParams();
   return (
     <HostedRoute>
-      <HomePageRouteStandalone pathname={tab ? buildHomeFeedPath(tab) : HOME_PATH} tab={tab} />
+      <HomeViewRouteStandalone pathname={tab ? buildHomeFeedPath(tab) : HOME_PATH} tab={tab} />
     </HostedRoute>
   );
 }
@@ -68,7 +68,7 @@ function ExploreRoute() {
   const [searchParams] = useSearchParams();
   return (
     <HostedRoute>
-      <ExplorePageRouteStandalone
+      <ExploreViewRouteStandalone
         pathname={ROUTE_PATHS.explore}
         tab={searchParams.get("tab") ?? undefined}
         onNavigate={(targetPath) => navigate(targetPath)}
@@ -82,7 +82,7 @@ function ExploreTabRoute() {
   const { tab } = useParams();
   return (
     <HostedRoute>
-      <ExplorePageRouteStandalone
+      <ExploreViewRouteStandalone
         pathname={ROUTE_PATHS.exploreTab(tab)}
         tab={tab}
         onNavigate={(targetPath) => navigate(targetPath)}
@@ -97,7 +97,7 @@ function SearchRoute({ scope = "explore" }) {
   const pathname = scope === "forums" ? ROUTE_PATHS.forumsSearch : buildSearchResultsPath();
   return (
     <HostedRoute>
-      <SearchPageRouteStandalone
+      <SearchViewRouteStandalone
         scope={scope}
         pathname={pathname}
         search={route.searchWithPrefix}
@@ -113,7 +113,7 @@ function TrendRoute() {
   const route = useCurrentRoute();
   return (
     <HostedRoute>
-      <TrendPageRouteStandalone
+      <TrendViewRouteStandalone
         trendId={trendId}
         search={route.searchWithPrefix}
         onNavigatePath={(targetPath) => navigate(targetPath)}
@@ -128,7 +128,7 @@ function HistoryRoute() {
   const { tab } = useParams();
   return (
     <HostedRoute>
-      <HistoryPageRouteStandalone
+      <HistoryViewRouteStandalone
         pathname={route.fullPath}
         tab={tab}
         onNavigatePath={(targetPath) => navigate(targetPath)}
@@ -142,7 +142,7 @@ function NotificationsRoute() {
   const route = useCurrentRoute();
   return (
     <HostedRoute>
-      <NotificationsPageRouteStandalone pathname={route.pathname} tab={tab} />
+      <NotificationsViewRouteStandalone pathname={route.pathname} tab={tab} />
     </HostedRoute>
   );
 }
@@ -153,7 +153,7 @@ function ListsRoute() {
   const { listId } = useParams();
   return (
     <HostedRoute>
-      <ListsPageRouteStandalone
+      <ListsViewRouteStandalone
         pathname={route.pathname}
         listId={listId}
         onNavigatePath={(targetPath) => navigate(targetPath)}
@@ -168,7 +168,7 @@ function SettingsRoute() {
   const { section } = useParams();
   return (
     <HostedRoute>
-      <SettingsPageRouteStandalone
+      <SettingsViewRouteStandalone
         pathname={route.pathname}
         section={section}
         onNavigatePath={(targetPath) => navigate(targetPath)}
@@ -181,7 +181,7 @@ function LoginRoute() {
   const navigate = useNavigate();
   const route = useCurrentRoute();
   return (
-    <LoginPageRouteStandalone
+    <LoginViewRouteStandalone
       search={route.searchWithPrefix}
       onNavigatePath={(targetPath) => navigate(targetPath, { replace: true })}
     />
@@ -194,7 +194,7 @@ export default function AppRouter() {
       <Routes>
         <Route path="/" element={<Navigate to={HOME_PATH} replace />} />
         <Route path="/login" element={<LoginRoute />} />
-        <Route path="/home" element={<HostedRoute><HomePageRoute /></HostedRoute>} />
+        <Route path="/home" element={<HostedRoute><HomeViewRoute /></HostedRoute>} />
         <Route path="/home/tabs/:tab" element={<HomeTabRoute />} />
         <Route path="/explore" element={<ExploreRoute />} />
         <Route path="/explore/tabs/:tab" element={<ExploreTabRoute />} />
@@ -205,7 +205,7 @@ export default function AppRouter() {
         <Route path="/forums/search" element={<SearchRoute scope="forums" />} />
         <Route path="/forums/:forumId" element={<ForumsRoute mode="forum" />} />
         <Route path="/forums/:forumId/tabs/:tab" element={<ForumsRoute mode="forum-tab" />} />
-        <Route path="/following" element={<HostedRoute><FollowingPageRouteStandalone /></HostedRoute>} />
+        <Route path="/following" element={<HostedRoute><FollowingViewRouteStandalone /></HostedRoute>} />
         <Route path="/history" element={<HistoryRoute />} />
         <Route path="/history/tabs/:tab" element={<HistoryRoute />} />
         <Route path="/notifications" element={<NotificationsRoute />} />

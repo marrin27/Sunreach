@@ -4,4 +4,4 @@
  * Exports data access functions for the Explore feature.
  */
 
-export * from "./exploreRepository";
+export * from "./explore.repository";

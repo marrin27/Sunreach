@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useClientNavigate } from "@/application/navigation/clientNavigation";
 
-import { useAppShell } from "@/application/routeShell/context/AppShellContext";
+import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import useRememberState from "../../../hooks/useRememberState";

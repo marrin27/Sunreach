@@ -16,10 +16,10 @@ import AsideSearch from "../../aside/AsideSearch";
 import FeaturedSourcesPanel from "../../aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../aside/TrendPanel";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { useAppShell } from "@/application/routeShell/context/AppShellContext";
+import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
-import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
+import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
 

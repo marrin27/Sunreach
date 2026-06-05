@@ -6,8 +6,8 @@
  * helpers directly. The underlying files remain implementation details of the
  * simulated Forums backend.
  */
-export { MAX_FORUM_RULES } from "./constants";
-export { FOROS_FEATURED_SOURCES, FORUM_ROLE } from "./seed";
+export { MAX_FORUM_RULES } from "./forums.constants";
+export { FOROS_FEATURED_SOURCES, FORUM_ROLE } from "./forums.seed";
 export {
   canCreateOrJoinMoreForums,
   getAllForos,
@@ -22,7 +22,7 @@ export {
   listForosForTab,
   getForumMemberLimit,
   getForumRoleForHandle,
-} from "./selectors";
+} from "./forums.selectors";
 export {
   createForum,
   createForumRemote,
@@ -36,7 +36,7 @@ export {
   transferForumAdminRole,
   updateForum,
   updateForumRemote,
-} from "./mutations";
+} from "./forums.mutations";
 export {
   getForoCommunicationItems,
   getForoNewsItems,
@@ -52,6 +52,6 @@ export {
   publishForoDraftPublication,
   reportForumContent,
   createForumContentReport,
-} from "./content";
+} from "./forums.content";
 
-export { buildForumHomeFeedData, decorateForumNewsForFeed } from "./homeFeed";
+export { buildForumHomeFeedData, decorateForumNewsForFeed } from "./forums.homeFeed";

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/exploreRepository";
+import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import {
   NOTIFICATION_ITEMS,
   NOTIFICATION_NEWS,

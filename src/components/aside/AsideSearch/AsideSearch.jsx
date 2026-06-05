@@ -6,7 +6,7 @@ import {
 } from "react";
 
 import styles from "./AsideSearch.module.css";
-import { SEARCH_SUGGESTION_PROFILES } from "../../../features/search/repositories/searchRepository";
+import { SEARCH_SUGGESTION_PROFILES } from "../../../features/search/repositories/search.repository";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "../../../features/search/config/searchSuggestionQuickActions";
 import { getInitials } from "../../../utils/text";
 import { buildSearchSuggestionEntries } from "../../../features/search/model/searchSuggestions";

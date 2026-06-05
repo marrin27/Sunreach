@@ -1,8 +1,8 @@
 import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
-import BrowserRouteHost from "@/application/routeShell/BrowserRouteHost";
+import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { ROUTE_PATHS } from "@/application/navigation/paths";
 import { buildForumPath } from "@/application/navigation/viewPaths";
-import { ForumsPageRouteStandalone } from "@/application/pages/ForumsPageRoute";
+import { ForumsViewRouteStandalone } from "@/application/routes/ForumsRoute";
 import { getForoByRouteOrId } from "@/features/forums/repositories";
 
 function useCurrentRoute() {
@@ -30,7 +30,7 @@ export default function ForumsRoute({ mode }) {
 
   return (
     <BrowserRouteHost>
-      <ForumsPageRouteStandalone
+      <ForumsViewRouteStandalone
         pathname={pathname}
         search={route.searchWithPrefix}
         tab={tab}

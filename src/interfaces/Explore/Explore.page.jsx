@@ -10,7 +10,7 @@ import {
   exploreTabs,
   exploreTimelines,
   exploreVoiceProfiles,
-} from "../../features/explore/repositories/exploreRepository";
+} from "../../features/explore/repositories/explore.repository";
 import { getTrendSinceLabelKey } from "./feature-data/explore.trends";
 import { getInitials } from "../../utils/text";
 import ExploreSearchBar from "../../components/bars/ExploreSearchBar";
@@ -21,7 +21,7 @@ import { buildSearchResultsPath } from "@/application/navigation/viewPaths";
 import useParallelAsideScroll from "../../hooks/useParallelAsideScroll";
 import useProfileNavigation from "../../hooks/useProfileNavigation";
 import useViewNavigationActions from "../../hooks/useViewNavigationActions";
-import { useAppShell } from "@/application/routeShell/context/AppShellContext";
+import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { useI18n } from "@/i18n/I18nContext";

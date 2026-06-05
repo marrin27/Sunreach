@@ -4,4 +4,4 @@
  * Exports data access functions for the Lists feature.
  */
 
-export * from "./listRepository";
+export * from "./lists.repository";

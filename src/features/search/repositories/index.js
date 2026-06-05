@@ -4,4 +4,4 @@
  * Exports data access functions for the Search feature.
  */
 
-export * from "./searchRepository";
+export * from "./search.repository";
