@@ -1,8 +1,8 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
-import { HOME_PATH, ROUTE_PATHS } from "@/application/navigation/paths";
-import { buildHomeFeedPath, buildSearchResultsPath } from "@/application/navigation/viewPaths";
+import { HOME_PATH, ROUTE_PATHS } from "@/application/routing/paths";
+import { buildHomeFeedPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
 
 const HomeViewRoute = lazy(() => import("@/application/routes/HomeRoute"));
 const HomeViewRouteStandalone = lazy(() =>

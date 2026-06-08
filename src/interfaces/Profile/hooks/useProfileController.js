@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useClientNavigate } from "@/application/navigation/clientNavigation";
+import { useClientNavigate } from "@/application/routing/clientNavigation";
 
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
@@ -9,8 +9,8 @@ import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import useProfileDerivedData from "./useProfileDerivedData";
 import useProfileDetailActions from "./useProfileDetailActions";
 import useProfileNavigation from "./useProfileViewNavigation";
-import { buildProfileTabPath } from "@/application/navigation/viewPaths";
-import { buildPathWithQuery } from "@/application/navigation/query";
+import { buildProfileTabPath } from "@/application/routing/viewPaths";
+import { buildPathWithQuery } from "@/application/routing/query";
 
 /**
  * Coordinates Profile page state, route-backed tabs, scroll memory, and actions.

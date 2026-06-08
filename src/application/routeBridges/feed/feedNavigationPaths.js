@@ -1,5 +1,5 @@
-import { resolveSafeReturnPath } from "@/application/navigation/query";
-import { ROUTE_PATHS } from "@/application/navigation/paths";
+import { resolveSafeReturnPath } from "@/application/routing/query";
+import { ROUTE_PATHS } from "@/application/routing/paths";
 
 /**
  * Resolves the back path for feed detail and media routes.

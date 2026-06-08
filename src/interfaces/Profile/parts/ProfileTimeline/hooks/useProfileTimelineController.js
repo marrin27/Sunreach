@@ -10,7 +10,7 @@ import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getOpinionsByProfileHandle } from "@/repositories/opinion";
 import { getListDisplayName } from "../../../../../features/lists/model/listFormatting";
 import { createProfileFeedBehaviorContract } from "../../../adapters/ProfileFeedAdapter";
-import { buildProfileTabPath } from "@/application/navigation/viewPaths";
+import { buildProfileTabPath } from "@/application/routing/viewPaths";
 
 /**
  * Controls Profile timeline tabs, embedded detail fallback, and list actions.

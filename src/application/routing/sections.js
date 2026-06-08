@@ -1,4 +1,4 @@
-import { ROUTE_PATHS } from "@/application/navigation/paths";
+import { ROUTE_PATHS } from "@/application/routing/paths";
 import { translateStatic } from "@/i18n/translateStatic";
 
 /**

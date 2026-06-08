@@ -1,11 +1,11 @@
 import { useCallback } from "react";
-import { useClientNavigate } from "@/application/navigation/clientNavigation";
+import { useClientNavigate } from "@/application/routing/clientNavigation";
 
 import useHomeComposer from "./useHomeComposer";
 import useHomeFeedState from "./useHomeFeedState";
 import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
-import { buildHomeFeedPath } from "@/application/navigation/viewPaths";
+import { buildHomeFeedPath } from "@/application/routing/viewPaths";
 import { isMockApiMode } from "@/api/httpClient";
 import { buildHomeSourcesFromFeed, HOME_SOURCES } from "../feature-data";
 

@@ -3,7 +3,7 @@
  */
 import ListsPage from "@/interfaces/Lists";
 import ScopedViewRoute from "@/application/state/ScopedViewRoute";
-import { LISTS_PATH } from "@/application/navigation/paths";
+import { LISTS_PATH } from "@/application/routing/paths";
 
 export function ListsViewRouteView({ pathname, listId, onNavigatePath } = {}) {
   return (

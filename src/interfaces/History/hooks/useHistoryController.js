@@ -18,7 +18,7 @@ import {
   listHistoryNews,
   listHistoryPeople,
 } from "../../../features/history/repositories/historyRepository";
-import { buildHistoryTabPath } from "@/application/navigation/viewPaths";
+import { buildHistoryTabPath } from "@/application/routing/viewPaths";
 import { createHistoryFeedBehaviorContract } from "../adapters/HistoryFeedAdapter";
 import { createHistorySnapshot, persistHistorySnapshot } from "../state/historySnapshot";
 

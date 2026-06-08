@@ -17,7 +17,7 @@ import ExploreSearchBar from "../../components/bars/ExploreSearchBar";
 import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile";
 import { getProfileByHandle } from "../../repositories/profile/selectors";
 import { EXPLORE_LIMITS } from "./feature-data/explore.limits";
-import { buildSearchResultsPath } from "@/application/navigation/viewPaths";
+import { buildSearchResultsPath } from "@/application/routing/viewPaths";
 import useParallelAsideScroll from "../../hooks/useParallelAsideScroll";
 import useProfileNavigation from "../../hooks/useProfileNavigation";
 import useViewNavigationActions from "../../hooks/useViewNavigationActions";

@@ -1,4 +1,4 @@
-import { HOME_PATH } from "@/application/navigation/paths";
+import { HOME_PATH } from "@/application/routing/paths";
 
 /**
  * Returns a plain object or an empty object for invalid input.

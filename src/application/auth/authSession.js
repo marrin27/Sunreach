@@ -1,5 +1,5 @@
-import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/navigation/query";
-import { ROUTE_PATHS } from "@/application/navigation/paths";
+import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/routing/query";
+import { ROUTE_PATHS } from "@/application/routing/paths";
 
 export const AUTH_FROM_QUERY_KEY = "from";
 export const AUTH_TOKEN_COOKIE_KEY = "app_token";

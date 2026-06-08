@@ -5,7 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useClientNavigate } from "@/application/navigation/clientNavigation";
+import { useClientNavigate } from "@/application/routing/clientNavigation";
 
 import { SEARCH_INPUT_LIMITS } from "../../../features/search/config/searchLimits";
 import useRememberState from "../../../hooks/useRememberState";
@@ -17,7 +17,7 @@ import {
   listSearchPeopleResults,
 } from "../../../features/search/repositories/search.repository";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "../../../features/search/config/searchSuggestionQuickActions";
-import { buildExploreTabPath, buildSearchResultsPath } from "@/application/navigation/viewPaths";
+import { buildExploreTabPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
 import { buildSearchSuggestionEntries } from "../../../features/search/model/searchSuggestions";
 import { useI18n } from "@/i18n/I18nContext";
 

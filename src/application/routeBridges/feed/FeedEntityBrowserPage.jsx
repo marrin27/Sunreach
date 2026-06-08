@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { FeedDetailPanel, OpinionDetailPanel } from "@/components/feeds";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { buildProfileNavigationPath } from "@/application/routeBridges/profile/profileNavigation";
-import { HOME_PATH } from "@/application/navigation/paths";
+import { HOME_PATH } from "@/application/routing/paths";
 
 /**
  * FeedEntityBrowserPage component.

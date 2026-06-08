@@ -1,6 +1,6 @@
 import { render, waitFor } from "@testing-library/react";
 
-import { HOME_PATH } from "@/application/navigation/paths";
+import { HOME_PATH } from "@/application/routing/paths";
 import { HomeViewRouteStandalone } from "../HomeRoute";
 import { listNews } from "@/interfaces/Home/feature-data/home.api";
 
@@ -35,7 +35,7 @@ jest.mock("@/i18n/I18nContext", () => ({
   }),
 }));
 
-jest.mock("@/application/navigation/clientNavigation", () => ({
+jest.mock("@/application/routing/clientNavigation", () => ({
   useClientNavigate: () => jest.fn(),
   useClientLocation: () => ({ pathname: "/home", search: "", state: null }),
 }));

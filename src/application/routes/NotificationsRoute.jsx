@@ -3,7 +3,7 @@
  */
 import NotificationsPage from "@/interfaces/Notifications";
 import ScopedViewRoute from "@/application/state/ScopedViewRoute";
-import { NOTIFICATIONS_PATH } from "@/application/navigation/paths";
+import { NOTIFICATIONS_PATH } from "@/application/routing/paths";
 
 export function NotificationsViewRouteView({ pathname, tab }) {
   return (

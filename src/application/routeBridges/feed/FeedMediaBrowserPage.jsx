@@ -7,7 +7,7 @@ import FeedRouteService from "@/features/feeds/routing";
 import { logFeedDebug } from "@/features/feeds/routing";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { buildProfileNavigationPath } from "@/application/routeBridges/profile/profileNavigation";
-import { HOME_PATH } from "@/application/navigation/paths";
+import { HOME_PATH } from "@/application/routing/paths";
 
 /**
  * FeedMediaBrowserPage component.

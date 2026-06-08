@@ -1,11 +1,11 @@
 import { useCallback, useMemo, useRef } from "react";
-import { useClientLocation, useClientNavigate } from "@/application/navigation/clientNavigation";
+import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
 } from "./feedRouteScrollPolicy";
-import { buildPathWithQuery, readNavigationContext } from "@/application/navigation/query";
+import { buildPathWithQuery, readNavigationContext } from "@/application/routing/query";
 import { sanitizeNonMediaReturnPath } from "@/features/feeds/routing/nonMediaReturnPath";
 import { logFeedDebug } from "@/features/feeds/routing/feedDebug";
 

@@ -1,6 +1,6 @@
-import { buildRouteTextToken } from "@/application/navigation/textTokens";
-import { normalizeHomeFeedTab } from "@/application/navigation/tabs/homeFeedTabs";
-import { normalizeForumsTab } from "@/application/navigation/tabs/forumsTabs";
+import { buildRouteTextToken } from "@/application/routing/textTokens";
+import { normalizeHomeFeedTab } from "@/application/routing/tabs/homeFeedTabs";
+import { normalizeForumsTab } from "@/application/routing/tabs/forumsTabs";
 import { ROUTE_PATHS } from "./paths";
 
 /**

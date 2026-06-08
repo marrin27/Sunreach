@@ -2,9 +2,9 @@ import {
   appendReturnToQuery,
   buildPathWithQuery,
   resolveSafeReturnPath,
-} from "@/application/navigation/query";
-import { HOME_PATH } from "@/application/navigation/paths";
-import { buildProfilePath } from "@/application/navigation/viewPaths";
+} from "@/application/routing/query";
+import { HOME_PATH } from "@/application/routing/paths";
+import { buildProfilePath } from "@/application/routing/viewPaths";
 import { normalizeProfileHandle } from "@/repositories/profile";
 
 /**

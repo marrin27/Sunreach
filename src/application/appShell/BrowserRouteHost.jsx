@@ -3,9 +3,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { FeedInteractionProvider } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import resolveActiveSection from "@/application/appShell/resolveActiveSection";
-import { resolveSafeReturnPath } from "@/application/navigation/query";
-import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "@/application/navigation/paths";
-import { buildTrendPath, getPathForSection } from "@/application/navigation/viewPaths";
+import { resolveSafeReturnPath } from "@/application/routing/query";
+import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "@/application/routing/paths";
+import { buildTrendPath, getPathForSection } from "@/application/routing/viewPaths";
 import {
   buildAuthenticatedProfileNavigationPath,
   buildProfileNavigationPath,

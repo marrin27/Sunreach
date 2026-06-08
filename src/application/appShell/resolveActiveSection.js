@@ -1,4 +1,4 @@
-import { resolveNavigationSectionLabelFromPath } from "@/application/navigation/sections";
+import { resolveNavigationSectionLabelFromPath } from "@/application/routing/sections";
 
 /**
  * Resolves the sidebar active section for a route.

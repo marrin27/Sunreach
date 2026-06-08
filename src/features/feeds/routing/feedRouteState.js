@@ -14,8 +14,8 @@ import {
   buildProfileTabPath,
   buildSearchResultsPath,
   buildTrendPath,
-} from "@/application/navigation/viewPaths";
-import { FOLLOWING_PATH, HOME_PATH } from "@/application/navigation/paths";
+} from "@/application/routing/viewPaths";
+import { FOLLOWING_PATH, HOME_PATH } from "@/application/routing/paths";
 
 /**
  * Returns a plain object or an empty object for invalid input.

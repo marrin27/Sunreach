@@ -1,7 +1,7 @@
 import { formatRelativeTime } from "../../../utils/date";
 import { getProfileByHandle } from "../../../repositories/profile/selectors";
 import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
-import { buildRouteTextToken } from "@/application/navigation/textTokens";
+import { buildRouteTextToken } from "@/application/routing/textTokens";
 import { resolveNewsedAt, toNewsTimestamp } from "../../../repositories/shared/dateContract";
 
 /**

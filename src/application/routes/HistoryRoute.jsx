@@ -3,7 +3,7 @@
  */
 import HistoryPage from "@/interfaces/History";
 import ScopedViewRoute from "@/application/state/ScopedViewRoute";
-import { HISTORY_PATH } from "@/application/navigation/paths";
+import { HISTORY_PATH } from "@/application/routing/paths";
 
 /**
  * Extracts feed-detail state encoded in the History route query.

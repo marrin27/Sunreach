@@ -15,7 +15,7 @@ import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfi
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import { useI18n } from "@/i18n/I18nContext";
-import { HOME_FEED_TABS, normalizeHomeFeedTab } from "@/application/navigation/tabs/homeFeedTabs";
+import { HOME_FEED_TABS, normalizeHomeFeedTab } from "@/application/routing/tabs/homeFeedTabs";
 import {
   CURRENT_USER,
 } from "./feature-data";

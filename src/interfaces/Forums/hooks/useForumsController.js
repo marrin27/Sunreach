@@ -20,7 +20,7 @@ import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import {
   normalizeForumDetailTab,
   normalizeForumsTab as normalizeForumsOverviewTab,
-} from "@/application/navigation/tabs/forumsTabs";
+} from "@/application/routing/tabs/forumsTabs";
 import useForumsDerivedData from "./useForumsDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForumsForumActions from "./useForumsForumActions";
@@ -31,8 +31,8 @@ import {
   buildForumsTabPath,
   buildForumPath,
   buildForumsSearchPath,
-} from "@/application/navigation/viewPaths";
-import { appendReturnToQuery } from "@/application/navigation/query";
+} from "@/application/routing/viewPaths";
+import { appendReturnToQuery } from "@/application/routing/query";
 
 /**
  * Orchestrates the Forums interface state, navigation, repository data, and editor flows.

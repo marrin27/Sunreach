@@ -6,7 +6,7 @@ import { normalizeProfileHandle } from "@/repositories/profile";
 import {
   HOME_FEED_TAB_IDS,
   normalizeHomeFeedTab,
-} from "@/application/navigation/tabs/homeFeedTabs";
+} from "@/application/routing/tabs/homeFeedTabs";
 import {
   buildFollowingProfileIndex,
   buildSubscriptions,

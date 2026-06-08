@@ -4,7 +4,7 @@
 import LoginPage from "@/interfaces/Login";
 import { useUiStore } from "@/application/state/uiStore";
 import { resolveAuthFromPath } from "@/application/auth/authSession";
-import { HOME_PATH } from "@/application/navigation/paths";
+import { HOME_PATH } from "@/application/routing/paths";
 
 /**
  * Connects the Login interface to the client auth session store.

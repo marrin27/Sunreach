@@ -2,7 +2,7 @@ import FeedMediaBrowserPage from "@/application/routeBridges/feed/FeedMediaBrows
 import { resolveFeedRouteEntity } from "@/features/feeds/repositories";
 import { resolveMediaSelection, resolveMediaReturnPath } from "@/application/routeBridges/feed/feedMediaRouteUtils";
 import { resolveNonMediaReturnTo } from "@/application/routeBridges/feed/feedNavigationPaths";
-import { ROUTE_PATHS } from "@/application/navigation/paths";
+import { ROUTE_PATHS } from "@/application/routing/paths";
 import NotFoundPage from "@/interfaces/NotFound";
 
 export default function FeedMediaRoute({ scope, params, searchParams }) {

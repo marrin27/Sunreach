@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { getForoByRouteOrId } from "@/features/forums/repositories";
 import { ForumsViewRouteStandalone } from "@/application/routes/ForumsRoute";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
-import { FORUMS_PATH } from "@/application/navigation/paths";
+import { FORUMS_PATH } from "@/application/routing/paths";
 
 export default function ForumRouteBridge({
   params,

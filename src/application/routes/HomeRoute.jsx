@@ -4,8 +4,8 @@
 import HomePage from "@/interfaces/Home";
 import ScopedViewRoute from "@/application/state/ScopedViewRoute";
 import usePageMemory from "@/application/state/usePageMemory";
-import { normalizeHomeFeedTab } from "@/application/navigation/tabs/homeFeedTabs";
-import { HOME_PATH } from "@/application/navigation/paths";
+import { normalizeHomeFeedTab } from "@/application/routing/tabs/homeFeedTabs";
+import { HOME_PATH } from "@/application/routing/paths";
 
 export function HomeViewRouteView({ pathname, tab }) {
   const { memory } = usePageMemory("home", {});

@@ -6,12 +6,12 @@ import SearchResultsView from "@/interfaces/Explore/SearchResults";
 import { ExploreSearchProvider } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
 import DynamicScopedViewRoute from "@/application/state/DynamicScopedViewRoute";
 import usePageMemory from "@/application/state/usePageMemory";
-import { EXPLORE_PATH, FORUMS_PATH } from "@/application/navigation/paths";
+import { EXPLORE_PATH, FORUMS_PATH } from "@/application/routing/paths";
 import {
   buildForumsSearchPath,
   buildSearchResultsPath,
-} from "@/application/navigation/viewPaths";
-import { parseRouteTextToken } from "@/application/navigation/textTokens";
+} from "@/application/routing/viewPaths";
+import { parseRouteTextToken } from "@/application/routing/textTokens";
 
 /**
  * Decodes the `q` query parameter used by search routes.

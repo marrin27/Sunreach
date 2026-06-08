@@ -6,7 +6,7 @@ import {
   useState,
 } from "react";
 
-import { buildSearchResultsPath } from "@/application/navigation/viewPaths";
+import { buildSearchResultsPath } from "@/application/routing/viewPaths";
 import {
   communityVoices,
   listCommunityVoices,

@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import useConfirmAction from "../../../hooks/useConfirmAction";
 import { useI18n } from "@/i18n/I18nContext";
 import { getListDisplayName } from "../../../features/lists/model/listFormatting";
-import { buildListPath } from "@/application/navigation/viewPaths";
+import { buildListPath } from "@/application/routing/viewPaths";
 
 /**
  * Owns the mutating actions and confirmation flows for list detail screens.

@@ -1,5 +1,5 @@
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
-import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/navigation/query";
+import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/routing/query";
 import { logFeedDebug } from "./feedDebug";
 
 /**

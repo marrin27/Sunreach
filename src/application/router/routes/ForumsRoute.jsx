@@ -1,7 +1,7 @@
 import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
-import { ROUTE_PATHS } from "@/application/navigation/paths";
-import { buildForumPath } from "@/application/navigation/viewPaths";
+import { ROUTE_PATHS } from "@/application/routing/paths";
+import { buildForumPath } from "@/application/routing/viewPaths";
 import { ForumsViewRouteStandalone } from "@/application/routes/ForumsRoute";
 import { getForoByRouteOrId } from "@/features/forums/repositories";
 

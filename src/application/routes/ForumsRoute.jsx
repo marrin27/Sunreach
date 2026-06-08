@@ -5,9 +5,9 @@ import ForumsPage from "@/interfaces/Forums";
 import DynamicScopedViewRoute from "@/application/state/DynamicScopedViewRoute";
 import usePageMemory from "@/application/state/usePageMemory";
 import { getForoByRouteOrId } from "@/features/forums/repositories";
-import { readNavigationContext, resolveSafeReturnPath } from "@/application/navigation/query";
-import { normalizeForumDetailTab, normalizeForumsTab } from "@/application/navigation/tabs/forumsTabs";
-import { FORUMS_PATH } from "@/application/navigation/paths";
+import { readNavigationContext, resolveSafeReturnPath } from "@/application/routing/query";
+import { normalizeForumDetailTab, normalizeForumsTab } from "@/application/routing/tabs/forumsTabs";
+import { FORUMS_PATH } from "@/application/routing/paths";
 
 /**
  * Builds the navigation contract passed into the Forums interface.

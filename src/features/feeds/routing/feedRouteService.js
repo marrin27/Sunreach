@@ -5,10 +5,10 @@
  * Feed adapters call into it instead of composing paths locally, which keeps
  * user-owned and forum-owned feed URLs consistent.
  */
-import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/navigation/query";
-import { buildRouteTextToken } from "@/application/navigation/textTokens";
-import { ROUTE_PATHS } from "@/application/navigation/paths";
-import { normalizeForumScope } from "@/application/navigation/scopes";
+import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/routing/query";
+import { buildRouteTextToken } from "@/application/routing/textTokens";
+import { ROUTE_PATHS } from "@/application/routing/paths";
+import { normalizeForumScope } from "@/application/routing/scopes";
 import { hasProfileHandle } from "@/repositories/profile/selectors";
 import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "@/features/feeds/routing/feedRouteParams";
 

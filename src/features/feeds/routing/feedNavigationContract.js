@@ -16,7 +16,7 @@ import {
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import { resolveFeedRouteContext } from "./feedRouteContext";
 import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntityRepository";
-import { HOME_PATH } from "@/application/navigation/paths";
+import { HOME_PATH } from "@/application/routing/paths";
 
 function logFeedDebug() {}
 

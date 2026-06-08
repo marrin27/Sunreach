@@ -1,4 +1,4 @@
-import { ROUTE_PATHS } from "@/application/navigation/paths";
+import { ROUTE_PATHS } from "@/application/routing/paths";
 
 /**
  * Validates and normalizes an internal return path.

@@ -5,9 +5,9 @@ import { useMemo } from "react";
 import ExplorePage from "@/interfaces/Explore";
 import ScopedViewRoute from "@/application/state/ScopedViewRoute";
 import usePageMemory from "@/application/state/usePageMemory";
-import { appendReturnToQuery } from "@/application/navigation/query";
-import { EXPLORE_PATH } from "@/application/navigation/paths";
-import { buildTrendPath } from "@/application/navigation/viewPaths";
+import { appendReturnToQuery } from "@/application/routing/query";
+import { EXPLORE_PATH } from "@/application/routing/paths";
+import { buildTrendPath } from "@/application/routing/viewPaths";
 
 /**
  * Hydrates Explore memory and tab state into its scoped route.
