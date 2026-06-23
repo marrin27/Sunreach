@@ -27,6 +27,6 @@ jobs:
       - name: Commit and Push Changes
         uses: test-room-7/action-update-file@v1
         with:
-          file_path: AUTHORS.md
-          commit_msg: "docs(AUTHORS): automatically update contributors list [skip ci]"
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          file-path: AUTHORS.md
+          commit-msg: "docs(AUTHORS): automatically update contributors list [skip ci]"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
