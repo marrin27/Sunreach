@@ -1,183 +1,147 @@
-# App Noticias
+# 📰 Sunreach (Frontend)
 
-App Noticias es una aplicacion frontend de noticias sociales construida con Vite, React y React Router. El proyecto organiza la experiencia en feeds, perfiles, foros, listas, notificaciones, historial, seguimiento, busqueda/exploracion y ajustes, usando datos simulados mientras se integra con un backend externo.
+[![License: AGPL v3](https://shields.io)](https://gnu.org)
+[![Status: Early Alpha](https://shields.io)]()
+[![PRs: Welcome](https://shields.io)]()
 
-## Estado del proyecto
+**Sunreach** is a modern social news web application built with **Vite, React 19, and React Router**. The project curates an interactive community experience, organizing modules for user feeds, profiles, forums, customized lists, real-time notifications, activity history, and deep search/exploration.
 
-- Aplicacion frontend en desarrollo activo.
-- El backend real es externo a este repositorio; autenticacion persistente, subida real de media y moderacion productiva se consumen mediante APIs externas cuando esten disponibles.
-- Los datos de perfiles, news, comentarios, foros, listas, tendencias y notificaciones se simulan desde modulos locales del propio frontend.
-- La aplicacion usa React Router en `src/application/router/` y encapsula la mayoria de interfaces en `src/interfaces/`.
+> ⚠️ **Important Notice for Contributors**
+> This project is in an **early, incomplete, and highly active development phase (Early Alpha)**. It currently operates in an isolated *frontend-only* ecosystem utilizing local mock repositories while its architectural backend counterpart is being developed.
 
-## Stack principal
+---
 
-- **Build/dev server:** Vite.
-- **UI:** React 19.
-- **Lenguaje:** JavaScript y JSX.
-- **Estilos:** CSS global, CSS Modules y CSS tradicional por interfaz/componente.
-- **Rutas:** React Router (`src/application/router/`).
-- **Datos simulados:** repositorios y mock data locales en `src/repositories/`, `src/features/` y `src/mockData/`.
-- **Internacionalizacion:** contexto y recursos propios en `src/i18n/`.
-- **Tests:** Jest con `jest-environment-jsdom` y Testing Library.
-- **Gestor de paquetes:** npm.
+## 🗺️ System Architecture
 
-## Rutas principales
+To accelerate development and separate concerns cleanly, the ecosystem is decoupled into two dedicated repositories:
+1.  **Frontend (This Repo):** User interface layers, routing mechanics, view styling, and local feature simulation.
+2.  **Backend (Sister Repo):** [Insert your backend repository GitHub link here]. Manages database orchestration, persistent authentication, media handling, and core business logic.
 
-| Ruta | Descripcion |
-| --- | --- |
-| `/` | Redirige a Inicio. |
-| `/home` | Feed principal de news. |
-| `/explore` | Exploracion y tendencias. |
-| `/following` | Perfiles seguidos y actividad relacionada. |
-| `/forums` | Overview de foros, busquedas y detalle de foro. |
-| `/lists` | Listas guardadas y detalle de lista. |
-| `/notifications` | Notificaciones navegables. |
-| `/history` | Historial de actividad. |
-| `/settings` | Ajustes de usuario, interfaz y accesibilidad. |
-| `/login` | Vista de acceso simulada. |
-| `/u/...`, `/f/...` y rutas con scope | Detalle de contenido y navegacion contextual. |
+---
 
-## Requisitos
+## 🛠️ Tech Stack
 
-- Node.js `>=20.9.0`.
-- npm `>=10.0.0`.
+*   **Core UI:** React 19 + JavaScript (JSX).
+*   **Build Engine:** Vite.
+*   **Routing:** React Router (`src/application/router/`).
+*   **Styling:** Hybrid CSS architecture (Global CSS, CSS Modules, and isolated interface stylesheets).
+*   **Mock Repositories:** Isolated data providers (`src/repositories/`, `src/features/`, and `src/mockData/`).
+*   **Internationalization:** Custom localized context provider (`src/i18n/`).
+*   **Testing Suite:** Jest + `jest-environment-jsdom` + React Testing Library.
+*   **Package Manager:** npm.
 
-Las versiones recomendadas tambien estan declaradas en `package.json` mediante `engines`.
+---
 
-## Instalacion
+## 🚦 Application Routes
 
+| Route | Scope & Description |
+| :--- | :--- |
+| `/` | Application root. Automatically redirects to Home. |
+| `/home` | Primary customized news feed. |
+| `/explore` | Discovery, query search, and trending topics. |
+| `/following` | Activity feeds from followed profiles. |
+| `/forums` | Forums hub, queries, and specific forum viewboards. |
+| `/lists` | User-curated bookmarks and list management. |
+| `/notifications` | Chronological interactive user notifications. |
+| `/history` | Local user activity and read log history. |
+| `/settings` | User configurations, UI parameters, and accessibility switches. |
+| `/login` | Isolated authentication sandbox interface. |
+| `/u/...`, `/f/...` | Scoped deep dynamic routing for profile detail and context navigation. |
+
+---
+
+## ⚙️ Development Setup
+
+### System Prerequisites
+*   Node.js `>=20.9.0`
+*   npm `>=10.0.0`
+*(Engine limits are declared natively inside `package.json`).*
+
+### Installation
 ```bash
 npm install
 ```
 
-## Desarrollo
-
+### Local Server Launch
 ```bash
 npm run dev
 ```
+Vite will serve the local instance, usually pointing to: `http://localhost:5173`
 
-Vite levantara el servidor de desarrollo, normalmente en:
+### Operational Scripts
+*   `npm run build`: Compiles production-optimized bundles into `dist/`.
+*   `npm run preview`: Locally serves the production build.
+*   `npm run lint`: Triggers structural checks (ensures no stray logs exist, validates CSS profile boundaries).
+*   `npm run test`: Fires the Jest suite sequentially.
+*   `npm run test:watch`: Runs Jest in active listener/watch mode.
+*   `npm run test:ci`: Executes testing pipelines optimized for CI/CD runners.
+*   `npm run check:profile-css-boundaries`: Programmatic test to check that profile layout styles do not couple across modules.
 
-```txt
-http://localhost:5173
-```
+---
 
-## Scripts disponibles
-
-```bash
-npm run dev
-```
-
-Inicia el servidor de desarrollo de Vite.
-
-```bash
-npm run build
-```
-
-Genera una build de produccion con `vite build`.
-
-```bash
-npm run start
-```
-
-Inicia el servidor de Vite configurado para acceso local/red.
-
-```bash
-npm run preview
-```
-
-Sirve localmente la build generada en `dist/`.
-
-```bash
-npm run lint
-```
-
-Ejecuta las comprobaciones estaticas disponibles del repositorio: ausencia de logs de debug en `src/`, y validacion de limites de CSS del perfil.
-
-```bash
-npm run test
-```
-
-Ejecuta la suite de Jest en modo secuencial.
-
-```bash
-npm run test:watch
-```
-
-Ejecuta Jest en modo watch.
-
-```bash
-npm run test:ci
-```
-
-Ejecuta Jest en modo CI.
-
-```bash
-npm run check:profile-css-boundaries
-```
-
-Comprueba que los estilos del shell de Profile y sus partes no vuelven a acoplarse de forma cruzada.
-
-## Estructura del repositorio
+## 📂 Repository Structure
 
 ```txt
-docs/                        Documentacion de arquitectura, accesibilidad, i18n y datos mock.
-public/                      Assets estaticos servidos por Vite.
-scripts/                     Comprobaciones internas del repositorio.
-src/application/             Router, shell de navegacion, rutas adaptadoras, estado de vista y providers.
-src/components/              Componentes reutilizables y modales compuestos.
-src/features/                Dominios funcionales y repositorios por feature.
-src/hooks/                   Hooks transversales del frontend.
-src/i18n/                    Contexto, recursos y helpers de traduccion.
-src/interfaces/              Vistas principales de la aplicacion.
-src/layout/                  Layouts compartidos de pantalla.
-src/mockData/                Datos simulados transversales.
-src/repositories/            Repositorios/selectores del backend simulado.
-src/styles/                  Estilos y tokens compartidos.
-src/utils/                   Utilidades transversales.
+docs/                        Architecture blueprints, accessibility matrix, i18n workflows, and mock contracts.
+public/                      Static asset binaries directly served by Vite.
+scripts/                     Internal repository validation, guarding, and cleanup utilities.
+src/application/             Global routers, view states, boundary providers, and core application shell.
+src/components/              Highly reusable components and complex modal systems.
+src/features/                Domain-driven workflows and isolated features.
+src/hooks/                   Cross-cutting structural custom React hooks.
+src/i18n/                    Translation engines, schemas, context, and interpolation helpers.
+src/interfaces/              Core application layout views.
+src/layout/                  Shared global viewport viewport wrappers.
+src/mockData/                Transversal structured data mocking arrays.
+src/repositories/            Mock database abstraction layers and local API data selectors.
+src/styles/                  Shared tokens, variable tables, and base CSS variables.
+src/utils/                   Pure helper utility matrices.
 ```
 
-## Datos simulados y futura integracion
+---
 
-El proyecto es frontend-only. Cualquier dato visible debe salir del backend simulado local hasta que exista el endpoint externo correspondiente:
+## 📊 Mock Data & Future REST Migration
 
-- Perfiles: `src/repositories/profile/`.
-- Dominios como foros, explore o feeds: `src/features/`.
-- Datos mock transversales: `src/mockData/`.
-- Documentacion relacionada: `docs/MOCK_DATA.md`.
+Because this is a frontend-isolated instance, all operational metrics query a local mock engine. **Do not wire ad-hoc remote APIs inside individual views**.
 
-Cuando exista una API real, la intencion es sustituir repositorios y adaptadores de datos sin reescribir las interfaces visuales.
+*   **Profiles:** Sourced from `src/repositories/profile/`.
+*   **Feeds / Fora / Search:** Contained within `src/features/`.
+*   **Core Matrix:** Found across `src/mockData/`.
+*   More details: See `docs/MOCK_DATA.md`.
 
-## Internacionalizacion
+**The Migration Blueprint:** Once the production REST API backend goes live, local adapters in `src/repositories/` will be cleanly replaced with network clients without forcing a rewrite of the visual `src/interfaces/` layouts.
 
-La UI usa recursos propios de i18n en `src/i18n/`. El texto visible de componentes debe obtenerse mediante `t(...)` y no hardcodearse en las vistas. El contenido que representa datos de usuario o backend simulado no se traduce desde la capa de interfaz.
+---
 
-Consulta `docs/I18N.md` para mas detalles.
+## 🌐 Internationalization (i18n)
 
-## Accesibilidad
+All client-facing copy must use the `t(...)` hook engine provided in `src/i18n/`. **Hardcoded UI string tokens in components are strictly prohibited**. Raw backend mockup data text fields are excluded from this client translation layer.
+*   More details: See `docs/I18N.md`.
 
-El proyecto busca mantener navegacion por teclado, foco visible, textos alternativos, semantica HTML adecuada y opciones de lectura/accesibilidad desde Ajustes.
+---
 
-Consulta `docs/ACCESSIBILITY.md` para mas detalles.
+## ♿ Accessibility (a11y)
 
-## Calidad y convenciones
+We actively build for standard compliance, prioritizing focus indicators, full keyboard traversal maps, semantic HTML tags, and flexible visual presets inside user settings.
+*   More details: See `docs/ACCESSIBILITY.md`.
 
-- Mantener una unica fuente de verdad para datos y contratos.
-- Evitar duplicar rutas, modelos o estructuras legacy.
-- No introducir logs de debug en codigo de aplicacion.
-- Mantener la estructura modular documentada en `docs/ARCHITECTURE.md`.
-- Usar `npm run lint` y `npm run test` antes de abrir cambios.
+---
 
-## Documentacion adicional
+## 🤝 Code Quality & Contribution Policies
 
-- `docs/ARCHITECTURE.md`
-- `docs/MOCK_DATA.md`
-- `docs/I18N.md`
-- `docs/ACCESSIBILITY.md`
-- `ROADMAP.md`
-- `SECURITY.md`
-- `SUPPORT.md`
+We welcome community collaboration to scale this project rapidly! To participate, please note:
 
-## Licencia
+*   **Branch Security:** Direct pushes to `main` are restricted. All alterations require an open Pull Request.
+*   **Pre-flight Checks:** You must run `npm run lint` and `npm run test` cleanly before opening your PR. Failing pipelines or residual debugging flags (`console.log`) will get flagged automatically.
+*   **Contributor License Agreement (CLA):** Opening your first PR triggers an automated bot requiring you to sign our CLA. This verifies shared authorship rights and shields our open-source codebase from patent or copyright conflicts.
+*   Ready to build? Read our full `CONTRIBUTING.md` instructions and pick a milestone in **GitHub Projects**.
 
-Este proyecto se distribuye bajo licencia MIT. Consulta `LICENSE` para el texto completo.
+---
+
+## 📄 License & Shared Ownership
+
+This ecosystem is open-source software distributed under the terms of the **GNU AGPL v3 (Affero General Public License)**.
+
+*   **Authorship Rights:** You maintain individual ownership of your specific contributions, and your profile will be recorded inside `AUTHORS.md`.
+*   **Copyleft Security:** Under AGPL v3 terms, anyone hosting a modified version of this frontend or its companion backend as a network service **is legally bound to make their source code adjustments publicly available**.
+*   Full text documentation can be read inside the `LICENSE` file.

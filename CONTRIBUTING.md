@@ -1,320 +1,140 @@
-# Contributing to PROJECT_NAME
+# 🤝 Contributing to Sunreach (Frontend)
 
-Thank you for your interest in contributing to PROJECT_NAME.
+Thank you for taking the time to contribute! Community collaboration is what drives this project forward. 
 
-This project is currently the frontend of a larger social news platform. The backend has not been implemented yet, so the application uses local JSON files to simulate server data.
-
-The main goal is to build a clean, accessible, scalable and maintainable frontend that can later be connected to a real backend API.
+Before you get started, please review this guide. It ensures a smooth, secure, and highly efficient workflow for both you and the maintainers.
 
 ---
 
-## Ways to Contribute
+## 🧭 Core Philosophy & Scope
 
-You can contribute in several ways:
-
-- Fix bugs
-- Improve documentation
-- Improve UI components
-- Improve responsive design
-- Improve accessibility
-- Improve internationalization
-- Add or improve tests
-- Refactor repeated logic
-- Improve mock data organization
-- Prepare services for future API integration
-- Report issues clearly
-- Suggest new features
+This repository hosts the **frontend client only**. Since the production backend is currently detached, the client simulates server synchronization. 
+*   **The Mission:** Build an exceptionally clean, accessible, scalable, and modular UI.
+*   **The Architecture:** Keep the presentation layer (`src/interfaces/`) fully decoupled from the data layer (`src/repositories/`). This guarantees that when the real REST API goes live, we can swap data clients without breaking the interface.
 
 ---
 
-## Before You Start
+## ⚡ Quick Developer Onboarding
 
-Before working on an issue or feature:
+### 1. Environmental Prerequisites
+*   Node.js `>=20.9.0`
+*   npm `>=10.0.0`
 
-1. Check if there is already an open issue.
-2. Read the project documentation.
-3. Make sure your change fits the current scope of the project.
-4. Keep the frontend/backend separation in mind.
-5. Avoid introducing unnecessary dependencies.
-
----
-
-## Development Setup
-
-Clone the repository:
-
+### 2. Local Environment Setup
 ```bash
-git clone REPOSITORY_URL
-cd PROJECT_NAME
-```
+# 1. Fork this repository via GitHub, then clone your fork locally:
+git clone https://github.com
+cd app-noticias-frontend
 
-Install dependencies:
-
-```bash
+# 2. Install all development dependencies:
 npm install
-```
 
-Start the development server:
-
-```bash
+# 3. Spin up the Vite active listener / hot-reload server:
 npm run dev
 ```
 
 ---
 
-## Branch Naming
+## 🔀 Branch Lifecycle & Naming Matrix
 
-Use clear branch names.
+To keep the network graph clean, always branch off from `main` using the following strict format: `type/short-descriptive-slug`.
 
-Recommended format:
-
-```txt
-type/short-description
-```
-
-Examples:
-
-```txt
-feature/language-settings
-fix/feed-card-layout
-docs/update-readme
-refactor/mock-data-service
-accessibility/improve-keyboard-navigation
-```
-
-Recommended branch types:
-
-```txt
-feature
-fix
-docs
-refactor
-test
-accessibility
-i18n
-chore
-```
+| Branch Type | Target Domain | Example Reference |
+| :--- | :--- | :--- |
+| `feature/` | New UI capabilities or modules. | `feature/language-selector` |
+| `fix/` | Bug remedies or visual regressions. | `fix/feed-card-mobile-spacing` |
+| `refactor/` | Structural code adjustments without feature mutations. | `refactor/profile-repository-cleanup` |
+| `a11y/` | Direct accessibility compliance enhancements. | `a11y/keyboard-traversal-focus` |
+| `i18n/` | Localization resources and translation schemas. | `i18n/add-french-dictionary` |
+| `test/` | Adding Jest test specifications or pipeline validations. | `test/auth-modal-behavior` |
+| `docs/` | Updates restricted strictly to markdown files. | `docs/update-architecture-blueprint` |
 
 ---
 
-## Commit Messages
+## 💾 Commits & Semantic Messages
 
-Use clear and descriptive commit messages.
+We enforce simple semantic commit patterns. Write your messages in the imperative mood, using lowercase syntax: `type: brief overview`.
 
-Recommended format:
-
-```txt
-type: short description
-```
-
-Examples:
-
-```txt
-feat: add language selector to settings page
-fix: correct feed card spacing on mobile
-docs: update mock data documentation
-refactor: move post loading logic to data service
-a11y: improve focus styles on navigation menu
-```
-
-Common types:
-
-```txt
-feat      New feature
-fix       Bug fix
-docs      Documentation only
-style     Formatting or visual-only changes
-refactor  Code change without feature or bug fix
-test      Tests
-chore     Maintenance
-a11y      Accessibility improvement
-i18n      Internationalization improvement
-```
+*   **New Feature:** `feat: introduce theme toggle switch inside settings shell`
+*   **Bug Fix:** `fix: resolve nested scrolling collision on forum viewboards`
+*   **Refactor:** `refactor: extract cross-cutting state utilities into standalone custom hooks`
+*   **Accessibility:** `a11y: implement aria-live regions on the notification matrix`
+*   **Internationalization:** `i18n: decouple visible text selectors from hardcoded interfaces`
 
 ---
 
-## Pull Request Guidelines
+## 📐 Frontend Architectural Safeguards
 
-Before opening a pull request:
+To prevent architectural drift while the application relies on mock engines, all contributions must strictly abide by these guardrails:
 
-- Make sure the application runs locally.
-- Make sure your code is readable.
-- Remove unused code.
-- Avoid unrelated changes.
-- Update documentation if necessary.
-- Add screenshots for visual changes when possible.
-- Explain what problem your pull request solves.
+*   **Decoupled Interfaces:** UI components inside `src/interfaces/` and `src/components/` must **never** import JSON data files natively.
+*   **Repository Isolation:** All network simulations, dummy data arrays, and state selectors must live exclusively inside `src/repositories/`, `src/features/`, and `src/mockData/`.
+*   **Immutable Contracts:** When creating features, wrap data access inside reusable functional hooks or repository methods. Components should only consume data contracts, never the raw mockup structure.
+*   **Zero Stray Logs:** Production code must be clean. **Never leak debugging metrics** (`console.log`, `alert()`) into active files.
 
-A good pull request should include:
+---
 
-```txt
-Summary:
-- What changed?
+## 🌐 Specialized Code Assembly Guidelines
 
-Reason:
-- Why was this change needed?
+### ♿ Accessibility (a11y) Boundaries
+*   Enforce fully accessible semantic tags (`<main>`, `<article>`, `<nav>`) over arbitrary layout `<div>` containers.
+*   Retain a visible, high-contrast outline focus map for keyboard navigation.
+*   Never rely solely on color codes to transmit state changes or errors.
+*   For advanced rules, review `docs/ACCESSIBILITY.md`.
 
-Testing:
-- How was it tested?
+### 🌍 Internationalization (i18n) Boundaries
+*   Every raw interface text string must pass through the `t(...)` hook orchestration mapped inside `src/i18n/`.
+*   **Do not translate dynamic user-generated simulation fields** (such as dummy posts, user text descriptions, comment arrays, or forum mock threads).
+*   For advanced rules, review `docs/I18N.md`.
 
-Screenshots:
-- Add screenshots for UI changes, if applicable.
+### 📊 Mock Data Assembly
+*   Keep mock arrays consistent with future production SQL database schemas.
+*   **Security Lock:** Under no circumstances should real personal records, private credentials, or live API security hashes be committed.
+*   For advanced rules, review `docs/MOCK_DATA.md`.
+
+---
+
+## 🧪 Pre-Flight Quality Controls
+
+Before dispatching a Pull Request, you must run quality routines locally. **Our CI pipeline execution runners will automatically reject codebases that trigger warnings.**
+
+```bash
+# Validate code architecture, structural limits, and ensure no stray console logs exist:
+npm run lint
+
+# Confirm that Profile styles do not leak across modules:
+npm run check:profile-css-boundaries
+
+# Verify the health of the application by running the Jest test matrix:
+npm run test
 ```
 
 ---
 
-## Code Style
+## 🚀 Submitting a Pull Request (PR)
 
-General guidelines:
+1.  Ensure your branch passes all local pre-flight quality checks cleanly.
+2.  Open your PR targeting the main repository's `main` branch.
+3.  Fill out the standardized blueprint description below:
 
-- Keep components small and focused.
-- Avoid duplicating logic.
-- Prefer readable code over clever code.
-- Use meaningful names.
-- Keep data access separated from UI components.
-- Avoid hardcoding mock data inside components.
-- Avoid adding dependencies unless clearly justified.
+```markdown
+### Summary
+- Brief bulleted summary highlighting the specific code mutations introduced.
 
----
+### Rationale
+- Why is this mutation required? What open issue does this resolve?
 
-## Frontend Architecture Guidelines
-
-The UI should not depend directly on the final backend implementation.
-
-When possible:
-
-- Keep mock data access inside services or adapters.
-- Avoid importing JSON files directly into many components.
-- Create reusable functions for loading posts, users, comments and feeds.
-- Keep components focused on rendering.
-- Keep business logic outside presentational components.
-
-Example idea:
-
-```txt
-components/PostCard.jsx
-services/postService.js
-mock-data/posts.json
-```
-
-The component should use a service function instead of directly depending on the JSON file.
-
----
-
-## Mock Data Guidelines
-
-Mock data should simulate future backend responses.
-
-When adding or editing mock data:
-
-- Keep the structure consistent.
-- Use realistic but fake data.
-- Do not include real personal data.
-- Do not include private credentials.
-- Do not include copyrighted content unless allowed.
-- Keep IDs stable.
-- Document important data shape changes.
-
-Read:
-
-```txt
-docs/MOCK_DATA.md
+### Verification Checklist
+- [ ] Ran `npm run lint` and all linting protocols passed.
+- [ ] Ran `npm run test` and all structural tests passed.
+- [ ] Attached graphic screenshots/screencasts if UI layouts were modified.
 ```
 
 ---
 
-## Internationalization Guidelines
+## 📄 Legal: CLA & Shared Licensing
 
-Only interface text should be translated.
+By contributing code to Sunreach, you agree to the following legal frameworks:
 
-Do not translate:
-
-- User-generated posts
-- Comments
-- Usernames
-- Feed data
-- External article titles
-- Mock content that represents future backend data
-
-When adding new UI text:
-
-- Do not hardcode visible text directly in components if the project already has i18n.
-- Add the text to the corresponding translation files.
-- Make sure the language selector affects the interface correctly.
-
-Read:
-
-```txt
-docs/I18N.md
-```
-
----
-
-## Accessibility Guidelines
-
-Accessibility improvements are welcome.
-
-When adding or changing UI:
-
-- Use semantic HTML.
-- Ensure keyboard navigation works.
-- Use accessible labels for form controls.
-- Keep visible focus styles.
-- Check color contrast.
-- Avoid relying only on color to communicate meaning.
-- Add alternative text to meaningful images.
-- Respect reduced motion preferences when animations are used.
-
-Read:
-
-```txt
-docs/ACCESSIBILITY.md
-```
-
----
-
-## Reporting Bugs
-
-When reporting a bug, include:
-
-- Clear title
-- Steps to reproduce
-- Expected behavior
-- Actual behavior
-- Screenshots, if useful
-- Browser and operating system
-- Additional context
-
----
-
-## Suggesting Features
-
-When suggesting a feature, include:
-
-- What problem it solves
-- Who benefits from it
-- Basic user flow
-- Possible edge cases
-- Whether it affects accessibility, i18n or mock data
-
----
-
-## Review Process
-
-Pull requests may be reviewed for:
-
-- Correctness
-- Maintainability
-- Accessibility
-- Responsiveness
-- Code quality
-- Consistency with project architecture
-- Documentation updates
-
-Changes may be requested before merging.
-
----
-
-## License
-
-By contributing to this project, you agree that your contributions will be licensed under the same license as the project.
+1.  **Contributor License Agreement (CLA):** Upon opening your first Pull Request, an automated helper bot will request you to sign our CLA. This legally records your authorship contribution while granting the project rights to distribute and host your modifications securely.
+2.  **Copyleft Licensing:** Your modifications will be natively distributed under the project's **GNU AGPL v3 (Affero General Public License)** framework. Anyone executing a modified branch of this frontend or its companion backend over network nodes is legally bound to open-source their revisions.

@@ -1,0 +1,32 @@
+name: Auto-Update Authors File
+
+on:
+  push:
+    branches:
+      - main # Ejecuta la acción cada vez que se sube código a la rama principal
+  schedule:
+    - cron: '0 0 * * 0' # Ejecuta una actualización automática todos los domingos a medianoche
+
+jobs:
+  update-contributors:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Permiso crucial para que el bot pueda escribir y guardar cambios en el repositorio
+    
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Generate Contributors List
+        uses: minicli/action-contributors@v1
+        env:
+          CONTRIB_REPOSITORY: ${{ github.repository }}
+          CONTRIB_OUTPUT_FILE: "AUTHORS.md" # Fuerza a que use tu archivo AUTHORS.md en vez del predeterminado
+          CONTRIB_IGNORE: "github-actions[bot],dependabot[bot]" # Ignora las cuentas de bots automáticos
+
+      - name: Commit and Push Changes
+        uses: test-room-7/action-update-file@v1
+        with:
+          file_path: AUTHORS.md
+          commit_msg: "docs(AUTHORS): automatically update contributors list [skip ci]"
+          github_token: ${{ secrets.GITHUB_TOKEN }}
