@@ -5,4 +5,3 @@
  */
 
 export { UserListsProvider } from "./UserListsContext";
-export { useUserListsContext } from "./UserListsContext";

@@ -32,8 +32,9 @@ const ListsViewRouteStandalone = lazy(() =>
 const SettingsViewRouteStandalone = lazy(() =>
   import("@/application/routes/SettingsRoute").then((module) => ({ default: module.SettingsViewRouteStandalone }))
 );
+//  Código corregido:
 const LoginViewRouteStandalone = lazy(() =>
-  import("@/application/routes/LoginRoute").then((module) => ({ default: module.LoginRouteStandalone }))
+  import("@/application/routes/LoginRoute").then((module) => ({ default: module.LoginViewRouteStandalone }))
 );
 const ForumsRoute = lazy(() => import("@/application/router/routes/ForumsRoute"));
 const ScopedProfileRoute = lazy(() => import("@/application/router/routes/ScopedProfileRoute"));
