@@ -38,7 +38,7 @@ const profile = {
     "La reputación va de 0 a 120. Un valor bajo indica noticias falsas o de mala calidad, mientras que un valor alto indica noticias fiables y de buena calidad.",
   highlights: "Coberturas destacadas",
   addHighlight: "Añadir",
-  addNews: "Añadir News",
+  addPost: "Añadir publicación",
   addToList: "Añadir a una lista",
   emptyFollowedRecently: "Sin seguimientos recientes de personas.",
   recognitions: "Reconocimientos",

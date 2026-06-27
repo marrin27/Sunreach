@@ -4,10 +4,10 @@
  * @type {Record<string, unknown>}
  */
 const composer = {
-  createNewsTitle: "Crear noticia",
+  createNewsTitle: "Crear publicación",
   editNewsTitle: "Editar noticia",
   editOpinionTitle: "Editar opinión",
-  addNewsAriaLabel: "Añadir noticia",
+  addNewsAriaLabel: "Crear publicación",
   multipleAnswer: "Respuesta múltiple",
   optionNumber: "Opción {{number}}",
   durationDays: "Duración (días)",

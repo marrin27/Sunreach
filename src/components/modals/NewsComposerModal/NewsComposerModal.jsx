@@ -55,9 +55,9 @@ export default function NewsComposerModal({
       ? isOpinionEditPreset
         ? t("composer.editOpinionTitle", {}, "Editar opinión")
         : t("composer.editNewsTitle", {}, "Editar noticia")
-      : t(NEWS_COMPOSER_MODAL_TITLE, {}, "Crear noticia"));
+      : t(NEWS_COMPOSER_MODAL_TITLE, {}, "Crear publicación"));
   const resolvedAriaLabel =
-    ariaLabel ?? t(NEWS_COMPOSER_MODAL_ARIA_LABEL, {}, "Añadir noticia");
+    ariaLabel ?? t(NEWS_COMPOSER_MODAL_ARIA_LABEL, {}, "Crear publicación");
   const { state, derived, actions, refs } = useNewsComposerController({
     isOpen,
     onClose,

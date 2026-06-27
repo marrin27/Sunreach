@@ -101,11 +101,11 @@ export function NavigationSidebar({
         type="button"
         className={styles.newsButton}
         onClick={() => resolvedOnAddNews?.()}
-        aria-label={t("nav.addNews")}
-        title={t("nav.addNews")}
+        aria-label={t("nav.addPost")}
+        title={t("nav.addPost")}
       >
         <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-        <span className={styles.navLabel}>{t("nav.addNews")}</span>
+        <span className={styles.navLabel}>{t("nav.addPost")}</span>
       </button>
       <button
         type="button"

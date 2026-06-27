@@ -7,7 +7,8 @@ const history = {
   tabs: {
     news: "News",
     live: "En direct",
-    people: "Personnes",
+    people: "Utilisateurs",
+    forums: "Forums"
   },
   manageLists: "Gérer les listes",
   categoryTabsLabel: "Catégories d'historique",

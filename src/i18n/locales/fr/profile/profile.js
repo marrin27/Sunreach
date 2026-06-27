@@ -38,7 +38,7 @@ const profile = {
     "La réputation varie de 0 à 120. Une valeur faible indique une fausse ou mauvaise qualité d'actualité, tandis qu'une valeur élevée indique une actualité fiable et de bonne qualité.",
   highlights: "Couverture en vedette",
   addHighlight: "Ajouter",
-  addNews: "Ajouter News",
+  addPost: "Ajouter une publication",
   addToList: "Ajouter à une liste",
   emptyFollowedRecently: "Aucun suivi récent de personnes.",
   recognitions: "Reconnaissances",

@@ -43,7 +43,7 @@ export default function ListContextMenu({
             onAddNews?.(list);
           }}
         >
-          <i className="fa-solid fa-circle-plus"></i> {t("profile.addNews", {}, "Añadir News")}
+          <i className="fa-solid fa-circle-plus"></i> {t("profile.addPost", {}, "Añadir publicación")}
         </button>
       )}
 

@@ -38,7 +38,7 @@ const profile = {
     "Reputation ranges from 0 to 120. A low value indicates fake or poor quality news, while a high value indicates reliable and good quality news.",
   highlights: "Featured coverage",
   addHighlight: "Add",
-  addNews: "Add News",
+  addPost: "Add Post",
   addToList: "Add to a list",
   emptyFollowedRecently: "No recent follow-ups from people.",
   recognitions: "Recognitions",

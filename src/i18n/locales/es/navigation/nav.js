@@ -5,7 +5,7 @@
  */
 const nav = {
   ariaLabel: "Secciones principales",
-  addNews: "Añadir noticia",
+  addPost: "Añadir publicación",
   logout: "Cerrar sesión",
   items: {
     home: "Inicio",
