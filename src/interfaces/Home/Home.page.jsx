@@ -5,7 +5,7 @@ import AsideSearch from "../../components/aside/AsideSearch";
 import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../components/aside/TrendPanel";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
-import NewsComposerModal from "../../components/modals/NewsComposerModal";
+import FeedComposerModal from "../../components/modals/FeedComposerModal";
 import EntityFilterBar from "../../components/bars/EntityFilterBar/EntityFilterBar";
 import ContextNoticeBar from "../../components/bars/ContextNoticeBar";
 import { TabsNav } from "../../components/menus/TabsNav";
@@ -36,7 +36,7 @@ import { useHomeController } from "./hooks";
  * @param {string} [props.initialSelectedOpinionId] - Initial selected opinion ID.
  * @param {Function} [props.onRememberState] - Callback to remember state.
  * @param {boolean} [props.renderOnlyComposer=false] - Whether to render only the composer.
- * @param {Object} [props.composerPresetNews] - Preset news for composer.
+ * @param {Object} [props.composerPresetFeed] - Preset news for composer.
  * @param {Object} [props.composerForumContext] - Forum context for composer.
  * @returns {import("react").ReactElement} The HomePage component.
  */
@@ -49,7 +49,7 @@ export default function HomePage({
   initialSelectedOpinionId,
   onRememberState,
   renderOnlyComposer = false,
-  composerPresetNews = null,
+  composerPresetFeed = null,
   composerForumContext = null,
 } = {}) {
   const { t } = useI18n();
@@ -121,7 +121,7 @@ export default function HomePage({
     initialSelectedOpinionId: resolvedInitialSelectedOpinionId,
     onRememberState: resolvedRememberState,
     renderOnlyComposer,
-    composerPresetNews,
+    composerPresetFeed,
     composerForumContext,
     routeIdentity: viewStateScope?.routeKey ?? "home:following",
     onNavigateSection,
@@ -284,11 +284,11 @@ export default function HomePage({
   ) : null;
 
   const composerModal = (
-    <NewsComposerModal
+    <FeedComposerModal
       isOpen={isModalOpen}
       onClose={handleCloseModal}
       onPublish={publishComposer}
-      presetNews={activeComposerPreset}
+      presetFeed={activeComposerPreset}
       currentUser={CURRENT_USER}
       forumContext={composerForumContext}
       availableForums={availableForumTargets}

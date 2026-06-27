@@ -45,7 +45,7 @@ Resolver **13 problemas críticos** de estructura en `src/repositories/` y `src/
 ✅ aside/index.js              # Exports: AsideSearch, FeaturedSourcesPanel, TrendPanel
 ✅ bars/index.js               # Exports: ContextNoticeBar, EntityFilterBar, etc.
 ✅ menus/index.js              # Exports: NavigationSidebar, SecondaryOptionsMenu, TabsNav
-✅ modals/index.js             # Exports: EntityEditorModal, ListEditorModal, NewsComposerModal
+✅ modals/index.js             # Exports: EntityEditorModal, ListEditorModal, FeedComposerModal
 ✅ uiUtils/index.js            # Exports: AvatarPresenceIndicator, ConfirmationDialog, etc.
 ```
 

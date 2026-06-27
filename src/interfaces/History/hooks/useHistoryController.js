@@ -386,7 +386,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
       originView: "history",
       originSection: "Historial",
       stateSnapshot: snapshot,
-      presetNews: news,
+      presetFeed: news,
     });
   };
 

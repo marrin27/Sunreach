@@ -15,7 +15,7 @@ import useModalState from "../../../hooks/useModalState";
  * @param {object} [params]
  * @param {boolean} [params.shouldOpen=false] Whether an external intent should
  * open the composer.
- * @param {object|null} [params.presetNews=null] Optional edit preset.
+ * @param {object|null} [params.presetFeed=null] Optional edit preset.
  * @param {Function} params.onIntentHandled External intent handled callback.
  * @param {Function} params.onClosed Composer closed callback.
  * @param {Function} params.onPublish Publish callback.
@@ -23,7 +23,7 @@ import useModalState from "../../../hooks/useModalState";
  */
 export function useComposerState({
   shouldOpen = false,
-  presetNews = null,
+  presetFeed = null,
   onIntentHandled,
   onClosed,
   onPublish,
@@ -64,13 +64,13 @@ export function useComposerState({
       return;
     }
 
-    openModal(presetNews ?? null);
+    openModal(presetFeed ?? null);
     onIntentHandled?.();
-  }, [onIntentHandled, openModal, presetNews, shouldOpen]);
+  }, [onIntentHandled, openModal, presetFeed, shouldOpen]);
 
   return {
     isOpen,
-    presetNews: preset,
+    presetFeed: preset,
     openComposer,
     openComposerWithPreset,
     closeComposer,

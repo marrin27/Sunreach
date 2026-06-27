@@ -29,7 +29,7 @@ export default function useHomeController({
   initialSelectedOpinionId = null,
   onRememberState,
   renderOnlyComposer = false,
-  composerPresetNews = null,
+  composerPresetFeed = null,
   composerForumContext = null,
   initialActiveFeedTab = "following",
   routeIdentity = "home:following",
@@ -72,7 +72,7 @@ export default function useHomeController({
     shouldOpenComposer,
     onComposerIntentHandled,
     onComposerClosed,
-    composerPresetNews,
+    composerPresetFeed,
     appendPublishedNews: feedState.appendPublishedNews,
   });
 

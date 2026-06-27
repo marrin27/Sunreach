@@ -438,7 +438,7 @@ Para mÃ³dulos de gran tamaÃ±o, se define una organizaciÃ³n obligatoria por
 - Los mÃ³dulos grandes deben separarse en subdirectorios `parts/`, agrupando cada parte por dominio o responsabilidad concreta.
 - Cada `part` debe usar estilos locales (`Part.module.css`) o, de forma explÃ­cita y justificada, un modulo de estilos situado en su minimo subarbol comun real.
 - Queda prohibido importar estilos desde el CSS central de la interfaz hacia `parts`, y tambiÃ©n desde `parts` hacia el CSS central.
-- PatrÃ³n de referencia: filosofÃ­a modular tipo `components/modals/NewsComposerModal/parts`.
+- PatrÃ³n de referencia: filosofÃ­a modular tipo `components/modals/FeedComposerModal/parts`.
 - Criterio de revisiÃ³n final obligatorio: **sin imports cruzados de CSS central entre `parts`**.
 
 ## Nota de seguimiento (refactor Foros)

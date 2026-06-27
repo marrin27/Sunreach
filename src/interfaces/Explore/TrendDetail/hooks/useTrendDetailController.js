@@ -243,7 +243,7 @@ export default function useTrendDetailController({
       originSection: "Explorar",
       stateSnapshot: snapshot,
       originTrendId: trendId,
-      presetNews: news,
+      presetFeed: news,
     });
   };
 

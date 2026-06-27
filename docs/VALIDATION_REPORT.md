@@ -37,7 +37,7 @@
 - ✅ `src/components/aside/index.js` - AsideSearch, FeaturedSourcesPanel, TrendPanel
 - ✅ `src/components/bars/index.js` - ContextNoticeBar, EntityFilterBar, ExploreSearchBar, etc.
 - ✅ `src/components/menus/index.js` - NavigationSidebar, SecondaryOptionsMenu, TabsNav
-- ✅ `src/components/modals/index.js` - EntityEditorModal, ListEditorModal, NewsComposerModal, etc.
+- ✅ `src/components/modals/index.js` - EntityEditorModal, ListEditorModal, FeedComposerModal, etc.
 - ✅ `src/components/uiUtils/index.js` - AvatarPresenceIndicator, ConfirmationDialog, etc.
 
 **Validation:** All barrels export appropriate symbols without circular dependencies ✅
