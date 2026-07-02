@@ -36,6 +36,9 @@ const SettingsViewRouteStandalone = lazy(() =>
 const LoginViewRouteStandalone = lazy(() =>
   import("@/application/routes/LoginRoute").then((module) => ({ default: module.LoginViewRouteStandalone }))
 );
+const SignUpViewRouteStandalone = lazy(() =>
+  import("@/application/routes/SignUpRoute").then((module) => ({ default: module.SignUpViewRouteStandalone }))
+);
 const ForumsRoute = lazy(() => import("@/application/router/routes/ForumsRoute"));
 const ScopedProfileRoute = lazy(() => import("@/application/router/routes/ScopedProfileRoute"));
 const FeedEntityRouteHost = lazy(() => import("@/application/router/routes/FeedEntityRouteHost"));
@@ -189,12 +192,24 @@ function LoginRoute() {
   );
 }
 
+function SignUpRoute() {
+  const navigate = useNavigate();
+  const route = useCurrentRoute();
+  return (
+    <SignUpViewRouteStandalone
+      search={route.searchWithPrefix}
+      onNavigatePath={(targetPath) => navigate(targetPath, { replace: true })}
+    />
+  );
+}
+
 export default function AppRouter() {
   return (
     <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Navigate to={HOME_PATH} replace />} />
         <Route path="/login" element={<LoginRoute />} />
+        <Route path="/signup" element={<SignUpRoute />} />
         <Route path="/home" element={<HostedRoute><HomeViewRoute /></HostedRoute>} />
         <Route path="/home/tabs/:tab" element={<HomeTabRoute />} />
         <Route path="/explore" element={<ExploreRoute />} />

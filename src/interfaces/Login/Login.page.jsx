@@ -143,6 +143,13 @@ export default function LoginPage({ onLogin } = {}) {
               <strong>{t("login.terms")}</strong> {t("login.legalConnector")}{" "}
               <strong>{t("login.privacyPolicy")}</strong>.
             </p>
+
+            <p className={styles.navLink}>
+              {t("login.noAccount", {}, "¿No tienes cuenta?")}
+              <a href="/signup" className={styles.linkButton}>
+                {t("signup.signUp", {}, "Registrarse")}
+              </a>
+            </p>
           </form>
         </section>
       </section>

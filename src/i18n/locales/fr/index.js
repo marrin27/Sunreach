@@ -22,6 +22,7 @@ import modals from "./modals/modals";
 import composer from "./feeds/composer";
 import months from "./core/months";
 import login from "./core/login";
+import signup from "./core/signup";
 import ui from "./core/ui";
 import media from "./feeds/media";
 import reputation from "./feeds/reputation";
@@ -61,6 +62,7 @@ const fr = {
   composer,
   months,
   login,
+  signup,
   ui,
   media,
   reputation,

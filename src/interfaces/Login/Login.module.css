@@ -399,6 +399,36 @@
   font-weight: 750;
 }
 
+.navLink {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.linkButton {
+  display: inline;
+  background: none;
+  border: none;
+  padding: 0 4px;
+  color: var(--color-brand-primary);
+  cursor: pointer;
+  font-size: inherit;
+  text-decoration: underline;
+  font-weight: 700;
+  transition: color var(--transition-base);
+}
+
+.linkButton:hover {
+  color: var(--color-brand-primary-strong);
+}
+
+.linkButton:focus-visible {
+  outline: none;
+  color: var(--color-brand-primary-strong);
+}
+
 @media (max-width: 860px) {
   .loginPage {
     align-items: flex-start;

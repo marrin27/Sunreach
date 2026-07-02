@@ -51,6 +51,7 @@ const login = {
     invalidCredentials: "Credenciales incorrectas",
     auth: "Error de autenticación",
   },
+  noAccount: "¿No tienes cuenta?",
 };
 
 export default login;
