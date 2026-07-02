@@ -34,8 +34,6 @@ const feed = {
   editPostLabel: "Modifier la news",
   editOpinionLabel: "Modifier l'opinion",
   addContributionLabel: "Ajouter une contribution",
-  likeButtonLabel: "J'aime",
-  dislikeButtonLabel: "Je n'aime pas",
   trendsTitle: "Tendances",
   featuredSourcesTitle: "Sources mises en avant",
   discussionIntentClarify: "Clarifier",

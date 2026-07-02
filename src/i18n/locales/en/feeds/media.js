@@ -6,8 +6,6 @@
 const media = {
   openVideoLabel: "Open video",
   viewerLabel: "Post media viewer",
-  mediaViewerLabel: "Post media viewer",
-  openEnlargedLabel: "Open enlarged image",
   openImageLabel: "Open enlarged image",
   previousContent: "Previous content",
   nextContent: "Next content",

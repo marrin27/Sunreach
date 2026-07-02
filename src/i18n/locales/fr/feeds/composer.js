@@ -39,7 +39,6 @@ const composer = {
   removeLinkLabel: "Retirer le lien",
   addOptionLabel: "Ajouter une option",
   attachMediaLabel: "Joindre un média",
-  addLinkLabel: "Ajouter un lien",
   crop: {
     square: "Recadrage carré (1:1)",
     portrait: "Recadrage vertical (4:5)",

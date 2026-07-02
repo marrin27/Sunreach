@@ -189,8 +189,8 @@ export function FeedDetailPanel({
   const renderReactionButtons = ({ reaction, onLike, onDislike }) => (
     <>
       <FeedItemCommentActionButton
-        label={t("feed.likeButtonLabel", {}, "Me gusta")}
-        title={t("feed.likeButtonLabel", {}, "Me gusta")}
+        label={t("feed.actions.like", {}, "Me gusta")}
+        title={t("feed.actions.like", {}, "Me gusta")}
         icon="fa-regular fa-thumbs-up"
         activeIcon="fa-solid fa-thumbs-up"
         count={reaction?.likes ?? 0}
@@ -198,8 +198,8 @@ export function FeedDetailPanel({
         onClick={onLike}
       />
       <FeedItemCommentActionButton
-        label={t("feed.dislikeButtonLabel", {}, "No me gusta")}
-        title={t("feed.dislikeButtonLabel", {}, "No me gusta")}
+        label={t("feed.actions.dislike", {}, "No me gusta")}
+        title={t("feed.actions.dislike", {}, "No me gusta")}
         icon="fa-regular fa-thumbs-down"
         activeIcon="fa-solid fa-thumbs-down"
         count={reaction?.dislikes ?? 0}

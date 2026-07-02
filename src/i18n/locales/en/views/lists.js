@@ -63,7 +63,6 @@ const lists = {
   savePostLabel: "Save to lists",
   sourcesThatFeedListsTitle: "Sources that feed your lists",
   yourLists: "Your lists",
-  createNewListLabel: "Create new list",
   goToReadLater: "Go to 'Read later'",
   feedback: {
     deleted: "List \"{{name}}\" deleted",

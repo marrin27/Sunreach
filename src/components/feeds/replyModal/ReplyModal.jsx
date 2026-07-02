@@ -254,7 +254,7 @@ export default function ReplyModal({
                         onClick={() => setIsAddingLink((prev) => !prev)}
                       >
                         <i className="fa-solid fa-link" aria-hidden="true"></i>
-                        <span className="sr-only">{t("composer.addLinkLabel", {}, "Añadir enlace")}</span>
+                        <span className="sr-only">{t("composer.addLink", {}, "Añadir enlace")}</span>
                       </button>
                       <div className={styles.discussionToggleGroup}>
                         {discussionIntentOptions.map((option) => {
@@ -294,7 +294,7 @@ export default function ReplyModal({
                         className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}
                       >
                         <i className="fa-solid fa-link" aria-hidden="true"></i>
-                        <span className="sr-only">{t("composer.addLinkLabel", {}, "Añadir enlace")}</span>
+                        <span className="sr-only">{t("composer.addLink", {}, "Añadir enlace")}</span>
                       </button>
                       {hasStanceOptions ? (
                         <div className={styles.replyComposerStanceRow}>

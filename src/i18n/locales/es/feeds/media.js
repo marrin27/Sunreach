@@ -6,8 +6,6 @@
 const media = {
   openVideoLabel: "Abrir video",
   viewerLabel: "Visor multimedia de la publicación",
-  mediaViewerLabel: "Visor multimedia de la publicación",
-  openEnlargedLabel: "Abrir imagen ampliada",
   openImageLabel: "Abrir imagen ampliada",
   previousContent: "Contenido anterior",
   nextContent: "Contenido siguiente",

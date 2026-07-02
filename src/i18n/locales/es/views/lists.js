@@ -63,7 +63,6 @@ const lists = {
   savePostLabel: "Guardar en listas",
   sourcesThatFeedListsTitle: "Fuentes que alimentan tus listas",
   yourLists: "Tus listas",
-  createNewListLabel: "Crear nueva lista",
   goToReadLater: "Ir a 'Ver más tarde'",
   feedback: {
     deleted: "Lista \"{{name}}\" eliminada",

@@ -50,7 +50,7 @@ export default function FeedDetailDiscussionToolbar({
         </label>
         <button type="button" className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()} onClick={onToggleLinkInput}>
           <i className="fa-solid fa-link" aria-hidden="true"></i>
-          <span className={styles.discussionSwitchLabelSrOnly}>{t("composer.addLinkLabel", {}, "Añadir enlace")}</span>
+          <span className={styles.discussionSwitchLabelSrOnly}>{t("composer.addLink", {}, "Añadir enlace")}</span>
         </button>
       </div>
       <div className={styles.discussionFields}>

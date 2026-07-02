@@ -323,7 +323,7 @@ export function FeedMediaViewer({
       className={styles.overlay}
       role="dialog"
       aria-modal="true"
-      aria-label={t('media.mediaViewerLabel', {}, 'Visor multimedia de la publicación')}
+      aria-label={t('media.viewerLabel', {}, 'Visor multimedia de la publicación')}
       onKeyDown={handleKeyDown}
       onClick={handleOverlayClick}
       tabIndex={-1}

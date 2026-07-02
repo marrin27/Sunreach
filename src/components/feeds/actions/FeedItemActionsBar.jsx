@@ -586,7 +586,7 @@ export default function FeedItemActionsBar({
                 }}
               >
                 <i className="fa-solid fa-plus" aria-hidden="true"></i>
-                <span>{t("lists.createNewListLabel", {}, "Crear nueva lista")}</span>
+                <span>{t("lists.createNew", {}, "Crear nueva lista")}</span>
               </button>
             </div>
           )}
