@@ -588,7 +588,7 @@ export const SETTINGS_DRILLDOWN = {
         id: "product-name",
         labelKey: "settings.items.productName",
         type: "static",
-        value: "Noticias 24/7",
+        value: "Sunreach",
       },
       {
         id: "image-sources",

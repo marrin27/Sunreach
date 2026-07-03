@@ -414,7 +414,7 @@ export const SETTINGS_BY_SECTION = {
       id: "app-version",
       labelKey: "settings.items.appVersion",
       type: "static",
-      value: "Noticias 24/7 Â· v1.0.0",
+      value: "Sunreach Â· v1.0.0",
     },
     {
       id: "build-channel",
