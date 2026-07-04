@@ -125,5 +125,5 @@ Algunos mocks referencian handles que no estaban en el dataset canonico de perfi
 Cada archivo es un array JSON compatible con `mongoimport --jsonArray`:
 
 ```bash
-mongoimport --uri "mongodb://localhost:27017/app_noticias" --collection profiles --file docs/mongodb-model/collections/profiles.json --jsonArray
+mongoimport --uri "mongodb://localhost:27017/sunreach" --collection profiles --file docs/mongodb-model/collections/profiles.json --jsonArray
 ```

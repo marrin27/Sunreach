@@ -18,7 +18,7 @@ export const DEFAULT_LOCALE = "en";
  * Storage key for saving the user's selected locale.
  * @type {string}
  */
-export const I18N_STORAGE_KEY = "app_noticias.interface_locale";
+export const I18N_STORAGE_KEY = "sunreach.interface_locale";
 
 /**
  * Internationalization resources for all supported locales.
