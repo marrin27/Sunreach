@@ -4,7 +4,7 @@ const POLL_OPTION_LIMIT = 5;
 const DEFAULT_POLL_OPTIONS = ["", ""];
 const DEFAULT_POLL_DURATION_DAYS = 3;
 const POLL_MIN_FILLED_OPTIONS = 2;
-const POLL_ERROR_MESSAGE = "Rellena al menos 2 opciones para poder publicar la encuesta.";
+const POLL_ERROR_MESSAGE = "Fill in at least 2 options before publishing the poll.";
 
 /**
  * Clamps poll duration to the composer-supported range.

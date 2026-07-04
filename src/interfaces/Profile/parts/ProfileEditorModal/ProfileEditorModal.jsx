@@ -47,7 +47,7 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
             onClick: handleSave,
           }}
           secondaryAction={{
-            label: t("buttons.cancel", {}, "Cancelar"),
+            label: t("buttons.cancel", {}, "Cancel"),
             onClick: handleClose,
           }}
           closeConfirmTitle={t("modals.discardChanges", {}, "Descartar cambios")}

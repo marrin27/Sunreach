@@ -120,7 +120,7 @@ export default function FeedComposerEntryEditor({ state, derived, actions, refs,
         onEditRequest={handleStartTopicEditing}
         placeholder={t("composer.topicPlaceholder", {}, "Escribe la temática...")}
         confirmLabel={t("buttons.save", {}, "Guardar")}
-        cancelLabel={t("buttons.cancel", {}, "Cancelar")}
+        cancelLabel={t("buttons.cancel", {}, "Cancel")}
         removeAriaLabel={t("composer.removeTopic", {}, "Quitar temática")}
         chipAriaLabel={t("composer.editTopicAria", {}, "Haz clic para editar la temática")}
         inputRef={topicInputRef}
@@ -156,7 +156,7 @@ export default function FeedComposerEntryEditor({ state, derived, actions, refs,
               className={styles.composerLinkCancel}
               onClick={handleToggleLinkInput}
             >
-              {t("buttons.cancel", {}, "Cancelar")}
+              {t("buttons.cancel", {}, "Cancel")}
             </button>
             <button
               type="button"

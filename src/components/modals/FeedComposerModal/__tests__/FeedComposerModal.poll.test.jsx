@@ -33,8 +33,8 @@ function renderComposer(props = {}) {
 
 function switchToPollMode() {
   fireEvent.click(screen.getByRole("button", { name: /Opin/i }));
-  fireEvent.click(screen.getByRole("button", { name: /Sin formato/i }));
-  fireEvent.click(screen.getByRole("option", { name: /Encuesta/i }));
+  fireEvent.click(screen.getByRole("button", { name: /No format/i }));
+  fireEvent.click(screen.getByRole("option", { name: /Poll/i }));
 }
 
 describe("FeedComposerModal polls", () => {
@@ -43,56 +43,56 @@ describe("FeedComposerModal polls", () => {
 
     switchToPollMode();
 
-    const firstOption = screen.getByPlaceholderText(/Opción 1/i);
-    const secondOption = screen.getByPlaceholderText(/Opción 2/i);
-    fireEvent.change(firstOption, { target: { value: "Sí" } });
+    const firstOption = screen.getByPlaceholderText(/Option 1/i);
+    const secondOption = screen.getByPlaceholderText(/Option 2/i);
+    fireEvent.change(firstOption, { target: { value: "Yes" } });
     fireEvent.change(secondOption, { target: { value: "No" } });
-    fireEvent.click(screen.getByRole("button", { name: /Añadir opción/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Add option/i }));
 
-    expect(screen.getByPlaceholderText(/Opción 3/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Option 3/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Eliminar opción/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Delete option/i })[0]);
 
-    expect(screen.queryByPlaceholderText(/Opción 3/i)).not.toBeInTheDocument();
-    expect(screen.getByPlaceholderText(/Opción 1/i)).toHaveValue("No");
+    expect(screen.queryByPlaceholderText(/Option 3/i)).not.toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Option 1/i)).toHaveValue("No");
   });
 
   it("no permite publicar encuesta inválida al enviar el formulario", () => {
     const { container, onPublish } = renderComposer();
 
-    fireEvent.change(screen.getByPlaceholderText(/Qué está pasando/i), {
+    fireEvent.change(screen.getByPlaceholderText(/What's happening/i), {
       target: { value: "Pregunta para la comunidad" },
     });
     switchToPollMode();
-    fireEvent.change(screen.getByPlaceholderText(/Opción 1/i), {
+    fireEvent.change(screen.getByPlaceholderText(/Option 1/i), {
       target: { value: "Única opción" },
     });
     fireEvent.submit(container.querySelector("form"));
 
     expect(onPublish).not.toHaveBeenCalled();
     expect(
-      screen.getByText("Rellena al menos 2 opciones para poder publicar la encuesta.")
+      screen.getByText("Fill in at least 2 options before publishing the poll.")
     ).toBeInTheDocument();
   });
 
   it("publica payload con poll correcto", async () => {
     const { onClose, onPublish } = renderComposer();
 
-    fireEvent.change(screen.getByPlaceholderText(/Qué está pasando/i), {
+    fireEvent.change(screen.getByPlaceholderText(/What's happening/i), {
       target: { value: "¿Qué formato prefieres?" },
     });
     switchToPollMode();
-    fireEvent.change(screen.getByPlaceholderText(/Opción 1/i), {
+    fireEvent.change(screen.getByPlaceholderText(/Option 1/i), {
       target: { value: "Audio" },
     });
-    fireEvent.change(screen.getByPlaceholderText(/Opción 2/i), {
+    fireEvent.change(screen.getByPlaceholderText(/Option 2/i), {
       target: { value: "Texto" },
     });
-    fireEvent.click(screen.getByLabelText(/Respuesta múltiple/i));
-    fireEvent.change(screen.getByLabelText(/Duración/i), {
+    fireEvent.click(screen.getByLabelText(/Multiple choice/i));
+    fireEvent.change(screen.getByLabelText(/Duration/i), {
       target: { value: "5" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Publicar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Publish" }));
 
     await waitFor(() => {
       expect(onPublish).toHaveBeenCalledWith(
@@ -116,19 +116,19 @@ describe("FeedComposerModal polls", () => {
   it("al desactivar encuesta publica opinion sin poll", async () => {
     const { onPublish } = renderComposer();
 
-    fireEvent.change(screen.getByPlaceholderText(/Qué está pasando/i), {
+    fireEvent.change(screen.getByPlaceholderText(/What's happening/i), {
       target: { value: "Opinión sin encuesta" },
     });
     switchToPollMode();
-    fireEvent.change(screen.getByPlaceholderText(/Opción 1/i), {
+    fireEvent.change(screen.getByPlaceholderText(/Option 1/i), {
       target: { value: "A" },
     });
-    fireEvent.change(screen.getByPlaceholderText(/Opción 2/i), {
+    fireEvent.change(screen.getByPlaceholderText(/Option 2/i), {
       target: { value: "B" },
     });
-    fireEvent.click(screen.getByRole("button", { name: /Encuesta/i }));
-    fireEvent.click(screen.getByRole("option", { name: /Sin formato/i }));
-    fireEvent.click(screen.getByRole("button", { name: "Publicar" }));
+    fireEvent.click(screen.getByRole("button", { name: /Poll/i }));
+    fireEvent.click(screen.getByRole("option", { name: /No format/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Publish" }));
 
     await waitFor(() => {
       expect(onPublish).toHaveBeenCalledWith(

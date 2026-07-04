@@ -77,7 +77,7 @@ export const getPollTotalVotes = (pollOptions = [], voteState = {}) =>
 /**
  * Calculates integer poll percentages that sum to 100 when votes exist.
  *
- * Remainder distribution is deterministic by largest remainder and option
+ * Remainder distribution is deterministic band thergest remainder and option
  * order, avoiding visual totals like 99% or 101%.
  *
  * @param {Array<Object>} [pollOptions=[]] - Poll option descriptors.

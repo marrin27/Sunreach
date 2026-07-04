@@ -106,7 +106,7 @@ export default function ProfileEditorCollections({
                     placeholder={t("profile.coveragePlaceholder", {}, "Cobertura...")}
                     maxLength={TAG_CHIP_LIMITS.maxLength}
                     confirmLabel={t("buttons.save", {}, "Guardar")}
-                    cancelLabel={t("buttons.cancel", {}, "Cancelar")}
+                    cancelLabel={t("buttons.cancel", {}, "Cancel")}
                     removeAriaLabel={t(
                       "profile.removeCoverageAria",
                       { name: label || index + 1 },

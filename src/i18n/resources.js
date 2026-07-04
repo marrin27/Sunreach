@@ -12,7 +12,7 @@ export const SUPPORTED_LOCALES = ["es", "en", "fr"];
  * Default locale for the application.
  * @type {string}
  */
-export const DEFAULT_LOCALE = "es";
+export const DEFAULT_LOCALE = "en";
 
 /**
  * Storage key for saving the user's selected locale.

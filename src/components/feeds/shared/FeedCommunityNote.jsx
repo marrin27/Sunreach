@@ -3,7 +3,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import styles from "./FeedCommunityNote.module.css";
 
 /**
- * Resolves a display label for a community-note source link.
+ * Resolves a displaand thebel for a community-note source link.
  *
  * @param {string|Object} link Raw link value.
  * @param {number} fallbackIndex Index used for fallback labels.

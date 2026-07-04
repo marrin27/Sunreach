@@ -146,7 +146,7 @@ export default function ProfileTimeline({
                       )}
                     </div>
                   )}
-                  <span className={timelineStyles.previewHint}>{t("lists.openFullList", {}, "Abrir lista completa")}</span>
+                  <span className={timelineStyles.previewHint}>{t("lists.openFullList", {}, "Open full list")}</span>
                 </>
               ) : (
                 <span className={timelineStyles.previewEmpty}>{t("lists.noSavedPosts", {}, "Aún no hay publicaciones guardadas")}</span>

@@ -136,7 +136,7 @@ export default function ListsOverviewItem({
                     )}
                   </div>
                 )}
-                <span className={styles.previewHint}>{t("lists.openFullList", {}, "Abrir lista completa")}</span>
+                <span className={styles.previewHint}>{t("lists.openFullList", {}, "Open full list")}</span>
               </>
             ) : (
               <span className={styles.previewEmpty}>{t("lists.noSavedPosts", {}, "Aún no hay publicaciones guardadas")}</span>

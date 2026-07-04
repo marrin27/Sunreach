@@ -41,7 +41,7 @@ export default function EntityEditorModal({
   const hasCloseConfirmation = Boolean(closeConfirmTitle && closeConfirmDescription);
   const resolvedSaveLabel = saveLabel || t("buttons.saveChanges", {}, "Guardar cambios");
   const resolvedCloseConfirmLabel = closeConfirmLabel || t("buttons.close", {}, "Cerrar");
-  const resolvedCloseCancelLabel = closeCancelLabel || t("buttons.cancel", {}, "Cancelar");
+  const resolvedCloseCancelLabel = closeCancelLabel || t("buttons.cancel", {}, "Cancel");
   const fallbackPrimaryAction = onSave
     ? {
         label: resolvedSaveLabel,

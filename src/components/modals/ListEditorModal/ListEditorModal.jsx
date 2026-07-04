@@ -82,7 +82,7 @@ export default function ListEditorModal({
         disabled: isNameEmpty,
       }}
       secondaryAction={{
-        label: t("buttons.cancel", {}, "Cancelar"),
+        label: t("buttons.cancel", {}, "Cancel"),
         onClick: onCancel,
       }}
     >

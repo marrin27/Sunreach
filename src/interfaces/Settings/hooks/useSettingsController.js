@@ -109,7 +109,7 @@ export default function useSettingsController({ onNavigatePath } = {}) {
   const [activeLevel, setActiveLevel] = useState(() => (initialSectionId ? "detail" : "menu"));
   const [settingsState, setSettingsState] = useState(() => {
     const baseState = buildInitialSettingsState();
-    baseState["interface-language"] = supportedLocales.includes(locale) ? locale : "es";
+    baseState["interface-language"] = supportedLocales.includes(locale) ? locale : "en";
     baseState["theme"] = uiTheme;
     baseState["font-size"] = uiFontSize;
     return baseState;

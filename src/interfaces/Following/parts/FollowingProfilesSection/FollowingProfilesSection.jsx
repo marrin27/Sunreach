@@ -119,7 +119,7 @@ export default function FollowingProfilesSection({
                   disabled={!profile.isFollowing && !canFollowMore}
                   aria-label={
                     profile.isFollowing
-                      ? t("following.unfollowAria", { name: profile.displayName }, `Dejar de seguir a ${profile.displayName}`)
+                      ? t("following.unfollowAria", { name: profile.displayName }, `Unfollow a ${profile.displayName}`)
                       : t("following.followAria", { name: profile.displayName }, `Seguir a ${profile.displayName}`)
                   }
                 >
@@ -128,12 +128,12 @@ export default function FollowingProfilesSection({
                   </span>
                   {profile.isFollowing ? (
                     <span className={styles.profileFollowLabelHover} aria-hidden="true">
-                      {t("following.unfollow", {}, "Dejar de seguir")}
+                      {t("following.unfollow", {}, "Unfollow")}
                     </span>
                   ) : null}
                   <VisuallyHidden>
                     {profile.isFollowing
-                      ? t("following.unfollowAria", { name: profile.displayName }, `Dejar de seguir a ${profile.displayName}`)
+                      ? t("following.unfollowAria", { name: profile.displayName }, `Unfollow a ${profile.displayName}`)
                       : t("following.followAria", { name: profile.displayName }, `Seguir a ${profile.displayName}`)}
                   </VisuallyHidden>
                 </button>

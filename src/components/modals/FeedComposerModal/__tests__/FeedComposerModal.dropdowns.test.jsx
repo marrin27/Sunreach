@@ -41,14 +41,14 @@ function renderComposer(props = {}) {
 }
 
 function addRequiredLinkAndText() {
-  fireEvent.change(screen.getByPlaceholderText(/Qué está pasando/i), {
+  fireEvent.change(screen.getByPlaceholderText(/What's happening/i), {
     target: { value: "Texto con destino seleccionado" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Añadir enlace" }));
-  fireEvent.change(screen.getByPlaceholderText("Pega aquí el enlace..."), {
+  fireEvent.click(screen.getByRole("button", { name: "Add link" }));
+  fireEvent.change(screen.getByPlaceholderText("Paste link here..."), {
     target: { value: "https://noticias.local/contexto" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Añadir" }));
+  fireEvent.click(screen.getByRole("button", { name: "Add" }));
 }
 
 describe("FeedComposerModal dropdowns", () => {
@@ -56,13 +56,13 @@ describe("FeedComposerModal dropdowns", () => {
     renderComposer();
 
     fireEvent.click(screen.getByRole("button", { name: /Opin/i }));
-    fireEvent.click(screen.getByRole("button", { name: /Sin formato/i }));
+    fireEvent.click(screen.getByRole("button", { name: /No format/i }));
 
-    expect(screen.getByRole("option", { name: /Encuesta/i })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /Poll/i })).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: "Escape" });
 
-    expect(screen.queryByRole("option", { name: /Encuesta/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: /Poll/i })).not.toBeInTheDocument();
   });
 
   it("selecciona formato de opinión y conserva selección al publicar", async () => {
@@ -70,9 +70,9 @@ describe("FeedComposerModal dropdowns", () => {
 
     addRequiredLinkAndText();
     fireEvent.click(screen.getByRole("button", { name: /Opin/i }));
-    fireEvent.click(screen.getByRole("button", { name: /Sin formato/i }));
+    fireEvent.click(screen.getByRole("button", { name: /No format/i }));
     fireEvent.click(screen.getByRole("option", { name: /Debate/i }));
-    fireEvent.click(screen.getByRole("button", { name: "Publicar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Publish" }));
 
     await waitFor(() => {
       expect(onPublish).toHaveBeenCalledWith(
@@ -91,9 +91,9 @@ describe("FeedComposerModal dropdowns", () => {
     const { onPublish } = renderComposer();
 
     addRequiredLinkAndText();
-    fireEvent.click(screen.getByRole("button", { name: /Todas/i }));
+    fireEvent.click(screen.getByRole("button", { name: /All/i }));
     fireEvent.click(screen.getByRole("option", { name: /Foro Local/i }));
-    fireEvent.click(screen.getByRole("button", { name: "Publicar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Publish" }));
 
     await waitFor(() => {
       expect(onPublish).toHaveBeenCalledWith(

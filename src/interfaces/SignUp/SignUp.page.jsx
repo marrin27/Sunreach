@@ -40,7 +40,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
               />
               <div className={styles.highlightCopy}>
                 <h2 className={styles.highlightTitle}>
-                  {t("signup.highlights.security.title", {}, "Tu privacidad es importante")}
+                  {t("signup.highlights.security.title", {}, "Your privacy matters")}
                 </h2>
                 <p className={styles.highlightDescription}>
                   {t(
@@ -78,13 +78,13 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
               />
               <div className={styles.highlightCopy}>
                 <h2 className={styles.highlightTitle}>
-                  {t("signup.highlights.community.title", {}, "Comunidad global")}
+                  {t("signup.highlights.community.title", {}, "Global community")}
                 </h2>
                 <p className={styles.highlightDescription}>
                   {t(
                     "signup.highlights.community.description",
                     {},
-                    "Conecta con periodistas, analistas y ciudadanos de todo el mundo."
+                    "Connect with journalists, analysts, and citizens from around the world."
                   )}
                 </p>
               </div>
@@ -102,7 +102,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
               {t(
                 "signup.heroSubtitle",
                 {},
-                "Crea tu cuenta y comienza a compartir tus historias."
+                "Create your account and start sharing your stories."
               )}
             </p>
           </div>
@@ -111,7 +111,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
             {/* Handle Field */}
             <div className={styles.fieldGroup}>
               <label htmlFor="handle" className={styles.fieldLabel}>
-                {t("signup.handleLabel", {}, "Usuario")}
+                {t("signup.handleLabel", {}, "Username")}
               </label>
               <input
                 id="handle"
@@ -119,7 +119,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                   form.fieldErrors.handle ? styles.error : ""
                 }`.trim()}
                 type="text"
-                placeholder={t("signup.handlePlaceholder", {}, "@mi_usuario")}
+                placeholder={t("signup.handlePlaceholder", {}, "@my_username")}
                 autoComplete="username"
                 value={form.handle}
                 onChange={(event) => actions.setHandle(event.target.value)}
@@ -150,7 +150,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                   form.fieldErrors.email ? styles.error : ""
                 }`.trim()}
                 type="email"
-                placeholder={t("signup.emailPlaceholder", {}, "tu@correo.com")}
+                placeholder={t("signup.emailPlaceholder", {}, "you@example.com")}
                 autoComplete="email"
                 value={form.email}
                 onChange={(event) => actions.setEmail(event.target.value)}
@@ -283,10 +283,10 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                 required
               />
               <span>
-                {t("signup.agreeTerms", {}, "Acepto los")}{" "}
+                {t("signup.agreeTerms", {}, "I accept the")}{" "}
                 <strong>{t("login.terms", {}, "Términos de servicio")}</strong>
                 {" "}
-                {t("login.legalConnector", {}, "y la")}{" "}
+                {t("login.legalConnector", {}, "and the")}{" "}
                 <strong>{t("login.privacyPolicy", {}, "Política de privacidad")}</strong>
               </span>
             </label>
@@ -299,7 +299,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
             >
               {form.loading
                 ? t("signup.registering", {}, "Creando cuenta…")
-                : t("signup.signUp", {}, "Registrarse")}
+                : t("signup.signUp", {}, "Sign up")}
             </button>
 
             {/* General Error Message */}

@@ -439,7 +439,7 @@ export default function FeedItemActionsBar({
   const editLabelFallback =
     String(feedItem?.type ?? "").toLowerCase() === "opinion"
       ? "Editar opinión"
-      : "Editar noticia";
+      : "Edit news";
 
   return (
     <div className={rowClassName}>
@@ -532,7 +532,7 @@ export default function FeedItemActionsBar({
             className={`${styles.newsActionButton} ${styles.saveButton} ${
               isSaved ? styles.newsActionButtonActive : ""
             }`.trim()}
-            aria-label={t("lists.savePostLabel", {}, "Guardar en listas")}
+            aria-label={t("lists.savePostLabel", {}, "Save to lists")}
             aria-haspopup="true"
             aria-expanded={isSaveMenuOpen}
             onClick={handleToggleSaveMenu}

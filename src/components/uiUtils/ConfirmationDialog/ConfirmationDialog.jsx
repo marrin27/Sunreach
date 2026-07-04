@@ -38,7 +38,7 @@ export default function ConfirmationDialog({
   const hasDescription = Boolean(description);
   const closeHandler = onClose ?? onCancel;
   const resolvedConfirmLabel = confirmLabel || t("buttons.confirm", {}, "Confirmar");
-  const resolvedCancelLabel = cancelLabel || t("buttons.cancel", {}, "Cancelar");
+  const resolvedCancelLabel = cancelLabel || t("buttons.cancel", {}, "Cancel");
   const resolvedCloseLabel = closeLabel || t("buttons.close", {}, "Cerrar");
 
   if (!isOpen) {

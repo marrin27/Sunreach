@@ -83,7 +83,7 @@ export default function FeedDetailDiscussionToolbar({
           <div className={styles.discussionLinkInputRow}>
             <input type="url" value={discussionLinkDraft} onChange={(event) => onLinkDraftChange(event.target.value)} placeholder={t("ui.url.placeholder", {}, "https://")} />
             <div className={styles.discussionLinkActions}>
-              <button type="button" className={styles.discussionLinkCancel} onClick={onToggleLinkInput}>{t("buttons.cancel", {}, "Cancelar")}</button>
+              <button type="button" className={styles.discussionLinkCancel} onClick={onToggleLinkInput}>{t("buttons.cancel", {}, "Cancel")}</button>
               <button type="button" className={styles.discussionLinkConfirm} onClick={onConfirmLink} disabled={!discussionLinkDraft.trim()}>{t("buttons.add", {}, "Añadir")}</button>
             </div>
           </div>

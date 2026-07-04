@@ -59,7 +59,7 @@ export default function ForumEditorModal({ editorState, refs }) {
             disabled: !formState.canSave,
           }}
           secondaryAction={{
-            label: t("buttons.cancel", {}, "Cancelar"),
+            label: t("buttons.cancel", {}, "Cancel"),
             onClick: formState.onClose,
           }}
           closeConfirmTitle={t("modals.discardChanges", {}, "Descartar cambios")}

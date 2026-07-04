@@ -147,7 +147,7 @@ export default function LoginPage({ onLogin } = {}) {
             <p className={styles.navLink}>
               {t("login.noAccount", {}, "¿No tienes cuenta?")}
               <a href="/signup" className={styles.linkButton}>
-                {t("signup.signUp", {}, "Registrarse")}
+                {t("signup.signUp", {}, "Sign up")}
               </a>
             </p>
           </form>

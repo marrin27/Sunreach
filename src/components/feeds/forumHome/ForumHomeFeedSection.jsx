@@ -49,8 +49,8 @@ export default function ForumHomeFeedSection({
               {t("common.of", { name: activeForumFeed.title }, "Mostrando publicaciones de")} <strong>{activeForumFeed.title}</strong>.
             </>
           }
-          actionLabel={t("home.removeFilterLabel", {}, "Quitar filtro")}
-          actionAriaLabel={t("forums.removePublicationFilter", {}, "Quitar filtro de publicaciones")}
+          actionLabel={t("home.removeFilterLabel", {}, "Remove filter")}
+          actionAriaLabel={t("forums.removePublicationFilter", {}, "Remove filter de publicaciones")}
           onAction={() => setActiveForumFeedId(null)}
         />
       ) : null}

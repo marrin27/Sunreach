@@ -8,7 +8,7 @@ const FeedComposerRefsContext = createContext(null);
  * Splits composer state, actions, and refs into separate contexts.
  *
  * The modal has many deeply nested parts. This provider avoids passing the full
- * controller object through every layout component while still keeping the
+ * controller object through everand theyout component while still keeping the
  * composer state local to the modal tree.
  *
  * @param {object} props

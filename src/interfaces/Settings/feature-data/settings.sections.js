@@ -355,7 +355,7 @@ export const SETTINGS_BY_SECTION = {
       id: "interface-language",
       labelKey: "settings.items.interfaceLanguage",
       type: "select",
-      defaultValue: "es",
+      defaultValue: "en",
       options: [
         { id: "es", labelKey: "settings.options.es" },
         { id: "en", labelKey: "settings.options.en" },

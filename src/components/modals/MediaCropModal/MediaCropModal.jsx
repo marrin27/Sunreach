@@ -380,7 +380,7 @@ export default function MediaCropModal({
         title={t("media.discardChangesLabel", {}, "Descartar ajustes")}
         description={t("modals.loseChangesConfirm", {}, "Si cierras ahora, se perderán los cambios del recorte. ¿Quieres continuar?")}
         confirmLabel={t("buttons.close", {}, "Cerrar")}
-        cancelLabel={t("buttons.cancel", {}, "Cancelar")}
+        cancelLabel={t("buttons.cancel", {}, "Cancel")}
         closeLabel={t("buttons.close", {}, "Cerrar")}
         onCancel={handleCancelClose}
         onConfirm={handleConfirmClose}

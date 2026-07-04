@@ -54,7 +54,7 @@ export default function FeedComposerModal({
     (isEditingPreset
       ? isOpinionEditPreset
         ? t("composer.editOpinionTitle", {}, "Editar opinión")
-        : t("composer.editNewsTitle", {}, "Editar noticia")
+        : t("composer.editNewsTitle", {}, "Edit news")
       : t(FEED_COMPOSER_MODAL_TITLE, {}, "Crear publicación"));
   const resolvedAriaLabel =
     ariaLabel ?? t(FEED_COMPOSER_MODAL_ARIA_LABEL, {}, "Crear publicación");

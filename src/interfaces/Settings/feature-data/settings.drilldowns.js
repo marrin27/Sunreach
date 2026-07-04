@@ -405,7 +405,7 @@ export const SETTINGS_DRILLDOWN = {
         id: "preferred-language",
         labelKey: "settings.items.preferredLanguage",
         type: "select",
-        defaultValue: "es",
+        defaultValue: "en",
         options: [
           { id: "es", labelKey: "settings.options.es" },
           { id: "en", labelKey: "settings.options.en" },

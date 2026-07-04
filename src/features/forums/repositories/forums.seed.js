@@ -235,7 +235,7 @@ export const FOROS_BASE = [
     id: "innovacion-local",
     title: "Innovación local",
     description:
-      "Buenas prácticas de innovación cívica, pilotos tecnológicos y laboratorios ciudadanos.",
+      "Buenas prácticas de innovación cívica, pilotos tecnológicos and theboratorios ciudadanos.",
     bannerUrl:
       "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Mesa con prototipos tecnológicos y portátiles.",

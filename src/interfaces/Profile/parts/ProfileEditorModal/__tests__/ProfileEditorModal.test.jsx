@@ -76,11 +76,11 @@ describe("ProfileEditorModal", () => {
   it("renderiza valores iniciales", () => {
     renderModal();
 
-    expect(screen.getByLabelText("Nombre")).toHaveValue("Redacción 24/7");
-    expect(screen.getByLabelText("Biografía")).toHaveValue("Bio original");
-    expect(screen.getByLabelText("Ubicación")).toHaveValue("Madrid");
-    expect(screen.getByLabelText("Sitio web")).toHaveValue("https://noticias.local");
-    expect(screen.getByLabelText("Correo")).toHaveValue("hola@noticias.local");
+    expect(screen.getByLabelText("Name")).toHaveValue("Redacción 24/7");
+    expect(screen.getByLabelText("Bio")).toHaveValue("Bio original");
+    expect(screen.getByLabelText("Location")).toHaveValue("Madrid");
+    expect(screen.getByLabelText("Website")).toHaveValue("https://noticias.local");
+    expect(screen.getByLabelText("Email")).toHaveValue("hola@noticias.local");
     expect(screen.getByDisplayValue("Premio local")).toBeInTheDocument();
     expect(screen.getByText("Tecnología")).toBeInTheDocument();
   });
@@ -88,16 +88,16 @@ describe("ProfileEditorModal", () => {
   it("permite editar campos y guarda datos saneados", () => {
     const { onRequestClose, onSave } = renderModal();
 
-    fireEvent.change(screen.getByLabelText("Nombre"), {
+    fireEvent.change(screen.getByLabelText("Name"), {
       target: { value: "Redacción actualizada" },
     });
-    fireEvent.change(screen.getByLabelText("Biografía"), {
+    fireEvent.change(screen.getByLabelText("Bio"), {
       target: { value: "Nueva bio" },
     });
     fireEvent.change(screen.getByDisplayValue("Premio local"), {
       target: { value: "  Premio actualizado  " },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(onSave).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -113,10 +113,10 @@ describe("ProfileEditorModal", () => {
   it("cancelar cierra sin guardar", () => {
     const { onRequestClose, onSave } = renderModal();
 
-    fireEvent.change(screen.getByLabelText("Nombre"), {
+    fireEvent.change(screen.getByLabelText("Name"), {
       target: { value: "Cambio descartado" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
 
     expect(onSave).not.toHaveBeenCalled();
     expect(onRequestClose).toHaveBeenCalledTimes(1);
@@ -133,7 +133,7 @@ describe("ProfileEditorModal", () => {
       },
     });
     fireEvent.click(screen.getByText("confirm crop"));
-    fireEvent.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(onSave).toHaveBeenCalledWith(
       expect.objectContaining({

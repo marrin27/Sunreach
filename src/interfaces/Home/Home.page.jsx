@@ -192,11 +192,11 @@ export default function HomePage({
                   <ContextNoticeBar
                     text={
                       <>
-                        {t("home.showingNewsFrom", {}, "Mostrando noticias de")} <strong>{activeSubscription.displayName}</strong>.
+                        {t("home.showingNewsFrom", {}, "Showing news from")} <strong>{activeSubscription.displayName}</strong>.
                       </>
                     }
-                    actionLabel={t("home.removeFilterLabel", {}, "Quitar filtro")}
-                    actionAriaLabel={t("home.removeFilterAria", {}, "Quitar filtro de noticias")}
+                    actionLabel={t("home.removeFilterLabel", {}, "Remove filter")}
+                    actionAriaLabel={t("home.removeFilterAria", {}, "Remove filter de noticias")}
                     onAction={() => handleToggleSubscription(activeSubscription.id)}
                   />
                 ) : null}

@@ -60,7 +60,7 @@ const TagChip = ({
 
   if (isEditing) {
     const confirmDisabled = !draftValue.trim();
-    const resolvedCancelLabel = cancelLabel || t("buttons.cancel", {}, "Cancelar");
+    const resolvedCancelLabel = cancelLabel || t("buttons.cancel", {}, "Cancel");
     const resolvedConfirmLabel = confirmLabel || t("buttons.save", {}, "Guardar");
     return (
       <div className={combinedClassName}>

@@ -153,7 +153,7 @@ export default function ProfileHeader({
                 primaryActive={isFollowing}
                 primaryAriaLabel={
                   isFollowing
-                    ? t("profile.unfollowAria", { name: profileDisplayName }, `Dejar de seguir a ${profileDisplayName}`)
+                    ? t("profile.unfollowAria", { name: profileDisplayName }, `Unfollow a ${profileDisplayName}`)
                     : t("profile.followAria", { name: profileDisplayName }, `Seguir a ${profileDisplayName}`)
                 }
               />
