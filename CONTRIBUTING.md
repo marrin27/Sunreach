@@ -24,7 +24,7 @@ This repository hosts the **frontend client only**. Since the production backend
 ```bash
 # 1. Fork this repository via GitHub, then clone your fork locally:
 git clone https://github.com
-cd app-noticias-frontend
+cd Sunreach
 
 # 2. Install all development dependencies:
 npm install
