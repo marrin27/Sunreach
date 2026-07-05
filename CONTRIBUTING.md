@@ -204,7 +204,7 @@ Sunreach uses the **Developer Certificate of Origin (DCO)** instead of a Contrib
 
 By signing off your commits, you certify that you have the right to submit your contribution under the project's license.
 
-Every commit must include a `Signed-off-by` line. 
+Every commit must include a `Signed-off-by` line.
 
 Pull Requests containing unsigned commits may be rejected until all commits are properly signed.
 
