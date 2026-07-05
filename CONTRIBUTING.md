@@ -132,9 +132,28 @@ npm run test
 
 ---
 
-## 📄 Legal: CLA & Shared Licensing
+## Developer Certificate of Origin (DCO)
 
-By contributing code to Sunreach, you agree to the following legal frameworks:
+This project uses the Developer Certificate of Origin (DCO) instead of a Contributor License Agreement (CLA).
 
-1.  **Contributor License Agreement (CLA):** Upon opening your first Pull Request, an automated helper bot will request you to sign our CLA. This legally records your authorship contribution while granting the project rights to distribute and host your modifications securely.
-2.  **Copyleft Licensing:** Your modifications will be natively distributed under the project's **GNU AGPL v3 (Affero General Public License)** framework. Anyone executing a modified branch of this frontend or its companion backend over network nodes is legally bound to open-source their revisions.
+By contributing to this project, you certify that you have the right to submit your contribution under the project's license.
+
+All commits must be signed-off.
+
+To sign your commits:
+
+```bash
+git commit -s -m "Your commit message"
+```
+
+This automatically adds a line similar to:
+
+```text
+Signed-off-by: Your Name <your.email@example.com>
+```
+
+If you forgot to sign a commit, you can amend it:
+
+```bash
+git commit --amend --signoff
+```
