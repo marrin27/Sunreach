@@ -9,7 +9,11 @@ export default [
       "dist/",
       "build/",
       "coverage/",
-      "node_modules/"
+      "node_modules/",
+      "docs/",
+      "scripts/",
+      "public/",
+      ".github/",
     ]
   },
 
