@@ -26,7 +26,6 @@ export default function MediaCropModal({
   name,
   aspectOptions = [],
   autoOption = null,
-  initialCrop = null,
   selectionShape = "rect",
   title,
   onConfirm,

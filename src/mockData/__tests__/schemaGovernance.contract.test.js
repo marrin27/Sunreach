@@ -1,4 +1,4 @@
-import { LISTS_FEATURED_SOURCES_DATASET, LISTS_OVERVIEW_DATASET } from "../lists";
+import {LISTS_OVERVIEW_DATASET } from "../lists";
 import { normalizeListShape, normalizeNewsShape, normalizeProfileShape } from "@/repositories/shared";
 import { PROFILE_DATASET } from "../profiles";
 import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../features/feeds/repositories/feedDocumentRepository";
@@ -60,7 +60,7 @@ function collectForbiddenFieldViolations(value, path = "root", forbiddenFields =
   return [...currentViolations, ...nestedViolations];
 }
 
-function expectStringField(entity, field, path) {
+function expectStringField(entity, field) {
   expect(typeof entity[field]).toBe("string");
   expect(entity[field].trim().length).toBeGreaterThan(0);
 }
@@ -234,6 +234,7 @@ describe("schema governance contract", () => {
       expectStringField(feed, "updatedAt", path);
       expectStringField(feed, "publishedAt", path);
 
+      
       if (feed.type === "news") {
         expect(feed.visibility.scope).toBe("global");
         expect(isObject(feed.newsData)).toBe(true);
@@ -383,20 +384,25 @@ describe("schema governance contract", () => {
   });
 
   test("valida contrato normalizado de perfiles", () => {
-    Object.entries(PROFILE_DATASET).forEach(([handle, profile]) => {
+    const profiles = Object.entries(PROFILE_DATASET);
+    expect(profiles.length).toBeGreaterThan(0);
+    profiles.forEach(([handle, profile]) => {
       const normalized = normalizeProfileShape(profile);
       expectProfileContract(normalized, `profiles.${handle}`);
     });
   });
 
   test("valida contrato normalizado de news y comentarios", () => {
-    listFeedDocuments().filter((feed) => feed.type === "news").forEach((feed, newsIndex) => {
+    const newsFeed = listFeedDocuments().filter((feed) => feed.type === "news");
+    expect(newsFeed.length).toBeGreaterThan(0);
+    newsFeed.forEach((feed, newsIndex) => {
       const normalized = normalizeNewsShape(adaptFeedDocumentToUiEntity(feed));
       expectNewsContract(normalized, `news[${newsIndex}]`);
     });
   });
 
   test("valida contrato normalizado de listas", () => {
+    expect(LISTS_OVERVIEW_DATASET.length).toBeGreaterThan(0);
     LISTS_OVERVIEW_DATASET.forEach((list, listIndex) => {
       const normalized = normalizeListShape(list);
       expectListContract(normalized, `lists[${listIndex}]`);

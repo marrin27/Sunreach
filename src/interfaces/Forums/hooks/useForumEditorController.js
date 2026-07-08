@@ -190,8 +190,7 @@ export default function useForumEditorController({
         const media = await uploadMediaFile(createForumDraft.bannerFile);
         persistedBannerUrl = media?.url ?? persistedBannerUrl;
       }
-    } catch (error) {
-      console.error("No se pudo subir el banner del foro", error);
+    } catch {
       showFeedback?.({ message: t("forums.updateError", {}, "No se pudo editar el foro.") });
       setIsSavingForum(false);
       return;

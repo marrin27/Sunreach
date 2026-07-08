@@ -69,10 +69,12 @@ describe("ListDetailFeedAdapter", () => {
       originPath: "/lists/lista-1",
     });
 
-    expectFeedActionDoesNotOpenDetail({
-      entity: { id: "list-news-1" },
-      contract,
-    });
+    expect(() => {
+      expectFeedActionDoesNotOpenDetail({
+        entity: { id: "list-news-1" },
+        contract,
+      });
+    }).not.toThrow();
   });
 
   it("profile-click abre perfil si el contrato lo declara", () => {

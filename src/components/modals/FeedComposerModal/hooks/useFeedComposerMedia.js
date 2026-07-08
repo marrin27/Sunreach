@@ -71,8 +71,7 @@ export default function useFeedComposerMedia({
           try {
             const result = await validateMediaFile(file);
             return { file, ...result };
-          } catch (error) {
-            console.error("No se pudo validar el archivo multimedia", error);
+          } catch  {
             return { file, isValid: false, reason: "format" };
           }
         })
@@ -94,8 +93,7 @@ export default function useFeedComposerMedia({
           try {
             const media = await uploadMediaFile(result.file);
             return { ...result, media };
-          } catch (error) {
-            console.error("No se pudo subir el archivo multimedia", error);
+          }  catch  {
             showFeedback?.({
               message: getMediaValidationMessage(result.file, "format"),
             });

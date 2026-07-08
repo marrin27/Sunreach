@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { getForoById, getForoByRouteOrId } from "../../../features/forums/repositories";
+import { getForoByRouteOrId } from "../../../features/forums/repositories";
 import { FORUMS_FEATURED_SOURCES, FORUMS_MAIN_TABS, FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";

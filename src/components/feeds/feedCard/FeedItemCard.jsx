@@ -281,7 +281,6 @@ function BaseFeedItemCard({
     [
       config.onOpenProfile,
       contextOpenProfile,
-      defaultSelectHandler,
       feedBehaviorContract,
       handlePrimarySelect,
       isInteractive,

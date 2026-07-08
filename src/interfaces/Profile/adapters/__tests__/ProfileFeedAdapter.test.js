@@ -62,6 +62,13 @@ describe("ProfileFeedAdapter", () => {
         routeContext,
       },
     });
+    expect(
+      FeedRouteService.buildDetailPath({
+        entityType: "opinion",
+        entityId: opinion.id,
+        routeContext,
+      })
+    ).toBe("/u/radardeportivo/opinion/profile-opinion-1");
   });
 
   it("media-click resuelve OPEN_MEDIA y conserva mediaId", () => {

@@ -143,7 +143,6 @@ export default function FeedDetailMiniNewsSection({
   news,
   pageLabel,
   entryIndex = 0,
-  hideTimestampDivider = false,
   showActions,
   showReputation,
   onOpenProfile,

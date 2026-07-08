@@ -30,10 +30,7 @@ export default function FeedEntityRoute({ scope, params }) {
         setResolved(nextResolved);
         setStatus(nextResolved ? "ready" : "not-found");
       })
-      .catch((error) => {
-        if (typeof process !== "undefined" && process.env.NODE_ENV !== "production") {
-          console.error("Failed to resolve feed detail route", error);
-        }
+      .catch(() => {
         if (!isMounted) return;
         setResolved(null);
         setStatus("not-found");

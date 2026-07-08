@@ -35,7 +35,7 @@ describe("useFeedRouteBridge integración por vista", () => {
     { view: "ProfileTimeline", pathname: "/@tu_redaccion/tabs/news", search: "" },
   ];
 
-  it.each(cases)("$view: cierre de media viewer restaura ruta y scroll previos", ({ view, pathname, search }) => {
+  it.each(cases)("$view: cierre de media viewer restaura ruta y scroll previos", ({pathname, search }) => {
     mockLocation = { pathname, search };
     const scrollContainerRef = { current: { scrollTop: 412 } };
     const latestScrollTopRef = { current: 412 };

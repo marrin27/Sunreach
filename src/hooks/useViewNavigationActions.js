@@ -51,8 +51,7 @@ export function useViewNavigationActions({
 
     try {
       return rememberState();
-    } catch (error) {
-      console.error("No se pudo guardar el snapshot de navegación.", error);
+    } catch {
       return undefined;
     }
   }, [rememberState]);

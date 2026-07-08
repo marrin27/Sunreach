@@ -56,7 +56,6 @@ export default function BrowserRouteHost({ children }) {
   const pathname = location.pathname || "/";
   const search = location.search || "";
   const searchParams = useMemo(() => new URLSearchParams(search), [search]);
-  const searchText = search.replace(/^\?/, "");
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
   const [feedNavigationContract, setFeedNavigationContract] = useState(() =>

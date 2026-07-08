@@ -651,8 +651,7 @@ export function useFeedDetailController({
         try {
           const media = await uploadMediaFile(result.file);
           return { ...result, media };
-        } catch (error) {
-          console.error("No se pudo subir el archivo multimedia", error);
+        } catch  {
           showFeedback?.({ message: getMediaValidationMessage(result.file, "format") });
           return null;
         }

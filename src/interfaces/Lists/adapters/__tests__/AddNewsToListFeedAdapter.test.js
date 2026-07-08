@@ -61,9 +61,11 @@ describe("AddNewsToListFeedAdapter", () => {
       onPreviewNews: jest.fn(),
     });
 
-    expectFeedActionDoesNotOpenDetail({
-      entity: { id: "candidate-news-1" },
-      contract,
-    });
+    expect(() => {
+      expectFeedActionDoesNotOpenDetail({
+        entity: { id: "candidate-news-1" },
+        contract,
+      });
+    }).not.toThrow();
   });
 });

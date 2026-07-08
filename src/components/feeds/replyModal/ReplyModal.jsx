@@ -35,8 +35,6 @@ export default function ReplyModal({
   showComposerAttachments = false,
   stanceOptions = [],
   stanceValue = null,
-  stanceDisplayValue = null,
-  stanceLocked = false,
   onStanceChange,
   initialMode = "comentarios",
 }) {

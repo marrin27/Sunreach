@@ -17,9 +17,11 @@ describe("ListsFeedAdapter", () => {
   it("acciones internas de lista no resuelven OPEN_DETAIL", () => {
     const contract = createListsFeedBehaviorContract({ onOpenList: jest.fn() });
 
-    expectFeedActionDoesNotOpenDetail({
-      entity: { id: "lista-1" },
-      contract,
-    });
+    expect(() => {
+      expectFeedActionDoesNotOpenDetail({
+        entity: { id: "lista-1" },
+        contract,
+      });
+    }).not.toThrow();
   });
 });

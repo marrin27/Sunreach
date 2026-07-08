@@ -142,7 +142,7 @@ export function validatePassword(password) {
   const hasUpperCase = /[A-Z]/.test(password);
   const hasLowerCase = /[a-z]/.test(password);
   const hasNumbers = /\d/.test(password);
-  const hasSpecialChar = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+  const hasSpecialChar = /[!@#$%^&*()_+\-=\]{};':"\\|,.<>?]/.test(password);
 
   if (!(hasUpperCase && hasLowerCase && hasNumbers && hasSpecialChar)) {
     return { valid: false, error: SIGNUP_ERROR_KEYS.weakPassword };
@@ -240,10 +240,7 @@ export async function signUpRequest({ handle, email, password, passwordConfirm }
     );
     return normalizeSignUpResponse(data);
   } catch (error) {
-    if (process.env.NODE_ENV !== "production") {
-      console.warn("Sign Up API request failed", error);
-    }
-
+    
     // Manejo de errores específicos
     const status = Number(error?.status ?? error?.response?.status ?? 0);
     if (status === 409) {

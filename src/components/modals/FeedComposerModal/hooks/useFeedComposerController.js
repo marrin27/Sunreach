@@ -462,8 +462,7 @@ export function useFeedComposerController({
     try {
       const result = await onPublish?.(payload);
       return Boolean(result);
-    } catch (error) {
-      console.error("Error al publicar la noticia", error);
+    } catch {
       return false;
     } finally {
       updateComposerDraft((current) => ({

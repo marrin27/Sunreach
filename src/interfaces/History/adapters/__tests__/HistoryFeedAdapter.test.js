@@ -30,8 +30,9 @@ describe("HistoryFeedAdapter", () => {
     const contract = createHistoryFeedBehaviorContract({ openFeedDetail });
     const news = { id: "historial-news-1" };
 
-    contract.onOpenMedia(news, { id: "historial-media-1", type: "video" });
+    const result = contract.onOpenMedia(news, { id: "historial-media-1", type: "video" });
 
+    expect(result).toBe(true);
     expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,

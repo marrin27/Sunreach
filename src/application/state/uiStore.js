@@ -152,14 +152,16 @@ export function UiStoreProvider({ children }) {
     setThemeState(newTheme);
   };
 
-  const setFontSize = (newSize) => {
-    logFontSizeDebug("ui-store.set-font-size", {
-      previousSize: fontSize,
-      nextSize: newSize,
-      domSnapshot: readFontSizeDomSnapshot(),
-    });
-    setFontSizeState(newSize);
-  };
+  const setFontSize = useMemo(() => {
+    return (newSize) => {
+      logFontSizeDebug("ui-store.set-font-size", {
+        previousSize: fontSize,
+        nextSize: newSize,
+        domSnapshot: readFontSizeDomSnapshot(),
+      });
+      setFontSizeState(newSize);
+    };
+  }, [fontSize]);
 
   const value = useMemo(
     () => ({
@@ -170,7 +172,7 @@ export function UiStoreProvider({ children }) {
       fontSize,
       setFontSize,
     }),
-    [isAuthenticated, theme, fontSize]
+    [isAuthenticated, theme, fontSize,setFontSize]
   );
 
   return <UiStoreContext.Provider value={value}>{children}</UiStoreContext.Provider>;

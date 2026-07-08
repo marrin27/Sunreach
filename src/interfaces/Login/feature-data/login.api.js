@@ -75,9 +75,6 @@ export async function loginRequest({ identifier, password }) {
     });
     return normalizeLoginResponse(data);
   } catch (error) {
-    if (process.env.NODE_ENV !== "production") {
-      console.warn("Login API request failed", error);
-    }
     if (isRejectedAuthResponse(error)) {
       throw new LoginAuthError(LOGIN_ERROR_KEYS.invalidCredentials);
     }

@@ -70,9 +70,16 @@ describe("HomeFeedAdapter", () => {
       openFeedDetail: jest.fn(),
     });
 
+    const interaction = resolveFeedInteraction({
+      action: FEED_INTERACTION_ACTION.action,
+      entity: { id: "news-home-1" },
+      contract,
+    });
+
     expectFeedActionDoesNotOpenDetail({
       entity: { id: "news-home-1" },
       contract,
     });
+    expect(interaction.type).not.toBe(FEED_INTERACTION_RESULT.openDetail);
   });
 });

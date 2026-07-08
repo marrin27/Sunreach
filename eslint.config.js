@@ -66,10 +66,11 @@ export default [
   },
   {
   files: [
-    "vite.config.js",
-    "babel.config.js",
-    "scripts/**/*.mjs"
-  ],
+  "vite.config.js",
+  "vite.config.mjs",
+  "babel.config.js",
+  "scripts/**/*.mjs"
+],
 
   languageOptions: {
     globals: {
@@ -87,10 +88,31 @@ export default [
   ...jest.configs["flat/recommended"]
 },
 {
+  files: [
+    "**/*.contract.test.{js,jsx}"
+  ],
+
+  rules: {
+    "jest/no-conditional-expect": "off"
+  }
+},
+{
   settings: {
     react: {
       version: "detect"
     }
   }
+},
+{
+  files: [
+    "src/test-utils/**/*.js"
+  ],
+
+  languageOptions: {
+    globals: {
+      ...globals.jest
+    }
+  }
 }
+
 ];

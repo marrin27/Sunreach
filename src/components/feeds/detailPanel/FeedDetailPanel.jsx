@@ -65,12 +65,10 @@ export function FeedDetailPanel({
   commentComposerExtras = null,
   replyModalProps = null,
   hideHeader = false,
-  useMiniNewsHeader = false,
   allowDiscussion = true,
   showReputation = true,
   hideConversation = false,
   showPageLabel = true,
-  withThreeColumnLayout = false,
   disableInlineMediaViewer = false,
   disableRouteShell = false
 }) {

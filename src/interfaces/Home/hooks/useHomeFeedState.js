@@ -56,11 +56,6 @@ export default function useHomeFeedState({
     [activeNewsCollection, timeReference]
   );
 
-  const userNews = useMemo(
-    () => userNewsCollection.map((news) => decorateNews(news, timeReference)),
-    [userNewsCollection, timeReference]
-  );
-
   const forumNews = useMemo(
     () => forumNewsCollection.map((news) => decorateNews(news, timeReference)),
     [forumNewsCollection, timeReference]
@@ -186,12 +181,11 @@ export default function useHomeFeedState({
         }
 
         setFollowingProfiles(Array.isArray(profiles) ? profiles : []);
-      } catch (error) {
+      } catch {
         if (!isActive) {
           return;
         }
 
-        console.error("Failed to load followed users", error);
         setFollowingProfiles([]);
       }
     };
@@ -218,12 +212,11 @@ export default function useHomeFeedState({
         }
 
         setTimeReference(Date.now());
-      } catch (error) {
+      } catch {
         if (!isActive) {
           return;
         }
 
-        console.error("Failed to load home news", error);
         setNewsError("No se pudieron cargar las noticias. Inténtalo de nuevo más tarde.");
       } finally {
         // Ensure loading state is cleared only if still active

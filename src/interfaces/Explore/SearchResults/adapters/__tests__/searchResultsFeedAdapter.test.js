@@ -46,5 +46,6 @@ describe("searchResultsFeedAdapter", () => {
         originPath: "/explore/search?q=clima+urbano",
       },
     });
+    expect(openFeedDetail).toHaveBeenCalled();
   });
 });

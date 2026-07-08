@@ -6,12 +6,9 @@
  */
 const getLinkHostname = (url) => {
   if (!url) return "";
-  try {
     const parsed = new URL(url);
     return parsed.hostname.replace(/^www\./, "");
-  } catch (error) {
-    return "";
-  }
+  
 };
 
 /**

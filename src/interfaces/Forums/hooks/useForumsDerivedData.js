@@ -23,7 +23,6 @@ import { FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
  */
 export default function useForumsDerivedData({
   currentUserHandle,
-  forumContentVersion,
   activeForumFeedId,
   activeTopicFilter,
   activeTab,

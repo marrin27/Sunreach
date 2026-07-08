@@ -211,9 +211,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
       const nextProfile = buildSavedProfile(profile, editableProfile);
       onSave(typeof nextProfile?.then === "function" ? await nextProfile : nextProfile);
       onRequestClose();
-    } catch (error) {
-      console.error("No se pudo guardar el perfil", error);
-    } finally {
+    }  finally {
       setIsSaving(false);
     }
   }, [editableProfile, isSaving, onRequestClose, onSave, profile]);
