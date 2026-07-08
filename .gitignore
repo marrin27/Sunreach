@@ -31,12 +31,8 @@ pnpm-debug.log*
 
 # 🔒 Security & Environment Variables (CRITICAL)
 .env
-.env.local
-.env.development
-.env.development.local
-.env.test.local
-.env.production.local
-.env.*.local
+.env.*
+!.env.example
 
 # 💻 System & IDE Sandbox Files
 .DS_Store
@@ -48,3 +44,16 @@ Thumbs.db
 *.njsproj
 *.sln
 *.swp
+package-lock.json
+*.tsbuildinfo
+.parcel-cache/
+.pnpm-store/
+.turbo/
+storybook-static/
+*.log
+logs/
+.history/
+.cache/
+
+# Local caches
+.cache/
