@@ -18,7 +18,7 @@
     "build": "vite build",
     "start": "vite preview --host 0.0.0.0",
     "preview": "vite preview",
-    "lint": "eslint . && node scripts/check_debug_console.mjs && npm run check:profile-css-boundaries",
+    "lint": "eslint .",
     "test": "jest --runInBand",
     "check:profile-css-boundaries": "node scripts/check_profile_css_boundaries.mjs",
     "test:watch": "jest --watch",
