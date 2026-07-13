@@ -1,8 +1,8 @@
 # 📰 Sunreach (Frontend)
 
-[![License: AGPL v3](https://shields.io)](https://gnu.org)
-[![Status: Early Alpha](https://shields.io)]()
-[![PRs: Welcome](https://shields.io)]()
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/status-early%20alpha-orange)]()
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 **Sunreach** is a modern social news web application built with **Vite, React 19, and React Router**. The project curates an interactive community experience, organizing modules for user feeds, profiles, forums, customized lists, real-time notifications, activity history, and deep search/exploration.
 
@@ -11,11 +11,21 @@
 
 ---
 
+## 🚧 Project Status
+
+Sunreach is currently under active development.
+
+Features, APIs, folder structures and documentation may change until the first stable release.
+
+Community contributions are welcome, although some discussions may take place before large architectural changes are accepted.
+
+---
+
 ## 🗺️ System Architecture
 
 To accelerate development and separate concerns cleanly, the ecosystem is decoupled into two dedicated repositories:
 1.  **Frontend (This Repo):** User interface layers, routing mechanics, view styling, and local feature simulation.
-2.  **Backend (Sister Repo):** [Insert your backend repository GitHub link here]. Manages database orchestration, persistent authentication, media handling, and core business logic.
+2. **Backend (Sister Repo):** [SunreachBackend](https://github.com/marrin27/SunreachBackend) Manages database orchestration, persistent authentication, media handling, and core business logic.
 
 ---
 
@@ -71,7 +81,7 @@ Vite will serve the local instance, usually pointing to: `http://localhost:5173`
 ### Operational Scripts
 *   `npm run build`: Compiles production-optimized bundles into `dist/`.
 *   `npm run preview`: Locally serves the production build.
-*   `npm run lint`: Triggers structural checks (ensures no stray logs exist, validates CSS profile boundaries).
+*   `npm run lint`: Runs ESLint and project-specific validation scripts.
 *   `npm run test`: Fires the Jest suite sequentially.
 *   `npm run test:watch`: Runs Jest in active listener/watch mode.
 *   `npm run test:ci`: Executes testing pipelines optimized for CI/CD runners.
@@ -123,7 +133,19 @@ All client-facing copy must use the `t(...)` hook engine provided in `src/i18n/`
 ## ♿ Accessibility (a11y)
 
 We actively build for standard compliance, prioritizing focus indicators, full keyboard traversal maps, semantic HTML tags, and flexible visual presets inside user settings.
-*   More details: See `docs/ACCESSIBILITY.md`.
+
+---
+
+## 📚 Documentation
+
+Additional documentation is available in the `docs/` directory.
+
+- CONTRIBUTING.md
+- CODE_OF_CONDUCT.md
+- SECURITY.md
+- AUTHORS.md
+- DCO
+- LICENSE
 
 ---
 
@@ -133,15 +155,18 @@ We welcome community collaboration to scale this project rapidly! To participate
 
 *   **Branch Security:** Direct pushes to `main` are restricted. All alterations require an open Pull Request.
 *   **Pre-flight Checks:** You must run `npm run lint` and `npm run test` cleanly before opening your PR. Failing pipelines or residual debugging flags (`console.log`) will get flagged automatically.
-*   **Contributor License Agreement (CLA):** Opening your first PR triggers an automated bot requiring you to sign our CLA. This verifies shared authorship rights and shields our open-source codebase from patent or copyright conflicts.
-*   Ready to build? Read our full `CONTRIBUTING.md` instructions and pick a milestone in **GitHub Projects**.
+* **Developer Certificate of Origin (DCO):** Every commit must be signed off using `git commit -s`. The DCO certifies that you have the right to submit your contribution under the project's license.
+* Ready to contribute? Please read `CONTRIBUTING.md`, review the open Issues, and feel free to submit a Pull Request.
+* Please follow our `CODE_OF_CONDUCT.md` to help maintain a welcoming and respectful community.
+* Security vulnerabilities should be reported according to the instructions in `SECURITY.md`.
 
 ---
 
 ## 📄 License & Shared Ownership
 
-This ecosystem is open-source software distributed under the terms of the **GNU AGPL v3 (Affero General Public License)**.
+This project is open-source software distributed under the terms of the **GNU AGPL v3 (Affero General Public License)**.
 
 *   **Authorship Rights:** You maintain individual ownership of your specific contributions, and your profile will be recorded inside `AUTHORS.md`.
+* **Contributions:** By contributing to this project, you agree that your contributions will be licensed under the GNU AGPL v3 (or any later version), while retaining copyright over your own contributions.
 *   **Copyleft Security:** Under AGPL v3 terms, anyone hosting a modified version of this frontend or its companion backend as a network service **is legally bound to make their source code adjustments publicly available**.
 *   Full text documentation can be read inside the `LICENSE` file.
