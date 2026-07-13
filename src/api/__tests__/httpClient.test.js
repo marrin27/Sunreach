@@ -1,4 +1,5 @@
 import httpClient, { getApiBaseUrl, getApiMode, isMockApiMode } from "../httpClient";
+import { persistClientAuthSession } from "@/application/auth/authSession";
 
 describe("httpClient", () => {
   const originalEnv = process.env;
@@ -6,6 +7,7 @@ describe("httpClient", () => {
   beforeEach(() => {
     process.env = { ...originalEnv };
     localStorage.clear();
+    sessionStorage.clear();
     global.fetch = jest.fn();
   });
 
@@ -37,7 +39,7 @@ describe("httpClient", () => {
 
   it("sends JSON requests with bearer auth and parses JSON responses", async () => {
     process.env.NEXT_PUBLIC_API_URL = "https://api.example.test/v1";
-    localStorage.setItem("token", "token-123");
+    persistClientAuthSession({ accessToken: "token-123" });
     global.fetch.mockResolvedValue({
       ok: true,
       headers: {
@@ -64,7 +66,7 @@ describe("httpClient", () => {
 
   it("can skip bearer auth for public endpoints", async () => {
     process.env.NEXT_PUBLIC_API_URL = "https://api.example.test/v1";
-    localStorage.setItem("token", "token-123");
+    persistClientAuthSession({ accessToken: "token-123" });
     global.fetch.mockResolvedValue({
       ok: true,
       headers: {
@@ -81,8 +83,7 @@ describe("httpClient", () => {
 
   it("refreshes the access token and retries an authenticated request on 401", async () => {
     process.env.NEXT_PUBLIC_API_URL = "https://api.example.test/v1";
-    localStorage.setItem("token", "expired-token");
-    localStorage.setItem("app_refresh_token", "refresh-token");
+    persistClientAuthSession({ accessToken: "expired-token", refreshToken: "refresh-token" });
     global.fetch
       .mockResolvedValueOnce({
         ok: false,
@@ -122,7 +123,7 @@ describe("httpClient", () => {
     expect(global.fetch.mock.calls[1][0]).toBe("https://api.example.test/v1/auth/refresh");
     expect(global.fetch.mock.calls[1][1].body).toBe(JSON.stringify({ refreshToken: "refresh-token" }));
     expect(global.fetch.mock.calls[2][1].headers.get("Authorization")).toBe("Bearer new-token");
-    expect(localStorage.getItem("token")).toBe("new-token");
-    expect(localStorage.getItem("app_refresh_token")).toBe("new-refresh-token");
+    expect(localStorage.getItem("token")).toBeNull();
+    expect(localStorage.getItem("app_refresh_token")).toBeNull();
   });
 });
