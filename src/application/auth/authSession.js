@@ -2,11 +2,12 @@ import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/routing
 import { ROUTE_PATHS } from "@/application/routing/paths";
 
 export const AUTH_FROM_QUERY_KEY = "from";
-export const AUTH_TOKEN_COOKIE_KEY = "app_token";
-export const AUTH_USER_STORAGE_KEY = "app_auth_user";
-export const AUTH_REFRESH_TOKEN_STORAGE_KEY = "app_refresh_token";
-export const AUTH_TOKEN_EXPIRES_AT_STORAGE_KEY = "app_token_expires_at";
-export const AUTH_REFRESH_EXPIRES_AT_STORAGE_KEY = "app_refresh_expires_at";
+
+const AUTH_STATE = {
+  accessToken: "",
+  refreshToken: "",
+  user: null,
+};
 
 /**
  * Converts router state into a return-path candidate.
@@ -63,41 +64,23 @@ export function buildLoginPath(fromPath = null) {
   return buildPathWithQuery(ROUTE_PATHS.login, { [AUTH_FROM_QUERY_KEY]: safeFrom });
 }
 
-function resolveExpiryTimestamp(secondsFromNow) {
-  const seconds = Number(secondsFromNow ?? 0);
-  if (!Number.isFinite(seconds) || seconds <= 0) {
-    return "";
-  }
-
-  return String(Date.now() + seconds * 1000);
+function normalizeSessionValue(value) {
+  return String(value ?? "").trim();
 }
 
-function removeStoredTokenPair(storage) {
-  storage.removeItem("token");
-  storage.removeItem(AUTH_REFRESH_TOKEN_STORAGE_KEY);
-  storage.removeItem(AUTH_TOKEN_EXPIRES_AT_STORAGE_KEY);
-  storage.removeItem(AUTH_REFRESH_EXPIRES_AT_STORAGE_KEY);
-}
-
-function writeStoredTokenPair(storage, session) {
-  const accessToken = String(session.accessToken ?? session.token ?? "").trim();
-  const refreshToken = String(session.refreshToken ?? "").trim();
-  storage.setItem("token", accessToken);
-  if (refreshToken) {
-    storage.setItem(AUTH_REFRESH_TOKEN_STORAGE_KEY, refreshToken);
+function normalizeAuthUser(user) {
+  if (!user || typeof user !== "object" || Array.isArray(user)) {
+    return null;
   }
-  storage.setItem(
-    AUTH_TOKEN_EXPIRES_AT_STORAGE_KEY,
-    resolveExpiryTimestamp(session.expiresIn)
-  );
-  storage.setItem(
-    AUTH_REFRESH_EXPIRES_AT_STORAGE_KEY,
-    resolveExpiryTimestamp(session.refreshExpiresIn)
-  );
+
+  return user;
 }
 
 /**
  * Persists the authenticated token pair returned by the backend.
+ *
+ * Auth is stored in memory only so tokens never linger in browser storage or
+ * cookies where scripts or extensions can access them.
  *
  * @param {object} session Auth session payload.
  * @param {string} [session.accessToken] Backend access token.
@@ -111,22 +94,16 @@ function writeStoredTokenPair(storage, session) {
  * @returns {void}
  */
 export function persistClientAuthSession(session = {}, { remember = true } = {}) {
-  if (typeof window === "undefined") return;
-  const accessToken = String(session.accessToken ?? session.token ?? "").trim();
+  const accessToken = normalizeSessionValue(session.accessToken ?? session.token);
   if (!accessToken) return;
 
-  if (remember) {
-    removeStoredTokenPair(sessionStorage);
-    writeStoredTokenPair(localStorage, session);
-  } else {
-    removeStoredTokenPair(localStorage);
-    writeStoredTokenPair(sessionStorage, session);
-  }
+  AUTH_STATE.accessToken = accessToken;
+  AUTH_STATE.refreshToken = normalizeSessionValue(session.refreshToken);
+  AUTH_STATE.user = normalizeAuthUser(session.user);
 
-  if (session.user && typeof session.user === "object") {
-    persistClientAuthUser(session.user);
+  if (remember) {
+    AUTH_STATE.accessToken = accessToken;
   }
-  document.cookie = `${AUTH_TOKEN_COOKIE_KEY}=${encodeURIComponent(accessToken)}; Path=/; SameSite=Lax`;
 }
 
 /**
@@ -149,56 +126,36 @@ export function persistClientAuthToken(token, { remember = true, user = null } =
  * @returns {void}
  */
 export function persistClientAuthUser(user) {
-  if (typeof window === "undefined") return;
-  if (!user || typeof user !== "object" || Array.isArray(user)) return;
-
-  try {
-    localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(user));
-  } catch {
-    localStorage.removeItem(AUTH_USER_STORAGE_KEY);
-  }
+  AUTH_STATE.user = normalizeAuthUser(user);
 }
 
 /**
- * Clears the client auth token from localStorage and cookie storage.
+ * Clears the client auth token from memory.
  *
  * @returns {void}
  */
 export function clearClientAuthSession() {
-  if (typeof window === "undefined") return;
-  removeStoredTokenPair(localStorage);
-  removeStoredTokenPair(sessionStorage);
-  localStorage.removeItem(AUTH_USER_STORAGE_KEY);
-  sessionStorage.removeItem(AUTH_USER_STORAGE_KEY);
-  document.cookie = `${AUTH_TOKEN_COOKIE_KEY}=; Path=/; Max-Age=0; SameSite=Lax`;
+  AUTH_STATE.accessToken = "";
+  AUTH_STATE.refreshToken = "";
+  AUTH_STATE.user = null;
 }
 
 /**
- * Checks whether the browser currently has an auth cookie.
+ * Reports whether the browser currently has an auth session in memory.
  *
- * @returns {boolean} True when an auth cookie is present.
+ * @returns {boolean} True when an auth token is present.
  */
 export function hasClientAuthSession() {
-  if (typeof window === "undefined") return false;
-  return document.cookie.split(";").some((entry) => entry.trim().startsWith(`${AUTH_TOKEN_COOKIE_KEY}=`));
+  return Boolean(AUTH_STATE.accessToken);
 }
 
 /**
- * Reads the profile returned by the auth backend from browser storage.
+ * Reads the profile returned by the auth backend from memory.
  *
  * @returns {Object|null} Stored authenticated user, or null when unavailable.
  */
 export function readClientAuthUser() {
-  if (typeof window === "undefined") return null;
-
-  try {
-    const stored = localStorage.getItem(AUTH_USER_STORAGE_KEY);
-    if (!stored) return null;
-    const parsed = JSON.parse(stored);
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
-  } catch {
-    return null;
-  }
+  return AUTH_STATE.user;
 }
 
 /**
@@ -207,8 +164,7 @@ export function readClientAuthUser() {
  * @returns {string|null} Stored access token.
  */
 export function readClientAccessToken() {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem("token") ?? sessionStorage.getItem("token");
+  return AUTH_STATE.accessToken || null;
 }
 
 /**
@@ -217,11 +173,7 @@ export function readClientAccessToken() {
  * @returns {string|null} Stored refresh token.
  */
 export function readClientRefreshToken() {
-  if (typeof window === "undefined") return null;
-  return (
-    localStorage.getItem(AUTH_REFRESH_TOKEN_STORAGE_KEY) ??
-    sessionStorage.getItem(AUTH_REFRESH_TOKEN_STORAGE_KEY)
-  );
+  return AUTH_STATE.refreshToken || null;
 }
 
 /**
@@ -230,9 +182,5 @@ export function readClientRefreshToken() {
  * @returns {boolean} True when tokens live in localStorage.
  */
 export function isClientAuthRemembered() {
-  if (typeof window === "undefined") return true;
-  return Boolean(
-    localStorage.getItem("token") ||
-    localStorage.getItem(AUTH_REFRESH_TOKEN_STORAGE_KEY)
-  );
+  return Boolean(AUTH_STATE.accessToken);
 }

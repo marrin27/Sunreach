@@ -7,6 +7,7 @@ export default defineConfig(({ mode }) => {
   const clientEnv = {
     VITE_API_MODE: env.VITE_API_MODE,
     VITE_API_URL: env.VITE_API_URL,
+    VITE_DEFAULT_LANGUAGE: env.VITE_DEFAULT_LANGUAGE,
   };
 
   return {
