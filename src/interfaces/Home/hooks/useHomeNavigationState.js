@@ -8,6 +8,7 @@ import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
 import { getProfileByHandle } from "@/repositories/profile";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import { CURRENT_USER } from "../feature-data";
+import { clearClientAuthSession } from "@/application/auth/authSession";
 import {
   navigateWithHomeSnapshot,
   openProfileFromHome,
@@ -107,7 +108,7 @@ export default function useHomeNavigationState({
   );
 
   const handleLogout = useCallback(() => {
-    localStorage.removeItem("token");
+    clearClientAuthSession();
     if (typeof onLogout === "function") {
       onLogout();
     }
