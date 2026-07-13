@@ -68,7 +68,7 @@ describe("FeedComposerModal media", () => {
     const { container, onClose, onPublish } = renderComposer();
     const fileInput = container.querySelector('input[type="file"]');
 
-    fireEvent.change(screen.getByPlaceholderText(/pasando/i), {
+    fireEvent.change(screen.getByPlaceholderText(/what's happening/i), {
       target: { value: "Noticia con imagen" },
     });
     fireEvent.change(fileInput, {
@@ -78,7 +78,7 @@ describe("FeedComposerModal media", () => {
     });
 
     await screen.findByAltText("foto.png");
-    fireEvent.click(screen.getByRole("button", { name: "Publicar" }));
+    fireEvent.click(screen.getByRole("button", { name: /publish/i }));
 
     await waitFor(() => {
       expect(onPublish).toHaveBeenCalledWith(
@@ -110,7 +110,7 @@ describe("FeedComposerModal media", () => {
     });
 
     await screen.findByAltText("foto.png");
-    fireEvent.click(screen.getByLabelText(/Quitar archivo/i));
+    fireEvent.click(screen.getByLabelText(/remove file/i));
 
     expect(screen.queryByAltText("foto.png")).not.toBeInTheDocument();
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:composer-media");

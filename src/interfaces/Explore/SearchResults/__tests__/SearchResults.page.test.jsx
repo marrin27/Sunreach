@@ -225,7 +225,7 @@ describe("SearchResultsView", () => {
 
     renderSearchResults();
 
-    expect(screen.getByText("No hay resultados disponibles en esta pestaña todavía.")).toBeInTheDocument();
+    expect(screen.getByText("No results available in this tab yet.")).toBeInTheDocument();
   });
 });
 

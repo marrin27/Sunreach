@@ -148,7 +148,7 @@ describe("FeedVideoPlayer", () => {
     await screen.findByText("2:05");
     expect(screen.getByText("0:00")).toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText(/Barra de progreso/i), {
+    fireEvent.change(screen.getByLabelText(/Video progress bar/i), {
       target: { value: "40" },
     });
 

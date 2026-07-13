@@ -126,7 +126,7 @@ describe("Feed styles contract", () => {
 
     const { getByText } = renderWithProviders(<NewsCard news={newsWithCommunityNote} />);
 
-    expect(getByText("Los lectores añadieron contexto")).toBeTruthy();
+    expect(getByText("Readers added context")).toBeTruthy();
   });
 
   test("opinion usa clases new-only de card y header", () => {
@@ -174,7 +174,7 @@ describe("Feed styles contract", () => {
       />
     );
 
-    fireEvent.click(getByRole("button", { name: /abrir imagen/i }));
+    fireEvent.click(getByRole("button", { name: /open enlarged image/i }));
 
     expect(onOpenMedia).toHaveBeenCalledWith(
       newsWithMedia,

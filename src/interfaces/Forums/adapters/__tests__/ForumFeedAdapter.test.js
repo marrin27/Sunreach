@@ -15,11 +15,11 @@ describe("ForumFeedAdapter", () => {
 
     contract.onOpenDetail(news);
 
-    expect(expectOpenFeedDetailCall(openFeedDetail, {
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: { routeContext },
-    })).toBeDefined();
+    });
   });
 
   it("media abre ruta/media viewer scoped con mediaId", () => {
@@ -34,7 +34,7 @@ describe("ForumFeedAdapter", () => {
 
     contract.onOpenMedia(opinion, { id: "forum-media-1", type: "photo" });
 
-    expect(expectOpenFeedDetailCall(openFeedDetail, {
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "opinion",
       entity: opinion,
       options: {
@@ -42,6 +42,6 @@ describe("ForumFeedAdapter", () => {
         mediaType: "photo",
         routeContext,
       },
-    })).toBeDefined();
+    });
   });
 });

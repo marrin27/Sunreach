@@ -13,13 +13,13 @@ describe("trendDetailFeedAdapter", () => {
 
     contract.onOpenDetail(news);
 
-    expect(expectOpenFeedDetailCall(openFeedDetail, {
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {
         originPath: "/explore/trend/clima",
       },
-    })).toBeDefined();
+    });
   });
 
   it("media-click abre media conservando origen de tendencia", () => {
@@ -33,7 +33,7 @@ describe("trendDetailFeedAdapter", () => {
 
     contract.onOpenMedia(news, { id: "trend-media-1", type: "video" });
 
-    expect(expectOpenFeedDetailCall(openFeedDetail, {
+    expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {
@@ -41,6 +41,6 @@ describe("trendDetailFeedAdapter", () => {
         mediaType: "video",
         originPath: "/explore/trend/clima",
       },
-    })).toBeDefined();
+    });
   });
 });
