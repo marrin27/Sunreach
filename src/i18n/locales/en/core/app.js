@@ -4,7 +4,7 @@
  * @type {Record<string, unknown>}
  */
 const app = {
-  brand: "Noticias 24/7",
+  brand: "Sunreach",
 };
 
 export default app;
