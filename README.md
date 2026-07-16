@@ -24,21 +24,22 @@ Community contributions are welcome, although some discussions may take place be
 ## 🗺️ System Architecture
 
 To accelerate development and separate concerns cleanly, the ecosystem is decoupled into two dedicated repositories:
-1.  **Frontend (This Repo):** User interface layers, routing mechanics, view styling, and local feature simulation.
+
+1. **Frontend (This Repo):** User interface layers, routing mechanics, view styling, and local feature simulation.
 2. **Backend (Sister Repo):** [SunreachBackend](https://github.com/marrin27/SunreachBackend) Manages database orchestration, persistent authentication, media handling, and core business logic.
 
 ---
 
 ## 🛠️ Tech Stack
 
-*   **Core UI:** React 19 + JavaScript (JSX).
-*   **Build Engine:** Vite.
-*   **Routing:** React Router (`src/application/router/`).
-*   **Styling:** Hybrid CSS architecture (Global CSS, CSS Modules, and isolated interface stylesheets).
-*   **Mock Repositories:** Isolated data providers (`src/repositories/`, `src/features/`, and `src/mockData/`).
-*   **Internationalization:** Custom localized context provider (`src/i18n/`).
-*   **Testing Suite:** Jest + `jest-environment-jsdom` + React Testing Library.
-*   **Package Manager:** npm.
+* **Core UI:** React 19 + JavaScript (JSX).
+* **Build Engine:** Vite.
+* **Routing:** React Router (`src/application/router/`).
+* **Styling:** Hybrid CSS architecture (Global CSS, CSS Modules, and isolated interface stylesheets).
+* **Mock Repositories:** Isolated data providers (`src/repositories/`, `src/features/`, and `src/mockData/`).
+* **Internationalization:** Custom localized context provider (`src/i18n/`).
+* **Testing Suite:** Jest + `jest-environment-jsdom` + React Testing Library.
+* **Package Manager:** npm.
 
 ---
 
@@ -63,29 +64,34 @@ To accelerate development and separate concerns cleanly, the ecosystem is decoup
 ## ⚙️ Development Setup
 
 ### System Prerequisites
-*   Node.js `>=20.9.0`
-*   npm `>=10.0.0`
+
+* Node.js `>=20.9.0`
+* npm `>=10.0.0`
 *(Engine limits are declared natively inside `package.json`).*
 
 ### Installation
+
 ```bash
 npm install
 ```
 
 ### Local Server Launch
+
 ```bash
 npm run dev
 ```
+
 Vite will serve the local instance, usually pointing to: `http://localhost:5173`
 
 ### Operational Scripts
-*   `npm run build`: Compiles production-optimized bundles into `dist/`.
-*   `npm run preview`: Locally serves the production build.
-*   `npm run lint`: Runs ESLint and project-specific validation scripts.
-*   `npm run test`: Fires the Jest suite sequentially.
-*   `npm run test:watch`: Runs Jest in active listener/watch mode.
-*   `npm run test:ci`: Executes testing pipelines optimized for CI/CD runners.
-*   `npm run check:profile-css-boundaries`: Programmatic test to check that profile layout styles do not couple across modules.
+
+* `npm run build`: Compiles production-optimized bundles into `dist/`.
+* `npm run preview`: Locally serves the production build.
+* `npm run lint`: Runs ESLint and project-specific validation scripts.
+* `npm run test`: Fires the Jest suite sequentially.
+* `npm run test:watch`: Runs Jest in active listener/watch mode.
+* `npm run test:ci`: Executes testing pipelines optimized for CI/CD runners.
+* `npm run check:profile-css-boundaries`: Programmatic test to check that profile layout styles do not couple across modules.
 
 ---
 
@@ -114,10 +120,10 @@ src/utils/                   Pure helper utility matrices.
 
 Because this is a frontend-isolated instance, all operational metrics query a local mock engine. **Do not wire ad-hoc remote APIs inside individual views**.
 
-*   **Profiles:** Sourced from `src/repositories/profile/`.
-*   **Feeds / Fora / Search:** Contained within `src/features/`.
-*   **Core Matrix:** Found across `src/mockData/`.
-*   More details: See `docs/MOCK_DATA.md`.
+* **Profiles:** Sourced from `src/repositories/profile/`.
+* **Feeds / Fora / Search:** Contained within `src/features/`.
+* **Core Matrix:** Found across `src/mockData/`.
+* More details: See `docs/MOCK_DATA.md`.
 
 **The Migration Blueprint:** Once the production REST API backend goes live, local adapters in `src/repositories/` will be cleanly replaced with network clients without forcing a rewrite of the visual `src/interfaces/` layouts.
 
@@ -126,7 +132,8 @@ Because this is a frontend-isolated instance, all operational metrics query a lo
 ## 🌐 Internationalization (i18n)
 
 All client-facing copy must use the `t(...)` hook engine provided in `src/i18n/`. **Hardcoded UI string tokens in components are strictly prohibited**. Raw backend mockup data text fields are excluded from this client translation layer.
-*   More details: See `docs/I18N.md`.
+
+* More details: See `docs/I18N.md`.
 
 ---
 
@@ -140,12 +147,12 @@ We actively build for standard compliance, prioritizing focus indicators, full k
 
 Additional documentation is available in the `docs/` directory.
 
-- CONTRIBUTING.md
-- CODE_OF_CONDUCT.md
-- SECURITY.md
-- AUTHORS.md
-- DCO
-- LICENSE
+* CONTRIBUTING.md
+* CODE_OF_CONDUCT.md
+* SECURITY.md
+* AUTHORS.md
+* DCO
+* LICENSE
 
 ---
 
@@ -153,8 +160,8 @@ Additional documentation is available in the `docs/` directory.
 
 We welcome community collaboration to scale this project rapidly! To participate, please note:
 
-*   **Branch Security:** Direct pushes to `main` are restricted. All alterations require an open Pull Request.
-*   **Pre-flight Checks:** You must run `npm run lint` and `npm run test` cleanly before opening your PR. Failing pipelines or residual debugging flags (`console.log`) will get flagged automatically.
+* **Branch Security:** Direct pushes to `main` are restricted. All alterations require an open Pull Request.
+* **Pre-flight Checks:** You must run `npm run lint` and `npm run test` cleanly before opening your PR. Failing pipelines or residual debugging flags (`console.log`) will get flagged automatically.
 * **Developer Certificate of Origin (DCO):** Every commit must be signed off using `git commit -s`. The DCO certifies that you have the right to submit your contribution under the project's license.
 * Ready to contribute? Please read `CONTRIBUTING.md`, review the open Issues, and feel free to submit a Pull Request.
 * Please follow our `CODE_OF_CONDUCT.md` to help maintain a welcoming and respectful community.
@@ -166,7 +173,7 @@ We welcome community collaboration to scale this project rapidly! To participate
 
 This project is open-source software distributed under the terms of the **GNU AGPL v3 (Affero General Public License)**.
 
-*   **Authorship Rights:** You maintain individual ownership of your specific contributions, and your profile will be recorded inside `AUTHORS.md`.
+* **Authorship Rights:** You maintain individual ownership of your specific contributions, and your profile will be recorded inside `AUTHORS.md`.
 * **Contributions:** By contributing to this project, you agree that your contributions will be licensed under the GNU AGPL v3 (or any later version), while retaining copyright over your own contributions.
-*   **Copyleft Security:** Under AGPL v3 terms, anyone hosting a modified version of this frontend or its companion backend as a network service **is legally bound to make their source code adjustments publicly available**.
-*   Full text documentation can be read inside the `LICENSE` file.
+* **Copyleft Security:** Under AGPL v3 terms, anyone hosting a modified version of this frontend or its companion backend as a network service **is legally bound to make their source code adjustments publicly available**.
+* Full text documentation can be read inside the `LICENSE` file.

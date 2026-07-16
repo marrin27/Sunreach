@@ -200,7 +200,7 @@ npm run test
 
 ## ✍️ Developer Certificate of Origin (DCO)
 
-Sunreach uses the **Developer Certificate of Origin (DCO)** instead of a Contributor License Agreement (CLA).
+Sunreach uses the **Developer Certificate of Origin (DCO)**.
 
 By signing off your commits, you certify that you have the right to submit your contribution under the project's license.
 
