@@ -2,6 +2,7 @@
  * @file Application route for LoginPage.
  */
 import LoginPage from "@/interfaces/Login";
+import { useNavigate } from "react-router-dom";
 import { useUiStore } from "@/application/state/uiStore";
 import { resolveAuthFromPath } from "@/application/auth/authSession";
 import { HOME_PATH } from "@/application/routing/paths";
@@ -17,6 +18,7 @@ import { HOME_PATH } from "@/application/routing/paths";
  */
 export function LoginViewRouteView({ search = "", stateFrom = null, onNavigatePath } = {}) {
   const { setIsAuthenticated } = useUiStore();
+  const navigate = useNavigate();
 
   const handleLogin = () => {
     setIsAuthenticated(true);
@@ -25,13 +27,8 @@ export function LoginViewRouteView({ search = "", stateFrom = null, onNavigatePa
       stateFrom,
       fallbackPath: HOME_PATH,
     });
-    
-    // Force a server request so middleware can verify the auth cookie.
-    if (typeof window !== "undefined") {
-      window.location.assign(targetPath);
-    } else if (typeof onNavigatePath === "function") {
-      onNavigatePath(targetPath);
-    }
+
+    navigate(targetPath, { replace: true });
   };
 
   return <LoginPage onLogin={handleLogin} />;

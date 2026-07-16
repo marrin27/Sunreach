@@ -5,7 +5,6 @@ export const AUTH_FROM_QUERY_KEY = "from";
 
 const AUTH_STATE = {
   accessToken: "",
-  refreshToken: "",
   user: null,
 };
 
@@ -77,33 +76,24 @@ function normalizeAuthUser(user) {
 }
 
 /**
- * Persists the authenticated token pair returned by the backend.
+ * Persists the authenticated access token and user snapshot in memory.
  *
- * Auth is stored in memory only so tokens never linger in browser storage or
- * cookies where scripts or extensions can access them.
+ * The refresh token never touches JavaScript — it lives only in an httpOnly
+ * cookie managed by the browser and the backend.
  *
  * @param {object} session Auth session payload.
  * @param {string} [session.accessToken] Backend access token.
  * @param {string} [session.token] Internal access token alias.
- * @param {string} [session.refreshToken] Backend refresh token.
- * @param {number} [session.expiresIn] Access token TTL in seconds.
- * @param {number} [session.refreshExpiresIn] Refresh token TTL in seconds.
  * @param {object} [session.user] Authenticated user snapshot.
- * @param {object} [options]
- * @param {boolean} [options.remember=true] Whether to keep the token in localStorage.
  * @returns {void}
  */
-export function persistClientAuthSession(session = {}, { remember = true } = {}) {
+export function persistClientAuthSession(session = {}) {
   const accessToken = normalizeSessionValue(session.accessToken ?? session.token);
   if (!accessToken) return;
 
   AUTH_STATE.accessToken = accessToken;
-  AUTH_STATE.refreshToken = normalizeSessionValue(session.refreshToken);
   AUTH_STATE.user = normalizeAuthUser(session.user);
 
-  if (remember) {
-    AUTH_STATE.accessToken = accessToken;
-  }
 }
 
 /**
@@ -115,8 +105,8 @@ export function persistClientAuthSession(session = {}, { remember = true } = {})
  * @param {object|null} [options.user=null] Authenticated user snapshot.
  * @returns {void}
  */
-export function persistClientAuthToken(token, { remember = true, user = null } = {}) {
-  persistClientAuthSession({ accessToken: token, user }, { remember });
+export function persistClientAuthToken(token, {user = null } = {}) {
+  persistClientAuthSession({ accessToken: token, user });
 }
 
 /**
@@ -136,7 +126,6 @@ export function persistClientAuthUser(user) {
  */
 export function clearClientAuthSession() {
   AUTH_STATE.accessToken = "";
-  AUTH_STATE.refreshToken = "";
   AUTH_STATE.user = null;
 }
 
@@ -172,15 +161,3 @@ export function readClientAccessToken() {
  *
  * @returns {string|null} Stored refresh token.
  */
-export function readClientRefreshToken() {
-  return AUTH_STATE.refreshToken || null;
-}
-
-/**
- * Reports whether the current client session is persisted beyond this tab.
- *
- * @returns {boolean} True when tokens live in localStorage.
- */
-export function isClientAuthRemembered() {
-  return Boolean(AUTH_STATE.accessToken);
-}

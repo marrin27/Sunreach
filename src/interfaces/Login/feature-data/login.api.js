@@ -29,20 +29,17 @@ function isRejectedAuthResponse(error) {
  */
 function normalizeLoginResponse(payload = {}) {
   const token = String(payload.accessToken ?? payload.token ?? "").trim();
-  const refreshToken = String(payload.refreshToken ?? "").trim();
   const user = payload.user ? normalizeProfileShape(payload.user) : null;
 
-  if (!token || !refreshToken || !user) {
+  if (!token || !user) {
     throw new LoginAuthError(LOGIN_ERROR_KEYS.auth);
   }
 
   return {
     accessToken: token,
     token,
-    refreshToken,
     tokenType: payload.tokenType ?? "bearer",
     expiresIn: Number(payload.expiresIn ?? 0),
-    refreshExpiresIn: Number(payload.refreshExpiresIn ?? 0),
     user,
   };
 }
@@ -58,7 +55,7 @@ function normalizeLoginResponse(payload = {}) {
  * @param {string} credentials.password Password entered by the user.
  * @returns {Promise<{token: string, user: Object}>}
  */
-export async function loginRequest({ identifier, password }) {
+export async function loginRequest({ identifier, password, remember = true }) {
   const identifierValue = typeof identifier === "string" ? identifier : "";
   const passwordValue = typeof password === "string" ? password : "";
 
@@ -70,6 +67,7 @@ export async function loginRequest({ identifier, password }) {
     const data = await http.post("/auth/login", {
       identifier: identifierValue,
       password: passwordValue,
+      remember: Boolean(remember),
     }, {
       auth: false,
     });

@@ -1,40 +1,45 @@
-/**
- * @file Defines the global provider stack mounted around every application route.
- */
+import { useUiStore, UiStoreProvider } from "@/application/state/uiStore";
+import { useBootstrapSession } from "@/application/auth/useBootstrapSession";
 import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
 import { UserListsProvider } from "@/features/lists/contexts";
 import { MediaPlaybackProvider } from "@/components/feeds/media/context/MediaPlaybackContext";
 import { I18nProvider } from "@/i18n/I18nContext";
-import { UiStoreProvider } from "@/application/state/uiStore";
 import { PageMemoryProvider } from "@/application/state/pageMemoryStore";
 import FeedbackToastRenderer from "@/components/feedback/FeedbackToastRenderer";
 
 /**
- * Mounts the providers whose state must survive route changes.
- *
- * This stack is intentionally limited to cross-screen concerns: localization,
- * authentication/UI state, user lists, feedback toasts, media playback, and page
- * memory. View-specific providers should stay inside their route or interface
- * so their state resets with the logical screen.
- *
- * @param {Object} props - Component props.
- * @param {import("react").ReactNode} props.children - Child components.
- * @returns {import("react").ReactElement} Global provider tree.
+ * Blocks the mounting of authenticated providers until the silent startup 
+ * has completed, to avoid firing requests without a token.
  */
+function AuthBootstrapGate({ children }) {
+  const { setIsAuthenticated } = useUiStore();
+  const ready = useBootstrapSession({
+    onSuccess: () => setIsAuthenticated(true),
+  });
+
+  if (!ready) {
+    return null; // Here you can put a full-screen spinner if you want.
+  }
+
+  return children;
+}
+
 export default function AppProviders({ children }) {
   return (
     <I18nProvider>
       <UiStoreProvider>
-        <UserListsProvider>
-          <FeedbackProvider>
-            <MediaPlaybackProvider>
-              <PageMemoryProvider>
-                {children}
-                <FeedbackToastRenderer />
-              </PageMemoryProvider>
-            </MediaPlaybackProvider>
-          </FeedbackProvider>
-        </UserListsProvider>
+        <AuthBootstrapGate>
+          <UserListsProvider>
+            <FeedbackProvider>
+              <MediaPlaybackProvider>
+                <PageMemoryProvider>
+                  {children}
+                  <FeedbackToastRenderer />
+                </PageMemoryProvider>
+              </MediaPlaybackProvider>
+            </FeedbackProvider>
+          </UserListsProvider>
+        </AuthBootstrapGate>
       </UiStoreProvider>
     </I18nProvider>
   );

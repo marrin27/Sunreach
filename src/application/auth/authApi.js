@@ -1,7 +1,6 @@
 import http from "@/api/httpClient";
 import {
-  clearClientAuthSession,
-  readClientRefreshToken,
+  clearClientAuthSession
 } from "@/application/auth/authSession";
 import { normalizeProfileShape } from "@/repositories/shared/normalizers";
 
@@ -15,20 +14,9 @@ export async function fetchAuthenticatedUser() {
   return normalizeProfileShape(payload);
 }
 
-/**
- * Revokes the current refresh token and clears the local auth session.
- *
- * @returns {Promise<Object|null>} Logout response payload, or null without refresh token.
- */
 export async function logoutAuthenticatedSession() {
-  const refreshToken = readClientRefreshToken();
-
   try {
-    if (!refreshToken) {
-      return null;
-    }
-
-    return await http.post("/auth/logout", { refreshToken }, { auth: false, retryOnAuth: false });
+    return await http.post("/auth/logout", null, { auth: false, retryOnAuth: false });
   } finally {
     clearClientAuthSession();
   }

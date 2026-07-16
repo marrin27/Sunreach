@@ -4,7 +4,6 @@ import {
   hasClientAuthSession,
   persistClientAuthSession,
   readClientAccessToken,
-  readClientRefreshToken,
 } from "../authSession";
 
 describe("authSession hardening", () => {
@@ -20,10 +19,9 @@ describe("authSession hardening", () => {
   });
 
   it("keeps auth tokens in memory instead of browser storage or cookies", () => {
-    persistClientAuthSession({ accessToken: "access-token", refreshToken: "refresh-token" }, { remember: true });
+    persistClientAuthSession({ accessToken: "access-token", refreshToken: "refresh-token" });
 
     expect(readClientAccessToken()).toBe("access-token");
-    expect(readClientRefreshToken()).toBe("refresh-token");
     expect(hasClientAuthSession()).toBe(true);
     expect(localStorage.getItem("token")).toBeNull();
     expect(sessionStorage.getItem("token")).toBeNull();

@@ -104,11 +104,10 @@ export function useSignUpController({ onSignUp, onNavigateToLogin } = {}) {
         passwordConfirm,
       });
 
-      persistClientAuthSession(res, { remember: true });
+      persistClientAuthSession(res);
       const verifiedUser = await fetchAuthenticatedUser();
       persistClientAuthSession(
-        { ...res, user: verifiedUser },
-        { remember: true }
+        { ...res, user: verifiedUser }
       );
 
       onSignUp?.(verifiedUser);

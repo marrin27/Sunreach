@@ -56,10 +56,10 @@ export function useLoginController({ onLogin } = {}) {
     clearClientAuthSession();
 
     try {
-      const res = await loginRequest({ identifier, password });
-      persistClientAuthSession(res, { remember: rememberMe });
+      const res = await loginRequest({ identifier, password,remember: rememberMe });
+      persistClientAuthSession(res);
       const verifiedUser = await fetchAuthenticatedUser();
-      persistClientAuthSession({ ...res, user: verifiedUser }, { remember: rememberMe });
+      persistClientAuthSession({ ...res, user: verifiedUser });
       onLogin?.(verifiedUser);
     } catch (err) {
       clearClientAuthSession();

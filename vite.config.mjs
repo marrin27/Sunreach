@@ -15,6 +15,14 @@ export default defineConfig(({ mode }) => {
     define: {
       __VITE_ENV__: JSON.stringify(clientEnv),
     },
+    server: {
+      proxy: {
+        "/api": {
+          target: env.VITE_API_PROXY_TARGET,
+          changeOrigin: true,
+        },
+      },
+    },
     esbuild: {
       loader: "jsx",
       include: /src\/.*\.[jt]sx?$/,
