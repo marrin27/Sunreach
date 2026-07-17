@@ -108,38 +108,38 @@ export function normalizeNewsShape(news = {}) {
 }
 
 /**
- * Normalizes a profile into the canonical profile contract.
+ * Normalizes a user into the canonical user contract.
  *
- * @param {Object} [profile={}] - Raw profile-like record.
- * @returns {Object} Profile with required identity, stats, collections, and timeline fields.
+ * @param {Object} [user={}] - Raw user-like record.
+ * @returns {Object} User with required identity, stats, collections, and timeline fields.
  */
-export function normalizeProfileShape(profile = {}) {
-  const safeProfile = toObject(profile);
+export function normalizeUserShape(user = {}) {
+  const safeUser = toObject(user);
   return {
-    ...safeProfile,
-    id: String(safeProfile.id ?? safeProfile._id ?? ""),
-    displayName: safeProfile.displayName ?? "",
-    handle: safeProfile.handle ?? "",
-    initials: safeProfile.initials ?? "",
-    avatarUrl: safeProfile.avatarUrl ?? null,
-    avatarColor: safeProfile.avatarColor ?? null,
-    coverImage: safeProfile.coverImage ?? null,
-    coverAlt: safeProfile.coverAlt ?? "",
-    bio: safeProfile.bio ?? "",
-    location: safeProfile.location ?? "",
-    website: safeProfile.website ?? "",
-    joined: safeProfile.joined ?? "",
+    ...safeUser,
+    id: String(safeUser.id ?? safeUser._id ?? ""),
+    displayName: safeUser.displayName ?? "",
+    handle: safeUser.handle ?? "",
+    initials: safeUser.initials ?? "",
+    avatarUrl: safeUser.avatarUrl ?? null,
+    avatarColor: safeUser.avatarColor ?? null,
+    coverImage: safeUser.coverImage ?? null,
+    coverAlt: safeUser.coverAlt ?? "",
+    bio: safeUser.bio ?? "",
+    location: safeUser.location ?? "",
+    website: safeUser.website ?? "",
+    joined: safeUser.joined ?? "",
     stats: {
-      following: Number(safeProfile.stats?.following ?? 0),
-      followers: Number(safeProfile.stats?.followers ?? 0),
-      news: Number(safeProfile.stats?.news ?? 0),
-      highlights: Number(safeProfile.stats?.highlights ?? 0),
-      forumMemberships: Number(safeProfile.stats?.forumMemberships ?? 0),
+      following: Number(safeUser.stats?.following ?? 0),
+      followers: Number(safeUser.stats?.followers ?? 0),
+      news: Number(safeUser.stats?.news ?? 0),
+      highlights: Number(safeUser.stats?.highlights ?? 0),
+      forumMemberships: Number(safeUser.stats?.forumMemberships ?? 0),
     },
-    highlights: toArray(safeProfile.highlights),
-    mutualConnections: toArray(safeProfile.mutualConnections),
-    recommendedProfiles: toArray(safeProfile.recommendedProfiles),
-    timeline: toArray(safeProfile.timeline).map(normalizeNewsShape),
+    highlights: toArray(safeUser.highlights),
+    mutualConnections: toArray(safeUser.mutualConnections),
+    recommendedUsers: toArray(safeUser.recommendedUsers),
+    timeline: toArray(safeUser.timeline).map(normalizeNewsShape),
   };
 }
 

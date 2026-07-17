@@ -1,4 +1,4 @@
-import { normalizeProfileShape } from "@/repositories/shared";
+import { normalizeUserShape } from "@/repositories/shared";
 import http from "@/api/httpClient";
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -160,7 +160,7 @@ export function validatePassword(password) {
 function normalizeSignUpResponse(payload = {}) {
   const token = String(payload.accessToken ?? payload.token ?? "").trim();
   const refreshToken = String(payload.refreshToken ?? "").trim();
-  const user = payload.user ? normalizeProfileShape(payload.user) : null;
+  const user = payload.user ? normalizeUserShape(payload.user) : null;
 
   if (!token || !refreshToken || !user) {
     throw new SignUpAuthError(SIGNUP_ERROR_KEYS.registration);

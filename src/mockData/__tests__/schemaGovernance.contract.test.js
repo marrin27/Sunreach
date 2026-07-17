@@ -1,13 +1,13 @@
 import {LISTS_OVERVIEW_DATASET } from "../lists";
-import { normalizeListShape, normalizeNewsShape, normalizeProfileShape } from "@/repositories/shared";
-import { PROFILE_DATASET } from "../profiles";
+import { normalizeListShape, normalizeNewsShape, normalizeUserShape } from "@/repositories/shared";
+import { USER_DATASET } from "../users";
 import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../features/feeds/repositories/feedDocumentRepository";
 import commentsCollection from "../../../docs/mongodb-model/collections/comments.json";
 import reactionsCollection from "../../../docs/mongodb-model/collections/reactions.json";
 import reportsCollection from "../../../docs/mongodb-model/collections/reports.json";
 import listItemsCollection from "../../../docs/mongodb-model/collections/listItems.json";
 import notificationsCollection from "../../../docs/mongodb-model/collections/notifications.json";
-import profilesCollection from "../../../docs/mongodb-model/collections/profiles.json";
+import usersCollection from "../../../docs/mongodb-model/collections/users.json";
 import forumsCollection from "../../../docs/mongodb-model/collections/forums.json";
 import listsCollection from "../../../docs/mongodb-model/collections/lists.json";
 import forumMembershipsCollection from "../../../docs/mongodb-model/collections/forumMemberships.json";
@@ -149,7 +149,7 @@ function expectProfileContract(profile, path) {
 
   expect(Array.isArray(profile.highlights)).toBe(true);
   expect(Array.isArray(profile.mutualConnections)).toBe(true);
-  expect(Array.isArray(profile.recommendedProfiles)).toBe(true);
+  expect(Array.isArray(profile.recommendedUsers)).toBe(true);
   expect(Array.isArray(profile.timeline)).toBe(true);
 
   profile.timeline.forEach((timelineNews, newsIndex) => {
@@ -264,7 +264,7 @@ describe("schema governance contract", () => {
 
   test("valida relaciones de colecciones dependientes contra feeds", () => {
     const feedIds = new Set(listFeedDocuments().map((feed) => feed._id));
-    const profileIds = new Set(profilesCollection.map((profile) => profile._id));
+    const userIds = new Set(usersCollection.map((profile) => profile._id));
     const forumIds = new Set(forumsCollection.map((forum) => forum._id));
     const listIds = new Set(listsCollection.map((list) => list._id));
     const commentIds = new Set(commentsCollection.map((comment) => comment._id));
@@ -289,7 +289,7 @@ describe("schema governance contract", () => {
 
     commentsCollection.forEach((comment, index) => {
       expect(feedIds.has(comment.feedId)).toBe(true);
-      expect(profileIds.has(comment.authorId)).toBe(true);
+      expect(userIds.has(comment.authorId)).toBe(true);
       if (comment.parentComment !== null) {
         expect(commentIds.has(comment.parentComment)).toBe(true);
       }
@@ -300,24 +300,24 @@ describe("schema governance contract", () => {
 
     reactionsCollection.forEach((reaction) => {
       expect(feedIds.has(reaction.feedId)).toBe(true);
-      expect(profileIds.has(reaction.userId)).toBe(true);
+      expect(userIds.has(reaction.userId)).toBe(true);
     });
 
     reportsCollection.forEach((report) => {
       expect(feedIds.has(report.feedId)).toBe(true);
-      expect(profileIds.has(report.userId)).toBe(true);
+      expect(userIds.has(report.userId)).toBe(true);
     });
 
     listItemsCollection.forEach((item) => {
       expect(listIds.has(item.listId)).toBe(true);
       expect(feedIds.has(item.feedId)).toBe(true);
-      expect(profileIds.has(item.addedByUserId)).toBe(true);
+      expect(userIds.has(item.addedByUserId)).toBe(true);
     });
 
     notificationsCollection.forEach((notification) => {
-      expect(profileIds.has(notification.recipientId)).toBe(true);
+      expect(userIds.has(notification.recipientId)).toBe(true);
       if (notification.actorId !== null) {
-        expect(profileIds.has(notification.actorId)).toBe(true);
+        expect(userIds.has(notification.actorId)).toBe(true);
       }
       if (notification.source?.feedId) {
         expect(notification.source.kind).not.toBe("news");
@@ -333,25 +333,25 @@ describe("schema governance contract", () => {
     });
 
     forumsCollection.forEach((forum) => {
-      expect(profileIds.has(forum.createdByUserId)).toBe(true);
+      expect(userIds.has(forum.createdByUserId)).toBe(true);
     });
 
     listsCollection.forEach((list) => {
-      expect(profileIds.has(list.createdByUserId)).toBe(true);
+      expect(userIds.has(list.createdByUserId)).toBe(true);
     });
 
     forumMembershipsCollection.forEach((membership) => {
       expect(forumIds.has(membership.forumId)).toBe(true);
-      expect(profileIds.has(membership.userId)).toBe(true);
+      expect(userIds.has(membership.userId)).toBe(true);
     });
 
     followsCollection.forEach((follow) => {
-      expect(profileIds.has(follow.followerId)).toBe(true);
-      expect(profileIds.has(follow.followingId)).toBe(true);
+      expect(userIds.has(follow.followerId)).toBe(true);
+      expect(userIds.has(follow.followingId)).toBe(true);
     });
 
     userSettingsCollection.forEach((settings) => {
-      expect(profileIds.has(settings.userId)).toBe(true);
+      expect(userIds.has(settings.userId)).toBe(true);
     });
   });
 
@@ -360,7 +360,7 @@ describe("schema governance contract", () => {
       feeds: listFeedDocuments(),
       comments: commentsCollection,
       forums: forumsCollection,
-      profiles: profilesCollection,
+      profiles: usersCollection,
     };
 
     const externalMediaUrls = Object.entries(mediaBackedCollections).flatMap(([collectionName, collection]) =>
@@ -378,16 +378,16 @@ describe("schema governance contract", () => {
     expect(externalMediaUrls).toEqual([]);
     expect(invalidSimulatedMediaUrls).toEqual([]);
 
-    profilesCollection.forEach((profile) => {
+    usersCollection.forEach((profile) => {
       expect(typeof profile.avatarColor).toBe("undefined");
     });
   });
 
   test("valida contrato normalizado de perfiles", () => {
-    const profiles = Object.entries(PROFILE_DATASET);
+    const profiles = Object.entries(USER_DATASET);
     expect(profiles.length).toBeGreaterThan(0);
     profiles.forEach(([handle, profile]) => {
-      const normalized = normalizeProfileShape(profile);
+      const normalized = normalizeUserShape(profile);
       expectProfileContract(normalized, `profiles.${handle}`);
     });
   });

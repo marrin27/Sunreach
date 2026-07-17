@@ -1,4 +1,4 @@
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { getUserByHandle } from "../../../repositories/user/selectors";
 import { MAX_FORUM_RULES } from "./forums.constants";
 import { buildForumRouteId, buildForumRules, hydrateForumMember, nowIso } from "./forums.helpers";
 
@@ -315,7 +315,7 @@ export const FOROS_BY_TAB = {
  * @returns {Object} Forum with route id, rules, profile objects, and member metadata.
  */
 const hydrateForum = (forum) => {
-  const createdByProfile = getProfileByHandle(forum.createdBy);
+  const createdByUser = getUserByHandle(forum.createdBy);
   const rawRules = Array.isArray(forum.rules)
     ? forum.rules
     : buildForumRules({ forumTitle: forum.title, maxForumRules: MAX_FORUM_RULES });
@@ -326,7 +326,7 @@ const hydrateForum = (forum) => {
     routeId: String(forum.routeId ?? buildForumRouteId(forum.title) ?? forum.id),
     rules,
     createdAt: forum.createdAt ?? "2024-01-15T09:00:00.000Z",
-    createdBy: createdByProfile,
+    createdBy: createdByUser,
     bannedHandles: Array.isArray(forum.bannedHandles) ? forum.bannedHandles : [],
     members: forum.members.map((member) =>
       hydrateForumMember({
@@ -358,7 +358,7 @@ export const FOROS_FEATURED_SOURCES = [
   "@SevillaMueve",
   "@RadioCosta",
 ]
-  .map((handle) => getProfileByHandle(handle))
+  .map((handle) => getUserByHandle(handle))
   .filter(Boolean)
   .map((profile) => ({
     id: profile.id,
@@ -394,11 +394,11 @@ export const FORO_DRAFT_COMMUNICATIONS = [
     newsedAt: "2026-01-12T08:30:00.000Z",
     status: "active",
     format: "default",
-    createdBy: getProfileByHandle("@BilbaoVigilante"),
-    displayName: getProfileByHandle("@BilbaoVigilante")?.displayName,
-    handle: getProfileByHandle("@BilbaoVigilante")?.handle,
-    initials: getProfileByHandle("@BilbaoVigilante")?.initials,
-    avatarUrl: getProfileByHandle("@BilbaoVigilante")?.avatarUrl,
+    createdBy: getUserByHandle("@BilbaoVigilante"),
+    displayName: getUserByHandle("@BilbaoVigilante")?.displayName,
+    handle: getUserByHandle("@BilbaoVigilante")?.handle,
+    initials: getUserByHandle("@BilbaoVigilante")?.initials,
+    avatarUrl: getUserByHandle("@BilbaoVigilante")?.avatarUrl,
     stats: { replies: 6, retweets: 2, likes: 18, dislikes: 1, views: 243 },
     comments: [],
     forumId: "alertas-urbanas-en-tiempo-real",
@@ -411,11 +411,11 @@ export const FORO_DRAFT_COMMUNICATIONS = [
     newsedAt: "2026-01-11T16:10:00.000Z",
     status: "active",
     format: "default",
-    createdBy: getProfileByHandle("@agenciaglobal"),
-    displayName: getProfileByHandle("@agenciaglobal")?.displayName,
-    handle: getProfileByHandle("@agenciaglobal")?.handle,
-    initials: getProfileByHandle("@agenciaglobal")?.initials,
-    avatarUrl: getProfileByHandle("@agenciaglobal")?.avatarUrl,
+    createdBy: getUserByHandle("@agenciaglobal"),
+    displayName: getUserByHandle("@agenciaglobal")?.displayName,
+    handle: getUserByHandle("@agenciaglobal")?.handle,
+    initials: getUserByHandle("@agenciaglobal")?.initials,
+    avatarUrl: getUserByHandle("@agenciaglobal")?.avatarUrl,
     stats: { replies: 9, retweets: 4, likes: 27, dislikes: 0, views: 512 },
     comments: [],
     forumId: "economia-cotidiana-y-consumo",
@@ -428,11 +428,11 @@ export const FORO_DRAFT_COMMUNICATIONS = [
     newsedAt: "2026-01-10T11:45:00.000Z",
     status: "active",
     format: "default",
-    createdBy: getProfileByHandle("@tu_redaccion"),
-    displayName: getProfileByHandle("@tu_redaccion")?.displayName,
-    handle: getProfileByHandle("@tu_redaccion")?.handle,
-    initials: getProfileByHandle("@tu_redaccion")?.initials,
-    avatarUrl: getProfileByHandle("@tu_redaccion")?.avatarUrl,
+    createdBy: getUserByHandle("@tu_redaccion"),
+    displayName: getUserByHandle("@tu_redaccion")?.displayName,
+    handle: getUserByHandle("@tu_redaccion")?.handle,
+    initials: getUserByHandle("@tu_redaccion")?.initials,
+    avatarUrl: getUserByHandle("@tu_redaccion")?.avatarUrl,
     stats: { replies: 4, retweets: 1, likes: 14, dislikes: 0, views: 188 },
     comments: [],
     forumId: "clima-extremo-y-emergencias",

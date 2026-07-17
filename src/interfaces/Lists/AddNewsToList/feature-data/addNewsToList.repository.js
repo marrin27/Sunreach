@@ -1,6 +1,6 @@
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
+import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
 import { buildMockNews } from "@/repositories/news";
-import { getProfileByHandle, hydrateProfileEntry } from "@/repositories/profile";
+import { getUserByHandle, hydrateUserEntry } from "@/repositories/user";
 import { toNewsTimestamp } from "../../../../repositories/shared/dateContract";
 import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
 
@@ -10,7 +10,7 @@ import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
  * @returns {Array<Object>} Profile-hydrated news entries.
  */
 function normalizeUserTimelineNews() {
-  const profile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
+  const profile = getUserByHandle(CURRENT_USER_HANDLE);
   const timeline = Array.isArray(profile?.timeline) ? profile.timeline : [];
 
   return timeline.map((news) => {
@@ -24,7 +24,7 @@ function normalizeUserTimelineNews() {
 
     return {
       ...resolvedNews,
-      ...hydrateProfileEntry(resolvedNews),
+      ...hydrateUserEntry(resolvedNews),
     };
   });
 }
@@ -46,7 +46,7 @@ function sortByEngagement(news) {
 
 const hydrateNewsEntry = (news) => ({
   ...news,
-  ...hydrateProfileEntry(news),
+  ...hydrateUserEntry(news),
 });
 
 /**

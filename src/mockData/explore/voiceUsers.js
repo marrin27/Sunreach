@@ -3,7 +3,7 @@
  *
  * @type {Record<string, Object>}
  */
-export const exploreVoiceProfiles = {
+export const exploreVoiceUsers = {
   "marina-sola": {
     "name": "Marina Solà",
     "role": "Corresponsal en Diario Horizonte",

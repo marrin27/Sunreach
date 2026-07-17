@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n/I18nContext";
 
 import FeedItemSecondaryMenu from "../../../feedCard/parts/FeedItemSecondaryMenu/FeedItemSecondaryMenu";
 import { formatAbsoluteTime, formatRelativeTime } from "../../../../../utils/date";
-import { getProfileByHandle } from "../../../../../repositories/profile/selectors";
+import { getUserByHandle } from "../../../../../repositories/user/selectors";
 import { getReputationState } from "../../../news/reputationState";
 import { resolveNewsedAt } from "../../../../../repositories/shared/dateContract";
 import NewsStatusLabel from "../../../shared/NewsStatusLabel";
@@ -164,7 +164,7 @@ export default function FeedDetailMiniNewsSection({
   const handle = news.handle ?? news.author?.handle ?? "";
   const normalizedHandle = handle ? (handle.startsWith("@") ? handle : `@${handle}`) : "";
   const avatarUrl = news.avatarUrl ?? news.avatar ?? news.author?.avatarUrl ?? news.author?.avatar ?? "";
-  const resolvedProfile = getProfileByHandle(handle, news);
+  const resolvedUser = getUserByHandle(handle, news);
   const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
   const newsedAt = resolveNewsedAt(news);
   const timestampLabel = newsedAt ? formatRelativeTime(newsedAt) : "";
@@ -192,7 +192,7 @@ export default function FeedDetailMiniNewsSection({
           className={styles.miniNewsAvatarButton}
           onClick={(e) => {
             e.stopPropagation();
-            onOpenProfile?.(resolvedProfile ?? news);
+            onOpenProfile?.(resolvedUser ?? news);
           }}
           aria-label={t("aria.openProfileAria", { name: displayName || handle || "la cuenta" }, `Abrir perfil de ${displayName || handle || "la cuenta"}`)}
         >
@@ -210,7 +210,7 @@ export default function FeedDetailMiniNewsSection({
               className={styles.miniNewsAuthorButton}
               onClick={(event) => {
                 event.stopPropagation();
-                onOpenProfile?.(resolvedProfile ?? news);
+                onOpenProfile?.(resolvedUser ?? news);
               }}
               aria-label={t("aria.openProfileAria", { name: displayName || handle || "la cuenta" }, `Abrir perfil de ${displayName || handle || "la cuenta"}`)}
             >

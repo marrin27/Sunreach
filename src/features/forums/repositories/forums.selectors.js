@@ -1,5 +1,5 @@
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
+import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
+import { normalizeUserHandle } from "../../../repositories/user/normalizers";
 import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 import { MAX_FORUM_RULES } from "./forums.constants";
 import { FOROS_BY_TAB, FOROS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./forums.seed";
@@ -159,16 +159,16 @@ export const getForoRules = (forumId) => {
  * Finds a member role for a handle in a forum.
  *
  * @param {string} forumId - Canonical forum id.
- * @param {string} [handle=CURRENT_PROFILE_HANDLE] - Profile handle to resolve.
+ * @param {string} [handle=CURRENT_USER_HANDLE] - Profile handle to resolve.
  * @returns {string|null} Forum role id, or null when the handle is not a member.
  */
-export const getForumRoleForHandle = (forumId, handle = CURRENT_PROFILE_HANDLE) => {
+export const getForumRoleForHandle = (forumId, handle = CURRENT_USER_HANDLE) => {
   const forum = getForoById(forumId);
-  const normalizedHandle = normalizeProfileHandle(handle);
+  const normalizedHandle = normalizeUserHandle(handle);
   if (!forum || !normalizedHandle) return null;
 
   return (
-    forum.members.find((member) => normalizeProfileHandle(member.handle) === normalizedHandle)?.role ?? null
+    forum.members.find((member) => normalizeUserHandle(member.handle) === normalizedHandle)?.role ?? null
   );
 };
 
@@ -179,13 +179,13 @@ export const getForumRoleForHandle = (forumId, handle = CURRENT_PROFILE_HANDLE) 
  * @returns {Array<Object>} Forums containing the handle in their members list.
  */
 export const getForosByMemberHandle = (handle) => {
-  const normalizedHandle = normalizeProfileHandle(handle);
+  const normalizedHandle = normalizeUserHandle(handle);
   if (!normalizedHandle) {
     return [];
   }
 
   return Array.from(FOROS_INDEX.values()).filter((forum) =>
-    forum.members.some((member) => normalizeProfileHandle(member.handle) === normalizedHandle)
+    forum.members.some((member) => normalizeUserHandle(member.handle) === normalizedHandle)
   );
 };
 
@@ -199,10 +199,10 @@ export const getForumMemberLimit = () => FORUM_MEMBER_LIMIT;
 /**
  * Checks whether a handle can create or join another forum.
  *
- * @param {string} [handle=CURRENT_PROFILE_HANDLE] - Profile handle to check.
+ * @param {string} [handle=CURRENT_USER_HANDLE] - Profile handle to check.
  * @returns {boolean} True when the profile has not reached the forum limit.
  */
-export const canCreateOrJoinMoreForums = (handle = CURRENT_PROFILE_HANDLE) =>
+export const canCreateOrJoinMoreForums = (handle = CURRENT_USER_HANDLE) =>
   getForosByMemberHandle(handle).length < FORUM_MEMBER_LIMIT;
 
 export { FORUM_ROLE };

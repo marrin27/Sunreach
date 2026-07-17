@@ -14,7 +14,7 @@ import {
   getScrollParent,
   mapCommentMediaItems,
   parseMarginOffsets,
-  resolveProfileForEntry,
+  resolveUserForEntry,
 } from "./hooks/threadUtils";
 
 import styles from "./FeedItemComments.module.css";
@@ -308,7 +308,7 @@ function FeedItemCommentsContent({
       <div className={styles.commentListWrapper}>
         <ul className={styles.commentList}>
           {normalizedComments.map((comment) => {
-            const commentProfile = resolveProfileForEntry(comment);
+            const commentUser = resolveUserForEntry(comment);
             const isThreadActive = activeCommentId === comment.id;
             const replies = getRepliesForComment(comment);
             const mediaItems = comment?.mediaItems ?? mapCommentMediaItems(comment);
@@ -341,14 +341,14 @@ function FeedItemCommentsContent({
                     className={combineClassNames(styles.commentAvatar, styles.commentAvatarButton)}
                     onClick={(event) => {
                       event.stopPropagation();
-                      resolvedOpenProfile?.(commentProfile ?? comment);
+                      resolvedOpenProfile?.(commentUser ?? comment);
                     }}
                   >
                     <CommentAvatar
-                      avatarUrl={commentProfile?.avatarUrl ?? comment.avatarUrl}
-                      initials={commentProfile?.initials ?? comment.initials}
-                      displayName={commentProfile?.displayName ?? comment.displayName}
-                      handle={commentProfile?.handle ?? comment.handle}
+                      avatarUrl={commentUser?.avatarUrl ?? comment.avatarUrl}
+                      initials={commentUser?.initials ?? comment.initials}
+                      displayName={commentUser?.displayName ?? comment.displayName}
+                      handle={commentUser?.handle ?? comment.handle}
                     />
                   </button>
                   <div className={styles.commentBody}>

@@ -29,7 +29,7 @@ import useQueryHydration from "../../../../hooks/useQueryHydration";
 import useRememberState from "../../../../hooks/useRememberState";
 import { useScrollRestore } from "../../../../hooks/useScrollRestore";
 import useViewNavigationActions from "../../../../hooks/useViewNavigationActions";
-import { getProfileByHandle } from "../../../../repositories/profile/selectors";
+import { getUserByHandle } from "../../../../repositories/user/selectors";
 import { getInitials } from "../../../../utils/text";
 import useParallelAsideScroll from "../../../../hooks/useParallelAsideScroll";
 import {
@@ -258,8 +258,8 @@ export default function useSearchResultsController() {
 
   const handleFeaturedSourceClick = useCallback(
     (item) => {
-      const resolvedProfile = getProfileByHandle(item.handle, item);
-      handleProfileOpen(resolvedProfile ?? item);
+      const resolvedUser = getUserByHandle(item.handle, item);
+      handleProfileOpen(resolvedUser ?? item);
     },
     [handleProfileOpen]
   );

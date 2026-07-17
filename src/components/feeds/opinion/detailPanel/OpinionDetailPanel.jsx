@@ -48,7 +48,7 @@ export default function OpinionDetailPanel({
     [safeOpinion.media]
   );
 
-  const createdByProfile = safeOpinion.createdBy ?? {};
+  const createdByUser = safeOpinion.createdBy ?? {};
   const normalizedMedia = mediaItems.map((item, index) => ({
     id: item.id ?? `${safeOpinion.id}-media-${index}`,
     type: item.type ?? "image",
@@ -203,8 +203,8 @@ export default function OpinionDetailPanel({
     displayName: displayName ?? "",
     handle: handle ?? "",
     initials,
-    avatarUrl: createdByProfile.avatarUrl ?? opinion.avatarUrl ?? null,
-    avatarColor: createdByProfile.avatarColor ?? opinion.avatarColor ?? null,
+    avatarUrl: createdByUser.avatarUrl ?? opinion.avatarUrl ?? null,
+    avatarColor: createdByUser.avatarColor ?? opinion.avatarColor ?? null,
     text: safeOpinion.context,
     newsedAt: resolveNewsedAt(safeOpinion),
     media: primaryMedia ?? null,

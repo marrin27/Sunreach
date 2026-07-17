@@ -12,11 +12,11 @@ export const MAX_PROFILE_TAGS = PROFILE_EDITOR_LIMITS.highlightTagsMax;
  * Arrays are cloned so draft edits do not mutate repository-backed profile data
  * until the user confirms the modal.
  *
- * @param {Object|null} sourceProfile - Profile entity to edit.
+ * @param {Object|null} sourceUser - Profile entity to edit.
  * @returns {Object} Editable profile draft.
  */
-export const buildEditableProfileSnapshot = (sourceProfile) => {
-  const baseProfile = sourceProfile ?? {};
+export const buildEditableProfileSnapshot = (sourceUser) => {
+  const baseProfile = sourceUser ?? {};
 
   return {
     ...baseProfile,

@@ -18,8 +18,8 @@ import {
   validateMediaFile,
 } from "../../../../utils/mediaValidation";
 import { uploadMediaFile } from "../../../../features/media/repositories";
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
+import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
+import { normalizeUserHandle } from "../../../../repositories/user/normalizers";
 import { useMediaPlayback } from "@/components/feeds/media/context/MediaPlaybackContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import useFeedRouteBridge from "../../../../features/feeds/routing/useFeedRouteBridge";
@@ -174,8 +174,8 @@ export function useFeedDetailController({
   });
   const effectiveRouteMediaId = mediaRouteBridge.routeMediaId ?? null;
 
-  const normalizedCurrentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
-  const normalizedNewsHandle = normalizeProfileHandle(currentNews?.handle, currentNews?.id);
+  const normalizedCurrentHandle = normalizeUserHandle(CURRENT_USER_HANDLE);
+  const normalizedNewsHandle = normalizeUserHandle(currentNews?.handle, currentNews?.id);
   const isCurrentUserNews = normalizedNewsHandle && normalizedNewsHandle === normalizedCurrentHandle;
   const shouldShowEditShortcut = isCurrentUserNews && typeof onEditNews === "function";
 

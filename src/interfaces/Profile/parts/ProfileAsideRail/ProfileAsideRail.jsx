@@ -5,7 +5,7 @@ import styles from "./ProfileAsideRail.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 import {
   buildProfileAsideTrends,
-  mapRelatedProfiles,
+  mapRelatedUsers,
 } from "./profileAsideRailModel";
 
 /**
@@ -31,7 +31,7 @@ export default function ProfileAsideRail({
   onNavigate,
 }) {
   const { t } = useI18n();
-  const relatedProfiles = mapRelatedProfiles(profile);
+  const relatedUsers = mapRelatedUsers(profile);
   const trendItems = buildProfileAsideTrends();
 
   return (
@@ -44,9 +44,9 @@ export default function ProfileAsideRail({
         onAction={() => onNavigate?.("Explorar")}
       />
       <FeaturedSourcesPanel
-        title={t("aside.relatedProfilesTitle", {}, "Perfiles relacionados")}
+        title={t("aside.relatedUsersTitle", {}, "Perfiles relacionados")}
         titleId="profile-featured-sources-title"
-        items={relatedProfiles}
+        items={relatedUsers}
         headerActionLabel={t("common.viewAll", {}, "Ver todo")}
         headerActionIcon="fa-solid fa-user-group"
         onHeaderAction={() => onNavigate?.("Siguiendo")}

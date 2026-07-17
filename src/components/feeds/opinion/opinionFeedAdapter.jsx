@@ -23,15 +23,15 @@ import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
  * @returns {object} Feed-card data derived from the opinion entity.
  */
 export function buildOpinionFeedItem(opinion = {}) {
-  const createdByProfile = opinion.createdBy ?? {};
+  const createdByUser = opinion.createdBy ?? {};
   return {
     id: opinion.id,
     author: {
-      displayName: createdByProfile.displayName ?? opinion.displayName,
-      handle: createdByProfile.handle ?? opinion.handle,
-      initials: createdByProfile.initials ?? opinion.initials,
-      avatarUrl: createdByProfile.avatarUrl ?? opinion.avatarUrl,
-      avatarColor: createdByProfile.avatarColor ?? opinion.avatarColor,
+      displayName: createdByUser.displayName ?? opinion.displayName,
+      handle: createdByUser.handle ?? opinion.handle,
+      initials: createdByUser.initials ?? opinion.initials,
+      avatarUrl: createdByUser.avatarUrl ?? opinion.avatarUrl,
+      avatarColor: createdByUser.avatarColor ?? opinion.avatarColor,
     },
     newsedAt: resolveNewsedAt(opinion),
     text: opinion.context,

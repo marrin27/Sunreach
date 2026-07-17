@@ -1,9 +1,9 @@
 /**
- * Profile recommendation and mutual-connection fixtures keyed by handle.
+ * User recommendation and mutual-connection fixtures keyed by handle.
  *
  * @type {Record<string, Object>}
  */
-export const PROFILE_RECOMMENDATIONS = {
+export const USER_RECOMMENDATIONS = {
   "@tu_redaccion": {
     "mutualConnections": [
       {
@@ -19,7 +19,7 @@ export const PROFILE_RECOMMENDATIONS = {
         "initials": "AB"
       }
     ],
-    "recommendedProfiles": [
+    "recommendedUsers": [
       {
         "id": "bilbao-vigilante",
         "displayName": "Alerta Ciudadana Bilbao",
@@ -64,7 +64,7 @@ export const PROFILE_RECOMMENDATIONS = {
         "initials": "AB"
       }
     ],
-    "recommendedProfiles": [
+    "recommendedUsers": [
       {
         "id": "bilbao-vigilante",
         "displayName": "Alerta Ciudadana Bilbao",
@@ -103,7 +103,7 @@ export const PROFILE_RECOMMENDATIONS = {
         "initials": "TA"
       }
     ],
-    "recommendedProfiles": [
+    "recommendedUsers": [
       {
         "id": "tu_redaccion",
         "displayName": "Redacción 24/7",
@@ -142,7 +142,7 @@ export const PROFILE_RECOMMENDATIONS = {
         "initials": "RC"
       }
     ],
-    "recommendedProfiles": [
+    "recommendedUsers": [
       {
         "id": "tu_redaccion",
         "displayName": "Redacción 24/7",
@@ -174,7 +174,7 @@ export const PROFILE_RECOMMENDATIONS = {
         "initials": "AB"
       }
     ],
-    "recommendedProfiles": [
+    "recommendedUsers": [
       {
         "id": "radio-costa",
         "displayName": "Radio Costa Comunitaria",
@@ -206,7 +206,7 @@ export const PROFILE_RECOMMENDATIONS = {
         "initials": "AB"
       }
     ],
-    "recommendedProfiles": [
+    "recommendedUsers": [
       {
         "id": "agenciaglobal",
         "displayName": "Agencia Global",
@@ -225,26 +225,26 @@ export const PROFILE_RECOMMENDATIONS = {
   },
   "@investigacionciudadana": {
     "mutualConnections": [],
-    "recommendedProfiles": []
+    "recommendedUsers": []
   },
   "@culturaurbana": {
     "mutualConnections": [],
-    "recommendedProfiles": []
+    "recommendedUsers": []
   },
   "@clima_directo": {
     "mutualConnections": [],
-    "recommendedProfiles": []
+    "recommendedUsers": []
   },
   "@tecnofiles": {
     "mutualConnections": [],
-    "recommendedProfiles": []
+    "recommendedUsers": []
   },
   "@datahub_energy": {
     "mutualConnections": [],
-    "recommendedProfiles": []
+    "recommendedUsers": []
   },
   "@frentevecinal": {
     "mutualConnections": [],
-    "recommendedProfiles": []
+    "recommendedUsers": []
   }
 };

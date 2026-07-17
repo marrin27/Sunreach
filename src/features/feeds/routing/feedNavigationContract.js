@@ -331,7 +331,7 @@ function createDisabledFeedNavigationResult() {
  *
  * @param {Object} config - Contract dependencies.
  * @param {string} config.activeSection - Current application section.
- * @param {string} config.activeProfileHandle - Active profile handle, when scoped.
+ * @param {string} config.activeUserHandle - Active profile handle, when scoped.
  * @param {string} config.activeTrendId - Active trend id, when scoped.
  * @param {Function} config.getViewState - Reads stored view state by key.
  * @param {Function} config.rememberViewState - Persists view state by key.
@@ -340,7 +340,7 @@ function createDisabledFeedNavigationResult() {
  */
 export function createFeedNavigationContract({
   activeSection,
-  activeProfileHandle,
+  activeUserHandle,
   activeTrendId,
   getViewState,
   rememberViewState,
@@ -358,7 +358,7 @@ export function createFeedNavigationContract({
       return null;
     }
 
-    const originViewKey = resolveOriginViewKey(activeSection, activeProfileHandle, activeTrendId);
+    const originViewKey = resolveOriginViewKey(activeSection, activeUserHandle, activeTrendId);
     const originSnapshot = typeof getViewState === "function" ? asObject(getViewState(originViewKey, {})) : {};
     const mediaId = sanitizeRouteSegment(options.mediaId);
     const currentPath = normalizeRoutePath(

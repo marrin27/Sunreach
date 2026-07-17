@@ -1,12 +1,12 @@
 import {
-  buildFollowingProfileIndex,
+  buildFollowingUserIndex,
   buildSubscriptions,
   filterTimelineNews,
 } from "../home.selectors";
 
 describe("home.selectors", () => {
   it("buildSubscriptions maneja news sin handle", () => {
-    const followingProfileIndex = buildFollowingProfileIndex([]);
+    const followingUserIndex = buildFollowingUserIndex([]);
     const newsCollection = [
       {
         id: "news-1",
@@ -17,7 +17,7 @@ describe("home.selectors", () => {
 
     const subscriptions = buildSubscriptions(
       newsCollection,
-      followingProfileIndex,
+      followingUserIndex,
       (handle, fallbackId) => handle ?? fallbackId
     );
 
@@ -32,7 +32,7 @@ describe("home.selectors", () => {
   });
 
   it("buildSubscriptions elimina duplicados por handle y displayName", () => {
-    const followingProfiles = [
+    const followingUsers = [
       {
         id: "profile-1",
         displayName: "Agencia Uno",
@@ -42,7 +42,7 @@ describe("home.selectors", () => {
       },
     ];
 
-    const followingProfileIndex = buildFollowingProfileIndex(followingProfiles);
+    const followingUserIndex = buildFollowingUserIndex(followingUsers);
     const newsCollection = [
       {
         id: "news-1",
@@ -66,7 +66,7 @@ describe("home.selectors", () => {
 
     const subscriptions = buildSubscriptions(
       newsCollection,
-      followingProfileIndex,
+      followingUserIndex,
       (handle) => (handle ? handle.replace(/^@/, "").toLowerCase() : null)
     );
 

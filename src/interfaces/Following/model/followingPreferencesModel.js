@@ -39,7 +39,7 @@ export function buildProfileDefaults(profiles) {
  * @returns {Array<object>} Profiles decorated with follow and notification
  * state.
  */
-export function buildFollowingProfiles(profiles, preferencesById) {
+export function buildFollowingUsers(profiles, preferencesById) {
   return profiles.map((profile) => {
     const preferences = preferencesById[profile.id] ?? {};
     const isFollowing = preferences.isFollowing !== false;

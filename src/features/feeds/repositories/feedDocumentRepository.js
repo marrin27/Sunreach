@@ -1,12 +1,12 @@
 import feedsCollection from "../../../../docs/mongodb-model/collections/feeds.json";
-import profilesCollection from "../../../../docs/mongodb-model/collections/profiles.json";
+import usersCollection from "../../../../docs/mongodb-model/collections/users.json";
 import forumsCollection from "../../../../docs/mongodb-model/collections/forums.json";
 import { normalizeNewsShape } from "@/repositories/shared/normalizers";
 import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../routing/feedRouteParams";
 
-const profilesById = new Map(profilesCollection.map((profile) => [profile._id, profile]));
-const profilesByHandle = new Map(
-  profilesCollection.map((profile) => [profile.handleNormalized, profile])
+const usersById = new Map(usersCollection.map((profile) => [profile._id, profile]));
+const usersByHandle = new Map(
+  usersCollection.map((profile) => [profile.handleNormalized, profile])
 );
 const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
 const forumsBySlug = new Map(forumsCollection.map((forum) => [forum.routeSlug, forum]));
@@ -26,7 +26,7 @@ function normalizeStats(stats = {}) {
 }
 
 function getAuthor(feed = {}) {
-  return profilesById.get(feed.authorId) ?? null;
+  return usersById.get(feed.authorId) ?? null;
 }
 
 function getForum(feed = {}) {
@@ -67,7 +67,7 @@ export function findFeedByRoute({ scope, ownerSlug, feedType, publicId } = {}) {
 
   const owner =
     normalizedScope === "u"
-      ? profilesByHandle.get(normalizedOwnerSlug)
+      ? usersByHandle.get(normalizedOwnerSlug)
       : forumsBySlug.get(normalizedOwnerSlug);
 
   if (!owner) {

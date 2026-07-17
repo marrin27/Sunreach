@@ -6,7 +6,7 @@ import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import { OpinionProfileProvider } from "@/components/feeds/profileActions/OpinionProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { getProfileByHandle } from "@/repositories/profile";
+import { getUserByHandle } from "@/repositories/user";
 import { ProfileAsideRail, ProfileHeader, ProfileTimeline } from "./parts";
 import ProfileEditorModal from "./parts/ProfileEditorModal";
 import { useProfileController } from "./hooks";
@@ -153,8 +153,8 @@ export default function ProfilePage({
       onOpenProfile={(recommended) => {
         // Aside recommendations are profile projections; resolve the canonical
         // profile before delegating to the shared profile navigation contract.
-        const resolvedProfile = getProfileByHandle(recommended?.handle, recommended);
-        navigation.handleProfileOpen(resolvedProfile ?? recommended);
+        const resolvedUser = getUserByHandle(recommended?.handle, recommended);
+        navigation.handleProfileOpen(resolvedUser ?? recommended);
       }}
     />
   );

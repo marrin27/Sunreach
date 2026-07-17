@@ -1,4 +1,4 @@
-import { normalizeProfileHandle } from "../profile/normalizers";
+import { normalizeUserHandle } from "../user/normalizers";
 import { toNewsTimestamp } from "../shared/dateContract";
 import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../features/feeds/repositories/feedDocumentRepository";
 
@@ -46,21 +46,21 @@ export function getOpinionsByForumId(forumId) {
 }
 
 /**
- * Retrieves opinions created by a profile handle.
+ * Retrieves opinions created by a user handle.
  *
- * @param {string} profileHandle - Profile handle candidate.
- * @returns {Array<Object>} Hydrated opinions by the profile, newest first.
+ * @param {string} userHandle - User handle candidate.
+ * @returns {Array<Object>} Hydrated opinions by the user, newest first.
  */
-export function getOpinionsByProfileHandle(profileHandle) {
-  if (!profileHandle) {
+export function getOpinionsByUserHandle(userHandle) {
+  if (!userHandle) {
     return [];
   }
 
-  const normalizedHandle = normalizeProfileHandle(profileHandle);
+  const normalizedHandle = normalizeUserHandle(userHandle);
 
   return buildMockOpinions()
     .filter((opinion) => {
-      const opinionHandle = normalizeProfileHandle(
+      const opinionHandle = normalizeUserHandle(
         opinion.createdBy?.handle,
         opinion.createdBy?.id
       );

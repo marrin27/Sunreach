@@ -14,7 +14,7 @@ const history = {
   categoryTabsLabel: "History categories",
   mainSectionLabel: "Recent activity",
   newsHistoryLabel: "Post history",
-  followedProfilesLabel: "Recently followed profiles",
+  followedUsersLabel: "Recently followed profiles",
   directsHistoryLabel: "Live history",
   emptyNews: "You have not saved posts here yet.",
   emptyDirect: "Live streams will be available in this section soon.",

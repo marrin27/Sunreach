@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 import { LIST_LIMITS } from "../model/listLimits";
 import { LISTS_OVERVIEW, listListsOverview } from "../repositories/lists.repository";
-import { CURRENT_PROFILE_HANDLE, getProfileByHandle } from "@/repositories/profile";
+import { CURRENT_USER_HANDLE, getUserByHandle } from "@/repositories/user";
 
 const UserListsContext = createContext();
 
@@ -74,8 +74,8 @@ export function UserListsProvider({ children }) {
     };
   }, []);
 
-  const currentProfile = useMemo(
-    () => getProfileByHandle(CURRENT_PROFILE_HANDLE),
+  const currentUser = useMemo(
+    () => getUserByHandle(CURRENT_USER_HANDLE),
     []
   );
 
@@ -176,10 +176,10 @@ export function UserListsProvider({ children }) {
     (values, initialNews = null) => {
       const baseValues = values ?? {};
       const nextId = generateListId(baseValues.name || "lista");
-      const creator = currentProfile
+      const creator = currentUser
         ? {
-            displayName: currentProfile.displayName,
-            handle: currentProfile.handle,
+            displayName: currentUser.displayName,
+            handle: currentUser.handle,
             isCurrentUser: true,
           }
         : { displayName: "Tú", handle: "@tu_cuenta", isCurrentUser: true };
@@ -196,7 +196,7 @@ export function UserListsProvider({ children }) {
       setLists((previousLists) => [nextList, ...previousLists]);
       return nextList;
     },
-    [currentProfile]
+    [currentUser]
   );
 
   const contextValue = useMemo(

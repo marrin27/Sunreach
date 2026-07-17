@@ -7,7 +7,7 @@
  */
 import * as exploreData from "../../../mockData/explore";
 import { COMMUNITY_VOICE_BLUEPRINTS } from "../../../mockData/communityVoices";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { getUserByHandle } from "../../../repositories/user/selectors";
 import {
   isArrayPayload,
   isObjectPayload,
@@ -65,8 +65,8 @@ export function listExploreTimelines() {
  *
  * @returns {Array<Object>} Explore voice profile entries.
  */
-export function getExploreVoiceProfiles() {
-  return exploreData.exploreVoiceProfiles;
+export function getExploreVoiceUsers() {
+  return exploreData.exploreVoiceUsers;
 }
 
 /**
@@ -74,10 +74,10 @@ export function getExploreVoiceProfiles() {
  *
  * @returns {Promise<Array<Object>>} Explore voice profile entries.
  */
-export function listExploreVoiceProfiles() {
+export function listExploreVoiceUsers() {
   return resolveApiOrMock({
     path: "/explore/voice-profiles",
-    mockResolver: getExploreVoiceProfiles,
+    mockResolver: getExploreVoiceUsers,
     validate: isArrayPayload,
     fallbackLabel: "explore voice profiles",
   });
@@ -93,7 +93,7 @@ export function listExploreVoiceProfiles() {
  */
 export function getCommunityVoices() {
   return COMMUNITY_VOICE_BLUEPRINTS.map((voice, index) => {
-    const profile = getProfileByHandle(voice.handle, voice) ?? voice;
+    const profile = getUserByHandle(voice.handle, voice) ?? voice;
 
     return {
       id: `voice-${index + 1}`,
@@ -172,7 +172,7 @@ export const exploreTimelines = exploreData.exploreTimelines;
  * Static Explore voice profile snapshot.
  * @type {Array<Object>}
  */
-export const exploreVoiceProfiles = exploreData.exploreVoiceProfiles;
+export const exploreVoiceUsers = exploreData.exploreVoiceUsers;
 
 /**
  * Static hydrated community voice snapshot.

@@ -1,4 +1,4 @@
-import { CURRENT_USER } from "../../../repositories/profile/currentUser";
+import { CURRENT_USER } from "../../../repositories/user/currentUser";
 
 /**
  * Secondary settings panels opened from drilldown controls.

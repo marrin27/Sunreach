@@ -31,10 +31,10 @@ export default function useFollowingDetailActions({
   const { hasFeedback, triggerFeedback } = useTransientFeedback({ durationMs: 700 });
 
   const updateFollowingState = useCallback(
-    (profileId, nextIsFollowing) => {
+    (userId, nextIsFollowing) => {
       setProfilePreferences((previous) => {
-        const current = previous[profileId] ?? {};
-        const defaults = profileDefaults.get(profileId) ?? {
+        const current = previous[userId] ?? {};
+        const defaults = profileDefaults.get(userId) ?? {
           notificationsEnabled: true,
         };
 
@@ -44,14 +44,14 @@ export default function useFollowingDetailActions({
 
         return {
           ...previous,
-          [profileId]: {
+          [userId]: {
             ...current,
             isFollowing: nextIsFollowing,
             notificationsEnabled: nextNotificationsEnabled,
           },
         };
       });
-      triggerFeedback(profileId, "following");
+      triggerFeedback(userId, "following");
     },
     [profileDefaults, setProfilePreferences, triggerFeedback]
   );
@@ -63,24 +63,24 @@ export default function useFollowingDetailActions({
     cancelConfirm: cancelUnfollowConfirm,
     confirmAction: confirmUnfollow,
   } = useConfirmAction({
-    onConfirm: (profileId) => {
-      if (!profileId) {
+    onConfirm: (userId) => {
+      if (!userId) {
         return;
       }
 
-      updateFollowingState(profileId, false);
+      updateFollowingState(userId, false);
     },
   });
 
-  const pendingUnfollowProfile = useMemo(
+  const pendingUnfollowUser = useMemo(
     () => profiles.find((profile) => profile.id === pendingUnfollowId) ?? null,
     [pendingUnfollowId, profiles]
   );
 
   const handleToggleNotifications = useCallback(
-    (profileId) => {
+    (userId) => {
       setProfilePreferences((previous) => {
-        const current = previous[profileId] ?? {};
+        const current = previous[userId] ?? {};
         if (current.isFollowing === false) {
           return previous;
         }
@@ -88,20 +88,20 @@ export default function useFollowingDetailActions({
         const nextNotificationsEnabled = !(current.notificationsEnabled !== false);
         return {
           ...previous,
-          [profileId]: {
+          [userId]: {
             ...current,
             notificationsEnabled: nextNotificationsEnabled,
           },
         };
       });
-      triggerFeedback(profileId, "notifications");
+      triggerFeedback(userId, "notifications");
     },
     [setProfilePreferences, triggerFeedback]
   );
 
   const handleToggleFollowing = useCallback(
-    (profileId) => {
-      const currentPreferences = profilePreferences[profileId] ?? {};
+    (userId) => {
+      const currentPreferences = profilePreferences[userId] ?? {};
       const isCurrentlyFollowing = currentPreferences.isFollowing !== false;
 
       if (!isCurrentlyFollowing && !canFollowMore) {
@@ -110,11 +110,11 @@ export default function useFollowingDetailActions({
       }
 
       if (isCurrentlyFollowing) {
-        requestUnfollowConfirm(profileId);
+        requestUnfollowConfirm(userId);
         return;
       }
 
-      updateFollowingState(profileId, true);
+      updateFollowingState(userId, true);
     },
     [canFollowMore, profilePreferences, requestUnfollowConfirm, updateFollowingState]
   );
@@ -125,7 +125,7 @@ export default function useFollowingDetailActions({
     hasFeedback,
     isUnfollowConfirmOpen,
     pendingUnfollowId,
-    pendingUnfollowProfile,
+    pendingUnfollowUser,
     cancelUnfollowConfirm,
     confirmUnfollow,
     handleToggleNotifications,

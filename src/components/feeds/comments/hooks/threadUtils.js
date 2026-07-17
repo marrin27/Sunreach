@@ -10,7 +10,7 @@
  */
 
 import { formatRelativeTime } from "../../../../utils/date";
-import { getProfileByHandle } from "../../../../repositories/profile/selectors";
+import { getUserByHandle } from "../../../../repositories/user/selectors";
 import { resolveNewsedAt } from "../../../../repositories/shared/dateContract";
 
 /**
@@ -87,9 +87,9 @@ export function resolveAvatarInitials(initials, displayName, handle) {
  * @param {Object} [entry] - Entry with at least { handle }
  * @returns {Object|null} Full profile object or null
  */
-export function resolveProfileForEntry(entry) {
+export function resolveUserForEntry(entry) {
   if (!entry) return null;
-  const profile = getProfileByHandle(entry.handle, entry);
+  const profile = getUserByHandle(entry.handle, entry);
   return profile ?? entry;
 }
 

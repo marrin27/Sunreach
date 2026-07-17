@@ -1,9 +1,9 @@
 /**
- * Profile timeline fixtures keyed by handle.
+ * User timeline fixtures keyed by handle.
  *
  * @type {Record<string, Array<Object>>}
  */
-export const PROFILE_TIMELINES = {
+export const USER_TIMELINES = {
   "@tu_redaccion": [
     {
       "id": "tu-001",

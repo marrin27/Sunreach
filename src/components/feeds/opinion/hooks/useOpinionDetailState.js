@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { normalizeProfileHandle } from "../../../../repositories/profile/normalizers";
+import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
+import { normalizeUserHandle } from "../../../../repositories/user/normalizers";
 import { formatOpinionFormat, formatOpinionStatus } from "../opinionFormatting";
 import {
   buildPollInfoLabel,
@@ -33,10 +33,10 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
   const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
   const [stanceDraft, setStanceDraft] = useState("");
 
-  const createdByProfile = safeOpinion.createdBy ?? {};
-  const displayName = createdByProfile.displayName ?? safeOpinion.displayName;
-  const handle = createdByProfile.handle ?? safeOpinion.handle;
-  const initials = createdByProfile.initials ?? buildInitials(displayName, handle) ?? "";
+  const createdByUser = safeOpinion.createdBy ?? {};
+  const displayName = createdByUser.displayName ?? safeOpinion.displayName;
+  const handle = createdByUser.handle ?? safeOpinion.handle;
+  const initials = createdByUser.initials ?? buildInitials(displayName, handle) ?? "";
 
   const conclusions = useMemo(
     () => (Array.isArray(safeOpinion.conclusions) ? safeOpinion.conclusions.filter(Boolean) : []),
@@ -112,10 +112,10 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
       ? t("feed.formatLabel", { format: opinionFormatLabel }, "Formato: {{format}}")
       : "";
   const isOpinionAuthor = useMemo(() => {
-    const createdHandle = normalizeProfileHandle(createdByProfile.handle ?? safeOpinion.handle);
-    const currentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+    const createdHandle = normalizeUserHandle(createdByUser.handle ?? safeOpinion.handle);
+    const currentHandle = normalizeUserHandle(CURRENT_USER_HANDLE);
     return Boolean(createdHandle && currentHandle && createdHandle === currentHandle);
-  }, [createdByProfile.handle, safeOpinion.handle]);
+  }, [createdByUser.handle, safeOpinion.handle]);
 
   const pollVoteState = pollState.voteState ?? {};
   const selectedPollOptions = pollState.selectedOptions ?? [];

@@ -123,11 +123,11 @@ export default function useProfileController({
       setActiveTab(tabId);
       navigate(
         buildPathWithQuery(buildProfileTabPath(profileHandle, tabId), {
-          userId: derivedData.resolvedProfileUserId,
+          userId: derivedData.resolvedUserId,
         })
       );
     },
-    [derivedData.resolvedProfileUserId, navigate, profileHandle, rememberProfileState]
+    [derivedData.resolvedUserId, navigate, profileHandle, rememberProfileState]
   );
 
   return {

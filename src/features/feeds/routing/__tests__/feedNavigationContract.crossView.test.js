@@ -12,14 +12,14 @@ describe("feedNavigationContract cross-view regression", () => {
     "profile:@tu_redaccion": { activeTab: "news", scrollTop: 260 },
   };
 
-  const setup = (activeSection, activeProfileHandle = null) => {
+  const setup = (activeSection, activeUserHandle = null) => {
     const navigateToPath = jest.fn();
     const rememberViewState = jest.fn();
     const getViewState = jest.fn((viewKey, fallback) => baseSnapshot[viewKey] ?? fallback);
 
     const contract = createFeedNavigationContract({
       activeSection,
-      activeProfileHandle,
+      activeUserHandle,
       getViewState,
       rememberViewState,
       navigateToPath,

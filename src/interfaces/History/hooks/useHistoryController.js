@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import { HISTORY_LIMITS } from "../feature-data/history.limits";
-import { getProfileByHandle } from "@/repositories/profile";
+import { getUserByHandle } from "@/repositories/user";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useRememberState from "../../../hooks/useRememberState";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
@@ -284,7 +284,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
 
     // History entries are projections; resolve the canonical profile before
     // leaving so profile routes never depend on stale copied identity fields.
-    const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
+    const resolvedUser = getUserByHandle(profile.handle, profile) ?? profile;
     const snapshot = createHistorySnapshot({
       scrollContainerRef,
       latestScrollTopRef,
@@ -293,15 +293,15 @@ export function useHistoryController({ onNavigatePath } = {}) {
     persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
     onOpenProfile?.(
       {
-        id: resolvedProfile.handle ?? resolvedProfile.id ?? resolvedProfile.displayName,
-        displayName: resolvedProfile.displayName,
-        handle: resolvedProfile.handle,
+        id: resolvedUser.handle ?? resolvedUser.id ?? resolvedUser.displayName,
+        displayName: resolvedUser.displayName,
+        handle: resolvedUser.handle,
       },
       {
         originView: "history",
         originSection: "Historial",
         stateSnapshot: snapshot,
-        originProfileHandle: resolvedProfile.handle,
+        originUserHandle: resolvedUser.handle,
       }
     );
   };

@@ -5,7 +5,7 @@ import {
 } from "@/application/routing/query";
 import { HOME_PATH } from "@/application/routing/paths";
 import { buildProfilePath } from "@/application/routing/viewPaths";
-import { normalizeProfileHandle } from "@/repositories/profile";
+import { normalizeUserHandle } from "@/repositories/user";
 
 /**
  * Removes display-only handle syntax before profile normalization.
@@ -37,7 +37,7 @@ function normalizeHandle(value) {
  */
 export function buildProfileNavigationPath(profile, options = {}) {
   const rawHandle = normalizeHandle(profile?.handle ?? profile?.createdBy?.handle ?? null);
-  const normalizedHandle = normalizeProfileHandle(rawHandle);
+  const normalizedHandle = normalizeUserHandle(rawHandle);
 
   if (!normalizedHandle) {
     return null;
@@ -68,7 +68,7 @@ export function buildProfileNavigationPath(profile, options = {}) {
  */
 export function buildAuthenticatedProfileNavigationPath(authenticatedUser) {
   const rawHandle = normalizeHandle(authenticatedUser?.handle);
-  const normalizedHandle = normalizeProfileHandle(rawHandle);
+  const normalizedHandle = normalizeUserHandle(rawHandle);
   const userId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
 
   if (!normalizedHandle || !userId) {

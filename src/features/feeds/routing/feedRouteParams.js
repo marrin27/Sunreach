@@ -1,10 +1,10 @@
-import profilesCollection from "../../../../docs/mongodb-model/collections/profiles.json";
+import usersCollection from "../../../../docs/mongodb-model/collections/users.json";
 import forumsCollection from "../../../../docs/mongodb-model/collections/forums.json";
 
 const FEED_TYPES = new Set(["news", "opinion"]);
 const ROUTE_SCOPES = new Set(["u", "f"]);
 
-const profilesById = new Map(profilesCollection.map((profile) => [profile._id, profile]));
+const usersById = new Map(usersCollection.map((profile) => [profile._id, profile]));
 const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
 
 export function normalizeFeedType(value) {
@@ -19,7 +19,7 @@ export function normalizeRouteScope(value) {
 
 export function getFeedOwnerSlug(feed = {}) {
   if (feed.container?.type === "user") {
-    return profilesById.get(feed.container.id)?.handleNormalized ?? null;
+    return usersById.get(feed.container.id)?.handleNormalized ?? null;
   }
 
   if (feed.container?.type === "forum") {

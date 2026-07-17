@@ -1,4 +1,4 @@
-import { CURRENT_USER } from "../../../repositories/profile/currentUser";
+import { CURRENT_USER } from "../../../repositories/user/currentUser";
 
 /**
  * Controls grouped by Settings section.

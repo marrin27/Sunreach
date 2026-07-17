@@ -8,7 +8,7 @@ import {
   SEARCH_PEOPLE_RESULTS_DATASET,
   SEARCH_NEWS_RESULTS_DATASET,
 } from "../../../mockData/search";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { getUserByHandle } from "../../../repositories/user/selectors";
 import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 
 /**
@@ -18,7 +18,7 @@ import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/a
  * @returns {Object} Search person result with profile-backed identity fields.
  */
 function hydrateSearchPerson(entry) {
-  const profile = getProfileByHandle(entry.handle, entry) ?? entry;
+  const profile = getUserByHandle(entry.handle, entry) ?? entry;
 
   return {
     id: profile.id ?? entry.handle,
@@ -40,7 +40,7 @@ function hydrateSearchPerson(entry) {
  * @returns {Object} Search news result with profile-backed author fields.
  */
 function hydrateSearchNews(news) {
-  const profile = getProfileByHandle(news.handle, news) ?? news;
+  const profile = getUserByHandle(news.handle, news) ?? news;
 
   return {
     ...news,
@@ -80,7 +80,7 @@ export function listSearchPeopleResults() {
  *
  * @returns {Array<Object>} First four hydrated people results.
  */
-export function getSearchSuggestionProfiles() {
+export function getSearchSuggestionUsers() {
   return getSearchPeopleResults().slice(0, 4);
 }
 
@@ -123,4 +123,4 @@ export const SEARCH_NEWS_RESULTS = getSearchNewsResults();
  * Static search suggestion profile snapshot.
  * @type {Array<Object>}
  */
-export const SEARCH_SUGGESTION_PROFILES = getSearchSuggestionProfiles();
+export const SEARCH_SUGGESTION_USERS = getSearchSuggestionUsers();

@@ -9,13 +9,13 @@ import {
   communityVoices,
   exploreTabs,
   exploreTimelines,
-  exploreVoiceProfiles,
+  exploreVoiceUsers,
 } from "../../features/explore/repositories/explore.repository";
 import { getTrendSinceLabelKey } from "./feature-data/explore.trends";
 import { getInitials } from "../../utils/text";
 import ExploreSearchBar from "../../components/bars/ExploreSearchBar";
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile";
-import { getProfileByHandle } from "../../repositories/profile/selectors";
+import { CURRENT_USER_HANDLE } from "@/repositories/user";
+import { getUserByHandle } from "../../repositories/user/selectors";
 import { EXPLORE_LIMITS } from "./feature-data/explore.limits";
 import { buildSearchResultsPath } from "@/application/routing/viewPaths";
 import useParallelAsideScroll from "../../hooks/useParallelAsideScroll";
@@ -150,8 +150,8 @@ export default function ExplorePage({
   const decoratedTimelineEntries = useMemo(
     () => {
       return entriesToDisplay.map((trend, index) => {
-        const voiceProfiles = (trend.voices ?? [])
-          .map((id) => exploreVoiceProfiles[id])
+        const voiceUsers = (trend.voices ?? [])
+          .map((id) => exploreVoiceUsers[id])
           .filter(Boolean);
         const firstSeenLabelKey = getTrendSinceLabelKey(trend, index);
         const firstSeenLabel = t(firstSeenLabelKey, {}, "");
@@ -167,7 +167,7 @@ export default function ExplorePage({
 
         return {
           ...trend,
-          voiceProfiles,
+          voiceUsers,
           firstSeenLabel,
           activityLabel,
           detailTrendId: trend.originalTrendId ?? trend.id,
@@ -205,9 +205,9 @@ export default function ExplorePage({
 
   const handleNavigate = (label) => {
     if (label === "Perfil") {
-      const currentProfile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
-      handleProfileOpen(currentProfile ?? {
-        handle: CURRENT_PROFILE_HANDLE,
+      const currentUser = getUserByHandle(CURRENT_USER_HANDLE);
+      handleProfileOpen(currentUser ?? {
+        handle: CURRENT_USER_HANDLE,
         displayName: "Redacción 24/7",
         initials: "TU",
       });
@@ -277,10 +277,10 @@ export default function ExplorePage({
             <section className={styles.trendSection} aria-label={t("explore.trendsSectionLabel", {}, "Temas destacados")}>
               <ul className={styles.trendList}>
                           {decoratedTimelineEntries.map((trend) => {
-                            const voiceProfiles = trend.voiceProfiles;
-                            const hasVoiceProfiles = voiceProfiles.length > 0;
-                            const voiceNames = voiceProfiles.map((profile) => profile.name);
-                            const voiceGroupProps = voiceProfiles.length
+                            const voiceUsers = trend.voiceUsers;
+                            const hasVoiceUsers = voiceUsers.length > 0;
+                            const voiceNames = voiceUsers.map((profile) => profile.name);
+                            const voiceGroupProps = voiceUsers.length
                               ? {
                                   role: "group",
                                   "aria-label": t("explore.trendVoicesLabel", { topic: trend.topic, voices: voiceNames.join(", ") }, `Perfiles que difunden ${trend.topic}: ${voiceNames.join(", ")}`),
@@ -290,7 +290,7 @@ export default function ExplorePage({
                             const trendItemClasses = [styles.trendItem];
                             const activityClasses = [styles.trendActivity];
 
-                            if (hasVoiceProfiles) {
+                            if (hasVoiceUsers) {
                               activityClasses.push(styles.trendActivityWithSpacing);
                             }
 
@@ -312,11 +312,11 @@ export default function ExplorePage({
                                   <div className={styles.trendText}>
                                     <span className={styles.trendTopic}>{trend.topic}</span>
                                     <p className={styles.trendDescription}>{trend.description}</p>
-                                    {(hasVoiceProfiles || trend.activityLabel) && (
+                                    {(hasVoiceUsers || trend.activityLabel) && (
                                       <div className={styles.trendFooter}>
-                                        {hasVoiceProfiles && (
+                                        {hasVoiceUsers && (
                                           <div className={styles.trendAvatars} {...voiceGroupProps}>
-                                            {voiceProfiles.map((profile, index) => (
+                                            {voiceUsers.map((profile, index) => (
                                               <span
                                                 key={`${trend.id}-${profile.name}-${index}`}
                                                 className={styles.trendAvatar}
@@ -335,7 +335,7 @@ export default function ExplorePage({
                                         )}
                                         {trend.activityLabel ? (
                                           <div className={activityClasses.join(" ")}>
-                                            {hasVoiceProfiles ? (
+                                            {hasVoiceUsers ? (
                                               <span className={styles.trendBullet} aria-hidden="true">
                                                 &middot;
                                               </span>
@@ -386,8 +386,8 @@ export default function ExplorePage({
       }))}
       headerActionLabel={t("explore.viewAllRecommendations", {}, "Ver todas las recomendaciones")}
       onItemClick={(item) => {
-        const resolvedProfile = getProfileByHandle(item.handle, item);
-        handleProfileOpen(resolvedProfile ?? item);
+        const resolvedUser = getUserByHandle(item.handle, item);
+        handleProfileOpen(resolvedUser ?? item);
       }}
     />
   );

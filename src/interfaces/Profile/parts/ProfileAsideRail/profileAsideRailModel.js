@@ -15,10 +15,10 @@ export function buildProfileAsideTrends() {
  * @param {Object} profile - Current profile entity.
  * @returns {Array<Object>} Related profile projections.
  */
-export function mapRelatedProfiles(profile) {
-  if (!Array.isArray(profile?.recommendedProfiles)) {
+export function mapRelatedUsers(profile) {
+  if (!Array.isArray(profile?.recommendedUsers)) {
     return [];
   }
 
-  return profile.recommendedProfiles.filter(Boolean);
+  return profile.recommendedUsers.filter(Boolean);
 }

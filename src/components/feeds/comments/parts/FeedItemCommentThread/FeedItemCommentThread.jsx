@@ -1,6 +1,6 @@
 import FeedItemCommentComposer from "../FeedItemCommentComposer/FeedItemCommentComposer";
 import { useI18n } from "@/i18n/I18nContext";
-import { combineClassNames, resolveProfileForEntry } from "../../hooks/threadUtils";
+import { combineClassNames, resolveUserForEntry } from "../../hooks/threadUtils";
 import threadStyles from "./FeedItemCommentThread.module.css";
 
 /**
@@ -57,7 +57,7 @@ export default function FeedItemCommentThread({
       {replies.length ? (
         <ul className={threadStyles.commentReplyList}>
           {replies.map((reply) => {
-            const replyProfile = resolveProfileForEntry(reply);
+            const replyUser = resolveUserForEntry(reply);
             const replyMediaItems = reply?.mediaItems ?? mapCommentMediaItems(reply);
 
             return (
@@ -68,19 +68,19 @@ export default function FeedItemCommentThread({
                     className={combineClassNames(threadStyles.commentReplyAvatar, threadStyles.commentReplyAvatarButton)}
                     onClick={(event) => {
                       event.stopPropagation();
-                      onOpenProfile?.(replyProfile ?? reply);
+                      onOpenProfile?.(replyUser ?? reply);
                     }}
-                    aria-label={`Abrir perfil de ${replyProfile?.displayName ?? reply.displayName ?? reply.handle ?? "la cuenta"}`}
+                    aria-label={`Abrir perfil de ${replyUser?.displayName ?? reply.displayName ?? reply.handle ?? "la cuenta"}`}
                   >
                     {renderAvatar({
-                      avatarUrl: replyProfile?.avatarUrl ?? reply.avatarUrl,
-                      initials: replyProfile?.initials ?? reply.initials,
-                      displayName: replyProfile?.displayName ?? reply.displayName,
-                      handle: replyProfile?.handle ?? reply.handle,
+                      avatarUrl: replyUser?.avatarUrl ?? reply.avatarUrl,
+                      initials: replyUser?.initials ?? reply.initials,
+                      displayName: replyUser?.displayName ?? reply.displayName,
+                      handle: replyUser?.handle ?? reply.handle,
                     })}
                   </button>
                   <div className={threadStyles.commentReplyBody}>
-                    {renderMeta(reply, replyProfile)}
+                    {renderMeta(reply, replyUser)}
                     <p className={threadStyles.commentReplyText}>{reply.text}</p>
                     {renderMedia(replyMediaItems)}
                     {renderLink(reply, replyMediaItems)}

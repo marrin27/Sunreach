@@ -1,5 +1,5 @@
 import { getLinkPreviewData } from "../linkPreviews/linkPreviewData";
-import { formatMention, resolveProfileForEntry, combineClassNames } from "./hooks/threadUtils";
+import { formatMention, resolveUserForEntry, combineClassNames } from "./hooks/threadUtils";
 import styles from "./FeedItemComments.module.css";
 
 /**
@@ -83,10 +83,10 @@ export function renderCommentLink(comment, mediaItems = []) {
  * @returns {import("react").ReactElement} Comment metadata row.
  */
 export function renderCommentMeta(comment, resolvedOpenProfile, t) {
-  const commentProfile = resolveProfileForEntry(comment);
-  const resolvedHandle = commentProfile?.handle || comment.handle || formatMention(comment.handle, comment.displayName);
+  const commentUser = resolveUserForEntry(comment);
+  const resolvedHandle = commentUser?.handle || comment.handle || formatMention(comment.handle, comment.displayName);
   const resolvedTime = comment.relativeTime || comment.time;
-  const profileName = commentProfile?.displayName ?? comment.displayName;
+  const profileName = commentUser?.displayName ?? comment.displayName;
 
   return (
     <div className={styles.commentMeta}>
@@ -95,11 +95,11 @@ export function renderCommentMeta(comment, resolvedOpenProfile, t) {
         className={styles.commentDisplayNameButton}
         onClick={(event) => {
           event.stopPropagation();
-          resolvedOpenProfile?.(commentProfile ?? comment);
+          resolvedOpenProfile?.(commentUser ?? comment);
         }}
         aria-label={t("aside.openProfileAria", { name: profileName }, `Abrir perfil de ${profileName}`)}
       >
-        <span className={styles.commentDisplayName}>{commentProfile?.displayName ?? comment.displayName}</span>
+        <span className={styles.commentDisplayName}>{commentUser?.displayName ?? comment.displayName}</span>
       </button>
       {comment.isVerified ? (
         <i
@@ -112,7 +112,7 @@ export function renderCommentMeta(comment, resolvedOpenProfile, t) {
         className={styles.commentHandleButton}
         onClick={(event) => {
           event.stopPropagation();
-          resolvedOpenProfile?.(commentProfile ?? comment);
+          resolvedOpenProfile?.(commentUser ?? comment);
         }}
         aria-label={t("aside.openProfileAria", { name: profileName }, `Abrir perfil de ${profileName}`)}
       >

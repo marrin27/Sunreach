@@ -1,5 +1,5 @@
 import AvatarPresenceIndicator, { VisuallyHidden } from "../../../../components/uiUtils/AvatarPresenceIndicator";
-import styles from "./FollowingProfilesSection.module.css";
+import styles from "./FollowingUsersSection.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
@@ -18,7 +18,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {Function} props.onToggleFollowing Follow toggle callback.
  * @returns {import("react").ReactElement} Profile list section.
  */
-export default function FollowingProfilesSection({
+export default function FollowingUsersSection({
   profiles,
   followingLimit,
   showFollowLimitNotice,
@@ -32,7 +32,7 @@ export default function FollowingProfilesSection({
   const { t } = useI18n();
   return (
     <div className={styles.followingTimeline}>
-      <section className={styles.mainPanel} aria-label={t("following.followedProfiles", {}, "Perfiles que sigues")}>
+      <section className={styles.mainPanel} aria-label={t("following.followedUsers", {}, "Perfiles que sigues")}>
         {showFollowLimitNotice ? (
           <p className={styles.followLimitNotice} role="status">
             {t("following.limitReached", { limit: followingLimit }, `Has alcanzado el máximo de ${followingLimit} perfiles seguidos.`)}
