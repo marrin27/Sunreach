@@ -7,7 +7,7 @@
 export {
   getAllOpinions,
   getOpinionsByForumId,
-  getOpinionsByProfileHandle,
+  getOpinionsByUserHandle,
   getOpinionById,
 } from "./selectors";
 export * from "./hydration";

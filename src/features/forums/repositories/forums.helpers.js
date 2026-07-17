@@ -1,6 +1,6 @@
 import { formatRelativeTime } from "../../../utils/date";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
-import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
+import { getUserByHandle } from "../../../repositories/user/selectors";
+import { normalizeUserHandle } from "../../../repositories/user/normalizers";
 import { buildRouteTextToken } from "@/application/routing/textTokens";
 import { resolveNewsedAt, toNewsTimestamp } from "../../../repositories/shared/dateContract";
 
@@ -43,7 +43,7 @@ export const buildForumRules = ({ forumTitle, maxForumRules }) => {
  */
 export const hydrateForumMember = (member) => ({
   ...member,
-  profile: getProfileByHandle(member.handle),
+  profile: getUserByHandle(member.handle),
 });
 
 /**
@@ -59,7 +59,7 @@ export const hydrateForumMember = (member) => ({
 export const getForumMemberRoleMap = (forum, fallbackRole) => {
   const roleMap = new Map();
   (forum?.members ?? []).forEach((member) => {
-    const normalizedHandle = normalizeProfileHandle(member.handle);
+    const normalizedHandle = normalizeUserHandle(member.handle);
     if (!normalizedHandle || roleMap.has(normalizedHandle)) {
       return;
     }
@@ -76,7 +76,7 @@ export const getForumMemberRoleMap = (forum, fallbackRole) => {
  * @returns {Object} Comment with `authorForumRole` on itself and replies.
  */
 export const annotateCommentWithRole = (comment, roleMap) => {
-  const normalizedHandle = normalizeProfileHandle(comment?.handle);
+  const normalizedHandle = normalizeUserHandle(comment?.handle);
   const authorForumRole = normalizedHandle ? roleMap.get(normalizedHandle) ?? null : null;
   return {
     ...comment,
@@ -93,7 +93,7 @@ export const annotateCommentWithRole = (comment, roleMap) => {
  * @returns {Object} News item with `authorForumRole` metadata.
  */
 export const annotateNewsWithRole = (news, roleMap) => {
-  const normalizedHandle = normalizeProfileHandle(news?.handle);
+  const normalizedHandle = normalizeUserHandle(news?.handle);
   const authorForumRole = normalizedHandle ? roleMap.get(normalizedHandle) ?? null : null;
   return {
     ...news,
@@ -114,7 +114,7 @@ export const annotateNewsWithRole = (news, roleMap) => {
  */
 export const annotateOpinionWithRole = (opinion, roleMap) => {
   const handle = opinion?.createdBy?.handle ?? opinion?.handle;
-  const normalizedHandle = normalizeProfileHandle(handle);
+  const normalizedHandle = normalizeUserHandle(handle);
   const authorForumRole = normalizedHandle ? roleMap.get(normalizedHandle) ?? null : null;
   return {
     ...opinion,

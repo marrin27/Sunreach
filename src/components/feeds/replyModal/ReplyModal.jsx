@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import IconButton from "../../uiUtils/IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../../utils/date";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { getUserByHandle } from "../../../repositories/user/selectors";
 import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
@@ -107,10 +107,10 @@ export default function ReplyModal({
 
   if (!isOpen) return null;
 
-  const resolvedProfile = getProfileByHandle(news?.handle, news ?? {});
-  const newsAuthor = resolvedProfile?.displayName || news?.displayName || news?.handle || "Autor";
-  const newsHandle = resolvedProfile?.handle || news?.handle || "";
-  const newsAvatar = resolvedProfile?.avatarUrl ?? news?.avatarUrl;
+  const resolvedUser = getUserByHandle(news?.handle, news ?? {});
+  const newsAuthor = resolvedUser?.displayName || news?.displayName || news?.handle || "Autor";
+  const newsHandle = resolvedUser?.handle || news?.handle || "";
+  const newsAvatar = resolvedUser?.avatarUrl ?? news?.avatarUrl;
   const newsedAt = resolveNewsedAt(news);
   const newsTime = news?.relativeTime ?? (newsedAt ? formatRelativeTime(newsedAt) : "");
   const composerClassName = `${styles.replyComposer} ${isComposerFocused ? styles.replyComposerFocused : ""}`.trim();
@@ -153,7 +153,7 @@ export default function ReplyModal({
               className={`${styles.replyPreviewAvatar} ${styles.replyPreviewAvatarButton}`.trim()}
               onClick={(event) => {
                 event.stopPropagation();
-                resolvedOpenProfile?.(resolvedProfile ?? news);
+                resolvedOpenProfile?.(resolvedUser ?? news);
               }}
               aria-label={`Abrir perfil de ${newsAuthor}`}
             >

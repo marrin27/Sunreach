@@ -3,7 +3,7 @@ import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import FollowingProfilesSection from "./parts/FollowingProfilesSection/FollowingProfilesSection";
+import FollowingUsersSection from "./parts/FollowingUsersSection/FollowingUsersSection";
 import FollowingAside from "./parts/FollowingAside/FollowingAside";
 import { useFollowingController } from "./hooks";
 import { useI18n } from "@/i18n/I18nContext";
@@ -46,7 +46,7 @@ export default function FollowingPage() {
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={
-            <FollowingProfilesSection
+            <FollowingUsersSection
               profiles={profiles}
               followingLimit={followingLimit}
               showFollowLimitNotice={detailActions.showFollowLimitNotice}
@@ -75,7 +75,7 @@ export default function FollowingPage() {
         />
         <ConfirmationDialog
           isOpen={detailActions.isUnfollowConfirmOpen}
-          title={t("profile.unfollowTitle", { name: detailActions.pendingUnfollowProfile?.displayName ?? "" }, "Unfollow {{name}}")}
+          title={t("profile.unfollowTitle", { name: detailActions.pendingUnfollowUser?.displayName ?? "" }, "Unfollow {{name}}")}
           description={t("profile.unfollowDescription", {}, "Esta acción detendrá los avisos and the actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde su ficha.")}
           confirmLabel={t("profile.unfollow", {}, "Unfollow")}
           cancelLabel={t("buttons.cancel", {}, "Cancel")}

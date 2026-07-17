@@ -9,9 +9,9 @@ import {
   LISTS_OVERVIEW_DATASET,
 } from "../../../mockData/lists";
 import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
-import { hydrateNewsCollection, hydrateProfileCollection } from "../../../repositories/shared/hydration";
+import { hydrateNewsCollection, hydrateUserCollection } from "../../../repositories/shared/hydration";
 import { normalizeListShape } from "../../../repositories/shared/normalizers";
-import { hydrateProfileEntry } from "../../../repositories/profile/selectors";
+import { hydrateUserEntry } from "../../../repositories/user/selectors";
 
 /**
  * Hydrates one list overview entry into the canonical list shape.
@@ -28,9 +28,9 @@ function hydrateListEntry(list) {
     routeId: String(list.routeId ?? list.id),
     createdBy: {
       ...list.createdBy,
-      ...hydrateProfileEntry(list.createdBy),
+      ...hydrateUserEntry(list.createdBy),
     },
-    news: hydrateNewsCollection(list.news, hydrateProfileEntry),
+    news: hydrateNewsCollection(list.news, hydrateUserEntry),
   };
 
   return normalizeListShape(hydratedList);
@@ -77,9 +77,9 @@ export function findListById(id) {
  * @returns {Array<Object>} Hydrated featured source profile entries.
  */
 export function getFeaturedSources() {
-  return hydrateProfileCollection(
+  return hydrateUserCollection(
     LISTS_FEATURED_SOURCES_DATASET,
-    hydrateProfileEntry
+    hydrateUserEntry
   );
 }
 

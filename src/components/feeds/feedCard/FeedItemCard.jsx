@@ -7,7 +7,7 @@ import {
   repostFeedItem,
   voteFeedItem,
 } from "@/features/feeds/repositories";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { getUserByHandle } from "../../../repositories/user/selectors";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader/FeedItemHeader";
 import FeedItemBody from "./parts/FeedItemBody/FeedItemBody";
@@ -339,7 +339,7 @@ function BaseFeedItemCard({
 
     const profileSource =
       maybeProfile ?? (hasEventShape ? item.createdBy ?? item : eventOrProfile) ?? item.createdBy ?? item;
-    const resolvedProfile = getProfileByHandle(profileSource?.handle, profileSource);
+    const resolvedUser = getUserByHandle(profileSource?.handle, profileSource);
     const sourceUserId =
       profileSource?.userId ??
       profileSource?.authorId ??
@@ -347,9 +347,9 @@ function BaseFeedItemCard({
       item?.authorId ??
       item?.createdBy?._id ??
       null;
-    const profileForNavigation = resolvedProfile
+    const profileForNavigation = resolvedUser
       ? {
-          ...resolvedProfile,
+          ...resolvedUser,
           ...(sourceUserId ? { userId: sourceUserId } : {}),
         }
       : profileSource;

@@ -1,4 +1,4 @@
-import { normalizeProfileShape } from "@/repositories/shared";
+import { normalizeUserShape } from "@/repositories/shared";
 import http from "@/api/httpClient";
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -29,7 +29,7 @@ function isRejectedAuthResponse(error) {
  */
 function normalizeLoginResponse(payload = {}) {
   const token = String(payload.accessToken ?? payload.token ?? "").trim();
-  const user = payload.user ? normalizeProfileShape(payload.user) : null;
+  const user = payload.user ? normalizeUserShape(payload.user) : null;
 
   if (!token || !user) {
     throw new LoginAuthError(LOGIN_ERROR_KEYS.auth);

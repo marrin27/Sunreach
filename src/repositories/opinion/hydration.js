@@ -5,7 +5,7 @@ import {
 } from "../../mockData/feed/opinionComments";
 import { hydrateCommentThread } from "../shared/hydration";
 import { normalizeCommentShape } from "../shared/normalizers";
-import { getProfileByHandle, hydrateProfileEntry } from "../profile/selectors";
+import { getUserByHandle, hydrateUserEntry } from "../user/selectors";
 import {
   resolveAmaQuestions,
   resolveOpinionConclusions,
@@ -21,8 +21,8 @@ import {
 const hydrateOpinionReply = (reply) =>
   normalizeCommentShape({
     ...reply,
-    ...hydrateProfileEntry(reply),
-    replies: hydrateCommentThread(reply.replies, hydrateProfileEntry),
+    ...hydrateUserEntry(reply),
+    replies: hydrateCommentThread(reply.replies, hydrateUserEntry),
   });
 
 /**
@@ -34,8 +34,8 @@ const hydrateOpinionReply = (reply) =>
 const hydrateOpinionComment = (comment) =>
   normalizeCommentShape({
     ...comment,
-    ...hydrateProfileEntry(comment),
-    replies: hydrateCommentThread(comment.replies, hydrateProfileEntry),
+    ...hydrateUserEntry(comment),
+    replies: hydrateCommentThread(comment.replies, hydrateUserEntry),
   });
 
 /**
@@ -65,7 +65,7 @@ const buildHydratedCommentGroup = (blueprints, opinionId) =>
  * @returns {Object} Hydrated opinion record.
  */
 export function hydrateOpinion(opinion = {}) {
-  const createdByProfile = getProfileByHandle(opinion.createdBy);
+  const createdByUser = getUserByHandle(opinion.createdBy);
   const baseEngagement = Math.max(8, Math.round((opinion.participantCount ?? 0) / 6));
   const views = Math.max(120, Math.round(baseEngagement * 22));
   const hasPoll = Array.isArray(opinion.poll?.options) && opinion.poll.options.length > 0;
@@ -75,7 +75,7 @@ export function hydrateOpinion(opinion = {}) {
   return {
     ...opinion,
     routeId: String(opinion.routeId ?? opinion.id),
-    createdBy: createdByProfile,
+    createdBy: createdByUser,
     positions: resolveOpinionPositions(opinion, { hasPoll, isAma, isDefaultFormat }),
     conclusions: resolveOpinionConclusions(opinion, { hasPoll, isAma, isDefaultFormat }),
     amaQuestions: resolveAmaQuestions(opinion, isAma),

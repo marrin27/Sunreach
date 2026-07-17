@@ -90,9 +90,9 @@ export default function BrowserRouteHost({ children }) {
       },
       onRequestAddNews: () => {},
       onOpenProfile: (profileOrEvent, maybeProfile) => {
-        const resolvedProfile = resolveProfileFromOpenArgs(profileOrEvent, maybeProfile);
+        const resolvedUser = resolveProfileFromOpenArgs(profileOrEvent, maybeProfile);
         const currentPath = `${pathname}${search}`;
-        const targetProfilePath = buildProfileNavigationPath(resolvedProfile, {
+        const targetProfilePath = buildProfileNavigationPath(resolvedUser, {
           currentPath,
           fallbackPath: HOME_PATH,
         });

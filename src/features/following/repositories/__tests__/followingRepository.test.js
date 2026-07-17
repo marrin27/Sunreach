@@ -1,7 +1,7 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import {
-  getFollowingProfiles,
-  listFollowingProfiles,
+  getFollowingUsers,
+  listFollowingUsers,
   listFollowingSuggestions,
 } from "../followingRepository";
 
@@ -39,7 +39,7 @@ describe("followingRepository", () => {
       count: 1,
     });
 
-    const result = await listFollowingProfiles();
+    const result = await listFollowingUsers();
 
     expect(http.get).toHaveBeenCalledWith("/users");
     expect(result).toEqual([
@@ -61,7 +61,7 @@ describe("followingRepository", () => {
   it("rejects malformed backend followed-user payloads", async () => {
     http.get.mockResolvedValue({ results: [] });
 
-    await expect(listFollowingProfiles()).rejects.toThrow(
+    await expect(listFollowingUsers()).rejects.toThrow(
       "La respuesta de usuarios seguidos no es valida"
     );
   });
@@ -69,7 +69,7 @@ describe("followingRepository", () => {
   it("uses local profiles only in explicit mock mode", async () => {
     isMockApiMode.mockReturnValue(true);
 
-    await expect(listFollowingProfiles()).resolves.toEqual(getFollowingProfiles());
+    await expect(listFollowingUsers()).resolves.toEqual(getFollowingUsers());
     expect(http.get).not.toHaveBeenCalled();
   });
 

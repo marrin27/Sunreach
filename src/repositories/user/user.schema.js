@@ -1,6 +1,6 @@
 /**
- * @typedef {Object} ProfileSchema
- * @property {string} id - Unique profile identifier
+ * @typedef {Object} UserSchema
+ * @property {string} id - Unique user identifier
  * @property {string} displayName - Display name of the user
  * @property {string} handle - Unique handle (e.g., @username)
  * @property {string} initials - User initials (2-3 chars)
@@ -18,16 +18,16 @@
  * @property {number} stats.highlights - Count of highlighted items
  * @property {Array<Object>} [highlights] - Highlighted content
  * @property {Array<Object>} [mutualConnections] - Mutual connections
- * @property {Array<Object>} [recommendedProfiles] - Recommended profiles
+ * @property {Array<Object>} [recommendedUsers] - Recommended users
  * @property {Array<Object>} [timeline] - User timeline items
  */
 
 /**
- * Validates that an object conforms to ProfileSchema.
+ * Validates that an object conforms to UserSchema.
  * @param {*} obj - Object to validate
- * @returns {boolean} True if valid profile
+ * @returns {boolean} True if valid user
  */
-export function isValidProfile(obj) {
+export function isValidUser(obj) {
   return (
     obj &&
     typeof obj === "object" &&

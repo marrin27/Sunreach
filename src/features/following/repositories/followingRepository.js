@@ -6,22 +6,22 @@
  * repository.
  */
 import {
-  FOLLOWING_PROFILES_DATASET,
+  FOLLOWING_USERS_DATASET,
   FOLLOWING_SUGGESTIONS_DATASET,
 } from "../../../mockData/following";
 import http, { isMockApiMode } from "../../../api/httpClient";
-import { hydrateProfileEntry } from "../../../repositories/profile/selectors";
-import { normalizeProfileShape } from "../../../repositories/shared/normalizers";
+import { hydrateUserEntry } from "../../../repositories/user/selectors";
+import { normalizeUserShape } from "../../../repositories/shared/normalizers";
 
 /**
  * Retrieves profiles followed by the current user.
  *
  * @returns {Array<Object>} Hydrated profile records for the Following view.
  */
-export function getFollowingProfiles() {
-  return FOLLOWING_PROFILES_DATASET.map((profile) => ({
+export function getFollowingUsers() {
+  return FOLLOWING_USERS_DATASET.map((profile) => ({
     ...profile,
-    ...hydrateProfileEntry(profile),
+    ...hydrateUserEntry(profile),
   }));
 }
 
@@ -30,9 +30,9 @@ export function getFollowingProfiles() {
  *
  * @returns {Promise<Array<Object>>} Hydrated followed profiles.
  */
-export async function listFollowingProfiles() {
+export async function listFollowingUsers() {
   if (isMockApiMode()) {
-    return getFollowingProfiles();
+    return getFollowingUsers();
   }
 
   const payload = await http.get("/users");
@@ -40,7 +40,7 @@ export async function listFollowingProfiles() {
     throw new Error("La respuesta de usuarios seguidos no es valida");
   }
 
-  return payload.items.map(normalizeProfileShape);
+  return payload.items.map(normalizeUserShape);
 }
 
 /**
@@ -51,7 +51,7 @@ export async function listFollowingProfiles() {
 export function getFollowingSuggestions() {
   return FOLLOWING_SUGGESTIONS_DATASET.map((profile) => ({
     ...profile,
-    ...hydrateProfileEntry(profile),
+    ...hydrateUserEntry(profile),
   }));
 }
 
@@ -68,7 +68,7 @@ export async function listFollowingSuggestions() {
  * Static hydrated following profile snapshot.
  * @type {Array<Object>}
  */
-export const FOLLOWING_PROFILES = getFollowingProfiles();
+export const FOLLOWING_USERS = getFollowingUsers();
 
 /**
  * Static hydrated following suggestion snapshot.

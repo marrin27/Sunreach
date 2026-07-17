@@ -1,5 +1,5 @@
 import { LISTS_FEATURED_SOURCES } from "../../../features/lists/repositories/lists.repository";
-export { CURRENT_USER } from "../../../repositories/profile/currentUser";
+export { CURRENT_USER } from "../../../repositories/user/currentUser";
 
 /**
  * Featured source rail used by Home.

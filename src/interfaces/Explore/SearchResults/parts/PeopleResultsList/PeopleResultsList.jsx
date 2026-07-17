@@ -1,5 +1,5 @@
 import { getInitials } from "../../../../../utils/text";
-import { getProfileByHandle } from "../../../../../repositories/profile/selectors";
+import { getUserByHandle } from "../../../../../repositories/user/selectors";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PeopleResultsList.module.css";
 
@@ -35,11 +35,11 @@ export default function PeopleResultsList({ people, onOpenProfile }) {
                   };
                   // Search rows are projections; profile screens must receive
                   // canonical repository data whenever it exists.
-                  const resolvedProfile = getProfileByHandle(
+                  const resolvedUser = getUserByHandle(
                     person.handle,
                     fallbackProfile
                   );
-                  onOpenProfile?.(resolvedProfile ?? fallbackProfile);
+                  onOpenProfile?.(resolvedUser ?? fallbackProfile);
                 }}
                 aria-label={t("aside.openProfileAria", { name: person.name }, `Abrir perfil de ${person.name}`)}
               >

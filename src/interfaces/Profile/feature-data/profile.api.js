@@ -1,7 +1,7 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { adaptFeedEnvelopeItemToNews } from "@/features/feeds/repositories/feedEnvelopeAdapter";
-import { getProfileByHandle } from "@/repositories/profile";
-import { normalizeProfileShape } from "@/repositories/shared";
+import { getUserByHandle } from "@/repositories/user";
+import { normalizeUserShape } from "@/repositories/shared";
 import { isObjectPayload } from "@/repositories/shared/apiRepository";
 
 /**
@@ -21,7 +21,7 @@ export async function fetchProfilePageByUserId(userId, fallbackProfile = {}) {
   }
 
   if (isMockApiMode()) {
-    return getProfileByHandle(fallbackProfile?.handle, fallbackProfile);
+    return getUserByHandle(fallbackProfile?.handle, fallbackProfile);
   }
 
   const payload = await http.get(`/users/${encodeURIComponent(safeUserId)}`);
@@ -29,7 +29,7 @@ export async function fetchProfilePageByUserId(userId, fallbackProfile = {}) {
     throw new Error("La respuesta de user profile no es valida");
   }
 
-  return normalizeProfileShape({
+  return normalizeUserShape({
     ...payload.user,
     timeline: Array.isArray(payload.recentNews)
       ? payload.recentNews.map(adaptFeedEnvelopeItemToNews)

@@ -11,10 +11,10 @@ import {
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TEMPLATES,
 } from "../../../mockData/notifications";
-import { hydrateProfileCollection } from "../../../repositories/shared/hydration";
+import { hydrateUserCollection } from "../../../repositories/shared/hydration";
 import { normalizeNotificationShape } from "../../../repositories/shared/normalizers";
 import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
-import { getProfileByHandle, hydrateProfileEntry } from "../../../repositories/profile/selectors";
+import { getUserByHandle, hydrateUserEntry } from "../../../repositories/user/selectors";
 import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
 
 /**
@@ -123,7 +123,7 @@ function resolveNotificationPayload(template, news) {
 function hydrateNotification(notification) {
   return normalizeNotificationShape({
     ...notification,
-    ...hydrateProfileEntry(notification),
+    ...hydrateUserEntry(notification),
   });
 }
 
@@ -205,9 +205,9 @@ export function listNotificationItems() {
  * @returns {Array<Object>} Hydrated source profile entries.
  */
 export function getNotificationSources() {
-  return hydrateProfileCollection(
+  return hydrateUserCollection(
     NOTIFICATION_SOURCE_HANDLES
-      .map((handle) => getProfileByHandle(handle))
+      .map((handle) => getUserByHandle(handle))
       .filter(Boolean)
       .map((profile) => ({
         id: profile.id,
@@ -218,7 +218,7 @@ export function getNotificationSources() {
         avatarColor: profile.avatarColor,
         description: profile.bio,
       })),
-    hydrateProfileEntry
+    hydrateUserEntry
   );
 }
 

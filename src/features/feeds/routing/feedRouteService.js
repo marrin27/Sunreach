@@ -9,7 +9,7 @@ import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/routin
 import { buildRouteTextToken } from "@/application/routing/textTokens";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { normalizeForumScope } from "@/application/routing/scopes";
-import { hasProfileHandle } from "@/repositories/profile/selectors";
+import { hasUserHandle } from "@/repositories/user/selectors";
 import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "@/features/feeds/routing/feedRouteParams";
 
 /**
@@ -189,7 +189,7 @@ function resolveEntityForum(entity = {}) {
  */
 function resolveEntityHandle(entity = {}) {
   const handle = entity?.handle ?? entity?.createdBy?.handle ?? null;
-  return hasProfileHandle(handle) ? handle : null;
+  return hasUserHandle(handle) ? handle : null;
 }
 
 /**

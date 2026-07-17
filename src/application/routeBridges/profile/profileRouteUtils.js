@@ -16,7 +16,7 @@ const PROFILE_ALLOWED_TABS = new Set(["news", "opinions", "lists"]);
  * @param {string} handleParam - URL-decoded or encoded handle route param.
  * @returns {string|null} Normalized handle including `@`, or null.
  */
-export function normalizeProfileHandleFromParam(handleParam) {
+export function normalizeUserHandleFromParam(handleParam) {
   const rawHandle = decodeURIComponent(handleParam ?? "");
   if (!rawHandle.startsWith("@")) {
     return null;

@@ -1,6 +1,6 @@
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
-import { normalizeProfileHandle } from "../../../repositories/profile/normalizers";
+import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
+import { getUserByHandle } from "../../../repositories/user/selectors";
+import { normalizeUserHandle } from "../../../repositories/user/normalizers";
 import { isObjectPayload, mutateApiOrMock } from "../../../repositories/shared/apiRepository";
 import {
   buildForumRules,
@@ -29,26 +29,26 @@ import {
  *
  * @param {Object} config - Role update config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.actorHandle=CURRENT_PROFILE_HANDLE] - Acting profile handle.
+ * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Acting profile handle.
  * @param {string} config.targetHandle - Member handle to update.
  * @param {string} config.nextRole - Target role from `FORUM_ROLE`.
  * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
  */
 export const setForumMemberRole = ({
   forumId,
-  actorHandle = CURRENT_PROFILE_HANDLE,
+  actorHandle = CURRENT_USER_HANDLE,
   targetHandle,
   nextRole,
 } = {}) => {
   const forum = getForoById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
-  const normalizedTarget = normalizeProfileHandle(targetHandle);
+  const normalizedTarget = normalizeUserHandle(targetHandle);
   if (!forum || actorRole !== FORUM_ROLE.ADMIN || !normalizedTarget) {
     return { success: false, reason: "forbidden" };
   }
 
   const member = forum.members.find(
-    (entry) => normalizeProfileHandle(entry.handle) === normalizedTarget
+    (entry) => normalizeUserHandle(entry.handle) === normalizedTarget
   );
   if (
     !member ||
@@ -85,28 +85,28 @@ export const updateForumMemberRole = (payload = {}) =>
  *
  * @param {Object} config - Transfer config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.actorHandle=CURRENT_PROFILE_HANDLE] - Current admin handle.
+ * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Current admin handle.
  * @param {string} config.targetHandle - Moderator handle receiving admin role.
  * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
  */
 export const transferForumAdmin = ({
   forumId,
-  actorHandle = CURRENT_PROFILE_HANDLE,
+  actorHandle = CURRENT_USER_HANDLE,
   targetHandle,
 } = {}) => {
   const forum = getForoById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
-  const normalizedActor = normalizeProfileHandle(actorHandle);
-  const normalizedTarget = normalizeProfileHandle(targetHandle);
+  const normalizedActor = normalizeUserHandle(actorHandle);
+  const normalizedTarget = normalizeUserHandle(targetHandle);
   if (!forum || actorRole !== FORUM_ROLE.ADMIN || !normalizedTarget) {
     return { success: false, reason: "forbidden" };
   }
 
   const actorMember = forum.members.find(
-    (entry) => normalizeProfileHandle(entry.handle) === normalizedActor
+    (entry) => normalizeUserHandle(entry.handle) === normalizedActor
   );
   const targetMember = forum.members.find(
-    (entry) => normalizeProfileHandle(entry.handle) === normalizedTarget
+    (entry) => normalizeUserHandle(entry.handle) === normalizedTarget
   );
   if (!actorMember || !targetMember || targetMember.role !== FORUM_ROLE.MODERATOR) {
     return { success: false, reason: "invalid" };
@@ -140,21 +140,21 @@ export const transferForumAdminRole = (payload = {}) =>
  *
  * @param {Object} config - Moderation config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.actorHandle=CURRENT_PROFILE_HANDLE] - Acting profile handle.
+ * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Acting profile handle.
  * @param {string} config.targetHandle - Member handle to remove or ban.
  * @param {string} [config.action="expel"] - Use `ban` to persist a banned handle.
  * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
  */
 export const moderateForumMember = ({
   forumId,
-  actorHandle = CURRENT_PROFILE_HANDLE,
+  actorHandle = CURRENT_USER_HANDLE,
   targetHandle,
   action = "expel",
 } = {}) => {
   const forum = getForoById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
   const targetRole = getForumRoleForHandle(forumId, targetHandle);
-  const normalizedTarget = normalizeProfileHandle(targetHandle);
+  const normalizedTarget = normalizeUserHandle(targetHandle);
   if (!forum || !normalizedTarget || ![FORUM_ROLE.ADMIN, FORUM_ROLE.MODERATOR].includes(actorRole)) {
     return { success: false, reason: "forbidden" };
   }
@@ -168,7 +168,7 @@ export const moderateForumMember = ({
   }
 
   forum.members = forum.members.filter(
-    (member) => normalizeProfileHandle(member.handle) !== normalizedTarget
+    (member) => normalizeUserHandle(member.handle) !== normalizedTarget
   );
   forum.memberCount = Math.max(0, forum.memberCount - 1);
   if (action === "ban") {
@@ -202,36 +202,36 @@ export const moderateForumMemberRemote = (payload = {}) =>
  *
  * @param {Object} config - Membership toggle config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.handle=CURRENT_PROFILE_HANDLE] - Profile handle to toggle.
+ * @param {string} [config.handle=CURRENT_USER_HANDLE] - Profile handle to toggle.
  * @returns {Object} Mutation result with `success`, status/reason, and optional forum.
  */
 export const toggleForumMembership = ({
   forumId,
-  handle = CURRENT_PROFILE_HANDLE,
+  handle = CURRENT_USER_HANDLE,
 } = {}) => {
   const forum = getForoById(forumId);
-  const normalizedHandle = normalizeProfileHandle(handle);
+  const normalizedHandle = normalizeUserHandle(handle);
   if (!forum || !normalizedHandle) {
     return { success: false, reason: "invalid" };
   }
 
   const isBanned = (forum.bannedHandles ?? []).some(
-    (entry) => normalizeProfileHandle(entry) === normalizedHandle
+    (entry) => normalizeUserHandle(entry) === normalizedHandle
   );
   if (isBanned) {
     return { success: false, reason: "banned", forum };
   }
 
   const isMember = forum.members.some(
-    (member) => normalizeProfileHandle(member.handle) === normalizedHandle
+    (member) => normalizeUserHandle(member.handle) === normalizedHandle
   );
 
   if (isMember) {
     const leavingMember = forum.members.find(
-      (member) => normalizeProfileHandle(member.handle) === normalizedHandle
+      (member) => normalizeUserHandle(member.handle) === normalizedHandle
     );
     forum.members = forum.members.filter(
-      (member) => normalizeProfileHandle(member.handle) !== normalizedHandle
+      (member) => normalizeUserHandle(member.handle) !== normalizedHandle
     );
     forum.memberCount = Math.max(0, forum.memberCount - 1);
 
@@ -254,7 +254,7 @@ export const toggleForumMembership = ({
     {
       handle: normalizedHandle,
       role: FORUM_ROLE.MEMBER,
-      profile: getProfileByHandle(normalizedHandle),
+      profile: getUserByHandle(normalizedHandle),
       memberSince: nowIso(),
     },
   ];
@@ -305,7 +305,7 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
     : buildForumRules({ forumTitle: title, maxForumRules: MAX_FORUM_RULES });
 
   const createdAt = nowIso();
-  const creatorProfile = getProfileByHandle(createdBy);
+  const creatorUser = getUserByHandle(createdBy);
   const baseForumId = normalizeForumId(title);
   let forumId = baseForumId;
   let suffix = 2;
@@ -322,7 +322,7 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
       bannerUrl ??
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: `Banner del foro ${title}`,
-    createdBy: creatorProfile,
+    createdBy: creatorUser,
     memberCount: 1,
     discussionCount: 0,
     tabs: ["para-ti", "nacional"],
@@ -332,7 +332,7 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
         handle: createdBy,
         role: FORUM_ROLE.ADMIN,
         memberSince: createdAt,
-        profile: creatorProfile,
+        profile: creatorUser,
       },
     ],
     bannedHandles: [],
@@ -373,11 +373,11 @@ export const createForumRemote = (payload = {}) =>
  *
  * @param {Object} config - Forum update config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.actorHandle=CURRENT_PROFILE_HANDLE] - Acting profile handle.
+ * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Acting profile handle.
  * @param {Object} [config.patch={}] - Partial metadata patch.
  * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
  */
-export const updateForum = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, patch = {} } = {}) => {
+export const updateForum = ({ forumId, actorHandle = CURRENT_USER_HANDLE, patch = {} } = {}) => {
   const forum = getForoById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
   if (!forum || actorRole !== FORUM_ROLE.ADMIN) {

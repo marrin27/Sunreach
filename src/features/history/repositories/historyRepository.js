@@ -3,7 +3,7 @@ import {
   HISTORY_NEWS_DATASET,
   HISTORY_SOURCES_DATASET,
 } from "../../../mockData/history";
-import { hydrateProfileEntry } from "../../../repositories/profile/selectors";
+import { hydrateUserEntry } from "../../../repositories/user/selectors";
 import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 
 /**
@@ -18,7 +18,7 @@ import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/a
 function hydrateThreadEntry(entry) {
   return {
     ...entry,
-    ...hydrateProfileEntry(entry),
+    ...hydrateUserEntry(entry),
   };
 }
 
@@ -34,7 +34,7 @@ function hydrateThreadEntry(entry) {
 function hydrateHistoryComment(comment) {
   return {
     ...comment,
-    ...hydrateProfileEntry(comment),
+    ...hydrateUserEntry(comment),
     replies: Array.isArray(comment.replies) ? comment.replies.map(hydrateThreadEntry) : [],
   };
 }
@@ -48,7 +48,7 @@ function hydrateHistoryComment(comment) {
 function hydrateHistoryNews(news) {
   return {
     ...news,
-    ...hydrateProfileEntry(news),
+    ...hydrateUserEntry(news),
     comments: Array.isArray(news.comments) ? news.comments.map(hydrateHistoryComment) : [],
   };
 }

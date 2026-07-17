@@ -2,7 +2,7 @@ import http from "@/api/httpClient";
 import {
   clearClientAuthSession
 } from "@/application/auth/authSession";
-import { normalizeProfileShape } from "@/repositories/shared/normalizers";
+import { normalizeUserShape } from "@/repositories/shared/normalizers";
 
 /**
  * Retrieves the authenticated user from the backend session endpoint.
@@ -11,7 +11,7 @@ import { normalizeProfileShape } from "@/repositories/shared/normalizers";
  */
 export async function fetchAuthenticatedUser() {
   const payload = await http.get("/auth/me");
-  return normalizeProfileShape(payload);
+  return normalizeUserShape(payload);
 }
 
 export async function logoutAuthenticatedSession() {

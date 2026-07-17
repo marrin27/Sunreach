@@ -1,5 +1,5 @@
 import { parseRouteTextToken, buildRouteTextToken } from "@/application/routing/textTokens";
-import { normalizeProfileHandle } from "@/repositories/profile/normalizers";
+import { normalizeUserHandle } from "@/repositories/user/normalizers";
 import { getForoByRouteOrId } from "@/features/forums/repositories";
 
 /**
@@ -74,7 +74,7 @@ export function normalizeForumScope(value) {
  * @returns {string|null} Normalized profile handle or null.
  */
 export function normalizeHandleScope(value) {
-  return normalizeProfileHandle(value);
+  return normalizeUserHandle(value);
 }
 
 /**

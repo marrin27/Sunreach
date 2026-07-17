@@ -12,8 +12,8 @@ import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "@/application/state/context/viewStateScope.helpers";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { getProfileByHandle, normalizeProfileHandle } from "@/repositories/profile";
+import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
+import { getUserByHandle, normalizeUserHandle } from "@/repositories/user";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import { useI18n } from "@/i18n/I18nContext";
 import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
@@ -143,7 +143,7 @@ export default function useForumsController({
   });
 
 
-  const currentUserHandle = useMemo(() => normalizeProfileHandle(CURRENT_PROFILE_HANDLE), []);
+  const currentUserHandle = useMemo(() => normalizeUserHandle(CURRENT_USER_HANDLE), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FORUMS_FEATURED_SOURCES, []);
   const localizedMainTabs = useMemo(
@@ -246,14 +246,14 @@ export default function useForumsController({
         return;
       }
 
-      const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
+      const resolvedUser = getUserByHandle(profile.handle, profile) ?? profile;
       const snapshot = rememberForumsState();
       didRememberRef.current = true;
       onOpenProfile?.(
         {
-          id: resolvedProfile.id ?? resolvedProfile.handle ?? profile.id,
-          displayName: resolvedProfile.displayName,
-          handle: resolvedProfile.handle,
+          id: resolvedUser.id ?? resolvedUser.handle ?? profile.id,
+          displayName: resolvedUser.displayName,
+          handle: resolvedUser.handle,
         },
         {
           originSection: "Foros",
@@ -435,7 +435,7 @@ export default function useForumsController({
   const getCurrentRoleLabel = useCallback(
     (forum) => {
       const role = forum?.members?.find(
-        (member) => normalizeProfileHandle(member.handle) === currentUserHandle
+        (member) => normalizeUserHandle(member.handle) === currentUserHandle
       )?.role;
       return getForumRoleLabel(role, t);
     },

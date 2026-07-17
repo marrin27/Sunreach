@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useI18n } from "@/i18n/I18nContext";
 import { FORUM_ROLE } from "../../../../features/forums/repositories";
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { normalizeProfileHandle } from "@/repositories/profile";
+import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
+import { normalizeUserHandle } from "@/repositories/user";
 
 /**
  * Coordinates the forum detail screen state that depends on the selected forum,
@@ -121,9 +121,9 @@ export function useForumDetailController({
   );
 
   const isCurrentUserMember = useMemo(() => {
-    const currentHandle = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+    const currentHandle = normalizeUserHandle(CURRENT_USER_HANDLE);
     return forum?.members?.some(
-      (member) => normalizeProfileHandle(member.handle) === currentHandle
+      (member) => normalizeUserHandle(member.handle) === currentHandle
     );
   }, [forum?.members]);
 
@@ -131,8 +131,8 @@ export function useForumDetailController({
     currentUserForumRole ??
     forum?.members?.find(
       (member) =>
-        normalizeProfileHandle(member.handle) ===
-        normalizeProfileHandle(CURRENT_PROFILE_HANDLE)
+        normalizeUserHandle(member.handle) ===
+        normalizeUserHandle(CURRENT_USER_HANDLE)
     )?.role;
 
   const canManageForum = currentMemberRole === FORUM_ROLE.ADMIN;
@@ -237,8 +237,8 @@ export function useForumDetailController({
   }, [forum?.members, t]);
 
   const getMemberMenuItems = (member, onOpenProfile) => {
-    const normalizedTarget = normalizeProfileHandle(member?.handle);
-    const normalizedCurrent = normalizeProfileHandle(CURRENT_PROFILE_HANDLE);
+    const normalizedTarget = normalizeUserHandle(member?.handle);
+    const normalizedCurrent = normalizeUserHandle(CURRENT_USER_HANDLE);
     const isSelf = normalizedTarget && normalizedTarget === normalizedCurrent;
 
     const baseItems = [

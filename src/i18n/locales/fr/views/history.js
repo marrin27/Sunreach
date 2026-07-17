@@ -14,7 +14,7 @@ const history = {
   categoryTabsLabel: "Catégories d'historique",
   mainSectionLabel: "Activité récente",
   newsHistoryLabel: "Historique des publications",
-  followedProfilesLabel: "Profils suivis récemment",
+  followedUsersLabel: "Profils suivis récemment",
   directsHistoryLabel: "Historique des émissions en direct",
   emptyNews: "Vous n'avez pas encore enregistré de publications ici.",
   emptyDirect: "Les directs seront bientôt disponibles dans cette section.",

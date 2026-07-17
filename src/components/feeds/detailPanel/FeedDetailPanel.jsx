@@ -17,8 +17,8 @@ import FeaturedSourcesPanel from "../../aside/FeaturedSourcesPanel";
 import { TrendPanel } from "../../aside/TrendPanel";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { CURRENT_USER_HANDLE } from "@/repositories/user";
+import { getUserByHandle } from "../../../repositories/user/selectors";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
@@ -139,7 +139,7 @@ export function FeedDetailPanel({
   const featuredSources = useMemo(
     () =>
       ["@BilbaoVigilante", "@SevillaMueve", "@RadioCosta"]
-        .map((handle) => getProfileByHandle(handle))
+        .map((handle) => getUserByHandle(handle))
         .filter(Boolean)
         .map((profile) => ({
           id: profile.id,
@@ -355,9 +355,9 @@ export function FeedDetailPanel({
 
   const handleNavigate = (label) => {
     if (label === t("nav.items.profile", {}, "Perfil")) {
-      const currentProfile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
-      if (currentProfile) {
-        resolvedOpenProfile?.(currentProfile);
+      const currentUser = getUserByHandle(CURRENT_USER_HANDLE);
+      if (currentUser) {
+        resolvedOpenProfile?.(currentUser);
       }
       return;
     }

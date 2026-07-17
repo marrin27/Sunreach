@@ -25,7 +25,7 @@ import { uploadMediaFile } from "@/features/media/repositories";
  * @param {Object} editableProfile - Editable profile draft.
  * @returns {Object} Profile payload ready to save.
  */
-function buildSavedProfile(profile, editableProfile) {
+function buildSavedUser(profile, editableProfile) {
   const sanitizedHighlights = Array.isArray(editableProfile.highlights)
     ? editableProfile.highlights.map((highlight) => highlight.trim()).filter(Boolean)
     : [];
@@ -208,7 +208,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
 
     setIsSaving(true);
     try {
-      const nextProfile = buildSavedProfile(profile, editableProfile);
+      const nextProfile = buildSavedUser(profile, editableProfile);
       onSave(typeof nextProfile?.then === "function" ? await nextProfile : nextProfile);
       onRequestClose();
     }  finally {

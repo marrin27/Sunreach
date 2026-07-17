@@ -1,5 +1,5 @@
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { getProfileByHandle } from "../../../repositories/profile/selectors";
+import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
+import { getUserByHandle } from "../../../repositories/user/selectors";
 import { getOpinionsByForumId } from "../../../repositories/opinion/selectors";
 import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 import {
@@ -153,7 +153,7 @@ export const getForoPublications = (forumId) => {
   const roleMap = getForumMemberRoleMap(forum, FORUM_ROLE.MEMBER);
 
   forum.members.forEach((member) => {
-    const profile = member.profile ?? getProfileByHandle(member.handle);
+    const profile = member.profile ?? getUserByHandle(member.handle);
     const timeline = Array.isArray(profile?.timeline) ? profile.timeline : [];
     timeline.forEach((news) => {
       if (!news?.id || publicationsIndex.has(news.id)) {
@@ -346,14 +346,14 @@ export const listForoOpinionItems = (forumId) =>
  *
  * @param {Object} config - Communication config.
  * @param {string} config.forumId - Forum that owns the communication.
- * @param {string} [config.actorHandle=CURRENT_PROFILE_HANDLE] - Publishing profile handle.
+ * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Publishing profile handle.
  * @param {string} config.context - Communication body text.
  * @returns {Object|null} Created communication, or null when permission fails.
  */
-export const publishForoCommunication = ({ forumId, actorHandle = CURRENT_PROFILE_HANDLE, context } = {}) => {
+export const publishForoCommunication = ({ forumId, actorHandle = CURRENT_USER_HANDLE, context } = {}) => {
   const forum = getForoById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
-  const author = getProfileByHandle(actorHandle);
+  const author = getUserByHandle(actorHandle);
   if (!forum || !author || ![FORUM_ROLE.ADMIN, FORUM_ROLE.MODERATOR].includes(actorRole)) {
     return null;
   }
@@ -404,14 +404,14 @@ export const getForoCommunicationItems = (forumId) => {
  * @param {string} config.forumId - Forum where the content lives.
  * @param {string} config.contentId - Reported entity id.
  * @param {string} [config.contentType="noticia"] - Reported content type label.
- * @param {string} [config.reporterHandle=CURRENT_PROFILE_HANDLE] - Reporting profile handle.
+ * @param {string} [config.reporterHandle=CURRENT_USER_HANDLE] - Reporting profile handle.
  * @returns {Object} Result with `success` and optional `reportId`.
  */
 export const reportForumContent = ({
   forumId,
   contentId,
   contentType = "noticia",
-  reporterHandle = CURRENT_PROFILE_HANDLE,
+  reporterHandle = CURRENT_USER_HANDLE,
 } = {}) => {
   if (!forumId || !contentId || !reporterHandle) return { success: false };
   return { success: true, reportId: `${forumId}-${contentType}-${contentId}-${Date.now()}` };

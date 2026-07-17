@@ -1,12 +1,12 @@
 /**
- * Canonical profile records keyed by handle.
+ * Canonical user records keyed by handle.
  *
  * Every mock identity should originate here before being projected into
  * timelines, lists, notifications, search, or recommendations.
  *
  * @type {Record<string, Object>}
  */
-export const PROFILE_CORE_DATASET = {
+export const USER_CORE_DATASET = {
   "@tu_redaccion": {
     "id": "tu_redaccion",
     "displayName": "Redacción 24/7",

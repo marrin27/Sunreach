@@ -8,7 +8,7 @@ import {
 import {
   communityVoices,
   exploreTimelines,
-  exploreVoiceProfiles,
+  exploreVoiceUsers,
 } from "../../../../features/explore/repositories/explore.repository";
 import {
   buildTrendDetailNarrative,
@@ -17,8 +17,8 @@ import {
 } from "../../feature-data/explore.trends";
 import { getInitials } from "../../../../utils/text";
 import { buildTrendNews } from "../feature-data/trendDetail.news";
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { getProfileByHandle } from "@/repositories/profile";
+import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
+import { getUserByHandle } from "@/repositories/user";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import useParallelAsideScroll from "../../../../hooks/useParallelAsideScroll";
 import { useScrollRestore } from "../../../../hooks/useScrollRestore";
@@ -99,13 +99,13 @@ export default function useTrendDetailController({
 
     // Voice IDs are stored in the trend dataset; hydrate them here so the page
     // can render profile-backed cards without duplicating profile attributes.
-    const voiceProfiles = (trendContext.trend.voices ?? [])
-      .map((id) => exploreVoiceProfiles[id])
+    const voiceUsers = (trendContext.trend.voices ?? [])
+      .map((id) => exploreVoiceUsers[id])
       .filter(Boolean);
 
     return {
       ...trendContext.trend,
-      voiceProfiles,
+      voiceUsers,
     };
   }, [trendContext]);
 
@@ -187,8 +187,8 @@ export default function useTrendDetailController({
 
   const handleNavigate = (label) => {
     if (label === "Perfil") {
-      const currentProfile = getProfileByHandle(CURRENT_PROFILE_HANDLE);
-      handleProfileOpen(currentProfile);
+      const currentUser = getUserByHandle(CURRENT_USER_HANDLE);
+      handleProfileOpen(currentUser);
       return;
     }
 

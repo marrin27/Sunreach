@@ -44,11 +44,11 @@ export function buildSearchSuggestionEntries({
     };
   });
 
-  const profileEntries = profiles.map((profile) => ({
+  const userEntries = profiles.map((profile) => ({
     ...profile,
     type: "profile",
     queryValue: profile.handle,
   }));
 
-  return [...actionEntries, ...profileEntries];
+  return [...actionEntries, ...userEntries];
 }

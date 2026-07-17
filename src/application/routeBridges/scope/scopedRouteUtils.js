@@ -1,5 +1,5 @@
 import { getForoByRouteId } from "@/features/forums/repositories";
-import { normalizeProfileHandle } from "@/repositories/profile";
+import { normalizeUserHandle } from "@/repositories/user";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import { normalizeForumScope, parseScopeSegment } from "@/application/routing/scopes";
 import {
@@ -43,7 +43,7 @@ function normalizeEntityForumScope(entity = {}) {
  * @returns {string|null} Normalized handle or null.
  */
 function normalizeEntityHandle(entity = {}) {
-  return normalizeProfileHandle(entity?.handle ?? entity?.createdBy?.handle ?? null);
+  return normalizeUserHandle(entity?.handle ?? entity?.createdBy?.handle ?? null);
 }
 
 /**
@@ -87,7 +87,7 @@ export function resolveScopeContext(scopeParam) {
   if (!parsedScope) return null;
 
   if (parsedScope.scopeType === "handle") {
-    const normalizedHandle = normalizeProfileHandle(parsedScope.handle);
+    const normalizedHandle = normalizeUserHandle(parsedScope.handle);
     if (!normalizedHandle) {
       return null;
     }

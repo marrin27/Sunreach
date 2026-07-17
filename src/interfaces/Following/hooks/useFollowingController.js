@@ -10,8 +10,8 @@ import useFollowingDerivedData from "./useFollowingDerivedData";
 import useFollowingDetailActions from "./useFollowingDetailActions";
 import useFollowingNavigation from "./useFollowingNavigation";
 import {
-  FOLLOWING_PROFILES,
-  listFollowingProfiles,
+  FOLLOWING_USERS,
+  listFollowingUsers,
 } from "../../../features/following/repositories/followingRepository";
 
 /**
@@ -54,26 +54,26 @@ export default function useFollowingController() {
   usePersistOnUnmount({ didRememberRef, persist: rememberFollowingState });
 
   const [profilePreferences, setProfilePreferences] = useState(() => ({}));
-  const [followingProfiles, setFollowingProfiles] = useState(FOLLOWING_PROFILES);
+  const [followingUsers, setFollowingUsers] = useState(FOLLOWING_USERS);
 
   useEffect(() => {
     let isActive = true;
 
-    async function loadFollowingProfiles() {
-      const profiles = await listFollowingProfiles();
+    async function loadFollowingUsers() {
+      const profiles = await listFollowingUsers();
       if (isActive) {
-        setFollowingProfiles(profiles);
+        setFollowingUsers(profiles);
       }
     }
 
-    loadFollowingProfiles();
+    loadFollowingUsers();
 
     return () => {
       isActive = false;
     };
   }, []);
 
-  const derivedData = useFollowingDerivedData({ followingProfiles, profilePreferences });
+  const derivedData = useFollowingDerivedData({ followingUsers, profilePreferences });
 
   useEffect(() => {
     if (Object.keys(profilePreferences).length === 0) {

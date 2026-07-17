@@ -4,7 +4,7 @@
  * @type {Record<string, unknown>}
  */
 const following = {
-  followedProfiles: "Profiles you follow",
+  followedUsers: "Profiles you follow",
   limitReached: "You've reached the maximum of {{limit}} followed profiles.",
   avatarAlt: "Avatar of {{name}}",
   hasNewPosts: "{{name}} has new posts",

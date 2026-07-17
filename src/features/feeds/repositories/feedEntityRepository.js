@@ -17,7 +17,7 @@ import {
   getForoOpinionItems,
   getForoPublications,
 } from "@/features/forums/repositories";
-import { getAllProfiles } from "@/repositories/profile/selectors";
+import { getAllUsers } from "@/repositories/user/selectors";
 import {
   findFeedByIdOrPublicId,
   adaptFeedDocumentToUiEntity,
@@ -57,8 +57,8 @@ function resolveScopeForumId(scopeContext = null) {
  *
  * @returns {Array<Object>} Flattened timeline news from all profiles.
  */
-function getProfileTimelineNews() {
-  return getAllProfiles().flatMap((profile) =>
+function getUserTimelineNews() {
+  return getAllUsers().flatMap((profile) =>
     Array.isArray(profile?.timeline) ? profile.timeline : []
   );
 }
@@ -77,7 +77,7 @@ export function getCanonicalNewsEntities() {
     ...buildMockNews(), // Primary shared news dataset
     ...getNotificationNews(), // Notification-embedded news
     ...getHistoryNews(), // User history news
-    ...getProfileTimelineNews(), // Profile timeline news
+    ...getUserTimelineNews(), // Profile timeline news
     // Lists excluded here - searched separately to avoid overriding canonical records
   ];
 }

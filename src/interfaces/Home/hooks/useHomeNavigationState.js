@@ -4,8 +4,8 @@ import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useRememberState from "../../../hooks/useRememberState";
 import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { getProfileByHandle } from "@/repositories/profile";
+import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
+import { getUserByHandle } from "@/repositories/user";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import { CURRENT_USER } from "../feature-data";
 import { clearClientAuthSession } from "@/application/auth/authSession";
@@ -92,9 +92,9 @@ export default function useHomeNavigationState({
       }
 
       if (destinationId === "Perfil") {
-        const currentProfile =
-          getProfileByHandle(CURRENT_PROFILE_HANDLE) ?? CURRENT_USER;
-        handleProfileOpen(currentProfile);
+        const currentUser =
+          getUserByHandle(CURRENT_USER_HANDLE) ?? CURRENT_USER;
+        handleProfileOpen(currentUser);
         return;
       }
 
@@ -143,11 +143,11 @@ export default function useHomeNavigationState({
         return;
       }
 
-      const resolvedProfile = getProfileByHandle(item.handle, item);
+      const resolvedUser = getUserByHandle(item.handle, item);
       handleProfileOpen(
-        resolvedProfile
+        resolvedUser
           ? {
-              ...resolvedProfile,
+              ...resolvedUser,
               ...(item.userId ? { userId: item.userId } : {}),
             }
           : item

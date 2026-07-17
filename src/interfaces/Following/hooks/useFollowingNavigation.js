@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { getProfileByHandle } from "@/repositories/profile";
+import { getUserByHandle } from "@/repositories/user";
 import useProfileNavigation from "../../../hooks/useProfileNavigation";
 import useViewNavigationActions from "../../../hooks/useViewNavigationActions";
 
@@ -53,11 +53,11 @@ export default function useFollowingNavigation({
   const handleOpenProfile = useCallback(
     (profile) => {
       if (!profile) return;
-      const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
+      const resolvedUser = getUserByHandle(profile.handle, profile) ?? profile;
       openProfile({
-        id: resolvedProfile.id ?? resolvedProfile.handle ?? profile.id,
-        displayName: resolvedProfile.displayName,
-        handle: resolvedProfile.handle,
+        id: resolvedUser.id ?? resolvedUser.handle ?? profile.id,
+        displayName: resolvedUser.displayName,
+        handle: resolvedUser.handle,
       });
     },
     [openProfile]

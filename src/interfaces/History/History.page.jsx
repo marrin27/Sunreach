@@ -123,7 +123,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
                       {activeTab === "people" ? (
                         <section
                           id="history-panel-personas"
-                          aria-label={t("history.followedProfilesLabel", {}, "Perfiles seguidos recientemente")}
+                          aria-label={t("history.followedUsersLabel", {}, "Perfiles seguidos recientemente")}
                           role="tabpanel"
                           tabIndex={0}
                         >

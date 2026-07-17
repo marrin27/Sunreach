@@ -6,8 +6,8 @@ import { useUserLists } from "../../../../../features/lists/contexts/UserListsCo
 import { useI18n } from "@/i18n/I18nContext";
 import useDetailSelection from "../../../../../hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "../../../../../features/lists/repositories/lists.repository";
-import { CURRENT_PROFILE_HANDLE } from "@/repositories/profile/currentUser";
-import { getOpinionsByProfileHandle } from "@/repositories/opinion";
+import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
+import { getOpinionsByUserHandle } from "@/repositories/opinion";
 import { getListDisplayName } from "../../../../../features/lists/model/listFormatting";
 import { createProfileFeedBehaviorContract } from "../../../adapters/ProfileFeedAdapter";
 import { buildProfileTabPath } from "@/application/routing/viewPaths";
@@ -52,21 +52,21 @@ export default function useProfileTimelineController({
   const { showFeedback } = useFeedback();
   const { openFeedDetail, closeFeedDetail } = useFeedInteraction();
 
-  const normalizedProfileHandle = profile?.handle?.toLowerCase() ?? "";
+  const normalizedUserHandle = profile?.handle?.toLowerCase() ?? "";
   const isOwnProfile =
     typeof explicitIsOwnProfile === "boolean"
       ? explicitIsOwnProfile
-      : normalizedProfileHandle === CURRENT_PROFILE_HANDLE.toLowerCase();
+      : normalizedUserHandle === CURRENT_USER_HANDLE.toLowerCase();
 
   const timelineEntries = useMemo(() => profile?.timeline ?? [], [profile?.timeline]);
 
   const profileOpinions = useMemo(() => {
-    if (!normalizedProfileHandle) {
+    if (!normalizedUserHandle) {
       return [];
     }
 
-    return getOpinionsByProfileHandle(normalizedProfileHandle);
-  }, [normalizedProfileHandle]);
+    return getOpinionsByUserHandle(normalizedUserHandle);
+  }, [normalizedUserHandle]);
 
   const profileLists = useMemo(() => {
     if (isOwnProfile) {
@@ -78,9 +78,9 @@ export default function useProfileTimelineController({
     return LISTS_OVERVIEW.filter(
       (list) =>
         list.visibility === "public" &&
-        list.createdBy?.handle?.toLowerCase() === normalizedProfileHandle
+        list.createdBy?.handle?.toLowerCase() === normalizedUserHandle
     );
-  }, [isOwnProfile, normalizedProfileHandle, savedLists]);
+  }, [isOwnProfile, normalizedUserHandle, savedLists]);
 
   const selectedNews = useMemo(() => {
     if (!selectedNewsId) {

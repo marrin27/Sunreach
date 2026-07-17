@@ -11,7 +11,7 @@
  *
  * @type {Array<Object>}
  */
-export const FOLLOWING_PROFILES_DATASET = [
+export const FOLLOWING_USERS_DATASET = [
   {
     id: "agencia-global",
     displayName: "Agencia Global",

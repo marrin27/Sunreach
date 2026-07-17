@@ -13,7 +13,7 @@ import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useQueryHydration from "../../../hooks/useQueryHydration";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import {
-  SEARCH_SUGGESTION_PROFILES as searchSuggestionProfiles,
+  SEARCH_SUGGESTION_USERS as searchSuggestionUsers,
   listSearchPeopleResults,
 } from "../../../features/search/repositories/search.repository";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "../../../features/search/config/searchSuggestionQuickActions";
@@ -73,7 +73,7 @@ export default function useExploreController({
   const [submittedQuery, setSubmittedQuery] = useState("");
   const [isSearchFocused, setSearchFocused] = useState(false);
   const [highlightedSuggestionIndex, setHighlightedSuggestionIndex] = useState(0);
-  const [suggestionProfiles, setSuggestionProfiles] = useState(searchSuggestionProfiles);
+  const [suggestionUsers, setSuggestionUsers] = useState(searchSuggestionUsers);
   const blurTimeoutRef = useRef(null);
   const latestStateRef = useRef({
     activeTab: initialActiveTab,
@@ -116,14 +116,14 @@ export default function useExploreController({
   useEffect(() => {
     let isActive = true;
 
-    async function loadSuggestionProfiles() {
+    async function loadSuggestionUsers() {
       const peopleResults = await listSearchPeopleResults();
       if (isActive) {
-        setSuggestionProfiles(peopleResults.slice(0, 4));
+        setSuggestionUsers(peopleResults.slice(0, 4));
       }
     }
 
-    loadSuggestionProfiles();
+    loadSuggestionUsers();
 
     return () => {
       isActive = false;
@@ -154,10 +154,10 @@ export default function useExploreController({
     return buildSearchSuggestionEntries({
       query: searchInputValue,
       actions: searchSuggestionQuickActions,
-      profiles: suggestionProfiles,
+      profiles: suggestionUsers,
       fallbackQueryLabel: t("aside.searchFallbackQuery", {}, "tu busqueda"),
     });
-  }, [searchInputValue, suggestionProfiles, t]);
+  }, [searchInputValue, suggestionUsers, t]);
 
   useEffect(() => {
     setHighlightedSuggestionIndex(0);

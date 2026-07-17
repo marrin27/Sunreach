@@ -1,5 +1,5 @@
 import { formatRelativeTime } from "../../../utils/date";
-import { normalizeProfileHandle as normalizeProfileHandleFromDataset } from "@/repositories/profile";
+import { normalizeUserHandle as normalizeUserHandleFromDataset } from "@/repositories/user";
 import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
 
 /**
@@ -43,16 +43,16 @@ export function decorateNews(news, currentNow) {
  * Profiles can be matched by normalized handle, id, or display name because
  * Home feed items may carry different author identifiers.
  *
- * @param {Array<object>} followingProfiles Followed profile records.
+ * @param {Array<object>} followingUsers Followed profile records.
  * @returns {Map<string, object>} Profile lookup index.
  */
-export function buildFollowingProfileIndex(followingProfiles) {
+export function buildFollowingUserIndex(followingUsers) {
   const index = new Map();
 
-  followingProfiles.forEach((profile) => {
+  followingUsers.forEach((profile) => {
     if (profile.handle) {
       index.set(
-        normalizeProfileHandleFromDataset(profile.handle, profile.id),
+        normalizeUserHandleFromDataset(profile.handle, profile.id),
         profile
       );
     }
@@ -71,14 +71,14 @@ export function buildFollowingProfileIndex(followingProfiles) {
  * Builds subscription filter entries from Home news authors.
  *
  * @param {Array<object>} newsCollection Raw Home news collection.
- * @param {Map<string, object>} followingProfileIndex Followed profile index.
- * @param {Function} normalizeProfileHandle Handle normalizer.
+ * @param {Map<string, object>} followingUserIndex Followed profile index.
+ * @param {Function} normalizeUserHandle Handle normalizer.
  * @returns {Array<object>} Subscription filter items.
  */
 export function buildSubscriptions(
   newsCollection,
-  followingProfileIndex,
-  normalizeProfileHandle
+  followingUserIndex,
+  normalizeUserHandle
 ) {
   const map = new Map();
 
@@ -96,14 +96,14 @@ export function buildSubscriptions(
           .toUpperCase();
 
     const normalizedHandle = entry.handle
-      ? normalizeProfileHandle(entry.handle, entry.id)
+      ? normalizeUserHandle(entry.handle, entry.id)
       : null;
 
-    const datasetProfile =
-      (normalizedHandle && followingProfileIndex.get(normalizedHandle)) ||
-      followingProfileIndex.get(entry.id) ||
+    const datasetUser =
+      (normalizedHandle && followingUserIndex.get(normalizedHandle)) ||
+      followingUserIndex.get(entry.id) ||
       (entry.displayName
-        ? followingProfileIndex.get(entry.displayName.toLowerCase())
+        ? followingUserIndex.get(entry.displayName.toLowerCase())
         : null);
 
     map.set(key, {
@@ -111,8 +111,8 @@ export function buildSubscriptions(
       displayName: entry.displayName ?? entry.handle ?? "Cuenta",
       handle: entry.handle ?? null,
       initials,
-      hasUnseenContent: datasetProfile?.hasUnseenContent ?? false,
-      avatarColor: datasetProfile?.avatarColor ?? undefined,
+      hasUnseenContent: datasetUser?.hasUnseenContent ?? false,
+      avatarColor: datasetUser?.avatarColor ?? undefined,
     });
   });
 

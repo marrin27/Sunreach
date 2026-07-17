@@ -70,7 +70,7 @@ export function normalizeOriginViewKey(value) {
  * @param {*} value - Handle candidate.
  * @returns {string} Handle including `@`, or empty string.
  */
-export function normalizeProfileHandle(value) {
+export function normalizeUserHandle(value) {
   const normalized = sanitizeRouteSegment(value);
   if (!normalized) return "";
   return normalized.startsWith("@") ? normalized : `@${normalized}`;
@@ -84,11 +84,11 @@ export function normalizeProfileHandle(value) {
  * profiles to include identifiers in the key.
  *
  * @param {string} activeSection - Current navigation section label.
- * @param {string} activeProfileHandle - Active profile handle, when on Profile.
+ * @param {string} activeUserHandle - Active profile handle, when on Profile.
  * @param {string} activeTrendId - Active trend id, when on Trend detail.
  * @returns {string} Stable origin view key.
  */
-export function resolveOriginViewKey(activeSection, activeProfileHandle, activeTrendId) {
+export function resolveOriginViewKey(activeSection, activeUserHandle, activeTrendId) {
   switch (activeSection) {
     case "Inicio":
       return "home";
@@ -107,7 +107,7 @@ export function resolveOriginViewKey(activeSection, activeProfileHandle, activeT
       // overwritten when a trend opens an embedded feed detail.
       return activeTrendId ? `trend-${sanitizeRouteSegment(activeTrendId)}` : "explore";
     case "Perfil": {
-      const handle = normalizeProfileHandle(activeProfileHandle);
+      const handle = normalizeUserHandle(activeUserHandle);
       // Profile routes are handle-owned. The default handle keeps legacy shell
       // calls renderable until the active profile is known.
       return handle ? `profile:${handle}` : "profile:@tu_redaccion";
@@ -158,7 +158,7 @@ export function buildPathFromOrigin(originViewKey, originSnapshot = {}) {
     return buildTrendPath(trendId);
   }
   if (originViewKey.startsWith("profile:")) {
-    const handle = normalizeProfileHandle(originViewKey.replace("profile:", ""));
+    const handle = normalizeUserHandle(originViewKey.replace("profile:", ""));
     if (!handle) return HOME_PATH;
     return buildProfileTabPath(handle, snapshot.activeTab ?? "news");
   }

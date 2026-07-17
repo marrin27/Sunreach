@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { getProfileByHandle } from "@/repositories/profile";
+import { getUserByHandle } from "@/repositories/user";
 import useViewNavigationActions from "../../../hooks/useViewNavigationActions";
 
 /**
@@ -57,21 +57,21 @@ export default function useNotificationsNavigation({
       // Resolve through the canonical profile repository before leaving the
       // page; notification payloads are projections and should not become source
       // of truth for profile identity.
-      const resolvedProfile = getProfileByHandle(profile.handle, profile) ?? profile;
+      const resolvedUser = getUserByHandle(profile.handle, profile) ?? profile;
       const snapshot = rememberSnapshot();
       markRemembered();
 
       onOpenProfile?.(
         {
-          id: resolvedProfile.handle ?? resolvedProfile.id ?? resolvedProfile.displayName,
-          displayName: resolvedProfile.displayName,
-          handle: resolvedProfile.handle,
+          id: resolvedUser.handle ?? resolvedUser.id ?? resolvedUser.displayName,
+          displayName: resolvedUser.displayName,
+          handle: resolvedUser.handle,
         },
         {
           originView: "notifications",
           originSection: "Notificaciones",
           stateSnapshot: snapshot,
-          originProfileHandle: resolvedProfile.handle,
+          originUserHandle: resolvedUser.handle,
         }
       );
     },
