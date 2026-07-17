@@ -52,8 +52,13 @@ export function NavigationSidebar({
   return (
     <aside className={containerClassName}>
       <div className={styles.brand}>
-        <i className="fa-solid fa-newspaper" aria-hidden="true"></i>
-        <span>{t("app.brand")}</span>
+        <span className={styles.brandLogo} aria-hidden="true">
+          <img
+            src={`${import.meta.env.BASE_URL}images/logo192.png`}
+            alt=""
+          />
+        </span>
+        <span className={styles.brandName}>{t("app.brand")}</span>
       </div>
 
       <nav aria-label={t("nav.ariaLabel")}>
