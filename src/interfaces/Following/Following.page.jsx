@@ -56,6 +56,7 @@ export default function FollowingPage() {
               onOpenProfile={navigation.handleOpenProfile}
               onToggleNotifications={detailActions.handleToggleNotifications}
               onToggleFollowing={detailActions.handleToggleFollowing}
+              onDiscoverPeople={() => navigation.handleNavigate("explore")}
             />
           }
           aside={

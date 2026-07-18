@@ -20,6 +20,9 @@ const following = {
   relatedTrendsTitle: "Related trends",
   suggestionsTitle: "Suggestions to follow",
   exploreSources: "Explore sources",
+  emptyTitle: "You're not following anyone yet",
+  emptyDescription: "Follow users to see their updates here and turn on alerts for their posts.",
+  discoverPeople: "Discover users"
 };
 
 export default following;
