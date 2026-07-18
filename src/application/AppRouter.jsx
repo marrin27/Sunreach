@@ -39,9 +39,9 @@ const LoginViewRouteStandalone = lazy(() =>
 const SignUpViewRouteStandalone = lazy(() =>
   import("@/application/routes/SignUpRoute").then((module) => ({ default: module.SignUpViewRouteStandalone }))
 );
-const ForumsRoute = lazy(() => import("@/application/router/routes/ForumsRoute"));
-const ScopedProfileRoute = lazy(() => import("@/application/router/routes/ScopedProfileRoute"));
-const FeedEntityRouteHost = lazy(() => import("@/application/router/routes/FeedEntityRouteHost"));
+const ForumsRoute = lazy(() => import("@/application/routes/connectors/ForumsRouteConnector"));
+const ScopedProfileRoute = lazy(() => import("@/application/routes/connectors/ScopedProfileRouteConnector"));
+const FeedEntityRouteHost = lazy(() => import("@/application/routes/connectors/FeedEntityRouteHostConnector"));
 const NotFoundPage = lazy(() => import("@/interfaces/NotFound"));
 
 function useCurrentRoute() {

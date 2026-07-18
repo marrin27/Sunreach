@@ -34,7 +34,7 @@ To accelerate development and separate concerns cleanly, the ecosystem is decoup
 
 * **Core UI:** React 19 + JavaScript (JSX).
 * **Build Engine:** Vite.
-* **Routing:** React Router (`src/application/router/`).
+* **Routing:** React Router (`src/application`).
 * **Styling:** Hybrid CSS architecture (Global CSS, CSS Modules, and isolated interface stylesheets).
 * **Mock Repositories:** Isolated data providers (`src/repositories/`, `src/features/`, and `src/mockData/`).
 * **Internationalization:** Custom localized context provider (`src/i18n/`).
