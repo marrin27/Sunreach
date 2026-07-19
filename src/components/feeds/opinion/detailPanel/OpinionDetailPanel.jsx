@@ -43,23 +43,8 @@ export default function OpinionDetailPanel({
   const contextOpenProfile = useOpinionProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
 
-  const mediaItems = useMemo(
-    () => (Array.isArray(safeOpinion.media) ? safeOpinion.media.filter(Boolean) : []),
-    [safeOpinion.media]
-  );
-
   const createdByUser = safeOpinion.createdBy ?? {};
-  const normalizedMedia = mediaItems.map((item, index) => ({
-    id: item.id ?? `${safeOpinion.id}-media-${index}`,
-    type: item.type ?? "image",
-    url: item.url,
-    alt: item.alt ?? "Contenido de la opinión",
-    poster: item.poster ?? item.thumbnail,
-    aspectRatio: item.aspectRatio ?? null,
-    objectFit: item.objectFit ?? null,
-  }));
 
-  const [primaryMedia, ...attachmentMedia] = normalizedMedia;
   const basePositions = useMemo(
     () => (Array.isArray(safeOpinion.positions) ? safeOpinion.positions.filter((position) => position?.id && position?.label) : []),
     [safeOpinion.positions]
@@ -196,32 +181,30 @@ export default function OpinionDetailPanel({
   );
 
   const mappedNews = {
-    // FeedDetailPanel works with news-shaped entities; keep the opinion source
-    // attached so opinion-specific renderers can still access the original.
-    ...(opinion ?? {}),
-    id: opinion.id,
-    displayName: displayName ?? "",
-    handle: handle ?? "",
-    initials,
-    avatarUrl: createdByUser.avatarUrl ?? opinion.avatarUrl ?? null,
-    avatarColor: createdByUser.avatarColor ?? opinion.avatarColor ?? null,
-    text: safeOpinion.context,
-    newsedAt: resolveNewsedAt(safeOpinion),
-    media: primaryMedia ?? null,
-    attachments: {
-      media: attachmentMedia,
-      links: safeOpinion.links ?? [],
-    },
-    comments: decorateComments,
-    opinionSource: safeOpinion,
-    stats: safeOpinion.stats ?? {
-      replies: safeOpinion.comments?.length ?? 0,
-      retweets: 0,
-      likes: 0,
-      dislikes: 0,
-      views: 0,
-    },
-  };
+  ...(opinion ?? {}),
+  id: opinion.id,
+  displayName: displayName ?? "",
+  handle: handle ?? "",
+  initials,
+  avatarUrl: createdByUser.avatarUrl ?? opinion.avatarUrl ?? null,
+  avatarColor: createdByUser.avatarColor ?? opinion.avatarColor ?? null,
+  text: safeOpinion.context,
+  newsedAt: resolveNewsedAt(safeOpinion),
+  media: safeOpinion.media ?? null,
+  attachments: {
+    media: [],
+    links: safeOpinion.links ?? [],
+  },
+  comments: decorateComments,
+  opinionSource: safeOpinion,
+  stats: safeOpinion.stats ?? {
+    replies: safeOpinion.comments?.length ?? 0,
+    retweets: 0,
+    likes: 0,
+    dislikes: 0,
+    views: 0,
+  },
+};
 
   const panelClassName = [
     styles.opinionDetailPanel,

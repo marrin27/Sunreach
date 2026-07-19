@@ -22,6 +22,7 @@ import { getUserByHandle } from "../../../repositories/user/selectors";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
+import { applyFeedEntityMediaContract } from "../shared/media/normalizeMediaItem";
 
 /**
  * Renders the shared feed detail experience for news-like entities.
@@ -75,7 +76,10 @@ export function FeedDetailPanel({
   const { t } = useI18n();
   const defaultNewsConfig = useMemo(() => createNewsCardConfig(t), [t]);
   const resolvedConfig = config ?? defaultNewsConfig;
-  const resolvedNews = resolvedConfig.mapItemToNews?.(item) ?? item;
+const resolvedNews = useMemo(
+  () => applyFeedEntityMediaContract(resolvedConfig.mapItemToNews?.(item) ?? item),
+  [resolvedConfig, item]
+);
   const panelProps = resolvedConfig.getPanelProps?.({ item: resolvedNews, news: resolvedNews }) ?? {};
   // Adapter panel props are resolved once here so downstream parts receive a
   // simple normalized contract instead of repeating config precedence checks.

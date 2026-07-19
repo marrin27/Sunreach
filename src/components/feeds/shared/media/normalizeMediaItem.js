@@ -117,3 +117,48 @@ export function normalizeMediaCollection(input, options = {}) {
     )
     .filter(Boolean);
 }
+
+/**
+ * Applies the shared feed-detail media contract to a news-shaped entity.
+ *
+ * `buildInlineMediaItems` (the shared detail-panel media reader) expects
+ * `entity.media` to be a single primary item and `entity.attachments.media`
+ * to be the remaining items. Raw domain entities rarely arrive in that shape
+ * (e.g. news stores a flat array in `.media`), so this normalizes any entity
+ * — and, recursively, its `.pages` — into that exact contract once, at the
+ * boundary the shared detail panel controls. Adapters never need to handle
+ * media shaping themselves.
+ *
+ * @param {Object} entity - News-shaped entity (or a page within one).
+ * @returns {Object} Entity with `.media` and `.attachments.media` normalized.
+ */
+export function applyFeedEntityMediaContract(entity) {
+  if (!entity || typeof entity !== "object") {
+    return entity;
+  }
+
+  const idPrefix = entity.id ?? "item";
+  const rootMedia = normalizeMediaCollection(entity.media, {
+    idFactory: (_, index) =>
+      index === 0 ? `${idPrefix}-media-main` : `${idPrefix}-media-${index}`,
+    defaultAlt: "Contenido adjunto",
+  });
+  const attachmentMedia = normalizeMediaCollection(entity.attachments?.media ?? [], {
+    idFactory: (_, index) => `${idPrefix}-attachment-${index}`,
+    defaultAlt: "Contenido adjunto",
+  });
+
+  const [primary = null, ...attachments] = [...rootMedia, ...attachmentMedia];
+
+  return {
+    ...entity,
+    media: primary,
+    attachments: {
+      ...(entity.attachments ?? {}),
+      media: attachments,
+    },
+    pages: Array.isArray(entity.pages)
+      ? entity.pages.map((page) => applyFeedEntityMediaContract(page))
+      : entity.pages,
+  };
+}
