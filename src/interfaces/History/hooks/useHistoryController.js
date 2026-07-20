@@ -282,7 +282,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
       return;
     }
 
-    // History entries are projections; resolve the canonical profile before
+    // History entries are projections; resolve the canonical user before
     // leaving so profile routes never depend on stale copied identity fields.
     const resolvedUser = getUserByHandle(profile.handle, profile) ?? profile;
     const snapshot = createHistorySnapshot({

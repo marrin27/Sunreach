@@ -9,11 +9,11 @@ function toArray(value) {
 }
 
 /**
- * Hydrates a collection of profile-backed entries.
+ * Hydrates a collection of user-backed entries.
  *
- * @param {Array<Object>} [entries=[]] - Raw entries containing profile identity fields.
- * @param {Function} hydrateUserEntry - Profile hydration resolver.
- * @returns {Array<Object>} Entries merged with canonical profile identity fields.
+ * @param {Array<Object>} [entries=[]] - Raw entries containing user identity fields.
+ * @param {Function} hydrateUserEntry - User hydration resolver.
+ * @returns {Array<Object>} Entries merged with canonical user identity fields.
  */
 export function hydrateUserCollection(entries = [], hydrateUserEntry) {
   return toArray(entries).map((entry) => ({
@@ -23,10 +23,10 @@ export function hydrateUserCollection(entries = [], hydrateUserEntry) {
 }
 
 /**
- * Hydrates a nested comment thread with canonical profile identity fields.
+ * Hydrates a nested comment thread with canonical user identity fields.
  *
  * @param {Array<Object>} [comments=[]] - Raw comment records.
- * @param {Function} hydrateUserEntry - Profile hydration resolver.
+ * @param {Function} hydrateUserEntry - User hydration resolver.
  * @returns {Array<Object>} Hydrated comments with recursively hydrated replies.
  */
 export function hydrateCommentThread(comments = [], hydrateUserEntry) {
@@ -41,7 +41,7 @@ export function hydrateCommentThread(comments = [], hydrateUserEntry) {
  * Hydrates news records and their comment threads.
  *
  * @param {Array<Object>} [news=[]] - Raw news records.
- * @param {Function} hydrateUserEntry - Profile hydration resolver.
+ * @param {Function} hydrateUserEntry - User hydration resolver.
  * @param {Object} [options={}] - Hydration options.
  * @param {boolean} [options.withRouteId=true] - Whether to add a string `routeId`.
  * @returns {Array<Object>} Hydrated news records.

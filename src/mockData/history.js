@@ -210,7 +210,7 @@ export const HISTORY_NEWS_DATASET = [
 ];
 
 /**
- * Profile history fixtures used by the History repository.
+ * User history fixtures used by the History repository.
  *
  * @type {Array<Object>}
  */

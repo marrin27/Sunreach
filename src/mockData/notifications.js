@@ -36,7 +36,7 @@ export const NOTIFICATION_TEMPLATES = [
 ];
 
 /**
- * Source handles used to hydrate notification actors from canonical profiles.
+ * Source handles used to hydrate notification actors from canonical users.
  *
  * @type {Array<string>}
  */

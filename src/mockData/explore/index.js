@@ -1,3 +1,3 @@
 export { exploreTabs } from "./tabs";
 export { exploreTimelines } from "./timelines";
-export { exploreVoiceUsers } from "./voiceUsers";
+export { exploreVoiceUsers } from "./voiceProfiles";

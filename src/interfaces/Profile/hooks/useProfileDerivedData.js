@@ -34,7 +34,7 @@ export default function useProfileDerivedData({
     [profileHandle, fallbackProfile]
   );
 
-  // Profiles are always resolved through the canonical profile repository; the
+  // Users are always resolved through the canonical user repository; the
   // fallback only covers transient route state while the repository is consulted.
   const localProfile = useMemo(
     () => getUserByHandle(normalizedHandle, fallbackProfile),

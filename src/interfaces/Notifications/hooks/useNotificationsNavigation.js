@@ -6,8 +6,8 @@ import useViewNavigationActions from "../../../hooks/useViewNavigationActions";
 /**
  * Builds navigation handlers for the Notifications interface.
  *
- * Profile openings are resolved through the profile repository before leaving
- * the page, ensuring notifications never navigate with stale or invented profile
+ * User openings are resolved through the user repository before leaving
+ * the page, ensuring notifications never navigate with stale or invented user
  * payloads. The current notification snapshot is remembered before any
  * cross-view navigation.
  *
@@ -54,9 +54,9 @@ export default function useNotificationsNavigation({
         return;
       }
 
-      // Resolve through the canonical profile repository before leaving the
+      // Resolve through the canonical user repository before leaving the
       // page; notification payloads are projections and should not become source
-      // of truth for profile identity.
+      // of truth for user identity.
       const resolvedUser = getUserByHandle(profile.handle, profile) ?? profile;
       const snapshot = rememberSnapshot();
       markRemembered();

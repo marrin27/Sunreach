@@ -2,12 +2,12 @@
  * Raw mock datasets for the Following experience.
  *
  * Consumers should read hydrated rows from
- * `features/following/repositories/followingRepository` so profile identity
- * fields stay aligned with the canonical profile registry.
+ * `features/following/repositories/followingRepository` so user identity
+ * fields stay aligned with the canonical user registry.
  */
 
 /**
- * Profile rows for the Following interface.
+ * User rows for the Following interface.
  *
  * @type {Array<Object>}
  */
@@ -75,7 +75,7 @@ export const FOLLOWING_USERS_DATASET = [
 ];
 
 /**
- * Suggested profile rows for the Following aside and discovery flows.
+ * Suggested user rows for the Following aside and discovery flows.
  *
  * @type {Array<Object>}
  */
