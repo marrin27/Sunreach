@@ -2,8 +2,8 @@
  * Domain access layer for Explore data.
  *
  * UI code should consume this repository instead of importing raw mock datasets,
- * because this module keeps profile-backed entities aligned with the canonical
- * profile repository.
+ * because this module keeps user-backed entities aligned with the canonical
+ * user repository.
  */
 import * as exploreData from "../../../mockData/explore";
 import { COMMUNITY_VOICE_BLUEPRINTS } from "../../../mockData/communityVoices";
@@ -61,18 +61,18 @@ export function listExploreTimelines() {
 }
 
 /**
- * Retrieves voice profile blueprints used by Explore.
+ * Retrieves voice user blueprints used by Explore.
  *
- * @returns {Array<Object>} Explore voice profile entries.
+ * @returns {Array<Object>} Explore voice user entries.
  */
 export function getExploreVoiceUsers() {
   return exploreData.exploreVoiceUsers;
 }
 
 /**
- * Retrieves Explore voice profiles from the backend or mock repository.
+ * Retrieves Explore voice users from the backend or mock repository.
  *
- * @returns {Promise<Array<Object>>} Explore voice profile entries.
+ * @returns {Promise<Array<Object>>} Explore voice user entries.
  */
 export function listExploreVoiceUsers() {
   return resolveApiOrMock({
@@ -84,25 +84,25 @@ export function listExploreVoiceUsers() {
 }
 
 /**
- * Retrieves community voices hydrated from canonical profiles when possible.
+ * Retrieves community voices hydrated from canonical users when possible.
  *
- * Blueprints provide display accents and ordering, while profile data provides
+ * Blueprints provide display accents and ordering, while user data provides
  * stable identity fields. This prevents Explore from inventing duplicate people.
  *
- * @returns {Array<Object>} Community voice cards with profile-backed identity data.
+ * @returns {Array<Object>} Community voice cards with user-backed identity data.
  */
 export function getCommunityVoices() {
   return COMMUNITY_VOICE_BLUEPRINTS.map((voice, index) => {
-    const profile = getUserByHandle(voice.handle, voice) ?? voice;
+    const user = getUserByHandle(voice.handle, voice) ?? voice;
 
     return {
       id: `voice-${index + 1}`,
-      handle: profile.handle,
-      name: profile.displayName,
-      displayName: profile.displayName,
-      initials: profile.initials,
-      avatarUrl: profile.avatarUrl ?? null,
-      bio: profile.bio ?? "",
+      handle: user.handle,
+      name: user.displayName,
+      displayName: user.displayName,
+      initials: user.initials,
+      avatarUrl: user.avatarUrl ?? null,
+      bio: user.bio ?? "",
       accent: voice.accent,
     };
   });
@@ -169,7 +169,7 @@ export const exploreTabs = exploreData.exploreTabs;
 export const exploreTimelines = exploreData.exploreTimelines;
 
 /**
- * Static Explore voice profile snapshot.
+ * Static Explore voice user snapshot.
  * @type {Array<Object>}
  */
 export const exploreVoiceUsers = exploreData.exploreVoiceUsers;

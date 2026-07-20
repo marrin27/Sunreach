@@ -1,9 +1,19 @@
 import { getUserByHandle } from "../../../repositories/user/selectors";
 import { MAX_FORUM_RULES } from "./forums.constants";
 import { buildForumRouteId, buildForumRules, hydrateForumMember, nowIso } from "./forums.helpers";
+import rawForums from "@docs/mongodb-model/collections/forums.json";
 
 /**
- * Maximum number of forums a profile can create or join in the mock backend.
+ * Canonical forum identity fields keyed by routeSlug, derived from docs/.
+ * Used to override any diverging fields in FOROS_BASE.
+ * @type {Map<string, Object>}
+ */
+const DOCS_FORUMS_BY_SLUG = new Map(
+  rawForums.map((f) => [f.routeSlug, f])
+);
+
+/**
+ * Maximum number of forums a user can create or join in the mock backend.
  * @type {number}
  */
 export const FORUM_MEMBER_LIMIT = 20;
@@ -27,8 +37,8 @@ export const FORUM_ROLE = {
 /**
  * Seed forums for the simulated Forums backend.
  *
- * Handles must reference profiles from the shared profile repository. Hydration
- * below resolves those handles into canonical profile objects before export.
+ * Handles must reference users from the shared user repository. Hydration
+ * below resolves those handles into canonical user objects before export.
  *
  * @type {Array<Object>}
  */
@@ -235,7 +245,7 @@ export const FOROS_BASE = [
     id: "innovacion-local",
     title: "Innovación local",
     description:
-      "Buenas prácticas de innovación cívica, pilotos tecnológicos and theboratorios ciudadanos.",
+      "Buenas prácticas de innovación cívica, pilotos tecnológicos y laboratorios ciudadanos.",
     bannerUrl:
       "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Mesa con prototipos tecnológicos y portátiles.",
@@ -312,22 +322,36 @@ export const FOROS_BY_TAB = {
  * Hydrates a seed forum into the canonical repository shape.
  *
  * @param {Object} forum - Raw seed forum.
- * @returns {Object} Forum with route id, rules, profile objects, and member metadata.
+ * @returns {Object} Forum with route id, rules, user objects, and member metadata.
  */
 const hydrateForum = (forum) => {
+  const docsEntry = DOCS_FORUMS_BY_SLUG.get(forum.id.replace(/-/g, "+")) ?? {};
+  const merged = {
+    ...forum,
+    // docs/ fields always win over seed fields
+    title: docsEntry.title ?? forum.title,
+    description: docsEntry.description ?? forum.description,
+    bannerUrl: docsEntry.bannerUrl ?? forum.bannerUrl,
+    bannerAlt: docsEntry.bannerAlt ?? forum.bannerAlt,
+    memberCount: docsEntry.memberCount ?? forum.memberCount,
+    discussionCount: docsEntry.discussionCount ?? forum.discussionCount,
+    tabs: docsEntry.tabs ?? forum.tabs,
+    rules: docsEntry.rules ?? forum.rules,
+    _id: docsEntry._id,
+  };
   const createdByUser = getUserByHandle(forum.createdBy);
-  const rawRules = Array.isArray(forum.rules)
-    ? forum.rules
-    : buildForumRules({ forumTitle: forum.title, maxForumRules: MAX_FORUM_RULES });
+  const rawRules = Array.isArray(merged.rules)
+    ? merged.rules
+    : buildForumRules({ forumTitle: merged.title, maxForumRules: MAX_FORUM_RULES });
   const rules = rawRules.filter(Boolean).slice(0, MAX_FORUM_RULES);
 
   return {
-    ...forum,
-    routeId: String(forum.routeId ?? buildForumRouteId(forum.title) ?? forum.id),
+    ...merged,
+    routeId: String(merged.routeId ?? buildForumRouteId(merged.title) ?? merged.id),
     rules,
-    createdAt: forum.createdAt ?? "2024-01-15T09:00:00.000Z",
+    createdAt: merged.createdAt ?? "2024-01-15T09:00:00.000Z",
     createdBy: createdByUser,
-    bannedHandles: Array.isArray(forum.bannedHandles) ? forum.bannedHandles : [],
+    bannedHandles: Array.isArray(merged.bannedHandles) ? merged.bannedHandles : [],
     members: forum.members.map((member) =>
       hydrateForumMember({
         ...member,
@@ -348,7 +372,7 @@ const hydrateForum = (forum) => {
 export const FOROS_INDEX = new Map(FOROS_BASE.map((forum) => [forum.id, hydrateForum(forum)]));
 
 /**
- * Featured source profiles shown in aside panels for forum-compatible views.
+ * Featured source users shown in aside panels for forum-compatible views.
  * @type {Array<Object>}
  */
 export const FOROS_FEATURED_SOURCES = [
@@ -360,14 +384,13 @@ export const FOROS_FEATURED_SOURCES = [
 ]
   .map((handle) => getUserByHandle(handle))
   .filter(Boolean)
-  .map((profile) => ({
-    id: profile.id,
-    displayName: profile.displayName,
-    handle: profile.handle,
-    initials: profile.initials,
-    description: profile.bio,
-    avatarUrl: profile.avatarUrl,
-    avatarColor: profile.avatarColor,
+  .map((user) => ({
+    id: user.id,
+    displayName: user.displayName,
+    handle: user.handle,
+    initials: user.initials,
+    description: user.bio,
+    avatarUrl: user.avatarUrl,
   }));
 
 /**

@@ -1,251 +1,133 @@
 # Mock Data
 
-This project still uses local JSON files for flows whose backend endpoint has
-not been integrated yet.
-
-Mock data remains useful during the transition to real API integration, but it
-must not hide failures for endpoints that are already treated as real backend
-contracts.
+This document defines the authoritative rules for mock data in this project.
+Read it before adding, modifying, or referencing any mock data file.
 
 ---
 
-## Purpose
+## Two-level architecture
 
-Mock data allows the frontend to progress without waiting for the backend.
+Mock data is split into two layers with a strict priority rule:
 
-It helps with:
-
-- Building UI components
-- Testing page layouts
-- Simulating feeds
-- Simulating users
-- Simulating comments
-- Testing empty states
-- Testing error states
-- Designing future API response shapes
-
----
-
-## Important Rule
-
-Mock data should simulate backend data, but it should not become part of the UI logic.
-
-Components should avoid importing JSON files directly when possible.
-
-Recommended:
-
-```txt
-Component -> Service -> Mock Data
+```
+docs/mongodb-model/collections/   ← canonical source of truth
+src/mockData/                     ← UI-only supplementary data
 ```
 
-Not recommended:
-
-```txt
-Component -> Mock Data
-```
-
----
-
-## Suggested Structure
-
-Example:
-
-```txt
-mock-data/
-├── users.json
-├── posts.json
-├── comments.json
-├── feeds.json
-├── settings.json
-├── notifications.json
-└── reports.json
-```
-
-The real structure may be different depending on the project.
+**`docs/mongodb-model/collections/` always wins.**
+When a collection exists in `docs/`, `src/mockData/` must not duplicate it.
+Instead, `src/mockData/` files that need entity identity data must import
+and derive from the corresponding `docs/` JSON.
 
 ---
 
-## Data Guidelines
+## When to use each layer
 
-Mock data should be:
+### `docs/mongodb-model/collections/`
 
-- Consistent
-- Predictable
-- Easy to understand
-- Similar to future API responses
-- Safe to publish in an open-source repository
+Use this as the source for any entity that has a real MongoDB collection and
+a backend endpoint (current or planned):
 
-Mock data should not include:
+- `users.json` — registered user identities
+- `forums.json` — forum definitions
+- `lists.json` — list metadata
+- `feeds.json` — feed documents
+- `notifications.json` — notification records
+- `follows.json`, `reactions.json`, `comments.json`, etc.
 
-- Real personal data
-- Real private emails
-- Real credentials
-- Real access tokens
-- Private URLs
-- Sensitive information
-- Copyrighted content without permission
+These files reflect the actual database schema. They are the contract between
+frontend and backend. **Do not add fields here that do not exist in the backend
+model.**
 
----
+### `src/mockData/`
 
-## Example User Object
+Use this only for UI-layer data that has no direct backend collection, or for
+supplementary data that enriches a collection entry for frontend simulation
+purposes (e.g. timeline entries, recommendation lists, following state).
 
-```json
-{
-  "id": "user_001",
-  "username": "demo_user",
-  "displayName": "Demo User",
-  "avatarUrl": "/assets/avatars/demo-user.png",
-  "bio": "Frontend demo user.",
-  "verified": false,
-  "createdAt": "2026-01-01T10:00:00Z"
-}
-```
+Examples of legitimate `src/mockData/` content:
+
+- `users/timeline.js` — per-user feed entries for profile timeline simulation
+- `users/recommendations.js` — suggested users for the aside panel
+- `following.js` — following state and suggestions for the Following interface
+- `explore/tabs.js`, `explore/timelines.js` — explore UI fixtures
+- `lists/overview.js` — list content items (until `listItems` endpoint exists)
 
 ---
 
-## Example Post Object
+## Conflict resolution rule
 
-```json
-{
-  "id": "post_001",
-  "authorId": "user_001",
-  "type": "news",
-  "content": "This is a simulated news post used for frontend development.",
-  "media": [
-    {
-      "type": "image",
-      "url": "/assets/mock/news-image-001.jpg",
-      "alt": "Example image used as mock content"
-    }
-  ],
-  "sourceUrl": "https://example.com/source",
-  "createdAt": "2026-01-01T12:00:00Z",
-  "stats": {
-    "likes": 24,
-    "comments": 5,
-    "shares": 3
-  }
-}
-```
+If a field or entity exists in both layers, **`docs/` wins unconditionally.**
 
----
-
-## Example Comment Object
-
-```json
-{
-  "id": "comment_001",
-  "postId": "post_001",
-  "authorId": "user_002",
-  "content": "This is a simulated comment.",
-  "createdAt": "2026-01-01T12:30:00Z"
-}
-```
-
----
-
-## IDs
-
-Use stable and readable IDs.
-
-Recommended examples:
-
-```txt
-user_001
-post_001
-comment_001
-feed_001
-notification_001
-```
-
-Avoid random IDs unless the project specifically needs to test that behavior.
-
----
-
-## Dates
-
-Use ISO 8601 date strings.
-
-Recommended:
-
-```txt
-2026-01-01T12:00:00Z
-```
-
-Avoid inconsistent date formats.
-
----
-
-## Media
-
-Mock media should be safe to publish.
-
-Use:
-
-- Local placeholder images
-- Public domain assets
-- Generated assets owned by the project
-- Simple SVG placeholders
-- Empty media states when needed
-
-Do not use copyrighted images without permission.
-
----
-
-## Simulating API Behavior
-
-Mock services may simulate asynchronous behavior.
-
-Example:
+`src/mockData/` files that represent the same entity must derive from `docs/`:
 
 ```js
-export async function getPosts() {
-  return posts;
-}
+// Correct: derive from docs/
+import rawUsers from "@docs/mongodb-model/collections/users.json";
+
+export const USER_CORE_DATASET = Object.fromEntries(
+  rawUsers.map((user) => {
+    const { passwordHash, emailNormalized, handleNormalized, isActive, ...rest } = user;
+    const key = `@${(user.handle.startsWith("@") ? user.handle.slice(1) : user.handle).toLowerCase()}`;
+    return [key, rest];
+  })
+);
 ```
-
-A delay can be added only when useful for testing loading states.
-
-Example:
 
 ```js
-export async function getPosts() {
-  await new Promise((resolve) => setTimeout(resolve, 300));
-  return posts;
-}
+// Wrong: parallel hardcoded copy
+export const USER_CORE_DATASET = {
+  "@tu_redaccion": { displayName: "Redacción 24/7", ... },
+  ...
+};
 ```
-
-Avoid unnecessary artificial delays in normal development.
 
 ---
 
-## Future Migration to Backend
+## Backend-only fields
 
-When the backend is implemented, mock services should be replaced or adapted.
+The following fields exist in `docs/` collections but must be stripped before
+reaching the UI layer. Never expose them in components, hooks, or repositories:
 
-Current:
+- `passwordHash`
+- `emailNormalized`
+- `handleNormalized`
+- `isActive`
 
-```txt
-postService -> posts.json
-```
-
-Future:
-
-```txt
-postService -> GET /posts
-```
-
-The UI should not require major changes if the service layer is well designed.
+Strip them at the derivation point (the `src/mockData/` adapter file), not
+inside repositories or components.
 
 ---
 
-## Adding New Mock Data
+## Removed fields
 
-When adding new mock data:
+Fields that have been removed from the backend model must not be re-introduced
+in `src/mockData/` files, even as fallbacks or derived values.
 
-1. Keep the structure consistent.
-2. Document new fields when necessary.
-3. Update related services.
-4. Update affected UI states.
-5. Avoid private or sensitive information.
-6. Consider empty, loading and error states.
+Currently removed:
+- `avatarColor` — removed from the user model. Do not derive or default it.
+  The only acceptable fallback color is the corporate blue `#2563eb`, applied
+  exclusively inside `buildFallbackUser` for unregistered handles.
+
+---
+
+## Adding new mock data
+
+1. Check `docs/mongodb-model/collections/` first. If a collection exists,
+   import from there — do not create a parallel copy.
+2. If no collection exists yet, add the data to `src/mockData/` and document
+   that it is temporary pending the backend endpoint.
+3. Strip all backend-only fields at the `src/mockData/` adapter layer.
+4. Never hardcode `avatarUrl` values from external CDNs (Unsplash, etc.) in
+   entity identity files. Use the URLs from `docs/` or `null`.
+
+---
+
+## Migration path
+
+When a backend endpoint goes live for a flow currently using `src/mockData/`:
+
+1. Remove the mock data from `src/mockData/` for that flow.
+2. Update the repository adapter in `src/repositories/` or `src/features/` to
+   call the real endpoint via `src/repositories/shared/apiRepository.js`.
+3. The `docs/` collection file remains as the schema reference — do not delete it.

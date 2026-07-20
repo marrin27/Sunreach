@@ -159,7 +159,7 @@ export const getForoRules = (forumId) => {
  * Finds a member role for a handle in a forum.
  *
  * @param {string} forumId - Canonical forum id.
- * @param {string} [handle=CURRENT_USER_HANDLE] - Profile handle to resolve.
+ * @param {string} [handle=CURRENT_USER_HANDLE] - User handle to resolve.
  * @returns {string|null} Forum role id, or null when the handle is not a member.
  */
 export const getForumRoleForHandle = (forumId, handle = CURRENT_USER_HANDLE) => {
@@ -173,9 +173,9 @@ export const getForumRoleForHandle = (forumId, handle = CURRENT_USER_HANDLE) => 
 };
 
 /**
- * Retrieves forums where a profile handle is currently a member.
+ * Retrieves forums where a user handle is currently a member.
  *
- * @param {string} handle - Profile handle to search for.
+ * @param {string} handle - User handle to search for.
  * @returns {Array<Object>} Forums containing the handle in their members list.
  */
 export const getForosByMemberHandle = (handle) => {
@@ -190,17 +190,17 @@ export const getForosByMemberHandle = (handle) => {
 };
 
 /**
- * Returns the per-profile forum membership limit.
+ * Returns the per-user forum membership limit.
  *
- * @returns {number} Maximum number of forums a profile can create or join.
+ * @returns {number} Maximum number of forums a user can create or join.
  */
 export const getForumMemberLimit = () => FORUM_MEMBER_LIMIT;
 
 /**
  * Checks whether a handle can create or join another forum.
  *
- * @param {string} [handle=CURRENT_USER_HANDLE] - Profile handle to check.
- * @returns {boolean} True when the profile has not reached the forum limit.
+ * @param {string} [handle=CURRENT_USER_HANDLE] - User handle to check.
+ * @returns {boolean} True when the user has not reached the forum limit.
  */
 export const canCreateOrJoinMoreForums = (handle = CURRENT_USER_HANDLE) =>
   getForosByMemberHandle(handle).length < FORUM_MEMBER_LIMIT;

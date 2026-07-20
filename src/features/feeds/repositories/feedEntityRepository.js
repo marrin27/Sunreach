@@ -53,13 +53,13 @@ function resolveScopeForumId(scopeContext = null) {
 }
 
 /**
- * Retrieves news items embedded in canonical profile timelines.
+ * Retrieves news items embedded in canonical user timelines.
  *
- * @returns {Array<Object>} Flattened timeline news from all profiles.
+ * @returns {Array<Object>} Flattened timeline news from all users.
  */
 function getUserTimelineNews() {
-  return getAllUsers().flatMap((profile) =>
-    Array.isArray(profile?.timeline) ? profile.timeline : []
+  return getAllUsers().flatMap((user) =>
+    Array.isArray(user?.timeline) ? user.timeline : []
   );
 }
 
@@ -70,14 +70,14 @@ function getUserTimelineNews() {
  * news records and should not override primary news sources. This prevents
  * duplicate or stale data from lists taking precedence over authoritative sources.
  *
- * @returns {Array<Object>} News records from shared news, notifications, history, and profiles.
+ * @returns {Array<Object>} News records from shared news, notifications, history, and users.
  */
 export function getCanonicalNewsEntities() {
   return [
     ...buildMockNews(), // Primary shared news dataset
     ...getNotificationNews(), // Notification-embedded news
     ...getHistoryNews(), // User history news
-    ...getUserTimelineNews(), // Profile timeline news
+    ...getUserTimelineNews(), // User timeline news
     // Lists excluded here - searched separately to avoid overriding canonical records
   ];
 }

@@ -2,7 +2,7 @@
   "generatedAt": "2026-05-14T17:00:03.098Z",
   "source": "src/mockData + src/features/forums/repositories/seed.js",
   "idPolicy": "All top-level documents include deterministic MongoDB-compatible 24 hex _id values. Relationships are resolved with those _id values.",
-  "generatedProfiles": [
+  "generatedUsers": [
     "@AgendaCultural",
     "@BilbaoMov",
     "@BomberosSevilla",
@@ -79,8 +79,8 @@
   ],
   "collections": [
     {
-      "file": "collections/profiles.json",
-      "collection": "profiles",
+      "file": "collections/users.json",
+      "collection": "users",
       "documents": 85
     },
     {

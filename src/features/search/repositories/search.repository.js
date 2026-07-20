@@ -1,8 +1,8 @@
 /**
  * Domain access layer for Search data.
  *
- * Search result mock entries are hydrated through canonical profiles so people
- * and news results do not duplicate identity fields outside `profiles.js`.
+ * Search result mock entries are hydrated through canonical users so people
+ * and news results do not duplicate identity fields outside `users/core.js`.
  */
 import {
   SEARCH_PEOPLE_RESULTS_DATASET,
@@ -12,43 +12,41 @@ import { getUserByHandle } from "../../../repositories/user/selectors";
 import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 
 /**
- * Hydrates one people-search result from the canonical profile repository.
+ * Hydrates one people-search result from the canonical user repository.
  *
  * @param {Object} entry - Raw people result entry.
- * @returns {Object} Search person result with profile-backed identity fields.
+ * @returns {Object} Search person result with user-backed identity fields.
  */
 function hydrateSearchPerson(entry) {
-  const profile = getUserByHandle(entry.handle, entry) ?? entry;
+  const user = getUserByHandle(entry.handle, entry) ?? entry;
 
   return {
-    id: profile.id ?? entry.handle,
-    name: profile.displayName,
-    displayName: profile.displayName,
-    handle: profile.handle,
-    initials: profile.initials,
-    avatarUrl: profile.avatarUrl ?? null,
-    avatarColor: profile.avatarColor,
+    id: user.id ?? entry.handle,
+    name: user.displayName,
+    displayName: user.displayName,
+    handle: user.handle,
+    initials: user.initials,
+    avatarUrl: user.avatarUrl ?? null,
     role: entry.role,
-    bio: entry.bio ?? profile.bio ?? "",
+    bio: entry.bio ?? user.bio ?? "",
   };
 }
 
 /**
- * Hydrates one news-search result from the canonical profile repository.
+ * Hydrates one news-search result from the canonical user repository.
  *
  * @param {Object} news - Raw news result entry.
- * @returns {Object} Search news result with profile-backed author fields.
+ * @returns {Object} Search news result with user-backed author fields.
  */
 function hydrateSearchNews(news) {
-  const profile = getUserByHandle(news.handle, news) ?? news;
+  const user = getUserByHandle(news.handle, news) ?? news;
 
   return {
     ...news,
-    displayName: profile.displayName ?? news.displayName,
-    handle: profile.handle ?? news.handle,
-    initials: profile.initials ?? news.initials,
-    avatarUrl: profile.avatarUrl ?? news.avatarUrl ?? null,
-    avatarColor: profile.avatarColor ?? news.avatarColor,
+    displayName: user.displayName ?? news.displayName,
+    handle: user.handle ?? news.handle,
+    initials: user.initials ?? news.initials,
+    avatarUrl: user.avatarUrl ?? news.avatarUrl ?? null,
   };
 }
 
@@ -76,7 +74,7 @@ export function listSearchPeopleResults() {
 }
 
 /**
- * Retrieves compact profile suggestions for search autocomplete surfaces.
+ * Retrieves compact user suggestions for search autocomplete surfaces.
  *
  * @returns {Array<Object>} First four hydrated people results.
  */
@@ -120,7 +118,7 @@ export const SEARCH_PEOPLE_RESULTS = getSearchPeopleResults();
 export const SEARCH_NEWS_RESULTS = getSearchNewsResults();
 
 /**
- * Static search suggestion profile snapshot.
+ * Static search suggestion user snapshot.
  * @type {Array<Object>}
  */
 export const SEARCH_SUGGESTION_USERS = getSearchSuggestionUsers();

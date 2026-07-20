@@ -36,14 +36,14 @@ export const buildForumRules = ({ forumTitle, maxForumRules }) => {
 };
 
 /**
- * Attaches the canonical profile object to a forum member entry.
+ * Attaches the canonical user object to a forum member entry.
  *
- * @param {Object} member - Forum member record containing a profile handle.
- * @returns {Object} Member record with a hydrated `profile` field.
+ * @param {Object} member - Forum member record containing a user handle.
+ * @returns {Object} Member record with a hydrated `user` field.
  */
 export const hydrateForumMember = (member) => ({
   ...member,
-  profile: getUserByHandle(member.handle),
+  user: getUserByHandle(member.handle),
 });
 
 /**
@@ -54,7 +54,7 @@ export const hydrateForumMember = (member) => ({
  *
  * @param {Object|null} forum - Forum record with a `members` array.
  * @param {string} fallbackRole - Role used when a member entry omits one.
- * @returns {Map<string, string>} Normalized profile handle to forum role.
+ * @returns {Map<string, string>} Normalized user handle to forum role.
  */
 export const getForumMemberRoleMap = (forum, fallbackRole) => {
   const roleMap = new Map();

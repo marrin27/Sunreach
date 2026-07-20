@@ -4,7 +4,7 @@ import {
 } from "../forums.selectors";
 
 describe("forums repository selectors", () => {
-  it("resolves forum memberships with normalized profile handles", () => {
+  it("resolves forum memberships with normalized user handles", () => {
     const directMatches = getForosByMemberHandle("@tu_redaccion");
     const normalizedMatches = getForosByMemberHandle("  @TU_REDACCION  ");
 

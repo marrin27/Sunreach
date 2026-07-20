@@ -8,28 +8,28 @@ Todos los documentos principales incluyen `_id` MongoDB-compatible de 24 caracte
 
 Relaciones principales:
 
-- `feeds.authorId` -> `profiles._id`
-- `feeds.container.id` -> `profiles._id` cuando `container.type` es `user`
+- `feeds.authorId` -> `users._id`
+- `feeds.container.id` -> `users._id` cuando `container.type` es `user`
 - `feeds.container.id` -> `forums._id` cuando `container.type` es `forum`
 - `feeds.publicId` es el identificador corto estable usado en URL.
 - `comments.feedId` -> `feeds._id`
-- `comments.authorId` -> `profiles._id`
+- `comments.authorId` -> `users._id`
 - `comments.parentComment` -> `comments._id` para respuestas
-- `forums.createdByUserId` -> `profiles._id`
-- `lists.createdByUserId` -> `profiles._id`
-- `forumMemberships.userId` -> `profiles._id`
+- `forums.createdByUserId` -> `users._id`
+- `lists.createdByUserId` -> `users._id`
+- `forumMemberships.userId` -> `users._id`
 - `forumMemberships.forumId` -> `forums._id`
 - `listItems.listId` -> `lists._id`
 - `listItems.feedId` -> `feeds._id`
-- `listItems.addedByUserId` -> `profiles._id`
-- `follows.followerId` / `follows.followingId` -> `profiles._id`
-- `notifications.recipientId` / `notifications.actorId` -> `profiles._id`
+- `listItems.addedByUserId` -> `users._id`
+- `follows.followerId` / `follows.followingId` -> `users._id`
+- `notifications.recipientId` / `notifications.actorId` -> `users._id`
 - `notifications.source.feedId` -> `feeds._id`
 - `notifications.source.commentId` / `notifications.source.replyId` -> `comments._id`
 - `reactions.feedId` -> `feeds._id`
-- `reactions.userId` -> `profiles._id`
+- `reactions.userId` -> `users._id`
 - `reports.feedId` -> `feeds._id`
-- `reports.userId` -> `profiles._id`
+- `reports.userId` -> `users._id`
 
 ## Reacciones de feed
 
@@ -84,7 +84,7 @@ Reglas del modelo:
 Contrato de URL:
 
 ```text
-/u/{profile.handleNormalized}/{news|opinion}/{feed.publicId}
+/u/{user.handleNormalized}/{news|opinion}/{feed.publicId}
 /f/{forum.routeSlug}/{news|opinion}/{feed.publicId}
 ```
 
@@ -112,18 +112,18 @@ http://localhost:8000/simulated-media/audios/2026/05/8f3a2c1e9d4b4a0aa9c8f1e2d3c
 Los enlaces externos de `attachments.links.url` se mantienen como URLs reales
 porque representan fuentes, no ficheros multimedia alojados.
 
-`profiles.avatarColor` no existe en la coleccion Mongo simulada. Si un avatar
+`users.avatarColor` no existe en la coleccion Mongo simulada. Si un avatar
 no tiene imagen o falla la carga, el color de fallback lo decide la UI, no el
 documento de perfil.
 
 ## Nota de consistencia
 
-Algunos mocks referencian handles que no estaban en el dataset canonico de perfiles. Para evitar relaciones nulas, se han creado perfiles minimos para esos handles dentro de `profiles.json`. La lista exacta aparece en `metadata.json` como `generatedProfiles`.
+Algunos mocks referencian handles que no estaban en el dataset canonico de usuarios. Para evitar relaciones nulas, se han creado usuarios minimos para esos handles dentro de `users.json`. La lista exacta aparece en `metadata.json` como `generatedUsers`.
 
 ## Importacion
 
 Cada archivo es un array JSON compatible con `mongoimport --jsonArray`:
 
 ```bash
-mongoimport --uri "mongodb://localhost:27017/sunreach" --collection profiles --file docs/mongodb-model/collections/profiles.json --jsonArray
+mongoimport --uri "mongodb://localhost:27017/sunreach" --collection users --file docs/mongodb-model/collections/users.json --jsonArray
 ```

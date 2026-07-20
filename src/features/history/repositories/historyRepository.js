@@ -7,13 +7,13 @@ import { hydrateUserEntry } from "../../../repositories/user/selectors";
 import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
 
 /**
- * Hydrates a profile-backed history entry.
+ * Hydrates a user-backed history entry.
  *
- * History people and source entries store profile-like fields in mock data, but
- * views should consume the canonical profile shape when the handle exists.
+ * History people and source entries store user-like fields in mock data, but
+ * views should consume the canonical user shape when the handle exists.
  *
- * @param {Object} entry - Raw history entry with profile identity fields.
- * @returns {Object} Entry merged with canonical profile data.
+ * @param {Object} entry - Raw history entry with user identity fields.
+ * @returns {Object} Entry merged with canonical user data.
  */
 function hydrateThreadEntry(entry) {
   return {
@@ -25,8 +25,8 @@ function hydrateThreadEntry(entry) {
 /**
  * Hydrates a history comment and its direct replies.
  *
- * Comments follow the shared comment contract while still allowing profile
- * hydration so avatars and display names stay consistent with `profiles.js`.
+ * Comments follow the shared comment contract while still allowing user
+ * hydration so avatars and display names stay consistent with `users/core.js`.
  *
  * @param {Object} comment - Raw comment from the history dataset.
  * @returns {Object} Hydrated comment with hydrated replies.
@@ -43,7 +43,7 @@ function hydrateHistoryComment(comment) {
  * Hydrates a history news item into the global feed shape.
  *
  * @param {Object} news - Raw history news item.
- * @returns {Object} News item with canonical profile data and hydrated comments.
+ * @returns {Object} News item with canonical user data and hydrated comments.
  */
 function hydrateHistoryNews(news) {
   return {
@@ -77,9 +77,9 @@ export function listHistoryNews() {
 }
 
 /**
- * Retrieves hydrated profile entries shown in History.
+ * Retrieves hydrated user entries shown in History.
  *
- * @returns {Array<Object>} Recently viewed profile entries.
+ * @returns {Array<Object>} Recently viewed user entries.
  */
 export function getHistoryPeople() {
   return HISTORY_PEOPLE_DATASET.map(hydrateThreadEntry);
@@ -88,7 +88,7 @@ export function getHistoryPeople() {
 /**
  * Retrieves history people from the backend or mock repository.
  *
- * @returns {Promise<Array<Object>>} Recently viewed profile entries.
+ * @returns {Promise<Array<Object>>} Recently viewed user entries.
  */
 export function listHistoryPeople() {
   return resolveApiOrMock({

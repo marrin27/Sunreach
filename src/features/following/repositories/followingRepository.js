@@ -1,8 +1,8 @@
 /**
  * Domain access layer for Following data.
  *
- * The UI consumes hydrated profile records from this module instead of reading
- * mock datasets directly, keeping Following aligned with the canonical profile
+ * The UI consumes hydrated user records from this module instead of reading
+ * mock datasets directly, keeping Following aligned with the canonical user
  * repository.
  */
 import {
@@ -14,21 +14,21 @@ import { hydrateUserEntry } from "../../../repositories/user/selectors";
 import { normalizeUserShape } from "../../../repositories/shared/normalizers";
 
 /**
- * Retrieves profiles followed by the current user.
+ * Retrieves users followed by the current user.
  *
- * @returns {Array<Object>} Hydrated profile records for the Following view.
+ * @returns {Array<Object>} Hydrated user records for the Following view.
  */
 export function getFollowingUsers() {
-  return FOLLOWING_USERS_DATASET.map((profile) => ({
-    ...profile,
-    ...hydrateUserEntry(profile),
+  return FOLLOWING_USERS_DATASET.map((user) => ({
+    ...user,
+    ...hydrateUserEntry(user),
   }));
 }
 
 /**
- * Retrieves followed profiles from the backend or mock repository.
+ * Retrieves followed users from the backend or mock repository.
  *
- * @returns {Promise<Array<Object>>} Hydrated followed profiles.
+ * @returns {Promise<Array<Object>>} Hydrated followed users.
  */
 export async function listFollowingUsers() {
   if (isMockApiMode()) {
@@ -44,28 +44,28 @@ export async function listFollowingUsers() {
 }
 
 /**
- * Retrieves suggested profiles for the Following view.
+ * Retrieves suggested users for the Following view.
  *
- * @returns {Array<Object>} Hydrated suggested profile records.
+ * @returns {Array<Object>} Hydrated suggested user records.
  */
 export function getFollowingSuggestions() {
-  return FOLLOWING_SUGGESTIONS_DATASET.map((profile) => ({
-    ...profile,
-    ...hydrateUserEntry(profile),
+  return FOLLOWING_SUGGESTIONS_DATASET.map((user) => ({
+    ...user,
+    ...hydrateUserEntry(user),
   }));
 }
 
 /**
  * Retrieves following suggestions from the backend or mock repository.
  *
- * @returns {Promise<Array<Object>>} Hydrated suggested profiles.
+ * @returns {Promise<Array<Object>>} Hydrated suggested users.
  */
 export async function listFollowingSuggestions() {
   return getFollowingSuggestions();
 }
 
 /**
- * Static hydrated following profile snapshot.
+ * Static hydrated following user snapshot.
  * @type {Array<Object>}
  */
 export const FOLLOWING_USERS = getFollowingUsers();

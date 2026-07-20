@@ -71,7 +71,7 @@ export default function useProfileDerivedData({
     setProfileLoadError(null);
 
     fetchProfilePageByUserId(resolvedUserId, {
-      ...fallbackProfile,
+      ...(fallbackProfile ?? {}),
       handle: normalizedHandle ?? fallbackProfile?.handle,
     })
       .then((backendUser) => {

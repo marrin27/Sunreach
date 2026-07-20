@@ -153,8 +153,8 @@ export const getForoPublications = (forumId) => {
   const roleMap = getForumMemberRoleMap(forum, FORUM_ROLE.MEMBER);
 
   forum.members.forEach((member) => {
-    const profile = member.profile ?? getUserByHandle(member.handle);
-    const timeline = Array.isArray(profile?.timeline) ? profile.timeline : [];
+    const user = member.user ?? getUserByHandle(member.handle);
+    const timeline = Array.isArray(user?.timeline) ? user.timeline : [];
     timeline.forEach((news) => {
       if (!news?.id || publicationsIndex.has(news.id)) {
         return;
@@ -346,7 +346,7 @@ export const listForoOpinionItems = (forumId) =>
  *
  * @param {Object} config - Communication config.
  * @param {string} config.forumId - Forum that owns the communication.
- * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Publishing profile handle.
+ * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Publishing user handle.
  * @param {string} config.context - Communication body text.
  * @returns {Object|null} Created communication, or null when permission fails.
  */
@@ -404,7 +404,7 @@ export const getForoCommunicationItems = (forumId) => {
  * @param {string} config.forumId - Forum where the content lives.
  * @param {string} config.contentId - Reported entity id.
  * @param {string} [config.contentType="noticia"] - Reported content type label.
- * @param {string} [config.reporterHandle=CURRENT_USER_HANDLE] - Reporting profile handle.
+ * @param {string} [config.reporterHandle=CURRENT_USER_HANDLE] - Reporting user handle.
  * @returns {Object} Result with `success` and optional `reportId`.
  */
 export const reportForumContent = ({

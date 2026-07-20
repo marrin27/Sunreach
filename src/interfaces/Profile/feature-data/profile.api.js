@@ -21,7 +21,7 @@ export async function fetchProfilePageByUserId(userId, fallbackProfile = {}) {
   }
 
   if (isMockApiMode()) {
-    return getUserByHandle(fallbackProfile?.handle, fallbackProfile);
+    return getUserByHandle(fallbackProfile?.handle, fallbackProfile ?? {});
   }
 
   const payload = await http.get(`/users/${encodeURIComponent(safeUserId)}`);

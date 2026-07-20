@@ -16,7 +16,7 @@ const replaceQueryToken = (template, queryValue) =>
  * @param {object} options
  * @param {string} options.query Current search input.
  * @param {Array<object>} [options.actions=[]] Quick action templates.
- * @param {Array<object>} [options.profiles=[]] Profile suggestions.
+ * @param {Array<object>} [options.users=[]] User suggestions.
  * @param {Function} options.t Translation function.
  * @param {string} [options.fallbackQueryLabel] Label used for empty queries.
  * @returns {Array<object>} Suggestion entries with `type`, `displayLabel`, and `queryValue`.
@@ -24,7 +24,7 @@ const replaceQueryToken = (template, queryValue) =>
 export function buildSearchSuggestionEntries({
   query,
   actions = [],
-  profiles = [],
+  users = [],
   t,
   fallbackQueryLabel = "tu busqueda",
 }) {
@@ -44,10 +44,10 @@ export function buildSearchSuggestionEntries({
     };
   });
 
-  const userEntries = profiles.map((profile) => ({
-    ...profile,
+  const userEntries = users.map((user) => ({
+    ...user,
     type: "profile",
-    queryValue: profile.handle,
+    queryValue: user.handle,
   }));
 
   return [...actionEntries, ...userEntries];

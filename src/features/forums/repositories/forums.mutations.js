@@ -29,7 +29,7 @@ import {
  *
  * @param {Object} config - Role update config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Acting profile handle.
+ * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Acting user handle.
  * @param {string} config.targetHandle - Member handle to update.
  * @param {string} config.nextRole - Target role from `FORUM_ROLE`.
  * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
@@ -140,7 +140,7 @@ export const transferForumAdminRole = (payload = {}) =>
  *
  * @param {Object} config - Moderation config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Acting profile handle.
+ * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Acting user handle.
  * @param {string} config.targetHandle - Member handle to remove or ban.
  * @param {string} [config.action="expel"] - Use `ban` to persist a banned handle.
  * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
@@ -195,14 +195,14 @@ export const moderateForumMemberRemote = (payload = {}) =>
   });
 
 /**
- * Joins or leaves a forum for a profile handle.
+ * Joins or leaves a forum for a user handle.
  *
  * Leaving as admin promotes the best eligible replacement when members remain.
- * Joining enforces the per-profile forum membership limit and banned list.
+ * Joining enforces the per-user forum membership limit and banned list.
  *
  * @param {Object} config - Membership toggle config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.handle=CURRENT_USER_HANDLE] - Profile handle to toggle.
+ * @param {string} [config.handle=CURRENT_USER_HANDLE] - User handle to toggle.
  * @returns {Object} Mutation result with `success`, status/reason, and optional forum.
  */
 export const toggleForumMembership = ({
@@ -254,7 +254,7 @@ export const toggleForumMembership = ({
     {
       handle: normalizedHandle,
       role: FORUM_ROLE.MEMBER,
-      profile: getUserByHandle(normalizedHandle),
+      user: getUserByHandle(normalizedHandle),
       memberSince: nowIso(),
     },
   ];
@@ -287,7 +287,7 @@ export const toggleForumMembershipRemote = (payload = {}) =>
  * @param {string} config.title - Forum title.
  * @param {string} config.description - Forum description.
  * @param {string} config.bannerUrl - Optional banner image URL.
- * @param {string} config.createdBy - Creator profile handle.
+ * @param {string} config.createdBy - Creator user handle.
  * @param {Array<string>} [config.rules=[]] - Optional forum rules.
  * @returns {Object|null} Created forum, or null when validation fails.
  */
@@ -332,7 +332,7 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
         handle: createdBy,
         role: FORUM_ROLE.ADMIN,
         memberSince: createdAt,
-        profile: creatorUser,
+        user: creatorUser,
       },
     ],
     bannedHandles: [],
@@ -373,7 +373,7 @@ export const createForumRemote = (payload = {}) =>
  *
  * @param {Object} config - Forum update config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Acting profile handle.
+ * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Acting user handle.
  * @param {Object} [config.patch={}] - Partial metadata patch.
  * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
  */

@@ -4,9 +4,9 @@ import forumsCollection from "../../../../docs/mongodb-model/collections/forums.
 import { normalizeNewsShape } from "@/repositories/shared/normalizers";
 import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../routing/feedRouteParams";
 
-const usersById = new Map(usersCollection.map((profile) => [profile._id, profile]));
+const usersById = new Map(usersCollection.map((user) => [user._id, user]));
 const usersByHandle = new Map(
-  usersCollection.map((profile) => [profile.handleNormalized, profile])
+  usersCollection.map((user) => [user.handleNormalized, user])
 );
 const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
 const forumsBySlug = new Map(forumsCollection.map((forum) => [forum.routeSlug, forum]));

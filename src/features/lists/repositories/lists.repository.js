@@ -16,7 +16,7 @@ import { hydrateUserEntry } from "../../../repositories/user/selectors";
 /**
  * Hydrates one list overview entry into the canonical list shape.
  *
- * Creator and nested news identities are resolved through profile hydration, and
+ * Creator and nested news identities are resolved through user hydration, and
  * the final object is normalized through the shared list normalizer.
  *
  * @param {Object} list - Raw list record from the mock dataset.
@@ -72,9 +72,9 @@ export function findListById(id) {
 }
 
 /**
- * Retrieves featured source profiles used by the Lists aside.
+ * Retrieves featured source users used by the Lists aside.
  *
- * @returns {Array<Object>} Hydrated featured source profile entries.
+ * @returns {Array<Object>} Hydrated featured source user entries.
  */
 export function getFeaturedSources() {
   return hydrateUserCollection(

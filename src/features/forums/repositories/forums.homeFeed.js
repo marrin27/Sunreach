@@ -42,7 +42,7 @@ export const decorateForumNewsForFeed = (news, nowRef) => ({
  * forum selector items, and a deduplicated newest-first news feed.
  *
  * @param {Object} config - Home feed build config.
- * @param {string} config.currentUserHandle - Current profile handle.
+ * @param {string} config.currentUserHandle - Current user handle.
  * @param {string|null} [config.activeForumFeedId=null] - Optional forum id filter.
  * @param {number|Date} [config.nowRef=Date.now()] - Reference time for relative labels.
  * @returns {Object} Home feed data for Forums:

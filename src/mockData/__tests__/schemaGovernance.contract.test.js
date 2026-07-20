@@ -126,7 +126,7 @@ function expectNewsContract(news, path, options = {}) {
   expect(Array.isArray(news.attachments.links)).toBe(true);
 }
 
-function expectProfileContract(profile, path) {
+function expectUserContract(user, path) {
   [
     "id",
     "displayName",
@@ -139,20 +139,20 @@ function expectProfileContract(profile, path) {
     "website",
     "joined",
   ].forEach((field) => {
-    expectStringField(profile, field, path);
+    expectStringField(user, field, path);
   });
 
-  expect(isObject(profile.stats)).toBe(true);
+  expect(isObject(user.stats)).toBe(true);
   ["following", "followers", "news", "highlights"].forEach((statKey) => {
-    expectNumberField(profile.stats, statKey, `${path}.stats`);
+    expectNumberField(user.stats, statKey, `${path}.stats`);
   });
 
-  expect(Array.isArray(profile.highlights)).toBe(true);
-  expect(Array.isArray(profile.mutualConnections)).toBe(true);
-  expect(Array.isArray(profile.recommendedUsers)).toBe(true);
-  expect(Array.isArray(profile.timeline)).toBe(true);
+  expect(Array.isArray(user.highlights)).toBe(true);
+  expect(Array.isArray(user.mutualConnections)).toBe(true);
+  expect(Array.isArray(user.recommendedUsers)).toBe(true);
+  expect(Array.isArray(user.timeline)).toBe(true);
 
-  profile.timeline.forEach((timelineNews, newsIndex) => {
+  user.timeline.forEach((timelineNews, newsIndex) => {
     expectNewsContract(timelineNews, `${path}.timeline[${newsIndex}]`);
   });
 }
@@ -264,7 +264,7 @@ describe("schema governance contract", () => {
 
   test("valida relaciones de colecciones dependientes contra feeds", () => {
     const feedIds = new Set(listFeedDocuments().map((feed) => feed._id));
-    const userIds = new Set(usersCollection.map((profile) => profile._id));
+    const userIds = new Set(usersCollection.map((user) => user._id));
     const forumIds = new Set(forumsCollection.map((forum) => forum._id));
     const listIds = new Set(listsCollection.map((list) => list._id));
     const commentIds = new Set(commentsCollection.map((comment) => comment._id));
@@ -360,7 +360,7 @@ describe("schema governance contract", () => {
       feeds: listFeedDocuments(),
       comments: commentsCollection,
       forums: forumsCollection,
-      profiles: usersCollection,
+      users: usersCollection,
     };
 
     const externalMediaUrls = Object.entries(mediaBackedCollections).flatMap(([collectionName, collection]) =>
@@ -378,17 +378,17 @@ describe("schema governance contract", () => {
     expect(externalMediaUrls).toEqual([]);
     expect(invalidSimulatedMediaUrls).toEqual([]);
 
-    usersCollection.forEach((profile) => {
-      expect(typeof profile.avatarColor).toBe("undefined");
+    usersCollection.forEach((user) => {
+      expect(typeof user.avatarColor).toBe("undefined");
     });
   });
 
-  test("valida contrato normalizado de perfiles", () => {
-    const profiles = Object.entries(USER_DATASET);
-    expect(profiles.length).toBeGreaterThan(0);
-    profiles.forEach(([handle, profile]) => {
-      const normalized = normalizeUserShape(profile);
-      expectProfileContract(normalized, `profiles.${handle}`);
+  test("valida contrato normalizado de usuarios", () => {
+    const users = Object.entries(USER_DATASET);
+    expect(users.length).toBeGreaterThan(0);
+    users.forEach(([handle, user]) => {
+      const normalized = normalizeUserShape(user);
+      expectUserContract(normalized, `users.${handle}`);
     });
   });
 

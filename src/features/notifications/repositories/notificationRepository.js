@@ -2,7 +2,7 @@
  * Domain access layer for Notifications data.
  *
  * Notification templates reference existing news, comments, replies, and
- * profiles. This repository resolves those references into navigable notification
+ * users. This repository resolves those references into navigable notification
  * records without letting the UI invent notification payloads.
  */
 import { buildMockNews } from "../../../repositories/news/selectors";
@@ -70,7 +70,7 @@ function findReply(comment, replyId) {
  *
  * @param {Object} template - Notification template from mock data.
  * @param {Array<Object>} news - News pool used to resolve targets.
- * @returns {Object} Notification payload before profile hydration and validation.
+ * @returns {Object} Notification payload before user hydration and validation.
  */
 function resolveNotificationPayload(template, news) {
   const sourceNews = findNews(news, template.source?.newsId);
@@ -175,7 +175,7 @@ export function listNotificationNews() {
 /**
  * Retrieves hydrated notification items for the Notifications interface.
  *
- * @returns {Array<Object>} Valid notifications with profile-backed identity fields.
+ * @returns {Array<Object>} Valid notifications with user-backed identity fields.
  */
 export function getNotificationItems() {
   const news = getNotificationNews();
@@ -200,30 +200,29 @@ export function listNotificationItems() {
 }
 
 /**
- * Retrieves featured source profiles shown in the Notifications aside.
+ * Retrieves featured source users shown in the Notifications aside.
  *
- * @returns {Array<Object>} Hydrated source profile entries.
+ * @returns {Array<Object>} Hydrated source user entries.
  */
 export function getNotificationSources() {
   return hydrateUserCollection(
     NOTIFICATION_SOURCE_HANDLES
       .map((handle) => getUserByHandle(handle))
       .filter(Boolean)
-      .map((profile) => ({
-        id: profile.id,
-        displayName: profile.displayName,
-        handle: profile.handle,
-        initials: profile.initials,
-        avatarUrl: profile.avatarUrl ?? null,
-        avatarColor: profile.avatarColor,
-        description: profile.bio,
+      .map((user) => ({
+        id: user.id,
+        displayName: user.displayName,
+        handle: user.handle,
+        initials: user.initials,
+        avatarUrl: user.avatarUrl ?? null,
+        description: user.bio,
       })),
     hydrateUserEntry
   );
 }
 
 /**
- * Retrieves notification source profiles from the backend or mock repository.
+ * Retrieves notification source users from the backend or mock repository.
  *
  * @returns {Promise<Array<Object>>} Hydrated notification source entries.
  */
