@@ -2,7 +2,7 @@
  * Cross-domain feed entity resolver.
  *
  * Feed detail routes can be opened from Home, History, Lists, Notifications,
- * Profile timelines, or Forums. This repository centralizes lookup order so
+ * User timelines, or Forums. This repository centralizes lookup order so
  * route code does not import every domain dataset directly.
  */
 import { buildMockNews } from "@/repositories/news/selectors";
@@ -97,7 +97,7 @@ function findNewsById(newsId) {
 
   const newsCollection = getCanonicalNewsEntities();
 
-  // Priority 1: Search in canonical news sources (shared news, notifications, history, profiles)
+  // Priority 1: Search in canonical news sources (shared news, notifications, history, users)
   for (const news of newsCollection) {
     if (String(news.id) === String(newsId)) return news;
 
