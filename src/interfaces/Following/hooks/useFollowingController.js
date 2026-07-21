@@ -9,9 +9,10 @@ import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import useFollowingDerivedData from "./useFollowingDerivedData";
 import useFollowingDetailActions from "./useFollowingDetailActions";
 import useFollowingNavigation from "./useFollowingNavigation";
+import { isMockApiMode } from "@/api/httpClient";
 import {
-  FOLLOWING_USERS,
-  listFollowingUsers,
+  getFollowingUsers,
+  listFollowingUsers
 } from "../../../features/following/repositories/followingRepository";
 
 /**
@@ -54,15 +55,24 @@ export default function useFollowingController() {
   usePersistOnUnmount({ didRememberRef, persist: rememberFollowingState });
 
   const [profilePreferences, setProfilePreferences] = useState(() => ({}));
-  const [followingUsers, setFollowingUsers] = useState(FOLLOWING_USERS);
+  const [followingUsers, setFollowingUsers] = useState(() =>
+    isMockApiMode() ? getFollowingUsers() : []
+  );
+  const [isLoadingFollowingUsers, setIsLoadingFollowingUsers] = useState(true);
 
   useEffect(() => {
     let isActive = true;
 
     async function loadFollowingUsers() {
-      const profiles = await listFollowingUsers();
-      if (isActive) {
-        setFollowingUsers(profiles);
+      try {
+        const profiles = await listFollowingUsers();
+        if (isActive) {
+          setFollowingUsers(profiles);
+        }
+      } finally {
+        if (isActive) {
+          setIsLoadingFollowingUsers(false);
+        }
       }
     }
 
@@ -125,12 +135,13 @@ export default function useFollowingController() {
   }, [cancelUnfollowConfirm, pendingUnfollowId]);
 
   return {
-    refs,
-    profiles: derivedData.profiles,
-    followingLimit: derivedData.followingLimit,
-    canFollowMore: derivedData.canFollowMore,
-    topExploreTrends: derivedData.topExploreTrends,
-    navigation,
-    detailActions,
+  refs,
+  profiles: derivedData.profiles,
+  isLoadingProfiles: isLoadingFollowingUsers,
+  followingLimit: derivedData.followingLimit,
+  canFollowMore: derivedData.canFollowMore,
+  topExploreTrends: derivedData.topExploreTrends,
+  navigation,
+  detailActions,
   };
 }

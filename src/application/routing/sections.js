@@ -7,7 +7,8 @@ import { translateStatic } from "@/i18n/translateStatic";
  * @param {string} pathPrefix - Route prefix to match.
  * @returns {Function} Predicate for pathnames.
  */
-const buildPathMatcher = (pathPrefix) => (pathname) => pathname.startsWith(pathPrefix);
+const buildPathMatcher = (pathPrefix) => (pathname) =>
+  pathname.startsWith(pathPrefix);
 
 /**
  * Central navigation registry used by sidebar and section resolution.
@@ -83,7 +84,7 @@ export const NAVIGATION_REGISTRY = [
     label: translateStatic("nav.items.profile", {}, "Perfil"),
     icon: "fa-solid fa-user",
     sidebar: true,
-    path: null,
+    path: ROUTE_PATHS.profile,
     matchers: [buildPathMatcher("/@")],
   },
 ];
@@ -92,7 +93,9 @@ export const NAVIGATION_REGISTRY = [
  * Navigation entries keyed by id.
  * @type {Object<string, Object>}
  */
-const NAVIGATION_BY_ID = Object.fromEntries(NAVIGATION_REGISTRY.map((entry) => [entry.id, entry]));
+const NAVIGATION_BY_ID = Object.fromEntries(
+  NAVIGATION_REGISTRY.map((entry) => [entry.id, entry])
+);
 
 /**
  * Lookup table for ids and translated labels.
@@ -158,8 +161,10 @@ export function resolveNavigationSectionLabelFromPath(path = "") {
  * Sidebar navigation items derived from the central registry.
  * @type {Array<Object>}
  */
-export const NAV_ITEMS = NAVIGATION_REGISTRY.filter((entry) => entry.sidebar).map((entry) => ({
-  destinationId: entry.id,
-  icon: entry.icon,
-  label: entry.label,
-}));
+export const NAV_ITEMS = NAVIGATION_REGISTRY.filter((entry) => entry.sidebar).map(
+  (entry) => ({
+    destinationId: entry.id,
+    icon: entry.icon,
+    label: entry.label,
+  })
+);

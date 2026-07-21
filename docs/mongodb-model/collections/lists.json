@@ -33,5 +33,40 @@
     "description": "Dossier con reportajes en curso que necesito revisar y contrastar con otras fuentes.",
     "visibility": "public",
     "createdByUserId": "a2ad1f7b04c2362c23f378a3"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7e01",
+    "name": "Energía y clima",
+    "description": "Noticias y análisis sobre transición energética, precios y políticas climáticas.",
+    "visibility": "public",
+    "createdByUserId": "1b4bac296ff0cde34888e6a6"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7e02",
+    "name": "Foros activos",
+    "description": "Lista de seguimiento de los foros donde participo activamente.",
+    "visibility": "private",
+    "createdByUserId": "1b4bac296ff0cde34888e6a6"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7e03",
+    "name": "Deportes destacados",
+    "description": "Competiciones, análisis y noticias destacadas del mundo del deporte.",
+    "visibility": "public",
+    "createdByUserId": "db411837b64fd1cd36e9623f"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7e04",
+    "name": "Tecnología cívica",
+    "description": "Innovación local, gobierno abierto y laboratorios ciudadanos.",
+    "visibility": "public",
+    "createdByUserId": "575e8f13e45c19f089180676"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7e05",
+    "name": "Salud pública",
+    "description": "Alertas sanitarias, estudios y recomendaciones de salud comunitaria.",
+    "visibility": "public",
+    "createdByUserId": "c6f85ce142753046b99aecb4"
   }
 ]

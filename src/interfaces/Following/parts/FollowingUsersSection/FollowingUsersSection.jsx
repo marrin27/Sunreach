@@ -56,6 +56,7 @@ function EmptyFollowingState({ onDiscoverPeople }) {
  */
 export default function FollowingUsersSection({
   profiles,
+  isLoading = false,
   followingLimit,
   showFollowLimitNotice,
   canFollowMore,
@@ -71,15 +72,19 @@ export default function FollowingUsersSection({
 
   return (
     <div className={styles.followingTimeline}>
-      <section className={styles.mainPanel} aria-label={t("following.followedUsers", {}, "Perfiles que sigues")}>
+      <section className={styles.mainPanel} aria-label={t("following.followedUsers", {}, "Users are you following")}>
         {showFollowLimitNotice ? (
           <p className={styles.followLimitNotice} role="status">
             {t("following.limitReached", { limit: followingLimit }, `Has alcanzado el máximo de ${followingLimit} perfiles seguidos.`)}
           </p>
         ) : null}
 
-        {hasProfiles ? (
-          <ul className={styles.profileList}>
+        {isLoading ? (
+                <div className={styles.loadingState} role="status" aria-live="polite">
+                  {t("following.loading", {}, "Loading users...")}
+                </div>
+              ) : hasProfiles ? (
+                <ul className={styles.profileList}>
             {profiles.map((profile) => (
               <li
                 key={profile.id}
@@ -180,9 +185,9 @@ export default function FollowingUsersSection({
                 </div>
               </li>
             ))}
-          </ul>
-        ) : (
-          <EmptyFollowingState onDiscoverPeople={onDiscoverPeople} />
+                </ul>
+              ) : (
+                <EmptyFollowingState onDiscoverPeople={onDiscoverPeople} />
         )}
       </section>
     </div>

@@ -25,6 +25,7 @@ export async function fetchProfilePageByUserId(userId, fallbackProfile = {}) {
   }
 
   const payload = await http.get(`/users/${encodeURIComponent(safeUserId)}`);
+ 
   if (!isObjectPayload(payload) || !isObjectPayload(payload.user)) {
     throw new Error("La respuesta de user profile no es valida");
   }

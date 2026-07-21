@@ -125,5 +125,108 @@
     "eventText": "Nuevo aviso en tu foro",
     "recipientId": "1b4bac296ff0cde34888e6a6",
     "actorId": "9b32b29b7a66d47215f9cc08"
+  },
+  {
+    "_id": "b8f0a1e2c3d4e5f6a7b8c901",
+    "source": {
+      "kind": "feed",
+      "feedId": "81e30d89d3745215da2f4caa"
+    },
+    "type": "subscriptions",
+    "eventText": "Nueva publicación",
+    "recipientId": "575e8f13e45c19f089180676",
+    "actorId": null
+  },
+  {
+    "_id": "b8f0a1e2c3d4e5f6a7b8c902",
+    "source": {
+      "kind": "feed",
+      "feedId": "a602c3bc0a9e08519be6883d"
+    },
+    "type": "subscriptions",
+    "eventText": "Nueva publicación",
+    "recipientId": "575e8f13e45c19f089180676",
+    "actorId": null
+  },
+  {
+    "_id": "b8f0a1e2c3d4e5f6a7b8c903",
+    "source": {
+      "kind": "reply",
+      "feedId": "2defa3de3b85c9cb7cb07284",
+      "commentId": "e1b2c3d4e5f6a7b8c9d0e1f2",
+      "replyId": "f1e2d3c4b5a6978877665544"
+    },
+    "type": "replies",
+    "eventText": "Respondió a tu comentario",
+    "recipientId": "c6f85ce142753046b99aecb4",
+    "actorId": null
+  },
+  {
+    "_id": "b8f0a1e2c3d4e5f6a7b8c904",
+    "source": {
+      "kind": "feed",
+      "feedId": "70befaa8439de53f3e284862"
+    },
+    "type": "mentions",
+    "eventText": "Te mencionó en una publicación",
+    "recipientId": "dbb205ccc55c13d239155ab4",
+    "actorId": null
+  },
+  {
+    "_id": "b8f0a1e2c3d4e5f6a7b8c905",
+    "source": {
+      "kind": "feed",
+      "feedId": "c2ca8e028eb1748e512e74f4"
+    },
+    "type": "subscriptions",
+    "eventText": "Nueva publicación",
+    "recipientId": "db411837b64fd1cd36e9623f",
+    "actorId": null
+  },
+  {
+    "_id": "b8f0a1e2c3d4e5f6a7b8c906",
+    "source": {
+      "kind": "reply",
+      "feedId": "01c78b40fbfeae0893bbc4db",
+      "commentId": "7460e4c2af1b61cd49fa90e3",
+      "replyId": "e840b8f1dad3181bd8a35690"
+    },
+    "type": "replies",
+    "eventText": "Respondió a tu comentario",
+    "recipientId": "a829bc0a5a494bb9920197e7",
+    "actorId": null
+  },
+  {
+    "_id": "b8f0a1e2c3d4e5f6a7b8c907",
+    "source": {
+      "kind": "feed",
+      "feedId": "b55e6339a12c37b72ff13f57"
+    },
+    "type": "subscriptions",
+    "eventText": "Nueva publicación",
+    "recipientId": "6c5ec078f2ea207272b5eed4",
+    "actorId": null
+  },
+  {
+    "_id": "b8f0a1e2c3d4e5f6a7b8c908",
+    "source": {
+      "kind": "feed",
+      "feedId": "2c4105ecbd71e36a808c7d6d"
+    },
+    "type": "forums",
+    "eventText": "Nuevo hilo en tu foro",
+    "recipientId": "1b4bac296ff0cde34888e6a6",
+    "actorId": "dbb205ccc55c13d239155ab4"
+  },
+  {
+    "_id": "b8f0a1e2c3d4e5f6a7b8c909",
+    "source": {
+      "kind": "feed",
+      "feedId": "d1786f46a698d172dee54c3d"
+    },
+    "type": "subscriptions",
+    "eventText": "Nueva publicación en lista",
+    "recipientId": "02c1cf529536939002e5cfc3",
+    "actorId": null
   }
 ]

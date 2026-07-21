@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { FeedInteractionProvider } from "@/components/feeds/behavior/context/FeedInteractionContext";
@@ -21,7 +21,13 @@ function normalizeSectionPath(section) {
   const normalized = String(section ?? "").trim();
   if (!normalized) return null;
   if (normalized.toLowerCase() === "perfil" || normalized.toLowerCase() === "profile") {
-    return buildAuthenticatedProfileNavigationPath(readClientAuthUser());
+    const authenticatedUser = readClientAuthUser();
+    if (authenticatedUser) {
+      return buildAuthenticatedProfileNavigationPath(authenticatedUser);
+    }
+    // Navigate to generic profile route; the Profile page will show
+    // "perfil no disponible" fallback if user data is still loading
+    return getPathForSection(normalized);
   }
   return getPathForSection(normalized);
 }
@@ -61,6 +67,7 @@ export default function BrowserRouteHost({ children }) {
   const [feedNavigationContract, setFeedNavigationContract] = useState(() =>
     createDisabledFeedNavigationContract()
   );
+  const feedContractLoadedRef = useRef(false);
 
   useEffect(() => {
     if (pathname === LOGIN_PATH || hasClientAuthSession()) return;
@@ -127,10 +134,10 @@ export default function BrowserRouteHost({ children }) {
   }, [navigate, pathname, pendingSearchInput, pendingSearchQuery, search, searchParams]);
 
   useEffect(() => {
-    let isMounted = true;
+    if (feedContractLoadedRef.current) return;
+    feedContractLoadedRef.current = true;
 
     import("@/features/feeds/routing/feedNavigationContract").then((module) => {
-      if (!isMounted) return;
       setFeedNavigationContract(() =>
         module.createFeedNavigationContract({
           activeSection: appShellValue.activeSection,
@@ -141,10 +148,6 @@ export default function BrowserRouteHost({ children }) {
         })
       );
     });
-
-    return () => {
-      isMounted = false;
-    };
   }, [appShellValue.activeSection, navigate]);
 
   return (

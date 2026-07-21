@@ -1,7 +1,8 @@
 {
-  "generatedAt": "2026-05-14T17:00:03.098Z",
-  "source": "src/mockData + src/features/forums/repositories/seed.js",
+  "generatedAt": "2025-07-16T00:00:00.000Z",
+  "source": "src/mockData + src/features/forums/repositories/seed.js + manual expansion",
   "idPolicy": "All top-level documents include deterministic MongoDB-compatible 24 hex _id values. Relationships are resolved with those _id values.",
+  "expansionNotes": "Colecciones ampliadas: follows (4→18), notifications (11→20), reactions (14→25), lists (5→10), listItems (23→38), comments (94→116), forumMemberships (39→47). feeds.json y users.json sin cambios estructurales.",
   "generatedUsers": [
     "@AgendaCultural",
     "@BilbaoMov",
@@ -91,7 +92,7 @@
     {
       "file": "collections/forumMemberships.json",
       "collection": "forumMemberships",
-      "documents": 39
+      "documents": 47
     },
     {
       "file": "collections/feeds.json",
@@ -101,32 +102,32 @@
     {
       "file": "collections/comments.json",
       "collection": "comments",
-      "documents": 94
+      "documents": 116
     },
     {
       "file": "collections/reactions.json",
       "collection": "reactions",
-      "documents": 14
+      "documents": 25
     },
     {
       "file": "collections/lists.json",
       "collection": "lists",
-      "documents": 5
+      "documents": 10
     },
     {
       "file": "collections/listItems.json",
       "collection": "listItems",
-      "documents": 23
+      "documents": 38
     },
     {
       "file": "collections/follows.json",
       "collection": "follows",
-      "documents": 4
+      "documents": 18
     },
     {
       "file": "collections/notifications.json",
       "collection": "notifications",
-      "documents": 11
+      "documents": 20
     },
     {
       "file": "collections/reports.json",

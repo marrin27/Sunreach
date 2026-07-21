@@ -124,5 +124,104 @@
     "createdAt": "2026-05-22T10:55:03.000Z",
     "updatedAt": "2026-05-22T10:55:03.000Z",
     "feedId": "81e30d89d3745215da2f4caa"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d8e",
+    "userId": "1b4bac296ff0cde34888e6a6",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T11:05:00.000Z",
+    "updatedAt": "2026-05-22T11:05:00.000Z",
+    "feedId": "01c78b40fbfeae0893bbc4db"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d8f",
+    "userId": "1b4bac296ff0cde34888e6a6",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T11:06:00.000Z",
+    "updatedAt": "2026-05-22T11:06:00.000Z",
+    "feedId": "c2ca8e028eb1748e512e74f4"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d90",
+    "userId": "1b4bac296ff0cde34888e6a6",
+    "kind": "vote",
+    "value": -1,
+    "createdAt": "2026-05-22T11:07:00.000Z",
+    "updatedAt": "2026-05-22T11:07:00.000Z",
+    "feedId": "81e30d89d3745215da2f4caa"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d91",
+    "userId": "1b4bac296ff0cde34888e6a6",
+    "kind": "repost",
+    "value": 1,
+    "createdAt": "2026-05-22T11:10:00.000Z",
+    "updatedAt": "2026-05-22T11:10:00.000Z",
+    "feedId": "59e4c518ce4ebbc39864c89d"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d92",
+    "userId": "dbb205ccc55c13d239155ab4",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T11:15:00.000Z",
+    "updatedAt": "2026-05-22T11:15:00.000Z",
+    "feedId": "b55e6339a12c37b72ff13f57"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d93",
+    "userId": "db411837b64fd1cd36e9623f",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T11:20:00.000Z",
+    "updatedAt": "2026-05-22T11:20:00.000Z",
+    "feedId": "01c78b40fbfeae0893bbc4db"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d94",
+    "userId": "db411837b64fd1cd36e9623f",
+    "kind": "repost",
+    "value": 1,
+    "createdAt": "2026-05-22T11:22:00.000Z",
+    "updatedAt": "2026-05-22T11:22:00.000Z",
+    "feedId": "2defa3de3b85c9cb7cb07284"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d95",
+    "userId": "c6f85ce142753046b99aecb4",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T11:25:00.000Z",
+    "updatedAt": "2026-05-22T11:25:00.000Z",
+    "feedId": "8e66f0257c0a12d4d672043c"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d96",
+    "userId": "a829bc0a5a494bb9920197e7",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T11:30:00.000Z",
+    "updatedAt": "2026-05-22T11:30:00.000Z",
+    "feedId": "c2ca8e028eb1748e512e74f4"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d97",
+    "userId": "52b1c62b7fc66e9545a645d9",
+    "kind": "vote",
+    "value": -1,
+    "createdAt": "2026-05-22T12:01:00.000Z",
+    "updatedAt": "2026-05-22T12:01:00.000Z",
+    "feedId": "01c78b40fbfeae0893bbc4db"
+  },
+  {
+    "_id": "9a7f0b8d4e1c2f3a5b6c7d98",
+    "userId": "c9e80284943f64c167736e30",
+    "kind": "vote",
+    "value": 1,
+    "createdAt": "2026-05-22T12:05:00.000Z",
+    "updatedAt": "2026-05-22T12:05:00.000Z",
+    "feedId": "4250ba085ad5fb8fe6167e7f"
   }
 ]

@@ -48,6 +48,7 @@ export default function FollowingPage() {
           main={
             <FollowingUsersSection
               profiles={profiles}
+              isLoading={controller.isLoadingProfiles}
               followingLimit={followingLimit}
               showFollowLimitNotice={detailActions.showFollowLimitNotice}
               canFollowMore={canFollowMore}

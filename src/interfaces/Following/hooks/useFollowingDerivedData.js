@@ -20,7 +20,7 @@ import {
  * trends.
  */
 export default function useFollowingDerivedData({
-  followingUsers = FOLLOWING_USERS,
+  followingUsers = [],
   profilePreferences,
 }) {
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
