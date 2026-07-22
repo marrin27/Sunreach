@@ -1,7 +1,7 @@
 import feedsCollection from "../../../../docs/mongodb-model/collections/feeds.json";
 import usersCollection from "../../../../docs/mongodb-model/collections/users.json";
 import forumsCollection from "../../../../docs/mongodb-model/collections/forums.json";
-import { normalizeNewsShape } from "@/repositories/shared/normalizers";
+import { normalizeNewsShape, normalizeNewsStats } from "@/repositories/shared/normalizers";
 import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../routing/feedRouteParams";
 
 const usersById = new Map(usersCollection.map((user) => [user._id, user]));
@@ -16,13 +16,13 @@ function asArray(value) {
 }
 
 function normalizeStats(stats = {}) {
-  return {
+  return normalizeNewsStats({
     replies: Number(stats.comments ?? 0),
     retweets: Number(stats.reposts ?? 0),
     likes: Number(stats.likes ?? 0),
     dislikes: Number(stats.dislikes ?? 0),
     views: Number(stats.views ?? 0),
-  };
+  });
 }
 
 function getAuthor(feed = {}) {

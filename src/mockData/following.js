@@ -17,7 +17,6 @@ export const FOLLOWING_USERS_DATASET = [
     displayName: "Agencia Global",
     handle: "@agenciaglobal",
     initials: "AG",
-    avatarColor: "#2563eb",
     avatarUrl:
       "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
     followerCount: 125000,
@@ -32,7 +31,6 @@ export const FOLLOWING_USERS_DATASET = [
     displayName: "Alerta Ciudadana Bilbao",
     handle: "@BilbaoVigilante",
     initials: "AB",
-    avatarColor: "#16a34a",
     avatarUrl:
       "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80",
     followerCount: 58000,
@@ -47,7 +45,6 @@ export const FOLLOWING_USERS_DATASET = [
     displayName: "Radio Costa Comunitaria",
     handle: "@RadioCosta",
     initials: "RC",
-    avatarColor: "#0f766e",
     avatarUrl:
       "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=200&q=80",
     followerCount: 31000,
@@ -62,7 +59,6 @@ export const FOLLOWING_USERS_DATASET = [
     displayName: "Movilidad Sevilla",
     handle: "@SevillaMueve",
     initials: "MS",
-    avatarColor: "#2563eb",
     avatarUrl:
       "https://images.unsplash.com/photo-1536148935331-408321065b18?auto=format&fit=crop&w=200&q=80",
     followerCount: 44000,
@@ -86,7 +82,6 @@ export const FOLLOWING_SUGGESTIONS_DATASET = [
     handle: "@climaurbano",
     reason: "Comparte alertas hiperlocales sobre eventos meteorológicos extremos",
     initials: "LC",
-    avatarColor: "#7c3aed",
   },
   {
     id: "datosmovilidad",
@@ -94,7 +89,6 @@ export const FOLLOWING_SUGGESTIONS_DATASET = [
     handle: "@datosmovilidad",
     reason: "Publica tableros abiertos de transporte y tráfico en grandes ciudades",
     initials: "DM",
-    avatarColor: "#0f766e",
   },
   {
     id: "rescate-costero",
@@ -102,6 +96,5 @@ export const FOLLOWING_SUGGESTIONS_DATASET = [
     handle: "@rescatecostero",
     reason: "Organiza cadenas de voluntariado para litoral y comunidades pesqueras",
     initials: "RC",
-    avatarColor: "#2563eb",
   },
 ];

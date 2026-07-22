@@ -4,7 +4,7 @@ import {
   POLL_COMMENT_BLUEPRINTS,
 } from "../../mockData/feed/opinionComments";
 import { hydrateCommentThread } from "../shared/hydration";
-import { normalizeCommentShape } from "../shared/normalizers";
+import { normalizeCommentShape, normalizeNewsStats } from "../shared/normalizers";
 import { getUserByHandle, hydrateUserEntry } from "../user/selectors";
 import {
   resolveAmaQuestions,
@@ -65,7 +65,7 @@ const buildHydratedCommentGroup = (blueprints, opinionId) =>
  * @returns {Object} Hydrated opinion record.
  */
 export function hydrateOpinion(opinion = {}) {
-  const createdByUser = getUserByHandle(opinion.createdBy);
+  const createdByUser = hydrateUserEntry({ handle: opinion.createdBy });
   const baseEngagement = Math.max(8, Math.round((opinion.participantCount ?? 0) / 6));
   const views = Math.max(120, Math.round(baseEngagement * 22));
   const hasPoll = Array.isArray(opinion.poll?.options) && opinion.poll.options.length > 0;
@@ -87,12 +87,12 @@ export function hydrateOpinion(opinion = {}) {
           : isAma
             ? buildHydratedCommentGroup(AMA_COMMENT_BLUEPRINTS, opinion.id)
             : buildHydratedCommentGroup(OPINION_COMMENT_BLUEPRINTS, opinion.id),
-    stats: {
+    stats: normalizeNewsStats({
       replies: Math.max(4, Math.round(baseEngagement / 2)),
       retweets: Math.max(2, Math.round(baseEngagement / 3)),
       likes: Math.max(6, Math.round(baseEngagement * 1.6)),
       dislikes: Math.max(1, Math.round(baseEngagement / 8)),
       views,
-    },
+    }),
   };
 }

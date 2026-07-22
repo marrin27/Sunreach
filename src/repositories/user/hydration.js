@@ -94,7 +94,6 @@ export function buildFallbackUser(normalizedHandle, fallbackUser = {}) {
     handle: normalizedHandle,
     initials,
     avatarUrl: fallbackUser.avatarUrl || null,
-    avatarColor: fallbackUser.avatarColor || "#2563eb",
     coverImage:
       fallbackUser.coverImage ||
       "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80",

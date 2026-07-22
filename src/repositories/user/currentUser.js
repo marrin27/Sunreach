@@ -1,15 +1,16 @@
 import { CURRENT_USER_HANDLE as CURRENT_USER_HANDLE_DATASET } from "../../mockData/users";
 import { getUserByHandle } from "./selectors";
+import { normalizeUserShape } from "../shared/normalizers";
 
 /**
  * Fallback identity used if the configured current user cannot be resolved.
  * @type {Object}
  */
-const FALLBACK_CURRENT_USER = {
+const FALLBACK_CURRENT_USER = normalizeUserShape({
   displayName: "Redacción 24/7",
   handle: "@tu_redaccion",
   initials: "TU",
-};
+});
 
 /**
  * Current user handle used by mock-backed repositories.

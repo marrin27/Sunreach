@@ -5,7 +5,6 @@
  * @property {string} handle - Unique handle (e.g., @username)
  * @property {string} initials - User initials (2-3 chars)
  * @property {string} [avatarUrl] - URL to avatar image
- * @property {string} [avatarColor] - Color for avatar fallback
  * @property {string} [coverImage] - URL to cover image
  * @property {string} [bio] - User biography
  * @property {string} [location] - User location

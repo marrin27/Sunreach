@@ -23,16 +23,18 @@ function isObject(value) {
 /**
  * Extracts the newsedAt timestamp from an entry object.
  * Used by all entities (news, opinions, comments) to track when content was published.
+ * Falls back to `publishedAt`, then `createdAt` when `newsedAt` is absent.
  * @param {Object} [entry] - Entry object to extract timestamp from
  * @returns {number|string|null} The newsedAt value or null if not found
  * @example
  * resolveNewsedAt({ newsedAt: '2024-01-15' }) // => '2024-01-15'
- * resolveNewsedAt({ createdAt: '2024-01-15' }) // => null
+ * resolveNewsedAt({ publishedAt: '2024-01-15' }) // => '2024-01-15'
+ * resolveNewsedAt({ createdAt: '2024-01-15' }) // => '2024-01-15'
  * resolveNewsedAt(null) // => null
  */
 export function resolveNewsedAt(entry) {
   if (!isObject(entry)) return null;
-  return entry.newsedAt ?? null;
+  return entry.newsedAt ?? entry.publishedAt ?? entry.createdAt ?? null;
 }
 
 /**

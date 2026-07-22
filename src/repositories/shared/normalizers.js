@@ -26,7 +26,7 @@ function toArray(value) {
  * @param {Object} [stats={}] - Raw stats object.
  * @returns {Object} Stats object with replies, retweets, likes, dislikes, and views.
  */
-function normalizeNewsStats(stats = {}) {
+export function normalizeNewsStats(stats = {}) {
   const safeStats = toObject(stats);
   return {
     replies: Number(safeStats.replies ?? 0),
@@ -122,7 +122,6 @@ export function normalizeUserShape(user = {}) {
     handle: safeUser.handle ?? "",
     initials: safeUser.initials ?? "",
     avatarUrl: safeUser.avatarUrl ?? null,
-    avatarColor: safeUser.avatarColor ?? null,
     coverImage: safeUser.coverImage ?? null,
     coverAlt: safeUser.coverAlt ?? "",
     bio: safeUser.bio ?? "",
