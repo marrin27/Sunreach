@@ -4,11 +4,23 @@ import { getUserByHandle } from "@/repositories/user";
 import { normalizeUserShape } from "@/repositories/shared";
 import { isObjectPayload } from "@/repositories/shared/apiRepository";
 
+function mapUserDetailPayload(payload) {
+  if (!isObjectPayload(payload) || !isObjectPayload(payload.user)) {
+    throw new Error("La respuesta de user profile no es valida");
+  }
+
+  return normalizeUserShape({
+    ...payload.user,
+    timeline: Array.isArray(payload.recentNews)
+      ? payload.recentNews.map(adaptFeedEnvelopeItemToNews)
+      : [],
+    hasMoreNews: payload.hasMoreNews === true,
+    recentNewsLimit: Number(payload.recentNewsLimit ?? 0),
+  });
+}
+
 /**
- * Loads the backend payload that initializes the Profile interface.
- *
- * The endpoint returns the public profile plus the initial recent-news slice
- * shown by the default Profile timeline tab.
+ * Loads the backend payload that initializes the Profile interface, by id.
  *
  * @param {string} userId Backend user identifier.
  * @param {Object} [fallbackProfile={}] Mock-mode profile fallback.
@@ -25,17 +37,30 @@ export async function fetchProfilePageByUserId(userId, fallbackProfile = {}) {
   }
 
   const payload = await http.get(`/users/${encodeURIComponent(safeUserId)}`);
- 
-  if (!isObjectPayload(payload) || !isObjectPayload(payload.user)) {
-    throw new Error("La respuesta de user profile no es valida");
+  return mapUserDetailPayload(payload);
+}
+
+/**
+ * Loads the backend payload that initializes the Profile interface, by handle.
+ *
+ * Preferred over `fetchProfilePageByUserId` for profile routes reached without
+ * a backend user id in the URL (e.g. `/u/:handle` links shared without the
+ * `userId` query param), avoiding a Mongo ObjectId leaking into public URLs.
+ *
+ * @param {string} handle User handle, with or without leading `@`.
+ * @param {Object} [fallbackProfile={}] Mock-mode profile fallback.
+ * @returns {Promise<Object|null>} Profile UI entity with an initial timeline.
+ */
+export async function fetchProfilePageByHandle(handle, fallbackProfile = {}) {
+  const safeHandle = String(handle ?? "").replace(/^@+/, "").trim();
+  if (!safeHandle) {
+    return null;
   }
 
-  return normalizeUserShape({
-    ...payload.user,
-    timeline: Array.isArray(payload.recentNews)
-      ? payload.recentNews.map(adaptFeedEnvelopeItemToNews)
-      : [],
-    hasMoreNews: payload.hasMoreNews === true,
-    recentNewsLimit: Number(payload.recentNewsLimit ?? 0),
-  });
+  if (isMockApiMode()) {
+    return getUserByHandle(fallbackProfile?.handle ?? handle, fallbackProfile ?? {});
+  }
+
+  const payload = await http.get(`/users/by-handle/${encodeURIComponent(safeHandle)}`);
+  return mapUserDetailPayload(payload);
 }

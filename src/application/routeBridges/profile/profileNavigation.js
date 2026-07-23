@@ -43,15 +43,7 @@ export function buildProfileNavigationPath(profile, options = {}) {
     return null;
   }
 
-  const userId =
-    profile?.userId ??
-    profile?.authorId ??
-    profile?.createdBy?._id ??
-    profile?._id ??
-    null;
-  const profilePath = buildPathWithQuery(buildProfilePath(normalizedHandle), {
-    userId,
-  });
+  const profilePath = buildProfilePath(normalizedHandle);
   const currentPath = resolveSafeReturnPath(options.currentPath, options.fallbackPath ?? HOME_PATH);
   return appendReturnToQuery(profilePath, currentPath) ?? profilePath;
 }

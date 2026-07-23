@@ -4,8 +4,7 @@ import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
 import { readClientAuthUser } from "@/application/auth/authSession";
 import { getUserByHandle, normalizeUserHandle } from "@/repositories/user";
 import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
-import { fetchProfilePageByUserId } from "../feature-data";
-
+import { fetchProfilePageByUserId, fetchProfilePageByHandle } from "../feature-data";
 function isMongoObjectId(value) {
   return /^[a-f0-9]{24}$/i.test(String(value ?? "").trim());
 }
@@ -47,22 +46,25 @@ export default function useProfileDerivedData({
       : "";
   const explicitUserId = String(profileUserId ?? "").trim();
   const resolvedUserId = explicitUserId || localBackendUserId;
+  // A resolved handle can always be looked up via `/users/by-handle`, so the
+  // backend fetch only needs a handle or an explicit id — never both.
+  const canLoadFromBackend = Boolean(resolvedUserId || normalizedHandle);
   const [profile, setProfile] = useState(() =>
-    resolvedUserId ? null : localProfile
+    canLoadFromBackend ? null : localProfile
   );
-  const [isProfileLoading, setIsProfileLoading] = useState(Boolean(resolvedUserId));
+  const [isProfileLoading, setIsProfileLoading] = useState(canLoadFromBackend);
   const [profileLoadError, setProfileLoadError] = useState(null);
 
   useEffect(() => {
-    if (!resolvedUserId) {
+    if (!canLoadFromBackend) {
       setIsProfileLoading(false);
       setProfileLoadError(null);
       setProfile(localProfile);
     }
-  }, [localProfile, resolvedUserId]);
+  }, [canLoadFromBackend, localProfile]);
 
   useEffect(() => {
-    if (!resolvedUserId) {
+    if (!canLoadFromBackend) {
       return undefined;
     }
 
@@ -70,10 +72,16 @@ export default function useProfileDerivedData({
     setIsProfileLoading(true);
     setProfileLoadError(null);
 
-    fetchProfilePageByUserId(resolvedUserId, {
+    const fallback = {
       ...(fallbackProfile ?? {}),
       handle: normalizedHandle ?? fallbackProfile?.handle,
-    })
+    };
+
+    const loadProfile = resolvedUserId
+      ? fetchProfilePageByUserId(resolvedUserId, fallback)
+      : fetchProfilePageByHandle(normalizedHandle, fallback);
+
+    loadProfile
       .then((backendUser) => {
         if (isActive) {
           setProfile(backendUser);
@@ -93,7 +101,7 @@ export default function useProfileDerivedData({
     return () => {
       isActive = false;
     };
-  }, [fallbackProfile, localProfile, normalizedHandle, resolvedUserId]);
+  }, [canLoadFromBackend, fallbackProfile, localProfile, normalizedHandle, resolvedUserId]);
 
   const authenticatedUser = readClientAuthUser();
   const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();

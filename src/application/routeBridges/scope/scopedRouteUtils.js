@@ -2,11 +2,6 @@ import { getForoByRouteId } from "@/features/forums/repositories";
 import { normalizeUserHandle } from "@/repositories/user";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import { normalizeForumScope, parseScopeSegment } from "@/application/routing/scopes";
-import {
-  normalizeReservedScopeSegment,
-  resolveReservedScopePath,
-  resolveReservedScopeTabPath,
-} from "@/application/routing/reservedScopes";
 
 /**
  * Normalizes a forum scope segment with reserved-scope fallback.
@@ -15,7 +10,7 @@ import {
  * @returns {string|null} Forum or reserved scope segment.
  */
 function normalizeForumScopeSegment(value) {
-  return normalizeForumScope(value) ?? normalizeReservedScopeSegment(value);
+  return normalizeForumScope(value);
 }
 
 /**
@@ -111,8 +106,6 @@ export function resolveScopeContext(scopeParam) {
     forum,
   };
 }
-
-export { resolveReservedScopePath, resolveReservedScopeTabPath };
 
 /**
  * Checks whether a feed entity belongs inside a resolved scope.

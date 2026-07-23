@@ -219,8 +219,8 @@ export default function AppRouter() {
         <Route path="/forums" element={<ForumsRoute />} />
         <Route path="/forums/tabs/:tab" element={<ForumsRoute mode="overview-tab" />} />
         <Route path="/forums/search" element={<SearchRoute scope="forums" />} />
-        <Route path="/forums/:forumId" element={<ForumsRoute mode="forum" />} />
-        <Route path="/forums/:forumId/tabs/:tab" element={<ForumsRoute mode="forum-tab" />} />
+        <Route path="/f/:forumId" element={<ForumsRoute mode="forum" />} />
+        <Route path="/f/:forumId/tabs/:tab" element={<ForumsRoute mode="forum-tab" />} />
         <Route path="/following" element={<HostedRoute><FollowingViewRouteStandalone /></HostedRoute>} />
         <Route path="/history" element={<HistoryRoute />} />
         <Route path="/history/tabs/:tab" element={<HistoryRoute />} />
@@ -234,8 +234,8 @@ export default function AppRouter() {
         <Route path="/u/:ownerSlug/:feedType/:publicId/:mediaType/:mediaId" element={<FeedEntityRouteHost scope="u" media />} />
         <Route path="/f/:ownerSlug/:feedType/:publicId" element={<FeedEntityRouteHost scope="f" />} />
         <Route path="/f/:ownerSlug/:feedType/:publicId/:mediaType/:mediaId" element={<FeedEntityRouteHost scope="f" media />} />
-        <Route path="/:scope/tabs/:tab" element={<ScopedProfileRoute withTab />} />
-        <Route path="/:scope" element={<ScopedProfileRoute />} />
+        <Route path="/u/:handle/tabs/:tab" element={<ScopedProfileRoute withTab />} />
+        <Route path="/u/:handle" element={<ScopedProfileRoute />} />
         <Route path="*" element={<HostedRoute><NotFoundPage /></HostedRoute>} />
       </Routes>
     </Suspense>

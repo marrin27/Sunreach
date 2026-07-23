@@ -92,8 +92,10 @@ export function persistClientAuthSession(session = {}) {
   if (!accessToken) return;
 
   AUTH_STATE.accessToken = accessToken;
-  AUTH_STATE.user = normalizeAuthUser(session.user);
 
+  if (session.user !== undefined) {
+    AUTH_STATE.user = normalizeAuthUser(session.user);
+  }
 }
 
 /**

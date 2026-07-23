@@ -87,24 +87,12 @@ export function parseScopeSegment(scopeParam) {
   const decodedScope = toNormalizedText(scopeParam);
   if (!decodedScope) return null;
 
-  if (decodedScope.startsWith("@")) {
-    const handle = normalizeHandleScope(decodedScope);
-    if (!handle) return null;
-    return {
-      scopeType: "handle",
-      scopeSegment: handle,
-      handle,
-    };
-  }
-
-  const forum = resolveForumFromCandidate(decodedScope);
-  const forumScope = normalizeForumScope(decodedScope);
-  if (!forumScope) return null;
-
+  const handle = normalizeHandleScope(decodedScope);
+  if (!handle) return null;
   return {
-    scopeType: "forum",
-    scopeSegment: forumScope,
-    forum,
+    scopeType: "handle",
+    scopeSegment: handle,
+    handle,
   };
 }
 
