@@ -117,17 +117,11 @@ export default function useProfileController({
 
   const handleTimelineTabChange = useCallback(
     (tabId) => {
-      // Store the intended tab before route navigation; the route host may
-      // remount the page before React commits the local tab update.
       rememberProfileState({ activeTab: tabId });
       setActiveTab(tabId);
-      navigate(
-        buildPathWithQuery(buildProfileTabPath(profileHandle, tabId), {
-          userId: derivedData.resolvedUserId,
-        })
-      );
+      navigate(buildProfileTabPath(profileHandle, tabId));
     },
-    [derivedData.resolvedUserId, navigate, profileHandle, rememberProfileState]
+    [navigate, profileHandle, rememberProfileState]
   );
 
   return {

@@ -1,6 +1,6 @@
 import ProfileActionGroup from "../../../../components/uiUtils/ProfileActionGroup/ProfileActionGroup";
-import IconButton from "../../../../components/uiUtils/IconButton";
 import TagChip, { TagChipList } from "../../../../components/uiUtils/TagChip";
+import ProfileHeaderBar from "../ProfileHeaderBar";
 import { buildProfileHeaderData } from "./profileHeaderModel";
 import styles from "./ProfileHeader.module.css";
 import { useI18n } from "@/i18n/I18nContext";
@@ -8,8 +8,8 @@ import { useI18n } from "@/i18n/I18nContext";
 /**
  * Renders the profile cover, identity summary, stats, actions, and reputation.
  *
- * The component is intentionally presentational: derived labels and normalized
- * reputation values are supplied by the controller/model layer.
+ * The sticky top bar itself is delegated to `ProfileHeaderBar`, shared with
+ * `ProfileUnavailableState` so both states render an identical bar.
  *
  * @param {Object} props - Header props.
  * @param {Object} props.profile - Current profile entity.
@@ -62,27 +62,13 @@ export default function ProfileHeader({
 
   return (
     <>
-      <div className={styles.profileHeaderBar}>
-        {showProfileBackButton ? (
-          <IconButton
-            className={styles.backButton}
-            icon="fa-solid fa-arrow-left"
-            label={t("profile.back", {}, "Volver a la vista anterior")}
-            onClick={onBack}
-          />
-        ) : null}
-        <div className={styles.headerMeta}>
-          <span className={styles.headerTitle}>{profile.displayName}</span>
-          <span className={styles.headerHandle}>{profile.handle}</span>
-        </div>
-
-        <IconButton
-          className={styles.headerSearchButton}
-          icon="fa-solid fa-magnifying-glass"
-          label={t("profile.searchInProfile", {}, "Buscar en el perfil")}
-          onClick={onHeaderSearch}
-        />
-      </div>
+      <ProfileHeaderBar
+        title={profile.displayName}
+        handle={profile.handle}
+        showBackButton={showProfileBackButton}
+        onBack={onBack}
+        onHeaderSearch={onHeaderSearch}
+      />
 
       <header className={styles.profileHeader}>
 
@@ -133,7 +119,6 @@ export default function ProfileHeader({
           </div>
           <div className={styles.summaryActions}>
             {isOwnProfile ? (
-              // Current-user profiles expose editing instead of follow controls.
               <button
                 type="button"
                 className={styles.editProfileButton}
@@ -244,8 +229,6 @@ export default function ProfileHeader({
                   }}
                 >
                   <input
-                    // A read-only range gives assistive tech a familiar numeric
-                    // control while CSS renders the custom reputation meter.
                     type="range"
                     min="0"
                     max="120"

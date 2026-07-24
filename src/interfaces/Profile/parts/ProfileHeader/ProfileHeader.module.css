@@ -5,48 +5,6 @@
   border-bottom: 1px solid var(--border-color);
 }
 
-.profileHeaderBar {
-  position: sticky;
-  top: var(--sticky-header-offset, var(--layout-offset, 0px));
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: var(--layout-main-gap);
-  padding: 0 24px;
-  min-height: var(--profile-header-height, 76px);
-  border-bottom: 1px solid var(--border-color);
-  background-color: var(--color-surface-raised);
-  backdrop-filter: blur(12px);
-}
-
-.backButton {
-  --icon-button-size: 40px;
-  --icon-button-icon-size: 1.1rem;
-}
-
-.headerMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.headerTitle {
-  font-weight: 700;
-  color: var(--primary-color);
-  font-size: 1.2rem;
-  line-height: 1.2;
-}
-
-.headerHandle {
-  color: var(--muted-text);
-  font-size: var(--font-size-sm);
-}
-
-.headerSearchButton {
-  margin-left: auto;
-}
-
 .coverWrapper {
   position: relative;
   width: 100%;

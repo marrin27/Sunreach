@@ -64,9 +64,16 @@ const profile = {
   removeCoverageAria: "Retirer la couverture {{name}}",
   editCoverageAria: "Cliquez pour modifier la couverture {{name}}",
   unfollowTitle: "Ne plus suivre {{name}}",
-  unfollowDescription:
-    "Cela arrêtera les alertes et l'activité en vedette de ce profil sur votre accueil. Vous pouvez les suivre à nouveau à tout moment d'ici.",
+  unfollowDescription: "Cela arrêtera les alertes et l'activité en vedette de ce profil sur votre accueil. Vous pouvez les suivre à nouveau à tout moment d'ici.",
   unfollow: "Ne plus suivre",
+  loading: "Chargement du profil...",
+  thisProfile: "ce profil",
+  resolvingSession: "Résolution de votre session...",
+  loadErrorTitle: "Impossible de charger ce profil",
+  loadErrorDescription: "Un problème de connexion au serveur est survenu. Vous pouvez réessayer.",
+  notFoundTitle: "Ce profil n'existe pas",
+  notFoundDescription: "Le lien est peut-être incorrect, ou le compte n'existe plus.",
+  retry: "Réessayer",
   aria: {
     publications: "Publications du profil",
     opinions: "Opinions du profil",

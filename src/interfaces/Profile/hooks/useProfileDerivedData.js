@@ -1,42 +1,36 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
 import { readClientAuthUser } from "@/application/auth/authSession";
 import { getUserByHandle, normalizeUserHandle } from "@/repositories/user";
 import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
 import { fetchProfilePageByUserId, fetchProfilePageByHandle } from "../feature-data";
+
 function isMongoObjectId(value) {
   return /^[a-f0-9]{24}$/i.test(String(value ?? "").trim());
 }
 
-/**
- * Builds repository-backed profile data and derived display values.
- *
- * The hook centralizes profile lookup, current-user detection, menu hydration,
- * tag presence, and reputation formatting so the page component stays focused on
- * layout composition.
- *
- * @param {Object} options - Derived data inputs.
- * @param {string} options.profileHandle - Route profile handle.
- * @param {Object} [options.fallbackProfile] - Fallback profile projection.
- * @param {Function} options.showFeedback - Feedback dispatcher for menu actions.
- * @returns {Object} Profile entity plus derived flags, menu items, and reputation values.
- */
 export default function useProfileDerivedData({
   profileHandle,
   profileUserId,
   fallbackProfile,
   showFeedback,
 }) {
-  const normalizedHandle = useMemo(
-    () => normalizeUserHandle(profileHandle, fallbackProfile?.handle ?? CURRENT_USER_HANDLE),
-    [profileHandle, fallbackProfile]
-  );
+  const authenticatedUser = readClientAuthUser();
 
-  // Users are always resolved through the canonical user repository; the
-  // fallback only covers transient route state while the repository is consulted.
+  // The "/u/me" placeholder arrives without a handle. Resolve it from the
+  // authenticated session instead of silently defaulting to mock data — if
+  // the session hasn't hydrated yet, `normalizedHandle` stays null and the
+  // page shows an explicit "resolving your session" state.
+  const normalizedHandle = useMemo(() => {
+    const explicit = normalizeUserHandle(profileHandle, fallbackProfile?.handle ?? undefined);
+    if (explicit) return explicit;
+    return normalizeUserHandle(authenticatedUser?.handle) ?? null;
+  }, [profileHandle, fallbackProfile, authenticatedUser]);
+
+  const hasResolvedIdentity = Boolean(normalizedHandle);
+
   const localProfile = useMemo(
-    () => getUserByHandle(normalizedHandle, fallbackProfile),
+    () => (normalizedHandle ? getUserByHandle(normalizedHandle, fallbackProfile) : null),
     [normalizedHandle, fallbackProfile]
   );
   const localBackendUserId = isMongoObjectId(localProfile?._id)
@@ -46,22 +40,24 @@ export default function useProfileDerivedData({
       : "";
   const explicitUserId = String(profileUserId ?? "").trim();
   const resolvedUserId = explicitUserId || localBackendUserId;
-  // A resolved handle can always be looked up via `/users/by-handle`, so the
-  // backend fetch only needs a handle or an explicit id — never both.
-  const canLoadFromBackend = Boolean(resolvedUserId || normalizedHandle);
-  const [profile, setProfile] = useState(() =>
-    canLoadFromBackend ? null : localProfile
-  );
+  const canLoadFromBackend = hasResolvedIdentity && Boolean(resolvedUserId || normalizedHandle);
+
+  const [profile, setProfile] = useState(null);
   const [isProfileLoading, setIsProfileLoading] = useState(canLoadFromBackend);
   const [profileLoadError, setProfileLoadError] = useState(null);
+  const [retryToken, setRetryToken] = useState(0);
+
+  const retryProfileLoad = useCallback(() => {
+    setRetryToken((token) => token + 1);
+  }, []);
 
   useEffect(() => {
     if (!canLoadFromBackend) {
       setIsProfileLoading(false);
       setProfileLoadError(null);
-      setProfile(localProfile);
+      setProfile(hasResolvedIdentity ? localProfile : null);
     }
-  }, [canLoadFromBackend, localProfile]);
+  }, [canLoadFromBackend, hasResolvedIdentity, localProfile]);
 
   useEffect(() => {
     if (!canLoadFromBackend) {
@@ -90,8 +86,10 @@ export default function useProfileDerivedData({
       })
       .catch((error) => {
         if (isActive) {
+          // Do not mask a real backend failure with mock-derived data — the
+          // page shows an explicit error/retry state instead.
           setProfileLoadError(error);
-          setProfile(localProfile);
+          setProfile(null);
           setIsProfileLoading(false);
           // eslint-disable-next-line no-console
           console.warn("Profile backend load failed", error);
@@ -101,16 +99,13 @@ export default function useProfileDerivedData({
     return () => {
       isActive = false;
     };
-  }, [canLoadFromBackend, fallbackProfile, localProfile, normalizedHandle, resolvedUserId]);
+  }, [canLoadFromBackend, fallbackProfile, normalizedHandle, resolvedUserId, retryToken]);
 
-  const authenticatedUser = readClientAuthUser();
   const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
   const authenticatedHandle = normalizeUserHandle(authenticatedUser?.handle);
   const isOwnProfile = authenticatedUserId && resolvedUserId
     ? authenticatedUserId === resolvedUserId
-    : authenticatedHandle
-      ? authenticatedHandle === normalizedHandle
-      : normalizedHandle === normalizeUserHandle(CURRENT_USER_HANDLE);
+    : Boolean(authenticatedHandle && authenticatedHandle === normalizedHandle);
   const profileDisplayName = profile?.displayName ?? "este perfil";
   const profileInitialFollowing = profile?.isFollowing ?? false;
   const profileNotificationsEnabled = profile?.notificationsEnabled ?? false;
@@ -131,16 +126,16 @@ export default function useProfileDerivedData({
   );
 
   const reputationValue = Math.min(120, Math.max(0, Number(profile?.reputation ?? 0)));
-  // Reputation is stored on a 0..120 project scale but the header renders a
-  // percentage-like visual value, so both raw and normalized forms are exposed.
   const reputationFrac = Math.min(1, Math.max(0, reputationValue / 120));
   const reputationPercent = `${Math.round(reputationFrac * 100)}%`;
 
   return {
     normalizedHandle,
     resolvedUserId,
+    hasResolvedIdentity,
     isProfileLoading,
     profileLoadError,
+    retryProfileLoad,
     profile,
     isOwnProfile,
     profileDisplayName,

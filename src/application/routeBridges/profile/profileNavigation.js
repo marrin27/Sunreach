@@ -1,40 +1,17 @@
 import {
   appendReturnToQuery,
-  buildPathWithQuery,
   resolveSafeReturnPath,
 } from "@/application/routing/query";
 import { HOME_PATH } from "@/application/routing/paths";
 import { buildProfilePath } from "@/application/routing/viewPaths";
 import { normalizeUserHandle } from "@/repositories/user";
 
-/**
- * Removes display-only handle syntax before profile normalization.
- *
- * @param {string} value - Raw handle candidate.
- * @returns {string|null} Handle without leading `@`, or null when empty.
- */
 function normalizeHandle(value) {
   const trimmed = String(value ?? "").trim();
-  if (!trimmed) {
-    return null;
-  }
+  if (!trimmed) return null;
   return trimmed.replace(/^@+/, "");
 }
 
-/**
- * Builds a profile path with a safe return target.
- *
- * Profile navigation accepts full profile objects and nested creator payloads.
- * Backend feed authors can carry `userId`/`authorId` even when the handle is not
- * present in local fixtures, so a normalized handle is enough for routing and
- * the backend user id is forwarded as query state when available.
- *
- * @param {Object} profile - Profile-like object or entity with `createdBy`.
- * @param {Object} [options={}] - Navigation options.
- * @param {string} [options.currentPath] - Path to encode as `returnTo`.
- * @param {string} [options.fallbackPath] - Safe fallback when current path is invalid.
- * @returns {string|null} Profile path with return query, or null for unknown profiles.
- */
 export function buildProfileNavigationPath(profile, options = {}) {
   const rawHandle = normalizeHandle(profile?.handle ?? profile?.createdBy?.handle ?? null);
   const normalizedHandle = normalizeUserHandle(rawHandle);
@@ -51,21 +28,21 @@ export function buildProfileNavigationPath(profile, options = {}) {
 /**
  * Builds the sidebar route for the authenticated account profile.
  *
- * Auth user snapshots carry a backend profile id normalized as `id`; that id is
- * explicit here so Profile can call `/users/{user_id}` without treating generic
- * fixture ids as backend identities.
+ * Falls back to the `/u/me` placeholder when the handle isn't known yet (e.g.
+ * auth bootstrap hasn't resolved the user snapshot). `ProfilePage` renders a
+ * dedicated retry state for that placeholder instead of the caller silently
+ * doing nothing.
  *
  * @param {Object|null} authenticatedUser Public auth user snapshot.
- * @returns {string|null} Own-profile route with backend user id, or null.
+ * @returns {string} Own-profile route, or the `/u/me` placeholder.
  */
 export function buildAuthenticatedProfileNavigationPath(authenticatedUser) {
   const rawHandle = normalizeHandle(authenticatedUser?.handle);
   const normalizedHandle = normalizeUserHandle(rawHandle);
-  const userId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
 
-  if (!normalizedHandle || !userId) {
-    return null;
+  if (!normalizedHandle) {
+    return buildProfilePath("me");
   }
 
-  return buildPathWithQuery(buildProfilePath(normalizedHandle), { userId });
+  return buildProfilePath(normalizedHandle);
 }

@@ -64,9 +64,16 @@ const profile = {
   removeCoverageAria: "Eliminar cobertura {{name}}",
   editCoverageAria: "Haz clic para editar la cobertura {{name}}",
   unfollowTitle: "Dejar de seguir a {{name}}",
-  unfollowDescription:
-    "Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde aquí.",
+  unfollowDescription: "Esta acción detendrá los avisos y la actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde aquí.",
   unfollow: "Dejar de seguir",
+  loading: "Cargando perfil...",
+  thisProfile: "este perfil",
+  resolvingSession: "Resolviendo tu sesión...",
+  loadErrorTitle: "No se pudo cargar el perfil",
+  loadErrorDescription: "Hubo un problema al conectar con el servidor. Puedes intentarlo de nuevo.",
+  notFoundTitle: "Este perfil no existe",
+  notFoundDescription: "Puede que el enlace sea incorrecto o que la cuenta ya no exista.",
+  retry: "Reintentar",
   aria: {
     publications: "Publicaciones del perfil",
     opinions: "Opiniones del perfil",

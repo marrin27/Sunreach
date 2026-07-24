@@ -7,7 +7,7 @@ import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfi
 import { OpinionProfileProvider } from "@/components/feeds/profileActions/OpinionProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { getUserByHandle } from "@/repositories/user";
-import { ProfileAsideRail, ProfileHeader, ProfileTimeline } from "./parts";
+import { ProfileAsideRail, ProfileHeader, ProfileTimeline, ProfileUnavailableState } from "./parts";
 import ProfileEditorModal from "./parts/ProfileEditorModal";
 import { useProfileController } from "./hooks";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
@@ -21,11 +21,13 @@ import { useI18n } from "@/i18n/I18nContext";
  * Composes the profile header, timeline, aside rail, editor, media viewer, and
  * confirmation dialogs inside the shared three-column shell. Stateful behavior
  * is delegated to `useProfileController` so this file stays focused on layout
- * and provider wiring.
+ * and provider wiring. The header back button is shown for any profile except
+ * your own when reached without a return path (e.g. via the sidebar).
  *
  * @param {Object} props - Component props.
- * @param {boolean} [props.showProfileBackButton=false] - Whether to show the profile back button.
+ * @param {boolean} [props.hasReturnPath=false] - Whether the route carries a `returnTo` query param.
  * @param {string} props.profileHandle - Profile handle to display.
+ * @param {string} [props.profileUserId] - Backend user id from route query state.
  * @param {Object} [props.fallbackProfile] - Fallback profile data from route state.
  * @param {number} [props.initialScrollTop=0] - Initial scroll position.
  * @param {string} [props.initialActiveTab="news"] - Initial active tab.
@@ -33,7 +35,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @returns {import("react").ReactElement} Profile screen.
  */
 export default function ProfilePage({
-  showProfileBackButton = false,
+  hasReturnPath = false,
   profileHandle,
   profileUserId,
   fallbackProfile,
@@ -66,17 +68,25 @@ export default function ProfilePage({
 
   const profile = derivedData.profile;
 
-  if (!profile) {
-    // Missing profiles still render the app shell so sidebar navigation remains
-    // usable and the route does not collapse into a blank page.
+  // Own profile reached without return context (e.g. via the sidebar) has
+  // nowhere meaningful to go back to, so the arrow stays hidden. Any other
+  // profile, or your own profile reached with a return path (from a card,
+  // a link, etc.), always shows it.
+  const showBackButton = derivedData.isOwnProfile ? hasReturnPath : true;
+
+ if (!profile) {
     const emptyMain = (
       <section className={styles.layoutProfileFeed} aria-label={t("messages.unavailableProfile", {}, "Perfil no disponible")}>
         <div className={styles.scrollArea}>
-          <div className={styles.viewEmptyMessage}>
-            {derivedData.isProfileLoading
-              ? t("profile.loading", {}, "Cargando perfil...")
-              : t("messages.profileNotFound", {}, "No se pudo localizar el perfil solicitado.")}
-          </div>
+          <ProfileUnavailableState
+            hasResolvedIdentity={derivedData.hasResolvedIdentity}
+            isProfileLoading={derivedData.isProfileLoading}
+            profileLoadError={derivedData.profileLoadError}
+            onRetry={derivedData.retryProfileLoad}
+            handle={derivedData.normalizedHandle}
+            showBackButton={showBackButton}
+            onBack={handlers.handleBackClick}
+          />
         </div>
       </section>
     );
@@ -110,8 +120,7 @@ export default function ProfilePage({
           // the full-column detail pattern used by other interfaces.
           <ProfileHeader
             profile={profile}
-            showProfileBackButton={showProfileBackButton}
-            isOwnProfile={derivedData.isOwnProfile}
+            showProfileBackButton={showBackButton}            isOwnProfile={derivedData.isOwnProfile}
             isFollowing={detailActions.isFollowing}
             notificationsEnabled={detailActions.notificationsEnabled}
             hasProfileTags={derivedData.hasProfileTags}

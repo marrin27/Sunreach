@@ -1,19 +1,27 @@
-import {useParams, useSearchParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { resolveScopeContext } from "@/application/routeBridges/scope/scopedRouteUtils";
 import { ProfileViewRouteStandalone } from "@/application/routes/ProfileRoute";
 import NotFoundPage from "@/interfaces/NotFound";
 
+/**
+ * Connects a `/u/:handle` route segment to the Profile view.
+ *
+ * Resolves the route handle into scope context, forwards the `userId` query
+ * param for backend lookups, and reports whether a `returnTo` query param is
+ * present so `ProfilePage` can decide whether a back button makes sense.
+ *
+ * @param {Object} [props]
+ * @param {boolean} [props.withTab=false] - Whether the route includes a `:tab` segment.
+ * @returns {import("react").ReactElement}
+ */
 export default function ScopedProfileRoute({ withTab = false }) {
   const [searchParams] = useSearchParams();
   const params = useParams();
 
-  // "/u/@me" acts as a "my profile" placeholder when user data hasn't loaded
-  // yet (e.g., during auth bootstrap). The Profile page shows a fallback with
-  // instructions to retry.
   const scopeContext =
-    params.handle === "@me"
-      ? { scopeType: "profile", scopeSegment: "@me", handle: "@me" }
+    params.handle === "me"
+      ? { scopeType: "profile", scopeSegment: "me", handle: "me" }
       : resolveScopeContext(params.handle);
 
   if (!scopeContext || scopeContext.scopeType !== "profile") {
@@ -27,12 +35,9 @@ export default function ScopedProfileRoute({ withTab = false }) {
   return (
     <BrowserRouteHost>
       <ProfileViewRouteStandalone
-        profileHandle={scopeContext.handle === "@me" ? undefined : scopeContext.handle}
-        profileUserId={
-          scopeContext.handle === "@me"
-            ? searchParams.get("userId") ?? searchParams.get("me") ?? undefined
-            : searchParams.get("userId") ?? undefined
-        }
+        profileHandle={scopeContext.handle === "me" ? undefined : scopeContext.handle}
+        profileUserId={searchParams.get("userId") ?? searchParams.get("me") ?? undefined}
+        hasReturnPath={searchParams.has("returnTo")}
         initialActiveTab={withTab ? params.tab : "news"}
       />
     </BrowserRouteHost>

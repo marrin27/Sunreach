@@ -64,9 +64,16 @@ const profile = {
   removeCoverageAria: "Remove {{name}} coverage",
   editCoverageAria: "Click to edit {{name}} coverage",
   unfollowTitle: "Unfollow {{name}}",
-  unfollowDescription:
-    "This will stop alerts and featured activity from this profile on your home. You can follow again anytime from here.",
+  unfollowDescription: "This will stop alerts and featured activity from this profile on your home. You can follow again anytime from here.",
   unfollow: "Unfollow",
+  loading: "Loading profile...",
+  thisProfile: "this profile",
+  resolvingSession: "Resolving your session...",
+  loadErrorTitle: "Couldn't load this profile",
+  loadErrorDescription: "There was a problem connecting to the server. You can try again.",
+  notFoundTitle: "This profile doesn't exist",
+  notFoundDescription: "The link may be incorrect, or the account may no longer exist.",
+  retry: "Retry",
   aria: {
     publications: "Profile publications",
     opinions: "Profile opinions",
