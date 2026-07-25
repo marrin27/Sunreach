@@ -62,15 +62,13 @@ export function getSearchPeopleResults() {
 /**
  * Retrieves people search results from the backend or mock repository.
  *
+ * The /search/people endpoint does not exist on the backend, so this
+ * function always resolves from local mock data regardless of API mode.
+ *
  * @returns {Promise<Array<Object>>} People search results.
  */
 export function listSearchPeopleResults() {
-  return resolveApiOrMock({
-    path: "/search/people",
-    mockResolver: getSearchPeopleResults,
-    validate: isArrayPayload,
-    fallbackLabel: "people search",
-  });
+  return Promise.resolve(getSearchPeopleResults());
 }
 
 /**
@@ -122,3 +120,4 @@ export const SEARCH_NEWS_RESULTS = getSearchNewsResults();
  * @type {Array<Object>}
  */
 export const SEARCH_SUGGESTION_USERS = getSearchSuggestionUsers();
+

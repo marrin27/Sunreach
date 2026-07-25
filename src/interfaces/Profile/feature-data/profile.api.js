@@ -1,6 +1,6 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { adaptFeedEnvelopeItemToNews } from "@/features/feeds/repositories/feedEnvelopeAdapter";
-import { getUserByHandle } from "@/repositories/user";
+import { getUserByHandle, findUserByHandle } from "@/repositories/user";
 import { normalizeUserShape } from "@/repositories/shared";
 import { isObjectPayload } from "@/repositories/shared/apiRepository";
 
@@ -61,6 +61,14 @@ export async function fetchProfilePageByHandle(handle, fallbackProfile = {}) {
     return getUserByHandle(fallbackProfile?.handle ?? handle, fallbackProfile ?? {});
   }
 
-  const payload = await http.get(`/users/by-handle/${encodeURIComponent(safeHandle)}`);
+  // Resolve local user by handle to get the real Mongo ObjectId, then fetch
+  // by the existing /users/<userId> endpoint (by-handle endpoint does not exist).
+  const localUser = findUserByHandle(safeHandle, fallbackProfile ?? {});
+  const resolvedUserId = localUser?.id ?? "";
+  if (!resolvedUserId) {
+    return null;
+  }
+
+  const payload = await http.get(`/users/${encodeURIComponent(resolvedUserId)}`);
   return mapUserDetailPayload(payload);
 }

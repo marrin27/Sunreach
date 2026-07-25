@@ -111,15 +111,14 @@ export function getCommunityVoices() {
 /**
  * Retrieves community voices from the backend or mock repository.
  *
+ * The /explore/community-voices endpoint does not exist on the backend,
+ * so this function always resolves from local mock data regardless of
+ * API mode.
+ *
  * @returns {Promise<Array<Object>>} Hydrated community voice entries.
  */
 export function listCommunityVoices() {
-  return resolveApiOrMock({
-    path: "/explore/community-voices",
-    mockResolver: getCommunityVoices,
-    validate: isArrayPayload,
-    fallbackLabel: "community voices",
-  });
+  return Promise.resolve(getCommunityVoices());
 }
 
 /**
