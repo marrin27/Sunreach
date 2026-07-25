@@ -24,9 +24,9 @@ export const ROUTE_PATHS = {
   settingsSection: (section = ":section") => `/settings/${section}`,
   profile: (handle = ":handle") => `/u/${handle}`,
   profileTab: (handle = ":handle", tab = ":tab") => `/u/${handle}/tabs/${tab}`,
-  forums: "/f",
-  forumsSearch: "/f/search",
-  forumsTab: (tab = ":tab") => `/f/tabs/${tab}`,
+  forums: "/forums",
+  forumsSearch: "/forums/search",
+  forumsTab: (tab = ":tab") => `/forums/tabs/${tab}`,
   forumDetail: (forumId = ":forumId") => `/f/${forumId}`,
   forumDetailTab: (forumId = ":forumId", forumTab = ":forumTab") => `/f/${forumId}/tabs/${forumTab}`,
   feedDetail: (

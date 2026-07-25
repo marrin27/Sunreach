@@ -1,12 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { logFontSizeDebug, readFontSizeDomSnapshot } from "@/utils/debug/fontSizeDebug";
-import { fetchAuthenticatedUser } from "@/application/auth/authApi";
-import {
-  buildLoginPath,
-  clearClientAuthSession,
-  hasClientAuthSession,
-  persistClientAuthUser,
-} from "@/application/auth/authSession";
 
 const UiStoreContext = createContext(null);
 
@@ -82,8 +75,11 @@ function applyFontSize(size) {
 /**
  * Provides global UI preferences and client auth state.
  *
- * Auth starts as false to avoid hydration mismatches and is synchronized after
- * client hydration.
+ * Auth state (`isAuthenticated`) starts as false and is owned entirely by
+ * `AuthBootstrapGate`, which calls `setIsAuthenticated` after resolving the
+ * refresh cookie and fetching the user snapshot. This store does not attempt
+ * to resolve or refresh the session itself, avoiding a duplicate `/auth/me`
+ * call and a second, conflicting redirect-to-login path.
  *
  * @param {object} props
  * @param {import("react").ReactNode} props.children Provider subtree.
@@ -93,40 +89,6 @@ export function UiStoreProvider({ children }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [theme, setThemeState] = useState(() => getCurrentTheme());
   const [fontSize, setFontSizeState] = useState(() => getCurrentFontSize());
-
-  useEffect(() => {
-    const isLoginPath = typeof window !== "undefined" && window.location.pathname === "/login";
-    if (isLoginPath) {
-      setIsAuthenticated(false);
-      return undefined;
-    }
-
-    const hasSession = hasClientAuthSession();
-    let isMounted = true;
-    setIsAuthenticated(hasSession);
-
-    if (hasSession) {
-      fetchAuthenticatedUser()
-        .then((user) => {
-          if (!isMounted) return;
-          persistClientAuthUser(user);
-        })
-        .catch(() => {
-          if (!isMounted) return;
-          clearClientAuthSession();
-          setIsAuthenticated(false);
-
-          if (typeof window !== "undefined" && window.location.pathname !== "/login") {
-            const currentPath = `${window.location.pathname}${window.location.search}`;
-            window.location.replace(buildLoginPath(currentPath));
-          }
-        });
-    }
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
 
   useEffect(() => {
     applyTheme(theme);
@@ -172,7 +134,7 @@ export function UiStoreProvider({ children }) {
       fontSize,
       setFontSize,
     }),
-    [isAuthenticated, theme, fontSize,setFontSize]
+    [isAuthenticated, theme, fontSize, setFontSize]
   );
 
   return <UiStoreContext.Provider value={value}>{children}</UiStoreContext.Provider>;

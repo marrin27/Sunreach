@@ -13,7 +13,7 @@ import { resolveNavigationSectionLabelFromPath } from "@/application/navigation/
  * @returns {string} Active section label.
  */
 export default function resolveActiveSection({ pathname = "", state = null, navigationContext = null }) {
-  if (pathname.startsWith("/@")) {
+  if (pathname.startsWith("/u/")) {
     if (state?.profileEntryPoint === "sidebar-menu") {
       return "Perfil";
     }
