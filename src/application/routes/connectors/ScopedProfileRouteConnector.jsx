@@ -1,6 +1,6 @@
 import { useParams, useSearchParams } from "react-router-dom";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
-import { resolveScopeContext } from "@/application/routeBridges/scope/scopedRouteUtils";
+import { resolveScopeContext } from "@/application/navigation/bridges/scope/scopedRouteUtils";
 import { ProfileViewRouteStandalone } from "@/application/routes/ProfileRoute";
 import NotFoundPage from "@/interfaces/NotFound";
 

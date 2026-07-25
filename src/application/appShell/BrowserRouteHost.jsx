@@ -9,7 +9,7 @@ import { buildTrendPath, getPathForSection } from "@/application/routing/viewPat
 import {
   buildAuthenticatedProfileNavigationPath,
   buildProfileNavigationPath,
-} from "@/application/routeBridges/profile/profileNavigation";
+} from "@/application/navigation/bridges/profile/profileNavigation";
 import { logoutAuthenticatedSession } from "@/application/auth/authApi";
 import {
   buildLoginPath,

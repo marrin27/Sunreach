@@ -23,7 +23,7 @@
  * });
  */
 import { ROUTE_PATHS } from "./paths";
-import { getNavigationPath } from "@/application/routing/sections";
+import { getNavigationPath } from "@/application/navigation/sections";
 import { buildRouteQueryString } from "@/application/routing/textTokens";
 import { normalizeHomeFeedTab } from "@/application/routing/tabs/homeFeedTabs";
 import { normalizeForumsTab } from "@/application/routing/tabs/forumsTabs";

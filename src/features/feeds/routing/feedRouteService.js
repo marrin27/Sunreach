@@ -8,7 +8,7 @@
 import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/routing/query";
 import { buildRouteTextToken } from "@/application/routing/textTokens";
 import { ROUTE_PATHS } from "@/application/routing/paths";
-import { normalizeForumScope } from "@/application/routing/scopes";
+import { normalizeForumScope } from "@/application/navigation/scopes";
 import { hasUserHandle } from "@/repositories/user/selectors";
 import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "@/features/feeds/routing/feedRouteParams";
 

@@ -1,7 +1,7 @@
 import { getForoByRouteId } from "@/features/forums/repositories";
 import { normalizeUserHandle } from "@/repositories/user";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
-import { normalizeForumScope, parseScopeSegment } from "@/application/routing/scopes";
+import { normalizeForumScope, parseScopeSegment } from "@/application/navigation/scopes";
 
 /**
  * Normalizes a forum scope segment with reserved-scope fallback.
