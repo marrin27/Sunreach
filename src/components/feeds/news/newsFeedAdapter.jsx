@@ -92,14 +92,6 @@ export function createNewsCardConfig(t) {
       mediaGridButton: `${styles.mediaButton} ${styles.mediaGridButton}`.trim(),
       mediaGridCountClass: (count) => styles[`mediaGridCount${count}`],
     },
-    linkClasses: {
-      list: styles.linkPreviewList,
-      card: styles.linkPreviewCard,
-      media: styles.linkPreviewMedia,
-      content: styles.linkPreviewContent,
-      domain: styles.linkPreviewDomain,
-      title: styles.linkPreviewTitle,
-    },
   },
     buildHeader: ({ item, feedItem }) => {
     const relativeTimeLabel = formatNewsRelativeTimeLabel(feedItem.newsedAt);

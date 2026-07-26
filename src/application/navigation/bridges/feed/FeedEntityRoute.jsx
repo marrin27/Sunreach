@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import FeedEntityBrowserPage from "@/application/navigation/bridges/feed/FeedEntityBrowserPage";
-import { resolveDetailBackPathFromSearchParams } from "@/application/routeBridges/feed/feedNavigationPaths";
+import { resolveDetailBackPathFromSearchParams } from "@/application/navigation/bridges/feed/feedNavigationPaths";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { fetchFeedRouteDetail } from "@/features/feeds/repositories";
 import NotFoundPage from "@/interfaces/NotFound";

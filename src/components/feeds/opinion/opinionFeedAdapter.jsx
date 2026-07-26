@@ -122,14 +122,6 @@ export function useOpinionCardConfig(opinion) {
           mediaGridButton: `${feedCardStyles.mediaButton} ${feedCardStyles.mediaGridButton}`.trim(),
           mediaGridCountClass: (count) => feedCardStyles[`mediaGridCount${count}`],
         },
-        linkClasses: {
-          list: feedCardStyles.linkPreviewList,
-          card: feedCardStyles.linkPreviewCard,
-          media: feedCardStyles.linkPreviewMedia,
-          content: feedCardStyles.linkPreviewContent,
-          domain: feedCardStyles.linkPreviewDomain,
-          title: feedCardStyles.linkPreviewTitle,
-        },
       },
       buildHeader: ({ feedItem }) => ({
         displayName: feedItem.author?.displayName,

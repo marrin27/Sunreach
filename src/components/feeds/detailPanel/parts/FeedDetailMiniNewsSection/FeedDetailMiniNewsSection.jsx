@@ -245,14 +245,6 @@ export default function FeedDetailMiniNewsSection({
       {links.length ? (
         <FeedItemLinkPreviews
           links={links}
-          classes={{
-            list: cardStyles.linkPreviewList,
-            card: cardStyles.linkPreviewCard,
-            media: cardStyles.linkPreviewMedia,
-            content: cardStyles.linkPreviewContent,
-            domain: cardStyles.linkPreviewDomain,
-            title: cardStyles.linkPreviewTitle,
-          }}
           onLinkClick={(event) => event.stopPropagation()}
           maxItems={1}
         />

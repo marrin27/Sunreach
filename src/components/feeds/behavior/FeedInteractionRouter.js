@@ -7,7 +7,7 @@ export const FEED_INTERACTION_ACTION = {
   card: "card",
   media: "media",
   profile: "profile",
-  action: "action",
+  engagement: "engagement",   
   link: "link",
 };
 
@@ -15,7 +15,7 @@ export const FEED_INTERACTION_RESULT = {
   openMedia: "OPEN_MEDIA",
   openDetail: "OPEN_DETAIL",
   openProfile: "OPEN_PROFILE",
-  openAction: "OPEN_ACTION",
+  OpenEngagement: "OPEN_ENGAGEMENT",
   noop: "NOOP",
 };
 
@@ -121,8 +121,8 @@ export function resolveFeedInteraction({
 
   if (action === FEED_INTERACTION_ACTION.action) {
     return {
-      type: behaviorContract.onOpenAction || resolvedCapabilities.canRunAction
-        ? FEED_INTERACTION_RESULT.openAction
+      type: behaviorContract.onOpenEngagement || resolvedCapabilities.canRunEngagement
+        ? FEED_INTERACTION_RESULT.OpenEngagement
         : FEED_INTERACTION_RESULT.noop,
       entity,
       routeContext,

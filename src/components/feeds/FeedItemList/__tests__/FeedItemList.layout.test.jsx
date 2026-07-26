@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 
 import { I18nProvider } from "@/i18n/I18nContext";
-import FeedItemList from "./FeedItemList";
+import FeedItemList from "../FeedItemList";
 
 jest.mock("../news/NewsCard", () => ({
   __esModule: true,

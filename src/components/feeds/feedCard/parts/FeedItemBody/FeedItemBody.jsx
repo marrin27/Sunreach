@@ -109,7 +109,6 @@ export default function FeedItemBody({
       {!normalizedMediaItems.length ? (
         <FeedItemLinkPreviews
           links={links}
-          classes={styles.linkClasses}
           onLinkClick={(event) => event?.stopPropagation()}
           maxItems={1}
         />

@@ -1,4 +1,4 @@
-import { formatVideoTime } from "./FeedVideoPlayer.utils";
+import { formatVideoTime } from "../FeedVideoPlayer.utils";
 
 describe("FeedVideoPlayer utils", () => {
   it("formatea tiempos de video en minutos y segundos", () => {

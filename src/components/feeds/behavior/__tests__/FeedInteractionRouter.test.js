@@ -2,7 +2,7 @@ import {
   FEED_INTERACTION_ACTION,
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
-} from "./FeedInteractionRouter";
+} from "../FeedInteractionRouter";
 
 const entity = { id: "news-1", text: "News" };
 const media = { id: "media-1", type: "photo", url: "https://example.com/image.jpg" };

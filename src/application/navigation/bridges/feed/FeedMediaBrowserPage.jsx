@@ -6,7 +6,7 @@ import OpinionDetailPanel from "@/components/feeds/opinion/detailPanel/OpinionDe
 import FeedRouteService from "@/features/feeds/routing";
 import { logFeedDebug } from "@/features/feeds/routing";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
-import { buildProfileNavigationPath } from "@/application/routeBridges/profile/profileNavigation";
+import { buildProfileNavigationPath } from "@/application/navigation/bridges/profile/profileNavigation";
 import { HOME_PATH } from "@/application/routing/paths";
 
 /**

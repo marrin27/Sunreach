@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { FeedDetailPanel, OpinionDetailPanel } from "@/components/feeds";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
-import { buildProfileNavigationPath } from "@/application/routeBridges/profile/profileNavigation";
+import { buildProfileNavigationPath } from "@/application/navigation/bridges/profile/profileNavigation";
 import { HOME_PATH } from "@/application/routing/paths";
 
 /**

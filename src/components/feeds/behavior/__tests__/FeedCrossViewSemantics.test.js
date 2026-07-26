@@ -2,15 +2,15 @@ import {
   FEED_INTERACTION_ACTION,
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
-} from "./FeedInteractionRouter";
-import { createHomeFeedBehaviorContract } from "../../../interfaces/Home/adapters/HomeFeedAdapter";
-import { createHistoryFeedBehaviorContract } from "../../../interfaces/History/adapters/HistoryFeedAdapter";
-import { createProfileFeedBehaviorContract } from "../../../interfaces/Profile/adapters/ProfileFeedAdapter";
-import { createTrendDetailFeedBehaviorContract } from "../../../interfaces/Explore/TrendDetail/adapters/trendDetailFeedAdapter";
-import { createSearchResultsFeedBehaviorContract } from "../../../interfaces/Explore/SearchResults/adapters/searchResultsFeedAdapter";
-import { createListDetailFeedBehaviorContract } from "../../../interfaces/Lists/adapters/ListDetailFeedAdapter";
-import { createForumFeedBehaviorContract } from "../../../interfaces/Forums/adapters/ForumFeedAdapter";
-import { createAddNewsToListFeedBehaviorContract } from "../../../interfaces/Lists/adapters/AddNewsToListFeedAdapter";
+} from "../FeedInteractionRouter";
+import { createHomeFeedBehaviorContract } from "../../../../interfaces/Home/adapters/HomeFeedAdapter";
+import { createHistoryFeedBehaviorContract } from "../../../../interfaces/History/adapters/HistoryFeedAdapter";
+import { createProfileFeedBehaviorContract } from "../../../../interfaces/Profile/adapters/ProfileFeedAdapter";
+import { createTrendDetailFeedBehaviorContract } from "../../../../interfaces/Explore/TrendDetail/adapters/trendDetailFeedAdapter";
+import { createSearchResultsFeedBehaviorContract } from "../../../../interfaces/Explore/SearchResults/adapters/searchResultsFeedAdapter";
+import { createListDetailFeedBehaviorContract } from "../../../../interfaces/Lists/adapters/ListDetailFeedAdapter";
+import { createForumFeedBehaviorContract } from "../../../../interfaces/Forums/adapters/ForumFeedAdapter";
+import { createAddNewsToListFeedBehaviorContract } from "../../../../interfaces/Lists/adapters/AddNewsToListFeedAdapter";
 
 const entity = { id: "news-1", handle: "@radardeportivo" };
 const media = { id: "media-1", type: "photo" };

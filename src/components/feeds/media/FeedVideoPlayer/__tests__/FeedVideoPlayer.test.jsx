@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import { I18nProvider } from "@/i18n/I18nContext";
-import FeedVideoPlayer from "./FeedVideoPlayer";
+import FeedVideoPlayer from "../FeedVideoPlayer";
 
 let resizeObserverInstances = [];
 let intersectionObserverInstances = [];
