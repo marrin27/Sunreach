@@ -66,16 +66,27 @@ export function buildProfileHeaderData(profile, t) {
   const [forumMembershipsLabelPrefix = "", forumMembershipsLabelSuffix = ""] =
     forumMembershipsLabel.split(forumMembershipsCount);
 
+  const notSpecifiedLabel = t("profile.notSpecified", {}, "No especificado");
+  const hasBio = Boolean(String(safeProfile.bio ?? "").trim());
+  const hasLocation = Boolean(String(safeProfile.location ?? "").trim());
+  const hasWebsite = Boolean(String(safeProfile.website ?? "").trim());
+  const hasEmail = Boolean(String(safeProfile.email ?? "").trim());
+  const joinedText = formatJoinedLabel(safeProfile.joined, t);
+
   return {
     profileDisplayName: safeProfile.displayName ?? t("profile.thisProfile", {}, "este perfil"),
     coverAlt: safeProfile.coverAlt ?? t("profile.coverAlt", {}, "Imagen de cabecera del perfil"),
     avatarAlt: t("profile.avatarAlt", { name: safeProfile.displayName ?? t("nav.items.profile", {}, "perfil") }, "Avatar de {{name}}"),
-    joinedLabel: formatJoinedLabel(safeProfile.joined, t),
-    // Normalize website links to absolute URLs while keeping the displayed text
-    // exactly as stored on the profile.
-    websiteHref: safeProfile.website
+    bio: hasBio ? safeProfile.bio : notSpecifiedLabel,
+    location: hasLocation ? safeProfile.location : notSpecifiedLabel,
+    hasWebsite,
+    websiteLabel: hasWebsite ? safeProfile.website : notSpecifiedLabel,
+    websiteHref: hasWebsite
       ? `https://${safeProfile.website.replace(/^https?:\/\//i, "")}`
       : null,
+    hasEmail,
+    emailLabel: hasEmail ? safeProfile.email : notSpecifiedLabel,
+    joinedLabel: joinedText || notSpecifiedLabel,
     statsItems: [
       {
         id: "news",

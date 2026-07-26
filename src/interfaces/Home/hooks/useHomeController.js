@@ -110,8 +110,8 @@ export default function useHomeController({
   }, [composer]);
 
   const featuredSources = isMockApiMode()
-    ? HOME_SOURCES
-    : buildHomeSourcesFromFeed(feedState.homeFeedNews);
+  ? HOME_SOURCES
+  : buildHomeSourcesFromFeed(feedState.timelineNews);
 
   return {
     shouldRenderFullLayout,

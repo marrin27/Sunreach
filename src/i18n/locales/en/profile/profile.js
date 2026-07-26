@@ -73,6 +73,7 @@ const profile = {
   loadErrorDescription: "There was a problem connecting to the server. You can try again.",
   notFoundTitle: "This profile doesn't exist",
   notFoundDescription: "The link may be incorrect, or the account may no longer exist.",
+  notSpecified: "Not specified",
   retry: "Retry",
   aria: {
     publications: "Profile publications",

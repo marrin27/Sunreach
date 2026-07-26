@@ -57,8 +57,8 @@ export default function ProfileHeader({
   buildCropImageStyle,
 }) {
   const { t } = useI18n();
-  const { profileDisplayName, coverAlt, avatarAlt, websiteHref, statsItems, joinedLabel } =
-    buildProfileHeaderData(profile, t);
+  const { profileDisplayName, coverAlt, avatarAlt, bio, location, hasWebsite, websiteLabel, websiteHref, hasEmail, emailLabel, statsItems, joinedLabel } =
+  buildProfileHeaderData(profile, t);
 
   return (
     <>
@@ -160,36 +160,35 @@ export default function ProfileHeader({
             <span className={styles.profileHandle}>{profile.handle}</span>
           </div>
           <div className={styles.profilePronouns}>
-            <p className={styles.profileBio}>{profile.bio}</p>
+            <p className={styles.profileBio}>{bio}</p>
             <ul className={styles.metaList}>
               <li className={styles.metaItem}>
                 <i className={`fa-solid fa-location-dot ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
-                <span>{profile.location}</span>
+                <span>{location}</span>
               </li>
-              {profile.website ? (
-                <li className={styles.metaItem}>
-                  <i className={`fa-solid fa-link ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
-                  <a
-                    className={`${styles.metaLink} ${styles.actionLink}`.trim()}
-                    href={websiteHref}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {profile.website}
+              <li className={styles.metaItem}>
+                <i className={`fa-solid fa-link ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
+                {hasWebsite ? (
+                  <a className={`${styles.metaLink} ${styles.actionLink}`.trim()} href={websiteHref} target="_blank" rel="noreferrer">
+                    {websiteLabel}
                   </a>
-                </li>
-              ) : null}
-              {profile.email ? (
-                <li className={styles.metaItem}>
-                  <i className={`fa-regular fa-envelope ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
-                  <a className={`${styles.metaLink} ${styles.actionLink}`.trim()} href={`mailto:${profile.email}`}>
-                    {profile.email}
+                ) : (
+                  <span>{websiteLabel}</span>
+                )}
+              </li>
+              <li className={styles.metaItem}>
+                <i className={`fa-regular fa-envelope ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
+                {hasEmail ? (
+                  <a className={`${styles.metaLink} ${styles.actionLink}`.trim()} href={`mailto:${emailLabel}`}>
+                    {emailLabel}
                   </a>
-                </li>
-              ) : null}
+                ) : (
+                  <span>{emailLabel}</span>
+                )}
+              </li>
               <li className={styles.metaItem}>
                 <i className={`fa-regular fa-calendar ${styles.metaIcon}`.trim()} aria-hidden="true"></i>
-                <span>{joinedLabel || profile.joined}</span>
+                <span>{joinedLabel}</span>
               </li>
             </ul>
           </div>

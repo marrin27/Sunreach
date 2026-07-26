@@ -73,6 +73,7 @@ const profile = {
   loadErrorDescription: "Hubo un problema al conectar con el servidor. Puedes intentarlo de nuevo.",
   notFoundTitle: "Este perfil no existe",
   notFoundDescription: "Puede que el enlace sea incorrecto o que la cuenta ya no exista.",
+  notSpecified: "No especificado",
   retry: "Reintentar",
   aria: {
     publications: "Publicaciones del perfil",

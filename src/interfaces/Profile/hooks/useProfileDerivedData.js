@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { readClientAuthUser } from "@/application/auth/authSession";
 import { getUserByHandle, normalizeUserHandle } from "@/repositories/user";
 import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
-import { fetchProfilePageByUserId, fetchProfilePageByHandle } from "../feature-data";
+import { fetchProfilePage } from "../feature-data";
 
 function isMongoObjectId(value) {
   return /^[a-f0-9]{24}$/i.test(String(value ?? "").trim());
@@ -38,9 +38,10 @@ export default function useProfileDerivedData({
     : isMongoObjectId(localProfile?.id)
       ? localProfile.id
       : "";
-  const explicitUserId = String(profileUserId ?? "").trim();
+  const explicitUserId = isMongoObjectId(profileUserId) ? String(profileUserId).trim() : "";
   const resolvedUserId = explicitUserId || localBackendUserId;
-  const canLoadFromBackend = hasResolvedIdentity && Boolean(resolvedUserId || normalizedHandle);
+  const identifier = resolvedUserId || normalizedHandle;
+  const canLoadFromBackend = hasResolvedIdentity && Boolean(identifier);
 
   const [profile, setProfile] = useState(null);
   const [isProfileLoading, setIsProfileLoading] = useState(canLoadFromBackend);
@@ -73,9 +74,7 @@ export default function useProfileDerivedData({
       handle: normalizedHandle ?? fallbackProfile?.handle,
     };
 
-    const loadProfile = resolvedUserId
-      ? fetchProfilePageByUserId(resolvedUserId, fallback)
-      : fetchProfilePageByHandle(normalizedHandle, fallback);
+    const loadProfile = fetchProfilePage(identifier, fallback);
 
     loadProfile
       .then((backendUser) => {
@@ -99,7 +98,7 @@ export default function useProfileDerivedData({
     return () => {
       isActive = false;
     };
-  }, [canLoadFromBackend, fallbackProfile, normalizedHandle, resolvedUserId, retryToken]);
+  }, [identifier,canLoadFromBackend, fallbackProfile, normalizedHandle, resolvedUserId, retryToken]);
 
   const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
   const authenticatedHandle = normalizeUserHandle(authenticatedUser?.handle);
