@@ -1,100 +1,79 @@
-/**
- * Raw mock datasets for the Following experience.
- *
- * Consumers should read hydrated rows from
- * `features/following/repositories/followingRepository` so user identity
- * fields stay aligned with the canonical user registry.
- */
+import {
+  CANONICAL_USERS,
+  listCanonicalFollowingForHandle,
+  normalizeCanonicalHandle,
+} from "./canonical";
+import { CURRENT_USER_HANDLE } from "./users";
 
-/**
- * User rows for the Following interface.
- *
- * @type {Array<Object>}
- */
-export const FOLLOWING_USERS_DATASET = [
-  {
-    id: "agencia-global",
-    displayName: "Agencia Global",
-    handle: "@agenciaglobal",
-    initials: "AG",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80",
-    followerCount: 125000,
-    summary:
-      "Centraliza verificaciones internacionales en coordinación con redacciones locales asociadas.",
+const FOLLOWING_UI_METADATA = {
+  "@agenciaglobal": {
     hasUnseenContent: true,
     notificationsEnabled: true,
-    tags: ["Coberturas globales", "Verificación", "Redes colaborativas"],
+    tags: ["Coberturas globales", "Verificacion", "Redes colaborativas"],
   },
-  {
-    id: "alerta-ciudadana-bilbao",
-    displayName: "Alerta Ciudadana Bilbao",
-    handle: "@BilbaoVigilante",
-    initials: "AB",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80",
-    followerCount: 58000,
-    summary:
-      "Red vecinal que coordina incidencias urbanas, cortes de tráfico y alertas climáticas en tiempo real.",
+  "@bilbaovigilante": {
     hasUnseenContent: false,
     notificationsEnabled: true,
-    tags: ["Movilidad urbana", "Alertas climáticas", "Redes de apoyo"],
+    tags: ["Movilidad urbana", "Alertas climaticas", "Redes de apoyo"],
   },
-  {
-    id: "radio-costa-comunitaria",
-    displayName: "Radio Costa Comunitaria",
-    handle: "@RadioCosta",
-    initials: "RC",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=200&q=80",
-    followerCount: 31000,
-    summary:
-      "Emisora colaborativa que produce boletines ciudadanos sobre litoral, mareas y redes de apoyo costeras.",
+  "@radiocosta": {
     hasUnseenContent: true,
     notificationsEnabled: false,
-    tags: ["Alertas marítimas", "Redes de apoyo", "Voluntariado costero"],
+    tags: ["Alertas maritimas", "Redes de apoyo", "Voluntariado costero"],
   },
-  {
-    id: "movilidad-sevilla",
-    displayName: "Movilidad Sevilla",
-    handle: "@SevillaMueve",
-    initials: "MS",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1536148935331-408321065b18?auto=format&fit=crop&w=200&q=80",
-    followerCount: 44000,
-    summary:
-      "Equipo que monitoriza transporte público, desvíos de tráfico y eventos masivos en Andalucía.",
+  "@sevillamueve": {
     hasUnseenContent: false,
     notificationsEnabled: true,
     tags: ["Movilidad urbana", "Datos abiertos", "Eventos en directo"],
   },
-];
+};
+
+const FOLLOWING_SUGGESTION_REASONS = {
+  "@monitorciudad": "Publica alertas verificadas sobre transito, clima y servicios urbanos",
+  "@salud_24h": "Comparte partes sanitarios y contexto preventivo para coberturas locales",
+  "@agendacultural": "Agrupa eventos confirmados y avisos culturales de interes comunitario",
+};
+
+/**
+ * User rows for the Following interface derived from canonical follows.
+ *
+ * @type {Array<Object>}
+ */
+export const FOLLOWING_USERS_DATASET = listCanonicalFollowingForHandle(
+  CURRENT_USER_HANDLE
+).map((user) => {
+  const metadata = FOLLOWING_UI_METADATA[normalizeCanonicalHandle(user.handle)] ?? {};
+
+  return {
+    id: user.id ?? user._id,
+    handle: user.handle,
+    followerCount: user.stats?.followers ?? 0,
+    summary: user.bio,
+    hasUnseenContent: metadata.hasUnseenContent ?? false,
+    notificationsEnabled: metadata.notificationsEnabled ?? true,
+    tags: metadata.tags ?? user.tags ?? [],
+  };
+});
 
 /**
  * Suggested user rows for the Following aside and discovery flows.
  *
  * @type {Array<Object>}
  */
-export const FOLLOWING_SUGGESTIONS_DATASET = [
-  {
-    id: "laboratorio-clima",
-    displayName: "Laboratorio Clima Urbano",
-    handle: "@climaurbano",
-    reason: "Comparte alertas hiperlocales sobre eventos meteorológicos extremos",
-    initials: "LC",
-  },
-  {
-    id: "datosmovilidad",
-    displayName: "Datos de Movilidad",
-    handle: "@datosmovilidad",
-    reason: "Publica tableros abiertos de transporte y tráfico en grandes ciudades",
-    initials: "DM",
-  },
-  {
-    id: "rescate-costero",
-    displayName: "Rescate Costero",
-    handle: "@rescatecostero",
-    reason: "Organiza cadenas de voluntariado para litoral y comunidades pesqueras",
-    initials: "RC",
-  },
-];
+export const FOLLOWING_SUGGESTIONS_DATASET = Object.entries(
+  FOLLOWING_SUGGESTION_REASONS
+)
+  .map(([handle, reason]) => {
+    const user = CANONICAL_USERS.find(
+      (candidate) => normalizeCanonicalHandle(candidate.handle) === handle
+    );
+
+    return user
+      ? {
+          id: user.id ?? user._id,
+          handle: user.handle,
+          reason,
+        }
+      : null;
+  })
+  .filter(Boolean);

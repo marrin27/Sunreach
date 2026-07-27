@@ -3,6 +3,7 @@ export default {
   setupFilesAfterEnv: ["<rootDir>/src/setupTests.js"],
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
+    "^@docs/(.*)$": "<rootDir>/docs/$1",
     "\\.(css|less|sass|scss)$": "<rootDir>/src/test-utils/styleMock.js",
   },
   transform: {

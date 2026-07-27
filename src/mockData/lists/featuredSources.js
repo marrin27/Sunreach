@@ -1,22 +1,26 @@
+import { CANONICAL_USERS, normalizeCanonicalHandle } from "../canonical";
+
+const FEATURED_SOURCE_DESCRIPTIONS = {
+  "@monitorciudad": "Alertas de movilidad y avisos civicos que se sincronizan con tus listas prioritarias.",
+  "@agendacultural": "Eventos confirmados por la comunidad para completar listas tematicas.",
+  "@datapublica": "Resumenes de datos publicos y servicios municipales listos para guardar.",
+};
+
 /**
  * Featured source handles and metadata for list-related aside rails.
  *
  * @type {Array<Object>}
  */
-export const LISTS_FEATURED_SOURCES_DATASET = [
-  {
-    "id": "listas-renovables",
-    "handle": "@radar_vecinal",
-    "description": "Alertas de movilidad y avisos cívicos que se sincronizan con tus listas prioritarias."
-  },
-  {
-    "id": "listas-cultura",
-    "handle": "@agenda_comunitaria",
-    "description": "Eventos confirmados por la comunidad para que completes listas temáticas sin buscarlos de nuevo."
-  },
-  {
-    "id": "listas-servicios",
-    "handle": "@senal_urbana",
-    "description": "Resúmenes diarios de servicios municipales listos para guardar en 'Ver más tarde'."
-  }
-];
+export const LISTS_FEATURED_SOURCES_DATASET = Object.entries(
+  FEATURED_SOURCE_DESCRIPTIONS
+).map(([handle, description]) => {
+  const user = CANONICAL_USERS.find(
+    (candidate) => normalizeCanonicalHandle(candidate.handle) === handle
+  );
+
+  return {
+    id: user?.id ?? user?._id ?? handle.slice(1),
+    handle: user?.handle ?? handle,
+    description,
+  };
+});

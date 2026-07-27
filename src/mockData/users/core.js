@@ -1,9 +1,9 @@
-import rawUsers from "@docs/mongodb-model/collections/users.json";
+import { CANONICAL_USERS, normalizeCanonicalHandle } from "../canonical";
 
 /**
  * Canonical user records keyed by normalized handle (lowercase, with @).
  *
- * Derived from docs/mongodb-model/collections/users.json — the single source
+ * Derived from docs/mongodb-model/collections/users.json - the single source
  * of truth for user identity. Do not add users here manually; update the docs
  * collection instead.
  *
@@ -13,11 +13,5 @@ import rawUsers from "@docs/mongodb-model/collections/users.json";
  * @type {Record<string, Object>}
  */
 export const USER_CORE_DATASET = Object.fromEntries(
-  rawUsers.map((user) => {
-    const handle = user.handle;
-    const normalizedKey = `@${(handle.startsWith("@") ? handle.slice(1) : handle).toLowerCase()}`;
-    const { passwordHash, emailNormalized, handleNormalized, isActive, ...rest } = user;
-
-    return [normalizedKey, rest];
-  })
+  CANONICAL_USERS.map((user) => [normalizeCanonicalHandle(user.handle), user])
 );

@@ -1,126 +1,29 @@
-/**
- * Mock people search results.
- *
- * @type {Array<Object>}
- */
-export const SEARCH_PEOPLE_RESULTS_DATASET = [
-  {
-    "handle": "@AlbaNovoa",
-    "role": "Editora en Horizonte Diario",
-    "bio": "Curadora de historias emergentes y responsable del boletín matutino."
-  },
-  {
-    "handle": "@RescarzaTV",
-    "role": "Corresponsal en Ruta Internacional",
-    "bio": "Cubre cumbres globales con foco en verificación y contexto regional."
-  },
-  {
-    "handle": "@InesOviedo_",
-    "role": "Reportera de campo en Red Andina",
-    "bio": "Relata transformaciones urbanas con enfoque en derechos ciudadanos."
-  },
-  {
-    "handle": "@tllarena",
-    "role": "Productor ejecutivo en Señal Local",
-    "bio": "Coordina enlaces en directo y la verificación audiovisual en redacciones."
-  },
-  {
-    "handle": "@LauraSantiso",
-    "role": "Analista de datos en Radar Público",
-    "bio": "Traduciendo datasets gubernamentales en historias aptas para el público."
-  }
-];
+import { CANONICAL_USERS, listCanonicalNews } from "./canonical";
+
+const SEARCH_ROLE_BY_HANDLE = {
+  "@laracampos": "Reportera de campo en Red Andina",
+  "@marcosvidal": "Analista de datos en Radar Publico",
+  "@nuriReporter": "Editora en Horizonte Diario",
+  "@psinfiltro": "Productor ejecutivo en Senal Local",
+  "@an_brussels": "Corresponsal en Ruta Internacional",
+};
 
 /**
- * Mock news search results.
+ * Mock people search results derived from canonical users.
  *
  * @type {Array<Object>}
  */
-export const SEARCH_NEWS_RESULTS_DATASET = [
-  {
-    id: "noticia-movilidad-1",
-    displayName: "Alba Novoa",
-    handle: "@AlbaNovoa",
-    initials: "AN",
-    tone: "Editora en Horizonte Diario",
-    newsedAt: "2025-11-21T22:14:22.248558Z",
-    text:
-      "Coordinamos con movilidad la nueva señalización temporal para mantener despejada la vía principal durante la cumbre.",
-    media:
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80",
-    reputation: {
-      status: "veraz",
-      updatedAt: "2025-11-21T22:30:00.000Z",
-    },
-    stats: {
-      replies: 12,
-      retweets: 48,
-      likes: 286,
-      dislikes: 1,
-      views: 5800,
-    },
-  },
-  {
-    id: "noticia-movilidad-2",
-    displayName: "Raúl Escarza",
-    handle: "@RescarzaTV",
-    initials: "RE",
-    tone: "Corresponsal en Ruta Internacional",
-    newsedAt: "2025-11-21T22:10:22.248558Z",
-    text:
-      "Desde la sala de prensa confirman que las delegaciones coordinan traslados sostenibles para minimizar los cortes urbanos.",
-    reputation: {
-      status: "no-verificada",
-      updatedAt: null,
-    },
-    stats: {
-      replies: 7,
-      retweets: 26,
-      likes: 194,
-      dislikes: 0,
-      views: 4300,
-    },
-  },
-  {
-    id: "noticia-movilidad-3",
-    displayName: "Inés Oviedo",
-    handle: "@InesOviedo_",
-    initials: "IO",
-    tone: "Reportera de campo en Red Andina",
-    newsedAt: "2025-11-21T22:02:22.248558Z",
-    text:
-      "Mapeamos puntos de embarque para que vecindarios puedan anticipar desvíos y servicios especiales esta tarde.",
-    reputation: {
-      status: "dudosa",
-      updatedAt: "2025-11-21T22:22:00.000Z",
-    },
-    stats: {
-      replies: 9,
-      retweets: 32,
-      likes: 210,
-      dislikes: 0,
-      views: 3900,
-    },
-  },
-  {
-    id: "noticia-movilidad-4",
-    displayName: "Laura Santiso",
-    handle: "@LauraSantiso",
-    initials: "LS",
-    tone: "Analista de datos en Radar Público",
-    newsedAt: "2025-11-21T21:48:22.248558Z",
-    text:
-      "Publicamos tablero con tiempos de viaje estimados y capas de transporte compartido para planificar recorridos.",
-    reputation: {
-      status: "falsa",
-      updatedAt: "2025-11-21T22:05:00.000Z",
-    },
-    stats: {
-      replies: 5,
-      retweets: 21,
-      likes: 176,
-      dislikes: 0,
-      views: 3400,
-    },
-  },
-];
+export const SEARCH_PEOPLE_RESULTS_DATASET = CANONICAL_USERS.filter((user) =>
+  Object.prototype.hasOwnProperty.call(SEARCH_ROLE_BY_HANDLE, user.handle)
+).map((user) => ({
+  handle: user.handle,
+  role: SEARCH_ROLE_BY_HANDLE[user.handle],
+  bio: user.bio,
+}));
+
+/**
+ * Mock news search results derived from canonical feeds.
+ *
+ * @type {Array<Object>}
+ */
+export const SEARCH_NEWS_RESULTS_DATASET = listCanonicalNews({ limit: 4 });

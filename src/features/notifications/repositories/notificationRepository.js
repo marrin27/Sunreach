@@ -7,6 +7,10 @@
  */
 import { buildMockNews } from "../../feeds/entities/news/selectors";
 import {
+  adaptCanonicalFeedToMockNews,
+  canonicalUsersById,
+  getCanonicalCommentById,
+  getCanonicalFeedById,
   NOTIFICATION_NEWS_SEED_DATE,
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TEMPLATES,
@@ -73,11 +77,18 @@ function findReply(comment, replyId) {
  * @returns {Object} Notification payload before user hydration and validation.
  */
 function resolveNotificationPayload(template, news) {
-  const sourceNews = findNews(news, template.source?.newsId);
+  const canonicalFeed = getCanonicalFeedById(template.source?.feedId);
+  const sourceNews = canonicalFeed
+    ? adaptCanonicalFeedToMockNews(canonicalFeed)
+    : findNews(news, template.source?.newsId);
 
   if (template.source?.kind === "reply") {
-    const sourceComment = findComment(sourceNews, template.source.commentId);
-    const sourceReply = findReply(sourceComment, template.source.replyId);
+    const sourceComment =
+      getCanonicalCommentById(template.source.commentId) ??
+      findComment(sourceNews, template.source.commentId);
+    const sourceReply =
+      getCanonicalCommentById(template.source.replyId) ??
+      findReply(sourceComment, template.source.replyId);
 
     return {
       id: template.id,
@@ -91,11 +102,13 @@ function resolveNotificationPayload(template, news) {
     };
   }
 
-  if (template.type === "foros") {
+  if (template.type === "forums") {
+    const actor = canonicalUsersById.get(template.actorId);
+
     return {
       id: template.id,
       type: template.type,
-      ...template.actor,
+      handle: actor?.handle,
       newsedAt: resolveNewsedAt(sourceNews),
       eventText: template.eventText,
       contentText: sourceNews?.text,
@@ -138,11 +151,11 @@ function isNotificationValid(notification) {
     return false;
   }
 
-  if (notification.type === "respuestas") {
+  if (notification.type === "replies") {
     return Boolean(notification.targetNewsId && notification.targetCommentId);
   }
 
-  if (notification.type === "foros") {
+  if (notification.type === "forums") {
     return true;
   }
 
