@@ -1,5 +1,5 @@
-import { USER_DATASET } from "../../mockData/users";
-import { normalizeUserShape } from "../shared/normalizers";
+import { USER_DATASET } from "../../../mockData/users";
+import { normalizeUserShape } from "../../../shared/normalizers";
 import {
   buildFallbackUser,
   hydrateUserEntryWithResolver,

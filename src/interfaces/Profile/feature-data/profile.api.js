@@ -1,8 +1,8 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { adaptFeedEnvelopeItemToNews } from "@/features/feeds/repositories/feedEnvelopeAdapter";
-import { getUserByHandle } from "@/repositories/user";
-import { normalizeUserShape } from "@/repositories/shared";
-import { isObjectPayload } from "@/repositories/shared/apiRepository";
+import { getUserByHandle } from "@/features/user/repositories";
+import { normalizeUserShape } from "@/shared";
+import { isObjectPayload } from "@/shared/apiRepository";
 
 function mapUserDetailPayload(payload) {
   if (!isObjectPayload(payload) || !isObjectPayload(payload.user)) {

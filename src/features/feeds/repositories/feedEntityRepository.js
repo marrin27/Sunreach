@@ -5,8 +5,8 @@
  * User timelines, or Forums. This repository centralizes lookup order so
  * route code does not import every domain dataset directly.
  */
-import { buildMockNews } from "@/repositories/news/selectors";
-import { getOpinionById } from "@/repositories/opinion/selectors";
+import { buildMockNews } from "@/features/feeds/entities/news/selectors";
+import { getOpinionById } from "@/features/feeds/entities/opinion/selectors";
 import { getListsOverview } from "@/features/lists/repositories/lists.repository";
 import { getNotificationNews } from "@/features/notifications/repositories/notificationRepository";
 import { getHistoryNews } from "@/features/history/repositories/historyRepository";
@@ -17,7 +17,7 @@ import {
   getForoOpinionItems,
   getForoPublications,
 } from "@/features/forums/repositories";
-import { getAllUsers } from "@/repositories/user/selectors";
+import { getAllUsers } from "@/features/user/repositories/selectors";
 import {
   findFeedByIdOrPublicId,
   adaptFeedDocumentToUiEntity,

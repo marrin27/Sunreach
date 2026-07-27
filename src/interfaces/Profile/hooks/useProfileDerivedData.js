@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { readClientAuthUser } from "@/application/auth/authSession";
-import { getUserByHandle, normalizeUserHandle } from "@/repositories/user";
+import { getUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
 import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
 import { fetchProfilePage } from "../feature-data";
 

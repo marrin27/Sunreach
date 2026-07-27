@@ -1,6 +1,6 @@
-import { hydrateCommentThread, hydrateNewsCollection } from "../shared/hydration";
-import { normalizeNewsShape } from "../shared/normalizers";
-import { hydrateUserEntry } from "../user/selectors";
+import { hydrateCommentThread, hydrateNewsCollection } from "../../../../shared/hydration";
+import { normalizeNewsShape } from "../../../../shared/normalizers";
+import { hydrateUserEntry } from "../../../user/repositories/selectors";
 import { buildNewsReputation } from "./normalizers";
 
 /**

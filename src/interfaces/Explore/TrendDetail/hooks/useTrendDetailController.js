@@ -17,8 +17,8 @@ import {
 } from "../../feature-data/explore.trends";
 import { getInitials } from "../../../../utils/text";
 import { buildTrendNews } from "../feature-data/trendDetail.news";
-import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
-import { getUserByHandle } from "@/repositories/user";
+import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { getUserByHandle } from "@/features/user/repositories";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import useParallelAsideScroll from "../../../../hooks/useParallelAsideScroll";
 import { useScrollRestore } from "../../../../hooks/useScrollRestore";

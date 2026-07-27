@@ -8,10 +8,10 @@ import {
   LISTS_FEATURED_SOURCES_DATASET,
   LISTS_OVERVIEW_DATASET,
 } from "../../../mockData/lists";
-import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
-import { hydrateNewsCollection, hydrateUserCollection } from "../../../repositories/shared/hydration";
-import { normalizeListShape } from "../../../repositories/shared/normalizers";
-import { hydrateUserEntry } from "../../../repositories/user/selectors";
+import { isArrayPayload, resolveApiOrMock } from "../../../shared/apiRepository";
+import { hydrateNewsCollection, hydrateUserCollection } from "../../../shared/hydration";
+import { normalizeListShape } from "../../../shared/normalizers";
+import { hydrateUserEntry } from "../../user/repositories/selectors";
 
 /**
  * Hydrates one list overview entry into the canonical list shape.

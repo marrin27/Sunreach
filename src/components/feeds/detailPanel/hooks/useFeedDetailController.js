@@ -18,8 +18,8 @@ import {
   validateMediaFile,
 } from "../../../../utils/mediaValidation";
 import { uploadMediaFile } from "../../../../features/media/repositories";
-import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
-import { normalizeUserHandle } from "../../../../repositories/user/normalizers";
+import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { normalizeUserHandle } from "../../../../features/user/repositories/normalizers";
 import { useMediaPlayback } from "@/components/feeds/media/context/MediaPlaybackContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import useFeedRouteBridge from "../../../../features/feeds/routing/useFeedRouteBridge";

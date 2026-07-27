@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useI18n } from "@/i18n/I18nContext";
 import { FORUM_ROLE } from "../../../../features/forums/repositories";
-import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
-import { normalizeUserHandle } from "@/repositories/user";
+import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { normalizeUserHandle } from "@/features/user/repositories";
 
 /**
  * Coordinates the forum detail screen state that depends on the selected forum,

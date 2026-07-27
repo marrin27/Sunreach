@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 import { LIST_LIMITS } from "../model/listLimits";
 import { LISTS_OVERVIEW, listListsOverview } from "../repositories/lists.repository";
-import { CURRENT_USER_HANDLE, getUserByHandle } from "@/repositories/user";
+import { CURRENT_USER_HANDLE, getUserByHandle } from "@/features/user/repositories";
 
 const UserListsContext = createContext();
 

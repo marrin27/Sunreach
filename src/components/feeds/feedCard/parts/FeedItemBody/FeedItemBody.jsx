@@ -1,4 +1,4 @@
-import { CURRENT_USER_HANDLE } from "@/repositories/user";
+import { CURRENT_USER_HANDLE } from "@/features/user/repositories";
 import partStyles from "./FeedItemBody.module.css";
 import FeedItemActions from "../../../actions/FeedItemActionsBar";
 import { useI18n } from "@/i18n/I18nContext";

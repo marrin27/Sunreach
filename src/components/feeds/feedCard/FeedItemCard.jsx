@@ -7,7 +7,7 @@ import {
   repostFeedItem,
   voteFeedItem,
 } from "@/features/feeds/repositories";
-import { getUserByHandle } from "../../../repositories/user/selectors";
+import { getUserByHandle } from "../../../features/user/repositories/selectors";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader/FeedItemHeader";
 import FeedItemBody from "./parts/FeedItemBody/FeedItemBody";

@@ -3,10 +3,10 @@ import { createPortal } from "react-dom";
 import IconButton from "../../uiUtils/IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "../../../utils/date";
-import { getUserByHandle } from "../../../repositories/user/selectors";
+import { getUserByHandle } from "../../../features/user/repositories/selectors";
 import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
-import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
+import { resolveNewsedAt } from "../../../shared/dateContract";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";

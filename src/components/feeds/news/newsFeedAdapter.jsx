@@ -5,7 +5,7 @@ import NewsStatusLabel from "../shared/NewsStatusLabel";
 import TagChip from "../../uiUtils/TagChip";
 import styles from "../feedCard/FeedItemCard.module.css";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
-import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
+import { resolveNewsedAt } from "../../../shared/dateContract";
 
 /**
  * Converts a domain news entity into the normalized feed-card item shape.

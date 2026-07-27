@@ -7,7 +7,7 @@ import { useListDetailContext } from "../contexts/ListDetailContext";
 import { buildListMetaLabel, getListPermissions } from "../model/listPermissionsModel";
 import ListDetailHeader from "./parts/ListDetailHeader/ListDetailHeader";
 import ListDetailNews from "./parts/ListDetailNews/ListDetailNews";
-import { toNewsTimestamp } from "../../../repositories/shared/dateContract";
+import { toNewsTimestamp } from "../../../shared/dateContract";
 
 /**
  * Renders the detailed view for one list.

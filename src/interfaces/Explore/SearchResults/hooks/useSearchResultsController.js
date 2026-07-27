@@ -29,7 +29,7 @@ import useQueryHydration from "../../../../hooks/useQueryHydration";
 import useRememberState from "../../../../hooks/useRememberState";
 import { useScrollRestore } from "../../../../hooks/useScrollRestore";
 import useViewNavigationActions from "../../../../hooks/useViewNavigationActions";
-import { getUserByHandle } from "../../../../repositories/user/selectors";
+import { getUserByHandle } from "../../../../features/user/repositories/selectors";
 import { getInitials } from "../../../../utils/text";
 import useParallelAsideScroll from "../../../../hooks/useParallelAsideScroll";
 import {

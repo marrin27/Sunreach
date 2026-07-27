@@ -1,5 +1,5 @@
 import { getInitials } from "../../../../../utils/text";
-import { getUserByHandle } from "../../../../../repositories/user/selectors";
+import { getUserByHandle } from "../../../../../features/user/repositories/selectors";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PeopleResultsList.module.css";
 

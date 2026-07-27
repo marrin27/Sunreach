@@ -1,4 +1,4 @@
-import { USER_LIMITS } from "./userLimits";
+import { USER_LIMITS } from "../model/userLimits";
 
 /**
  * User data transformation and normalization utilities.

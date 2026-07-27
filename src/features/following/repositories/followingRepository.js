@@ -10,8 +10,8 @@ import {
   FOLLOWING_SUGGESTIONS_DATASET,
 } from "../../../mockData/following";
 import http, { isMockApiMode } from "../../../api/httpClient";
-import { hydrateUserEntry } from "../../../repositories/user/selectors";
-import { normalizeUserShape } from "../../../repositories/shared/normalizers";
+import { hydrateUserEntry } from "../../user/repositories/selectors";
+import { normalizeUserShape } from "../../../shared/normalizers";
 
 /**
  * Retrieves users followed by the current user.

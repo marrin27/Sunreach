@@ -14,8 +14,8 @@ import {
 import { getTrendSinceLabelKey } from "./feature-data/explore.trends";
 import { getInitials } from "../../utils/text";
 import ExploreSearchBar from "../../components/bars/ExploreSearchBar";
-import { CURRENT_USER_HANDLE } from "@/repositories/user";
-import { getUserByHandle } from "../../repositories/user/selectors";
+import { CURRENT_USER_HANDLE } from "@/features/user/repositories";
+import { getUserByHandle } from "../../features/user/repositories/selectors";
 import { EXPLORE_LIMITS } from "./feature-data/explore.limits";
 import { buildSearchResultsPath } from "@/application/routing/viewPaths";
 import useParallelAsideScroll from "../../hooks/useParallelAsideScroll";

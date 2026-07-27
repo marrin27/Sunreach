@@ -27,4 +27,4 @@ export {
 } from "./selectors";
 export * from "./hydration";
 export * from "./normalizers";
-export * from "./userLimits";
+export * from "../model/userLimits";

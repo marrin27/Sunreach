@@ -10,8 +10,8 @@
  */
 
 import { formatRelativeTime } from "../../../../utils/date";
-import { getUserByHandle } from "../../../../repositories/user/selectors";
-import { resolveNewsedAt } from "../../../../repositories/shared/dateContract";
+import { getUserByHandle } from "../../../../features/user/repositories/selectors";
+import { resolveNewsedAt } from "../../../../shared/dateContract";
 
 /**
  * Initials for current/authenticated user in threads.

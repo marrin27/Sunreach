@@ -1,4 +1,4 @@
-import { getUserByHandle } from "../../../repositories/user/selectors";
+import { getUserByHandle } from "../../user/repositories/selectors";
 import { MAX_FORUM_RULES } from "./forums.constants";
 import { buildForumRouteId, buildForumRules, hydrateForumMember, nowIso } from "./forums.helpers";
 import rawForums from "@docs/mongodb-model/collections/forums.json";

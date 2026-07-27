@@ -1,4 +1,4 @@
-import { resolveNewsedAt } from "../shared/dateContract";
+import { resolveNewsedAt } from "../../../../shared/dateContract";
 
 export const NEWS_REFERENCE_DATE = "2024-10-18T12:00:00.000Z";
 

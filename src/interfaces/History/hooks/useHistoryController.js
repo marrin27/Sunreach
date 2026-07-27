@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import { HISTORY_LIMITS } from "../feature-data/history.limits";
-import { getUserByHandle } from "@/repositories/user";
+import { getUserByHandle } from "@/features/user/repositories";
 import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useRememberState from "../../../hooks/useRememberState";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";

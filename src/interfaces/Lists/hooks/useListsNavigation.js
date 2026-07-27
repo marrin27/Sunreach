@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { getUserByHandle } from "@/repositories/user";
+import { getUserByHandle } from "@/features/user/repositories";
 import useViewNavigationActions from "../../../hooks/useViewNavigationActions";
 
 /**

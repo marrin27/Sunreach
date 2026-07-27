@@ -8,8 +8,8 @@ import {
   SEARCH_PEOPLE_RESULTS_DATASET,
   SEARCH_NEWS_RESULTS_DATASET,
 } from "../../../mockData/search";
-import { getUserByHandle } from "../../../repositories/user/selectors";
-import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
+import { getUserByHandle } from "../../user/repositories/selectors";
+import { isArrayPayload, resolveApiOrMock } from "../../../shared/apiRepository";
 
 /**
  * Hydrates one people-search result from the canonical user repository.

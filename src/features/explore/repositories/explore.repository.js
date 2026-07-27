@@ -7,12 +7,12 @@
  */
 import * as exploreData from "../../../mockData/explore";
 import { COMMUNITY_VOICE_BLUEPRINTS } from "../../../mockData/communityVoices";
-import { getUserByHandle } from "../../../repositories/user/selectors";
+import { getUserByHandle } from "../../user/repositories/selectors";
 import {
   isArrayPayload,
   isObjectPayload,
   resolveApiOrMock,
-} from "../../../repositories/shared/apiRepository";
+} from "../../../shared/apiRepository";
 
 /**
  * Retrieves Explore tab definitions.

@@ -1,7 +1,7 @@
-import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
-import { buildMockNews } from "@/repositories/news";
-import { getUserByHandle, hydrateUserEntry } from "@/repositories/user";
-import { toNewsTimestamp } from "../../../../repositories/shared/dateContract";
+import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { buildMockNews } from "@/features/feeds/entities/news";
+import { getUserByHandle, hydrateUserEntry } from "@/features/user/repositories";
+import { toNewsTimestamp } from "../../../../shared/dateContract";
 import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
 
 /**

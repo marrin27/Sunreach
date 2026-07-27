@@ -1,6 +1,6 @@
 import { hydrateNews } from "./hydration";
 import { NEWS_REFERENCE_DATE, resolveNewsDateOffset, shiftNewsDates } from "./normalizers";
-import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../features/feeds/repositories/feedDocumentRepository";
+import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../repositories/feedDocumentRepository";
 
 /**
  * Builds hydrated mock news relative to a reference date.

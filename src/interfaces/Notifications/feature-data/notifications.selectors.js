@@ -2,7 +2,7 @@
  * Pure transformation helpers for the Notifications interface.
  */
 import { formatRelativeTime } from "../../../utils/date";
-import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
+import { resolveNewsedAt } from "../../../shared/dateContract";
 
 const MAX_PREVIEW_LENGTH = 160;
 

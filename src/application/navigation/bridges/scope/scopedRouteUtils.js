@@ -1,5 +1,5 @@
 import { getForoByRouteId } from "@/features/forums/repositories";
-import { normalizeUserHandle } from "@/repositories/user";
+import { normalizeUserHandle } from "@/features/user/repositories";
 import FeedRouteService from "@/features/feeds/routing/feedRouteService";
 import { normalizeForumScope, parseScopeSegment } from "@/application/navigation/scopes";
 

@@ -1,7 +1,7 @@
-import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
-import { getUserByHandle } from "../../../repositories/user/selectors";
-import { normalizeUserHandle } from "../../../repositories/user/normalizers";
-import { isObjectPayload, mutateApiOrMock } from "../../../repositories/shared/apiRepository";
+import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { getUserByHandle } from "../../user/repositories/selectors";
+import { normalizeUserHandle } from "../../user/repositories/normalizers";
+import { isObjectPayload, mutateApiOrMock } from "../../../shared/apiRepository";
 import {
   buildForumRules,
   getEligibleAdminReplacement,

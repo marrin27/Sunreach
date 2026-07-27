@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { CURRENT_USER_HANDLE } from "@/repositories/user/currentUser";
-import { normalizeUserHandle } from "../../../../repositories/user/normalizers";
+import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { normalizeUserHandle } from "../../../../features/user/repositories/normalizers";
 import { formatOpinionFormat, formatOpinionStatus } from "../opinionFormatting";
 import {
   buildPollInfoLabel,

@@ -1,6 +1,6 @@
 import { formatRelativeTime } from "../../../utils/date";
-import { normalizeUserHandle as normalizeUserHandleFromDataset } from "@/repositories/user";
-import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
+import { normalizeUserHandle as normalizeUserHandleFromDataset } from "@/features/user/repositories";
+import { resolveNewsedAt } from "../../../shared/dateContract";
 
 /**
  * Adds relative-time labels to a comment and its direct replies.

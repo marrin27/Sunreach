@@ -2,7 +2,7 @@ import http from "@/api/httpClient";
 import {
   clearClientAuthSession
 } from "@/application/auth/authSession";
-import { normalizeUserShape } from "@/repositories/shared/normalizers";
+import { normalizeUserShape } from "@/shared/normalizers";
 
 /**
  * Retrieves the authenticated user from the backend session endpoint.

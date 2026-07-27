@@ -1,5 +1,5 @@
 import { parseRouteTextToken, buildRouteTextToken } from "@/application/routing/textTokens";
-import { normalizeUserHandle } from "@/repositories/user/normalizers";
+import { normalizeUserHandle } from "@/features/user/repositories/normalizers";
 import { getForoByRouteOrId } from "@/features/forums/repositories";
 
 /**

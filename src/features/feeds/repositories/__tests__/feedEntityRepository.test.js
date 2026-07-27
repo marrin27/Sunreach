@@ -1,6 +1,6 @@
 import { resolveFeedEntity } from "../feedEntityRepository";
-import { getOpinionById } from "../../../../repositories/opinion/selectors";
-import { buildMockNews } from "../../../../repositories/news/selectors";
+import { getOpinionById } from "../../entities/opinion/selectors";
+import { buildMockNews } from "../../entities/news/selectors";
 import { getForosForTab, getForoById, getForoNewsItems, getForoPublications } from "../../../../features/forums/repositories";
 import { getHistoryNews } from "../../../../features/history/repositories/historyRepository";
 import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../feedDocumentRepository";

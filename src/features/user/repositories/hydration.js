@@ -5,8 +5,8 @@
  * normalization, and lightweight identity hydration share one user contract
  * without making UI surfaces read mock datasets directly.
  */
-import { USER_DATASET } from "../../mockData/users";
-import { normalizeUserShape } from "../shared/normalizers";
+import { USER_DATASET } from "../../../mockData/users";
+import { normalizeUserShape } from "../../../shared/normalizers";
 
 /**
  * Maps a stable string to a bounded numeric range.

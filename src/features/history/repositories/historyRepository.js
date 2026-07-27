@@ -3,8 +3,8 @@ import {
   HISTORY_NEWS_DATASET,
   HISTORY_SOURCES_DATASET,
 } from "../../../mockData/history";
-import { hydrateUserEntry } from "../../../repositories/user/selectors";
-import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
+import { hydrateUserEntry } from "../../user/repositories/selectors";
+import { isArrayPayload, resolveApiOrMock } from "../../../shared/apiRepository";
 
 /**
  * Hydrates a user-backed history entry.

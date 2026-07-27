@@ -5,17 +5,17 @@
  * users. This repository resolves those references into navigable notification
  * records without letting the UI invent notification payloads.
  */
-import { buildMockNews } from "../../../repositories/news/selectors";
+import { buildMockNews } from "../../feeds/entities/news/selectors";
 import {
   NOTIFICATION_NEWS_SEED_DATE,
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TEMPLATES,
 } from "../../../mockData/notifications";
-import { hydrateUserCollection } from "../../../repositories/shared/hydration";
-import { normalizeNotificationShape } from "../../../repositories/shared/normalizers";
-import { isArrayPayload, resolveApiOrMock } from "../../../repositories/shared/apiRepository";
-import { getUserByHandle, hydrateUserEntry } from "../../../repositories/user/selectors";
-import { resolveNewsedAt } from "../../../repositories/shared/dateContract";
+import { hydrateUserCollection } from "../../../shared/hydration";
+import { normalizeNotificationShape } from "../../../shared/normalizers";
+import { isArrayPayload, resolveApiOrMock } from "../../../shared/apiRepository";
+import { getUserByHandle, hydrateUserEntry } from "../../user/repositories/selectors";
+import { resolveNewsedAt } from "../../../shared/dateContract";
 
 /**
  * Finds a news item by id in a provided collection.

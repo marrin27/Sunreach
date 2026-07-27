@@ -4,7 +4,7 @@ import {
 } from "@/application/routing/query";
 import { HOME_PATH } from "@/application/routing/paths";
 import { buildProfilePath } from "@/application/routing/viewPaths";
-import { normalizeUserHandle } from "@/repositories/user";
+import { normalizeUserHandle } from "@/features/user/repositories";
 
 function normalizeHandle(value) {
   const trimmed = String(value ?? "").trim();
