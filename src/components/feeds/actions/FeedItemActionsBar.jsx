@@ -7,6 +7,7 @@ import { useUserLists } from "../../../features/lists/contexts/UserListsContext"
 import { useI18n } from "@/i18n/I18nContext";
 import { getListDisplayName } from "../../../features/lists/model/listFormatting";
 import { formatNumber } from "../../../utils/numbers";
+import { commonActions } from "../actionsFactory";
 
 /**
  * Base action contract used by generic feed items.
@@ -16,43 +17,6 @@ import { formatNumber } from "../../../utils/numbers";
  *
  * @type {Array<{key: string, labelKey: string, icon: string, activeIcon: string, interactive: boolean}>}
  */
-const ACTION_ITEMS_BASE = [
-  {
-    key: "replies",
-    labelKey: "feed.actions.reply",
-    icon: "fa-regular fa-comment-dots",
-    activeIcon: "fa-solid fa-comment-dots",
-    interactive: true,
-  },
-  {
-    key: "retweets",
-    labelKey: "feed.actions.renews",
-    icon: "fa-regular fa-share-from-square",
-    activeIcon: "fa-solid fa-share-from-square",
-    interactive: true,
-  },
-  {
-    key: "likes",
-    labelKey: "feed.actions.like",
-    icon: "fa-regular fa-thumbs-up",
-    activeIcon: "fa-solid fa-thumbs-up",
-    interactive: true,
-  },
-  {
-    key: "dislikes",
-    labelKey: "feed.actions.dislike",
-    icon: "fa-regular fa-thumbs-down",
-    activeIcon: "fa-solid fa-thumbs-down",
-    interactive: true,
-  },
-  {
-    key: "views",
-    labelKey: "feed.actions.views",
-    icon: "fa-solid fa-chart-simple",
-    activeIcon: "fa-solid fa-chart-simple",
-    interactive: false,
-  }
-];
 
 const TOGGLABLE_KEYS = new Set(["retweets", "likes", "dislikes"]);
 
@@ -243,7 +207,7 @@ export default function FeedItemActionsBar({
   const saveButtonRef = useRef(null);
 
   const hydratedActionItems = useMemo(() => {
-    const baseItems = actionItems ?? ACTION_ITEMS_BASE;
+    const baseItems = actionItems ?? commonActions();
     return baseItems.map((item) => ({
       ...item,
       label: item.labelKey ? t(item.labelKey, {}, item.key) : (item.label || item.key),

@@ -4,7 +4,6 @@ import {
   resolveFeedInteraction,
 } from "../../../../components/feeds/behavior/FeedInteractionRouter";
 import {
-  expectFeedActionDoesNotOpenDetail,
   expectOpenFeedDetailCall,
 } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createAddNewsToListFeedBehaviorContract } from "../AddNewsToListFeedAdapter";
@@ -55,17 +54,4 @@ describe("AddNewsToListFeedAdapter", () => {
     expect(onPreviewNews).not.toHaveBeenCalled();
   });
 
-  it("acciones de aÃ±adir/quitar no abren detalle accidentalmente", () => {
-    const contract = createAddNewsToListFeedBehaviorContract({
-      openFeedDetail: jest.fn(),
-      onPreviewNews: jest.fn(),
-    });
-
-    expect(() => {
-      expectFeedActionDoesNotOpenDetail({
-        entity: { id: "candidate-news-1" },
-        contract,
-      });
-    }).not.toThrow();
-  });
 });

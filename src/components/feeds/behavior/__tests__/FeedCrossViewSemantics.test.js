@@ -82,16 +82,6 @@ describe("Feed semantics are stable across routed views", () => {
     ).toBe(FEED_INTERACTION_RESULT.openProfile);
   });
 
-  it.each(routedContracts)("%s: action-click no abre detalle", (_name, buildContract) => {
-    expect(
-      resolveFeedInteraction({
-        action: FEED_INTERACTION_ACTION.action,
-        entity,
-        contract: buildContract(),
-      }).type
-    ).not.toBe(FEED_INTERACTION_RESULT.openDetail);
-  });
-
   it.each(routedContracts)("%s: link-click no abre detalle", (_name, buildContract) => {
     expect(
       resolveFeedInteraction({
@@ -138,13 +128,4 @@ describe("AddNewsToList feed semantics", () => {
     });
   });
 
-  it("acciones de aÃ±adir/quitar no abren detalle", () => {
-    expect(
-      resolveFeedInteraction({
-        action: FEED_INTERACTION_ACTION.action,
-        entity,
-        contract: createAddNewsToListFeedBehaviorContract({ onPreviewNews: jest.fn() }),
-      }).type
-    ).not.toBe(FEED_INTERACTION_RESULT.openDetail);
-  });
 });

@@ -4,7 +4,6 @@ import {
   resolveFeedInteraction,
 } from "../../../../components/feeds/behavior/FeedInteractionRouter";
 import {
-  expectFeedActionDoesNotOpenDetail,
   expectOpenFeedDetailCall,
 } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createHomeFeedBehaviorContract } from "../HomeFeedAdapter";
@@ -63,23 +62,5 @@ describe("HomeFeedAdapter", () => {
         mediaType: "video",
       },
     });
-  });
-
-  it("action no resuelve apertura de detalle", () => {
-    const contract = createHomeFeedBehaviorContract({
-      openFeedDetail: jest.fn(),
-    });
-
-    const interaction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.action,
-      entity: { id: "news-home-1" },
-      contract,
-    });
-
-    expectFeedActionDoesNotOpenDetail({
-      entity: { id: "news-home-1" },
-      contract,
-    });
-    expect(interaction.type).not.toBe(FEED_INTERACTION_RESULT.openDetail);
   });
 });

@@ -43,23 +43,6 @@ export function resolveFeedInteractionType({ action, entity, media, profile, con
 }
 
 /**
- * Expects that the feed action does not open detail.
- *
- * @param {Object} params - Test parameters.
- * @param {Object} params.contract - Contract object.
- * @param {Object} params.entity - Entity object.
- */
-export function expectFeedActionDoesNotOpenDetail({ contract, entity }) {
-  expect(
-    resolveFeedInteractionType({
-      action: FEED_INTERACTION_ACTION.action,
-      entity,
-      contract,
-    })
-  ).not.toBe(FEED_INTERACTION_RESULT.openDetail);
-}
-
-/**
  * Expects feed media interaction to open media.
  *
  * @param {Object} params - Test parameters.

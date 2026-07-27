@@ -7,7 +7,6 @@ export const FEED_INTERACTION_ACTION = {
   card: "card",
   media: "media",
   profile: "profile",
-  engagement: "engagement",   
   link: "link",
 };
 
@@ -15,7 +14,6 @@ export const FEED_INTERACTION_RESULT = {
   openMedia: "OPEN_MEDIA",
   openDetail: "OPEN_DETAIL",
   openProfile: "OPEN_PROFILE",
-  OpenEngagement: "OPEN_ENGAGEMENT",
   noop: "NOOP",
 };
 
@@ -114,17 +112,6 @@ export function resolveFeedInteraction({
       reason: "missing-profile-handler",
       entity,
       profile,
-      routeContext,
-      contract: behaviorContract,
-    };
-  }
-
-  if (action === FEED_INTERACTION_ACTION.action) {
-    return {
-      type: behaviorContract.onOpenEngagement || resolvedCapabilities.canRunEngagement
-        ? FEED_INTERACTION_RESULT.OpenEngagement
-        : FEED_INTERACTION_RESULT.noop,
-      entity,
       routeContext,
       contract: behaviorContract,
     };

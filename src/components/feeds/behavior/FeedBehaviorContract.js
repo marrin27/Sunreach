@@ -38,9 +38,7 @@ export function createFeedBehaviorContract(contract = {}) {
     scopeResolver: isFunction(contract?.scopeResolver) ? contract.scopeResolver : null,
     onOpenDetail: isFunction(contract?.onOpenDetail) ? contract.onOpenDetail : null,
     onOpenMedia: isFunction(contract?.onOpenMedia) ? contract.onOpenMedia : null,
-    onOpenProfile: isFunction(contract?.onOpenProfile) ? contract.onOpenProfile : null,
-    onOpenAction: isFunction(contract?.onOpenAction) ? contract.onOpenAction : null,
-  };
+    onOpenProfile: isFunction(contract?.onOpenProfile) ? contract.onOpenProfile : null,};
 }
 
 /**
@@ -53,7 +51,5 @@ export function createFeedInteractionCapabilities(capabilities = {}) {
   return {
     canOpenDetail: Boolean(capabilities?.canOpenDetail),
     canOpenMedia: Boolean(capabilities?.canOpenMedia),
-    canOpenProfile: Boolean(capabilities?.canOpenProfile),
-    canRunAction: Boolean(capabilities?.canRunAction),
-  };
+    canOpenProfile: Boolean(capabilities?.canOpenProfile), };
 }

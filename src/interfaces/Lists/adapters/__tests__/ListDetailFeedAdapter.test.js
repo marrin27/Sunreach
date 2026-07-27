@@ -4,9 +4,7 @@ import {
   resolveFeedInteraction,
 } from "../../../../components/feeds/behavior/FeedInteractionRouter";
 import FeedRouteService from "../../../../features/feeds/routing/feedRouteService";
-import {
-  expectFeedActionDoesNotOpenDetail,
-  expectFeedProfileInteraction,
+import {  expectFeedProfileInteraction,
   expectOpenFeedDetailCall,
 } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createListDetailFeedBehaviorContract } from "../ListDetailFeedAdapter";
@@ -61,20 +59,6 @@ describe("ListDetailFeedAdapter", () => {
         originPath: "/lists/lista-1",
       },
     });
-  });
-
-  it("acciones internas de lista no abren detalle", () => {
-    const contract = createListDetailFeedBehaviorContract({
-      openFeedDetail: jest.fn(),
-      originPath: "/lists/lista-1",
-    });
-
-    expect(() => {
-      expectFeedActionDoesNotOpenDetail({
-        entity: { id: "list-news-1" },
-        contract,
-      });
-    }).not.toThrow();
   });
 
   it("profile-click abre perfil si el contrato lo declara", () => {

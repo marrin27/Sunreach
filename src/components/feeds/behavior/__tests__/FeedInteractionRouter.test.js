@@ -42,17 +42,6 @@ describe("FeedInteractionRouter", () => {
     ).toBe(FEED_INTERACTION_RESULT.openProfile);
   });
 
-  it("action-click no abre detalle", () => {
-    expect(
-      resolveFeedInteraction({
-        action: FEED_INTERACTION_ACTION.action,
-        entity,
-        contract: { onOpenDetail: jest.fn() },
-        capabilities: { canOpenDetail: true },
-      }).type
-    ).not.toBe(FEED_INTERACTION_RESULT.openDetail);
-  });
-
   it("link-click no abre detalle", () => {
     expect(
       resolveFeedInteraction({
