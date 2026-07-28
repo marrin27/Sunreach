@@ -13,7 +13,7 @@ import styles from "./card/OpinionCard.module.css";
 import feedCardStyles from "../feedCard/FeedItemCard.module.css";
 import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
 import { useI18n } from "@/i18n/I18nContext";
-import { resolveNewsedAt } from "../../../shared/dateContract";
+import { resolveNewsedAt } from "../../../contracts/dateContract";
 
 
 /**

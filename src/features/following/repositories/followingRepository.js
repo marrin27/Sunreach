@@ -11,7 +11,7 @@ import {
 } from "../../../mockData/following";
 import http, { isMockApiMode } from "../../../api/httpClient";
 import { hydrateUserEntry } from "../../user/repositories/selectors";
-import { normalizeUserShape } from "../../../shared/normalizers";
+import { normalizeUserShape } from "../../../contracts/normalizers";
 
 /**
  * Retrieves users followed by the current user.

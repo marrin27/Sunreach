@@ -1,4 +1,4 @@
-import { normalizeUserShape } from "@/shared";
+import { normalizeUserShape } from "@/contracts";
 import http from "@/api/httpClient";
 
 const MIN_PASSWORD_LENGTH = 8;

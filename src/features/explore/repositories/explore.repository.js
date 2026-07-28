@@ -12,7 +12,7 @@ import {
   isArrayPayload,
   isObjectPayload,
   resolveApiOrMock,
-} from "../../../shared/apiRepository";
+} from "../../../contracts/apiRepository
 
 /**
  * Retrieves Explore tab definitions.

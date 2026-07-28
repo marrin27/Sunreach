@@ -15,11 +15,11 @@ import {
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TEMPLATES,
 } from "../../../mockData/notifications";
-import { hydrateUserCollection } from "../../../shared/hydration";
-import { normalizeNotificationShape } from "../../../shared/normalizers";
-import { isArrayPayload, resolveApiOrMock } from "../../../shared/apiRepository";
+import { hydrateUserCollection } from "../../../contracts/hydration";
+import { normalizeNotificationShape } from "../../../contracts/normalizers";
+import { isArrayPayload, resolveApiOrMock } from "../../../contracts/apiRepository
 import { getUserByHandle, hydrateUserEntry } from "../../user/repositories/selectors";
-import { resolveNewsedAt } from "../../../shared/dateContract";
+import { resolveNewsedAt } from "../../../contracts/dateContract";
 
 /**
  * Finds a news item by id in a provided collection.

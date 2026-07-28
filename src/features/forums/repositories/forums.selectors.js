@@ -1,6 +1,6 @@
 import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
 import { normalizeUserHandle } from "../../user/repositories/normalizers";
-import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "../../../shared/apiRepository";
+import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "../../../contracts/apiRepository
 import { MAX_FORUM_RULES } from "./forums.constants";
 import { FOROS_BY_TAB, FOROS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./forums.seed";
 

@@ -4,7 +4,7 @@ import {
   HISTORY_SOURCES_DATASET,
 } from "../../../mockData/history";
 import { hydrateUserEntry } from "../../user/repositories/selectors";
-import { isArrayPayload, resolveApiOrMock } from "../../../shared/apiRepository";
+import { isArrayPayload, resolveApiOrMock } from "../../../contracts/apiRepository
 
 /**
  * Hydrates a user-backed history entry.

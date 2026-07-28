@@ -1,4 +1,4 @@
-import { normalizeNewsShape } from "@/shared/normalizers";
+import { normalizeNewsShape } from "@/contracts/normalizers";
 
 function toObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};

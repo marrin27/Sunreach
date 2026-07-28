@@ -9,7 +9,7 @@ import { buildInitials } from "./opinionDetailFormatters";
 import buildOpinionDetailConfig from "./opinionDetailConfig";
 import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
 import { buildOpinionAfterNews, buildPollOptionToggler } from "../parts/buildOpinionAfterNews";
-import { resolveNewsedAt } from "../../../../shared/dateContract";
+import { resolveNewsedAt } from "../../../../contracts/dateContract";
 
 /**
  * Adapts an opinion entity into the shared feed detail panel.

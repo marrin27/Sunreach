@@ -6,7 +6,7 @@
  * without making UI surfaces read mock datasets directly.
  */
 import { USER_DATASET } from "../../../mockData/users";
-import { normalizeUserShape } from "../../../shared/normalizers";
+import { normalizeUserShape } from "../../../contracts/normalizers";
 
 /**
  * Maps a stable string to a bounded numeric range.

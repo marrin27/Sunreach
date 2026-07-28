@@ -8,7 +8,7 @@ import FeedItemSecondaryMenu from "../../../feedCard/parts/FeedItemSecondaryMenu
 import { formatAbsoluteTime, formatRelativeTime } from "../../../../../utils/date";
 import { getUserByHandle } from "../../../../../features/user/repositories/selectors";
 import { getReputationState } from "../../../news/reputationState";
-import { resolveNewsedAt } from "../../../../../shared/dateContract";
+import { resolveNewsedAt } from "../../../../../contracts/dateContract";
 import NewsStatusLabel from "../../../shared/NewsStatusLabel";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";
 import cardStyles from "../../../feedCard/FeedItemCard.module.css";

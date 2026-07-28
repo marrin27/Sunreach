@@ -1,7 +1,7 @@
 import feedsCollection from "../../../../docs/mongodb-model/collections/feeds.json";
 import usersCollection from "../../../../docs/mongodb-model/collections/users.json";
 import forumsCollection from "../../../../docs/mongodb-model/collections/forums.json";
-import { normalizeNewsShape, normalizeNewsStats } from "@/shared/normalizers";
+import { normalizeNewsShape, normalizeNewsStats } from "@/contracts/normalizers";
 import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../routing/feedRouteParams";
 
 const usersById = new Map(usersCollection.map((user) => [user._id, user]));

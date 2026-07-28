@@ -2,7 +2,7 @@ import { formatRelativeTime } from "../../../utils/date";
 import { getUserByHandle } from "../../user/repositories/selectors";
 import { normalizeUserHandle } from "../../user/repositories/normalizers";
 import { buildRouteTextToken } from "@/application/routing/textTokens";
-import { resolveNewsedAt, toNewsTimestamp } from "../../../shared/dateContract";
+import { resolveNewsedAt, toNewsTimestamp } from "../../../contracts/dateContract";
 
 /**
  * Returns the current timestamp in the backend date contract format.
