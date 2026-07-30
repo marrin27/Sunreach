@@ -3,11 +3,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./FeedItemActions.module.css";
 import ListEditorModal from "../../modals/ListEditorModal/ListEditorModal";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
-import { useUserLists } from "../../../features/lists/contexts/UserListsContext";
+import { useUserLists } from "@/features/lists/contexts/UserListsContext";
 import { useI18n } from "@/i18n/I18nContext";
-import { getListDisplayName } from "../../../features/lists/model/listFormatting";
-import { formatNumber } from "../../../utils/numbers";
-import { commonActions } from "../actionsFactory";
+import { getListDisplayName } from "@/features/lists/model/listFormatting";
+import { formatNumber } from "@/utils/numbers";
+import { commonActions } from "./actionsFactory";
 
 /**
  * Base action contract used by generic feed items.

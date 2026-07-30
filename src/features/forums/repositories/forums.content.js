@@ -1,7 +1,7 @@
 import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
 import { getUserByHandle } from "../../user/repositories/selectors";
 import { getOpinionsByForumId } from "../../feeds/entities/opinion/selectors";
-import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "../../../contracts/apiRepository
+import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "@contracts/apiRepository";
 import {
   annotateOpinionWithRole,
   annotateNewsWithRole,

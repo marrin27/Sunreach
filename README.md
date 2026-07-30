@@ -137,9 +137,24 @@ All client-facing copy must use the `t(...)` hook engine provided in `src/i18n/`
 
 ---
 
-## ♿ Accessibility (a11y)
+## ♿ Accessibility
 
-We actively build for standard compliance, prioritizing focus indicators, full keyboard traversal maps, semantic HTML tags, and flexible visual presets inside user settings.
+Accessibility is a fundamental design principle of SunReach, not an optional enhancement.
+
+The project aims to conform to **WCAG 2.2 Level AA** wherever applicable and incorporates accessibility considerations throughout the entire application, including navigation, media, forms, reusable components and user preferences. :contentReference[oaicite:1]{index=1}
+
+Current accessibility goals include:
+
+* Full keyboard navigation.
+* Consistent focus management across the SPA.
+* Screen reader compatibility through semantic HTML and appropriate ARIA usage.
+* Configurable accessibility preferences (contrast, text size, reduced motion, feed density and more).
+* Accessible multimedia (alternative text, captions and playback controls).
+* Responsive and device-independent interactions.
+
+Accessibility is considered a cross-cutting concern and should be taken into account when developing every new feature or reusable component.
+
+For implementation details, development guidelines and reusable accessibility patterns, see **docs/ACCESSIBILITY.md**.
 
 ---
 

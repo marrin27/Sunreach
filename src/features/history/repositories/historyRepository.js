@@ -2,9 +2,9 @@ import {
   HISTORY_PEOPLE_DATASET,
   HISTORY_NEWS_DATASET,
   HISTORY_SOURCES_DATASET,
-} from "../../../mockData/history";
+} from "@/mockData/history";
 import { hydrateUserEntry } from "../../user/repositories/selectors";
-import { isArrayPayload, resolveApiOrMock } from "../../../contracts/apiRepository
+import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
 
 /**
  * Hydrates a user-backed history entry.

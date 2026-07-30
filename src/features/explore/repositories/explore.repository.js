@@ -5,14 +5,14 @@
  * because this module keeps user-backed entities aligned with the canonical
  * user repository.
  */
-import * as exploreData from "../../../mockData/explore";
-import { COMMUNITY_VOICE_BLUEPRINTS } from "../../../mockData/communityVoices";
+import * as exploreData from "@/mockData/explore";
+import { COMMUNITY_VOICE_BLUEPRINTS } from "@/mockData/communityVoices";
 import { getUserByHandle } from "../../user/repositories/selectors";
 import {
   isArrayPayload,
   isObjectPayload,
   resolveApiOrMock,
-} from "../../../contracts/apiRepository
+} from "@/api/apiRepository";
 
 /**
  * Retrieves Explore tab definitions.

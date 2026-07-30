@@ -7,10 +7,10 @@
 import {
   LISTS_FEATURED_SOURCES_DATASET,
   LISTS_OVERVIEW_DATASET,
-} from "../../../mockData/lists";
-import { isArrayPayload, resolveApiOrMock } from "../../../contracts/apiRepository
-import { hydrateNewsCollection, hydrateUserCollection } from "../../../contracts/hydration";
-import { normalizeListShape } from "../../../contracts/normalizers";
+} from "@/mockData/lists";
+import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
+import { hydrateNewsCollection, hydrateUserCollection } from "@/contracts/hydration";
+import { normalizeListShape } from "@/contracts/normalizers";
 import { hydrateUserEntry } from "../../user/repositories/selectors";
 
 /**

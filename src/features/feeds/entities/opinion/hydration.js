@@ -1,59 +1,10 @@
-import {
-  AMA_COMMENT_BLUEPRINTS,
-  OPINION_COMMENT_BLUEPRINTS,
-  POLL_COMMENT_BLUEPRINTS,
-} from "../../../../mockData/feed/opinionComments";
-import { hydrateCommentThread } from "../../../../contracts/hydration";
-import { normalizeCommentShape, normalizeNewsStats } from "../../../../contracts/normalizers";
-import { getUserByHandle, hydrateUserEntry } from "../../../user/repositories/selectors";
+import {normalizeNewsStats } from "@/contracts/normalizers";
+import {hydrateUserEntry } from "../../../user/repositories/selectors";
 import {
   resolveAmaQuestions,
   resolveOpinionConclusions,
   resolveOpinionPositions,
 } from "./normalizers";
-
-/**
- * Hydrates an opinion reply into the shared comment contract.
- *
- * @param {Object} reply - Raw reply blueprint.
- * @returns {Object} Hydrated reply comment.
- */
-const hydrateOpinionReply = (reply) =>
-  normalizeCommentShape({
-    ...reply,
-    ...hydrateUserEntry(reply),
-    replies: hydrateCommentThread(reply.replies, hydrateUserEntry),
-  });
-
-/**
- * Hydrates an opinion comment into the shared comment contract.
- *
- * @param {Object} comment - Raw comment blueprint.
- * @returns {Object} Hydrated top-level comment.
- */
-const hydrateOpinionComment = (comment) =>
-  normalizeCommentShape({
-    ...comment,
-    ...hydrateUserEntry(comment),
-    replies: hydrateCommentThread(comment.replies, hydrateUserEntry),
-  });
-
-/**
- * Builds deterministic comment ids for opinion comment blueprints.
- *
- * @param {Array<Object>} blueprints - Comment blueprints.
- * @param {string} opinionId - Opinion id used as id prefix.
- * @returns {Array<Object>} Hydrated comments with opinion-scoped ids.
- */
-const buildHydratedCommentGroup = (blueprints, opinionId) =>
-  blueprints.map((comment) => ({
-    ...hydrateOpinionComment(comment),
-    id: `${opinionId}-${comment.id}`,
-    replies: (comment.replies ?? []).map((reply) => ({
-      ...hydrateOpinionReply(reply),
-      id: `${opinionId}-${comment.id}-${reply.id}`,
-    })),
-  }));
 
 /**
  * Hydrates one opinion into the canonical opinion feed shape.
@@ -79,14 +30,7 @@ export function hydrateOpinion(opinion = {}) {
     positions: resolveOpinionPositions(opinion, { hasPoll, isAma, isDefaultFormat }),
     conclusions: resolveOpinionConclusions(opinion, { hasPoll, isAma, isDefaultFormat }),
     amaQuestions: resolveAmaQuestions(opinion, isAma),
-    comments:
-      Array.isArray(opinion.comments) && opinion.comments.length
-        ? opinion.comments
-        : hasPoll
-          ? buildHydratedCommentGroup(POLL_COMMENT_BLUEPRINTS, opinion.id)
-          : isAma
-            ? buildHydratedCommentGroup(AMA_COMMENT_BLUEPRINTS, opinion.id)
-            : buildHydratedCommentGroup(OPINION_COMMENT_BLUEPRINTS, opinion.id),
+    comments: Array.isArray(opinion.comments) ? opinion.comments : [],
     stats: normalizeNewsStats({
       replies: Math.max(4, Math.round(baseEngagement / 2)),
       retweets: Math.max(2, Math.round(baseEngagement / 3)),

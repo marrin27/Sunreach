@@ -1,6 +1,6 @@
 import usersCollection from "@docs/mongodb-model/collections/users.json";
 import feedsCollection from "@docs/mongodb-model/collections/feeds.json";
-import commentsCollection from "@docs/mongodb-model/collections/comments.json";
+import commentsCollection from "@docs/mongodb-model/collections/feed_comments.json";
 import followsCollection from "@docs/mongodb-model/collections/follows.json";
 import listsCollection from "@docs/mongodb-model/collections/lists.json";
 import listItemsCollection from "@docs/mongodb-model/collections/listItems.json";
