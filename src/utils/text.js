@@ -13,3 +13,16 @@ export function getInitials(name = "") {
     .join("")
     .toUpperCase();
 }
+
+/**
+ * Formats a bare handle for UI display while keeping the canonical mock data
+ * free of the @ prefix.
+ *
+ * @param {string} [handle=""] - Bare or prefixed handle.
+ * @returns {string} UI-safe handle with a leading @.
+ */
+export function formatDisplayHandle(handle = "") {
+  const safeHandle = String(handle ?? "").trim();
+  if (!safeHandle) return "";
+  return safeHandle.startsWith("@") ? safeHandle : `@${safeHandle}`;
+}

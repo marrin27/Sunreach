@@ -5,20 +5,30 @@ import followsCollection from "@docs/mongodb-model/collections/follows.json";
 import listsCollection from "@docs/mongodb-model/collections/lists.json";
 import listItemsCollection from "@docs/mongodb-model/collections/listItems.json";
 import notificationsCollection from "@docs/mongodb-model/collections/notifications.json";
+import { getInitials } from "../utils/text";
 
 const BACKEND_ONLY_USER_FIELDS = new Set([
   "passwordHash",
   "emailNormalized",
   "handleNormalized",
   "isActive",
+  "initials",
 ]);
 
 const toArray = (value) => (Array.isArray(value) ? value : []);
 
-export function normalizeCanonicalHandle(handle = "") {
+function stripHandlePrefix(handle = "") {
   const rawHandle = String(handle ?? "").trim();
   if (!rawHandle) return "";
-  return `@${(rawHandle.startsWith("@") ? rawHandle.slice(1) : rawHandle).toLowerCase()}`;
+  return rawHandle.startsWith("@") ? rawHandle.slice(1) : rawHandle;
+}
+
+export function normalizeCanonicalHandle(handle = "") {
+  return stripHandlePrefix(handle).toLowerCase();
+}
+
+function deriveUserInitials(user = {}) {
+  return user.initials || getInitials(user.displayName || user.handle || "");
 }
 
 export function stripBackendUserFields(user = {}) {
@@ -27,17 +37,20 @@ export function stripBackendUserFields(user = {}) {
   );
 }
 
-export const CANONICAL_USERS = usersCollection.map(stripBackendUserFields);
+export const CANONICAL_USERS = usersCollection.map((user) => {
+  const stripped = stripBackendUserFields(user);
+  return {
+    ...stripped,
+    handle: stripHandlePrefix(stripped.handle),
+  };
+});
 
 export const canonicalUsersById = new Map(
-  usersCollection.map((user) => [user._id, stripBackendUserFields(user)])
+  CANONICAL_USERS.map((user) => [user._id, user])
 );
 
 export const canonicalUsersByHandle = new Map(
-  usersCollection.map((user) => [
-    normalizeCanonicalHandle(user.handle),
-    stripBackendUserFields(user),
-  ])
+  CANONICAL_USERS.map((user) => [normalizeCanonicalHandle(user.handle), user])
 );
 
 export const canonicalFeedsById = new Map(feedsCollection.map((feed) => [feed._id, feed]));
@@ -50,8 +63,8 @@ function getUserIdentity(userId) {
 
   return {
     displayName: user?.displayName ?? "",
-    handle: user?.handle ?? "",
-    initials: user?.initials ?? "",
+    handle: stripHandlePrefix(user?.handle),
+    initials: deriveUserInitials(user),
     avatarUrl: user?.avatarUrl ?? null,
   };
 }

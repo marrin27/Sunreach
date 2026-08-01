@@ -1,4 +1,5 @@
 import { useI18n } from "@/i18n/I18nContext";
+import { formatDisplayHandle } from "../../../../utils/text";
 import styles from "./HistoryPeoplePanel.module.css";
 
 /**
@@ -34,7 +35,7 @@ export default function HistoryPeoplePanel({ people, onOpenProfile }) {
               </span>
               <div className={styles.personInfo}>
                 <span className={styles.personName}>{person.displayName}</span>
-                <span className={styles.personHandle}>{person.handle}</span>
+                <span className={styles.personHandle}>{formatDisplayHandle(person.handle)}</span>
                 <p className={styles.personBio}>{person.bio}</p>
               </div>
             </button>

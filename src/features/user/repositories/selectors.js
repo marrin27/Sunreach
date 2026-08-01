@@ -94,7 +94,10 @@ export function hasUserHandle(handle) {
     return false;
   }
 
-  return Object.prototype.hasOwnProperty.call(USER_DATASET, normalizedHandle);
+  return (
+    Object.prototype.hasOwnProperty.call(USER_DATASET, normalizedHandle) ||
+    Object.prototype.hasOwnProperty.call(USER_DATASET, normalizedHandle.replace(/^@/, ""))
+  );
 }
 
 /**

@@ -10,6 +10,7 @@ import timelineStyles from "./ProfileTimeline.module.css";
 import useProfileTimelineController from "./hooks/useProfileTimelineController";
 import { useI18n } from "@/i18n/I18nContext";
 import { getListDisplayName } from "../../../../features/lists/model/listFormatting";
+import { formatDisplayHandle } from "../../../../utils/text";
 
 /**
  * Renders Profile timeline tabs and embedded feed/list content.
@@ -108,7 +109,7 @@ export default function ProfileTimeline({
                 <>
                   <div className={timelineStyles.previewHeadline}>
                     <span className={timelineStyles.previewSource}>{previewNews.displayName}</span>
-                    <span className={timelineStyles.previewHandle}>{previewNews.handle}</span>
+                    <span className={timelineStyles.previewHandle}>{formatDisplayHandle(previewNews.handle)}</span>
                   </div>
                   <p
                     className={timelineStyles.previewExcerpt}

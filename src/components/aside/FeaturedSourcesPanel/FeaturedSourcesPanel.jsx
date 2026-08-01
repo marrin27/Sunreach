@@ -1,5 +1,6 @@
 import styles from "./FeaturedSourcesPanel.module.css";
 import { useI18n } from "@/i18n/I18nContext";
+import { formatDisplayHandle } from "../../../utils/text";
 
 /**
  * Reusable panel for featured profile sources in aside rails.
@@ -66,7 +67,7 @@ export default function FeaturedSourcesPanel({
               </span>
               <div className={styles.meta}>
                 <span className={styles.name}>{item.displayName}</span>
-                <span className={styles.handle}>{item.handle}</span>
+                <span className={styles.handle}>{formatDisplayHandle(item.handle)}</span>
                 {item.description ? (
                   <p className={styles.description}>{item.description}</p>
                 ) : null}

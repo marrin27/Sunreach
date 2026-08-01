@@ -29,4 +29,4 @@ export const USER_DATASET = Object.fromEntries(
  *
  * @type {string}
  */
-export const CURRENT_USER_HANDLE = "@tu_redaccion";
+export const CURRENT_USER_HANDLE = "tu_redaccion";

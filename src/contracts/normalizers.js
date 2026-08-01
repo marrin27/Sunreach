@@ -20,6 +20,12 @@ function toArray(value) {
   return Array.isArray(value) ? value : [];
 }
 
+function normalizeHandleValue(handle = "") {
+  const safeHandle = String(handle ?? "").trim();
+  if (!safeHandle) return "";
+  return safeHandle.startsWith("@") ? safeHandle.slice(1) : safeHandle;
+}
+
 /**
  * Normalizes news engagement stats into numeric counters.
  *
@@ -64,7 +70,7 @@ export function normalizeCommentShape(comment = {}) {
     ...safeComment,
     id: String(safeComment.id ?? ""),
     displayName: safeComment.displayName ?? "",
-    handle: safeComment.handle ?? "",
+    handle: normalizeHandleValue(safeComment.handle),
     initials: safeComment.initials ?? "",
     avatarUrl: safeComment.avatarUrl ?? null,
     text: safeComment.text ?? "",
@@ -95,7 +101,7 @@ export function normalizeNewsShape(news = {}) {
     ...safeNews,
     id: String(safeNews.id ?? ""),
     displayName: safeNews.displayName ?? "",
-    handle: safeNews.handle ?? "",
+    handle: normalizeHandleValue(safeNews.handle),
     initials: safeNews.initials ?? "",
     avatarUrl: safeNews.avatarUrl ?? null,
     tone: safeNews.tone ?? "",
@@ -119,7 +125,7 @@ export function normalizeUserShape(user = {}) {
     ...safeUser,
     id: String(safeUser.id ?? safeUser._id ?? ""),
     displayName: safeUser.displayName ?? "",
-    handle: safeUser.handle ?? "",
+    handle: normalizeHandleValue(safeUser.handle),
     initials: safeUser.initials ?? "",
     avatarUrl: safeUser.avatarUrl ?? null,
     coverImage: safeUser.coverImage ?? null,
@@ -157,7 +163,10 @@ export function normalizeListShape(list = {}) {
     name: safeList.name ?? "",
     description: safeList.description ?? "",
     visibility: safeList.visibility ?? "public",
-    createdBy: toObject(safeList.createdBy),
+    createdBy: {
+      ...toObject(safeList.createdBy),
+      handle: normalizeHandleValue(toObject(safeList.createdBy).handle),
+    },
     news: toArray(safeList.news).map(normalizeNewsShape),
   };
 }
@@ -174,7 +183,7 @@ export function normalizeNotificationShape(notification = {}) {
     ...safeNotification,
     id: String(safeNotification.id ?? ""),
     type: safeNotification.type ?? "all",
-    handle: safeNotification.handle ?? "",
+    handle: normalizeHandleValue(safeNotification.handle),
     eventText: safeNotification.eventText ?? "",
     contentText: safeNotification.contentText ?? "",
     targetNewsId: safeNotification.targetNewsId ?? null,

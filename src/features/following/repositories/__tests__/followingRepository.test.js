@@ -1,5 +1,8 @@
 import http, { isMockApiMode } from "@/api/httpClient";
+import { normalizeUserShape } from "@/contracts/normalizers";
+import { CANONICAL_USERS } from "../../../../mockData/canonical";
 import {
+  getFollowingSuggestions,
   getFollowingUsers,
   listFollowingUsers,
   listFollowingSuggestions,
@@ -46,7 +49,7 @@ describe("followingRepository", () => {
       expect.objectContaining({
         id: "user-1",
         displayName: "Alerta Bilbao",
-        handle: "@BilbaoVigilante",
+        handle: "BilbaoVigilante",
         avatarUrl: "avatar.jpg",
         stats: expect.objectContaining({
           following: 1,
@@ -71,6 +74,33 @@ describe("followingRepository", () => {
 
     await expect(listFollowingUsers()).resolves.toEqual(getFollowingUsers());
     expect(http.get).not.toHaveBeenCalled();
+  });
+
+  it("stores canonical user handles without the backend @ prefix", () => {
+    const bilbaoUser = CANONICAL_USERS.find((user) => user.handle === "BilbaoVigilante");
+
+    expect(bilbaoUser).toBeDefined();
+    expect(bilbaoUser.handle).not.toMatch(/^@/);
+    expect(bilbaoUser.handle).toBe("BilbaoVigilante");
+  });
+
+  it("strips the @ prefix from normalized user handles", () => {
+    const normalized = normalizeUserShape({
+      id: "user-1",
+      displayName: "Alerta Bilbao",
+      handle: "@BilbaoVigilante",
+    });
+
+    expect(normalized.handle).toBe("BilbaoVigilante");
+  });
+
+  it("hydrates suggestions with canonical summaries from the docs-backed dataset", () => {
+    const suggestions = getFollowingSuggestions();
+    const firstSuggestion = suggestions[0];
+
+    expect(firstSuggestion).toBeDefined();
+    expect(firstSuggestion.summary).toBeTruthy();
+    expect(firstSuggestion.reason).toBeTruthy();
   });
 
   it("keeps suggestions local because there is no backend endpoint yet", async () => {

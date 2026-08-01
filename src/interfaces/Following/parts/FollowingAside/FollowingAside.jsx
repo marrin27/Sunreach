@@ -2,6 +2,7 @@ import AsideSearch from "../../../../components/aside/AsideSearch";
 import { TrendPanel } from "../../../../components/aside/TrendPanel";
 import { useI18n } from "@/i18n/I18nContext";
 import { FOLLOWING_SUGGESTIONS } from "../../../../features/following/repositories/followingRepository";
+import { formatDisplayHandle } from "../../../../utils/text";
 import styles from "./FollowingAside.module.css";
 
 /**
@@ -61,7 +62,7 @@ export default function FollowingAside({
               </span>
               <div className={styles.suggestionMeta}>
                 <span className={styles.suggestionName}>{suggestion.displayName}</span>
-                <span className={styles.suggestionHandle}>{suggestion.handle}</span>
+                <span className={styles.suggestionHandle}>{formatDisplayHandle(suggestion.handle)}</span>
                 <span className={styles.suggestionReason}>{suggestion.reason}</span>
               </div>
               <span className={styles.suggestionAction}>{t("common.openProfile", {}, "Abrir ficha")}</span>

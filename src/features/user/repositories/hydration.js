@@ -6,6 +6,7 @@
  * without making UI surfaces read mock datasets directly.
  */
 import { USER_DATASET } from "../../../mockData/users";
+import { normalizeCanonicalHandle } from "../../../mockData/canonical";
 import { normalizeUserShape } from "../../../contracts/normalizers";
 
 /**
@@ -91,7 +92,7 @@ export function buildFallbackUser(normalizedHandle, fallbackUser = {}) {
   return withForumMemberships({
     id: normalizedHandle.slice(1),
     displayName,
-    handle: normalizedHandle,
+    handle: normalizeCanonicalHandle(normalizedHandle),
     initials,
     avatarUrl: fallbackUser.avatarUrl || null,
     coverImage:
@@ -128,7 +129,11 @@ export function buildFallbackUser(normalizedHandle, fallbackUser = {}) {
  * @returns {Object|null} Canonical user or null when not registered.
  */
 export function resolveRegisteredUser(normalizedHandle) {
-  const registryEntry = USER_DATASET[normalizedHandle];
+  const registryEntry =
+    USER_DATASET[normalizedHandle] ??
+    USER_DATASET[normalizeCanonicalHandle(normalizedHandle)] ??
+    USER_DATASET[normalizeCanonicalHandle(normalizedHandle.replace(/^@/, ""))];
+
   return registryEntry ? normalizeUserShape(withForumMemberships(registryEntry)) : null;
 }
 

@@ -1,9 +1,9 @@
 import { CANONICAL_USERS, normalizeCanonicalHandle } from "../canonical";
 
 const FEATURED_SOURCE_DESCRIPTIONS = {
-  "@monitorciudad": "Alertas de movilidad y avisos civicos que se sincronizan con tus listas prioritarias.",
-  "@agendacultural": "Eventos confirmados por la comunidad para completar listas tematicas.",
-  "@datapublica": "Resumenes de datos publicos y servicios municipales listos para guardar.",
+  monitorciudad: "Alertas de movilidad y avisos civicos que se sincronizan con tus listas prioritarias.",
+  agendacultural: "Eventos confirmados por la comunidad para completar listas tematicas.",
+  datapublica: "Resumenes de datos publicos y servicios municipales listos para guardar.",
 };
 
 /**

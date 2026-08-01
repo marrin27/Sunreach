@@ -1,5 +1,6 @@
 import { getLinkLabel } from "../../../../features/lists/model/linkLabels";
 import { getListDisplayName } from "../../../../features/lists/model/listFormatting";
+import { formatDisplayHandle } from "../../../../utils/text";
 import { useI18n } from "@/i18n/I18nContext";
 import { getListPermissions } from "../../model/listPermissionsModel";
 import { buildListPreviewModel } from "../../model/listPreviewModel";
@@ -117,7 +118,7 @@ export default function ListsOverviewItem({
               <>
                 <div className={styles.previewHeadline}>
                   <span className={styles.previewSource}>{previewNews.displayName}</span>
-                  <span className={styles.previewHandle}>{previewNews.handle}</span>
+                  <span className={styles.previewHandle}>{formatDisplayHandle(previewNews.handle)}</span>
                 </div>
                 <p className={styles.previewExcerpt} style={{ WebkitLineClamp: previewLineClamp }}>{previewNews.text}</p>
                 {canShowMediaPreview && (

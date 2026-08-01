@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import IconButton from "../../uiUtils/IconButton";
-import { getInitials } from "../../../utils/text";
+import { getInitials, formatDisplayHandle } from "../../../utils/text";
 import localStyles from "./ExploreSearchBar.module.css";
 import { buildSearchSegments, hasCommandSegments } from "./ExploreSearchBar.helpers";
 import { useI18n } from "@/i18n/I18nContext";
@@ -144,7 +144,7 @@ export default function ExploreSearchBar({
                             {suggestion.name}
                           </span>
                           <span className={classNames.suggestionSubtitle}>
-                            {suggestion.handle}
+                            {formatDisplayHandle(suggestion.handle)}
                           </span>
                           <span className={classNames.suggestionMeta}>
                             {suggestion.role}

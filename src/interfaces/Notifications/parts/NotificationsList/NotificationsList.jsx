@@ -1,5 +1,6 @@
 import styles from "./NotificationsList.module.css";
 import { useI18n } from "@/i18n/I18nContext";
+import { formatDisplayHandle } from "../../../../utils/text";
 
 /**
  * Renders one notification row.
@@ -67,7 +68,7 @@ function NotificationItem({
               onClick={(event) => onOpenProfile(event, notification)}
             >
               <span className={styles.notificationName}>{notification.displayName}</span>
-              <span className={styles.notificationHandle}>{notification.handle}</span>
+              <span className={styles.notificationHandle}>{formatDisplayHandle(notification.handle)}</span>
             </button>
             <span className={styles.notificationTime}>{notification.time}</span>
           </div>

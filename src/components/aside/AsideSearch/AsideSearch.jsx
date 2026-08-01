@@ -8,7 +8,7 @@ import {
 import styles from "./AsideSearch.module.css";
 import { SEARCH_SUGGESTION_USERS } from "../../../features/search/repositories/search.repository";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "../../../features/search/config/searchSuggestionQuickActions";
-import { getInitials } from "../../../utils/text";
+import { getInitials, formatDisplayHandle } from "../../../utils/text";
 import { buildSearchSuggestionEntries } from "../../../features/search/model/searchSuggestions";
 import { SEARCH_INPUT_LIMITS } from "../../../features/search/config/searchLimits";
 import { useI18n } from "@/i18n/I18nContext";
@@ -189,7 +189,7 @@ export default function AsideSearch({
                             {suggestion.name}
                           </span>
                           <span className={styles.suggestionSubtitle}>
-                            {suggestion.handle}
+                            {formatDisplayHandle(suggestion.handle)}
                           </span>
                           <span className={styles.suggestionMeta}>
                             {suggestion.role}

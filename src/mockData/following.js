@@ -5,29 +5,10 @@ import {
 } from "./canonical";
 import { CURRENT_USER_HANDLE } from "./users";
 
-const FOLLOWING_UI_METADATA = {
-  "@agenciaglobal": {
-    hasUnseenContent: true,
-    notificationsEnabled: true,
-  },
-  "@bilbaovigilante": {
-    hasUnseenContent: false,
-    notificationsEnabled: true,
-  },
-  "@radiocosta": {
-    hasUnseenContent: true,
-    notificationsEnabled: false,
-  },
-  "@sevillamueve": {
-    hasUnseenContent: false,
-    notificationsEnabled: true,
-  },
-};
-
 const FOLLOWING_SUGGESTION_REASONS = {
-  "@monitorciudad": "Publica alertas verificadas sobre transito, clima y servicios urbanos",
-  "@salud_24h": "Comparte partes sanitarios y contexto preventivo para coberturas locales",
-  "@agendacultural": "Agrupa eventos confirmados y avisos culturales de interes comunitario",
+  "monitorciudad": "Publica alertas verificadas sobre transito, clima y servicios urbanos",
+  "salud_24h": "Comparte partes sanitarios y contexto preventivo para coberturas locales",
+  "agendacultural": "Agrupa eventos confirmados y avisos culturales de interes comunitario",
 };
 
 /**
@@ -38,16 +19,20 @@ const FOLLOWING_SUGGESTION_REASONS = {
 export const FOLLOWING_USERS_DATASET = listCanonicalFollowingForHandle(
   CURRENT_USER_HANDLE
 ).map((user) => {
-  const metadata = FOLLOWING_UI_METADATA[normalizeCanonicalHandle(user.handle)] ?? {};
+  const normalizedHandle = normalizeCanonicalHandle(user.handle);
+  const canonicalUser = CANONICAL_USERS.find(
+    (candidate) => normalizeCanonicalHandle(candidate.handle) === normalizedHandle
+  );
 
   return {
     id: user.id ?? user._id,
     handle: user.handle,
+    displayName: canonicalUser?.displayName ?? user.displayName ?? "",
     followerCount: user.stats?.followers ?? 0,
-    summary: user.bio,
-    hasUnseenContent: metadata.hasUnseenContent ?? false,
-    notificationsEnabled: metadata.notificationsEnabled ?? true,
-    tags: user.tags ?? [],   // 👈 siempre de docs/, nunca del metadata local
+    summary: canonicalUser?.bio || user.bio || canonicalUser?.displayName || user.displayName || "",
+    hasUnseenContent: Boolean(canonicalUser?.stats?.news && canonicalUser.stats.news > 1000),
+    notificationsEnabled: true,
+    tags: canonicalUser?.tags ?? user.tags ?? [],
   };
 });
 
@@ -68,6 +53,8 @@ export const FOLLOWING_SUGGESTIONS_DATASET = Object.entries(
       ? {
           id: user.id ?? user._id,
           handle: user.handle,
+          displayName: user.displayName,
+          summary: user.bio || user.displayName || "",
           reason,
         }
       : null;

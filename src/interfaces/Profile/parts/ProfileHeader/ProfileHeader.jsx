@@ -4,6 +4,7 @@ import ProfileHeaderBar from "../ProfileHeaderBar";
 import { buildProfileHeaderData } from "./profileHeaderModel";
 import styles from "./ProfileHeader.module.css";
 import { useI18n } from "@/i18n/I18nContext";
+import { formatDisplayHandle } from "../../../../utils/text";
 
 /**
  * Renders the profile cover, identity summary, stats, actions, and reputation.
@@ -157,7 +158,7 @@ export default function ProfileHeader({
                 ></i>
               ) : null}
             </div>
-            <span className={styles.profileHandle}>{profile.handle}</span>
+            <span className={styles.profileHandle}>{formatDisplayHandle(profile.handle)}</span>
           </div>
           <div className={styles.profilePronouns}>
             <p className={styles.profileBio}>{bio}</p>
