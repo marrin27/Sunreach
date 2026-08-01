@@ -1,9 +1,60 @@
+import { USER_CORE_DATASET } from "./core";
+import { normalizeCanonicalHandle } from "../canonical";
+
+/**
+ * Resolves canonical identity fields for a recommendation entry.
+ *
+ * @param {string} handle - User handle.
+ * @param {Object} [fallback={}] - Fallback identity values.
+ * @returns {Object} Identity fields for the entry.
+ */
+function getUserIdentity(handle, fallback = {}) {
+  const normalizedHandle = normalizeCanonicalHandle(handle);
+  const canonicalUser = USER_CORE_DATASET[normalizedHandle] ?? {};
+
+  return {
+    displayName: canonicalUser.displayName ?? fallback.displayName ?? "",
+    initials: canonicalUser.initials ?? fallback.initials ?? "",
+    avatarUrl: canonicalUser.avatarUrl ?? fallback.avatarUrl ?? null,
+  };
+}
+
+/**
+ * Hydrates a recommendation or mutual connection object with canonical identity.
+ *
+ * @param {Object} entry - Raw recommendation entry.
+ * @returns {Object} Hydrated recommendation entry.
+ */
+function hydrateRecommendationEntry(entry = {}) {
+  return {
+    ...entry,
+    ...getUserIdentity(entry.handle, entry),
+  };
+}
+
+/**
+ * Hydrates a recommendation dataset keyed by handle.
+ *
+ * @param {Object} data - Raw recommendation data.
+ * @returns {Object} Hydrated recommendation data.
+ */
+function hydrateRecommendationList(data = {}) {
+  return {
+    mutualConnections: Array.isArray(data.mutualConnections)
+      ? data.mutualConnections.map(hydrateRecommendationEntry)
+      : [],
+    recommendedUsers: Array.isArray(data.recommendedUsers)
+      ? data.recommendedUsers.map(hydrateRecommendationEntry)
+      : [],
+  };
+}
+
 /**
  * User recommendation and mutual-connection fixtures keyed by handle.
  *
  * @type {Record<string, Object>}
  */
-export const USER_RECOMMENDATIONS = {
+const RAW_USER_RECOMMENDATIONS = {
   "@tu_redaccion": {
     "mutualConnections": [
       {
@@ -248,3 +299,11 @@ export const USER_RECOMMENDATIONS = {
     "recommendedUsers": []
   }
 };
+
+export const USER_RECOMMENDATIONS = Object.fromEntries(
+  Object.entries(RAW_USER_RECOMMENDATIONS).map(([handle, data]) => [
+    normalizeCanonicalHandle(handle),
+    hydrateRecommendationList(data),
+  ])
+);
+

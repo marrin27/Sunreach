@@ -269,7 +269,6 @@ export default function useTrendDetailController({
         handle: voice.handle,
         initials: getInitials(voice.name),
         description: voice.bio,
-        avatarColor: voice.accent,
       })),
     []
   );

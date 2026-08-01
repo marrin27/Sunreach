@@ -91,7 +91,7 @@
   font-size: 2.4rem;
   font-weight: 700;
   color: var(--color-white);
-  background: var(--profile-accent, linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary)));
+  background: var(--profile-avatar-color, linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary)));
 }
 
 .summaryActions {

@@ -321,8 +321,8 @@ export default function ExplorePage({
                                                 key={`${trend.id}-${profile.name}-${index}`}
                                                 className={styles.trendAvatar}
                                                 style={{
-                                                  "--trend-avatar-accent":
-                                                    profile.accent ??
+                                                  "--trend-avatar-color":
+                                                    profile.avatarColor ??
                                                     "linear-gradient(135deg, #2563eb, #2563eb)",
                                                 }}
                                                 aria-hidden="true"
@@ -382,7 +382,6 @@ export default function ExplorePage({
         handle: voice.handle,
         initials: getInitials(voice.name),
         description: voice.bio,
-        avatarColor: voice.accent,
       }))}
       headerActionLabel={t("explore.viewAllRecommendations", {}, "Ver todas las recomendaciones")}
       onItemClick={(item) => {

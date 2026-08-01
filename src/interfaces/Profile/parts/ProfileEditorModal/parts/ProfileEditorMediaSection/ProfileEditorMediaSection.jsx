@@ -48,7 +48,7 @@ export default function ProfileEditorMediaSection({
         >
           <div
             className={styles.avatarPreviewFrame}
-            style={{ "--profile-editor-avatar-accent": profile?.avatarColor ?? undefined }}
+            style={{ "--profile-editor-avatar-color": profile?.avatarColor ?? undefined }}
           >
             {media.currentAvatarPreview ? (
               <img

@@ -223,7 +223,7 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--color-white);
-  background: var(--trend-avatar-accent);
+  background: var(--trend-avatar-color);
   box-shadow: var(--shadow-soft);
 }
 

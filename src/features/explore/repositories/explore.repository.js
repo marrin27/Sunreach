@@ -86,7 +86,7 @@ export function listExploreVoiceUsers() {
 /**
  * Retrieves community voices hydrated from canonical users when possible.
  *
- * Blueprints provide display accents and ordering, while user data provides
+ * Blueprints provide display colors and ordering, while user data provides
  * stable identity fields. This prevents Explore from inventing duplicate people.
  *
  * @returns {Array<Object>} Community voice cards with user-backed identity data.
@@ -103,7 +103,6 @@ export function getCommunityVoices() {
       initials: user.initials,
       avatarUrl: user.avatarUrl ?? null,
       bio: user.bio ?? "",
-      accent: voice.accent,
     };
   });
 }

@@ -1,9 +1,51 @@
+import { USER_CORE_DATASET } from "./core";
+import { normalizeCanonicalHandle } from "../canonical";
+
 /**
- * User timeline fixtures keyed by handle.
+ * Resolves canonical identity fields for a timeline entry.
  *
- * @type {Record<string, Array<Object>>}
+ * @param {string} handle - User handle.
+ * @param {Object} [fallback={}] - Fallback identity values.
+ * @returns {Object} Identity fields for the entry.
  */
-export const USER_TIMELINES = {
+function getUserIdentity(handle, fallback = {}) {
+  const normalizedHandle = normalizeCanonicalHandle(handle);
+  const canonicalUser = USER_CORE_DATASET[normalizedHandle] ?? {};
+
+  return {
+    displayName: canonicalUser.displayName ?? fallback.displayName ?? "",
+    initials: canonicalUser.initials ?? fallback.initials ?? "",
+    avatarUrl: canonicalUser.avatarUrl ?? fallback.avatarUrl ?? null,
+  };
+}
+
+/**
+ * Hydrates a timeline entry and its nested comments with canonical identity.
+ *
+ * @param {Object} entry - Raw timeline entry.
+ * @returns {Object} Hydrated timeline entry.
+ */
+function hydrateTimelineEntry(entry = {}) {
+  return {
+    ...entry,
+    ...getUserIdentity(entry.handle, entry),
+    comments: Array.isArray(entry.comments)
+      ? entry.comments.map(hydrateTimelineEntry)
+      : [],
+  };
+}
+
+/**
+ * Hydrates a collection of timeline entries.
+ *
+ * @param {Array<Object>} entries - Raw timeline entries.
+ * @returns {Array<Object>} Hydrated timeline entries.
+ */
+function hydrateTimelineEntries(entries = []) {
+  return Array.isArray(entries) ? entries.map(hydrateTimelineEntry) : [];
+}
+
+const RAW_USER_TIMELINES = {
   "@tu_redaccion": [
     {
       "id": "tu-001",
@@ -630,3 +672,10 @@ export const USER_TIMELINES = {
   "@datahub_energy": [],
   "@frentevecinal": []
 };
+
+export const USER_TIMELINES = Object.fromEntries(
+  Object.entries(RAW_USER_TIMELINES).map(([handle, entries]) => [
+    normalizeCanonicalHandle(handle),
+    hydrateTimelineEntries(entries),
+  ])
+);

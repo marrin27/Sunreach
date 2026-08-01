@@ -7,9 +7,9 @@
 import {
   SEARCH_PEOPLE_RESULTS_DATASET,
   SEARCH_NEWS_RESULTS_DATASET,
-} from "@mockData/search";
+} from "@/mockData/search";
 import { getUserByHandle } from "../../user/repositories/selectors";
-import { isArrayPayload, resolveApiOrMock } from "@api/apiRepository";
+import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
 
 /**
  * Hydrates one people-search result from the canonical user repository.

@@ -14,12 +14,12 @@ import {
   NOTIFICATION_NEWS_SEED_DATE,
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TEMPLATES,
-} from "@mockData/notifications";
-import { hydrateUserCollection } from "@contracts/hydration";
-import { normalizeNotificationShape } from "@contracts/normalizers";
-import { isArrayPayload, resolveApiOrMock } from "@api/apiRepository";
+} from "@/mockData/notifications";
+import { hydrateUserCollection } from "@/contracts/hydration";
+import { normalizeNotificationShape } from "@/contracts/normalizers";
+import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
 import { getUserByHandle, hydrateUserEntry } from "../../user/repositories/selectors";
-import { resolveNewsedAt } from "@contracts/dateContract";
+import { resolveNewsedAt } from "@/contracts/dateContract";
 
 /**
  * Finds a news item by id in a provided collection.

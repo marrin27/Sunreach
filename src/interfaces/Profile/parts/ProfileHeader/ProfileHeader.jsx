@@ -110,7 +110,7 @@ export default function ProfileHeader({
             ) : (
               <div
                 className={styles.avatarInitials}
-                style={{ "--profile-accent": profile.avatarColor ?? undefined }}
+                style={{ "--profile-avatar-color": profile.avatarColor ?? undefined }}
                 aria-hidden="true"
               >
                 {profile.initials}

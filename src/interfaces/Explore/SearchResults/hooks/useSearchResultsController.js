@@ -251,7 +251,6 @@ export default function useSearchResultsController() {
         handle: voice.handle,
         initials: getInitials(voice.name),
         description: voice.bio,
-        avatarColor: voice.accent,
       })),
     [featuredSourceVoices]
   );

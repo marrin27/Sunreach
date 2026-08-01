@@ -9,22 +9,18 @@ const FOLLOWING_UI_METADATA = {
   "@agenciaglobal": {
     hasUnseenContent: true,
     notificationsEnabled: true,
-    tags: ["Coberturas globales", "Verificacion", "Redes colaborativas"],
   },
   "@bilbaovigilante": {
     hasUnseenContent: false,
     notificationsEnabled: true,
-    tags: ["Movilidad urbana", "Alertas climaticas", "Redes de apoyo"],
   },
   "@radiocosta": {
     hasUnseenContent: true,
     notificationsEnabled: false,
-    tags: ["Alertas maritimas", "Redes de apoyo", "Voluntariado costero"],
   },
   "@sevillamueve": {
     hasUnseenContent: false,
     notificationsEnabled: true,
-    tags: ["Movilidad urbana", "Datos abiertos", "Eventos en directo"],
   },
 };
 
@@ -51,7 +47,7 @@ export const FOLLOWING_USERS_DATASET = listCanonicalFollowingForHandle(
     summary: user.bio,
     hasUnseenContent: metadata.hasUnseenContent ?? false,
     notificationsEnabled: metadata.notificationsEnabled ?? true,
-    tags: metadata.tags ?? user.tags ?? [],
+    tags: user.tags ?? [],   // 👈 siempre de docs/, nunca del metadata local
   };
 });
 
