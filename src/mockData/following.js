@@ -28,6 +28,7 @@ export const FOLLOWING_USERS_DATASET = listCanonicalFollowingForHandle(
     id: user.id ?? user._id,
     handle: user.handle,
     displayName: canonicalUser?.displayName ?? user.displayName ?? "",
+    initials: canonicalUser?.initials ?? user.initials ?? "",
     followerCount: user.stats?.followers ?? 0,
     summary: canonicalUser?.bio || user.bio || canonicalUser?.displayName || user.displayName || "",
     hasUnseenContent: Boolean(canonicalUser?.stats?.news && canonicalUser.stats.news > 1000),
@@ -54,6 +55,7 @@ export const FOLLOWING_SUGGESTIONS_DATASET = Object.entries(
           id: user.id ?? user._id,
           handle: user.handle,
           displayName: user.displayName,
+          initials: user.initials ?? "",
           summary: user.bio || user.displayName || "",
           reason,
         }

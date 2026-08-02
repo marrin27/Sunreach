@@ -7,6 +7,7 @@ import {
   listFollowingUsers,
   listFollowingSuggestions,
 } from "../followingRepository";
+import { hydrateUserEntry } from "../../../user/repositories/selectors";
 
 jest.mock("@/api/httpClient", () => ({
   __esModule: true,
@@ -82,6 +83,28 @@ describe("followingRepository", () => {
     expect(bilbaoUser).toBeDefined();
     expect(bilbaoUser.handle).not.toMatch(/^@/);
     expect(bilbaoUser.handle).toBe("BilbaoVigilante");
+  });
+
+  it("derives initials for canonical users so aside and profile surfaces share the same avatar fallback", () => {
+    const bilbaoUser = CANONICAL_USERS.find((user) => user.handle === "BilbaoVigilante");
+
+    expect(bilbaoUser).toBeDefined();
+    expect(bilbaoUser.initials).toBe("AB");
+  });
+
+  it("hydrates canonical profile text for user-backed surfaces", () => {
+    const hydrated = {
+      handle: "BilbaoVigilante",
+      displayName: "MonitorCiudad",
+      initials: "MC",
+      avatarUrl: "avatar.jpg",
+    };
+    const canonicalUser = CANONICAL_USERS.find((user) => user.handle === "BilbaoVigilante");
+    const resolved = hydrateUserEntry(hydrated);
+
+    expect(canonicalUser).toBeDefined();
+    expect(resolved.displayName).toBe(canonicalUser.displayName);
+    expect(resolved.initials).toBe(canonicalUser.initials);
   });
 
   it("strips the @ prefix from normalized user handles", () => {

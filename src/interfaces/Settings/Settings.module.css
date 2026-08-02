@@ -16,6 +16,7 @@
 .settingsMain {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
   min-height: 0;
   border-left: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
@@ -59,6 +60,7 @@
 .settingsScrollArea {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
   min-height: 0;
 }
 

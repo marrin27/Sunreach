@@ -187,29 +187,37 @@ export default function ProfileTimeline({
 
   return (
     <>
-      <TabsNav
-        ariaLabel={t("profile.sections", {}, "Secciones del perfil")}
-        variant="menu-panel"
-        tabs={[
-          {
-            id: "news",
-            label: t("tabs.news", {}, "Noticias"),
-            ariaControls: "profile-panel-news",
-          },
-          {
-            id: "opinions",
-            label: t("tabs.opinions", {}, "Opiniones"),
-            ariaControls: "profile-panel-opinions",
-          },
-          {
-            id: "lists",
-            label: t("tabs.lists", {}, "Listas"),
-            ariaControls: "profile-panel-lists",
-          },
-        ]}
-        activeTab={activeTab}
-        onTabChange={handleTabChange}
-      />
+      {/*
+        Sticks the tabs bar right below ProfileHeaderBar instead of at the
+        same top offset (which is what previously made it slide up and cover
+        the header bar): overriding --sticky-header-offset here shifts
+        TabsNav's own sticky "top" down by the header bar's height.
+      */}
+      <div className={timelineStyles.tabsNavSticky}>
+        <TabsNav
+          ariaLabel={t("profile.sections", {}, "Secciones del perfil")}
+          variant="menu-panel"
+          tabs={[
+            {
+              id: "news",
+              label: t("tabs.news", {}, "Noticias"),
+              ariaControls: "profile-panel-news",
+            },
+            {
+              id: "opinions",
+              label: t("tabs.opinions", {}, "Opiniones"),
+              ariaControls: "profile-panel-opinions",
+            },
+            {
+              id: "lists",
+              label: t("tabs.lists", {}, "Listas"),
+              ariaControls: "profile-panel-lists",
+            },
+          ]}
+          activeTab={activeTab}
+          onTabChange={handleTabChange}
+        />
+      </div>
       <div className={timelineStyles.timelineSection}>
         {activeTab === "news" ? (
           <section

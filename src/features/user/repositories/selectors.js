@@ -54,7 +54,7 @@ export function getUserByHandle(handle, fallbackUser = {}) {
  * Hydrates display identity fields for a user-backed entry.
  *
  * @param {Object} [entry={}] - Entry containing a user handle.
- * @returns {Object} Display name, handle, initials, and avatar fields.
+ * @returns {Object} Display identity and profile fields resolved from the canonical user dataset.
  */
 export function hydrateUserEntry(entry = {}) {
   return hydrateUserEntryWithResolver(entry, getUserByHandle);

@@ -77,7 +77,7 @@
   top: var(--three-column-aside-offset, var(--layout-offset, 8px));
   box-sizing: border-box;
   overflow: hidden;
-  max-height: 100%;
+  max-height: none;
   display: flex;
   flex-direction: column;
   gap: 0;

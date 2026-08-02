@@ -155,6 +155,10 @@ export function hydrateUserEntryWithResolver(entry = {}, getUserByHandle) {
       handle: entry?.handle ?? "",
       initials: entry?.initials ?? "",
       avatarUrl: entry?.avatarUrl ?? null,
+      bio: entry?.bio ?? "",
+      location: entry?.location ?? "",
+      website: entry?.website ?? "",
+      joined: entry?.joined ?? "",
     };
   }
 
@@ -163,5 +167,9 @@ export function hydrateUserEntryWithResolver(entry = {}, getUserByHandle) {
     handle: resolvedUser.handle,
     initials: resolvedUser.initials,
     avatarUrl: resolvedUser.avatarUrl ?? entry?.avatarUrl ?? null,
+    bio: resolvedUser.bio ?? entry?.bio ?? "",
+    location: resolvedUser.location ?? entry?.location ?? "",
+    website: resolvedUser.website ?? entry?.website ?? "",
+    joined: resolvedUser.joined ?? entry?.joined ?? "",
   };
 }

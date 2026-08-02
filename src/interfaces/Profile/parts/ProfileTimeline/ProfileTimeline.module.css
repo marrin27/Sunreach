@@ -1,3 +1,16 @@
+/*
+ * Reuses the same --sticky-header-offset variable ProfileHeaderBar reads for
+ * its own `top`, but scoped to this offset instead: pushes TabsNav's sticky
+ * position down by the header bar's height so it docks right underneath it
+ * on scroll, instead of both sticking to the same top and TabsNav covering
+ * the header bar.
+ */
+.tabsNavSticky {
+  --sticky-header-offset: var(--profile-header-height, 76px);
+  position: relative;
+  z-index: 4;
+}
+
 .timelineSection {
   display: flex;
   flex-direction: column;

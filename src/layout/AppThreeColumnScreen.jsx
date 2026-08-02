@@ -48,7 +48,9 @@ export default function AppThreeColumnScreen({
           ref={scrollContainerRef}
           className={`${screenLayoutStyles.contentRegion} ${screenLayoutStyles.threeColumnLayout} ${contentClassName}`.trim()}
         >
-          <div className={screenLayoutStyles.threeColumnMain}>{main}</div>
+          <div className={screenLayoutStyles.threeColumnMain} data-main-inner>
+            {main}
+          </div>
 
           <aside
             ref={asideRef}

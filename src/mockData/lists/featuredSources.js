@@ -1,4 +1,5 @@
 import { CANONICAL_USERS, normalizeCanonicalHandle } from "../canonical";
+import { getInitials } from "../../utils/text";
 
 const FEATURED_SOURCE_DESCRIPTIONS = {
   monitorciudad: "Alertas de movilidad y avisos civicos que se sincronizan con tus listas prioritarias.",
@@ -21,6 +22,8 @@ export const LISTS_FEATURED_SOURCES_DATASET = Object.entries(
   return {
     id: user?.id ?? user?._id ?? handle.slice(1),
     handle: user?.handle ?? handle,
+    displayName: user?.displayName ?? "",
+    initials: user?.initials ?? getInitials(user?.displayName ?? user?.handle ?? handle),
     description,
   };
 });

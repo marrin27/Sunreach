@@ -12,7 +12,6 @@ const BACKEND_ONLY_USER_FIELDS = new Set([
   "emailNormalized",
   "handleNormalized",
   "isActive",
-  "initials",
 ]);
 
 const toArray = (value) => (Array.isArray(value) ? value : []);
@@ -42,6 +41,7 @@ export const CANONICAL_USERS = usersCollection.map((user) => {
   return {
     ...stripped,
     handle: stripHandlePrefix(stripped.handle),
+    initials: deriveUserInitials(stripped),
   };
 });
 
