@@ -13,11 +13,6 @@
   min-height: 0;
 }
 
-/* El buscador queda pegado a las tarjetas del panel lateral. */
-.layoutAsideSearch {
-  margin-bottom: 0;
-}
-
 .layoutProfileFeed {
   display: flex;
   flex-direction: column;

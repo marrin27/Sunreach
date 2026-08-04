@@ -55,10 +55,6 @@
   --three-column-aside-gap: 4px;
 }
 
-.asideSearch {
-  margin-bottom: 0;
-}
-
 .historyDetailPanel {
   flex: 1;
   min-height: 0;

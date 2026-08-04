@@ -7,7 +7,7 @@ import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfi
 import { OpinionProfileProvider } from "@/components/feeds/profileActions/OpinionProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { getUserByHandle } from "@/features/user/repositories";
-import { ProfileAsideRail, ProfileHeader, ProfileTimeline, ProfileUnavailableState } from "./parts";
+import { ProfileAside, ProfileHeader, ProfileTimeline, ProfileUnavailableState } from "./parts";
 import ProfileEditorModal from "./parts/ProfileEditorModal";
 import { useProfileController } from "./hooks";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
@@ -154,10 +154,9 @@ export default function ProfilePage({
   );
 
   const profileAside = (
-    <ProfileAsideRail
+    <ProfileAside
       profile={profile}
-      layoutStyles={styles}
-      onSearchSubmit={navigation.handleAsideSearchSubmit}
+      onAsideSearchSubmit={navigation.handleAsideSearchSubmit}
       onNavigate={navigation.handleNavigate}
       onOpenProfile={(recommended) => {
         // Aside recommendations are profile projections; resolve the canonical

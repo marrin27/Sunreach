@@ -3,7 +3,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import { formatDisplayHandle } from "../../../utils/text";
 
 /**
- * Reusable panel for featured profile sources in aside rails.
+ * Reusable panel for featured profile sources in asides.
  *
  * Mirrors the Home suggested-sources module while including short profile
  * descriptions needed by the previous featured-creators design.

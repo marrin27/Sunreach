@@ -1,6 +1,6 @@
 import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
-import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
+import TrendDetailAside from "./parts/TrendDetailAside/TrendDetailAside";
 import { TabsNav } from "../../../components/menus/TabsNav";
 import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../../components/feeds";
 import IconButton from "../../../components/uiUtils/IconButton";
@@ -58,7 +58,7 @@ export default function TrendDetailPage({
     onRememberState,
   });
 
-  const mainContent = !selectedNews ? (
+  const trendDetailMain = !selectedNews ? (
     <section
       className={styles.detailMain}
       aria-label={
@@ -149,16 +149,8 @@ export default function TrendDetailPage({
     />
   );
 
-  const asideContent = (
-    <FeaturedSourcesPanel
-      title={t("explore.featuredSourcesTitle", {}, "Fuentes destacadas")}
-      titleId="trend-detail-featured-sources-title"
-      items={featuredVoices}
-      headerActionLabel={t("explore.viewAllRecommendations", {}, "Ver todas las recomendaciones")}
-      onItemClick={(item) => {
-        handleProfileOpen(item);
-      }}
-    />
+  const trendDetailAside = (
+    <TrendDetailAside featuredVoices={featuredVoices} onOpenProfile={handleProfileOpen} />
   );
 
   return (
@@ -172,8 +164,8 @@ export default function TrendDetailPage({
       <NewsProfileProvider onOpenProfile={handleProfileOpen}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
-          main={mainContent}
-          aside={asideContent}
+          main={trendDetailMain}
+          aside={trendDetailAside}
           scrollContainerRef={contentRegionRef}
           asideRef={asideRef}
           pageClassName={styles.detailPage}

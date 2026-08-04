@@ -12,3 +12,7 @@
   --three-column-aside-gap: 20px;
   min-height: 0;
 }
+
+.asideRail {
+  --three-column-aside-gap: 20px;
+}

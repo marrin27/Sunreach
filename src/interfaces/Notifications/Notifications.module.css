@@ -38,3 +38,7 @@
   flex: 1;
   min-height: 0;
 }
+
+.asideRail {
+  --three-column-aside-gap: 4px;
+}

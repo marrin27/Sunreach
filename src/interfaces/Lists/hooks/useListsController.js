@@ -189,6 +189,11 @@ export default function useListsController({ onNavigatePath } = {}) {
     [handleOpenList, navigation.handleOpenProfile]
   );
 
+  const handleAsideSearchSubmit = useCallback(
+    (query) => onSubmitGlobalSearch?.(query),
+    [onSubmitGlobalSearch]
+  );
+
   // ListDetailFeedAdapter handles card-click via feedBehaviorContract.onOpenDetail.
   // External opens fall through to openFeedDetail routed in the provider.
   // AddNewsToList keeps embedded preview via AddNewsToListFeedAdapter.
@@ -255,6 +260,7 @@ export default function useListsController({ onNavigatePath } = {}) {
   return {
     activeSection,
     onSubmitGlobalSearch,
+    handleAsideSearchSubmit,
     refs,
     navigation,
     derivedData,

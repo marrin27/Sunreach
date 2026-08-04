@@ -1,7 +1,7 @@
 import styles from "./Notifications.module.css";
 import { useMemo } from "react";
-import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import { NewsDetailPanel } from "../../components/feeds";
+import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
+import { NewsDetailPanel } from "@/components/feeds";
 import { useI18n } from "@/i18n/I18nContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
@@ -45,6 +45,53 @@ export default function NotificationsPage() {
     [t]
   );
 
+  const notificationsMain = (
+      <section className={styles.notificationsMain} aria-label={t("notifications.mainSectionLabel", {}, "Notificaciones")}>
+        <div className={styles.notificationsScrollArea} ref={refs.contentRegionRef ? refs.contentRegionRef : refs.scrollContainerRef}>
+          {selectedNews ? (
+            <NewsDetailPanel
+              className={styles.notificationsDetailPanel}
+              news={selectedNews}
+              onBack={detailActions.handleCloseDetail}
+              backButtonAriaLabel={t("notifications.backToNotifications", {}, "Volver a notificaciones")}
+              visibilityRootRef={refs.contentRegionRef}
+              initialConversationMode="comentarios"
+              initialSelectedCommentId={selectedCommentId}
+            />
+          ) : (
+            <>
+              <NotificationsTabs
+                tabs={hydratedNotificationsTabs}
+                activeTab={activeTab}
+                onTabChange={(tabId) => {
+                  detailActions.handleTabChange({ tabId, activeTab, scrollContainerRef: refs.scrollContainerRef });
+                  detailActions.handleTabRouteChange(tabId);
+                }}
+              />
+              <NotificationsList
+                activeTab={activeTab}
+                notifications={filteredNotifications}
+                seenNotificationIds={seenNotificationIds}
+                onOpenNotification={detailActions.handleOpenNotification}
+                onOpenProfile={navigation.handleOpenProfile}
+                onNotificationKeyDown={detailActions.handleNotificationKeyDown}
+              />
+            </>
+          )}
+        </div>
+      </section>
+    );
+
+  const notificationsAside = (
+    <NotificationsAside
+      topExploreTrends={topExploreTrends}
+      notificationSources={notificationSources}
+      onAsideSearchSubmit={navigation.handleAsideSearchSubmit}
+      onNavigate={navigation.handleNavigate}
+      onOpenProfile={navigation.handleOpenProfile}
+    />
+  );    
+
   return (
     <SidebarActionsProvider
       value={{
@@ -53,58 +100,11 @@ export default function NotificationsPage() {
         onLogout: navigation.handleLogout,
       }}
     >
-      <NewsProfileProvider onOpenProfile={(profile) => navigation.handleOpenProfile(null, profile)}>
+      <NewsProfileProvider onOpenProfile={navigation.handleOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
-          main={
-            <section className={styles.notificationsMain} aria-label={t("notifications.mainSectionLabel", {}, "Notificaciones")}>
-              <div className={styles.notificationsScrollArea} ref={refs.scrollContainerRef}>
-                {selectedNews ? (
-                  // Keep detail in the main Notifications scroll surface so back
-                  // navigation can restore the list without swapping layout shells.
-                  <NewsDetailPanel
-                    className={styles.notificationsDetailPanel}
-                    news={selectedNews}
-                    onBack={detailActions.handleCloseDetail}
-                    backButtonAriaLabel={t("notifications.backToNotifications", {}, "Volver a notificaciones")}
-                    visibilityRootRef={refs.contentRegionRef}
-                    initialConversationMode="comentarios"
-                    initialSelectedCommentId={selectedCommentId}
-                  />
-                ) : (
-                  <>
-                    <NotificationsTabs
-                      tabs={hydratedNotificationsTabs}
-                      activeTab={activeTab}
-                      onTabChange={(tabId) => {
-                        // The local controller clears transient detail state, then
-                        // the route updates so reload/back links preserve the tab.
-                        detailActions.handleTabChange({ tabId, activeTab, scrollContainerRef: refs.scrollContainerRef });
-                        detailActions.handleTabRouteChange(tabId);
-                      }}
-                    />
-                    <NotificationsList
-                      activeTab={activeTab}
-                      notifications={filteredNotifications}
-                      seenNotificationIds={seenNotificationIds}
-                      onOpenNotification={detailActions.handleOpenNotification}
-                      onOpenProfile={navigation.handleOpenProfile}
-                      onNotificationKeyDown={detailActions.handleNotificationKeyDown}
-                    />
-                  </>
-                )}
-              </div>
-            </section>
-          }
-          aside={
-            <NotificationsAside
-              topExploreTrends={topExploreTrends}
-              notificationSources={notificationSources}
-              onAsideSearchSubmit={navigation.handleAsideSearchSubmit}
-              onNavigate={navigation.handleNavigate}
-              onOpenProfile={navigation.handleOpenProfile}
-            />
-          }
+          main={notificationsMain}
+          aside={notificationsAside}
           scrollContainerRef={refs.contentRegionRef}
           asideRef={refs.asideRef}
           pageClassName={styles.notificationsPage}

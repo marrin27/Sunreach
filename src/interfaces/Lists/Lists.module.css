@@ -48,6 +48,11 @@
   box-shadow: var(--shadow-elevation-md);
 }
 
+.asideRail {
+  --three-column-aside-gap: 4px;
+}
+
+
 @media (max-width: 768px) {
   .overviewScrollArea {
     padding: 0 12px 32px;

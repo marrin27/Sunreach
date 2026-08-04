@@ -1,11 +1,9 @@
-import AsideSearch from "../../../../components/aside/AsideSearch";
-import { TrendPanel } from "../../../../components/aside/TrendPanel";
-import FeaturedSourcesPanel from "../../../../components/aside/FeaturedSourcesPanel";
-import styles from "./NotificationsAside.module.css";
+import StandardAside from "@/components/aside/StandardAside"; 
 import { useI18n } from "@/i18n/I18nContext";
 
+
 /**
- * Aside rail for Notifications.
+ * aside for Notifications.
  *
  * The blocks intentionally mirror the shared aside pattern used outside Explore:
  * search, trends, and featured sources. Data comes from the Notifications
@@ -29,23 +27,23 @@ export default function NotificationsAside({
 }) {
   const { t } = useI18n();
   return (
-    <>
-      <AsideSearch className={styles.asideSearch} onSubmit={onAsideSearchSubmit} />
-      <TrendPanel
-        title={t("notifications.followedTrendsTitle", {}, "Tendencias que sigues")}
-        titleId="notifications-trends-title"
-        items={topExploreTrends}
-        onAction={() => onNavigate("Explorar")}
-      />
-      <FeaturedSourcesPanel
-        title={t("notifications.sourcesTitle", {}, "Fuentes que te mantienen al día")}
-        titleId="notifications-featured-sources"
-        items={notificationSources}
-        headerActionLabel={t("notifications.manageLists", {}, "Gestionar listas")}
-        headerActionIcon="fa-solid fa-list-check"
-        onHeaderAction={() => onNavigate(t("nav.items.lists", {}, "Listas"))}
-        onItemClick={(profile) => onOpenProfile(null, profile)}
-      />
-    </>
+    <StandardAside
+      search={{ onSubmit: onAsideSearchSubmit }}
+      trend={{
+        title: t("notifications.followedTrendsTitle", {}, "Tendencias que sigues"),
+        titleId: "notifications-trends-title",
+        items: topExploreTrends,
+        onAction: () => onNavigate("Explorar"),
+      }}
+      sources={{
+        title: t("notifications.sourcesTitle", {}, "Fuentes que te mantienen al día"),
+        titleId: "notifications-featured-sources",
+        items: notificationSources,
+        headerActionLabel: t("notifications.manageLists", {}, "Gestionar listas"),
+        headerActionIcon: "fa-solid fa-list-check",
+        onHeaderAction: () => onNavigate(t("nav.items.lists", {}, "Listas")),
+        onItemClick: onOpenProfile,
+      }}
+    />
   );
 }

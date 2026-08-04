@@ -2,7 +2,7 @@ import styles from "./TrendPanel.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
- * Compact reusable trends panel for aside rails.
+ * Compact reusable trends panel for asides.
  *
  * Mirrors the Home module structure so interfaces can share the same aside
  * styling without duplicating trend markup.

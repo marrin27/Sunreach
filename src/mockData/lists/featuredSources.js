@@ -8,7 +8,7 @@ const FEATURED_SOURCE_DESCRIPTIONS = {
 };
 
 /**
- * Featured source handles and metadata for list-related aside rails.
+ * Featured source handles and metadata for list-related asides.
  *
  * @type {Array<Object>}
  */

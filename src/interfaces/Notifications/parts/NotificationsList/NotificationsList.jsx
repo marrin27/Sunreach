@@ -48,7 +48,10 @@ function NotificationItem({
         <button
           type="button"
           className={styles.notificationAvatarButton}
-          onClick={(event) => onOpenProfile(event, notification)}
+          onClick={(event) => {
+            event.stopPropagation();
+            onOpenProfile(notification);
+          }}
           aria-label={t("aside.openProfileAria", { name: notification.displayName }, `Abrir perfil de ${notification.displayName}`)}
         >
           {notification.avatarUrl ? (
@@ -65,7 +68,10 @@ function NotificationItem({
             <button
               type="button"
               className={styles.notificationNameButton}
-              onClick={(event) => onOpenProfile(event, notification)}
+              onClick={(event) => {
+                event.stopPropagation();
+                onOpenProfile(notification);
+              }}
             >
               <span className={styles.notificationName}>{notification.displayName}</span>
               <span className={styles.notificationHandle}>{formatDisplayHandle(notification.handle)}</span>

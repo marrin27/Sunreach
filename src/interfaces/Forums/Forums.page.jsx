@@ -1,8 +1,6 @@
 import styles from "./Forums.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import AsideSearch from "../../components/aside/AsideSearch";
-import { TrendPanel } from "../../components/aside/TrendPanel";
-import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
+import ForumsAside from "./parts/ForumsAside/ForumsAside";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import { ForumProfileProvider } from "./contexts/ForumProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
@@ -14,7 +12,7 @@ import { useI18n } from "@/i18n/I18nContext";
 /**
  * Forums interface.
  *
- * Composes the forums overview/detail surfaces, shared aside rail, profile
+ * Composes the forums overview/detail surfaces, shared aside, profile
  * navigation provider, and forum editor modal. State and mutations are owned by
  * `useForumsController`; this page wires the shell and high-level regions.
  *
@@ -26,7 +24,7 @@ export default function ForumsPage(props) {
   const controller = useForumsController(props);
   const { refs, topExploreTrends, featuredSources, forumsMainTabs, forumsTopicFilters, navigation, filters, detailSelection, editorState } = controller;
 
-  const mainContent = (
+  const forumsMain = (
     <section className={styles.forumsFeed} aria-label={t("forums.mainSectionLabel", {}, "Foros")}>
       <div className={styles.scrollArea}>
         <ForumsMainContent
@@ -41,32 +39,15 @@ export default function ForumsPage(props) {
     </section>
   );
 
-  const asideContent = (
-    <>
-      <AsideSearch onSubmit={navigation.handleAsideSearchSubmit} />
-      {detailSelection.activeForumRules.length ? (
-        // Forum detail is the only Forums surface that adds rules to the aside;
-        // the standard search/trends/sources blocks remain present below.
-        <section className={styles.forumRulesCard} aria-label={t("forums.rulesCardLabel", {}, "Normas del foro")}>
-          <div className={styles.forumRulesCardHeader}>
-            <h2 className={styles.forumRulesCardTitle}>{t("forum.rules", {}, "Normas")}</h2>
-          </div>
-          <ol className={styles.forumRulesList}>
-            {detailSelection.activeForumRules.map((rule, index) => (
-              <li key={`${detailSelection.activeForum.id}-aside-rule-${index}`}>{rule}</li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
-      <TrendPanel title={t("forums.trendsTitle", {}, "Tendencias")} items={topExploreTrends} />
-      <FeaturedSourcesPanel
-        title={t("forums.featuredSourcesTitle", {}, "Fuentes destacadas")}
-        titleId="forums-featured-sources-title"
-        items={featuredSources}
-        headerActionLabel={t("common.viewAllRecommendations", {}, "Ver todas las recomendaciones")}
-        onItemClick={(item) => navigation.handleOpenProfile(item)}
-      />
-    </>
+  const forumsAside = (
+    <ForumsAside
+      onAsideSearchSubmit={navigation.handleAsideSearchSubmit}
+      activeForumRules={detailSelection.activeForumRules}
+      activeForumId={detailSelection.activeForum?.id}
+      topExploreTrends={topExploreTrends}
+      featuredSources={featuredSources}
+      onOpenProfile={navigation.handleOpenProfile}
+    />
   );
 
   return (
@@ -80,8 +61,8 @@ export default function ForumsPage(props) {
       <ForumProfileProvider onOpenProfile={navigation.handleOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
-          main={mainContent}
-          aside={asideContent}
+          main={forumsMain}
+          aside={forumsAside}
           scrollContainerRef={refs.scrollContainerRef}
           asideRef={refs.asideRef}
           pageClassName={styles.forumsPage}

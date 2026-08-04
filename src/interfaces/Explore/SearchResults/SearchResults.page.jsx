@@ -3,8 +3,7 @@ import styles from "./SearchResults.module.css";
 import { SEARCH_RESULT_TABS } from "./feature-data/searchResults.selectors";
 import { NewsDetailPanel } from "../../../components/feeds";
 import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
-import FeaturedSourcesPanel from "../../../components/aside/FeaturedSourcesPanel";
-import { SEARCH_INPUT_LIMITS } from "../../../features/search/config/searchLimits";
+import SearchResultsAside from "./parts/SearchResultsAside/SearchResultsAside";import { SEARCH_INPUT_LIMITS } from "../../../features/search/config/searchLimits";
 import ExploreSearchBar from "../../../components/bars/ExploreSearchBar";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useI18n } from "@/i18n/I18nContext";
@@ -59,7 +58,7 @@ export default function SearchResultsView() {
     resultsScrollClassName.push(styles.resultsScrollLocked);
   }
 
-  const mainContent = (
+  const searchResultsMain = (
     <section
       className={`${exploreSharedStyles.exploreFeed} ${styles.searchResults}`.trim()}
       aria-label={t("search.searchResults", {}, "Resultados de búsqueda")}
@@ -137,14 +136,8 @@ export default function SearchResultsView() {
     </section>
   );
 
-  const asideContent = (
-    <FeaturedSourcesPanel
-      title={t("explore.featuredSourcesTitle", {}, "Fuentes destacadas")}
-      titleId="explore-search-featured-sources-title"
-      items={aside.featuredSources}
-      headerActionLabel={t("common.viewAllRecommendations", {}, "Ver todas las recomendaciones")}
-      onItemClick={aside.handleFeaturedSourceClick}
-    />
+ const searchResultsAside = (
+    <SearchResultsAside featuredSources={aside.featuredSources} onOpenProfile={aside.handleFeaturedSourceClick} />
   );
 
   return (
@@ -152,8 +145,8 @@ export default function SearchResultsView() {
       <NewsProfileProvider onOpenProfile={people.handleProfileOpen}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
-          main={mainContent}
-          aside={asideContent}
+          main={searchResultsMain}
+          aside={searchResultsAside}
           scrollContainerRef={contentRegionRef}
           asideRef={asideRef}
           pageClassName={exploreSharedStyles.explorePage}

@@ -1,9 +1,6 @@
 import styles from "./Home.module.css";
 import { FeedItemList, NewsDetailPanel } from "../../components/feeds";
 import ForumHomeFeedSection from "../../components/feeds/forumHome/ForumHomeFeedSection";
-import AsideSearch from "../../components/aside/AsideSearch";
-import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
-import { TrendPanel } from "../../components/aside/TrendPanel";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import FeedComposerModal from "../../components/modals/FeedComposerModal";
 import EntityFilterBar from "../../components/bars/EntityFilterBar/EntityFilterBar";
@@ -14,7 +11,7 @@ import { useViewStateScope } from "@/application/state/context/ViewStateScopeCon
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import { useI18n } from "@/i18n/I18nContext";
+import HomeAside from "./parts/HomeAside/HomeAside";import { useI18n } from "@/i18n/I18nContext";
 import { HOME_FEED_TABS, normalizeHomeFeedTab } from "@/application/routing/tabs/homeFeedTabs";
 import {
   CURRENT_USER,
@@ -131,7 +128,7 @@ export default function HomePage({
     initialActiveFeedTab: resolvedInitialActiveFeedTab,
   });
 
-  const mainContent = (
+  const homeMain = (
     <section className={styles.feed} aria-label={t("home.feedSectionLabel", {}, "Noticias más recientes")}>
       {selectedFeedEntity ? (
         <NewsDetailPanel
@@ -239,24 +236,15 @@ export default function HomePage({
     </section>
   );
 
-  const asideContent = (
-    <>
-      <AsideSearch className={styles.asideSearch} onSubmit={handleAsideSearchSubmit} />
-      <TrendPanel
-        title={t("home.neighborhoodTrendsTitle", {}, "Tendencias del vecindario")}
-        titleId="home-trends-title"
-        items={topExploreTrends}
-        onAction={handleOpenExplore}
-      />
-      <FeaturedSourcesPanel
-        title={t("home.featuredSourcesTitle", {}, "Fuentes destacadas")}
-        titleId="home-featured-sources-title"
-        items={featuredSources}
-        headerActionLabel={t("home.viewAllSources", {}, "Ver todas")}
-        onHeaderAction={handleOpenSubscriptionsPanel}
-        onItemClick={handleOpenFeaturedSourceProfile}
-      />
-    </>
+  const homeAside = (
+    <HomeAside
+      topExploreTrends={topExploreTrends}
+      featuredSources={featuredSources}
+      onAsideSearchSubmit={handleAsideSearchSubmit}
+      onOpenExplore={handleOpenExplore}
+      onOpenSubscriptionsPanel={handleOpenSubscriptionsPanel}
+      onOpenProfile={handleOpenFeaturedSourceProfile}
+    />
   );
 
   const mainLayout = shouldRenderFullLayout ? (
@@ -270,8 +258,8 @@ export default function HomePage({
       <NewsProfileProvider onOpenProfile={handleProfileOpen}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
-          main={mainContent}
-          aside={asideContent}
+          main={homeMain}
+          aside={homeAside}
           scrollContainerRef={scrollContainerRef}
           asideRef={asideRef}
           pageClassName={`${styles.homePage}`}

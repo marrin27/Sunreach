@@ -48,8 +48,7 @@ export default function useNotificationsNavigation({
   });
 
   const handleOpenProfile = useCallback(
-    (event, profile) => {
-      event?.stopPropagation?.();
+    (profile) => {
       if (!profile) {
         return;
       }

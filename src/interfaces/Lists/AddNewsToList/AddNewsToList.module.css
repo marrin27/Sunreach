@@ -160,13 +160,3 @@
   border: 1px dashed var(--color-border-soft);
   border-radius: 18px;
 }
-
-.resultsDetail {
-  margin-top: 12px;
-}
-
-/* Cuando se abre un news, el listado desaparece visualmente igual que en Listas */
-.newsDetailMode {
-  padding: 0 !important;
-  overflow-y: hidden !important;
-}

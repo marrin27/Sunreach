@@ -255,7 +255,7 @@ export default function useSearchResultsController() {
     [featuredSourceVoices]
   );
 
-  const handleFeaturedSourceClick = useCallback(
+  const handleOpenProfile = useCallback(
     (item) => {
       const resolvedUser = getUserByHandle(item.handle, item);
       handleProfileOpen(resolvedUser ?? item);
@@ -299,7 +299,7 @@ export default function useSearchResultsController() {
     },
     aside: {
       featuredSources,
-      handleFeaturedSourceClick,
+      handleOpenProfile,
     },
   };
 }

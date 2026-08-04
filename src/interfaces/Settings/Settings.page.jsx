@@ -1,8 +1,6 @@
 import styles from "./Settings.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import AsideSearch from "../../components/aside/AsideSearch";
-import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
-import { TrendPanel } from "../../components/aside/TrendPanel";
+import SettingsAside from "./parts/SettingsAside/SettingsAside";
 import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useSettingsController } from "./hooks";
@@ -124,6 +122,70 @@ export default function SettingsPage({ onNavigatePath } = {}) {
     ? actions.handleCloseDrilldown
     : actions.handleBackToMenu;
 
+    const settingsMain = (
+    <section className={styles.settingsMain} aria-label={t("settings.pageTitle", {}, "Configuración")}>
+      <header className={styles.header}>
+        {shouldShowHeaderBack ? (
+          <button type="button" className={styles.headerBackButton} onClick={handleHeaderBack} aria-label={t("settings.back", {}, "Volver")}>
+            <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </button>
+        ) : null}
+        <h1>{headerTitle}</h1>
+      </header>
+      <div className={styles.settingsScrollArea} ref={refs.scrollContainerRef}>
+        {activeLevel === "menu" ? (
+          <nav className={styles.menuScreen} aria-label={t("settings.menuAria", {}, "Menú de configuración")}>
+            <ul>
+              {menuItems.map((item) => (
+                <li key={item.id}>
+                  <button type="button" className={styles.menuItem} onClick={() => actions.handleSelectSection(item.id)}>
+                    <span className={styles.menuItemMain}>
+                      <i className={item.icon} aria-hidden="true"></i>
+                      <span>{item.label}</span>
+                    </span>
+                    <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
+        {activeLevel === "detail" ? (
+          <section className={styles.detailScreen} aria-label={t("settings.sectionAria", { section: activeSection?.label ?? t("settings.sectionFallback", {}, "sección") }, `Ajustes de ${activeSection?.label ?? "sección"}`)}>
+            <div className={styles.detailList}>
+              {activeSectionItems.map((item) => (
+                <article key={item.id} className={styles.settingItem}>
+                  <SettingsControl item={item} onToggle={actions.handleToggle} onSelect={actions.handleSelect} onOpenDrilldown={actions.handleOpenDrilldown} />
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
+        {activeLevel === "drilldown" && activeDrilldown ? (
+          <section className={styles.detailScreen} aria-label={activeDrilldown.title}>
+            <div className={styles.detailList}>
+              {activeDrilldown.controls.map((item) => (
+                <article key={item.id} className={styles.settingItem}>
+                  <SettingsControl item={item} onToggle={actions.handleToggle} onSelect={actions.handleSelect} onOpenDrilldown={actions.handleOpenDrilldown} />
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </div>
+    </section>
+  );
+
+  const settingsAside = (
+    <SettingsAside
+      topExploreTrends={topExploreTrends}
+      featuredSources={featuredSources}
+      onAsideSearchSubmit={actions.handleAsideSearchSubmit}
+      onNavigate={actions.handleNavigate}
+      onFeaturedSourceClick={actions.handleFeaturedSourceClick}
+    />
+  );
+
   return (
     <SidebarActionsProvider
       value={{
@@ -134,99 +196,8 @@ export default function SettingsPage({ onNavigatePath } = {}) {
     >
       <AppThreeColumnScreen
         sidebar={<NavigationSidebar />}
-        main={
-          <section className={styles.settingsMain} aria-label={t("settings.pageTitle", {}, "Configuración")}>
-            <header className={styles.header}>
-              {shouldShowHeaderBack ? (
-                <button
-                  type="button"
-                  className={styles.headerBackButton}
-                  onClick={handleHeaderBack}
-                  aria-label={t("settings.back", {}, "Volver")}
-                >
-                  <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                </button>
-              ) : null}
-              <h1>{headerTitle}</h1>
-            </header>
-            <div className={styles.settingsScrollArea} ref={refs.scrollContainerRef}>
-              {activeLevel === "menu" ? (
-                <nav className={styles.menuScreen} aria-label={t("settings.menuAria", {}, "Menú de configuración")}>
-                  <ul>
-                    {menuItems.map((item) => (
-                      <li key={item.id}>
-                        <button
-                          type="button"
-                          className={styles.menuItem}
-                          onClick={() => actions.handleSelectSection(item.id)}
-                        >
-                          <span className={styles.menuItemMain}>
-                            <i className={item.icon} aria-hidden="true"></i>
-                            <span>{item.label}</span>
-                          </span>
-                          <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              ) : null}
-
-              {activeLevel === "detail" ? (
-                <section className={styles.detailScreen} aria-label={t("settings.sectionAria", { section: activeSection?.label ?? t("settings.sectionFallback", {}, "sección") }, `Ajustes de ${activeSection?.label ?? "sección"}`)}>
-                  <div className={styles.detailList}>
-                    {activeSectionItems.map((item) => (
-                      <article key={item.id} className={styles.settingItem}>
-                        <SettingsControl
-                          item={item}
-                          onToggle={actions.handleToggle}
-                          onSelect={actions.handleSelect}
-                          onOpenDrilldown={actions.handleOpenDrilldown}
-                        />
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              ) : null}
-
-              {activeLevel === "drilldown" && activeDrilldown ? (
-                <section className={styles.detailScreen} aria-label={activeDrilldown.title}>
-                  <div className={styles.detailList}>
-                    {activeDrilldown.controls.map((item) => (
-                      <article key={item.id} className={styles.settingItem}>
-                        <SettingsControl
-                          item={item}
-                          onToggle={actions.handleToggle}
-                          onSelect={actions.handleSelect}
-                          onOpenDrilldown={actions.handleOpenDrilldown}
-                        />
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              ) : null}
-            </div>
-          </section>
-        }
-        aside={
-          <>
-            <AsideSearch className={styles.asideSearch} onSubmit={actions.handleAsideSearchSubmit} />
-            <TrendPanel
-              title={t("settings.trendsTitle", {}, "Tendencias del vecindario")}
-              titleId="settings-trends-title"
-              items={topExploreTrends}
-              onAction={() => actions.handleNavigate("Explorar")}
-            />
-            <FeaturedSourcesPanel
-              title={t("settings.featuredSourcesTitle", {}, "Fuentes destacadas")}
-              titleId="settings-featured-sources-title"
-              items={featuredSources}
-              headerActionLabel={t("settings.viewLists", {}, "Ver listas")}
-              onHeaderAction={() => actions.handleNavigate("Listas")}
-              onItemClick={actions.handleFeaturedSourceClick}
-            />
-          </>
-        }
+        main={settingsMain}
+        aside={settingsAside}
         scrollContainerRef={refs.scrollContainerRef}
         asideRef={refs.asideRef}
         pageClassName={styles.settingsPage}

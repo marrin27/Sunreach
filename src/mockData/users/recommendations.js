@@ -4,8 +4,14 @@ import { normalizeCanonicalHandle } from "../canonical";
 /**
  * Resolves canonical identity fields for a recommendation entry.
  *
+ * `bio` is included here (not just display identity) because recommendation
+ * and mutual-connection cards must show the same bio as the user's own
+ * profile. Do not hand-write a separate description for these cards; it will
+ * drift from the canonical bio the moment either one is edited.
+ *
  * @param {string} handle - User handle.
- * @param {Object} [fallback={}] - Fallback identity values.
+ * @param {Object} [fallback={}] - Fallback identity values, used only for
+ * handles that aren't in the canonical dataset.
  * @returns {Object} Identity fields for the entry.
  */
 function getUserIdentity(handle, fallback = {}) {
@@ -16,19 +22,28 @@ function getUserIdentity(handle, fallback = {}) {
     displayName: canonicalUser.displayName ?? fallback.displayName ?? "",
     initials: canonicalUser.initials ?? fallback.initials ?? "",
     avatarUrl: canonicalUser.avatarUrl ?? fallback.avatarUrl ?? null,
+    bio: canonicalUser.bio ?? fallback.bio ?? "",
   };
 }
 
 /**
  * Hydrates a recommendation or mutual connection object with canonical identity.
  *
+ * `description` now mirrors the canonical bio so recommendation cards never
+ * show different copy than the user's real profile. The fixture's own
+ * `description` (if any) is kept only as a last-resort fallback for handles
+ * with no canonical bio yet.
+ *
  * @param {Object} entry - Raw recommendation entry.
  * @returns {Object} Hydrated recommendation entry.
  */
 function hydrateRecommendationEntry(entry = {}) {
+  const identity = getUserIdentity(entry.handle, entry);
+
   return {
     ...entry,
-    ...getUserIdentity(entry.handle, entry),
+    ...identity,
+    description: identity.bio || entry.description || "",
   };
 }
 
@@ -51,6 +66,10 @@ function hydrateRecommendationList(data = {}) {
 
 /**
  * User recommendation and mutual-connection fixtures keyed by handle.
+ *
+ * The `description` field on each entry below is now only a fallback for
+ * handles missing a canonical bio; it is not shown when a bio exists. Prefer
+ * fixing the bio in the docs collection over editing description here.
  *
  * @type {Record<string, Object>}
  */
@@ -306,4 +325,3 @@ export const USER_RECOMMENDATIONS = Object.fromEntries(
     hydrateRecommendationList(data),
   ])
 );
-
