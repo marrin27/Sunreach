@@ -182,7 +182,7 @@ export default function SettingsPage({ onNavigatePath } = {}) {
       featuredSources={featuredSources}
       onAsideSearchSubmit={actions.handleAsideSearchSubmit}
       onNavigate={actions.handleNavigate}
-      onOpenProfile={actions.handleFeaturedSourceClick}
+      onOpenProfile={actions.handleOpenProfile}
     />
   );
 
