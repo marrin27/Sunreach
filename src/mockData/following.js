@@ -1,64 +1,61 @@
-import {
-  CANONICAL_USERS,
-  listCanonicalFollowingForHandle,
-  normalizeCanonicalHandle,
-} from "./canonical";
+import { listCanonicalFollowingForHandle } from "./canonical";
 import { CURRENT_USER_HANDLE } from "./users";
-
-const FOLLOWING_SUGGESTION_REASONS = {
-  "monitorciudad": "Publica alertas verificadas sobre transito, clima y servicios urbanos",
-  "salud_24h": "Comparte partes sanitarios y contexto preventivo para coberturas locales",
-  "agendacultural": "Agrupa eventos confirmados y avisos culturales de interes comunitario",
-};
+import { getUserByHandle } from "@/features/user/repositories";
 
 /**
  * User rows for the Following interface derived from canonical follows.
  *
- * @type {Array<Object>}
- */
-export const FOLLOWING_USERS_DATASET = listCanonicalFollowingForHandle(
-  CURRENT_USER_HANDLE
-).map((user) => {
-  const normalizedHandle = normalizeCanonicalHandle(user.handle);
-  const canonicalUser = CANONICAL_USERS.find(
-    (candidate) => normalizeCanonicalHandle(candidate.handle) === normalizedHandle
-  );
-
-  return {
-    id: user.id ?? user._id,
-    handle: user.handle,
-    displayName: canonicalUser?.displayName ?? user.displayName ?? "",
-    initials: canonicalUser?.initials ?? user.initials ?? "",
-    followerCount: user.stats?.followers ?? 0,
-    summary: canonicalUser?.bio || user.bio || canonicalUser?.displayName || user.displayName || "",
-    hasUnseenContent: Boolean(canonicalUser?.stats?.news && canonicalUser.stats.news > 1000),
-    notificationsEnabled: true,
-    tags: canonicalUser?.tags ?? user.tags ?? [],
-  };
-});
-
-/**
- * Suggested user rows for the Following aside and discovery flows.
+ * Identity and bio always come from the canonical user repository — never
+ * hand-authored here, and never backfilled with invented text when a bio is
+ * empty, so a missing bio stays visibly missing instead of being hidden
+ * behind a placeholder.
  *
  * @type {Array<Object>}
  */
-export const FOLLOWING_SUGGESTIONS_DATASET = Object.entries(
-  FOLLOWING_SUGGESTION_REASONS
-)
-  .map(([handle, reason]) => {
-    const user = CANONICAL_USERS.find(
-      (candidate) => normalizeCanonicalHandle(candidate.handle) === handle
-    );
+export const FOLLOWING_USERS_DATASET = listCanonicalFollowingForHandle(CURRENT_USER_HANDLE).map(
+  (rawUser) => {
+    const user = getUserByHandle(rawUser.handle) ?? rawUser;
 
-    return user
-      ? {
-          id: user.id ?? user._id,
-          handle: user.handle,
-          displayName: user.displayName,
-          initials: user.initials ?? "",
-          summary: user.bio || user.displayName || "",
-          reason,
-        }
-      : null;
-  })
-  .filter(Boolean);
+    return {
+      id: user.id,
+      handle: user.handle,
+      displayName: user.displayName,
+      initials: user.initials,
+      followerCount: rawUser.stats?.followers ?? 0,
+      bio: user.bio ?? "",
+      hasUnseenContent: Boolean(user.stats?.news && user.stats.news > 1000),
+      notificationsEnabled: true,
+      tags: user.tags ?? [],
+    };
+  }
+);
+
+/**
+ * Handles suggested for the Following aside.
+ *
+ * @type {Array<string>}
+ */
+const FOLLOWING_SUGGESTION_HANDLES = ["@monitorciudad", "@salud_24h", "@agendacultural"];
+
+/**
+ * Suggested profiles for the Following aside.
+ *
+ * Same shape every featured-sources list in the app uses: handle,
+ * displayName, initials, avatarUrl, description (= canonical bio). There is
+ * no separate hand-authored "reason" field anymore — it never derived from
+ * anything real and wasn't used consistently across the app, so it's gone.
+ *
+ * @type {Array<Object>}
+ */
+export const FOLLOWING_SUGGESTIONS_DATASET = FOLLOWING_SUGGESTION_HANDLES.map((handle) => {
+  const user = getUserByHandle(handle);
+
+  return {
+    id: user.id,
+    handle: user.handle,
+    displayName: user.displayName,
+    initials: user.initials,
+    avatarUrl: user.avatarUrl,
+    bio: user.bio,
+  };
+});

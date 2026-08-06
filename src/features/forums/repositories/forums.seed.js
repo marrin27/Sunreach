@@ -389,7 +389,7 @@ export const FOROS_FEATURED_SOURCES = [
     displayName: user.displayName,
     handle: user.handle,
     initials: user.initials,
-    description: user.bio,
+    bio: user.bio,
     avatarUrl: user.avatarUrl,
   }));
 
@@ -420,7 +420,6 @@ export const FORO_DRAFT_COMMUNICATIONS = [
     createdBy: getUserByHandle("@BilbaoVigilante"),
     displayName: getUserByHandle("@BilbaoVigilante")?.displayName,
     handle: getUserByHandle("@BilbaoVigilante")?.handle,
-    initials: getUserByHandle("@BilbaoVigilante")?.initials,
     avatarUrl: getUserByHandle("@BilbaoVigilante")?.avatarUrl,
     stats: { replies: 6, retweets: 2, likes: 18, dislikes: 1, views: 243 },
     comments: [],
@@ -437,7 +436,6 @@ export const FORO_DRAFT_COMMUNICATIONS = [
     createdBy: getUserByHandle("@agenciaglobal"),
     displayName: getUserByHandle("@agenciaglobal")?.displayName,
     handle: getUserByHandle("@agenciaglobal")?.handle,
-    initials: getUserByHandle("@agenciaglobal")?.initials,
     avatarUrl: getUserByHandle("@agenciaglobal")?.avatarUrl,
     stats: { replies: 9, retweets: 4, likes: 27, dislikes: 0, views: 512 },
     comments: [],
@@ -454,7 +452,6 @@ export const FORO_DRAFT_COMMUNICATIONS = [
     createdBy: getUserByHandle("@tu_redaccion"),
     displayName: getUserByHandle("@tu_redaccion")?.displayName,
     handle: getUserByHandle("@tu_redaccion")?.handle,
-    initials: getUserByHandle("@tu_redaccion")?.initials,
     avatarUrl: getUserByHandle("@tu_redaccion")?.avatarUrl,
     stats: { replies: 4, retweets: 1, likes: 14, dislikes: 0, views: 188 },
     comments: [],

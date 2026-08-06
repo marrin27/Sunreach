@@ -250,7 +250,7 @@ export default function useSearchResultsController() {
         displayName: voice.name,
         handle: voice.handle,
         initials: getInitials(voice.name),
-        description: voice.bio,
+        bio: voice.bio,
       })),
     [featuredSourceVoices]
   );

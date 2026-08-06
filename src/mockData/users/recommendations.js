@@ -43,7 +43,6 @@ function hydrateRecommendationEntry(entry = {}) {
   return {
     ...entry,
     ...identity,
-    description: identity.bio || entry.description || "",
   };
 }
 

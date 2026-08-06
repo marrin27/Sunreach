@@ -12,14 +12,11 @@ import { FeedThreadProvider } from "@/components/feeds/comments/context/FeedThre
 import { createNewsCardConfig } from "../news/newsFeedAdapter";
 import { useFeedDetailController } from "./hooks/useFeedDetailController";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
-import AsideSearch from "../../aside/AsideSearch";
-import FeaturedSourcesPanel from "../../aside/FeaturedSourcesPanel";
-import { TrendPanel } from "../../aside/TrendPanel";
+import FeedDetailAside from "./parts/FeedDetailAside/FeedDetailAside";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { CURRENT_USER_HANDLE } from "@/features/user/repositories";
 import { getUserByHandle } from "../../../features/user/repositories/selectors";
-import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
 import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
 import { applyFeedEntityMediaContract } from "../shared/media/normalizeMediaItem";
@@ -139,22 +136,6 @@ const resolvedNews = useMemo(
     onOpenProfile: onOpenProfileFromShell,
     onSubmitGlobalSearch,
   } = useAppShell();
-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
-  const featuredSources = useMemo(
-    () =>
-      ["@BilbaoVigilante", "@SevillaMueve", "@RadioCosta"]
-        .map((handle) => getUserByHandle(handle))
-        .filter(Boolean)
-        .map((profile) => ({
-          id: profile.id,
-          displayName: profile.displayName,
-          handle: profile.handle,
-          initials: profile.initials,
-          avatarColor: profile.avatarColor,
-          description: profile.bio,
-        })),
-    []
-  );
 
   const mergedContentComponentProps = {
     variant: resolvedContentComponentProps?.variant ?? (isCompact ? "compact" : "default"),
@@ -210,6 +191,21 @@ const resolvedNews = useMemo(
       />
     </>
   );
+
+  const detailPanelMain = (
+            <section className={styles.routeMainPanel} aria-label={t("feed.detailSectionLabel", {}, "Detalle de publicación")}>
+              {detailPanelContent}
+            </section>
+          )
+
+  const detailPanelAside = (
+    <FeedDetailAside
+      searchClassName={styles.routeAsideSearch}
+      onAsideSearchSubmit={onSubmitGlobalSearch}
+      onNavigate={handleNavigate}
+      onOpenProfile={(profile) => resolvedOpenProfile?.(profile)}
+    />
+  )
 
   const FeedThreadContextValue = {
     ...derived.commentThreadContextValue,
@@ -368,6 +364,8 @@ const resolvedNews = useMemo(
     onNavigateSection?.(label);
   };
 
+
+
   return (
     <SidebarActionsProvider
       value={{
@@ -379,31 +377,8 @@ const resolvedNews = useMemo(
       <NewsProfileProvider onOpenProfile={onOpenProfileFromShell ?? resolvedOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
-          main={(
-            <section className={styles.routeMainPanel} aria-label={t("feed.detailSectionLabel", {}, "Detalle de publicación")}>
-              {detailPanelContent}
-            </section>
-          )}
-          aside={(
-            <>
-              <AsideSearch className={styles.routeAsideSearch} onSubmit={onSubmitGlobalSearch} />
-              <TrendPanel
-                title={t("feed.trendsTitle", {}, "Tendencias")}
-                titleId="feed-detail-trends-title"
-                items={topExploreTrends}
-                onAction={() => handleNavigate(t("nav.items.explore", {}, "Explorar"))}
-              />
-              <FeaturedSourcesPanel
-                title={t("feed.featuredSourcesTitle", {}, "Fuentes destacadas")}
-                titleId="feed-detail-featured-sources-title"
-                items={featuredSources}
-                headerActionLabel={t("search.people", {}, "Ver perfiles")}
-                headerActionIcon="fa-solid fa-user-group"
-                onHeaderAction={() => handleNavigate(t("nav.items.following", {}, "Siguiendo"))}
-                onItemClick={(profile) => resolvedOpenProfile?.(profile)}
-              />
-            </>
-          )}
+          main= {detailPanelMain}
+          aside={detailPanelAside}
           scrollContainerRef={scrollContainerRef}
           asideRef={asideRef}
           pageClassName={styles.routePage}

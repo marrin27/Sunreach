@@ -1,29 +1,31 @@
-import { CANONICAL_USERS, normalizeCanonicalHandle } from "../canonical";
-import { getInitials } from "../../utils/text";
+import { getUserByHandle } from "@/features/user/repositories";
 
-const FEATURED_SOURCE_DESCRIPTIONS = {
-  monitorciudad: "Alertas de movilidad y avisos civicos que se sincronizan con tus listas prioritarias.",
-  agendacultural: "Eventos confirmados por la comunidad para completar listas tematicas.",
-  datapublica: "Resumenes de datos publicos y servicios municipales listos para guardar.",
-};
+/**
+ * Handles of the canonical users featured in list-related asides.
+ *
+ * @type {Array<string>}
+ */
+const FEATURED_SOURCE_HANDLES = ["@monitorciudad", "@agendacultural", "@datapublica"];
 
 /**
  * Featured source handles and metadata for list-related asides.
  *
+ * Identity and bio always come straight from the canonical user repository —
+ * no hand-authored copy, no fallback text. If a bio is empty, it stays
+ * empty; that's a signal the docs collection needs it filled in, not
+ * something to paper over here.
+ *
  * @type {Array<Object>}
  */
-export const LISTS_FEATURED_SOURCES_DATASET = Object.entries(
-  FEATURED_SOURCE_DESCRIPTIONS
-).map(([handle, description]) => {
-  const user = CANONICAL_USERS.find(
-    (candidate) => normalizeCanonicalHandle(candidate.handle) === handle
-  );
+export const LISTS_FEATURED_SOURCES_DATASET = FEATURED_SOURCE_HANDLES.map((handle) => {
+  const user = getUserByHandle(handle);
 
   return {
-    id: user?.id ?? user?._id ?? handle.slice(1),
-    handle: user?.handle ?? handle,
-    displayName: user?.displayName ?? "",
-    initials: user?.initials ?? getInitials(user?.displayName ?? user?.handle ?? handle),
-    description,
+    id: user.id,
+    handle: user.handle,
+    displayName: user.displayName,
+    initials: user.initials,
+    avatarUrl: user.avatarUrl,
+    bio: user.bio,
   };
 });

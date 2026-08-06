@@ -3,8 +3,7 @@ import { useMemo, useRef } from "react";
 import styles from "./Explore.module.css";
 import sharedStyles from "./shared/ExploreShared.module.css";
 import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import FeaturedSourcesPanel from "../../components/aside/FeaturedSourcesPanel";
-import { TabsNav } from "../../components/menus/TabsNav";
+import ExploreAside from "./parts/ExploreAside/ExploreAside";import { TabsNav } from "../../components/menus/TabsNav";
 import {
   communityVoices,
   exploreTabs,
@@ -64,6 +63,7 @@ export default function ExplorePage({
     onPendingSearchHandled,
     onPendingSearchInputHandled,
     onExitExploreSearch,
+    onSubmitGlobalSearch,
   } = useAppShell();
 
   const scrollContainerRef = useRef(null);
@@ -372,23 +372,15 @@ export default function ExplorePage({
     </section>
   );
 
-  const asideContent = (
-    <FeaturedSourcesPanel
-      title={t("explore.featuredSourcesTitle", {}, "Fuentes destacadas")}
-      titleId="explore-featured-sources-title"
-      items={communityVoices.map((voice) => ({
-        id: voice.id,
-        displayName: voice.name,
-        handle: voice.handle,
-        initials: getInitials(voice.name),
-        description: voice.bio,
-      }))}
-      headerActionLabel={t("explore.viewAllRecommendations", {}, "Ver todas las recomendaciones")}
-      onItemClick={(item) => {
-        const resolvedUser = getUserByHandle(item.handle, item);
-        handleProfileOpen(resolvedUser ?? item);
-      }}
-    />
+ const asideContent = (
+   <ExploreAside
+     communityVoices={communityVoices}
+     onAsideSearchSubmit={onSubmitGlobalSearch}
+     onOpenProfile={(item) => {
+       const resolvedUser = getUserByHandle(item.handle, item);
+       handleProfileOpen(resolvedUser ?? item);
+     }}
+   />
   );
 
   return (

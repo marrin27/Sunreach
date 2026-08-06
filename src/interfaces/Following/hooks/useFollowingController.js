@@ -12,7 +12,8 @@ import useFollowingNavigation from "./useFollowingNavigation";
 import { isMockApiMode } from "@/api/httpClient";
 import {
   getFollowingUsers,
-  listFollowingUsers
+  listFollowingUsers,
+  FOLLOWING_SUGGESTIONS,
 } from "../../../features/following/repositories/followingRepository";
 
 /**
@@ -141,6 +142,7 @@ export default function useFollowingController() {
   followingLimit: derivedData.followingLimit,
   canFollowMore: derivedData.canFollowMore,
   topExploreTrends: derivedData.topExploreTrends,
+  suggestedSources: FOLLOWING_SUGGESTIONS,
   navigation,
   detailActions,
   };

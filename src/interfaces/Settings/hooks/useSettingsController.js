@@ -273,7 +273,7 @@ export default function useSettingsController({ onNavigatePath } = {}) {
       handleAddNews: () => onRequestAddNews?.(),
       handleLogout: () => onLogout?.(),
       handleAsideSearchSubmit: (query) => onSubmitGlobalSearch?.(query),
-      handleOpenProfileClick: (source) => onOpenProfile?.(source),
+      handleOpenProfile: (source) => onOpenProfile?.(source),
     },
   };
 }

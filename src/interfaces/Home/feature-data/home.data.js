@@ -46,7 +46,7 @@ export function buildHomeSourcesFromFeed(newsItems = [], limit = 4) {
       initials: item?.initials ?? item?.createdBy?.initials ?? "",
       avatarUrl: item?.avatarUrl ?? item?.createdBy?.avatarUrl ?? null,
       avatarColor: item?.avatarColor ?? item?.createdBy?.avatarColor ?? null,
-      description: item?.bio ?? item?.createdBy?.bio ?? "",
+      bio: item?.bio ?? item?.createdBy?.bio ?? "",
     });
   });
 

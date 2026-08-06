@@ -6,11 +6,11 @@ import {
 } from "react";
 
 import styles from "./AsideSearch.module.css";
-import { SEARCH_SUGGESTION_USERS } from "../../../features/search/repositories/search.repository";
-import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "../../../features/search/config/searchSuggestionQuickActions";
-import { getInitials, formatDisplayHandle } from "../../../utils/text";
-import { buildSearchSuggestionEntries } from "../../../features/search/model/searchSuggestions";
-import { SEARCH_INPUT_LIMITS } from "../../../features/search/config/searchLimits";
+import { SEARCH_SUGGESTION_USERS } from "@/features/search/repositories/search.repository";
+import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "@/features/search/config/searchSuggestionQuickActions";
+import { getInitials, formatDisplayHandle } from "@/utils/text";
+import { buildSearchSuggestionEntries } from "@/features/search/model/searchSuggestions";
+import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**

@@ -68,8 +68,8 @@ export default function FeaturedSourcesPanel({
               <div className={styles.meta}>
                 <span className={styles.name}>{item.displayName}</span>
                 <span className={styles.handle}>{formatDisplayHandle(item.handle)}</span>
-                {item.description ? (
-                  <p className={styles.description}>{item.description}</p>
+                {item.bio ? (
+                  <p className={styles.bio}>{item.bio}</p>
                 ) : null}
               </div>
               {resolvedItemActionLabel ? (

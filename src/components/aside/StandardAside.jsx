@@ -4,8 +4,6 @@ import FeaturedSourcesPanel from "./FeaturedSourcesPanel";
 import styles from "./StandardAside.module.css";
 
 /**
- * Shared aside composition used by every non-Explore interface.
- *
  * Centralizes the search + trends + featured-sources recipe. Each slot is
  * optional so pages that only need part of the recipe (e.g. TrendDetail,
  * SearchResults, which show no search or trends) can still share this

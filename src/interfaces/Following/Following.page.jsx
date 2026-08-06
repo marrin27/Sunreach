@@ -1,7 +1,7 @@
 import styles from "./Following.module.css";
-import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
-import ConfirmationDialog from "@/components/uiUtils/ConfirmationDialog";
-import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
+import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
+import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
+import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import FollowingUsersSection from "./parts/FollowingUsersSection/FollowingUsersSection";
 import FollowingAside from "./parts/FollowingAside/FollowingAside";
@@ -19,8 +19,16 @@ import { useI18n } from "@/i18n/I18nContext";
 export default function FollowingPage() {
   const { t } = useI18n();
   const controller = useFollowingController();
-  const { refs, profiles, followingLimit, canFollowMore, topExploreTrends, navigation, detailActions } =
-    controller;
+  const {
+    refs,
+    profiles,
+    followingLimit,
+    canFollowMore,
+    topExploreTrends,
+    suggestedSources,
+    navigation,
+    detailActions,
+  } = controller;
 
   const handleRowClick = (event, profile) => {
     if (!profile) {
@@ -35,29 +43,30 @@ export default function FollowingPage() {
   };
 
   const followingMain = (
-      <FollowingUsersSection
-        profiles={profiles}
-        isLoading={controller.isLoadingProfiles}
-        followingLimit={followingLimit}
-        showFollowLimitNotice={detailActions.showFollowLimitNotice}
-        canFollowMore={canFollowMore}
-        hasFeedback={detailActions.hasFeedback}
-        onRowClick={handleRowClick}
-        onOpenProfile={navigation.handleOpenProfile}
-        onToggleNotifications={detailActions.handleToggleNotifications}
-        onToggleFollowing={detailActions.handleToggleFollowing}
-        onDiscoverPeople={() => navigation.handleNavigate("explore")}
-      />
-    );
+    <FollowingUsersSection
+      profiles={profiles}
+      isLoading={controller.isLoadingProfiles}
+      followingLimit={followingLimit}
+      showFollowLimitNotice={detailActions.showFollowLimitNotice}
+      canFollowMore={canFollowMore}
+      hasFeedback={detailActions.hasFeedback}
+      onRowClick={handleRowClick}
+      onOpenProfile={navigation.handleOpenProfile}
+      onToggleNotifications={detailActions.handleToggleNotifications}
+      onToggleFollowing={detailActions.handleToggleFollowing}
+      onDiscoverPeople={() => navigation.handleNavigate("explore")}
+    />
+  );
 
   const followingAside = (
     <FollowingAside
       topExploreTrends={topExploreTrends}
+      suggestedSources={suggestedSources}
       onNavigate={navigation.handleNavigate}
       onOpenProfile={navigation.handleOpenProfile}
       onAsideSearchSubmit={navigation.handleAsideSearchSubmit}
     />
-  );      
+  );
 
   return (
     <SidebarActionsProvider

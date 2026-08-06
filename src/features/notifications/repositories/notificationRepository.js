@@ -228,7 +228,7 @@ export function getNotificationSources() {
         handle: user.handle,
         initials: user.initials,
         avatarUrl: user.avatarUrl ?? null,
-        description: user.bio,
+        bio: user.bio,
       })),
     hydrateUserEntry
   );

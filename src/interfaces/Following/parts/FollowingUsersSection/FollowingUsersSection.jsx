@@ -125,8 +125,8 @@ export default function FollowingUsersSection({
                   <span className={styles.profileText}>
                     <span className={styles.profileName}>{profile.displayName}</span>
                     <span className={styles.profileHandle}>{formatDisplayHandle(profile.handle)}</span>
-                    {profile.summary ? (
-                      <span className={styles.profileSummary}>{profile.summary}</span>
+                    {profile.bio ? (
+                      <span className={styles.profileBio}>{profile.bio}</span>
                     ) : null}
                   </span>
                 </button>

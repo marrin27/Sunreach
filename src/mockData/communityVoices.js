@@ -5,13 +5,13 @@
  */
 export const COMMUNITY_VOICE_BLUEPRINTS = [
   {
-    "handle": "@MariaCuenta",
+    "handle": "@iapolicies",
   },
   {
-    "handle": "@ReporteroKM0",
+    "handle": "@agenciaglobal",
   },
   {
-    "handle": "@NotasDeTeatro",
+    "handle": "@santiagocrew",
   },
   {
     "handle": "@HuertoEnAzotea",
