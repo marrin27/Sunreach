@@ -1,8 +1,8 @@
 import {
-  HISTORY_PEOPLE_DATASET,
-  HISTORY_NEWS_DATASET,
-  HISTORY_SOURCES_DATASET,
-} from "@/mockData/history";
+   HISTORY_PEOPLE_DATASET,
+   HISTORY_NEWS_DATASET,
+   HISTORY_SOURCES_DATASET,
+} from "./history.source";
 import { hydrateUserEntry } from "../../user/repositories/selectors";
 import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
 

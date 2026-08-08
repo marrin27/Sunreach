@@ -1,6 +1,6 @@
-import { CURRENT_USER_HANDLE as CURRENT_USER_HANDLE_DATASET } from "../../../mockData/users";
+import { CURRENT_USER_HANDLE as CURRENT_USER_HANDLE_DATASET } from "./user.dataset";
 import { getUserByHandle } from "./selectors";
-import { normalizeUserShape } from "../../../contracts/normalizers";
+import { normalizeUserShape } from "@/contracts/normalizers";
 
 /**
  * Fallback identity used if the configured current user cannot be resolved.

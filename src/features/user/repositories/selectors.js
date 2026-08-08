@@ -1,5 +1,5 @@
-import { USER_DATASET } from "../../../mockData/users";
-import { normalizeUserShape } from "../../../contracts/normalizers";
+import { USER_DATASET } from "./user.dataset";
+import { normalizeUserShape } from "@/contracts/normalizers";
 import {
   buildFallbackUser,
   hydrateUserEntryWithResolver,

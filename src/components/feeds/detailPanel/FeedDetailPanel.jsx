@@ -16,8 +16,8 @@ import FeedDetailAside from "./parts/FeedDetailAside/FeedDetailAside";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { CURRENT_USER_HANDLE } from "@/features/user/repositories";
-import { getUserByHandle } from "../../../features/user/repositories/selectors";
-import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
+import { getUserByHandle } from "@/features/user/repositories/selectors";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
 import { applyFeedEntityMediaContract } from "../shared/media/normalizeMediaItem";
 
@@ -192,21 +192,6 @@ const resolvedNews = useMemo(
     </>
   );
 
-  const detailPanelMain = (
-            <section className={styles.routeMainPanel} aria-label={t("feed.detailSectionLabel", {}, "Detalle de publicación")}>
-              {detailPanelContent}
-            </section>
-          )
-
-  const detailPanelAside = (
-    <FeedDetailAside
-      searchClassName={styles.routeAsideSearch}
-      onAsideSearchSubmit={onSubmitGlobalSearch}
-      onNavigate={handleNavigate}
-      onOpenProfile={(profile) => resolvedOpenProfile?.(profile)}
-    />
-  )
-
   const FeedThreadContextValue = {
     ...derived.commentThreadContextValue,
     renderReactionButtons,
@@ -364,7 +349,20 @@ const resolvedNews = useMemo(
     onNavigateSection?.(label);
   };
 
+  const detailPanelMain = (
+            <section className={styles.routeMainPanel} aria-label={t("feed.detailSectionLabel", {}, "Detalle de publicación")}>
+              {detailPanelContent}
+            </section>
+          )
 
+  const detailPanelAside = (
+    <FeedDetailAside
+      searchClassName={styles.routeAsideSearch}
+      onAsideSearchSubmit={onSubmitGlobalSearch}
+      onNavigate={handleNavigate}
+      onOpenProfile={(profile) => resolvedOpenProfile?.(profile)}
+    />
+  )
 
   return (
     <SidebarActionsProvider

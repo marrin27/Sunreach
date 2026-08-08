@@ -6,9 +6,9 @@
  * repository.
  */
 import {
-  FOLLOWING_USERS_DATASET,
-  FOLLOWING_SUGGESTIONS_DATASET,
-} from "../../../mockData/following";
+   FOLLOWING_USERS_DATASET,
+   FOLLOWING_SUGGESTIONS_DATASET,
+} from "./following.source";
 import http, { isMockApiMode } from "../../../api/httpClient";
 import { hydrateUserEntry } from "../../user/repositories/selectors";
 import { normalizeUserShape } from "../../../contracts/normalizers";

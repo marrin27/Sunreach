@@ -1,6 +1,6 @@
-import { USER_CORE_DATASET } from "./core";
-import { USER_TIMELINES } from "./timeline";
-import { USER_RECOMMENDATIONS } from "./recommendations";
+import { USER_CORE_DATASET } from "./user.core";
+import { USER_TIMELINES } from "./user.timeline";
+import { USER_RECOMMENDATIONS } from "./user.recommendations";
 
 /**
  * Fully hydrated user dataset keyed by handle.

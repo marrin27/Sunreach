@@ -1,6 +1,6 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { normalizeUserShape } from "@/contracts/normalizers";
-import { CANONICAL_USERS } from "../../../../mockData/canonical";
+import { CANONICAL_USERS } from "@/dataSource/canonicalFollows";
 import {
   getFollowingSuggestions,
   getFollowingUsers,

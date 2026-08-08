@@ -15,10 +15,10 @@ const getLinkHostname = (url) => {
 };
 
 /**
- * Resolves the best displaand thebel for a link attachment.
+ * Resolves the best display label for a link attachment.
  *
  * @param {string|object|null} link Link URL or link-like object.
- * @returns {string} Displaand thebel for the link.
+ * @returns {string} Display label for the link.
  */
 export const getLinkLabel = (link) => {
   if (!link) return "";

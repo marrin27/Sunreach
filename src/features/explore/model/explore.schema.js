@@ -8,8 +8,7 @@
 /**
  * @typedef {Object} ExploreTab
  * @property {string} id
- * @property {string} label
- * @property {string} description
+ * @property {string} labelKey
  */
 
 /**
@@ -18,6 +17,10 @@
  * @property {string} topic
  * @property {string} activity
  * @property {string} [description]
+ * @property {string} [media]
+ * @property {string} [mediaAlt]
+ * @property {string} [mentionsCount]
+ * @property {Array<string>} [voices]
  */
 
 /**

@@ -5,9 +5,8 @@
  * because this module keeps user-backed entities aligned with the canonical
  * user repository.
  */
-import * as exploreData from "@/mockData/explore";
-import { COMMUNITY_VOICE_BLUEPRINTS } from "@/mockData/communityVoices";
-import { getUserByHandle } from "../../user/repositories/selectors";
+import { exploreTimelines as exploreTimelinesSource } from "./explore.timelines";
+import { COMMUNITY_VOICE_BLUEPRINTS } from "./explore.communityVoices";import { getUserByHandle } from "../../user/repositories/selectors";
 import {
   isArrayPayload,
   isObjectPayload,
@@ -15,35 +14,12 @@ import {
 } from "@/api/apiRepository";
 
 /**
- * Retrieves Explore tab definitions.
- *
- * @returns {Array<Object>} Explore tab metadata used by the Explore interface.
- */
-export function getExploreTabs() {
-  return exploreData.exploreTabs;
-}
-
-/**
- * Retrieves Explore tabs from the backend or mock repository.
- *
- * @returns {Promise<Array<Object>>} Explore tab records.
- */
-export function listExploreTabs() {
-  return resolveApiOrMock({
-    path: "/explore/tabs",
-    mockResolver: getExploreTabs,
-    validate: isArrayPayload,
-    fallbackLabel: "explore tabs",
-  });
-}
-
-/**
  * Retrieves timelines keyed by Explore tab id.
  *
  * @returns {Object<string, Object>} Explore timeline dataset by tab id.
  */
 export function getExploreTimelines() {
-  return exploreData.exploreTimelines;
+  return exploreTimelinesSource;
 }
 
 /**
@@ -60,28 +36,6 @@ export function listExploreTimelines() {
   });
 }
 
-/**
- * Retrieves voice user blueprints used by Explore.
- *
- * @returns {Array<Object>} Explore voice user entries.
- */
-export function getExploreVoiceUsers() {
-  return exploreData.exploreVoiceUsers;
-}
-
-/**
- * Retrieves Explore voice users from the backend or mock repository.
- *
- * @returns {Promise<Array<Object>>} Explore voice user entries.
- */
-export function listExploreVoiceUsers() {
-  return resolveApiOrMock({
-    path: "/explore/voice-profiles",
-    mockResolver: getExploreVoiceUsers,
-    validate: isArrayPayload,
-    fallbackLabel: "explore voice profiles",
-  });
-}
 
 /**
  * Retrieves community voices hydrated from canonical users when possible.
@@ -128,9 +82,7 @@ export function listCommunityVoices() {
  */
 export function getExploreParaTiTopTrends(limit = 3) {
   const paraTiEntries =
-    exploreData.exploreTimelines["for-you"]?.entries ??
-    exploreData.exploreTimelines["para-ti"]?.entries ??
-    [];
+    exploreTimelinesSource["para-ti"]?.entries ?? [];
 
   return paraTiEntries.slice(0, limit).map((trend) => ({
     id: trend.id,
@@ -154,23 +106,7 @@ export function listExploreParaTiTopTrends(limit = 3) {
   });
 }
 
-/**
- * Static Explore tab snapshot for consumers that do not need a function call.
- * @type {Array<Object>}
- */
-export const exploreTabs = exploreData.exploreTabs;
-
-/**
- * Static Explore timeline snapshot keyed by tab id.
- * @type {Object<string, Object>}
- */
-export const exploreTimelines = exploreData.exploreTimelines;
-
-/**
- * Static Explore voice user snapshot.
- * @type {Array<Object>}
- */
-export const exploreVoiceUsers = exploreData.exploreVoiceUsers;
+export const exploreTimelines = exploreTimelinesSource;
 
 /**
  * Static hydrated community voice snapshot.

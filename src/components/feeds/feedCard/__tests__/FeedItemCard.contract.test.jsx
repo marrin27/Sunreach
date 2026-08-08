@@ -2,9 +2,9 @@ import { fireEvent, render } from "@testing-library/react";
 
 import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
 import { I18nProvider } from "@/i18n/I18nContext";
-import { UserListsProvider } from "../../../features/lists/contexts/UserListsContext";
-import NewsCard from "../news/NewsCard";
-import OpinionCard from "../opinion/card/OpinionCard";
+import { UserListsProvider } from "@/features/lists/contexts/UserListsContext";
+import NewsCard from "../../news/NewsCard";
+import OpinionCard from "../../opinion/card/OpinionCard";
 
 const baseNews = {
   id: "news-contract-1",
@@ -238,5 +238,24 @@ describe("Feed styles contract", () => {
         userId: "sevilla-mueve",
       })
     );
+  });
+
+  test("feed card author handle always displays with leading @", () => {
+    const newsWithoutPrefix = {
+      ...baseNews,
+      id: "news-handle-missing-prefix",
+      displayName: "Mi Perfil",
+      handle: "micuenta",
+      createdBy: {
+        displayName: "Mi Perfil",
+        handle: "micuenta",
+        initials: "MP",
+        avatarUrl: "",
+      },
+    };
+
+    const { getByText } = renderWithProviders(<NewsCard news={newsWithoutPrefix} />);
+
+    expect(getByText("@micuenta")).toBeTruthy();
   });
 });

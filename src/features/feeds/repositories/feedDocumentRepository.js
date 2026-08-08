@@ -1,32 +1,16 @@
 import feedsCollection from "../../../../docs/mongodb-model/collections/feeds.json";
-import usersCollection from "../../../../docs/mongodb-model/collections/users.json";
 import forumsCollection from "../../../../docs/mongodb-model/collections/forums.json";
 import { normalizeNewsShape, normalizeNewsStats } from "@/contracts/normalizers";
+import { canonicalUsersById, canonicalUsersByHandle, getUserIdentity } from "@/dataSource/canonicalUsers";
+import { computeFeedStatsFields } from "@/dataSource/feedStatsFields";
+import { toArray } from "@/dataSource/collectionUtils";
 import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../routing/feedRouteParams";
 
-const usersById = new Map(usersCollection.map((user) => [user._id, user]));
-const usersByHandle = new Map(
-  usersCollection.map((user) => [user.handleNormalized, user])
-);
 const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
 const forumsBySlug = new Map(forumsCollection.map((forum) => [forum.routeSlug, forum]));
 
-function asArray(value) {
-  return Array.isArray(value) ? value : [];
-}
-
 function normalizeStats(stats = {}) {
-  return normalizeNewsStats({
-    replies: Number(stats.comments ?? 0),
-    retweets: Number(stats.reposts ?? 0),
-    likes: Number(stats.likes ?? 0),
-    dislikes: Number(stats.dislikes ?? 0),
-    views: Number(stats.views ?? 0),
-  });
-}
-
-function getAuthor(feed = {}) {
-  return usersById.get(feed.authorId) ?? null;
+  return normalizeNewsStats(computeFeedStatsFields(stats));
 }
 
 function getForum(feed = {}) {
@@ -34,14 +18,12 @@ function getForum(feed = {}) {
 }
 
 function normalizePage(page = {}, feed = {}) {
+  const identity = getUserIdentity(feed.authorId);
   return {
     ...page,
     id: page._id ?? "",
     _id: page._id,
-    displayName: getAuthor(feed)?.displayName ?? "",
-    handle: getAuthor(feed)?.handle ?? "",
-    initials: getAuthor(feed)?.initials ?? "",
-    avatarUrl: getAuthor(feed)?.avatarUrl ?? null,
+    ...identity,
     authorId: feed.authorId ?? "",
     text: page.text ?? "",
     newsedAt: page.publishedAt ?? page.createdAt ?? null,
@@ -49,8 +31,8 @@ function normalizePage(page = {}, feed = {}) {
     media: page.attachments?.media?.[0]?.url ?? null,
     stats: normalizeStats(feed.stats),
     attachments: {
-      media: asArray(page.attachments?.media),
-      links: asArray(page.attachments?.links),
+      media: toArray(page.attachments?.media),
+      links: toArray(page.attachments?.links),
     },
   };
 }
@@ -58,7 +40,7 @@ function normalizePage(page = {}, feed = {}) {
 export function findFeedByRoute({ scope, ownerSlug, feedType, publicId } = {}) {
   const normalizedScope = normalizeRouteScope(scope);
   const normalizedFeedType = normalizeFeedType(feedType);
-  const normalizedOwnerSlug = String(ownerSlug ?? "").trim();
+  const normalizedOwnerSlug = String(ownerSlug ?? "").trim().toLowerCase();
   const normalizedPublicId = String(publicId ?? "").trim();
 
   if (!normalizedScope || !normalizedFeedType || !normalizedOwnerSlug || !normalizedPublicId) {
@@ -67,7 +49,7 @@ export function findFeedByRoute({ scope, ownerSlug, feedType, publicId } = {}) {
 
   const owner =
     normalizedScope === "u"
-      ? usersByHandle.get(normalizedOwnerSlug)
+      ? canonicalUsersByHandle.get(normalizedOwnerSlug)
       : forumsBySlug.get(normalizedOwnerSlug);
 
   if (!owner) {
@@ -100,7 +82,8 @@ export function findFeedByIdOrPublicId(type, idOrPublicId) {
 }
 
 export function adaptFeedDocumentToUiEntity(feed = {}) {
-  const author = getAuthor(feed);
+  const identity = getUserIdentity(feed.authorId);
+  const author = canonicalUsersById.get(feed.authorId) ?? null;
   const forum = getForum(feed);
   const base = {
     ...feed,
@@ -108,11 +91,7 @@ export function adaptFeedDocumentToUiEntity(feed = {}) {
     _id: feed._id,
     publicId: feed.publicId,
     type: feed.type,
-    displayName: author?.displayName ?? "",
-    handle: author?.handle ?? "",
-    initials: author?.initials ?? "",
-    avatarUrl: author?.avatarUrl ?? null,
-    isVerified: author?.isVerified ?? false,
+    ...identity,
     authorId: feed.authorId,
     createdBy: author
       ? {
@@ -126,11 +105,11 @@ export function adaptFeedDocumentToUiEntity(feed = {}) {
     text: feed.text ?? "",
     stats: normalizeStats(feed.stats),
     attachments: {
-      links: asArray(feed.attachments?.links),
-      media: asArray(feed.attachments?.media),
+      links: toArray(feed.attachments?.links),
+      media: toArray(feed.attachments?.media),
     },
     media: feed.attachments?.media?.[0]?.url ?? null,
-    links: asArray(feed.attachments?.links),
+    links: toArray(feed.attachments?.links),
     forum: forum
       ? {
           id: forum._id,
@@ -152,16 +131,16 @@ export function adaptFeedDocumentToUiEntity(feed = {}) {
       context: feed.opinionData?.context ?? feed.text ?? "",
       format: feed.opinionData?.format ?? "default",
       poll: feed.opinionData?.poll ?? null,
-      amaQuestions: asArray(feed.opinionData?.amaQuestions),
+      amaQuestions: toArray(feed.opinionData?.amaQuestions),
       participantCount: Number(feed.opinionData?.participantCount ?? 0),
-      pages: asArray(feed.opinionData?.pages).map((page) => normalizePage(page, feed)),
+      pages: toArray(feed.opinionData?.pages).map((page) => normalizePage(page, feed)),
     };
   }
 
   return normalizeNewsShape({
     ...base,
     tone: feed.newsData?.tone ?? "",
-    pages: asArray(feed.newsData?.pages).map((page) => normalizePage(page, feed)),
+    pages: toArray(feed.newsData?.pages).map((page) => normalizePage(page, feed)),
   });
 }
 

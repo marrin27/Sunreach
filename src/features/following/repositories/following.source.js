@@ -1,6 +1,6 @@
-import { listCanonicalFollowingForHandle } from "./canonical";
-import { CURRENT_USER_HANDLE } from "./users";
-import { getUserByHandle } from "@/features/user/repositories";
+import { listCanonicalFollowingForHandle } from "@/dataSource/canonicalFollows";
+import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { getUserByHandle } from "../../user/repositories/selectors";
 
 /**
  * User rows for the Following interface derived from canonical follows.

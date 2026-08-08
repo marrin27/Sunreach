@@ -1,4 +1,4 @@
-import { CANONICAL_USERS, listCanonicalNews } from "./canonical";
+import { CANONICAL_USERS, listCanonicalNews } from "@dataSource/canonicalSearch";
 
 const SEARCH_ROLE_BY_HANDLE = {
   "@laracampos": "Reportera de campo en Red Andina",

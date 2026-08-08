@@ -1,0 +1,36 @@
+import listsCollection from "@docs/mongodb-model/collections/lists.json";
+import listItemsCollection from "@docs/mongodb-model/collections/listItems.json";
+import { canonicalUsersById } from "./canonicalUsers";
+import { canonicalFeedsById, adaptCanonicalFeedToMockNews } from "./canonicalFeeds";
+import { toArray } from "./collectionUtils";
+
+export function listCanonicalLists() {
+  const listItemsByListId = new Map();
+  listItemsCollection.forEach((item) => {
+    const items = listItemsByListId.get(item.listId) ?? [];
+    items.push(item);
+    listItemsByListId.set(item.listId, items);
+  });
+
+  return listsCollection.map((list) => {
+    const creator = canonicalUsersById.get(list.createdByUserId);
+    const news = toArray(listItemsByListId.get(list._id))
+      .sort((a, b) => Number(a.position ?? 0) - Number(b.position ?? 0))
+      .map((item) => canonicalFeedsById.get(item.feedId))
+      .filter(Boolean)
+      .map(adaptCanonicalFeedToMockNews);
+
+    return {
+      id: list._id,
+      routeId: list._id,
+      name: list.name,
+      description: list.description,
+      visibility: list.visibility,
+      createdBy: {
+        handle: creator?.handle ?? "",
+        isCurrentUser: creator?.handle === "@tu_redaccion",
+      },
+      news,
+    };
+  });
+}

@@ -1,4 +1,5 @@
 import partStyles from "./FeedItemHeader.module.css";
+import { formatDisplayHandle } from "@/utils/text";
 
 /**
  * Renders the shared author/header block for feed cards.
@@ -53,6 +54,8 @@ export default function FeedItemHeader({
     onOpenProfile?.(profile);
   };
 
+  const displayHandle = formatDisplayHandle(handle);
+
   return (
     <div className={container}>
       <button
@@ -74,12 +77,12 @@ export default function FeedItemHeader({
               aria-label={profileAriaLabel}
             >
               <span className={`${displayNameClass} ${partStyles.displayName}`.trim()}>{displayName}</span>
-              {handle ? <span className={`${handleClass} ${partStyles.handle}`.trim()}>{handle}</span> : null}
+              {displayHandle ? <span className={`${handleClass} ${partStyles.handle}`.trim()}>{displayHandle}</span> : null}
             </button>
           ) : (
             <>
               <span className={`${displayNameClass} ${partStyles.displayName}`.trim()}>{displayName}</span>
-              {handle ? <span className={`${handleClass} ${partStyles.handle}`.trim()}>{handle}</span> : null}
+              {displayHandle ? <span className={`${handleClass} ${partStyles.handle}`.trim()}>{displayHandle}</span> : null}
             </>
           )}
           {showTime && timeLabel ? <span className={time}>· {timeLabel}</span> : null}

@@ -6,11 +6,10 @@ import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
 import ExploreAside from "./parts/ExploreAside/ExploreAside";import { TabsNav } from "../../components/menus/TabsNav";
 import {
   communityVoices,
-  exploreTabs,
   exploreTimelines,
-  exploreVoiceUsers,
 } from "../../features/explore/repositories/explore.repository";
 import { getTrendSinceLabelKey } from "./feature-data/explore.trends";
+import { EXPLORE_TABS } from "./feature-data/explore.tabs";
 import { getInitials } from "../../utils/text";
 import ExploreSearchBar from "../../components/bars/ExploreSearchBar";
 import { CURRENT_USER_HANDLE } from "@/features/user/repositories";
@@ -111,7 +110,7 @@ export default function ExplorePage({
   );
 
   const hydratedExploreTabs = useMemo(
-    () => exploreTabs.map((tab) => ({
+    () => EXPLORE_TABS.map((tab) => ({
       ...tab,
       label: t(tab.labelKey, {}, tab.id),
     })),
@@ -129,7 +128,7 @@ export default function ExplorePage({
       return [];
     }
 
-    return exploreTabs
+    return EXPLORE_TABS
       .filter((tab) => tab.id !== "for-you")
       .map((tab) => {
         const [topEntry] = exploreTimelines[tab.id]?.entries ?? [];
@@ -151,7 +150,7 @@ export default function ExplorePage({
     () => {
       return entriesToDisplay.map((trend, index) => {
         const voiceUsers = (trend.voices ?? [])
-          .map((id) => exploreVoiceUsers[id])
+          .map((handle) => getUserByHandle(handle))
           .filter(Boolean);
         const firstSeenLabelKey = getTrendSinceLabelKey(trend, index);
         const firstSeenLabel = t(firstSeenLabelKey, {}, "");
@@ -279,7 +278,7 @@ export default function ExplorePage({
                           {decoratedTimelineEntries.map((trend) => {
                             const voiceUsers = trend.voiceUsers;
                             const hasVoiceUsers = voiceUsers.length > 0;
-                            const voiceNames = voiceUsers.map((profile) => profile.name);
+                            const voiceNames = voiceUsers.map((profile) => profile.displayName);
                             const voiceGroupProps = voiceUsers.length
                               ? {
                                   role: "group",
@@ -326,7 +325,8 @@ export default function ExplorePage({
                                                     "linear-gradient(135deg, #2563eb, #2563eb)",
                                                 }}
                                                 aria-hidden="true"
-                                                title={`${profile.name} · ${profile.role}`}
+                                                title={profile.bio ? `${profile.displayName} · ${profile.bio}` : profile.displayName}
+
                                               >
                                                 {getInitials(profile.name)}
                                               </span>

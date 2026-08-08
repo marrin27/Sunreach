@@ -1,5 +1,4 @@
-import { listCanonicalLists } from "../canonical";
-
+import { listCanonicalLists } from "@/dataSource/canonicalLists";
 /**
  * Mock list overview rows derived from canonical lists and listItems.
  *

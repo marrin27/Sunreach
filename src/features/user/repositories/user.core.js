@@ -1,4 +1,4 @@
-import { CANONICAL_USERS, normalizeCanonicalHandle } from "../canonical";
+import { CANONICAL_USERS, normalizeCanonicalHandle } from "@/dataSource/canonicalUsers";
 
 /**
  * Canonical user records keyed by normalized handle (lowercase, with @).

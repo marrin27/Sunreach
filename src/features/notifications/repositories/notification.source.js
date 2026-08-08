@@ -1,15 +1,12 @@
-import {
-  canonicalUsersById,
-  listCanonicalNotifications,
-  normalizeCanonicalHandle,
-} from "./canonical";
+import { canonicalUsersById, normalizeCanonicalHandle } from "@/dataSource/canonicalUsers";
+import { listCanonicalNotifications } from "@/dataSource/canonicalNotifications";
 
+export { canonicalUsersById } from "@/dataSource/canonicalUsers";
 export {
   adaptCanonicalFeedToMockNews,
   getCanonicalCommentById,
   getCanonicalFeedById,
-  canonicalUsersById,
-} from "./canonical";
+} from "@/dataSource/canonicalFeeds";
 
 /**
  * Fixed seed date used to keep notification relative times stable.
