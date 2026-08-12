@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
 import { FeedDetailPanel, OpinionDetailPanel } from "@/components/feeds";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { buildProfileNavigationPath } from "@/application/navigation/bridges/profile/profileNavigation";
@@ -18,8 +18,8 @@ import { HOME_PATH } from "@/application/routing/paths";
  * @returns {import("react").ReactElement} The feed entity route page.
  */
 export default function FeedEntityBrowserPage({ entityType, entity, fallbackBackPath = null }) {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useClientNavigate();
+  const location = useClientLocation();
   const pathname = location.pathname ?? "";
   const search = location.search ?? "";
 

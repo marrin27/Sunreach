@@ -1,4 +1,4 @@
-import { useParams, useSearchParams } from "react-router-dom";
+import { useClientParams, useClientSearchParams } from "@/application/routing/clientNavigation";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { resolveScopeContext } from "@/application/navigation/bridges/scope/scopedRouteUtils";
 import { ProfileViewRouteStandalone } from "@/application/routes/ProfileRoute";
@@ -16,8 +16,8 @@ import NotFoundPage from "@/interfaces/NotFound";
  * @returns {import("react").ReactElement}
  */
 export default function ScopedProfileRoute({ withTab = false }) {
-  const [searchParams] = useSearchParams();
-  const params = useParams();
+  const searchParams = useClientSearchParams();
+  const params = useClientParams();
 
   const scopeContext =
     params.handle === "me"

@@ -4,7 +4,7 @@ import { normalizeNewsShape, normalizeNewsStats } from "@/contracts/normalizers"
 import { canonicalUsersById, canonicalUsersByHandle, getUserIdentity } from "@/dataSource/canonicalUsers";
 import { computeFeedStatsFields } from "@/dataSource/feedStatsFields";
 import { toArray } from "@/dataSource/collectionUtils";
-import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../routing/feedRouteParams";
+import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../model/feedRouteParams";
 
 const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
 const forumsBySlug = new Map(forumsCollection.map((forum) => [forum.routeSlug, forum]));

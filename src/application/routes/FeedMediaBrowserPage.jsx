@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
 import { FeedMediaViewer } from "@/components/feeds/media/FeedMediaViewer";
 import NewsDetailPanel from "@/components/feeds/news/NewsDetailPanel";
 import OpinionDetailPanel from "@/components/feeds/opinion/detailPanel/OpinionDetailPanel";
-import FeedRouteService from "@/features/feeds/routing";
-import { logFeedDebug } from "@/features/feeds/routing";
+import FeedRouteService from "@/application/navigation/bridges/feed/feedRouteService";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { buildProfileNavigationPath } from "@/application/navigation/bridges/profile/profileNavigation";
 import { HOME_PATH } from "@/application/routing/paths";
@@ -32,8 +31,8 @@ export default function FeedMediaBrowserPage({
   returnPath,
   search = "",
 }) {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useClientNavigate();
+  const location = useClientLocation();
   const pathname = location.pathname ?? "";
   const [activeIndex, setActiveIndex] = useState(initialActiveIndex);
   const normalizedSearch = String(search ?? "");
@@ -44,14 +43,8 @@ export default function FeedMediaBrowserPage({
     : "";
 
   const handleClose = useCallback(() => {
-    logFeedDebug("media-next-page", "close", {
-      pathname,
-      returnPath: returnPath ?? HOME_PATH,
-      activeIndex,
-      activeMediaId: mediaItems?.[activeIndex]?.id ?? null,
-    });
     navigate(returnPath ?? HOME_PATH, { replace: true });
-  }, [activeIndex, mediaItems, navigate, pathname, returnPath]);
+  }, [navigate, returnPath]);
 
   const handleOpenProfile = useCallback(
     (profile) => {
@@ -88,12 +81,6 @@ export default function FeedMediaBrowserPage({
         nextMediaItem.type ?? "photo"
       );
       const nextPathWithQuery = searchWithPrefix ? `${nextPath}${searchWithPrefix}` : nextPath;
-      logFeedDebug("media-next-page", "navigateToMediaPath", {
-        pathname,
-        currentBasePath,
-        nextPathWithQuery,
-        selectedMediaId: nextMediaItem.id,
-      });
       navigate(nextPathWithQuery, { replace: true });
     },
     [navigate, pathname, returnPath, searchWithPrefix]
@@ -114,20 +101,8 @@ export default function FeedMediaBrowserPage({
     const activeMedia = mediaItems[activeIndex] ?? null;
     if (!activeMedia?.id) return;
     if (String(activeMedia.id) === String(currentRouteMediaId ?? "")) {
-      logFeedDebug("media-next-page", "syncRouteMediaId:already-synced", {
-        pathname,
-        activeIndex,
-        activeMediaId: activeMedia.id,
-        currentRouteMediaId,
-      });
       return;
     }
-    logFeedDebug("media-next-page", "syncRouteMediaId", {
-      pathname,
-      activeIndex,
-      activeMediaId: activeMedia.id,
-      currentRouteMediaId,
-    });
     navigateToMediaPath(activeMedia);
   }, [activeIndex, currentRouteMediaId, mediaItems, navigateToMediaPath, pathname]);
 

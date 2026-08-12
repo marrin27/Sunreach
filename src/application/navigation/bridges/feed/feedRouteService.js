@@ -10,7 +10,7 @@ import { buildRouteTextToken } from "@/application/routing/textTokens";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { normalizeForumScope } from "@/application/navigation/scopes";
 import { hasUserHandle } from "@/features/user/repositories/selectors";
-import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "@/features/feeds/routing/feedRouteParams";
+import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "@/features/feeds/model/feedRouteParams";
 
 /**
  * Normalizes media route type values to the supported route tokens.
@@ -299,6 +299,17 @@ export function deriveScope({ entityType, entity = null, routeContext = null } =
  */
 export function buildDetailPath({ entityType, entityId, routeContext = null, entity = null } = {}) {
   if (!entityType || !entityId) return null;
+
+  // An explicit routeContext (deep link, forum override, etc.) 
+  // always takes precedence, as documented by deriveScope.
+  if (routeContext) {
+    const explicitScoped = buildCanonicalScopedEntityPath(
+      deriveScope({ entityType, entity, routeContext }),
+      entityType,
+      entityId
+    );
+    if (explicitScoped) return explicitScoped;
+  }
 
   const unified = buildUnifiedEntityPath(entity);
   if (unified) return unified;

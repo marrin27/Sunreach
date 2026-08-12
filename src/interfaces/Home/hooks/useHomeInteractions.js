@@ -7,9 +7,9 @@ import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInte
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
-} from "../../../features/feeds/routing/feedRouteScrollPolicy";
+} from "../../../application/navigation/bridges/feed/feedRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
-import FeedRouteService from "../../../features/feeds/routing/feedRouteService";
+import FeedRouteService from "../../../application/navigation/bridges/feed/feedRouteService";
 import { createHomeFeedBehaviorContract } from "../adapters/HomeFeedAdapter";
 
 /**

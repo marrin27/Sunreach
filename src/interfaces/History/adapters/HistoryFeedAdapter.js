@@ -1,4 +1,4 @@
-import openFeedDetailIfAvailable from "@/features/feeds/routing/openFeedDetailIfAvailable";
+import openFeedDetailIfAvailable from "@/application/navigation/bridges/feed/openFeedDetailIfAvailable";
 import { resolveFeedMediaOptions } from "../../../components/feeds/behavior/feedBehaviorAdapterUtils";
 
 /**

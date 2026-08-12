@@ -18,9 +18,9 @@ export function resolveDetailBackPath({ nonMediaReturnTo, returnTo, fallbackPath
 }
 
 /**
- * Resolves a feed detail back path from Next search params.
+ * Resolves a feed detail back path from route search params.
  *
- * @param {Object|null} [searchParams=null] - Next route search params.
+ * @param {Object|null} [searchParams=null] - Route search params (e.g. from useSearchParams)
  * @param {string} [fallbackPath=ROUTE_PATHS.home] - Fallback route.
  * @returns {string} Safe back path.
  */
@@ -30,18 +30,4 @@ export function resolveDetailBackPathFromSearchParams(searchParams = null, fallb
     returnTo: searchParams?.returnTo,
     fallbackPath,
   });
-}
-
-/**
- * Reads the best non-media return target from search params.
- *
- * @param {Object|null} [searchParams=null] - Next route search params.
- * @returns {string|null} Non-media or generic return candidate.
- */
-export function resolveNonMediaReturnTo(searchParams = null) {
-  if (!searchParams || typeof searchParams !== "object") {
-    return null;
-  }
-
-  return searchParams.nonMediaReturnTo ?? searchParams.returnTo ?? null;
 }

@@ -33,7 +33,6 @@ const ListsViewRouteStandalone = lazy(() =>
 const SettingsViewRouteStandalone = lazy(() =>
   import("@/application/routes/SettingsRoute").then((module) => ({ default: module.SettingsViewRouteStandalone }))
 );
-//  Código corregido:
 const LoginViewRouteStandalone = lazy(() =>
   import("@/application/routes/LoginRoute").then((module) => ({ default: module.LoginViewRouteStandalone }))
 );

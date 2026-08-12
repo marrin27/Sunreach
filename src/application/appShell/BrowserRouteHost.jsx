@@ -137,7 +137,7 @@ export default function BrowserRouteHost({ children }) {
     if (feedContractLoadedRef.current) return;
     feedContractLoadedRef.current = true;
 
-    import("@/features/feeds/routing/feedNavigationContract").then((module) => {
+    import("@/application/navigation/bridges/feed/feedNavigationContract").then((module) => {
       setFeedNavigationContract(() =>
         module.createFeedNavigationContract({
           activeSection: appShellValue.activeSection,

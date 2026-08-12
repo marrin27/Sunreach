@@ -1,4 +1,4 @@
-import FeedRouteService from "../../../../../features/feeds/routing/feedRouteService";
+import FeedRouteService from "../../../../../application/navigation/bridges/feed/feedRouteService";
 import { expectOpenFeedDetailCall } from "../../../../../test-utils/feeds/feedAdapterContractTestUtils";
 import { createSearchResultsFeedBehaviorContract } from "../searchResultsFeedAdapter";
 

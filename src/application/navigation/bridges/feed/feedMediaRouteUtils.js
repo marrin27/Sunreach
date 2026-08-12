@@ -1,45 +1,5 @@
 import { buildAggregatedViewerMediaItems } from "@/components/feeds/detailPanel/utils/inlineMediaViewer";
 import { normalizeMediaCollection } from "@/components/feeds/shared/media/normalizeMediaItem";
-import { sanitizeNonMediaReturnPath } from "@/features/feeds/routing/nonMediaReturnPath";
-import { logFeedDebug } from "@/features/feeds/routing/feedDebug";
-
-/**
- * Resolves the non-media route to use when closing a media route.
- *
- * @param {Object} config - Media return path config.
- * @param {string} config.nonMediaReturnTo - Candidate non-media return route.
- * @param {string} config.fallbackPath - Fallback detail route.
- * @param {string} [config.entityType="news"] - Feed entity type.
- * @param {string|number|null} [config.entityId=null] - Feed entity id.
- * @param {Object|null} [config.routeContext=null] - Feed route context.
- * @returns {string} Safe non-media return route.
- */
-export function resolveMediaReturnPath({
-  nonMediaReturnTo,
-  fallbackPath,
-  entityType = "news",
-  entityId = null,
-  routeContext = null,
-}) {
-  const resolvedPath = sanitizeNonMediaReturnPath({
-    candidatePath: nonMediaReturnTo,
-    fallbackPath,
-    entityType,
-    entityId,
-    routeContext,
-  });
-
-  logFeedDebug("media-route-utils", "resolveMediaReturnPath", {
-    nonMediaReturnTo,
-    fallbackPath,
-    entityType,
-    entityId,
-    routeContext,
-    resolvedPath,
-  });
-
-  return resolvedPath;
-}
 
 /**
  * Builds viewer media items for opinion media arrays.

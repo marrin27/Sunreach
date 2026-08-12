@@ -12,29 +12,10 @@ import {
   normalizeRoutePath,
   resolveOriginViewKey,
   sanitizeRouteSegment,
-} from "./feedRouteState";
-import FeedRouteService from "@/features/feeds/routing/feedRouteService";
-import { resolveFeedRouteContext } from "./feedRouteContext";
+} from "@/application/navigation/originViewPaths";
+import FeedRouteService from "./feedRouteService";
 import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntityRepository";
 import { HOME_PATH } from "@/application/routing/paths";
-
-function logFeedDebug() {}
-
-/**
- * Reads small browser history details used by feed navigation debug logging.
- *
- * @returns {Object} History length and current path, or null values on the server.
- */
-function readHistoryDebugInfo() {
-  if (typeof window === "undefined") {
-    return { historyLength: null, currentPath: null };
-  }
-
-  return {
-    historyLength: window.history.length ?? null,
-    currentPath: `${window.location.pathname ?? "/"}${window.location.search ?? ""}`,
-  };
-}
 
 /**
  * Checks whether a value is a non-empty string after trimming.
@@ -415,15 +396,10 @@ export function createFeedNavigationContract({
       return null;
     }
 
-    const resolvedRouteContext = resolveFeedRouteContext({
-      entityType: normalizedEntityType,
-      entity: feedEntity,
-      routeContext,
-    });
     const detailPath = FeedRouteService.buildDetailPath({
       entityType: normalizedEntityType,
       entityId,
-      routeContext: resolvedRouteContext,
+      routeContext,
       entity: feedEntity,
     });
     const rawTargetPath = mediaId
@@ -454,13 +430,6 @@ export function createFeedNavigationContract({
 
   const closeFeedSelection = ({ detailOrigin = null, fallbackPath = HOME_PATH } = {}) => {
     const normalizedOrigin = normalizeDetailOrigin(detailOrigin);
-    const historyDebugInfo = readHistoryDebugInfo();
-    logFeedDebug("closeFeedSelection:input", {
-      detailOrigin,
-      normalizedOrigin,
-      fallbackPath,
-      ...historyDebugInfo,
-    });
 
     if (!normalizedOrigin) {
       const safeFallbackPath = normalizeRoutePath(fallbackPath, HOME_PATH);

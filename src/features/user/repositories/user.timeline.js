@@ -1,5 +1,5 @@
-import { canonicalUsersByHandle, listCanonicalNews, normalizeCanonicalHandle } from "@/dataSource/canonicalUsers";
-
+import { canonicalUsersByHandle, normalizeCanonicalHandle } from "@/dataSource/canonicalUsers";
+import { listCanonicalNews } from "@/dataSource/canonicalFeeds";
 /**
  * Handles featured with a timeline in this dataset.
  *

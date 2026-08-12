@@ -1,4 +1,5 @@
-import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Navigate } from "react-router-dom";
+import { useClientLocation, useClientNavigate, useClientParams } from "@/application/routing/clientNavigation";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { buildForumPath } from "@/application/routing/viewPaths";
@@ -6,7 +7,7 @@ import { ForumsViewRouteStandalone } from "@/application/routes/ForumsRoute";
 import { getForoByRouteOrId } from "@/features/forums/repositories";
 
 function useCurrentRoute() {
-  const location = useLocation();
+  const location = useClientLocation();
   return {
     pathname: location.pathname,
     searchWithPrefix: location.search,
@@ -14,9 +15,9 @@ function useCurrentRoute() {
 }
 
 export default function ForumsRoute({ mode }) {
-  const navigate = useNavigate();
+  const navigate = useClientNavigate();
   const route = useCurrentRoute();
-  const params = useParams();
+  const params = useClientParams();
   const routeForum = params.forumId ? getForoByRouteOrId(params.forumId) : null;
 
   if (params.forumId && !routeForum) {

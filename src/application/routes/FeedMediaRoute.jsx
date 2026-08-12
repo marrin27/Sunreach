@@ -1,7 +1,7 @@
-import FeedMediaBrowserPage from "@/application/navigation/bridges/feed/FeedMediaBrowserPage";
+import FeedMediaBrowserPage from "./FeedMediaBrowserPage";
 import { resolveFeedRouteEntity } from "@/features/feeds/repositories";
-import { resolveMediaSelection, resolveMediaReturnPath } from "@/application/navigation/bridges/feed/feedMediaRouteUtils";
-import { resolveNonMediaReturnTo } from "@/application/navigation/bridges/feed/feedNavigationPaths";
+import { resolveMediaSelection } from "@/application/navigation/bridges/feed/feedMediaRouteUtils";
+import { sanitizeNonMediaReturnPath } from "@/application/navigation/bridges/feed/nonMediaReturnPath";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import NotFoundPage from "@/interfaces/NotFound";
 
@@ -28,8 +28,9 @@ export default function FeedMediaRoute({ scope, params, searchParams }) {
   }
 
   const detailPath = ROUTE_PATHS.feedDetail(scope, ownerSlug, feedType, publicId);
-  const returnPath = resolveMediaReturnPath({
-    nonMediaReturnTo: resolveNonMediaReturnTo(resolvedSearchParams),
+  const returnPath = sanitizeNonMediaReturnPath({
+    candidatePath: resolvedSearchParams?.nonMediaReturnTo,
+    secondaryCandidatePath: resolvedSearchParams?.returnTo,
     fallbackPath: detailPath,
     entityType: resolved.entityType,
     entityId: publicId,

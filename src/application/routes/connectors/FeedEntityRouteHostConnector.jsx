@@ -1,10 +1,10 @@
-import { useParams, useSearchParams } from "react-router-dom";
-import FeedEntityRoute from "@/application/navigation/bridges/feed/FeedEntityRoute";
-import FeedMediaRoute from "@/application/navigation/bridges/feed/FeedMediaRoute";
+import { useClientParams, useClientSearchParams } from "@/application/routing/clientNavigation";
+import FeedEntityRoute from "@/application/routes/FeedEntityRoute";
+import FeedMediaRoute from "@/application/routes/FeedMediaRoute";
 
 export default function FeedEntityRouteHost({ scope, media = false }) {
-  const [searchParams] = useSearchParams();
-  const params = useParams();
+  const searchParams = useClientSearchParams();
+  const params = useClientParams();
   const searchParamsObject = Object.fromEntries(searchParams.entries());
 
   return media ? (

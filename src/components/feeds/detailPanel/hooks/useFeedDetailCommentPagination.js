@@ -1,0 +1,200 @@
+import { useCallback, useState } from "react";
+import { useAutomaticPagination, mergeUniquePageItems } from "@/features/feeds/pagination";
+import {
+  fetchFeedCommentRepliesPage,
+  fetchFeedParentCommentsPage,
+} from "@/features/feeds/repositories/feedPaginationApi";
+
+/**
+ * Owns cursor-based pagination for a feed detail panel's parent comments and
+ * per-comment replies: pagination state, page loaders, and the automatic
+ * (intersection-observer-driven) pagination sentinels.
+ *
+ * @param {Object} config - Pagination config.
+ * @param {Object|null} config.currentNews - Current (possibly locally updated) feed entity.
+ * @param {Function} config.setCurrentNews - Setter for the parent's currentNews state, used to merge loaded pages.
+ * @param {Object|null} config.resolvedNews - Original resolved feed entity, used as a fallback for feedRouteParams.
+ * @param {string|null} config.selectedCommentId - Currently selected/threaded comment id, if any.
+ * @param {Object|null} config.selectedComment - The selected comment object, used as a pagination fallback.
+ * @param {string} config.conversationMode - Current conversation mode; parent-comment pagination pauses in "discursion" mode.
+ * @param {React.RefObject<HTMLElement>} config.scrollContainerRef - Scroll container used as the intersection-observer root.
+ * @returns {Object} Pagination state, sentinel refs, and a resetForNews helper.
+ */
+export function useFeedDetailCommentPagination({
+  currentNews,
+  setCurrentNews,
+  resolvedNews,
+  selectedCommentId,
+  selectedComment,
+  conversationMode,
+  scrollContainerRef,
+}) {
+  const [parentCommentsPagination, setParentCommentsPagination] = useState({
+    nextCursor: null,
+    hasMore: false,
+    isLoading: false,
+    error: null,
+  });
+  const [repliesPaginationByCommentId, setRepliesPaginationByCommentId] = useState({});
+
+  const feedRouteParams = currentNews?.feedRouteParams ?? resolvedNews?.feedRouteParams ?? null;
+
+  const selectedCommentPagination = selectedCommentId
+    ? repliesPaginationByCommentId[selectedCommentId] ?? {
+        nextCursor: selectedComment?.repliesNextCursor ?? null,
+        hasMore: Boolean(selectedComment?.hasMoreReplies),
+        isLoading: false,
+        error: null,
+      }
+    : null;
+
+  const loadNextParentCommentsPage = useCallback(async ({ cursor } = {}) => {
+    if (!feedRouteParams || parentCommentsPagination.isLoading || !parentCommentsPagination.hasMore) {
+      return;
+    }
+
+    setParentCommentsPagination((previous) => ({
+      ...previous,
+      isLoading: true,
+      error: null,
+    }));
+
+    try {
+      const page = await fetchFeedParentCommentsPage(feedRouteParams, {
+        cursor: cursor ?? parentCommentsPagination.nextCursor,
+      });
+
+      setCurrentNews((previous) => {
+        if (!previous) return previous;
+        return {
+          ...previous,
+          comments: mergeUniquePageItems(previous.comments ?? [], page.items, (comment) => comment?._id ?? comment?.id),
+          parentCommentsNextCursor: page.nextCursor,
+          hasMoreParentComments: page.hasMore,
+        };
+      });
+
+      setParentCommentsPagination({
+        nextCursor: page.nextCursor,
+        hasMore: page.hasMore,
+        isLoading: false,
+        error: null,
+      });
+    } catch (error) {
+      setParentCommentsPagination((previous) => ({
+        ...previous,
+        isLoading: false,
+        error,
+      }));
+      throw error;
+    }
+  }, [feedRouteParams, parentCommentsPagination.hasMore, parentCommentsPagination.isLoading, parentCommentsPagination.nextCursor, setCurrentNews]);
+
+  const loadNextRepliesPage = useCallback(async ({ cursor } = {}) => {
+    const commentId = selectedCommentId;
+    const pagination = commentId ? repliesPaginationByCommentId[commentId] : null;
+    if (!feedRouteParams || !commentId || pagination?.isLoading || !pagination?.hasMore) {
+      return;
+    }
+
+    setRepliesPaginationByCommentId((previous) => ({
+      ...previous,
+      [commentId]: {
+        ...(previous[commentId] ?? {}),
+        isLoading: true,
+        error: null,
+      },
+    }));
+
+    try {
+      const page = await fetchFeedCommentRepliesPage(feedRouteParams, commentId, {
+        cursor: cursor ?? pagination.nextCursor,
+      });
+
+      setCurrentNews((previous) => {
+        if (!previous) return previous;
+        return {
+          ...previous,
+          comments: (previous.comments ?? []).map((comment) => {
+            if (String(comment.id) !== String(commentId)) return comment;
+            return {
+              ...comment,
+              replies: mergeUniquePageItems(comment.replies ?? [], page.items, (reply) => reply?._id ?? reply?.id),
+              repliesNextCursor: page.nextCursor,
+              hasMoreReplies: page.hasMore,
+            };
+          }),
+        };
+      });
+
+      setRepliesPaginationByCommentId((previous) => ({
+        ...previous,
+        [commentId]: {
+          nextCursor: page.nextCursor,
+          hasMore: page.hasMore,
+          isLoading: false,
+          error: null,
+        },
+      }));
+    } catch (error) {
+      setRepliesPaginationByCommentId((previous) => ({
+        ...previous,
+        [commentId]: {
+          ...(previous[commentId] ?? {}),
+          isLoading: false,
+          error,
+        },
+      }));
+      throw error;
+    }
+  }, [feedRouteParams, repliesPaginationByCommentId, selectedCommentId, setCurrentNews]);
+
+  const parentCommentsPaginationObserver = useAutomaticPagination({
+    enabled: Boolean(feedRouteParams && parentCommentsPagination.nextCursor) && conversationMode !== "discursion",
+    hasMore: parentCommentsPagination.hasMore,
+    isLoading: parentCommentsPagination.isLoading,
+    cursor: parentCommentsPagination.nextCursor,
+    loadNextPage: loadNextParentCommentsPage,
+    root: scrollContainerRef,
+  });
+
+  const repliesPaginationObserver = useAutomaticPagination({
+    enabled: Boolean(feedRouteParams && selectedCommentId && selectedCommentPagination?.nextCursor),
+    hasMore: Boolean(selectedCommentPagination?.hasMore),
+    isLoading: Boolean(selectedCommentPagination?.isLoading),
+    cursor: selectedCommentPagination?.nextCursor ?? null,
+    loadNextPage: loadNextRepliesPage,
+    root: scrollContainerRef,
+  });
+
+  const resetForNews = useCallback((nextResolvedNews) => {
+    setParentCommentsPagination({
+      nextCursor: nextResolvedNews?.parentCommentsNextCursor ?? null,
+      hasMore: Boolean(nextResolvedNews?.hasMoreParentComments),
+      isLoading: false,
+      error: null,
+    });
+    setRepliesPaginationByCommentId(
+      (nextResolvedNews?.comments ?? []).reduce((acc, comment) => {
+        if (!comment?.id) return acc;
+        acc[comment.id] = {
+          nextCursor: comment.repliesNextCursor ?? null,
+          hasMore: Boolean(comment.hasMoreReplies),
+          isLoading: false,
+          error: null,
+        };
+        return acc;
+      }, {})
+    );
+  }, []);
+
+  return {
+    parentCommentsPagination,
+    repliesPaginationByCommentId,
+    parentCommentsPaginationObserver,
+    repliesPaginationObserver,
+    resetForNews,
+  };
+}
+
+export default useFeedDetailCommentPagination;

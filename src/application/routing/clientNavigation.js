@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 /**
  * Adapts browser navigation hooks to the app's location contract.
@@ -44,4 +44,26 @@ export function useClientNavigate() {
     },
     [navigate]
   );
+}
+
+/**
+ * Adapts React Router's dynamic route params to the app's navigation contract.
+ *
+ * @returns {Object} Route params keyed by segment name (e.g. { ownerSlug, feedType, publicId }).
+ */
+export function useClientParams() {
+  return useParams();
+}
+
+/**
+ * Adapts React Router's URL search params to the app's navigation contract.
+ *
+ * Returns the underlying URLSearchParams instance (get/has/entries), matching
+ * what feed route consumers already read it as.
+ *
+ * @returns {URLSearchParams} Current URL search params.
+ */
+export function useClientSearchParams() {
+  const [searchParams] = useSearchParams();
+  return searchParams;
 }

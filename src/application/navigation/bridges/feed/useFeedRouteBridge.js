@@ -1,16 +1,13 @@
 import { useCallback, useMemo, useRef } from "react";
 import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
-import FeedRouteService from "@/features/feeds/routing/feedRouteService";
+import FeedRouteService from "./feedRouteService";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
 } from "./feedRouteScrollPolicy";
 import { buildPathWithQuery, readNavigationContext } from "@/application/routing/query";
-import { sanitizeNonMediaReturnPath } from "@/features/feeds/routing/nonMediaReturnPath";
-import { logFeedDebug } from "@/features/feeds/routing/feedDebug";
+import { sanitizeNonMediaReturnPath } from "./nonMediaReturnPath";
 
-const debugRouteBridge = (step, payload) =>
-  logFeedDebug("route-bridge", step, payload);
 
 /**
  * Synchronizes feed detail selection with browser routes and media viewer routes.
@@ -27,7 +24,6 @@ const debugRouteBridge = (step, payload) =>
  * @param {React.MutableRefObject<number>} config.latestScrollTopRef - Latest known scroll position.
  * @param {string|Function} config.fallbackDetailPath - Fallback detail path or resolver.
  * @param {Function|null} [config.shouldRestoreScroll=null] - Optional scroll restoration guard.
- * @param {Function} config.closeFeedMedia - Interaction-layer media close handler.
  * @returns {Object} Route media id and media open/close handlers.
  */
 export default function useFeedRouteBridge({
@@ -38,7 +34,6 @@ export default function useFeedRouteBridge({
   latestScrollTopRef,
   fallbackDetailPath,
   shouldRestoreScroll = null,
-  closeFeedMedia,
 }) {
   const navigate = useClientNavigate();
   const location = useClientLocation();
@@ -98,12 +93,13 @@ export default function useFeedRouteBridge({
     () =>
       sanitizeNonMediaReturnPath({
         candidatePath: nonMediaReturnTo,
+        secondaryCandidatePath: navigationContext?.returnTo,
         fallbackPath: "",
         entityType: activeRouteEntityType,
         entityId: selectedNewsId,
         routeContext: activeRouteContext,
       }),
-    [activeRouteContext, activeRouteEntityType, nonMediaReturnTo, selectedNewsId]
+    [activeRouteContext, activeRouteEntityType, navigationContext.returnTo, nonMediaReturnTo, selectedNewsId]
   );
 
   const routeMediaId = useMemo(() => {
@@ -119,12 +115,6 @@ export default function useFeedRouteBridge({
   }, [currentParsedDetailRoute, selectedNewsId]);
 
   const captureRouteBeforeMediaOpen = useCallback(() => {
-    debugRouteBridge("captureRouteBeforeMediaOpen:start", {
-      isCurrentPathMediaViewerRoute,
-      currentPath,
-      selectedNewsId,
-      nonMediaReturnTo: sanitizedNonMediaReturnPath,
-    });
 
     if (isCurrentPathMediaViewerRoute) {
       if (!returnPathRef.current) {
@@ -138,10 +128,6 @@ export default function useFeedRouteBridge({
           returnScrollTopRef.current =
             scrollContainerRef?.current?.scrollTop ?? latestScrollTopRef?.current ?? 0;
         }
-        debugRouteBridge("captureRouteBeforeMediaOpen:media-route-without-preserved-path", {
-          currentPath,
-          sanitizedNonMediaReturnPath,
-        });
       }
       return;
     }
@@ -154,12 +140,6 @@ export default function useFeedRouteBridge({
     returnScrollTopRef.current =
       scrollContainerRef?.current?.scrollTop ?? latestScrollTopRef?.current ?? 0;
 
-    debugRouteBridge("captureRouteBeforeMediaOpen:captured", {
-      returnPath: returnPathRef.current,
-      returnEntityId: returnEntityIdRef.current,
-      returnNewsId: returnNewsIdRef.current,
-      returnScrollTop: returnScrollTopRef.current,
-    });
   }, [
     currentPath,
     isCurrentPathMediaViewerRoute,
@@ -207,14 +187,6 @@ export default function useFeedRouteBridge({
     (mediaId, mediaType = "photo") => {
       if (!selectedNewsId || !mediaId) return;
 
-      debugRouteBridge("handleMediaViewerRouteChange:input", {
-        mediaId,
-        mediaType,
-        selectedNewsId,
-        currentPath,
-        currentParsedDetailRoute,
-      });
-
       captureRouteBeforeMediaOpen();
 
       const currentDetailRoute = currentParsedDetailRoute;
@@ -252,10 +224,6 @@ export default function useFeedRouteBridge({
 
       navigate(nextPathWithQuery);
 
-      debugRouteBridge("handleMediaViewerRouteChange:navigate", {
-        basePath,
-        nextPath: nextPathWithQuery,
-      });
     },
     [
       activeRouteContext,
@@ -273,16 +241,6 @@ export default function useFeedRouteBridge({
   const handleMediaViewerRouteClose = useCallback(() => {
     if (!selectedNewsId) return;
 
-    debugRouteBridge("handleMediaViewerRouteClose:start", {
-      selectedNewsId,
-      returnPath: returnPathRef.current,
-      returnEntityId: returnEntityIdRef.current,
-      returnNewsId: returnNewsIdRef.current,
-      returnScrollTop: returnScrollTopRef.current,
-      fallbackDetailPath,
-      activeRouteEntityType,
-    });
-
     const returnPath = returnPathRef.current;
     const returnEntityId = returnEntityIdRef.current;
     const returnNewsId = returnNewsIdRef.current;
@@ -295,27 +253,8 @@ export default function useFeedRouteBridge({
     // Prefer the captured route from this session. It is more precise than
     // recomputing from the current media URL, especially after media-to-media nav.
     if (returnPath) {
-      let handledByInteraction = false;
-      if (typeof closeFeedMedia === "function") {
-        const closeResult = closeFeedMedia({
-          fallbackPath: returnPath,
-          nonMediaReturnTo: sanitizedNonMediaReturnPath || returnPath,
-        });
-        debugRouteBridge("handleMediaViewerRouteClose:closeFeedMedia-returnPath", {
-          closeResult,
-          returnPath,
-        });
-        handledByInteraction = Boolean(closeResult);
-      }
-
-      if (!handledByInteraction) {
-        navigate(returnPath, { replace: true });
-
-        debugRouteBridge("handleMediaViewerRouteClose:navigate-returnPath", {
-          returnPath,
-        });
-      }
-
+      navigate(returnPath, { replace: true });
+      
       restoreCapturedScroll(returnPath, {
         expectedOriginPath: returnPath,
         expectedOriginEntityId: returnEntityId,
@@ -341,40 +280,15 @@ export default function useFeedRouteBridge({
 
     // Fallback close handles direct media URLs and reloads where refs were never
     // populated. It strips media state but keeps scoped detail context.
-    debugRouteBridge("handleMediaViewerRouteClose:resolved-fallback", {
-      currentPath,
-      fallbackPath,
-      resolvedFallbackPath,
-    });
 
-    let handledByInteraction = false;
-    if (typeof closeFeedMedia === "function") {
-      const closeResult = closeFeedMedia({
-        fallbackPath: resolvedFallbackPath,
-        nonMediaReturnTo: sanitizedNonMediaReturnPath || resolvedFallbackPath,
-      });
-      debugRouteBridge("handleMediaViewerRouteClose:closeFeedMedia-fallback", {
-        closeResult,
-        resolvedFallbackPath,
-      });
-      handledByInteraction = Boolean(closeResult);
+    if (String(resolvedFallbackPath) === String(currentPath)) {
+      // Nothing to change: closing media already points back at the current
+      // path. Skip navigate to avoid a same-path replace no-op.
+      return;
     }
 
-    if (!handledByInteraction) {
-      if (String(resolvedFallbackPath) === String(currentPath)) {
-        debugRouteBridge("handleMediaViewerRouteClose:potential-loop-same-path", {
-          currentPath,
-          resolvedFallbackPath,
-        });
-      }
-      navigate(resolvedFallbackPath, { replace: true });
-
-      debugRouteBridge("handleMediaViewerRouteClose:navigate-fallback", {
-        resolvedFallbackPath,
-      });
-    }
+    navigate(resolvedFallbackPath, { replace: true });
   }, [
-    closeFeedMedia,
     activeRouteContext,
     currentPath,
     fallbackDetailPath,

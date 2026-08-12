@@ -1,6 +1,5 @@
-import FeedRouteService from "@/features/feeds/routing/feedRouteService";
+import FeedRouteService from "./feedRouteService";
 import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/routing/query";
-import { logFeedDebug } from "./feedDebug";
 
 /**
  * Resolves the entity id from a parsed feed route.
@@ -27,6 +26,8 @@ function resolveEntityIdFromRoute(parsedRoute, fallbackEntityId) {
  *
  * @param {Object} config - Return path config.
  * @param {string} config.candidatePath - Return path candidate.
+ * @param {string|null} [config.secondaryCandidatePath=null] - Fallback candidate tried when
+ *   candidatePath is missing or unsafe, before falling back to fallbackPath.
  * @param {string} [config.fallbackPath=""] - Fallback route.
  * @param {string} [config.entityType="news"] - Feed entity type.
  * @param {string|number|null} [config.entityId=null] - Feed entity id.
@@ -35,26 +36,24 @@ function resolveEntityIdFromRoute(parsedRoute, fallbackEntityId) {
  */
 export function sanitizeNonMediaReturnPath({
   candidatePath,
+  secondaryCandidatePath = null,
   fallbackPath = "",
   entityType = "news",
   entityId = null,
   routeContext = null,
 } = {}) {
-  logFeedDebug("non-media-return", "input", {
-    candidatePath,
-    fallbackPath,
-    entityType,
-    entityId,
-    routeContext,
-  });
   const safeCandidatePath = resolveSafeReturnPath(candidatePath, "");
   if (!safeCandidatePath) {
-    const fallback = resolveSafeReturnPath("", fallbackPath);
-    logFeedDebug("non-media-return", "fallback-invalid-candidate", {
-      candidatePath,
-      fallback,
-    });
-    return fallback;
+    if (secondaryCandidatePath) {
+      return sanitizeNonMediaReturnPath({
+        candidatePath: secondaryCandidatePath,
+        fallbackPath,
+        entityType,
+        entityId,
+        routeContext,
+      });
+    }
+    return resolveSafeReturnPath("", fallbackPath);
   }
 
   const parsedRoute = FeedRouteService.parseDetailPath(safeCandidatePath);
@@ -74,13 +73,6 @@ export function sanitizeNonMediaReturnPath({
             routeContext,
           });
     const resolvedPath = resolveSafeReturnPath(detailPath, fallbackPath);
-    logFeedDebug("non-media-return", "resolved-from-media-segment", {
-      safeCandidatePath,
-      resolvedPath,
-      routeEntityType,
-      routeEntityId,
-      routeContext,
-    });
     return resolvedPath;
   }
 
@@ -90,15 +82,8 @@ export function sanitizeNonMediaReturnPath({
       returnTo: null,
       nonMediaReturnTo: null,
     });
-    logFeedDebug("non-media-return", "resolved-from-media-query", {
-      safeCandidatePath,
-      cleanedPath,
-    });
     return cleanedPath;
   }
 
-  logFeedDebug("non-media-return", "resolved-as-safe-candidate", {
-    safeCandidatePath,
-  });
   return safeCandidatePath;
 }

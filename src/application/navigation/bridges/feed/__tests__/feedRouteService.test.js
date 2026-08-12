@@ -1,6 +1,6 @@
 import FeedRouteService from "../feedRouteService";
-import { listFeedDocuments } from "../../repositories/feedDocumentRepository";
-import { getFeedRouteParts } from "../feedRouteParams";
+import { listFeedDocuments } from "@/features/feeds/repositories/feedDocumentRepository";
+import { getFeedRouteParts } from "@/features/feeds/model/feedRouteParams";
 
 const entity = {
   id: "news-1",
@@ -82,7 +82,7 @@ describe("FeedRouteService", () => {
     });
   });
 
-  it("misma entidad + mismo scope produce la misma URL desde cualquier origen", () => {
+  it("produces the same URL for the same entity and scope regardless of origin", () => {
     const scope = { handle: "@tu_redaccion", forum: "foro-tech", scopeType: "handle" };
     const origins = ["home", "profile", "forum", "history", "explore"];
 
@@ -98,7 +98,7 @@ describe("FeedRouteService", () => {
     expect(paths[0]).toBe("/u/tu_redaccion/news/news-1");
   });
 
-  it("build/parse roundtrip para detalle", () => {
+  it("handles build/parse roundtrip for detail paths", () => {
     const path = FeedRouteService.buildDetailPath({
       entityType: "opinion",
       entityId: "op-1",
@@ -118,7 +118,7 @@ describe("FeedRouteService", () => {
     });
   });
 
-  it("build/parse roundtrip para media", () => {
+  it("handles build/parse roundtrip for media paths", () => {
     const path = FeedRouteService.buildMediaPath({
       entityType: "news",
       entityId: "news-1",
@@ -141,7 +141,7 @@ describe("FeedRouteService", () => {
     });
   });
 
-  it("scoped routes funcionan para foro, perfil y global", () => {
+  it("works correctly for forum, profile, and global scoped routes", () => {
     expect(
       FeedRouteService.buildDetailPath({
         entityType: "news",
@@ -166,14 +166,14 @@ describe("FeedRouteService", () => {
     ).toBeNull();
   });
 
-  it("returnTo se conserva correctamente", () => {
+  it("preserves returnTo correctly", () => {
     expect(FeedRouteService.appendReturnTo("/u/tu_redaccion/news/news-1", "/history/tabs/news")).toBe(
       "/u/tu_redaccion/news/news-1?returnTo=%2Fhistory%2Ftabs%2Fnews"
     );
     expect(FeedRouteService.resolveReturnTo("//evil.example", "/home")).toBe("/home");
   });
 
-  it("deriveScope prioriza foro cuando forumOnly es true", () => {
+  it("prioritizes forum in deriveScope when forumOnly is true", () => {
     expect(
       FeedRouteService.deriveScope({
         entityType: "news",
@@ -188,5 +188,35 @@ describe("FeedRouteService", () => {
       handle: "@autora",
       scopeType: "forum",
     });
+  });
+
+  it("overrides self-derived scope when an explicit routeContext is provided (regression)", () => {
+    const entityWithOwnScope = {
+      id: "news-77",
+      handle: "@tu_redaccion",
+      forum: { routeId: "foro-tech" },
+    };
+
+    expect(
+      FeedRouteService.buildDetailPath({
+        entityType: "news",
+        entityId: "news-77",
+        entity: entityWithOwnScope,
+        routeContext: { forum: "foro-alertas", scopeType: "forum" },
+      })
+    ).toBe("/f/foro-alertas/news/news-77");
+  });
+
+  it("applies explicit routeContext override to buildMediaPath as well (regression)", () => {
+    expect(
+      FeedRouteService.buildMediaPath({
+        entityType: "news",
+        entityId: "news-78",
+        mediaId: "media-1",
+        mediaType: "photo",
+        entity: { id: "news-78", handle: "@tu_redaccion" },
+        routeContext: { forum: "foro-alertas", scopeType: "forum" },
+      })
+    ).toBe("/f/foro-alertas/news/news-78/photo/media-1");
   });
 });

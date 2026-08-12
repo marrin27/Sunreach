@@ -3,7 +3,7 @@ import {
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
 } from "../../../../components/feeds/behavior/FeedInteractionRouter";
-import FeedRouteService from "../../../../features/feeds/routing/feedRouteService";
+import FeedRouteService from "../../../../application/navigation/bridges/feed/feedRouteService";
 import {
   expectFeedProfileInteraction,
   expectOpenFeedDetailCall,

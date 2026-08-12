@@ -1,4 +1,4 @@
-import FeedRouteService from "@/features/feeds/routing/feedRouteService";
+import FeedRouteService from "./feedRouteService";
 
 /**
  * Normalizes a path value for scroll-policy comparisons.

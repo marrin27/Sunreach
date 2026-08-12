@@ -10,7 +10,7 @@ jest.mock("@/application/routing/clientNavigation", () => ({
   useClientLocation: () => ({ ...mockLocation, state: null }),
 }));
 
-describe("useFeedRouteBridge integración por vista", () => {
+describe("useFeedRouteBridge view integration", () => {
   beforeEach(() => {
     mockNavigate.mockClear();
     jest.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
@@ -25,28 +25,26 @@ describe("useFeedRouteBridge integración por vista", () => {
 
   const cases = [
     { view: "Home", pathname: "/home", search: "" },
-    { view: "Foros", pathname: "/forums", search: "" },
-    { view: "ForosDetail", pathname: "/forums/forum-1/tabs/news", search: "" },
-    { view: "Historial", pathname: "/history/tabs/news", search: "" },
-    { view: "Listas", pathname: "/lists", search: "" },
+    { view: "Forums", pathname: "/forums", search: "" },
+    { view: "ForumsDetail", pathname: "/forums/forum-1/tabs/news", search: "" },
+    { view: "History", pathname: "/history/tabs/news", search: "" },
+    { view: "Lists", pathname: "/lists", search: "" },
     { view: "Explore/SearchResults", pathname: "/explore", search: "?q=ia" },
     { view: "TrendDetail", pathname: "/explore/trend/trend-1", search: "" },
-    { view: "Notificaciones", pathname: "/notifications/tabs/all", search: "" },
+    { view: "Notifications", pathname: "/notifications/tabs/all", search: "" },
     { view: "ProfileTimeline", pathname: "/@tu_redaccion/tabs/news", search: "" },
   ];
 
-  it.each(cases)("$view: cierre de media viewer restaura ruta y scroll previos", ({pathname, search }) => {
+  it.each(cases)("$view: closing media viewer restores previous route and scroll", ({ pathname, search }) => {
     mockLocation = { pathname, search };
     const scrollContainerRef = { current: { scrollTop: 412 } };
     const latestScrollTopRef = { current: 412 };
 
-    const closeFeedMedia = jest.fn();
     const { result } = renderHook(() =>
       useFeedRouteBridge({
         selectedNewsId: "news-1",
         scrollContainerRef,
         latestScrollTopRef,
-        closeFeedMedia,
         selectedEntityType: "news",
         routeContext: { handle: "tu_redaccion", scopeType: "handle" },
       })
@@ -64,16 +62,11 @@ describe("useFeedRouteBridge integración por vista", () => {
       result.current.handleMediaViewerRouteClose();
     });
 
-    expect(closeFeedMedia).toHaveBeenCalledWith(
-      expect.objectContaining({ fallbackPath: `${pathname}${search}` })
-    );
+    expect(mockNavigate).toHaveBeenLastCalledWith(`${pathname}${search}`, { replace: true });
     expect(scrollContainerRef.current.scrollTop).toBe(412);
-    expect(mockNavigate).toHaveBeenCalledWith(
-      expect.stringContaining("/u/tu_redaccion/news/news-1/photo/news-1-media-main?nonMediaReturnTo=")
-    );
   });
 
-  it("no restaura scroll cuando la ruta de retorno no coincide con el origen capturado", () => {
+  it("does not restore scroll when the return route does not match the captured origin", () => {
     mockLocation = { pathname: "/home", search: "?tab=latest" };
     const scrollContainerRef = { current: { scrollTop: 200 } };
 
@@ -111,7 +104,7 @@ describe("useFeedRouteBridge integración por vista", () => {
     });
   });
 
-  it("preserva scope en fallback de cierre cuando no hay returnTo en la ruta actual", () => {
+  it("preserves scope on close fallback when there is no returnTo in current route", () => {
     mockLocation = { pathname: "/u/radardeportivo/news/news-1", search: "" };
 
     const { result } = renderHook(() =>
@@ -130,7 +123,7 @@ describe("useFeedRouteBridge integración por vista", () => {
     });
   });
 
-  it("preserva scope de foro al cerrar media", () => {
+  it("preserves forum scope when closing media", () => {
     mockLocation = { pathname: "/f/alertas+urbanas+en+tiempo+real/news/news-1", search: "" };
 
     const { result } = renderHook(() =>
