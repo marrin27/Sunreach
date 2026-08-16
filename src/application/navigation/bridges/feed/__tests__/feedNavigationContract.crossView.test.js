@@ -29,10 +29,10 @@ describe("feedNavigationContract cross-view regression", () => {
   };
 
   it.each([
-    ["Home", "Inicio", null, "home", "/u/tu_redaccion/news/news-1"],
-    ["Forums", "Foros", null, "forums", "/u/tu_redaccion/news/news-1"],
-    ["Lists", "Listas", null, "lists", "/u/tu_redaccion/news/news-1"],
-    ["Profile", "Perfil", "@tu_redaccion", "profile:@tu_redaccion", "/u/tu_redaccion/news/news-1"],
+    ["Home", "home", null, "home", "/u/tu_redaccion/news/news-1"],
+    ["Forums", "forums", null, "forums", "/u/tu_redaccion/news/news-1"],
+    ["Lists", "lists", null, "lists", "/u/tu_redaccion/news/news-1"],
+    ["Profile", "profile", "@tu_redaccion", "profile:@tu_redaccion", "/u/tu_redaccion/news/news-1"],
   ])(
     "%s: first click opens canonical detail and preserves origin snapshot",
     (_label, section, handle, expectedOriginKey, expectedPath) => {
@@ -69,7 +69,7 @@ describe("feedNavigationContract cross-view regression", () => {
   );
 
   it("opens news media on canonical segmented /photo route", () => {
-    const { contract, navigateToPath } = setup("Inicio");
+    const { contract, navigateToPath } = setup("Home");
 
     contract.openFeedDetail({
       entityType: "news",
@@ -95,7 +95,7 @@ describe("feedNavigationContract cross-view regression", () => {
   });
 
   it("resolves canonical routes for opinion and news", () => {
-    const { contract, navigateToPath } = setup("Foros");
+    const { contract, navigateToPath } = setup("forums");
 
     contract.openFeedDetail({ entityType: "opinion", entity: { id: "op-9", handle: "@tu_redaccion" } });
     contract.openFeedDetail({ entityType: "news", entity: { id: "news-7", handle: "@tu_redaccion" } });
@@ -113,7 +113,7 @@ describe("feedNavigationContract cross-view regression", () => {
   });
 
   it("uses handle-based scope when the entity has an author", () => {
-    const { contract, navigateToPath } = setup("Inicio");
+    const { contract, navigateToPath } = setup("Home");
 
     contract.openFeedDetail({
       entityType: "news",
@@ -127,45 +127,45 @@ describe("feedNavigationContract cross-view regression", () => {
   });
 
   it("prioritizes forum scope when the feed is forumOnly", () => {
-    const { contract, navigateToPath } = setup("Foros");
+    const { contract, navigateToPath } = setup("forums");
 
     contract.openFeedDetail({
       entityType: "news",
       entity: {
         id: "news-44",
         forumOnly: true,
-        forumName: "Foro Alertas Urbanas",
+        forumName: "Forum Alertas Urbanas",
         handle: "@tu_redaccion",
       },
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
-      expect.stringContaining("/f/foro-alertas-urbanas/news/news-44"),
+      expect.stringContaining("/f/forum-alertas-urbanas/news/news-44"),
       expect.objectContaining({ state: expect.any(Object) })
     );
   });
 
   it("derives forum routeContext in Forums view from the entity even if news has an author", () => {
-    const { contract, navigateToPath } = setup("Foros");
+    const { contract, navigateToPath } = setup("forums");
 
     contract.openFeedDetail({
       entityType: "news",
       entity: {
         id: "forum-news-77",
         handle: "@tu_redaccion",
-        forumId: "foro-tech",
-        forum: { routeId: "foro-tech" },
+        forumId: "forum-tech",
+        forum: { routeId: "forum-tech" },
       },
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
-      expect.stringContaining("/f/foro-tech/news/forum-news-77"),
+      expect.stringContaining("/f/forum-tech/news/forum-news-77"),
       expect.objectContaining({ state: expect.any(Object) })
     );
   });
 
   it("falls back to author scope when Forums has no forum metadata as a controlled fallback", () => {
-    const { contract, navigateToPath } = setup("Foros");
+    const { contract, navigateToPath } = setup("forums");
 
     contract.openFeedDetail({
       entityType: "news",
@@ -185,7 +185,7 @@ describe("feedNavigationContract cross-view regression", () => {
     ["home", "/home"],
     ["forums", "/forums/tabs/home"],
     ["lists", "/lists/lista-1"],
-    ["profile:@tu_redaccion", "/@tu_redaccion/tabs/news"],
+    ["profile:@tu_redaccion", "/u/tu_redaccion/tabs/news"],
   ])("%s: closing media/detail returns to the correct origin", (originViewKey, expectedPath) => {
     const detailOrigin = normalizeDetailOrigin({
       originViewKey,
@@ -198,11 +198,11 @@ describe("feedNavigationContract cross-view regression", () => {
   });
 
   it("closeFeedSelection prioritizes originPath and maintains strict aliases", () => {
-    const { contract, navigateToPath } = setup("Inicio");
+    const { contract, navigateToPath } = setup("Home");
     const detailOrigin = normalizeDetailOrigin({
-      originViewKey: "foros",
+      originViewKey: "forums",
       originPath: "/history/tabs/news",
-      feedSelection: { type: "news", id: "news-1", ownerViewKey: "foros", snapshot: { activeTab: "inicio" } },
+      feedSelection: { type: "news", id: "news-1", ownerViewKey: "forums", snapshot: { activeTab: "Home" } },
     });
 
     expect(contract.closeFeedDetail).toBe(contract.closeFeedSelection);
@@ -242,7 +242,7 @@ describe("feedNavigationContract cross-view regression", () => {
   });
 
   it("navigates to fallback when closeFeedDetail is called without detailOrigin", () => {
-    const { contract, navigateToPath } = setup("Inicio");
+    const { contract, navigateToPath } = setup("Home");
 
     const targetPath = contract.closeFeedDetail();
 

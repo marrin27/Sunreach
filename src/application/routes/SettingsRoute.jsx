@@ -29,6 +29,3 @@ export function SettingsViewRouteStandalone({ pathname = SETTINGS_PATH, section,
   );
 }
 
-export default function SettingsRoute() {
-  return <SettingsViewRouteStandalone />;
-}

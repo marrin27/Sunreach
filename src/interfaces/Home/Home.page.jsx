@@ -180,7 +180,7 @@ export default function HomePage({
                   items={subscriptions}
                   activeId={activeSubscription?.id ?? null}
                   onToggle={handleToggleSubscription}
-                  actionLabel={t("home.subscriptionFilterLabel", {}, "Siguiendo")}
+                  actionLabel={t("home.subscriptionFilterLabel", {}, "Following")}
                   actionIcon="fa-solid fa-user-check"
                   onAction={handleOpenSubscriptionsPanel}
                   emptyLabel={t("home.noSubscriptionsLabel", {}, "Aún no sigues a ningún medio.")}
@@ -227,7 +227,7 @@ export default function HomePage({
                   ...homeFeedBehaviorContract,
                   onOpenProfile: handleProfileOpen,
                 }}
-                emptyMessage={t("home.emptyForumNews", {}, "Aún no hay noticias en tus foros.")}
+                emptyMessage={t("home.emptyForumNews", {}, "Aún no hay noticias en tus forums.")}
               />
             )}
           </div>

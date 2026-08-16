@@ -23,6 +23,3 @@ export function NotificationsViewRouteStandalone({ pathname = NOTIFICATIONS_PATH
   return <NotificationsViewRouteView pathname={pathname} tab={tab} />;
 }
 
-export default function NotificationsRoute() {
-  return <NotificationsViewRouteStandalone />;
-}

@@ -96,7 +96,7 @@ describe("home feed api", () => {
       publicId: "K29mLp8",
       publishedAt: "2026-05-20T11:00:00.000Z",
       entity: {
-        text: "Publicado en foro",
+        text: "Publicado en forum",
       },
       author: {
         displayName: "Cuenta local",
@@ -105,7 +105,7 @@ describe("home feed api", () => {
       forum: {
         _id: "forum-1",
         title: "Foro Bilbao",
-        routeSlug: "foro-bilbao",
+        routeSlug: "forum-bilbao",
         bannerUrl: "banner.jpg",
         bannerAlt: "Vista de Bilbao",
       },
@@ -116,11 +116,11 @@ describe("home feed api", () => {
       entityId: "news-2",
       publicId: "K29mLp8",
       newsedAt: "2026-05-20T11:00:00.000Z",
-      text: "Publicado en foro",
+      text: "Publicado en forum",
       forum: {
         id: "forum-1",
         title: "Foro Bilbao",
-        routeSlug: "foro-bilbao",
+        routeSlug: "forum-bilbao",
       },
     });
   });

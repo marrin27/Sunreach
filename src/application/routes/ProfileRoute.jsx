@@ -31,17 +31,3 @@ export function ProfileViewRouteStandalone({
     />
   );
 }
-
-/**
- * Default Profile route entry.
- *
- * @param {Object} props
- * @param {string} [props.profileHandle] - Route profile handle.
- * @param {string} [props.profileUserId] - Backend user id from route query state.
- * @param {boolean} [props.hasReturnPath=false] - Whether the route carries a `returnTo` query param.
- * @param {string} [props.initialActiveTab="news"] - Initial tab from route/search state.
- * @returns {JSX.Element}
- */
-export default function ProfileRoute(props) {
-  return <ProfileViewRouteStandalone {...props} />;
-}

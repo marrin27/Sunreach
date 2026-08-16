@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 
 import { getUserByHandle } from "@/features/user/repositories";
-import useProfileNavigation from "../../../hooks/useProfileNavigation";
-import useViewNavigationActions from "../../../hooks/useViewNavigationActions";
+import useProfileNavigation from "@/hooks/useProfileNavigation";
+import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 
 /**
  * Creates navigation callbacks for the Following interface.
@@ -39,14 +39,14 @@ export default function useFollowingNavigation({
       onLogout,
       onSubmitGlobalSearch,
       originView: "following",
-      originSection: "Siguiendo",
+      originSection: "Following",
     });
 
   const openProfile = useProfileNavigation({
     onOpenProfile,
     rememberState: rememberFollowingState,
     originView: "following",
-    originSection: "Siguiendo",
+    originSection: "Following",
     markRememberedRef: didRememberRef,
   });
 

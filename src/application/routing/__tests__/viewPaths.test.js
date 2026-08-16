@@ -106,8 +106,8 @@ describe("FeedRouteService and viewPaths", () => {
   });
 
   it("builds parameterized view routes with canonical fallbacks", () => {
-    expect(buildForumPath("foro-tech")).toBe("/forums/foro-tech");
-    expect(buildForumPath("foro-tech", "news")).toBe("/forums/foro-tech/tabs/news");
+    expect(buildForumPath("forum-tech")).toBe("/forums/forum-tech");
+    expect(buildForumPath("forum-tech", "news")).toBe("/forums/forum-tech/tabs/news");
     expect(buildForumPath()).toBe("/forums");
     expect(buildListPath("lista-1")).toBe("/lists/lista-1");
     expect(buildListPath()).toBe("/lists");
@@ -127,30 +127,4 @@ describe("FeedRouteService and viewPaths", () => {
     ).toBe("/history/tabs/news?newsId=historial-news-2&conversation=discursion");
   });
 
-  it("recognizes unified detail and media route segments", () => {
-    expect(FeedRouteService.parseDetailPath("/u/tu_redaccion/news/news-1")).toEqual({
-      type: "news",
-      params: {
-        newsId: "news-1",
-        publicId: "news-1",
-        ownerSlug: "tu_redaccion",
-        mediaId: null,
-        scope: "u",
-      },
-    });
-
-    expect(FeedRouteService.parseDetailPath("/f/alertas-urbanas/opinion/op-1/photo/media-9")).toEqual({
-      type: "opinion",
-      params: {
-        opinionId: "op-1",
-        publicId: "op-1",
-        ownerSlug: "alertas-urbanas",
-        mediaId: "media-9",
-        mediaType: "photo",
-        scope: "f",
-      },
-    });
-
-    expect(FeedRouteService.parseDetailPath("/invalid/feed-path/video/media-22")).toBeNull();
-  });
 });

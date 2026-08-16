@@ -25,7 +25,7 @@ export default function ForumsPage(props) {
   const { refs, topExploreTrends, featuredSources, forumsMainTabs, forumsTopicFilters, navigation, filters, detailSelection, editorState } = controller;
 
   const forumsMain = (
-    <section className={styles.forumsFeed} aria-label={t("forums.mainSectionLabel", {}, "Foros")}>
+    <section className={styles.forumsFeed} aria-label={t("forums.mainSectionLabel", {}, "Forums")}>
       <div className={styles.scrollArea}>
         <ForumsMainContent
           detailSelection={detailSelection}

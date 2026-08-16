@@ -30,18 +30,18 @@ export default function NotificationsAside({
     <StandardAside
       search={{ onSubmit: onAsideSearchSubmit }}
       trend={{
-        title: t("notifications.followedTrendsTitle", {}, "Tendencias que sigues"),
+        title: t("notifications.followedTrendsTitle", {}, "Trends you follow"),
         titleId: "notifications-trends-title",
         items: topExploreTrends,
-        onAction: () => onNavigate("Explorar"),
+        onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
       }}
       sources={{
-        title: t("notifications.sourcesTitle", {}, "Fuentes que te mantienen al día"),
+        title: t("notifications.sourcesTitle", {}, "Sources that keep you up to date"),
         titleId: "notifications-featured-sources",
         items: notificationSources,
-        headerActionLabel: t("notifications.manageLists", {}, "Gestionar listas"),
+        headerActionLabel: t("notifications.manageLists", {}, "Manage lists"),
         headerActionIcon: "fa-solid fa-list-check",
-        onHeaderAction: () => onNavigate(t("nav.items.lists", {}, "Listas")),
+        onHeaderAction: () => onNavigate(t("nav.items.lists", {}, "Lists")),
         onItemClick: onOpenProfile,
       }}
     />

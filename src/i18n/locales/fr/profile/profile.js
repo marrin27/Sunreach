@@ -35,7 +35,7 @@ const profile = {
   reputationLevel: "Niveau de réputation",
   userReputation: "Réputation de l'utilisateur",
   reputationDescription:
-    "La réputation varie de 0 à 120. Une valeur faible indique une fausse ou mauvaise qualité d'actualité, tandis qu'une valeur élevée indique une actualité fiable et de bonne qualité.",
+    "Le score de réputation varie de 0 à 120. Une valeur faible indique un utilisateur peu fiable, tandis qu'une valeur élevée indique un utilisateur très fiable.",
   highlights: "Couverture en vedette",
   addHighlight: "Ajouter",
   addPost: "Ajouter une publication",

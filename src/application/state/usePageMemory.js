@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { usePageMemoryStore } from "./pageMemoryStore";
 
 /**
@@ -11,7 +10,7 @@ import { usePageMemoryStore } from "./pageMemoryStore";
 export default function usePageMemory(pageKey, fallback = {}) {
   const { getPageMemory, setPageMemory, clearPageMemory } = usePageMemoryStore();
 
-  const memory = useMemo(() => getPageMemory(pageKey, fallback), [fallback, getPageMemory, pageKey]);
+  const memory = getPageMemory(pageKey, fallback);
 
   return {
     memory,

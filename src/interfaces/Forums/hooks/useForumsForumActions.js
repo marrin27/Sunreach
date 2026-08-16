@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { getForumMemberLimit, getForoByRouteOrId, moderateForumMember, setForumMemberRole, toggleForumMembership, transferForumAdmin } from "../../../features/forums/repositories";
+import { getForumMemberLimit, getForumByRouteOrId, moderateForumMember, setForumMemberRole, toggleForumMembership, transferForumAdmin } from "../../../features/forums/repositories";
 import { useI18n } from "@/i18n/I18nContext";
 
 
@@ -48,7 +48,7 @@ export default function useForumsForumActions({
         return;
       }
 
-      const resolvedForum = getForoByRouteOrId(forumId);
+      const resolvedForum = getForumByRouteOrId(forumId);
       if (!resolvedForum?.id) {
         return;
       }
@@ -66,7 +66,7 @@ export default function useForumsForumActions({
     (forumId) => {
       const result = toggleForumMembership({ forumId, handle: currentUserHandle });
       if (!result?.success && result?.reason === "limit") {
-        setForumLimitNotice(t("forums.limitReached", { limit: result.limit }, `Has alcanzado el límite de ${result.limit} foros.`));
+        setForumLimitNotice(t("forums.limitReached", { limit: result.limit }, `Has alcanzado el límite de ${result.limit} forums.`));
         return result;
       }
       if (result?.success) {
@@ -151,7 +151,7 @@ export default function useForumsForumActions({
   );
 
   const buildLimitMessage = useCallback(
-    () => t("forums.limitReached", { limit: getForumMemberLimit() }, `Has alcanzado el límite de ${getForumMemberLimit()} foros.`),
+    () => t("forums.limitReached", { limit: getForumMemberLimit() }, `Has alcanzado el límite de ${getForumMemberLimit()} forums.`),
     [t]
   );
 

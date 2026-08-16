@@ -29,6 +29,16 @@ import { normalizeHomeFeedTab } from "@/application/routing/tabs/homeFeedTabs";
 import { normalizeForumsTab } from "@/application/routing/tabs/forumsTabs";
 
 /**
+ * Strips leading `@` characters from a profile handle for use in a route path.
+ *
+ * @param {string} handle - User handle (with or without @).
+ * @returns {string} Handle without leading @ characters.
+ */
+function normalizeProfileHandleForPath(handle) {
+  return String(handle).replace(/^@+/, "");
+}
+
+/**
  * Gets the navigation path for a given section label.
  * Delegates to the navigation registry for section-to-path mapping.
  * @param {string} sectionLabel - Section name/label from navigation registry
@@ -50,7 +60,7 @@ export function getPathForSection(sectionLabel) {
  */
 export function buildProfilePath(handle) {
   if (!handle) return ROUTE_PATHS.home;
-  const clean = String(handle).replace(/^@+/, "");
+  const clean = normalizeProfileHandleForPath(handle);;
   return ROUTE_PATHS.profile(clean);
 }
 
@@ -72,7 +82,7 @@ export function buildHomeFeedPath(feedTabId) {
  */
 export function buildProfileTabPath(handle, tabId) {
   if (!handle) return ROUTE_PATHS.home;
-  const clean = String(handle).replace(/^@+/, "");
+  const clean = normalizeProfileHandleForPath(handle);
   return tabId ? ROUTE_PATHS.profileTab(clean, tabId) : ROUTE_PATHS.profile(clean);
 }
 

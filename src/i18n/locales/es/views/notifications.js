@@ -23,7 +23,7 @@ const notifications = {
     subscriptions: "Nueva publicación",
     replies: "Respondió a tu comentario",
     mentions: "Te mencionó en una publicación",
-    forums: "Nueva actualización en tu foro",
+    forums: "Nueva actualización en tu forum",
   },
 };
 

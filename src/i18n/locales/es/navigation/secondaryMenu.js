@@ -5,7 +5,7 @@
  */
 const secondaryMenu = {
   reportContent: "Denunciar / reportar {{contentLabel}}",
-  reportForumViolation: "Avisar infracción de normas del foro",
+  reportForumViolation: "Avisar infracción de normas del forum",
   applyModeration: "Aplicar medida de moderación",
   muteContent: "Silenciar {{contentLabel}}",
   hideContent: "No mostrar más esta {{contentLabel}}",

@@ -33,6 +33,3 @@ export function ListsViewRouteStandalone({ pathname = LISTS_PATH, listId, onNavi
   );
 }
 
-export default function ListsRoute() {
-  return <ListsViewRouteStandalone />;
-}

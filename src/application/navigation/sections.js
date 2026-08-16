@@ -17,7 +17,7 @@ const buildPathMatcher = (pathPrefix) => (pathname) =>
 export const NAVIGATION_REGISTRY = [
   {
     id: "home",
-    label: translateStatic("nav.items.home", {}, "Inicio"),
+    label: translateStatic("nav.items.home", {}, "Home"),
     icon: "fa-solid fa-house",
     sidebar: true,
     path: ROUTE_PATHS.home,
@@ -25,7 +25,7 @@ export const NAVIGATION_REGISTRY = [
   },
   {
     id: "explore",
-    label: translateStatic("nav.items.explore", {}, "Explorar"),
+    label: translateStatic("nav.items.explore", {}, "Explore"),
     icon: "fa-solid fa-magnifying-glass",
     sidebar: true,
     path: ROUTE_PATHS.explore,
@@ -33,7 +33,7 @@ export const NAVIGATION_REGISTRY = [
   },
   {
     id: "forums",
-    label: translateStatic("nav.items.forums", {}, "Foros"),
+    label: translateStatic("nav.items.forums", {}, "Forums"),
     icon: "fa-solid fa-comments",
     sidebar: true,
     path: ROUTE_PATHS.forums,
@@ -41,7 +41,7 @@ export const NAVIGATION_REGISTRY = [
   },
   {
     id: "following",
-    label: translateStatic("nav.items.following", {}, "Siguiendo"),
+    label: translateStatic("nav.items.following", {}, "Following"),
     icon: "fa-solid fa-user-check",
     sidebar: true,
     path: ROUTE_PATHS.following,
@@ -49,7 +49,7 @@ export const NAVIGATION_REGISTRY = [
   },
   {
     id: "history",
-    label: translateStatic("nav.items.history", {}, "Historial"),
+    label: translateStatic("nav.items.history", {}, "History"),
     icon: "fa-solid fa-clock-rotate-left",
     sidebar: true,
     path: ROUTE_PATHS.history,
@@ -57,7 +57,7 @@ export const NAVIGATION_REGISTRY = [
   },
   {
     id: "notifications",
-    label: translateStatic("nav.items.notifications", {}, "Notificaciones"),
+    label: translateStatic("nav.items.notifications", {}, "Notifications"),
     icon: "fa-regular fa-bell",
     sidebar: true,
     path: ROUTE_PATHS.notifications,
@@ -65,7 +65,7 @@ export const NAVIGATION_REGISTRY = [
   },
   {
     id: "lists",
-    label: translateStatic("nav.items.lists", {}, "Listas"),
+    label: translateStatic("nav.items.lists", {}, "Lists"),
     icon: "fa-solid fa-rectangle-list",
     sidebar: true,
     path: ROUTE_PATHS.lists,
@@ -73,7 +73,7 @@ export const NAVIGATION_REGISTRY = [
   },
   {
     id: "settings",
-    label: translateStatic("nav.items.settings", {}, "Configuración"),
+    label: translateStatic("nav.items.settings", {}, "Settings"),
     icon: "fa-solid fa-gear",
     sidebar: true,
     path: ROUTE_PATHS.settings,
@@ -81,11 +81,11 @@ export const NAVIGATION_REGISTRY = [
   },
   {
     id: "profile",
-    label: translateStatic("nav.items.profile", {}, "Perfil"),
+    label: translateStatic("nav.items.profile", {}, "Profile"),
     icon: "fa-solid fa-user",
     sidebar: true,
     path: ROUTE_PATHS.profile,
-    matchers: [buildPathMatcher("/@")],
+    matchers: [buildPathMatcher("/u/")],
   },
 ];
 
@@ -107,7 +107,6 @@ const NAVIGATION_KEY_TO_ID = Object.fromEntries(
     [String(entry.label).toLowerCase(), entry.id],
   ])
 );
-NAVIGATION_KEY_TO_ID.foros = "forums";
 
 /**
  * Removes query state from a route path.

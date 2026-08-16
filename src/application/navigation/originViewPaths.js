@@ -5,6 +5,7 @@
  * This module is the translation layer between those keys and real application
  * paths, so close/back flows do not need to know which interface opened detail.
  */
+import { resolveNavigationId } from "@/application/navigation/sections";
 import {
   buildExploreTabPath,
   buildForumsTabPath,
@@ -61,7 +62,7 @@ export function normalizeRoutePath(value, fallback = HOME_PATH) {
 export function normalizeOriginViewKey(value) {
   if (typeof value !== "string") return "";
   const normalized = value.trim();
-  return normalized === "foros" ? "forums" : normalized;
+  return normalized === "forums" ? "forums" : normalized;
 }
 
 /**
@@ -89,24 +90,24 @@ export function normalizeUserHandle(value) {
  * @returns {string} Stable origin view key.
  */
 export function resolveOriginViewKey(activeSection, activeUserHandle, activeTrendId) {
-  switch (activeSection) {
-    case "Inicio":
+  switch (resolveNavigationId(activeSection)) {
+    case "home":
       return "home";
-    case "Foros":
+    case "forums":
       return "forums";
-    case "Listas":
+    case "lists":
       return "lists";
-    case "Historial":
+    case "history":
       return "history";
-    case "Notificaciones":
+    case "notifications":
       return "notifications";
-    case "Siguiendo":
+    case "following":
       return "following";
-    case "Explorar":
+    case "explore":
       // Trend detail has its own memory owner; plain Explore state should not be
       // overwritten when a trend opens an embedded feed detail.
       return activeTrendId ? `trend-${sanitizeRouteSegment(activeTrendId)}` : "explore";
-    case "Perfil": {
+    case "profile": {
       const handle = normalizeUserHandle(activeUserHandle);
       // Profile routes are handle-owned. The default handle keeps legacy shell
       // calls renderable until the active profile is known.

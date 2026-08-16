@@ -6,11 +6,11 @@
 const forum = {
   rules: "Normas",
   addRule: "Añadir",
-  addRuleEmpty: "Añade la primera norma del foro.",
-  forumRules: "Normas del foro",
+  addRuleEmpty: "Añade la primera norma del forum.",
+  forumRules: "Normas del forum",
   removeRule: "Eliminar norma",
-  bannerPreviewAlt: "Previsualización del banner del foro",
-  changeBanner: "Cambiar banner del foro",
+  bannerPreviewAlt: "Previsualización del banner del forum",
+  changeBanner: "Cambiar banner del forum",
 };
 
 export default forum;

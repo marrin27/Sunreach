@@ -24,17 +24,17 @@ export default function SettingsAside({
     <StandardAside
       search={{ onSubmit: onAsideSearchSubmit }}
       trend={{
-        title: t("settings.trendsTitle", {}, "Tendencias del vecindario"),
+        title: t("settings.trendsTitle", {}, "Trends you follow"),
         titleId: "settings-trends-title",
         items: topExploreTrends,
-        onAction: () => onNavigate("Explorar"),
+        onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
       }}
       sources={{
-        title: t("settings.featuredSourcesTitle", {}, "Fuentes destacadas"),
+        title: t("settings.featuredSourcesTitle", {}, "Featured Sources"),
         titleId: "settings-featured-sources-title",
         items: featuredSources,
-        headerActionLabel: t("settings.viewLists", {}, "Ver listas"),
-        onHeaderAction: () => onNavigate("Listas"),
+        headerActionLabel: t("settings.viewLists", {}, "View lists"),
+        onHeaderAction: () => onNavigate("Lists"),
         onItemClick: onOpenProfile,
       }}
     />

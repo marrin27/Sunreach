@@ -51,7 +51,7 @@ export default function ProfileUnavailableState({
   return (
     <>
       <ProfileHeaderBar
-        title={t("nav.items.profile", {}, "Perfil")}
+        title={t("nav.items.profile", {}, "Profile")}
         handle={handle}
         showBackButton={showBackButton}
         onBack={onBack}
@@ -60,8 +60,8 @@ export default function ProfileUnavailableState({
       {isProfileLoading || isIdentityUnresolved ? (
         <div className={styles.viewEmptyMessage} role="status" aria-live="polite">
           {isIdentityUnresolved
-            ? t("profile.resolvingSession", {}, "Resolviendo tu sesión...")
-            : t("profile.loading", {}, "Cargando perfil...")}
+            ? t("profile.resolvingSession", {}, "Resolving your session...")
+            : t("profile.loading", {}, "Loading profile...")}
         </div>
       ) : (
         <div className={styles.stateBlock} role={hasRecoverableError ? "alert" : undefined}>
@@ -70,18 +70,18 @@ export default function ProfileUnavailableState({
           </span>
           <h2 className={styles.stateTitle}>
             {isPermanentlyNotFound
-              ? t("profile.notFoundTitle", {}, "Este perfil no existe")
-              : t("profile.loadErrorTitle", {}, "No se pudo cargar el perfil")}
+              ? t("profile.notFoundTitle", {}, "This user doesn't exist")
+              : t("profile.loadErrorTitle", {}, "The profile couldn't be loaded")}
           </h2>
           <p className={styles.stateDescription}>
             {isPermanentlyNotFound
-              ? t("profile.notFoundDescription", {}, "Puede que el enlace sea incorrecto o que la cuenta ya no exista.")
-              : t("profile.loadErrorDescription", {}, "Hubo un problema al conectar con el servidor. Puedes intentarlo de nuevo.")}
+              ? t("profile.notFoundDescription", {}, "Puede que el enlace sea incorrecto o que la cuenta ya no exista. Maybe the link was incorrect or the account no longer exists.")
+              : t("profile.loadErrorDescription", {}, "There was a problem connecting to the server. You can try again.")}
           </p>
           {hasRecoverableError ? (
             <button type="button" className={styles.stateRetryButton} onClick={onRetry}>
               <i className="fa-solid fa-rotate-right" aria-hidden="true"></i>
-              {t("profile.retry", {}, "Reintentar")}
+              {t("profile.retry", {}, "Retry")}
             </button>
           ) : null}
         </div>

@@ -16,7 +16,7 @@ export function ForumDetailHeader({ title, onBack }) {
   return (
     <header className={styles.detailHeaderBar}>
       <div className={styles.headerRow}>
-        <IconButton icon="fa-solid fa-arrow-left" label={t("forums.backToForums", {}, "Volver a foros")} onClick={onBack} />
+        <IconButton icon="fa-solid fa-arrow-left" label={t("forums.backToForums", {}, "Volver a forums")} onClick={onBack} />
         <div className={styles.headerMeta}>
           <span className={styles.headerTitle}>{title}</span>
         </div>

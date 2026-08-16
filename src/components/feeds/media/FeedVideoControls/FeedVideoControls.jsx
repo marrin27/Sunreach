@@ -78,7 +78,7 @@ export default function FeedVideoControls({
           type="button"
           className={styles.controlButton}
           onClick={hasEnded ? onRestart : onTogglePlay}
-          aria-label={isPlaying ? "Pausar video" : "Reproducir video"}
+          aria-label={isPlaying ? "Pause video" : "Play video"}
         >
           <i
             className={`fa-solid ${hasEnded ? "fa-rotate-left" : isPlaying ? "fa-pause" : "fa-play"} ${styles.icon}`}
@@ -97,7 +97,7 @@ export default function FeedVideoControls({
             style={{
               background: `linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-primary) ${progress}%, var(--color-control-track) ${progress}%, var(--color-control-track) 100%)`,
             }}
-            aria-label={t("media.videoProgressBar", {}, "Barra de progreso del video")}
+            aria-label={t("media.videoProgressBar", {}, "Video progress bar")}
           />
           <div className={styles.timeMarker}>
             <span className={styles.timeValue}>{formatVideoTime(currentTime)}</span>
@@ -118,7 +118,7 @@ export default function FeedVideoControls({
             type="button"
             className={styles.controlButton}
             onClick={onToggleMute}
-            aria-label={isMuted || volume === 0 ? "Activar sonido" : "Silenciar video"}
+            aria-label={isMuted || volume === 0 ? "Enable sound" : "Mute video"}
           >
             <i
               className={`fa-solid ${
@@ -143,7 +143,7 @@ export default function FeedVideoControls({
               style={{
                 background: `linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-primary) ${volumeProgress}%, var(--color-control-track) ${volumeProgress}%, var(--color-control-track) 100%)`,
               }}
-              aria-label={t("media.volumeControlLabel", {}, "Control de volumen")}
+              aria-label={t("media.volumeControlLabel", {}, "Volume control")}
             />
             <span className={styles.volumeValue}>{Math.round(displayedVolume * 100)}%</span>
           </div>
@@ -151,8 +151,8 @@ export default function FeedVideoControls({
         <button
           type="button"
           className={styles.controlButton}
-          aria-label={t("media.videoSettingsUnavailableLabel", {}, "Configuracion del video (no disponible)")}
-          title={t("media.settingsLabel", {}, "Configuracion")}
+          aria-label={t("media.videoSettingsUnavailableLabel", {}, "Video settings (unavailable)")}
+          title={t("media.settingsLabel", {}, "Settings")}
         >
           <i className={`fa-solid fa-gear ${styles.icon}`} aria-hidden="true"></i>
         </button>

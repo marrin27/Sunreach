@@ -1,16 +1,16 @@
-import { TabsNav } from "../../../../components/menus/TabsNav";
+import { TabsNav } from "@/components/menus/TabsNav";
 import {
   FEED_ITEM_TYPE,
   FeedItemList,
   OpinionDetailPanel,
   NewsDetailPanel,
-} from "../../../../components/feeds";
-import { getLinkLabel } from "../../../../features/lists/model/linkLabels";
+} from "@/components/feeds";
+import { getLinkLabel } from "@/features/lists/model/linkLabels";
 import timelineStyles from "./ProfileTimeline.module.css";
 import useProfileTimelineController from "./hooks/useProfileTimelineController";
 import { useI18n } from "@/i18n/I18nContext";
-import { getListDisplayName } from "../../../../features/lists/model/listFormatting";
-import { formatDisplayHandle } from "../../../../utils/text";
+import { getListDisplayName } from "@/features/lists/model/listFormatting";
+import { formatDisplayHandle } from "@/utils/text";
 
 /**
  * Renders Profile timeline tabs and embedded feed/list content.
@@ -75,7 +75,7 @@ export default function ProfileTimeline({
       (previewNews?.media || previewNews?.video || previewNews?.links?.length) &&
         previewText.length < 650
     );
-    const newsCountLabel = t("common.newsCount", { count: list.news?.length ?? 0 }, `${list.news?.length ?? 0} noticias`);
+    const newsCountLabel = t("common.newsCount", { count: list.news?.length ?? 0 }, `${list.news?.length ?? 0} news`);
     const isSaved = savedListIds.has(list.id);
 
     return (
@@ -83,7 +83,7 @@ export default function ProfileTimeline({
         <button
           type="button"
           className={timelineStyles.listEntryButton}
-          aria-label={t("lists.openList", { name: listDisplayName }, `Abrir la lista ${listDisplayName}`)}
+          aria-label={t("lists.openList", { name: listDisplayName }, `Open the list ${listDisplayName}`)}
         >
           <div className={timelineStyles.listEntryContent}>
             <div className={timelineStyles.listHeader}>
@@ -96,7 +96,7 @@ export default function ProfileTimeline({
                   <button
                     type="button"
                     className={timelineStyles.listEntryMenuButton}
-                    aria-label={isSaved ? t("lists.removeSavedList", {}, "Quitar lista de guardadas") : t("lists.saveList", {}, "Guardar lista")}
+                    aria-label={isSaved ? t("lists.removeSavedList", {}, "Remove list from saved") : t("lists.saveList", {}, "Save list")}
                     onClick={(event) => handleToggleSaveList(event, list)}
                   >
                     <i className={`${isSaved ? "fa-solid" : "fa-regular"} fa-bookmark`}></i>
@@ -150,7 +150,7 @@ export default function ProfileTimeline({
                   <span className={timelineStyles.previewHint}>{t("lists.openFullList", {}, "Open full list")}</span>
                 </>
               ) : (
-                <span className={timelineStyles.previewEmpty}>{t("lists.noSavedPosts", {}, "Aún no hay publicaciones guardadas")}</span>
+                <span className={timelineStyles.previewEmpty}>{t("lists.noSavedPosts", {}, "There are no saved posts yet.")}</span>
               )}
             </div>
           </div>
@@ -167,7 +167,7 @@ export default function ProfileTimeline({
         className={timelineStyles.timelineDetail}
         news={selectedNews}
         onBack={handleCloseNewsDetail}
-        backButtonAriaLabel={t("aria.backButton", {}, "Volver a la vista anterior")}
+        backButtonAriaLabel={t("aria.backButton", {}, "Back to previous view")}
         initialConversationMode={detailConversationMode}
         autoFocusComposer={detailConversationMode === "discursion"}
       />
@@ -195,22 +195,22 @@ export default function ProfileTimeline({
       */}
       <div className={timelineStyles.tabsNavSticky}>
         <TabsNav
-          ariaLabel={t("profile.sections", {}, "Secciones del perfil")}
+          ariaLabel={t("profile.sections", {}, "Profile sections")}
           variant="menu-panel"
           tabs={[
             {
               id: "news",
-              label: t("tabs.news", {}, "Noticias"),
+              label: t("tabs.news", {}, "News"),
               ariaControls: "profile-panel-news",
             },
             {
               id: "opinions",
-              label: t("tabs.opinions", {}, "Opiniones"),
+              label: t("tabs.opinions", {}, "Opinions"),
               ariaControls: "profile-panel-opinions",
             },
             {
               id: "lists",
-              label: t("tabs.lists", {}, "Listas"),
+              label: t("tabs.lists", {}, "Lists"),
               ariaControls: "profile-panel-lists",
             },
           ]}

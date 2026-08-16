@@ -1,6 +1,6 @@
 import styles from "./NotificationsList.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import { formatDisplayHandle } from "../../../../utils/text";
+import { formatDisplayHandle } from "@/utils/text";
 
 /**
  * Renders one notification row.
@@ -27,7 +27,7 @@ function NotificationItem({
   onNotificationKeyDown,
 }) {
   const isForumNotification =
-    notification.type === "forums" || notification.type === "foros";
+    notification.type === "forums" || notification.type === "forums";
   // Event text is intentionally generic: notifications should describe the
   // event and source, not reinterpret or summarize the referenced content.
   const eventText = t(
@@ -52,7 +52,7 @@ function NotificationItem({
             event.stopPropagation();
             onOpenProfile(notification);
           }}
-          aria-label={t("aside.openProfileAria", { name: notification.displayName }, `Abrir perfil de ${notification.displayName}`)}
+          aria-label={t("aside.openProfileAria", { name: notification.displayName }, `Open ${notification.displayName} Profile`)}
         >
           {notification.avatarUrl ? (
             <img src={notification.avatarUrl} alt="" className={styles.notificationAvatarImage} />
@@ -118,7 +118,7 @@ export default function NotificationsList({
         id={`notifications-panel-${activeTab}`}
         role="tabpanel"
         tabIndex={0}
-        aria-label={t("notifications.listLabel", {}, "Listado de notificaciones")}
+        aria-label={t("notifications.listLabel", {}, "Notifications list")}
       >
         {notifications.length > 0 ? (
           <ul className={styles.notificationsList}>
@@ -136,7 +136,7 @@ export default function NotificationsList({
           </ul>
         ) : (
           <p className={styles.emptyState}>
-            {t("notifications.emptyByCategory", {}, "No hay notificaciones en esta categoría por ahora.")}
+            {t("notifications.emptyByCategory", {}, "No notifications in this category yet.")}
           </p>
         )}
       </section>

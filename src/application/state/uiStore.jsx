@@ -1,5 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { logFontSizeDebug, readFontSizeDomSnapshot } from "@/utils/debug/fontSizeDebug";
+import { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
 
 const UiStoreContext = createContext(null);
 
@@ -60,16 +59,9 @@ function applyTheme(theme) {
 function applyFontSize(size) {
   if (typeof document === "undefined") return;
 
-  const snapshotBefore = readFontSizeDomSnapshot();
   document.documentElement.setAttribute("data-font-size", size);
   localStorage.setItem(FONT_SIZE_STORAGE_KEY, size);
 
-  const snapshotAfter = readFontSizeDomSnapshot();
-  logFontSizeDebug("ui-store.apply-font-size", {
-    requestedSize: size,
-    snapshotBefore,
-    snapshotAfter,
-  });
 }
 
 /**
@@ -114,16 +106,9 @@ export function UiStoreProvider({ children }) {
     setThemeState(newTheme);
   };
 
-  const setFontSize = useMemo(() => {
-    return (newSize) => {
-      logFontSizeDebug("ui-store.set-font-size", {
-        previousSize: fontSize,
-        nextSize: newSize,
-        domSnapshot: readFontSizeDomSnapshot(),
-      });
-      setFontSizeState(newSize);
-    };
-  }, [fontSize]);
+  const setFontSize = useCallback((newSize) => {
+    setFontSizeState(newSize);
+  }, []);
 
   const value = useMemo(
     () => ({

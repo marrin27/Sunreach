@@ -164,13 +164,3 @@ export function SearchViewRouteStandalone({
   );
 }
 
-/**
- * Default search route entry used by Next pages.
- *
- * @param {Object} props - Route props.
- * @param {"explore"|"forums"} [props.scope="explore"] - Search surface to render.
- * @returns {import("react").ReactElement} Search route.
- */
-export default function SearchRoute({ scope = "explore" }) {
-  return <SearchViewRouteStandalone scope={scope} />;
-}

@@ -48,12 +48,12 @@ export default function ForumEditorBannerField() {
       <EditorMediaStage>
         <EditorCoverUpload
           previewUrl={draft.bannerPreview}
-          previewAlt={t("forum.bannerPreviewAlt", {}, "PrevisualizaciÃ³n del banner del foro")}
+          previewAlt={t("forum.bannerPreviewAlt", {}, "PrevisualizaciÃ³n del banner del forum")}
           imageStyle={buildCropImageStyle(draft.bannerCrop)}
           onRequestFile={onRequestFile}
           fileInputRef={fileInputRef}
           onFileChange={onFileChange}
-          actionLabel={t("forum.changeBanner", {}, "Cambiar banner del foro")}
+          actionLabel={t("forum.changeBanner", {}, "Cambiar banner del forum")}
         />
       </EditorMediaStage>
     </EditorMediaSection>

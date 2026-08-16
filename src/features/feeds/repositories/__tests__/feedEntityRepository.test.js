@@ -1,8 +1,8 @@
 import { resolveFeedEntity } from "../feedEntityRepository";
 import { getOpinionById } from "../../entities/opinion/selectors";
 import { buildMockNews } from "../../entities/news/selectors";
-import { getForosForTab, getForoById, getForoNewsItems, getForoPublications } from "../../../../features/forums/repositories";
-import { getHistoryNews } from "../../../../features/history/repositories/historyRepository";
+import { getForumsForTab, getForumById, getForumNewsItems, getForumPublications } from "../../../../features/forums/repositories";
+import { getHistoryNews } from "@/features/history/repositories/historyRepository";
 import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../feedDocumentRepository";
 
 describe("feedEntityRepository", () => {
@@ -33,11 +33,11 @@ describe("feedEntityRepository", () => {
     expect(result).toEqual(adaptFeedDocumentToUiEntity(opinionFeed));
   });
 
-  it("resolves news by id from foro news groups when not news-level", () => {
-    const foroId = getForosForTab("inicio")[0]?.id;
-    expect(foroId).toBeTruthy();
+  it("resolves news by id from forum news groups when not news-level", () => {
+    const forumId = getForumsForTab("home")[0]?.id;
+    expect(forumId).toBeTruthy();
 
-    const newsGroup = getForoNewsItems(foroId)[0];
+    const newsGroup = getForumNewsItems(forumId)[0];
     expect(newsGroup).toBeTruthy();
 
     const result = resolveFeedEntity("news", newsGroup.id);
@@ -45,11 +45,11 @@ describe("feedEntityRepository", () => {
   });
 
   it("resolves scoped forum news id with forum metadata", () => {
-    const foroId = "alertas-urbanas-en-tiempo-real";
-    const forum = getForoById(foroId);
+    const forumId = "alertas-urbanas-en-tiempo-real";
+    const forum = getForumById(forumId);
     expect(forum).toBeTruthy();
 
-    const publication = (getForoPublications(foroId) ?? []).find((item) => item.id === "ab-002");
+    const publication = (getForumPublications(forumId) ?? []).find((item) => item.id === "ab-002");
     expect(publication).toBeTruthy();
 
     const result = resolveFeedEntity("news", publication.id, {
@@ -61,8 +61,8 @@ describe("feedEntityRepository", () => {
 
     expect(result).toBeTruthy();
     expect(result.id).toBe("ab-002");
-    expect(result.forumId).toBe(foroId);
-    expect(result.forum?.id).toBe(foroId);
+    expect(result.forumId).toBe(forumId);
+    expect(result.forum?.id).toBe(forumId);
     expect(result.forum?.routeId).toBe(forum.routeId);
     expect(result.forumName).toBe(forum.title);
     expect(result.forumTitle).toBe(forum.title);

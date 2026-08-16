@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { buildForumHomeFeedData, getForoById, getForoCommunicationItems, getForoNewsItems, getForoOpinionItems, getForosForTab, getForumRoleForHandle, MAX_FORUM_RULES } from "../../../features/forums/repositories";
+import { buildForumHomeFeedData, getForumById, getForumCommunicationItems, getForumNewsItems, getForumOpinionItems, getForumsForTab, getForumRoleForHandle, MAX_FORUM_RULES } from "../../../features/forums/repositories";
 import { FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
 
 /**
@@ -34,7 +34,7 @@ export default function useForumsDerivedData({
     () => buildForumHomeFeedData({ currentUserHandle, activeForumFeedId, nowRef: Date.now() }),
     [activeForumFeedId, currentUserHandle]
   );
-  const { forosHomeForums: forumsHomeForums, activeForumFeed, feedForumItems, homeFeedNews } = forumHomeFeedData;
+  const { forumsHomeForums: forumsHomeForums, activeForumFeed, feedForumItems, homeFeedNews } = forumHomeFeedData;
 
   const selectedHomeNews = useMemo(
     () => homeFeedNews.find((news) => news.id === selectedNewsId) ?? null,
@@ -43,7 +43,7 @@ export default function useForumsDerivedData({
 
   const suggestedForums = useMemo(() => {
     const selectedTopic = FORUMS_TOPIC_FILTERS.find((topic) => topic.id === activeTopicFilter);
-    return getForosForTab(selectedTopic?.sourceTab ?? "para-ti");
+    return getForumsForTab(selectedTopic?.sourceTab ?? "para-ti");
   }, [activeTopicFilter]);
 
   const forumsForSearch = activeTab === "home" || activeTab === "my-forums" ? forumsHomeForums : suggestedForums;
@@ -61,10 +61,10 @@ export default function useForumsDerivedData({
     });
   }, [forumsForSearch, submittedSearchQuery]);
 
-  const activeForum = useMemo(() => getForoById(activeForumId), [activeForumId]);
-  const activeForumOpinionItems = getForoOpinionItems(activeForumId);
-  const activeForumNews = getForoNewsItems(activeForumId);
-  const activeForumCommunications = getForoCommunicationItems(activeForumId);
+  const activeForum = useMemo(() => getForumById(activeForumId), [activeForumId]);
+  const activeForumOpinionItems = getForumOpinionItems(activeForumId);
+  const activeForumNews = getForumNewsItems(activeForumId);
+  const activeForumCommunications = getForumCommunicationItems(activeForumId);
   const currentForumRole = getForumRoleForHandle(activeForumId, currentUserHandle);
   const activeForumRules = useMemo(
     () => (Array.isArray(activeForum?.rules) ? activeForum.rules.slice(0, MAX_FORUM_RULES) : []),

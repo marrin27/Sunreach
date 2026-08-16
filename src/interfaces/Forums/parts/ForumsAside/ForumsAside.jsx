@@ -32,7 +32,7 @@ export default function ForumsAside({
       search={{ onSubmit: onAsideSearchSubmit }}
       betweenSearchAndTrend={
         activeForumRules.length ? (
-          <section className={styles.forumRulesCard} aria-label={t("forums.rulesCardLabel", {}, "Normas del foro")}>
+          <section className={styles.forumRulesCard} aria-label={t("forums.rulesCardLabel", {}, "Normas del forum")}>
             <div className={styles.forumRulesCardHeader}>
               <h2 className={styles.forumRulesCardTitle}>{t("forum.rules", {}, "Normas")}</h2>
             </div>

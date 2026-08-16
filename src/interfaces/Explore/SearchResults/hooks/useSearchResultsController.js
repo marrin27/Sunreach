@@ -179,7 +179,7 @@ export default function useSearchResultsController() {
     onOpenProfile,
     rememberState: rememberSearchHook,
     originView: "explore-search",
-    originSection: "Explorar",
+    originSection: "Explore",
     markRememberedRef: didRememberRef,
   });
 
@@ -194,7 +194,7 @@ export default function useSearchResultsController() {
     onRequestAddNews,
     onLogout,
     originView: "explore",
-    originSection: "Explorar",
+    originSection: "Explore",
   });
 
   useEffect(() => {

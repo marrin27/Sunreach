@@ -5,21 +5,36 @@ import {
 } from "../scopedRouteUtils";
 
 describe("scopedRouteUtils", () => {
-  it("mantiene fallback de detail dentro del árbol scoped del feed para foros", () => {
+  it("accepts registered handles", () => {
+    const scopeContext = resolveScopeContext("@radardeportivo");
+
+    expect(scopeContext).toEqual({
+      scopeType: "profile",
+      scopeSegment: "@radardeportivo",
+      handle: "@radardeportivo",
+    });
+  });
+
+  it("accepts backend handles not yet present in fixtures", () => {
+    expect(resolveScopeContext("@metropolitana24h")).toEqual({
+      scopeType: "profile",
+      scopeSegment: "@metropolitana24h",
+      handle: "@metropolitana24h",
+    });
+  });
+
+  it("keeps the detail fallback inside the feed's scoped tree for forums", () => {
     expect(
       buildScopedDetailBackPath(
-        {
-          scopeType: "forum",
-          scopeSegment: "foro-tech",
-        },
+        { scopeType: "forum", scopeSegment: "forum-tech" },
         "news",
         "news-22"
       )
-    ).toBe("/f/foro-tech/news/news-22");
+    ).toBe("/f/forum-tech/news/news-22");
   });
 
-  it("normaliza scope de foro con '+' a routeId estable", () => {
-    const scopeContext = resolveScopeContext("alertas+urbanas+en+tiempo+real");
+  it("normalizes a '+'-separated forum scope into a stable routeId", () => {
+    const scopeContext = resolveScopeContext("alertas+urbanas+en+tiempo+real", "forum");
 
     expect(scopeContext).toMatchObject({
       scopeType: "forum",
@@ -27,9 +42,7 @@ describe("scopedRouteUtils", () => {
     });
 
     expect(
-      isEntityInsideScope(scopeContext, {
-        forumId: "alertas+urbanas+en+tiempo+real",
-      })
+      isEntityInsideScope(scopeContext, { forumId: "alertas+urbanas+en+tiempo+real" })
     ).toBe(true);
   });
 });

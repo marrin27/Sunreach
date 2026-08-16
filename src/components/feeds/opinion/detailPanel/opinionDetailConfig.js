@@ -35,7 +35,7 @@ export default function buildOpinionDetailConfig({
     getPanelProps: () => ({
       entityType: "opinion",
       title: panelTitle,
-      backButtonAriaLabel: "Volver al foro",
+      backButtonAriaLabel: "Volver al forum",
       allowDiscussion: !shouldUseStanceMode && !isPoll && !isAma,
       showReputation: false,
       hideConversation: isAma,

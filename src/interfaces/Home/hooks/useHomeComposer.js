@@ -2,9 +2,9 @@ import { useCallback, useMemo } from "react";
 
 import useComposerState from "./useComposerState";
 import {
-  getForosByMemberHandle,
-  publishForoDraftOpinion,
-  publishForoDraftPublication,
+  getsByMemberHandle,
+  publishDraftOpinion,
+  publishDraftPublication,
 } from "../../../features/forums/repositories";
 import { createNews, CURRENT_USER, publishHomeComposerDraft } from "../feature-data";
 
@@ -35,7 +35,7 @@ export default function useHomeComposer({
 }) {
   const availableForumTargets = useMemo(
     () =>
-      getForosByMemberHandle(CURRENT_USER.handle).map((forum) => ({
+      getsByMemberHandle(CURRENT_USER.handle).map((forum) => ({
         id: forum.id,
         title: forum.title,
         bannerUrl: forum.bannerUrl ?? null,
@@ -49,10 +49,10 @@ export default function useHomeComposer({
       const result = await publishHomeComposerDraft(payload, {
         createNews,
         currentUser: CURRENT_USER,
-        publishForoDraftOpinion,
-        publishForoDraftPublication,
-        dispatchForoPublishedEvent: () => {
-          window.dispatchEvent(new CustomEvent("foro-content-published"));
+        publishDraftOpinion,
+        publishDraftPublication,
+        dispatchPublishedEvent: () => {
+          window.dispatchEvent(new CustomEvent("forum-content-published"));
         },
       });
 

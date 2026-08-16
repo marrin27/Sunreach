@@ -11,13 +11,13 @@ import {
   sortByPostedAtDesc,
 } from "./forums.helpers";
 import {
-  FORO_DRAFT_COMMUNICATIONS,
-  FORO_DRAFT_OPINIONS,
-  FORO_DRAFT_PUBLICATIONS,
-  FORO_NEWS_GROUP_SIZE,
+  FORUM_DRAFT_COMMUNICATIONS,
+  FORUM_DRAFT_OPINIONS,
+  FORUM_DRAFT_PUBLICATIONS,
+  FORUM_NEWS_GROUP_SIZE,
   FORUM_ROLE,
 } from "./forums.seed";
-import { getForoById, getForumRoleForHandle } from "./forums.selectors";
+import { getForumById, getForumRoleForHandle } from "./forums.selectors";
 
 /**
  * Builds the canonical forum metadata attached to forum-scoped feed entities.
@@ -71,13 +71,13 @@ function withForumScopeMetadata(entity, forum = null, fallbackForumId = null) {
  * @param {boolean} [config.forumOnly=false] - Whether routing must prefer forum scope.
  * @returns {Object|null} Stored draft publication, or null when required data is missing.
  */
-export const publishForoDraftPublication = ({ forumId, news, forumOnly = false } = {}) => {
+export const publishForumDraftPublication = ({ forumId, news, forumOnly = false } = {}) => {
   if (!forumId || !news?.id) {
     return null;
   }
 
   const entry = { ...news, forumId, forumOnly: Boolean(forumOnly) };
-  FORO_DRAFT_PUBLICATIONS.unshift(entry);
+  FORUM_DRAFT_PUBLICATIONS.unshift(entry);
   return entry;
 };
 
@@ -90,13 +90,13 @@ export const publishForoDraftPublication = ({ forumId, news, forumOnly = false }
  * @param {boolean} [config.forumOnly=false] - Whether routing must prefer forum scope.
  * @returns {Object|null} Stored draft opinion, or null when required data is missing.
  */
-export const publishForoDraftOpinion = ({ forumId, opinion, forumOnly = false } = {}) => {
+export const publishForumDraftOpinion = ({ forumId, opinion, forumOnly = false } = {}) => {
   if (!forumId || !opinion?.id) {
     return null;
   }
 
   const entry = { ...opinion, forumId, forumOnly: Boolean(forumOnly) };
-  FORO_DRAFT_OPINIONS.unshift(entry);
+  FORUM_DRAFT_OPINIONS.unshift(entry);
   return entry;
 };
 
@@ -109,11 +109,11 @@ export const publishForoDraftOpinion = ({ forumId, opinion, forumOnly = false } 
  * @param {string} forumId - Canonical forum id.
  * @returns {Array<Object>} Opinion-like records for the forum.
  */
-export const getForoOpinions = (forumId) => {
-  const forum = getForoById(forumId);
+export const getForumOpinions = (forumId) => {
+  const forum = getForumById(forumId);
   const roleMap = getForumMemberRoleMap(forum, FORUM_ROLE.MEMBER);
   const baseOpinions = getOpinionsByForumId(forumId);
-  const draftOpinions = FORO_DRAFT_OPINIONS.filter((entry) => entry.forumId === forumId);
+  const draftOpinions = FORUM_DRAFT_OPINIONS.filter((entry) => entry.forumId === forumId);
 
   return [...draftOpinions, ...baseOpinions]
     .map((opinion) => annotateOpinionWithRole(opinion, roleMap))
@@ -126,10 +126,10 @@ export const getForoOpinions = (forumId) => {
  * @param {string} forumId Canonical forum id.
  * @returns {Promise<Array<Object>>} Forum opinion records.
  */
-export const listForoOpinions = (forumId) =>
+export const listForumOpinions = (forumId) =>
   resolveApiOrMock({
     path: `/forums/${encodeURIComponent(forumId ?? "")}/opinions`,
-    mockResolver: () => getForoOpinions(forumId),
+    mockResolver: () => getForumOpinions(forumId),
     validate: isArrayPayload,
     fallbackLabel: "forum opinions",
   });
@@ -143,8 +143,8 @@ export const listForoOpinions = (forumId) =>
  * @param {string} forumId - Canonical forum id.
  * @returns {Array<Object>} Newest-first news records scoped to the forum.
  */
-export const getForoPublications = (forumId) => {
-  const forum = getForoById(forumId);
+export const getForumPublications = (forumId) => {
+  const forum = getForumById(forumId);
   if (!forum) {
     return [];
   }
@@ -176,7 +176,7 @@ export const getForoPublications = (forumId) => {
     });
   });
 
-  FORO_DRAFT_PUBLICATIONS.filter((entry) => entry.forumId === forumId).forEach((entry) => {
+  FORUM_DRAFT_PUBLICATIONS.filter((entry) => entry.forumId === forumId).forEach((entry) => {
     if (!entry?.id || publicationsIndex.has(entry.id)) {
       return;
     }
@@ -195,10 +195,10 @@ export const getForoPublications = (forumId) => {
  * @param {string} forumId Canonical forum id.
  * @returns {Promise<Array<Object>>} Forum publication records.
  */
-export const listForoPublications = (forumId) =>
+export const listForumPublications = (forumId) =>
   resolveApiOrMock({
     path: `/forums/${encodeURIComponent(forumId ?? "")}/publications`,
-    mockResolver: () => getForoPublications(forumId),
+    mockResolver: () => getForumPublications(forumId),
     validate: isArrayPayload,
     fallbackLabel: "forum publications",
   });
@@ -213,15 +213,15 @@ export const listForoPublications = (forumId) =>
  * @param {Array<Object>} [publications=[]] - News records to group.
  * @returns {Array<Object>} Forum news group items.
  */
-const buildForoNewsItems = (forumId, publications = []) => {
+const buildForumNewsItems = (forumId, publications = []) => {
   if (!forumId || publications.length === 0) {
     return [];
   }
 
   const items = [];
-  const forum = getForoById(forumId);
-  for (let index = 0; index < publications.length; index += FORO_NEWS_GROUP_SIZE) {
-    const news = publications.slice(index, index + FORO_NEWS_GROUP_SIZE);
+  const forum = getForumById(forumId);
+  for (let index = 0; index < publications.length; index += FORUM_NEWS_GROUP_SIZE) {
+    const news = publications.slice(index, index + FORUM_NEWS_GROUP_SIZE);
     if (!news.length) {
       continue;
     }
@@ -256,15 +256,15 @@ const buildForoNewsItems = (forumId, publications = []) => {
  * @param {Array<Object>} [opinions=[]] - Opinion-like records to group.
  * @returns {Array<Object>} Forum opinion group items.
  */
-const buildForoOpinionItems = (forumId, opinions = []) => {
+const buildForumOpinionItems = (forumId, opinions = []) => {
   if (!forumId || opinions.length === 0) {
     return [];
   }
 
   const items = [];
-  const forum = getForoById(forumId);
-  for (let index = 0; index < opinions.length; index += FORO_NEWS_GROUP_SIZE) {
-    const groupedOpinions = opinions.slice(index, index + FORO_NEWS_GROUP_SIZE);
+  const forum = getForumById(forumId);
+  for (let index = 0; index < opinions.length; index += FORUM_NEWS_GROUP_SIZE) {
+    const groupedOpinions = opinions.slice(index, index + FORUM_NEWS_GROUP_SIZE);
     if (!groupedOpinions.length) {
       continue;
     }
@@ -294,9 +294,9 @@ const buildForoOpinionItems = (forumId, opinions = []) => {
  * @param {string} forumId - Canonical forum id.
  * @returns {Array<Object>} Grouped news items.
  */
-export const getForoNewsItems = (forumId) => {
-  const publications = getForoPublications(forumId);
-  return buildForoNewsItems(forumId, publications);
+export const getForumNewsItems = (forumId) => {
+  const publications = getForumPublications(forumId);
+  return buildForumNewsItems(forumId, publications);
 };
 
 /**
@@ -305,10 +305,10 @@ export const getForoNewsItems = (forumId) => {
  * @param {string} forumId Canonical forum id.
  * @returns {Promise<Array<Object>>} Grouped forum news records.
  */
-export const listForoNewsItems = (forumId) =>
+export const listForumNewsItems = (forumId) =>
   resolveApiOrMock({
     path: `/forums/${encodeURIComponent(forumId ?? "")}/news`,
-    mockResolver: () => getForoNewsItems(forumId),
+    mockResolver: () => getForumNewsItems(forumId),
     validate: isArrayPayload,
     fallbackLabel: "forum news",
   });
@@ -319,9 +319,9 @@ export const listForoNewsItems = (forumId) =>
  * @param {string} forumId - Canonical forum id.
  * @returns {Array<Object>} Grouped opinion items.
  */
-export const getForoOpinionItems = (forumId) => {
-  const opinions = getForoOpinions(forumId);
-  return buildForoOpinionItems(forumId, opinions);
+export const getForumOpinionItems = (forumId) => {
+  const opinions = getForumOpinions(forumId);
+  return buildForumOpinionItems(forumId, opinions);
 };
 
 /**
@@ -330,10 +330,10 @@ export const getForoOpinionItems = (forumId) => {
  * @param {string} forumId Canonical forum id.
  * @returns {Promise<Array<Object>>} Grouped opinion records.
  */
-export const listForoOpinionItems = (forumId) =>
+export const listForumOpinionItems = (forumId) =>
   resolveApiOrMock({
     path: `/forums/${encodeURIComponent(forumId ?? "")}/opinion-items`,
-    mockResolver: () => getForoOpinionItems(forumId),
+    mockResolver: () => getForumOpinionItems(forumId),
     validate: isArrayPayload,
     fallbackLabel: "forum opinion items",
   });
@@ -350,8 +350,8 @@ export const listForoOpinionItems = (forumId) =>
  * @param {string} config.context - Communication body text.
  * @returns {Object|null} Created communication, or null when permission fails.
  */
-export const publishForoCommunication = ({ forumId, actorHandle = CURRENT_USER_HANDLE, context } = {}) => {
-  const forum = getForoById(forumId);
+export const publishForumCommunication = ({ forumId, actorHandle = CURRENT_USER_HANDLE, context } = {}) => {
+  const forum = getForumById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
   const author = getUserByHandle(actorHandle);
   if (!forum || !author || ![FORUM_ROLE.ADMIN, FORUM_ROLE.MODERATOR].includes(actorRole)) {
@@ -375,7 +375,7 @@ export const publishForoCommunication = ({ forumId, actorHandle = CURRENT_USER_H
     forumOnly: true,
   };
 
-  FORO_DRAFT_COMMUNICATIONS.unshift(entry);
+  FORUM_DRAFT_COMMUNICATIONS.unshift(entry);
   return entry;
 };
 
@@ -385,13 +385,13 @@ export const publishForoCommunication = ({ forumId, actorHandle = CURRENT_USER_H
  * @param {string} forumId - Canonical forum id.
  * @returns {Array<Object>} Grouped communication items.
  */
-export const getForoCommunicationItems = (forumId) => {
-  const forum = getForoById(forumId);
+export const getForumCommunicationItems = (forumId) => {
+  const forum = getForumById(forumId);
   const roleMap = getForumMemberRoleMap(forum, FORUM_ROLE.MEMBER);
-  const entries = FORO_DRAFT_COMMUNICATIONS.filter((entry) => entry.forumId === forumId).map((entry) =>
+  const entries = FORUM_DRAFT_COMMUNICATIONS.filter((entry) => entry.forumId === forumId).map((entry) =>
     annotateOpinionWithRole(entry, roleMap)
   );
-  return buildForoOpinionItems(forumId ? `${forumId}-communication` : "", entries);
+  return buildForumOpinionItems(forumId ? `${forumId}-communication` : "", entries);
 };
 
 /**

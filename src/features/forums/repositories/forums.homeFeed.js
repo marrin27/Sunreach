@@ -1,7 +1,7 @@
 import { formatRelativeTime } from "../../../utils/date";
 import { resolveNewsedAt, toNewsTimestamp } from "../../../contracts/dateContract";
-import { getForosByMemberHandle } from "./forums.selectors";
-import { getForoPublications } from "./forums.content";
+import { getForumsByMemberHandle } from "./forums.selectors";
+import { getForumPublications } from "./forums.content";
 
 /**
  * Adds relative time labels to a forum feed comment and its direct replies.
@@ -46,18 +46,18 @@ export const decorateForumNewsForFeed = (news, nowRef) => ({
  * @param {string|null} [config.activeForumFeedId=null] - Optional forum id filter.
  * @param {number|Date} [config.nowRef=Date.now()] - Reference time for relative labels.
  * @returns {Object} Home feed data for Forums:
- *   - forosHomeForums: joined forums
+ *   - forumsHomeForums: joined forums
  *   - activeForumFeed: active forum record or null
  *   - feedForumItems: compact selector records
  *   - homeFeedNews: decorated news list
  */
 export function buildForumHomeFeedData({ currentUserHandle, activeForumFeedId = null, nowRef = Date.now() }) {
-  const forosHomeForums = getForosByMemberHandle(currentUserHandle);
+  const forumsHomeForums = getForumsByMemberHandle(currentUserHandle);
   const activeForumFeed = activeForumFeedId
-    ? forosHomeForums.find((forum) => forum.id === activeForumFeedId) ?? null
+    ? forumsHomeForums.find((forum) => forum.id === activeForumFeedId) ?? null
     : null;
 
-  const feedForumItems = forosHomeForums.map((forum) => ({
+  const feedForumItems = forumsHomeForums.map((forum) => ({
     id: forum.id,
     displayName: forum.title,
     initials: forum.title
@@ -71,11 +71,11 @@ export function buildForumHomeFeedData({ currentUserHandle, activeForumFeedId = 
 
   const targetForumIds = activeForumFeedId
     ? [activeForumFeedId]
-    : forosHomeForums.map((forum) => forum.id);
+    : forumsHomeForums.map((forum) => forum.id);
 
   const index = new Map();
   targetForumIds.forEach((forumId) => {
-    getForoPublications(forumId).forEach((news) => {
+    getForumPublications(forumId).forEach((news) => {
       if (!news?.id || index.has(news.id)) {
         return;
       }
@@ -86,7 +86,7 @@ export function buildForumHomeFeedData({ currentUserHandle, activeForumFeedId = 
   const homeFeedNews = Array.from(index.values()).sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
 
   return {
-    forosHomeForums,
+    forumsHomeForums,
     activeForumFeed,
     feedForumItems,
     homeFeedNews,

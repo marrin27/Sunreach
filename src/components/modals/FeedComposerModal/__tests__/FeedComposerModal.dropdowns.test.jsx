@@ -12,8 +12,8 @@ const currentUser = {
 
 const availableForums = [
   {
-    id: "foro-local",
-    title: "Foro Local",
+    id: "forum-local",
+    title: "Forum Local",
     bannerUrl: "",
   },
 ];
@@ -87,19 +87,19 @@ describe("FeedComposerModal dropdowns", () => {
     });
   });
 
-  it("selecciona audiencia de foro y conserva selección al publicar", async () => {
+  it("selecciona audiencia de forum y conserva selección al publicar", async () => {
     const { onPublish } = renderComposer();
 
     addRequiredLinkAndText();
     fireEvent.click(screen.getByRole("button", { name: /All/i }));
-    fireEvent.click(screen.getByRole("option", { name: /Foro Local/i }));
+    fireEvent.click(screen.getByRole("option", { name: /Forum Local/i }));
     fireEvent.click(screen.getByRole("button", { name: "Publish" }));
 
     await waitFor(() => {
       expect(onPublish).toHaveBeenCalledWith(
         expect.objectContaining({
           forumVisibility: {
-            forumIds: ["foro-local"],
+            forumIds: ["forum-local"],
             onlyInForum: true,
           },
         })

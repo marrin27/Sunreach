@@ -44,7 +44,7 @@ export default function useNotificationsNavigation({
     onLogout,
     onSubmitGlobalSearch,
     originView: "notifications",
-    originSection: "Notificaciones",
+    originSection: "Notifications",
   });
 
   const handleOpenProfile = useCallback(
@@ -68,7 +68,7 @@ export default function useNotificationsNavigation({
         },
         {
           originView: "notifications",
-          originSection: "Notificaciones",
+          originSection: "Notifications",
           stateSnapshot: snapshot,
           originUserHandle: resolvedUser.handle,
         }

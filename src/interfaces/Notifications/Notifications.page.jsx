@@ -5,7 +5,7 @@ import { NewsDetailPanel } from "@/components/feeds";
 import { useI18n } from "@/i18n/I18nContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
-import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import NotificationsTabs from "./parts/NotificationsTabs/NotificationsTabs";
 import NotificationsList from "./parts/NotificationsList/NotificationsList";
 import NotificationsAside from "./parts/NotificationsAside/NotificationsAside";
@@ -46,14 +46,14 @@ export default function NotificationsPage() {
   );
 
   const notificationsMain = (
-      <section className={styles.notificationsMain} aria-label={t("notifications.mainSectionLabel", {}, "Notificaciones")}>
+      <section className={styles.notificationsMain} aria-label={t("notifications.mainSectionLabel", {}, "Notifications")}>
         <div className={styles.notificationsScrollArea} ref={refs.contentRegionRef ? refs.contentRegionRef : refs.scrollContainerRef}>
           {selectedNews ? (
             <NewsDetailPanel
               className={styles.notificationsDetailPanel}
               news={selectedNews}
               onBack={detailActions.handleCloseDetail}
-              backButtonAriaLabel={t("notifications.backToNotifications", {}, "Volver a notificaciones")}
+              backButtonAriaLabel={t("notifications.backToNotifications", {}, "Back to notifications")}
               visibilityRootRef={refs.contentRegionRef}
               initialConversationMode="comentarios"
               initialSelectedCommentId={selectedCommentId}

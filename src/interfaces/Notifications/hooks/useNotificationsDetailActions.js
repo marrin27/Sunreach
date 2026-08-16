@@ -50,10 +50,10 @@ export default function useNotificationsDetailActions({
     (notification) => {
       logNotificationsDebug("open-notification:input", { notification });
 
-      if (!notification || notification.type === "forums" || notification.type === "foros") {
+      if (!notification || notification.type === "forums" || notification.type === "forums") {
         // Forum notifications are navigation events, not feed-detail events, so
         // they must not try to resolve against the news map.
-        logNotificationsDebug("open-notification:skip", { reason: "invalid-or-foros", notification });
+        logNotificationsDebug("open-notification:skip", { reason: "invalid-or-forums", notification });
         return;
       }
 

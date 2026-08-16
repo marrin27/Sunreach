@@ -19,6 +19,7 @@ const explore = {
   trendsSectionLabel: "Featured topics",
   newsTitle: "News",
   featuredSourcesTitle: "Featured sources",
+  showMore: "Show more",
 };
 
 export default explore;

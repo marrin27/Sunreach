@@ -7,18 +7,18 @@ describe("resolveViewStateScopeInitials", () => {
   it("prioritizes scoped values over fallback initials when they exist", () => {
     const result = resolveViewStateScopeInitials(
       {
-        initialActiveTab: "mis-foros",
-        initialActiveForumId: "alertas",
+        initialActiveTab: "my-forums",
+        initialActiveForumId: "alerts",
       },
       {
-        initialActiveTab: "inicio",
+        initialActiveTab: "home",
         initialActiveForumId: null,
         initialSelectedNewsId: null,
       }
     );
 
     expect(result).toEqual({
-      initialActiveTab: "mis-foros",
+      initialActiveTab: "mis-forums",
       initialActiveForumId: "alertas",
       initialSelectedNewsId: null,
     });
@@ -30,11 +30,11 @@ describe("resolveViewStateScopeInitials", () => {
         initialActiveTab: undefined,
       },
       {
-        initialActiveTab: "inicio",
+        initialActiveTab: "home",
       }
     );
 
-    expect(result.initialActiveTab).toBe("inicio");
+    expect(result.initialActiveTab).toBe("home");
   });
 });
 
@@ -42,13 +42,13 @@ describe("resolveViewStateScopeInitials", () => {
 describe("buildViewStateScopeValue", () => {
   it("derives initialScrollTop from memory.scrollTop when initialScrollTop is not explicitly provided", () => {
     const result = buildViewStateScopeValue({
-      routeKey: "explore:para-ti",
-      memory: { scrollTop: 245, activeTab: "para-ti" },
+      routeKey: "explore:for-you",
+      memory: { scrollTop: 245, activeTab: "for-you" },
       onRememberState: jest.fn(),
     });
 
     expect(result.initialScrollTop).toBe(245);
-    expect(result.activeTab).toBe("para-ti");
+    expect(result.activeTab).toBe("for-you");
   });
 
   it("keeps explicit initialScrollTop over memory values", () => {

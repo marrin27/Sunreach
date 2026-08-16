@@ -10,14 +10,14 @@ import {
 } from "./forums.helpers";
 import { MAX_FORUM_RULES } from "./forums.constants";
 import {
-  FOROS_BY_TAB,
-  FOROS_INDEX,
+  FORUMS_BY_TAB,
+  FORUMS_INDEX,
   FORUM_ROLE,
   FORUM_MEMBER_LIMIT,
 } from "./forums.seed";
 import {
   canCreateOrJoinMoreForums,
-  getForoById,
+  getForumById,
   getForumRoleForHandle,
 } from "./forums.selectors";
 
@@ -40,7 +40,7 @@ export const setForumMemberRole = ({
   targetHandle,
   nextRole,
 } = {}) => {
-  const forum = getForoById(forumId);
+  const forum = getForumById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
   const normalizedTarget = normalizeUserHandle(targetHandle);
   if (!forum || actorRole !== FORUM_ROLE.ADMIN || !normalizedTarget) {
@@ -94,7 +94,7 @@ export const transferForumAdmin = ({
   actorHandle = CURRENT_USER_HANDLE,
   targetHandle,
 } = {}) => {
-  const forum = getForoById(forumId);
+  const forum = getForumById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
   const normalizedActor = normalizeUserHandle(actorHandle);
   const normalizedTarget = normalizeUserHandle(targetHandle);
@@ -151,7 +151,7 @@ export const moderateForumMember = ({
   targetHandle,
   action = "expel",
 } = {}) => {
-  const forum = getForoById(forumId);
+  const forum = getForumById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
   const targetRole = getForumRoleForHandle(forumId, targetHandle);
   const normalizedTarget = normalizeUserHandle(targetHandle);
@@ -209,7 +209,7 @@ export const toggleForumMembership = ({
   forumId,
   handle = CURRENT_USER_HANDLE,
 } = {}) => {
-  const forum = getForoById(forumId);
+  const forum = getForumById(forumId);
   const normalizedHandle = normalizeUserHandle(handle);
   if (!forum || !normalizedHandle) {
     return { success: false, reason: "invalid" };
@@ -309,7 +309,7 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
   const baseForumId = normalizeForumId(title);
   let forumId = baseForumId;
   let suffix = 2;
-  while (FOROS_INDEX.has(forumId)) {
+  while (FORUMS_INDEX.has(forumId)) {
     forumId = `${baseForumId}-${suffix}`;
     suffix += 1;
   }
@@ -321,7 +321,7 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
     bannerUrl:
       bannerUrl ??
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: `Banner del foro ${title}`,
+    bannerAlt: `Banner del forum ${title}`,
     createdBy: creatorUser,
     memberCount: 1,
     discussionCount: 0,
@@ -339,11 +339,11 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
     createdAt,
   };
 
-  FOROS_INDEX.set(forum.id, forum);
+  FORUMS_INDEX.set(forum.id, forum);
 
-  Object.keys(FOROS_BY_TAB).forEach((tabId) => {
+  Object.keys(FORUMS_BY_TAB).forEach((tabId) => {
     if (forum.tabs.includes(tabId)) {
-      FOROS_BY_TAB[tabId] = [forum.id, ...(FOROS_BY_TAB[tabId] ?? [])];
+      FORUMS_BY_TAB[tabId] = [forum.id, ...(FORUMS_BY_TAB[tabId] ?? [])];
     }
   });
 
@@ -378,7 +378,7 @@ export const createForumRemote = (payload = {}) =>
  * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
  */
 export const updateForum = ({ forumId, actorHandle = CURRENT_USER_HANDLE, patch = {} } = {}) => {
-  const forum = getForoById(forumId);
+  const forum = getForumById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
   if (!forum || actorRole !== FORUM_ROLE.ADMIN) {
     return { success: false, reason: "forbidden" };

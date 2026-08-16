@@ -1,12 +1,12 @@
 import {
   canCreateOrJoinMoreForums,
-  getForosByMemberHandle,
+  getForumsByMemberHandle,
 } from "../forums.selectors";
 
 describe("forums repository selectors", () => {
   it("resolves forum memberships with normalized user handles", () => {
-    const directMatches = getForosByMemberHandle("@tu_redaccion");
-    const normalizedMatches = getForosByMemberHandle("  @TU_REDACCION  ");
+    const directMatches = getForumsByMemberHandle("@tu_redaccion");
+    const normalizedMatches = getForumsByMemberHandle("  @TU_REDACCION  ");
 
     expect(normalizedMatches.map((forum) => forum.id)).toEqual(
       directMatches.map((forum) => forum.id)

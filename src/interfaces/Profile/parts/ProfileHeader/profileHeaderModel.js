@@ -22,7 +22,7 @@ const JOINED_MONTH_INDEX = {
 };
 
 /**
- * Converts stored Spanish joined text into a localized displaand thebel.
+ * Converts stored Spanish joined text into a localized display label.
  *
  * Existing mock profiles store `joined` as display text, so this parser preserves
  * unknown formats while localizing known month/year strings.
@@ -34,14 +34,14 @@ const JOINED_MONTH_INDEX = {
 function formatJoinedLabel(joined, t) {
   const text = String(joined ?? "").trim();
   if (!text) return "";
-  const match = text.match(/(?:Se unió en|Unida en)\s+([a-záéíóúñ]+)\s+de\s+(\d{4})/i);
+  const match = text.match(/(?:Joined in)\s+([a-záéíóúñ]+)\s+" "\s+(\d{4})/i);
   if (!match) return text;
   const month = match[1].toLowerCase();
   const year = Number(match[2]);
   const monthIndex = JOINED_MONTH_INDEX[month];
   if (!Number.isInteger(monthIndex) || Number.isNaN(year)) return text;
   const monthLabel = t(`months.${monthIndex}`, {}, match[1]);
-  return t("profile.joinedOn", { month: monthLabel, year }, "Se unió en {{month}} de {{year}}");
+  return t("profile.joinedOn", { month: monthLabel, year }, "Joined in {{month}} {{year}}");
 }
 
 /**
@@ -61,12 +61,12 @@ export function buildProfileHeaderData(profile, t) {
       ? "profile.stats.forumsMembershipSingular"
       : "profile.stats.forumsMembershipPlural",
     { count: forumMembershipsCount },
-    "en {{count}} foros"
+    "en {{count}} forums"
   );
   const [forumMembershipsLabelPrefix = "", forumMembershipsLabelSuffix = ""] =
     forumMembershipsLabel.split(forumMembershipsCount);
 
-  const notSpecifiedLabel = t("profile.notSpecified", {}, "No especificado");
+  const notSpecifiedLabel = t("profile.notSpecified", {}, "Not specified");
   const hasBio = Boolean(String(safeProfile.bio ?? "").trim());
   const hasLocation = Boolean(String(safeProfile.location ?? "").trim());
   const hasWebsite = Boolean(String(safeProfile.website ?? "").trim());
@@ -74,9 +74,9 @@ export function buildProfileHeaderData(profile, t) {
   const joinedText = formatJoinedLabel(safeProfile.joined, t);
 
   return {
-    profileDisplayName: safeProfile.displayName ?? t("profile.thisProfile", {}, "este perfil"),
-    coverAlt: safeProfile.coverAlt ?? t("profile.coverAlt", {}, "Imagen de cabecera del perfil"),
-    avatarAlt: t("profile.avatarAlt", { name: safeProfile.displayName ?? t("nav.items.profile", {}, "perfil") }, "Avatar de {{name}}"),
+    profileDisplayName: safeProfile.displayName ?? t("profile.thisProfile", {}, "This profile"),
+    coverAlt: safeProfile.coverAlt ?? t("profile.coverAlt", {}, "Profile cover image"),
+    avatarAlt: t("profile.avatarAlt", { name: safeProfile.displayName ?? t("nav.items.profile", {}, "profile") }, "Avatar from {{name}}"),
     bio: hasBio ? safeProfile.bio : notSpecifiedLabel,
     location: hasLocation ? safeProfile.location : notSpecifiedLabel,
     hasWebsite,
@@ -91,19 +91,19 @@ export function buildProfileHeaderData(profile, t) {
       {
         id: "news",
         value: formatNumber(stats.news ?? 0),
-        label: t("profile.stats.news", {}, "Publicaciones"),
+        label: t("profile.stats.news", {}, "Posts"),
       },
       {
         id: "following",
         value: formatNumber(stats.following ?? 0),
-        label: t("profile.stats.following", {}, "Siguiendo"),
+        label: t("profile.stats.following", {}, "Following"),
       },
       {
         id: "followers",
         value: formatNumber(followersCount),
         label: followersCount === 1
-          ? t("profile.stats.followerSingular", {}, "Seguidor")
-          : t("profile.stats.followerPlural", {}, "Seguidores"),
+          ? t("profile.stats.followerSingular", {}, "Follower")
+          : t("profile.stats.followerPlural", {}, "Followers"),
       },
       {
         id: "forums",

@@ -32,13 +32,13 @@ export default function ForumHomeFeedSection({
         items={feedForumItems}
         activeId={activeForumFeedId}
         onToggle={(forumId) => setActiveForumFeedId((current) => (current === forumId ? null : forumId))}
-        actionLabel={t("tabs.forums", {}, "Foros")}
+        actionLabel={t("tabs.forums", {}, "Forums")}
         actionIcon="fa-solid fa-comments"
         onAction={() => {
           setActiveForumFeedId(null);
-          handleSelectForumsTab?.("mis-foros");
+          handleSelectForumsTab?.("mis-forums");
         }}
-        emptyLabel={t("forums.noForumsLabel", {}, "Aún no perteneces a foros.")}
+        emptyLabel={t("forums.noForumsLabel", {}, "Aún no perteneces a forums.")}
         mediaVariant="banner"
       />
 

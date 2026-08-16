@@ -1,6 +1,6 @@
 import { parseRouteTextToken, buildRouteTextToken } from "@/application/routing/textTokens";
 import { normalizeUserHandle } from "@/features/user/repositories/normalizers";
-import { getForoByRouteOrId } from "@/features/forums/repositories";
+import { getForumByRouteOrId } from "@/features/forums/repositories";
 
 /**
  * Decodes a route text token into normalized display text.
@@ -41,7 +41,7 @@ function resolveForumFromCandidate(value) {
   const candidateList = [raw, normalizedText, slugCandidate].filter(Boolean);
 
   for (const candidate of candidateList) {
-    const resolvedForum = getForoByRouteOrId(candidate);
+    const resolvedForum = getForumByRouteOrId(candidate);
     if (resolvedForum) return resolvedForum;
   }
 
@@ -75,24 +75,5 @@ export function normalizeForumScope(value) {
  */
 export function normalizeHandleScope(value) {
   return normalizeUserHandle(value);
-}
-
-/**
- * Parses a scoped route segment into handle or forum scope context.
- *
- * @param {string} scopeParam - Scope route segment.
- * @returns {Object|null} Parsed scope context or null.
- */
-export function parseScopeSegment(scopeParam) {
-  const decodedScope = toNormalizedText(scopeParam);
-  if (!decodedScope) return null;
-
-  const handle = normalizeHandleScope(decodedScope);
-  if (!handle) return null;
-  return {
-    scopeType: "handle",
-    scopeSegment: handle,
-    handle,
-  };
 }
 

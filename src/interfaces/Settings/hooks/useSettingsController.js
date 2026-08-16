@@ -6,7 +6,6 @@ import { useViewStateScope } from "@/application/state/context/ViewStateScopeCon
 import { buildSettingsPath } from "@/application/routing/viewPaths";
 import { useI18n } from "@/i18n/I18nContext";
 import { useUiStore } from "@/application/state/uiStore";
-import { logFontSizeDebug, readFontSizeDomSnapshot } from "../../../utils/debug/fontSizeDebug";
 import {
   SETTINGS_BY_SECTION,
   SETTINGS_DRILLDOWN,
@@ -120,11 +119,6 @@ export default function useSettingsController({ onNavigatePath } = {}) {
   // Keep the local form map aligned when preferences are changed elsewhere in
   // the app, such as from persisted UI state during hydration.
   useEffect(() => {
-    logFontSizeDebug("settings-controller.sync-from-ui-store", {
-      uiTheme,
-      uiFontSize,
-      domSnapshot: readFontSizeDomSnapshot(),
-    });
 
     setSettingsState((prev) => ({
       ...prev,
@@ -205,11 +199,6 @@ export default function useSettingsController({ onNavigatePath } = {}) {
     }
 
     if (settingId === "font-size") {
-      logFontSizeDebug("settings-controller.update-font-size", {
-        selectedValue: value,
-        previousSettingsFontSize: settingsState[settingId],
-        domSnapshot: readFontSizeDomSnapshot(),
-      });
       setFontSize(value);
     }
   };

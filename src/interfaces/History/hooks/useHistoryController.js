@@ -3,12 +3,12 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
+import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { HISTORY_LIMITS } from "../feature-data/history.limits";
 import { getUserByHandle } from "@/features/user/repositories";
-import { useScrollRestore } from "../../../hooks/useScrollRestore";
-import useRememberState from "../../../hooks/useRememberState";
-import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
+import { useScrollRestore } from "@/hooks/useScrollRestore";
+import useRememberState from "@/hooks/useRememberState";
+import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
@@ -17,7 +17,7 @@ import {
   HISTORY_NEWS,
   listHistoryNews,
   listHistoryPeople,
-} from "../../../features/history/repositories/historyRepository";
+} from "@/features/history/repositories/historyRepository";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
 import { createHistoryFeedBehaviorContract } from "../adapters/HistoryFeedAdapter";
 import { createHistorySnapshot, persistHistorySnapshot } from "../state/historySnapshot";
@@ -267,7 +267,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
     onRequestAddNews?.({
       originView: "history",
-      originSection: "Historial",
+      originSection: "History",
       stateSnapshot: snapshot,
     });
   };
@@ -299,7 +299,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
       },
       {
         originView: "history",
-        originSection: "Historial",
+        originSection: "History",
         stateSnapshot: snapshot,
         originUserHandle: resolvedUser.handle,
       }
@@ -315,7 +315,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
     onSubmitGlobalSearch?.(query, {
       originView: "history",
-      originSection: "Historial",
+      originSection: "History",
       stateSnapshot: snapshot,
     });
   };
@@ -384,7 +384,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
     onRequestAddNews?.({
       originView: "history",
-      originSection: "Historial",
+      originSection: "History",
       stateSnapshot: snapshot,
       presetFeed: news,
     });

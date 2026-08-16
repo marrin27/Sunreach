@@ -38,6 +38,3 @@ export function TrendViewRouteStandalone({ trendId, search = "", onNavigatePath 
   );
 }
 
-export default function TrendRoute() {
-  return <TrendViewRouteStandalone />;
-}

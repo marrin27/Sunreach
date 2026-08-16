@@ -11,11 +11,11 @@ import { getListsOverview } from "@/features/lists/repositories/lists.repository
 import { getNotificationNews } from "@/features/notifications/repositories/notificationRepository";
 import { getHistoryNews } from "@/features/history/repositories/historyRepository";
 import {
-  getAllForos,
-  getForoByRouteOrId,
-  getForoNewsItems,
-  getForoOpinionItems,
-  getForoPublications,
+  getAllForums,
+  getForumByRouteOrId,
+  getForumNewsItems,
+  getForumOpinionItems,
+  getForumPublications,
 } from "@/features/forums/repositories";
 import { getAllUsers } from "@/features/user/repositories/selectors";
 import {
@@ -45,7 +45,7 @@ function resolveScopeForumId(scopeContext = null) {
   ].filter(Boolean);
 
   for (const candidate of forumCandidates) {
-    const forum = getForoByRouteOrId(candidate);
+    const forum = getForumByRouteOrId(candidate);
     if (forum?.id) return forum.id;
   }
 
@@ -136,15 +136,15 @@ function findForumNewsById(newsId, options = {}) {
   const scopeForumId = resolveScopeForumId(options.scopeContext ?? options.routeContext);
   const forumIds = scopeForumId
     ? [scopeForumId]
-    : getAllForos()
+    : getAllForums()
         .map((forum) => forum?.id)
         .filter(Boolean);
 
   for (const forumId of forumIds) {
-    const publicationMatch = (getForoPublications(forumId) ?? []).find((item) => String(item.id) === String(newsId));
+    const publicationMatch = (getForumPublications(forumId) ?? []).find((item) => String(item.id) === String(newsId));
     if (publicationMatch) return publicationMatch;
 
-    const groupMatch = (getForoNewsItems(forumId) ?? []).find((item) => String(item.id) === String(newsId));
+    const groupMatch = (getForumNewsItems(forumId) ?? []).find((item) => String(item.id) === String(newsId));
     if (groupMatch) return groupMatch;
   }
 
@@ -164,12 +164,12 @@ function findForumOpinionGroupById(opinionId, options = {}) {
   const scopeForumId = resolveScopeForumId(options.scopeContext ?? options.routeContext);
   const forumIds = scopeForumId
     ? [scopeForumId]
-    : getAllForos()
+    : getAllForums()
         .map((forum) => forum?.id)
         .filter(Boolean);
 
   for (const forumId of forumIds) {
-    const match = (getForoOpinionItems(forumId) ?? []).find((item) => String(item.id) === String(opinionId));
+    const match = (getForumOpinionItems(forumId) ?? []).find((item) => String(item.id) === String(opinionId));
     if (match) return match;
   }
 

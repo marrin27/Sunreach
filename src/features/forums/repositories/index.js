@@ -7,19 +7,19 @@
  * simulated Forums backend.
  */
 export { MAX_FORUM_RULES } from "./forums.constants";
-export { FOROS_FEATURED_SOURCES, FORUM_ROLE } from "./forums.seed";
+export { FORUMS_FEATURED_SOURCES, FORUM_ROLE } from "./forums.seed";
 export {
   canCreateOrJoinMoreForums,
-  getAllForos,
-  listAllForos,
-  getForoById,
-  fetchForoById,
-  getForoByRouteOrId,
-  getForoByRouteId,
-  getForoRules,
-  getForosByMemberHandle,
-  getForosForTab,
-  listForosForTab,
+  getAllForums,
+  listAllForums,
+  getForumById,
+  fetchForumById,
+  getForumByRouteOrId,
+  getForumByRouteId,
+  getForumRules,
+  getForumsByMemberHandle,
+  getForumsForTab,
+  listForumsForTab,
   getForumMemberLimit,
   getForumRoleForHandle,
 } from "./forums.selectors";
@@ -38,18 +38,18 @@ export {
   updateForumRemote,
 } from "./forums.mutations";
 export {
-  getForoCommunicationItems,
-  getForoNewsItems,
-  listForoNewsItems,
-  getForoOpinionItems,
-  listForoOpinionItems,
-  getForoOpinions,
-  listForoOpinions,
-  getForoPublications,
-  listForoPublications,
-  publishForoCommunication,
-  publishForoDraftOpinion,
-  publishForoDraftPublication,
+  getForumCommunicationItems,
+  getForumNewsItems,
+  listForumNewsItems,
+  getForumOpinionItems,
+  listForumOpinionItems,
+  getForumOpinions,
+  listForumOpinions,
+  getForumPublications,
+  listForumPublications,
+  publishForumCommunication,
+  publishForumDraftOpinion,
+  publishForumDraftPublication,
   reportForumContent,
   createForumContentReport,
 } from "./forums.content";

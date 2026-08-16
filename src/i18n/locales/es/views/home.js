@@ -16,7 +16,7 @@ const home = {
   removeFilterAria: "Quitar filtro de noticias",
   noRecentNews: "No hay noticias recientes de esta suscripción.",
   noNewsAvailable: "Aún no hay noticias disponibles.",
-  emptyForumNews: "Aún no hay noticias en tus foros.",
+  emptyForumNews: "Aún no hay noticias en tus forums.",
 };
 
 export default home;

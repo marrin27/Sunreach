@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { getForoByRouteOrId } from "../../../features/forums/repositories";
+import { getForumByRouteOrId } from "@/features/forums/repositories";
 import { FORUMS_FEATURED_SOURCES, FORUMS_MAIN_TABS, FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
-import { useScrollRestore } from "../../../hooks/useScrollRestore";
-import useDetailSelection from "../../../hooks/useDetailSelection";
+import { useScrollRestore } from "@/hooks/useScrollRestore";
+import useDetailSelection from "@/hooks/useDetailSelection";
 import useRememberState from "../../../hooks/useRememberState";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
 import useViewNavigationActions from "../../../hooks/useViewNavigationActions";
@@ -206,9 +206,9 @@ export default function useForumsController({
       setForumContentVersion((current) => current + 1);
     };
 
-    window.addEventListener("foro-content-published", handleForumContentPublished);
+    window.addEventListener("forum-content-published", handleForumContentPublished);
     return () => {
-      window.removeEventListener("foro-content-published", handleForumContentPublished);
+      window.removeEventListener("forum-content-published", handleForumContentPublished);
     };
   }, []);
 
@@ -236,7 +236,7 @@ export default function useForumsController({
     onLogout,
     onSubmitGlobalSearch,
     originView: "forums",
-    originSection: "Foros",
+    originSection: "Forums",
     getAddNewsPayload: () => ({ forumId: activeForumId }),
   });
 
@@ -256,7 +256,7 @@ export default function useForumsController({
           handle: resolvedUser.handle,
         },
         {
-          originSection: "Foros",
+          originSection: "Forums",
           originView: "forums",
           stateSnapshot: snapshot,
         }
@@ -284,7 +284,7 @@ export default function useForumsController({
   });
 
   const handleForumRouteChange = useCallback((forumId) => {
-    const targetForum = forumId ? getForoByRouteOrId(forumId) ?? activeForum ?? null : null;
+    const targetForum = forumId ? getForumByRouteOrId(forumId) ?? activeForum ?? null : null;
     const targetPath = targetForum
       ? appendReturnToQuery(buildForumPath(targetForum.routeId ?? targetForum.id), currentPathForReturn)
       : detailReturnPath;    onNavigatePath?.(targetPath);
@@ -393,7 +393,7 @@ export default function useForumsController({
 
       onRequestAddNews?.({
         originView: "forums",
-        originSection: "Foros",
+        originSection: "Forums",
         stateSnapshot: rememberForumsState(),
         forumId,
         composerMode: "opinion",

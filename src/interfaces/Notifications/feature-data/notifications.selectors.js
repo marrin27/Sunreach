@@ -22,7 +22,6 @@ const NOTIFICATIONS_TAB_ALIASES = {
   replies: "replies",
   menciones: "mentions",
   mentions: "mentions",
-  foros: "forums",
   forums: "forums",
 };
 

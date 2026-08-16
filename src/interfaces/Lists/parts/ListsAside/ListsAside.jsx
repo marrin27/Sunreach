@@ -24,7 +24,7 @@ export default function ListsAside({
         title: t("home.neighborhoodTrendsTitle"),
         titleId: "lists-trends-title",
         items: topExploreTrends,
-        onAction: () => onNavigate("Explorar"),
+        onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
       }}
       sources={{
         title: t("lists.sourcesThatFeedListsTitle"),

@@ -1,5 +1,4 @@
-import { resolveNavigationSectionLabelFromPath } from "@/application/navigation/sections";
-
+import { NAVIGATION_REGISTRY, resolveNavigationSectionLabelFromPath } from "@/application/navigation/sections";
 /**
  * Resolves the sidebar active section for a route.
  *
@@ -15,7 +14,7 @@ import { resolveNavigationSectionLabelFromPath } from "@/application/navigation/
 export default function resolveActiveSection({ pathname = "", state = null, navigationContext = null }) {
   if (pathname.startsWith("/u/")) {
     if (state?.profileEntryPoint === "sidebar-menu") {
-      return "Perfil";
+      return NAVIGATION_REGISTRY.find((entry) => entry.id === "profile")?.label ?? "";
     }
 
     return state?.sidebarSection

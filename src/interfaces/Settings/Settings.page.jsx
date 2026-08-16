@@ -1,7 +1,7 @@
 import styles from "./Settings.module.css";
-import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
+import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import SettingsAside from "./parts/SettingsAside/SettingsAside";
-import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useSettingsController } from "./hooks";
 import { useI18n } from "@/i18n/I18nContext";
@@ -116,17 +116,17 @@ export default function SettingsPage({ onNavigatePath } = {}) {
       ? activeDrilldown.title
       : activeLevel === "detail"
         ? activeSection?.label
-        : t("settings.pageTitle", {}, "Configuración");
+        : t("settings.pageTitle", {}, "Settings");
   const shouldShowHeaderBack = activeLevel !== "menu";
   const handleHeaderBack = activeLevel === "drilldown"
     ? actions.handleCloseDrilldown
     : actions.handleBackToMenu;
 
     const settingsMain = (
-    <section className={styles.settingsMain} aria-label={t("settings.pageTitle", {}, "Configuración")}>
+    <section className={styles.settingsMain} aria-label={t("settings.pageTitle", {}, "Settings")}>
       <header className={styles.header}>
         {shouldShowHeaderBack ? (
-          <button type="button" className={styles.headerBackButton} onClick={handleHeaderBack} aria-label={t("settings.back", {}, "Volver")}>
+          <button type="button" className={styles.headerBackButton} onClick={handleHeaderBack} aria-label={t("settings.back", {}, "Back")}>
             <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
           </button>
         ) : null}
@@ -134,7 +134,7 @@ export default function SettingsPage({ onNavigatePath } = {}) {
       </header>
       <div className={styles.settingsScrollArea} ref={refs.scrollContainerRef}>
         {activeLevel === "menu" ? (
-          <nav className={styles.menuScreen} aria-label={t("settings.menuAria", {}, "Menú de configuración")}>
+          <nav className={styles.menuScreen} aria-label={t("settings.menuAria", {}, "Settings menu")}>
             <ul>
               {menuItems.map((item) => (
                 <li key={item.id}>
@@ -151,7 +151,7 @@ export default function SettingsPage({ onNavigatePath } = {}) {
           </nav>
         ) : null}
         {activeLevel === "detail" ? (
-          <section className={styles.detailScreen} aria-label={t("settings.sectionAria", { section: activeSection?.label ?? t("settings.sectionFallback", {}, "sección") }, `Ajustes de ${activeSection?.label ?? "sección"}`)}>
+          <section className={styles.detailScreen} aria-label={t("settings.sectionAria", { section: activeSection?.label ?? t("settings.sectionFallback", {}, "section") }, `${activeSection?.label ?? "Section"} settings`)}>
             <div className={styles.detailList}>
               {activeSectionItems.map((item) => (
                 <article key={item.id} className={styles.settingItem}>

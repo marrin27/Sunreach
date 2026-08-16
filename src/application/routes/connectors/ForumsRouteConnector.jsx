@@ -4,7 +4,7 @@ import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { buildForumPath } from "@/application/routing/viewPaths";
 import { ForumsViewRouteStandalone } from "@/application/routes/ForumsRoute";
-import { getForoByRouteOrId } from "@/features/forums/repositories";
+import { resolveScopeContext } from "@/application/navigation/bridges/scope/scopedRouteUtils";
 
 function useCurrentRoute() {
   const location = useClientLocation();
@@ -18,13 +18,13 @@ export default function ForumsRoute({ mode }) {
   const navigate = useClientNavigate();
   const route = useCurrentRoute();
   const params = useClientParams();
-  const routeForum = params.forumId ? getForoByRouteOrId(params.forumId) : null;
+  const scopeContext = params.forumId ? resolveScopeContext(params.forumId, "forum") : null;
 
-  if (params.forumId && !routeForum) {
+  if (params.forumId && !scopeContext) {
     return <Navigate to={ROUTE_PATHS.forums} replace />;
   }
 
-  const forumId = routeForum?.routeId ?? undefined;
+  const forumId = scopeContext?.forum?.routeId ?? undefined;
   const pathname = forumId ? buildForumPath(forumId, params.tab) : route.pathname;
   const tab = mode === "overview-tab" ? params.tab : undefined;
   const forumTab = mode === "forum-tab" ? params.tab : undefined;

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { canCreateOrJoinMoreForums, createForum, getForoById, getForumMemberLimit, MAX_FORUM_RULES, updateForum } from "../../../features/forums/repositories";
+import { canCreateOrJoinMoreForums, createForum, getForumById, getForumMemberLimit, MAX_FORUM_RULES, updateForum } from "../../../features/forums/repositories";
 import { useI18n } from "@/i18n/I18nContext";
 import { EMPTY_FORUM_DRAFT, FORUM_BANNER_ASPECTS } from "../feature-data/forums.config";
 import { isMockApiMode } from "@/api/httpClient";
@@ -49,7 +49,7 @@ export default function useForumEditorController({
     () => [
       {
         id: "forum-title",
-        label: t("forums.name", {}, "Nombre"),
+        label: t("forums.name", {}, "Name"),
         type: "text",
         value: createForumDraft.title,
         maxLength: 80,
@@ -58,7 +58,7 @@ export default function useForumEditorController({
       },
       {
         id: "forum-description",
-        label: t("forums.description", {}, "Descripción"),
+        label: t("forums.description", {}, "Description"),
         type: "textarea",
         value: createForumDraft.description,
         maxLength: 280,
@@ -72,7 +72,7 @@ export default function useForumEditorController({
     setForumEditorMode("create");
     setEditingForumId(null);
     if (!canCreateOrJoinMoreForums(currentUserHandle)) {
-      setForumLimitNotice(t("forums.limitReached", { limit: getForumMemberLimit() }, `Has alcanzado el límite de ${getForumMemberLimit()} foros.`));
+      setForumLimitNotice(t("forums.limitReached", { limit: getForumMemberLimit() }, `You have reached ${getForumMemberLimit()} forums limit.`));
       return;
     }
 
@@ -148,9 +148,9 @@ export default function useForumEditorController({
 
   const handleOpenForumEditModal = useCallback(
     (forumId) => {
-      const forum = getForoById(forumId);
+      const forum = getForumById(forumId);
       if (!forum) {
-        showFeedback?.({ message: t("forums.notFound", {}, "No se encontró el foro.") });
+        showFeedback?.({ message: t("forums.notFound", {}, "Forum not found.") });
         return;
       }
 
@@ -179,7 +179,7 @@ export default function useForumEditorController({
     const sanitizedRules = (createForumDraft.rules ?? []).map((rule) => rule.trim()).filter(Boolean);
 
     if (!sanitizedTitle) {
-      showFeedback?.({ message: t("forums.emptyNameError", {}, "El nombre del foro no puede estar vacío.") });
+      showFeedback?.({ message: t("forums.emptyNameError", {}, "Forum name cannot be empty.") });
       return;
     }
 
@@ -191,7 +191,7 @@ export default function useForumEditorController({
         persistedBannerUrl = media?.url ?? persistedBannerUrl;
       }
     } catch {
-      showFeedback?.({ message: t("forums.updateError", {}, "No se pudo editar el foro.") });
+      showFeedback?.({ message: t("forums.updateError", {}, "Forum could not be updated.") });
       setIsSavingForum(false);
       return;
     }
@@ -209,14 +209,14 @@ export default function useForumEditorController({
       });
 
       if (!result?.success) {
-        showFeedback?.({ message: t("forums.updateError", {}, "No se pudo editar el foro.") });
+        showFeedback?.({ message: t("forums.updateError", {}, "Forum could not be updated.") });
         setIsSavingForum(false);
         return;
       }
 
       setForumContentVersion((current) => current + 1);
       handleCloseForumEditorModal();
-      showFeedback?.({ message: t("forums.updated", {}, "Foro actualizado.") });
+      showFeedback?.({ message: t("forums.updated", {}, "Forum updated.") });
       setIsSavingForum(false);
       return;
     }
@@ -231,7 +231,7 @@ export default function useForumEditorController({
 
     if (!createdForum) {
       setIsSavingForum(false);
-      setForumLimitNotice(t("forums.limitReached", { limit: getForumMemberLimit() }, `Has alcanzado el límite de ${getForumMemberLimit()} foros.`));
+      setForumLimitNotice(t("forums.limitReached", { limit: getForumMemberLimit() }, `you have reached ${getForumMemberLimit()} forums limit.`));
       return;
     }
 
@@ -240,10 +240,10 @@ export default function useForumEditorController({
     setActiveForumId(createdForum.id);
     setSelectedOpinionId(null);
     setSelectedNewsId(null);
-    setActiveTab("inicio");
+    setActiveTab("home");
     rememberForumsState({
       activeForumId: createdForum.id,
-      activeTab: "inicio",
+      activeTab: "home",
       selectedNewsId: null,
       selectedOpinionId: null,
     });

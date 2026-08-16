@@ -23,7 +23,7 @@ export const nowIso = () => new Date().toISOString();
  * @returns {Array<string>} Default rules trimmed to the configured limit.
  */
 export const buildForumRules = ({ forumTitle, maxForumRules }) => {
-  const normalizedTitle = forumTitle ?? "el foro";
+  const normalizedTitle = forumTitle ?? "el forum";
   return [
     `Publica contenido verificable y relacionado con ${normalizedTitle.toLowerCase()}.`,
     "Usa un lenguaje respetuoso en opiniones y respuestas.",

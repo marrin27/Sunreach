@@ -81,12 +81,3 @@ export function ExploreViewRouteStandalone({ pathname = EXPLORE_PATH, routeState
     />
   );
 }
-
-/**
- * Default Explore route entry.
- *
- * @returns {import("react").ReactElement} Explore route.
- */
-export default function ExploreRoute() {
-  return <ExploreViewRouteStandalone />;
-}

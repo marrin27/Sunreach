@@ -50,11 +50,3 @@ export function LoginViewRouteStandalone({ search = "", stateFrom = null, onNavi
   );
 }
 
-/**
- * Default Login route entry.
- *
- * @returns {import("react").ReactElement} Login route.
- */
-export default function LoginRoute() {
-  return <LoginViewRouteStandalone />;
-}

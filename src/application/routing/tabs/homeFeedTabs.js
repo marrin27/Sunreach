@@ -15,7 +15,7 @@ export const HOME_FEED_TAB_IDS = {
  */
 export const HOME_FEED_TABS = [
   { id: HOME_FEED_TAB_IDS.following, label: translateStatic("tabs.following", {}, "Siguiendo") },
-  { id: HOME_FEED_TAB_IDS.forums, label: translateStatic("tabs.forums", {}, "Foros") },
+  { id: HOME_FEED_TAB_IDS.forums, label: translateStatic("tabs.forums", {}, "Forums") },
 ];
 
 /**

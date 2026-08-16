@@ -1,5 +1,5 @@
 import StandardAside from "@/components/aside/StandardAside";
-import { HISTORY_SOURCES } from "../../../../features/history/repositories/historyRepository";
+import { HISTORY_SOURCES } from "@/features/history/repositories/historyRepository";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
@@ -18,18 +18,18 @@ export default function HistoryAside({ topExploreTrends, onAsideSearchSubmit, on
     <StandardAside
       search={{ onSubmit: onAsideSearchSubmit }}
       trend={{
-        title: t("history.followedTrendsTitle", {}, "Tendencias que sigues"),
+        title: t("history.followedTrendsTitle", {}, "Trends you follow"),
         titleId: "history-trends-title",
         items: topExploreTrends,
-        onAction: () => onNavigate("Explorar"),
+        onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
       }}
       sources={{
-        title: t("history.sourcesTitle", {}, "Fuentes que te mantienen al día"),
+        title: t("history.sourcesTitle", {}, "Sources that keep you up to date"),
         titleId: "history-featured-sources",
         items: HISTORY_SOURCES,
-        headerActionLabel: t("history.manageLists", {}, "Gestionar listas"),
+        headerActionLabel: t("history.manageLists", {}, "Manage lists"),
         headerActionIcon: "fa-solid fa-list-check",
-        onHeaderAction: () => onNavigate("Listas"),
+        onHeaderAction: () => onNavigate("Lists"),
         onItemClick: onOpenProfile,
       }}
     />

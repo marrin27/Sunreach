@@ -5,7 +5,7 @@ import { getFeedRouteParts } from "@/features/feeds/model/feedRouteParams";
 const entity = {
   id: "news-1",
   handle: "@tu_redaccion",
-  forum: { routeId: "foro-tech" },
+  forum: { routeId: "forum-tech" },
 };
 
 describe("FeedRouteService", () => {
@@ -83,7 +83,7 @@ describe("FeedRouteService", () => {
   });
 
   it("produces the same URL for the same entity and scope regardless of origin", () => {
-    const scope = { handle: "@tu_redaccion", forum: "foro-tech", scopeType: "handle" };
+    const scope = { handle: "@tu_redaccion", forum: "forum-tech", scopeType: "handle" };
     const origins = ["home", "profile", "forum", "history", "explore"];
 
     const paths = origins.map(() =>
@@ -102,16 +102,16 @@ describe("FeedRouteService", () => {
     const path = FeedRouteService.buildDetailPath({
       entityType: "opinion",
       entityId: "op-1",
-      routeContext: { forum: "foro-tech", scopeType: "forum" },
+      routeContext: { forum: "forum-tech", scopeType: "forum" },
     });
 
-    expect(path).toBe("/f/foro-tech/opinion/op-1");
+    expect(path).toBe("/f/forum-tech/opinion/op-1");
     expect(FeedRouteService.parseDetailPath(path)).toEqual({
       type: "opinion",
       params: {
         opinionId: "op-1",
         publicId: "op-1",
-        ownerSlug: "foro-tech",
+        ownerSlug: "forum-tech",
         mediaId: null,
         scope: "f",
       },
@@ -146,9 +146,9 @@ describe("FeedRouteService", () => {
       FeedRouteService.buildDetailPath({
         entityType: "news",
         entityId: "news-1",
-        routeContext: { forum: "foro-tech", scopeType: "forum" },
+        routeContext: { forum: "forum-tech", scopeType: "forum" },
       })
-    ).toBe("/f/foro-tech/news/news-1");
+    ).toBe("/f/forum-tech/news/news-1");
 
     expect(
       FeedRouteService.buildDetailPath({
@@ -179,12 +179,12 @@ describe("FeedRouteService", () => {
         entityType: "news",
         entity: {
           handle: "@autora",
-          forum: { routeId: "foro-tech" },
+          forum: { routeId: "forum-tech" },
           forumOnly: true,
         },
       })
     ).toEqual({
-      forum: "foro-tech",
+      forum: "forum-tech",
       handle: "@autora",
       scopeType: "forum",
     });
@@ -194,7 +194,7 @@ describe("FeedRouteService", () => {
     const entityWithOwnScope = {
       id: "news-77",
       handle: "@tu_redaccion",
-      forum: { routeId: "foro-tech" },
+      forum: { routeId: "forum-tech" },
     };
 
     expect(
@@ -202,9 +202,9 @@ describe("FeedRouteService", () => {
         entityType: "news",
         entityId: "news-77",
         entity: entityWithOwnScope,
-        routeContext: { forum: "foro-alertas", scopeType: "forum" },
+        routeContext: { forum: "forum-alertas", scopeType: "forum" },
       })
-    ).toBe("/f/foro-alertas/news/news-77");
+    ).toBe("/f/forum-alertas/news/news-77");
   });
 
   it("applies explicit routeContext override to buildMediaPath as well (regression)", () => {
@@ -215,8 +215,8 @@ describe("FeedRouteService", () => {
         mediaId: "media-1",
         mediaType: "photo",
         entity: { id: "news-78", handle: "@tu_redaccion" },
-        routeContext: { forum: "foro-alertas", scopeType: "forum" },
+        routeContext: { forum: "forum-alertas", scopeType: "forum" },
       })
-    ).toBe("/f/foro-alertas/news/news-78/photo/media-1");
+    ).toBe("/f/forum-alertas/news/news-78/photo/media-1");
   });
 });

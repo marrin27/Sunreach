@@ -35,7 +35,7 @@ const profile = {
   reputationLevel: "Reputation level",
   userReputation: "User reputation",
   reputationDescription:
-    "Reputation ranges from 0 to 120. A low value indicates fake or poor quality news, while a high value indicates reliable and good quality news.",
+    "The reputation score ranges from 0 to 120. A low value indicates an unreliable user, while a high value indicates a highly reliable user.",
   highlights: "Featured coverage",
   addHighlight: "Add",
   addPost: "Add Post",

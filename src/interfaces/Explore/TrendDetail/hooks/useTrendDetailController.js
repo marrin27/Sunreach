@@ -17,8 +17,6 @@ import {
 } from "../../feature-data/explore.trends";
 import { getInitials } from "../../../../utils/text";
 import { buildTrendNews } from "../feature-data/trendDetail.news";
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
-import { getUserByHandle } from "@/features/user/repositories";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import useParallelAsideScroll from "../../../../hooks/useParallelAsideScroll";
 import { useScrollRestore } from "../../../../hooks/useScrollRestore";
@@ -181,16 +179,11 @@ export default function useTrendDetailController({
     onOpenProfile,
     rememberState: rememberTrendState,
     originView: `trend-${trendId}`,
-    originSection: "Explorar",
+    originSection: "Explore",
     markRememberedRef: didRememberRef,
   });
 
   const handleNavigate = (label) => {
-    if (label === "Perfil") {
-      const currentUser = getUserByHandle(CURRENT_USER_HANDLE);
-      handleProfileOpen(currentUser);
-      return;
-    }
 
     rememberTrendState();
     didRememberRef.current = true;
@@ -206,7 +199,7 @@ export default function useTrendDetailController({
     didRememberRef.current = true;
     onRequestAddNews?.({
       originView: `trend-${trendId}`,
-      originSection: "Explorar",
+      originSection: "Explore",
       stateSnapshot: snapshot,
       originTrendId: trendId,
     });
@@ -240,7 +233,7 @@ export default function useTrendDetailController({
     didRememberRef.current = true;
     onRequestAddNews?.({
       originView: `trend-${trendId}`,
-      originSection: "Explorar",
+      originSection: "Explore",
       stateSnapshot: snapshot,
       originTrendId: trendId,
       presetFeed: news,

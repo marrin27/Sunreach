@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
 
-import useConfirmAction from "../../../hooks/useConfirmAction";
+import useConfirmAction from "@/hooks/useConfirmAction";
 import { useI18n } from "@/i18n/I18nContext";
-import { getListDisplayName } from "../../../features/lists/model/listFormatting";
+import { getListDisplayName } from "@/features/lists/model/listFormatting";
 import { buildListPath } from "@/application/routing/viewPaths";
 
 /**
@@ -113,7 +113,7 @@ export default function useListsDetailActions({
     if (!news) return;
     const snapshot = rememberSnapshot();
     didRememberRef.current = true;
-    onRequestAddNews?.({ originView: "lists", originSection: "Listas", stateSnapshot: snapshot, presetFeed: news });
+    onRequestAddNews?.({ originView: "lists", originSection: "Lists", stateSnapshot: snapshot, presetFeed: news });
   }, [rememberSnapshot]);
 
   const { pendingValue: deleteConfirmList, isOpen: isDeleteConfirmOpen, requestConfirm: requestDeleteConfirm, cancelConfirm: cancelDeleteConfirm, confirmAction: confirmDelete } = useConfirmAction({
@@ -127,7 +127,7 @@ export default function useListsDetailActions({
       }
       closeListMenu();
       const listName = getListDisplayName(list, t);
-      showFeedback({ message: t("lists.feedback.deleted", { name: listName }, `Lista "${listName}" eliminada`) });
+      showFeedback({ message: t("lists.feedback.deleted", { name: listName }, `List "${listName}" deleted`) });
     },
   });
 
@@ -142,7 +142,7 @@ export default function useListsDetailActions({
       }
       closeListMenu();
       const listName = getListDisplayName(list, t);
-      showFeedback({ message: t("lists.feedback.removedSaved", { name: listName }, `Lista "${listName}" quitada de guardadas`) });
+      showFeedback({ message: t("lists.feedback.removedSaved", { name: listName }, `List "${listName}" removed from saved`) });
     },
   });
 
@@ -167,7 +167,7 @@ export default function useListsDetailActions({
     if (isCreatingList) {
       const createdList = createList(editValues);
       const listName = getListDisplayName(createdList, t);
-      showFeedback({ message: t("lists.feedback.created", { name: listName }, `Lista "${listName}" creada`) });
+      showFeedback({ message: t("lists.feedback.created", { name: listName }, `List "${listName}" created`) });
       setEditValues({ name: "", description: "", visibility: "public" });
       return;
     }
@@ -175,7 +175,7 @@ export default function useListsDetailActions({
     if (editingList) {
       updateList(editingList.id, editValues);
       const listName = editValues?.name ?? "";
-      showFeedback({ message: t("lists.feedback.updated", { name: listName }, `Lista "${listName}" actualizada`) });
+      showFeedback({ message: t("lists.feedback.updated", { name: listName }, `List "${listName}" updated`) });
       closeListEditorModal();
     }
   }, [closeListEditorModal, createList, editValues, editingList, isCreatingList, setEditValues, showFeedback, t, updateList]);

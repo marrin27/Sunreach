@@ -1,18 +1,7 @@
-import { getForoByRouteId } from "@/features/forums/repositories";
+import { getForumByRouteId } from "@/features/forums/repositories";
 import { normalizeUserHandle } from "@/features/user/repositories";
 import FeedRouteService from "@/application/navigation/bridges/feed/feedRouteService";
-import { normalizeForumScope, parseScopeSegment } from "@/application/navigation/scopes";
-
-/**
- * Normalizes a forum scope segment with reserved-scope fallback.
- *
- * @param {*} value - Scope candidate.
- * @returns {string|null} Forum or reserved scope segment.
- */
-function normalizeForumScopeSegment(value) {
-  return normalizeForumScope(value);
-}
-
+import { normalizeForumScope } from "@/application/navigation/scopes";
 /**
  * Resolves normalized forum scope from supported entity metadata shapes.
  *
@@ -21,12 +10,12 @@ function normalizeForumScopeSegment(value) {
  */
 function normalizeEntityForumScope(entity = {}) {
   return (
-    normalizeForumScopeSegment(entity?.forumId) ??
-    normalizeForumScopeSegment(entity?.forum?.id) ??
-    normalizeForumScopeSegment(entity?.forumName) ??
-    normalizeForumScopeSegment(entity?.forumTitle) ??
-    normalizeForumScopeSegment(entity?.forum?.title) ??
-    normalizeForumScopeSegment(entity?.forum?.routeId) ??
+    normalizeForumScope(entity?.forumId) ??
+    normalizeForumScope(entity?.forum?.id) ??
+    normalizeForumScope(entity?.forumName) ??
+    normalizeForumScope(entity?.forumTitle) ??
+    normalizeForumScope(entity?.forum?.title) ??
+    normalizeForumScope(entity?.forum?.routeId) ??
     null
   );
 }
@@ -70,40 +59,38 @@ function toRouteContext(scopeContext) {
 /**
  * Resolves a scoped route param into profile or forum context.
  *
- * Profile scopes accept normalized handles from either backend users or local
- * fixtures. Forum scopes must still resolve to existing forums, preventing
- * scoped catch-all routes from stealing reserved app paths.
+ * The caller already knows which scope type to expect from the route pattern
+ * that matched (`/u/:handle` vs `/f/:forumId`), so this takes an explicit
+ * `scopeType` instead of guessing from the segment's content — handle
+ * normalization accepts almost any non-empty string, so it can't reliably
+ * tell a profile handle apart from a forum slug on its own.
  *
  * @param {string} scopeParam - Scope route segment.
+ * @param {"profile"|"forum"} [scopeType="profile"] - Expected scope type for this route.
  * @returns {Object|null} Resolved scope context.
  */
-export function resolveScopeContext(scopeParam) {
-  const parsedScope = parseScopeSegment(scopeParam);
-  if (!parsedScope) return null;
+export function resolveScopeContext(scopeParam, scopeType = "profile") {
+  if (scopeType === "forum") {
+    const normalizedForumScope = normalizeForumScope(scopeParam);
+    if (!normalizedForumScope) return null;
 
-  if (parsedScope.scopeType === "handle") {
-    const normalizedHandle = normalizeUserHandle(parsedScope.handle);
-    if (!normalizedHandle) {
-      return null;
-    }
+    const forum = getForumByRouteId(normalizedForumScope);
+    if (!forum) return null;
 
     return {
-      scopeType: "profile",
-      scopeSegment: normalizedHandle,
-      handle: normalizedHandle,
+      scopeType: "forum",
+      scopeSegment: normalizedForumScope,
+      forum,
     };
   }
 
-  const normalizedForumScope = normalizeForumScopeSegment(parsedScope.scopeSegment);
-  if (!normalizedForumScope) return null;
-
-  const forum = getForoByRouteId(normalizedForumScope);
-  if (!forum) return null;
+  const normalizedHandle = normalizeUserHandle(scopeParam);
+  if (!normalizedHandle) return null;
 
   return {
-    scopeType: "forum",
-    scopeSegment: normalizedForumScope,
-    forum,
+    scopeType: "profile",
+    scopeSegment: normalizedHandle,
+    handle: normalizedHandle,
   };
 }
 

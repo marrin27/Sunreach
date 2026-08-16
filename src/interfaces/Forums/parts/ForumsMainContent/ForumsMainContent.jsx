@@ -43,7 +43,7 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
     return (
       <NewsDetailPanel
         news={detailSelection.selectedHomeNews}
-        backButtonAriaLabel={t("forums.backToHome", {}, "Volver al inicio de foros")}
+        backButtonAriaLabel={t("forums.backToHome", {}, "Volver al inicio de forums")}
         onBack={detailSelection.handleCloseHomeFeedNewsDetail}
         visibilityRootRef={refs.scrollContainerRef}
         initialConversationMode={detailSelection.newsDetailConversationMode}

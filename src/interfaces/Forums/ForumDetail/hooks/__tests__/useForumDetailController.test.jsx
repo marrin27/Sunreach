@@ -12,7 +12,7 @@ describe("useForumDetailController", () => {
     const { result } = renderHook(
       () =>
         useForumDetailController({
-          forum: { id: "foro-tech", members: [] },
+          forum: { id: "forum-tech", members: [] },
           initialActiveTab: "opinions",
           newsItems: [{ id: "forum-news-1", news: [] }],
           selectedNewsId: "forum-news-1",
@@ -33,7 +33,7 @@ describe("useForumDetailController", () => {
     const { result } = renderHook(
       () =>
         useForumDetailController({
-          forum: { id: "foro-tech", members: [] },
+          forum: { id: "forum-tech", members: [] },
           initialActiveTab: "news",
           newsItems: [{ id: "forum-news-1", news: [] }],
           selectedNewsId: "forum-news-1",

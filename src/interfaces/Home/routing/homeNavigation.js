@@ -1,5 +1,5 @@
 const HOME_ORIGIN_VIEW = "home";
-const HOME_ORIGIN_SECTION = "Inicio";
+const HOME_ORIGIN_SECTION = "Home";
 
 /**
  * Navigates away from Home while attaching a Home state snapshot.

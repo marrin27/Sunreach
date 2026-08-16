@@ -2,9 +2,9 @@ import { expectOpenFeedDetailCall } from "../../../../test-utils/feeds/feedAdapt
 import { createForumFeedBehaviorContract } from "../ForumFeedAdapter";
 
 describe("ForumFeedAdapter", () => {
-  it("card abre detalle scoped con routeContext de foro", () => {
+  it("card abre detalle scoped con routeContext de forum", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
-    const routeContext = { forum: "foro-tech", scopeType: "forum" };
+    const routeContext = { forum: "forum-tech", scopeType: "forum" };
     const contract = createForumFeedBehaviorContract({
       entityType: "news",
       openFeedDetail,
@@ -24,7 +24,7 @@ describe("ForumFeedAdapter", () => {
 
   it("media abre ruta/media viewer scoped con mediaId", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
-    const routeContext = { forum: "foro-tech", scopeType: "forum" };
+    const routeContext = { forum: "forum-tech", scopeType: "forum" };
     const contract = createForumFeedBehaviorContract({
       entityType: "opinion",
       openFeedDetail,

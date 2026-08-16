@@ -50,7 +50,7 @@ export default function FeedItemSecondaryMenu({
               id: `forum-report-${type}`,
               icon: "fa-solid fa-triangle-exclamation",
               labelKey: "secondaryMenu.reportForumViolation",
-              label: t("secondaryMenu.reportForumViolation", {}, "Avisar infracción de normas del foro"),
+              label: t("secondaryMenu.reportForumViolation", {}, "Avisar infracción de normas del forum"),
               onClick: () => onReportToForum(item),
             },
           ]

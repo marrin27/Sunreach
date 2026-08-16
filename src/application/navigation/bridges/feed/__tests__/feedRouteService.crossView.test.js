@@ -1,7 +1,7 @@
 import FeedRouteService from "../feedRouteService";
 
 describe("FeedRouteService cross-view route parity", () => {
-  it("misma entidad + mismo scope produce la misma URL", () => {
+  it("same entity + same scope produces the same URL", () => {
     const scope = { handle: "radardeportivo", scopeType: "handle" };
     const builders = ["home", "history", "profile", "search"].map(() =>
       FeedRouteService.buildDetailPath({
@@ -15,7 +15,7 @@ describe("FeedRouteService cross-view route parity", () => {
     expect(builders[0]).toBe("/u/radardeportivo/news/news-1");
   });
 
-  it("no construye rutas sin propietario canonico", () => {
+  it("does not build routes without a canonical owner", () => {
     const paths = ["home", "history", "search"].map(() =>
       FeedRouteService.buildDetailPath({
         entityType: "news",
@@ -27,7 +27,7 @@ describe("FeedRouteService cross-view route parity", () => {
     expect(paths[0]).toBeNull();
   });
 
-  it("no crea rutas con handles no registrados en entidades de historial", () => {
+  it("does not create routes with unregistered handles in history entities", () => {
     expect(
       FeedRouteService.buildDetailPath({
         entityType: "news",
@@ -37,7 +37,7 @@ describe("FeedRouteService cross-view route parity", () => {
     ).toBeNull();
   });
 
-  it("Profile usa scope de handle y ForumDetail usa scope de foro", () => {
+  it("Profile uses handle scope and ForumDetail uses forum scope", () => {
     expect(
       FeedRouteService.buildDetailPath({
         entityType: "news",
@@ -50,12 +50,12 @@ describe("FeedRouteService cross-view route parity", () => {
       FeedRouteService.buildDetailPath({
         entityType: "news",
         entityId: "news-1",
-        routeContext: { forum: "foro-tech", scopeType: "forum" },
+        routeContext: { forum: "forum-tech", scopeType: "forum" },
       })
-    ).toBe("/f/foro-tech/news/news-1");
+    ).toBe("/f/forum-tech/news/news-1");
   });
 
-  it("ListDetail y AddNewsToList conservan originPath con returnTo", () => {
+  it("ListDetail and AddNewsToList preserve originPath with returnTo", () => {
     expect(FeedRouteService.appendReturnTo("/u/radardeportivo/news/news-1", "/lists/lista-1")).toBe(
       "/u/radardeportivo/news/news-1?returnTo=%2Flists%2Flista-1"
     );
@@ -64,7 +64,7 @@ describe("FeedRouteService cross-view route parity", () => {
     );
   });
 
-  it("build/parse roundtrip para detalle", () => {
+  it("build/parse roundtrip for detail paths", () => {
     const detailPath = FeedRouteService.buildDetailPath({
       entityType: "opinion",
       entityId: "opinion-1",
@@ -83,13 +83,13 @@ describe("FeedRouteService cross-view route parity", () => {
     });
   });
 
-  it("build/parse roundtrip para media", () => {
+  it("build/parse roundtrip for media paths", () => {
     const mediaPath = FeedRouteService.buildMediaPath({
       entityType: "news",
       entityId: "news-1",
       mediaId: "media-1",
       mediaType: "video",
-      routeContext: { forum: "foro-tech", scopeType: "forum" },
+      routeContext: { forum: "forum-tech", scopeType: "forum" },
     });
 
     expect(FeedRouteService.parseMediaPath(mediaPath)).toEqual({
@@ -97,7 +97,7 @@ describe("FeedRouteService cross-view route parity", () => {
       params: {
         newsId: "news-1",
         publicId: "news-1",
-        ownerSlug: "foro-tech",
+        ownerSlug: "forum-tech",
         mediaId: "media-1",
         mediaType: "video",
         scope: "f",

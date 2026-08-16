@@ -4,17 +4,13 @@ import { useScrollRestore } from "../../../hooks/useScrollRestore";
 import useRememberState from "../../../hooks/useRememberState";
 import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
 import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
 import { getUserByHandle } from "@/features/user/repositories";
 import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
-import { CURRENT_USER } from "../feature-data";
 import { clearClientAuthSession } from "@/application/auth/authSession";
 import {
   navigateWithHomeSnapshot,
   openProfileFromHome,
 } from "../routing/homeNavigation";
-
-function logHomeViewportDebug() {}
 
 /**
  * Creates Home navigation handlers while preserving page memory.
@@ -62,11 +58,7 @@ export default function useHomeNavigationState({
 
   usePersistOnUnmount({
     didRememberRef,
-    persist: () => {
-      const snapshot = rememberHomeState();
-      logHomeViewportDebug("persist-on-unmount", { snapshot });
-      return snapshot;
-    },
+    persist: rememberHomeState,
   });
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
@@ -74,7 +66,6 @@ export default function useHomeNavigationState({
   const handleProfileOpen = useCallback(
     (profile, navigationState = {}) => {
       const snapshot = rememberHomeState();
-      logHomeViewportDebug("open-profile", { profileHandle: profile?.handle ?? null, snapshot });
       openProfileFromHome({
         rememberState: () => snapshot,
         onOpenProfile,
@@ -91,20 +82,13 @@ export default function useHomeNavigationState({
         return;
       }
 
-      if (destinationId === "Perfil") {
-        const currentUser =
-          getUserByHandle(CURRENT_USER_HANDLE) ?? CURRENT_USER;
-        handleProfileOpen(currentUser);
-        return;
-      }
-
       navigateWithHomeSnapshot({
         rememberState: rememberHomeState,
         onNavigate: onNavigateSection,
         destinationId,
       });
     },
-    [handleProfileOpen, onNavigateSection, rememberHomeState]
+    [onNavigateSection, rememberHomeState]
   );
 
   const handleLogout = useCallback(() => {
@@ -129,12 +113,12 @@ export default function useHomeNavigationState({
     navigateWithHomeSnapshot({
       rememberState: rememberHomeState,
       onNavigate: onNavigateSection,
-      destinationId: "Siguiendo",
+      destinationId: "Following",
     });
   }, [onNavigateSection, rememberHomeState]);
 
   const handleOpenExplore = useCallback(() => {
-    handleNavClick("Explorar");
+    handleNavClick("Explore");
   }, [handleNavClick]);
 
   const handleOpenFeaturedSourceProfile = useCallback(

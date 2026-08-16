@@ -76,7 +76,7 @@ export default function ProfilePage({
 
  if (!profile) {
     const emptyMain = (
-      <section className={styles.layoutProfileFeed} aria-label={t("messages.unavailableProfile", {}, "Perfil no disponible")}>
+      <section className={styles.layoutProfileFeed} aria-label={t("messages.unavailableProfile", {}, "Profile unavailable")}>
         <div className={styles.scrollArea}>
           <ProfileUnavailableState
             hasResolvedIdentity={derivedData.hasResolvedIdentity}
@@ -113,14 +113,15 @@ export default function ProfilePage({
   }
 
   const profileMain = (
-    <section className={styles.layoutProfileFeed} aria-label={`${t("nav.items.profile", {}, "Perfil")} ${t("common.of", { name: profile.displayName }, `de ${profile.displayName}`)}`}>
+    <section className={styles.layoutProfileFeed} aria-label={`${t("nav.items.profile", {}, "Profile")} ${t("common.of", { name: profile.displayName }, ` ${profile.displayName}`)}`}>
       <div className={styles.scrollArea}>
         {!isTimelineDetailOpen ? (
           // Hide the header while an embedded timeline detail is open to match
           // the full-column detail pattern used by other interfaces.
           <ProfileHeader
             profile={profile}
-            showProfileBackButton={showBackButton}            isOwnProfile={derivedData.isOwnProfile}
+            showProfileBackButton={showBackButton}            
+            isOwnProfile={derivedData.isOwnProfile}
             isFollowing={detailActions.isFollowing}
             notificationsEnabled={detailActions.notificationsEnabled}
             hasProfileTags={derivedData.hasProfileTags}
@@ -207,7 +208,7 @@ export default function ProfilePage({
             <ConfirmationDialog
               isOpen={detailActions.isUnfollowConfirmOpen}
               title={t("profile.unfollowTitle", { name: derivedData.profileDisplayName }, `Unfollow a ${derivedData.profileDisplayName}`)}
-              description={t("profile.unfollowDescription", {}, "Esta acción detendrá los avisos and the actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde aquí.")}
+              description={t("profile.unfollowDescription", {}, "This will stop notifications and highlighted activity from this profile on your Home feed. You can follow them again anytime from here.")}
               confirmLabel={t("profile.unfollow", {}, "Unfollow")}
               cancelLabel={t("buttons.cancel", {}, "Cancel")}
               onCancel={detailActions.handlers.handleCancelUnfollow}
@@ -215,9 +216,9 @@ export default function ProfilePage({
             />
             <ConfirmationDialog
               isOpen={detailActions.isReputationDialogOpen}
-              title={t("profile.userReputation", {}, "Reputación del usuario")}
-              description={t("profile.reputationDescription", {}, "La reputación va de 0 a 120. Un valor bajo indica noticias falsas o de mala calidad, mientras que un valor alto indica noticias fiables y de buena calidad.")}
-              closeLabel={t("buttons.close", {}, "Cerrar")}
+              title={t("profile.userReputation", {}, "User Reputation")}
+              description={t("profile.reputationDescription", {}, "The reputation score ranges from 0 to 120. A low value indicates an unreliable user, while a high value indicates a highly reliable user.")}
+              closeLabel={t("buttons.close", {}, "Close")}
               onClose={detailActions.handlers.handleCloseReputationDialog}
             />
         </OpinionProfileProvider>

@@ -12,7 +12,6 @@ import { getTrendSinceLabelKey } from "./feature-data/explore.trends";
 import { EXPLORE_TABS } from "./feature-data/explore.tabs";
 import { getInitials } from "../../utils/text";
 import ExploreSearchBar from "../../components/bars/ExploreSearchBar";
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories";
 import { getUserByHandle } from "../../features/user/repositories/selectors";
 import { EXPLORE_LIMITS } from "./feature-data/explore.limits";
 import { buildSearchResultsPath } from "@/application/routing/viewPaths";
@@ -180,7 +179,7 @@ export default function ExplorePage({
     onOpenProfile,
     rememberState: rememberExploreState,
     originView: "explore",
-    originSection: "Explorar",
+    originSection: "Explore",
     markRememberedRef: didRememberRef,
   });
 
@@ -195,26 +194,14 @@ export default function ExplorePage({
     onRequestAddNews,
     onLogout,
     originView: "explore",
-    originSection: "Explorar",
+    originSection: "Explore",
     markRememberOnLogout: false,
     getAddNewsPayload: () => ({
       ...(isSearchActive ? { searchQuery: submittedQuery } : {}),
     }),
   });
 
-  const handleNavigate = (label) => {
-    if (label === "Perfil") {
-      const currentUser = getUserByHandle(CURRENT_USER_HANDLE);
-      handleProfileOpen(currentUser ?? {
-        handle: CURRENT_USER_HANDLE,
-        displayName: "Redacción 24/7",
-        initials: "TU",
-      });
-      return;
-    }
-
-    handleBaseNavigate(label);
-  };
+  const handleNavigate = handleBaseNavigate
 
   if (isSearchActive) {
     const searchTerm = submittedQuery || searchInputValue || "";
@@ -363,7 +350,7 @@ export default function ExplorePage({
                           })}
               </ul>
               <button type="button" className={styles.showMore}>
-                Mostrar más
+                {t("explore.showMore", {}, "Show more")}
               </button>
             </section>
           </div>

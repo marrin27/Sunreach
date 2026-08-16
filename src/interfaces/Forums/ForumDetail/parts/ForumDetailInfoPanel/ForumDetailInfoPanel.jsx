@@ -93,13 +93,13 @@ export function ForumDetailInfoPanel({
             <ProfileActionGroup
               notificationsEnabled={notificationsEnabled}
               onToggleNotifications={onToggleNotifications}
-              notificationsAriaLabel={t("forums.enableNotifications", {}, "Activar notificaciones del foro")}
+              notificationsAriaLabel={t("forums.enableNotifications", {}, "Activar notificaciones del forum")}
               menuItems={forumMenuItems}
-              menuAriaLabel={t("forums.optionsMenu", {}, "Opciones del foro")}
+              menuAriaLabel={t("forums.optionsMenu", {}, "Opciones del forum")}
               primaryLabel={isCurrentUserMember ? t("forums.leave", {}, "Abandonar") : t("forums.join", {}, "Unirme")}
               onPrimaryAction={() => onToggleMembership?.(forum.id)}
               primaryActive={isCurrentUserMember}
-              primaryAriaLabel={isCurrentUserMember ? t("forums.leaveAria", {}, "Abandonar foro") : t("forums.joinAria", {}, "Unirme al foro")}
+              primaryAriaLabel={isCurrentUserMember ? t("forums.leaveAria", {}, "Abandonar forum") : t("forums.joinAria", {}, "Unirme al forum")}
             />
           </div>
         </div>

@@ -32,7 +32,7 @@ describe("useFeedRouteBridge view integration", () => {
     { view: "Explore/SearchResults", pathname: "/explore", search: "?q=ia" },
     { view: "TrendDetail", pathname: "/explore/trend/trend-1", search: "" },
     { view: "Notifications", pathname: "/notifications/tabs/all", search: "" },
-    { view: "ProfileTimeline", pathname: "/@tu_redaccion/tabs/news", search: "" },
+    { view: "ProfileTimeline", pathname: "/u/tu_redaccion/tabs/news", search: "" },
   ];
 
   it.each(cases)("$view: closing media viewer restores previous route and scroll", ({ pathname, search }) => {

@@ -49,12 +49,12 @@ export default function ForumEditorModal({ editorState, refs }) {
       <ForumEditorModalProvider value={{ bannerState, rulesState, formState }}>
         <EntityEditorModal
           isOpen={formState.isOpen}
-          title={formState.mode === "edit" ? t("forums.editForum", {}, "Editar foro") : t("forums.createForum", {}, "Crear foro")}
+          title={formState.mode === "edit" ? t("forums.editForum", {}, "Editar forum") : t("forums.createForum", {}, "Crear forum")}
           titleId="create-forum-title"
           onRequestClose={formState.onClose}
           isSaving={editorState.isSavingForum}
           primaryAction={{
-            label: formState.mode === "edit" ? t("lists.saveChanges", {}, "Guardar cambios") : t("forums.createForum", {}, "Crear foro"),
+            label: formState.mode === "edit" ? t("lists.saveChanges", {}, "Guardar cambios") : t("forums.createForum", {}, "Crear forum"),
             onClick: formState.onSave,
             disabled: !formState.canSave,
           }}
@@ -63,7 +63,7 @@ export default function ForumEditorModal({ editorState, refs }) {
             onClick: formState.onClose,
           }}
           closeConfirmTitle={t("modals.discardChanges", {}, "Descartar cambios")}
-          closeConfirmDescription={t("forums.closeEditorConfirm", {}, "Si cierras ahora, se perderán los cambios del foro. ¿Quieres continuar?")}
+          closeConfirmDescription={t("forums.closeEditorConfirm", {}, "Si cierras ahora, se perderán los cambios del forum. ¿Quieres continuar?")}
         >
           <div className={styles.modalBody}>
             <ForumEditorBannerField />

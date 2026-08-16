@@ -32,15 +32,15 @@ export default function FollowingAside({
         title: t("following.relatedTrendsTitle", {}, "Tendencias relacionadas"),
         titleId: "following-trends-title",
         items: topExploreTrends,
-        onAction: () => onNavigate("Explorar"),
+        onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
       }}
       sources={{
         title: t("following.suggestionsTitle", {}, "Sugerencias para seguir"),
         titleId: "following-suggestions-title",
         items: suggestedSources,
-        headerActionLabel: t("following.exploreSources", {}, "Explorar fuentes"),
+        headerActionLabel: t("following.exploreSources", {}, "Explore sources"),
         headerActionIcon: "fa-solid fa-users",
-        onHeaderAction: () => onNavigate("Explorar"),
+        onHeaderAction: () => onNavigate("Explore"),
         onItemClick: onOpenProfile,
       }}
     />

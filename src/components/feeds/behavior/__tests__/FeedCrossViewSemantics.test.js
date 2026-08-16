@@ -44,7 +44,7 @@ const routedContracts = [
       createForumFeedBehaviorContract({
         entityType: "news",
         openFeedDetail: jest.fn(),
-        resolveRouteContext: () => ({ forum: "foro-tech", scopeType: "forum" }),
+        resolveRouteContext: () => ({ forum: "forum-tech", scopeType: "forum" }),
       }),
   ],
 ];

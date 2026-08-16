@@ -18,6 +18,3 @@ export function FollowingViewRouteStandalone() {
   return <FollowingViewRouteView />;
 }
 
-export default function FollowingRoute() {
-  return <FollowingViewRouteStandalone />;
-}

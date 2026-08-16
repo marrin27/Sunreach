@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { FeedInteractionProvider } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import resolveActiveSection from "@/application/appShell/resolveActiveSection";
@@ -57,8 +57,8 @@ function createDisabledFeedNavigationContract() {
 }
 
 export default function BrowserRouteHost({ children }) {
-  const location = useLocation();
-  const navigate = useNavigate();
+  const location = useClientLocation();
+  const navigate = useClientNavigate();
   const pathname = location.pathname || "/";
   const search = location.search || "";
   const searchParams = useMemo(() => new URLSearchParams(search), [search]);
@@ -110,7 +110,7 @@ export default function BrowserRouteHost({ children }) {
       },
       isProfileNavActive:
         Boolean(authenticatedUserId) &&
-        pathname.startsWith("/@") &&
+        pathname.startsWith("/u/") &&
         searchParams.get("userId") === authenticatedUserId,
       onOpenTrend: (trendId) => navigate(buildTrendPath(trendId)),
       onCloseTrend: () => navigate(EXPLORE_PATH),
@@ -147,7 +147,9 @@ export default function BrowserRouteHost({ children }) {
           },
         })
       );
-    });
+      }).catch(() => {
+      // Keep the disabled fallback contract if the chunk fails to load.
+      });
   }, [appShellValue.activeSection, navigate]);
 
   return (

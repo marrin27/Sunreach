@@ -125,16 +125,16 @@ export default function ProfileHeader({
                 className={styles.editProfileButton}
                 onClick={onOpenEditModal}
               >
-                <i className="fa-solid fa-pen" aria-hidden="true"></i> {t("profile.editProfile", {}, "Editar perfil")}
+                <i className="fa-solid fa-pen" aria-hidden="true"></i> {t("profile.editProfile", {}, "Edit profile")}
               </button>
             ) : (
               <ProfileActionGroup
                 notificationsEnabled={notificationsEnabled}
                 onToggleNotifications={onToggleNotifications}
-                notificationsAriaLabel={t("profile.enableProfileNotifications", {}, "Activar notificaciones del perfil")}
+                notificationsAriaLabel={t("profile.enableProfileNotifications", {}, "Enable profile Notifications")}
                 menuItems={profileMenuItems}
-                menuAriaLabel={t("profile.openProfileMenu", {}, "Abrir menú del perfil")}
-                primaryLabel={isFollowing ? t("profile.following", {}, "Siguiendo") : t("profile.follow", {}, "Seguir")}
+                menuAriaLabel={t("profile.openProfileMenu", {}, "Open profile menu")}
+                primaryLabel={isFollowing ? t("profile.following", {}, "Following") : t("profile.follow", {}, "Follow")}
                 onPrimaryAction={onToggleFollow}
                 primaryActive={isFollowing}
                 primaryAriaLabel={
@@ -154,7 +154,7 @@ export default function ProfileHeader({
               {profile.isVerified ? (
                 <i
                   className={`fa-solid fa-circle-check ${styles.verifiedIcon}`.trim()}
-                  aria-label={t("aria.verifiedAccount", {}, "Cuenta verificada")}
+                  aria-label={t("aria.verifiedAccount", {}, " Verified Account")}
                 ></i>
               ) : null}
             </div>
@@ -219,7 +219,7 @@ export default function ProfileHeader({
               onClick={onOpenReputationDialog}
               aria-haspopup="dialog"
             >
-              <span className={styles.reputationLabel}>{t("profile.reputation", {}, "Reputación")}</span>
+              <span className={styles.reputationLabel}>{t("profile.reputation", {}, "Reputation")}</span>
               <div className={styles.reputationRow}>
                 <div
                   className={styles.reputationBarShell}
@@ -234,7 +234,7 @@ export default function ProfileHeader({
                     max="120"
                     value={reputationValue}
                     readOnly
-                    aria-label={t("profile.reputationLevel", {}, "Nivel de reputación")}
+                    aria-label={t("profile.reputationLevel", {}, "Reputation level")}
                     aria-readonly="true"
                     className={styles.reputationBar}
                   />
@@ -246,7 +246,7 @@ export default function ProfileHeader({
 
           {hasProfileTags ? (
             <div className={styles.tagsBlock}>
-              <span className={styles.tagsLabel}>{t("profile.highlights", {}, "Coberturas destacadas")}</span>
+              <span className={styles.tagsLabel}>{t("profile.highlights", {}, "Highlights")}</span>
               <TagChipList>
                 {profileTags.map((tag) => (
                   <TagChipList.Item key={`${profile.id}-${tag}`}>

@@ -10,7 +10,7 @@ const aria = {
   backToResults: "Volver a los resultados",
   backToList: "Volver a la lista",
   backToHistory: "Volver al historial",
-  backToForums: "Volver a foros",
+  backToForums: "Volver a forums",
   backToExplore: "Volver a explorar",
   backToTrendConversation: "Volver a la conversación de la tendencia",
   openFilters: "Abrir filtros",

@@ -1,7 +1,7 @@
 import styles from "./Lists.module.css";
-import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import { NewsDetailPanel } from "../../components/feeds";
-import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
+import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
+import { NewsDetailPanel } from "@/components/feeds";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import ListDetail from "./ListDetail";
 import AddNewsToListView from "./AddNewsToList";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
@@ -49,7 +49,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
     addingNewsForList ? (
       // The add-news flow temporarily owns the main column. Previewing a
       // candidate news item opens the same detail panel used elsewhere.
-      <section className={styles.addNewsMain} aria-label={t("lists.addNewsMainSectionLabel", {}, "Añadir noticias a una lista")}>
+      <section className={styles.addNewsMain} aria-label={t("lists.addNewsMainSectionLabel", {}, "Add news to a list")}>
         {selectedAddNewsNews ? (
           <NewsDetailPanel
             news={selectedAddNewsNews}
@@ -70,7 +70,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
         )}
       </section>
     ) : (
-      <section className={styles.listsMain} aria-label={t("lists.savedListsMainSectionLabel", {}, "Listas guardadas")}>
+      <section className={styles.listsMain} aria-label={t("lists.savedListsMainSectionLabel", {}, "Saved lists")}>
         <div className={styles.listsColumn}>
           <div className={scrollAreaClassName}>
             {controller.derivedData.selectedNews ? (
@@ -80,7 +80,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
                 className={styles.newsDetailPanel}
                 news={controller.derivedData.selectedNews}
                 onBack={controller.handleCloseSelectedNewsDetail}
-                backButtonAriaLabel="Volver a la lista"
+                backButtonAriaLabel="Back to the list"
                 onEditNews={controller.listDetailContextValue.onEditNews}
                 visibilityRootRef={controller.refs.scrollContainerRef}
                 initialConversationMode={controller.detailConversationMode}

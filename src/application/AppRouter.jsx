@@ -1,5 +1,11 @@
 import { lazy, Suspense } from "react";
-import { Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
+import {
+  useClientLocation,
+  useClientNavigate,
+  useClientParams,
+  useClientSearchParams,
+} from "@/application/routing/clientNavigation";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { HOME_PATH, ROUTE_PATHS } from "@/application/routing/paths";
 import { buildHomeFeedPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
@@ -45,11 +51,10 @@ const FeedEntityRouteHost = lazy(() => import("@/application/routes/connectors/F
 const NotFoundPage = lazy(() => import("@/interfaces/NotFound"));
 
 function useCurrentRoute() {
-  const location = useLocation();
+  const location = useClientLocation();
   return {
     pathname: location.pathname,
     search: location.search,
-    searchWithPrefix: location.search,
     fullPath: `${location.pathname}${location.search}`,
   };
 }
@@ -59,7 +64,7 @@ function HostedRoute({ children }) {
 }
 
 function HomeTabRoute() {
-  const { tab } = useParams();
+  const { tab } = useClientParams();
   return (
     <HostedRoute>
       <HomeViewRouteStandalone pathname={tab ? buildHomeFeedPath(tab) : HOME_PATH} tab={tab} />
@@ -68,8 +73,8 @@ function HomeTabRoute() {
 }
 
 function ExploreRoute() {
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const navigate = useClientNavigate();
+  const searchParams = useClientSearchParams();
   return (
     <HostedRoute>
       <ExploreViewRouteStandalone
@@ -82,8 +87,8 @@ function ExploreRoute() {
 }
 
 function ExploreTabRoute() {
-  const navigate = useNavigate();
-  const { tab } = useParams();
+  const navigate = useClientNavigate();
+  const { tab } = useClientParams();
   return (
     <HostedRoute>
       <ExploreViewRouteStandalone
@@ -96,7 +101,7 @@ function ExploreTabRoute() {
 }
 
 function SearchRoute({ scope = "explore" }) {
-  const navigate = useNavigate();
+  const navigate = useClientNavigate();
   const route = useCurrentRoute();
   const pathname = scope === "forums" ? ROUTE_PATHS.forumsSearch : buildSearchResultsPath();
   return (
@@ -104,7 +109,7 @@ function SearchRoute({ scope = "explore" }) {
       <SearchViewRouteStandalone
         scope={scope}
         pathname={pathname}
-        search={route.searchWithPrefix}
+        search={route.search}
         onNavigatePath={(targetPath) => navigate(targetPath)}
       />
     </HostedRoute>
@@ -112,8 +117,8 @@ function SearchRoute({ scope = "explore" }) {
 }
 
 function TrendRoute() {
-  const navigate = useNavigate();
-  const { trendId } = useParams();
+  const navigate = useClientNavigate();
+  const { trendId } = useClientParams();
   const route = useCurrentRoute();
   return (
     <HostedRoute>
@@ -127,9 +132,9 @@ function TrendRoute() {
 }
 
 function HistoryRoute() {
-  const navigate = useNavigate();
+  const navigate = useClientNavigate();
   const route = useCurrentRoute();
-  const { tab } = useParams();
+  const { tab } = useClientParams();
   return (
     <HostedRoute>
       <HistoryViewRouteStandalone
@@ -142,7 +147,7 @@ function HistoryRoute() {
 }
 
 function NotificationsRoute() {
-  const { tab } = useParams();
+  const { tab } = useClientParams();
   const route = useCurrentRoute();
   return (
     <HostedRoute>
@@ -152,9 +157,9 @@ function NotificationsRoute() {
 }
 
 function ListsRoute() {
-  const navigate = useNavigate();
+  const navigate = useClientNavigate();
   const route = useCurrentRoute();
-  const { listId } = useParams();
+  const { listId } = useClientParams();
   return (
     <HostedRoute>
       <ListsViewRouteStandalone
@@ -167,9 +172,9 @@ function ListsRoute() {
 }
 
 function SettingsRoute() {
-  const navigate = useNavigate();
+  const navigate = useClientNavigate();
   const route = useCurrentRoute();
-  const { section } = useParams();
+  const { section } = useClientParams();
   return (
     <HostedRoute>
       <SettingsViewRouteStandalone
@@ -182,22 +187,22 @@ function SettingsRoute() {
 }
 
 function LoginRoute() {
-  const navigate = useNavigate();
+  const navigate = useClientNavigate();
   const route = useCurrentRoute();
   return (
     <LoginViewRouteStandalone
-      search={route.searchWithPrefix}
+      search={route.search}
       onNavigatePath={(targetPath) => navigate(targetPath, { replace: true })}
     />
   );
 }
 
 function SignUpRoute() {
-  const navigate = useNavigate();
+  const navigate = useClientNavigate();
   const route = useCurrentRoute();
   return (
     <SignUpViewRouteStandalone
-      search={route.searchWithPrefix}
+      search={route.search}
       onNavigatePath={(targetPath) => navigate(targetPath, { replace: true })}
     />
   );

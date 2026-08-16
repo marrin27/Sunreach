@@ -1,6 +1,6 @@
-import { getLinkLabel } from "../../../../features/lists/model/linkLabels";
-import { getListDisplayName } from "../../../../features/lists/model/listFormatting";
-import { formatDisplayHandle } from "../../../../utils/text";
+import { getLinkLabel } from "@/features/lists/model/linkLabels";
+import { getListDisplayName } from "@/features/lists/model/listFormatting";
+import { formatDisplayHandle } from "@/utils/text";
 import { useI18n } from "@/i18n/I18nContext";
 import { getListPermissions } from "../../model/listPermissionsModel";
 import { buildListPreviewModel } from "../../model/listPreviewModel";
@@ -58,7 +58,7 @@ export default function ListsOverviewItem({
           event.preventDefault();
           handleOpenList();
         }}
-        aria-label={t("lists.openList", { name: displayName }, `Abrir la lista ${displayName}`)}
+        aria-label={t("lists.openList", { name: displayName }, `Open the list ${displayName}`)}
       >
         <div className={styles.listEntryContent}>
           <div className={styles.listHeader}>
@@ -77,7 +77,7 @@ export default function ListsOverviewItem({
                     checked={isSelected}
                     disabled={isWatchLater}
                     onChange={() => onToggleSelection(list)}
-                    aria-label={isWatchLater ? t("lists.unavailableForDelete", {}, "Lista no disponible para eliminar") : t("lists.selectList", { name: displayName }, `Seleccionar ${displayName}`)}
+                    aria-label={isWatchLater ? t("lists.unavailableForDelete", {}, "Lists unavailable for deletion") : t("lists.selectList", { name: displayName }, `Select ${displayName}`)}
                   />
                   <span className={styles.listEntryCheckboxIndicator}></span>
                 </label>
@@ -88,7 +88,7 @@ export default function ListsOverviewItem({
                     className={styles.listEntryMenuButton}
                     aria-haspopup="menu"
                     aria-expanded={isMenuOpen}
-                    aria-label={t("lists.actionsFor", { name: displayName }, `Acciones para ${displayName}`)}
+                    aria-label={t("lists.actionsFor", { name: displayName }, `Actions for ${displayName}`)}
                     onClick={(event) => {
                       event.stopPropagation();
                       onToggleMenu(list);
@@ -140,7 +140,7 @@ export default function ListsOverviewItem({
                 <span className={styles.previewHint}>{t("lists.openFullList", {}, "Open full list")}</span>
               </>
             ) : (
-              <span className={styles.previewEmpty}>{t("lists.noSavedPosts", {}, "Aún no hay publicaciones guardadas")}</span>
+              <span className={styles.previewEmpty}>{t("lists.noSavedPosts", {}, "There are not saved posts yet")}</span>
             )}
           </div>
         </div>

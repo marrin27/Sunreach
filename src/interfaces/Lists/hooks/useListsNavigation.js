@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import { getUserByHandle } from "@/features/user/repositories";
-import useViewNavigationActions from "../../../hooks/useViewNavigationActions";
+import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 
 /**
  * Creates navigation callbacks for the Lists interface.
@@ -42,7 +42,7 @@ export default function useListsNavigation({
     onRequestAddNews,
     onLogout,
     originView: "lists",
-    originSection: "Listas",
+    originSection: "Lists",
   });
 
   const handleOpenProfile = useCallback(
@@ -59,7 +59,7 @@ export default function useListsNavigation({
         },
         {
           originView: "lists",
-          originSection: "Listas",
+          originSection: "Lists",
           stateSnapshot: snapshot,
           activeListId: activeList?.id ?? null,
         }

@@ -30,15 +30,15 @@ export default function ProfileAside({ profile, onAsideSearchSubmit, onOpenProfi
         title: t("feed.trendsTitle", {}, "Tendencias"),
         titleId: "profile-trends-title",
         items: trendItems,
-        onAction: () => onNavigate?.("Explorar"),
+        onAction: () => onNavigate?.("Explore"),
       }}
       sources={{
-        title: t("aside.relatedUsersTitle", {}, "Usuarios relacionados"),
+        title: t("aside.relatedUsersTitle", {}, "Related Users"),
         titleId: "profile-featured-sources-title",
         items: relatedUsers,
-        headerActionLabel: t("common.viewAll", {}, "Ver todo"),
+        headerActionLabel: t("common.viewAll", {}, "view all"),
         headerActionIcon: "fa-solid fa-user-group",
-        onHeaderAction: () => onNavigate?.("Siguiendo"),
+        onHeaderAction: () => onNavigate?.("Following"),
         onItemClick: (recommended) => onOpenProfile?.(recommended),
         className: styles.relatedPanel,
       }}

@@ -44,12 +44,12 @@ describe("feedComposerPayload", () => {
         linkItems: [{ id: "link-1", url: "https://noticias.local/contexto" }],
       }),
       composerMode: "noticia",
-      selectedForumIds: ["foro-1"],
+      selectedForumIds: ["forum-1"],
     });
 
     expect(payload.links).toEqual(["https://noticias.local/contexto"]);
     expect(payload.forumVisibility).toEqual({
-      forumIds: ["foro-1"],
+      forumIds: ["forum-1"],
       onlyInForum: true,
     });
   });

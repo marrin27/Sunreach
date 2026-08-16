@@ -1,7 +1,7 @@
-import AvatarPresenceIndicator, { VisuallyHidden } from "../../../../components/uiUtils/AvatarPresenceIndicator";
+import AvatarPresenceIndicator, { VisuallyHidden } from "@/components/uiUtils/AvatarPresenceIndicator";
 import styles from "./FollowingUsersSection.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import { formatDisplayHandle } from "../../../../utils/text";
+import { formatDisplayHandle } from "@/utils/text";
 
 /**
  * Renders the empty state shown when the user isn't following anyone yet.
@@ -19,19 +19,19 @@ function EmptyFollowingState({ onDiscoverPeople }) {
         <i className="fa-solid fa-user-group"></i>
       </span>
       <h2 className={styles.emptyTitle}>
-        {t("following.emptyTitle", {}, "Aún no sigues a nadie")}
+        {t("following.emptyTitle", {}, "You are not following anyone")}
       </h2>
       <p className={styles.emptyDescription}>
         {t(
           "following.emptyDescription",
           {},
-          "Sigue perfiles para ver aquí sus novedades y activar avisos cuando publiquen."
+          "Follow users to see their updates here and enable alerts when they post."
         )}
       </p>
       {onDiscoverPeople ? (
         <button type="button" className={styles.emptyCta} onClick={onDiscoverPeople}>
           <i className="fa-solid fa-compass" aria-hidden="true"></i>
-          {t("following.discoverPeople", {}, "Descubrir perfiles")}
+          {t("following.discoverPeople", {}, "Discover users. ")}
         </button>
       ) : null}
     </div>
@@ -76,7 +76,7 @@ export default function FollowingUsersSection({
       <section className={styles.mainPanel} aria-label={t("following.followedUsers", {}, "Users are you following")}>
         {showFollowLimitNotice ? (
           <p className={styles.followLimitNotice} role="status">
-            {t("following.limitReached", { limit: followingLimit }, `Has alcanzado el máximo de ${followingLimit} perfiles seguidos.`)}
+            {t("following.limitReached", { limit: followingLimit }, `You reached the maximum of ${followingLimit} followed profiles.`)}
           </p>
         ) : null}
 
@@ -101,13 +101,13 @@ export default function FollowingUsersSection({
                   <AvatarPresenceIndicator
                     className={styles.profileAvatarWrapper}
                     hasIndicator={profile.hasUnseenContent && profile.isFollowing}
-                    indicatorLabel={t("following.hasNewPosts", { name: profile.displayName }, `${profile.displayName} tiene publicaciones nuevas`)}
+                    indicatorLabel={t("following.hasNewPosts", { name: profile.displayName }, `${profile.displayName} has new posts`)}
                   >
                     {profile.avatarUrl ? (
                       <img
                         className={styles.profileAvatarImage}
                         src={profile.avatarUrl}
-                        alt={t("following.avatarAlt", { name: profile.displayName }, `Avatar de ${profile.displayName}`)}
+                        alt={t("following.avatarAlt", { name: profile.displayName }, `${profile.displayName} Avatar`)}
                         loading="lazy"
                       />
                     ) : (
@@ -165,12 +165,12 @@ export default function FollowingUsersSection({
                     disabled={!profile.isFollowing && !canFollowMore}
                     aria-label={
                       profile.isFollowing
-                        ? t("following.unfollowAria", { name: profile.displayName }, `Unfollow a ${profile.displayName}`)
-                        : t("following.followAria", { name: profile.displayName }, `Seguir a ${profile.displayName}`)
+                        ? t("following.unfollowAria", { name: profile.displayName }, `Unfollow ${profile.displayName}`)
+                        : t("following.followAria", { name: profile.displayName }, `Follow ${profile.displayName}`)
                     }
                   >
                     <span className={styles.profileFollowLabelDefault} aria-hidden="true">
-                      {profile.isFollowing ? t("following.following", {}, "Siguiendo") : t("following.follow", {}, "Seguir")}
+                      {profile.isFollowing ? t("following.following", {}, "Following") : t("following.follow", {}, "Seguir")}
                     </span>
                     {profile.isFollowing ? (
                       <span className={styles.profileFollowLabelHover} aria-hidden="true">

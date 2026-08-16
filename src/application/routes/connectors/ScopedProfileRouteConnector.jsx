@@ -22,7 +22,7 @@ export default function ScopedProfileRoute({ withTab = false }) {
   const scopeContext =
     params.handle === "me"
       ? { scopeType: "profile", scopeSegment: "me", handle: "me" }
-      : resolveScopeContext(params.handle);
+      : resolveScopeContext(params.handle, "profile");
 
   if (!scopeContext || scopeContext.scopeType !== "profile") {
     return (

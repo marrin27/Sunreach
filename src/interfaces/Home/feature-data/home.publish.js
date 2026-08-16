@@ -4,16 +4,16 @@
  * Contrato de retorno para consumidores como `useComposerState`:
  * - `createdItem`: entidad creada (`news` u `opinion`).
  * - `createdType`: "news" | "opinion".
- * - `forumOnly`: `true` cuando el contenido se publica solo en foro.
+ * - `forumOnly`: `true` cuando el contenido se publica solo en forum.
  * - `shouldAppendToTimeline`: `true` cuando Home debe añadir el resultado al `newsCollection`.
  */
 export async function publishHomeComposerDraft(payload, deps = {}) {
   const {
     createNews,
     currentUser,
-    publishForoDraftOpinion,
-    publishForoDraftPublication,
-    dispatchForoPublishedEvent,
+    publishForumDraftOpinion,
+    publishForumDraftPublication,
+    dispatchForumPublishedEvent,
   } = deps;
 
   const forumVisibility = payload?.forumVisibility ?? null;
@@ -50,13 +50,13 @@ export async function publishHomeComposerDraft(payload, deps = {}) {
 
     if (targetForumIds.length) {
       targetForumIds.forEach((forumId) => {
-        publishForoDraftOpinion?.({
+        publishForumDraftOpinion?.({
           forumId,
           opinion: createdOpinion,
           forumOnly,
         });
       });
-      dispatchForoPublishedEvent?.();
+      dispatchForumPublishedEvent?.();
     }
 
     return {
@@ -71,13 +71,13 @@ export async function publishHomeComposerDraft(payload, deps = {}) {
 
   if (targetForumIds.length) {
     targetForumIds.forEach((forumId) => {
-      publishForoDraftPublication?.({
+      publishForumDraftPublication?.({
         forumId,
         news: newNews,
         forumOnly,
       });
     });
-    dispatchForoPublishedEvent?.();
+    dispatchForumPublishedEvent?.();
   }
 
   return {

@@ -1,7 +1,7 @@
 import styles from "./Following.module.css";
-import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
-import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
+import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
+import ConfirmationDialog from "@/components/uiUtils/ConfirmationDialog";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import FollowingUsersSection from "./parts/FollowingUsersSection/FollowingUsersSection";
 import FollowingAside from "./parts/FollowingAside/FollowingAside";
@@ -91,7 +91,7 @@ export default function FollowingPage() {
         <ConfirmationDialog
           isOpen={detailActions.isUnfollowConfirmOpen}
           title={t("profile.unfollowTitle", { name: detailActions.pendingUnfollowUser?.displayName ?? "" }, "Unfollow {{name}}")}
-          description={t("profile.unfollowDescription", {}, "Esta acción detendrá los avisos and the actividad destacada de este perfil en tu inicio. Podrás volver a seguirlo en cualquier momento desde su ficha.")}
+          description={t("profile.unfollowDescription", {}, "This action will stop notifications and featured activity from this profile from appearing in your feed. You can follow it again at any time from its profile page.")}
           confirmLabel={t("profile.unfollow", {}, "Unfollow")}
           cancelLabel={t("buttons.cancel", {}, "Cancel")}
           onCancel={detailActions.cancelUnfollowConfirm}

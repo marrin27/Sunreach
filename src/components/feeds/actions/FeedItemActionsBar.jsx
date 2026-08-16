@@ -317,7 +317,7 @@ export default function FeedItemActionsBar({
     } catch (error) {
       setInteractions(previousInteractions);
       showFeedback({
-        message: t("feed.actions.error", {}, "No se pudo completar la accion."),
+        message: t("feed.actions.error", {}, "The action could not be completed."),
       });
       // eslint-disable-next-line no-console
       console.warn("Feed interaction failed", error);
@@ -335,20 +335,20 @@ export default function FeedItemActionsBar({
     if (!feedItem?.id) return;
     const isAlreadySaved = isNewsInList(feedItem.id, listId);
     const targetList = getListById(listId);
-    const listName = targetList?.name ?? "lista";
+    const listName = targetList?.name ?? "list";
 
     if (isAlreadySaved) {
       removeNewsFromList(feedItem.id, listId);
       showFeedback({
-        message: `Quitado de "${listName}"`,
-        actionLabel: "Deshacer",
+        message: `Removed de "${listName}"`,
+        actionLabel: "Undo",
         onAction: () => addNewsToList(feedItem, listId),
       });
     } else {
       addNewsToList(feedItem, listId);
       showFeedback({
-        message: `Guardado en "${listName}"`,
-        actionLabel: "Deshacer",
+        message: `Saved in "${listName}"`,
+        actionLabel: "Undo",
         onAction: () => removeNewsFromList(feedItem.id, listId),
       });
     }
@@ -368,7 +368,7 @@ export default function FeedItemActionsBar({
 
     const createdList = createList(listDraft, feedItem);
     showFeedback({
-      message: `Lista "${createdList?.name ?? listDraft.name}" creada`,
+      message: `List "${createdList?.name ?? listDraft.name}" created`,
     });
     setIsCreateModalOpen(false);
   };
@@ -481,8 +481,8 @@ export default function FeedItemActionsBar({
             <button
               type="button"
               className={`${styles.newsActionButton} ${styles.discussionShortcutButton}`.trim()}
-              aria-label={t("feed.addContributionLabel", {}, "Añadir aportación")}
-              title={t("feed.addContributionLabel", {}, "Añadir aportación")}
+              aria-label={t("feed.addContributionLabel", {}, "Add contribution")}
+              title={t("feed.addContributionLabel", {}, "Add contribution")}
               onClick={(event) => {
                 event.stopPropagation();
                 onOpenContribution?.();
@@ -512,7 +512,7 @@ export default function FeedItemActionsBar({
 
           {isSaveMenuOpen && (
             <div className={styles.saveMenu} ref={menuRef} role="menu">
-              <p className={styles.saveMenuHeader}>{t("lists.yourLists", {}, "Tus listas")}</p>
+              <p className={styles.saveMenuHeader}>{t("lists.yourLists", {}, "Your lists")}</p>
               <div className={styles.saveMenuList}>
                 {saveOptions.map((list) => {
                   const displayName = getListDisplayName(list, t);
@@ -550,7 +550,7 @@ export default function FeedItemActionsBar({
                 }}
               >
                 <i className="fa-solid fa-plus" aria-hidden="true"></i>
-                <span>{t("lists.createNew", {}, "Crear nueva lista")}</span>
+                <span>{t("lists.createNew", {}, "Create new list")}</span>
               </button>
             </div>
           )}
@@ -559,8 +559,8 @@ export default function FeedItemActionsBar({
 
       <ListEditorModal
         isOpen={isCreateModalOpen}
-        title={t("lists.createList", {}, "Crear lista")}
-        confirmLabel={t("buttons.create", {}, "Crear")}
+        title={t("lists.createList", {}, "Create list")}
+        confirmLabel={t("buttons.create", {}, "Create")}
         values={listDraft}
         onChange={setListDraft}
         onCancel={handleCancelCreateList}

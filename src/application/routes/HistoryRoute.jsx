@@ -73,11 +73,3 @@ export function HistoryViewRouteStandalone({ pathname = HISTORY_PATH, tab, onNav
   );
 }
 
-/**
- * Default History route entry.
- *
- * @returns {import("react").ReactElement} History route.
- */
-export default function HistoryRoute() {
-  return <HistoryViewRouteStandalone />;
-}

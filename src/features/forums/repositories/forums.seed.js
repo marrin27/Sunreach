@@ -5,7 +5,7 @@ import rawForums from "@docs/mongodb-model/collections/forums.json";
 
 /**
  * Canonical forum identity fields keyed by routeSlug, derived from docs/.
- * Used to override any diverging fields in FOROS_BASE.
+ * Used to override any diverging fields in FORUMS_BASE.
  * @type {Map<string, Object>}
  */
 const DOCS_FORUMS_BY_SLUG = new Map(
@@ -22,7 +22,7 @@ export const FORUM_MEMBER_LIMIT = 20;
  * Number of feed entities grouped into one Forum detail list item.
  * @type {number}
  */
-export const FORO_NEWS_GROUP_SIZE = 2;
+export const FORUM_NEWS_GROUP_SIZE = 2;
 
 /**
  * Forum membership role identifiers used by selectors and mutations.
@@ -42,7 +42,7 @@ export const FORUM_ROLE = {
  *
  * @type {Array<Object>}
  */
-export const FOROS_BASE = [
+export const FORUMS_BASE = [
   {
     id: "alertas-urbanas-en-tiempo-real",
     title: "Alertas urbanas en tiempo real",
@@ -287,7 +287,7 @@ export const FOROS_BASE = [
  *
  * @type {Object<string, Array<string>>}
  */
-export const FOROS_BY_TAB = {
+export const FORUMS_BY_TAB = {
   "para-ti": [
     "alertas-urbanas-en-tiempo-real",
     "economia-cotidiana-y-consumo",
@@ -369,13 +369,13 @@ const hydrateForum = (forum) => {
  *
  * @type {Map<string, Object>}
  */
-export const FOROS_INDEX = new Map(FOROS_BASE.map((forum) => [forum.id, hydrateForum(forum)]));
+export const FORUMS_INDEX = new Map(FORUMS_BASE.map((forum) => [forum.id, hydrateForum(forum)]));
 
 /**
  * Featured source users shown in aside panels for forum-compatible views.
  * @type {Array<Object>}
  */
-export const FOROS_FEATURED_SOURCES = [
+export const FORUMS_FEATURED_SOURCES = [
   "@tu_redaccion",
   "@agenciaglobal",
   "@BilbaoVigilante",
@@ -397,19 +397,19 @@ export const FOROS_FEATURED_SOURCES = [
  * Session-local forum publications created through composer flows.
  * @type {Array<Object>}
  */
-export const FORO_DRAFT_PUBLICATIONS = [];
+export const FORUM_DRAFT_PUBLICATIONS = [];
 
 /**
  * Session-local forum opinions created through composer flows.
  * @type {Array<Object>}
  */
-export const FORO_DRAFT_OPINIONS = [];
+export const FORUM_DRAFT_OPINIONS = [];
 
 /**
  * Seeded and session-local official forum communications.
  * @type {Array<Object>}
  */
-export const FORO_DRAFT_COMMUNICATIONS = [
+export const FORUM_DRAFT_COMMUNICATIONS = [
   {
     id: "alertas-urbanas-en-tiempo-real-communication-seed-1",
     context:

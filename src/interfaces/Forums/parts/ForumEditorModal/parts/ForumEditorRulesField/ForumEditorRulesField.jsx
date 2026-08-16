@@ -37,7 +37,7 @@ export default function ForumEditorRulesField() {
       </EditorFieldHeader>
       <EditorEditableList>
         {(rules ?? []).length === 0 ? (
-          <EditorEmptyMessage>{t("forum.addRuleEmpty", {}, "AÃ±ade la primera norma del foro.")}</EditorEmptyMessage>
+          <EditorEmptyMessage>{t("forum.addRuleEmpty", {}, "AÃ±ade la primera norma del forum.")}</EditorEmptyMessage>
         ) : (
           rules.map((rule, index) => (
             <EditorEditableItem key={`forum-rule-${index}`}>
@@ -45,7 +45,7 @@ export default function ForumEditorRulesField() {
                 type="text"
                 value={rule}
                 onChange={(event) => onRuleChange(index, event.target.value)}
-                placeholder={t("forum.forumRules", {}, "Norma del foro")}
+                placeholder={t("forum.forumRules", {}, "Norma del forum")}
               />
               <EditorEditableActions>
                 <EditorRemoveButton

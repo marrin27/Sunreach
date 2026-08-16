@@ -2,16 +2,16 @@
  * Public barrel for the `forums` feature domain.
  *
  * Purpose:
- * - Encapsula la lógica de dominio de Foros: resolución de foros, reglas,
+ * - Encapsula la lógica de dominio de Forums: resolución de forums, reglas,
  *   membresías y contenido específico del dominio.
  * - Es la fachada pública que consumen: Home, el enrutador y adaptadores de
- *   rutas cuando se resuelven entidades relacionadas con foros.
+ *   rutas cuando se resuelven entidades relacionadas con forums.
  *
  * Public exports (via `repositories/index.js`):
- * - getAllForos()
- * - getForoById(id)
- * - getForoByRouteOrId(routeId)
- * - getForoRules(forumId)
+ * - getAllForums()
+ * - getForumById(id)
+ * - getForumByRouteOrId(routeId)
+ * - getForumRules(forumId)
  * - createForum(), toggleForumMembership(), etc.
  *
  * Import rule:

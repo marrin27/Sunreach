@@ -33,7 +33,7 @@ export default function useProfileViewNavigation({
     onOpenProfile,
     rememberState: rememberProfileState,
     originView: "profile",
-    originSection: "Perfil",
+    originSection: "Profile",
     markRememberedRef: didRememberRef,
   });
 
@@ -45,7 +45,7 @@ export default function useProfileViewNavigation({
     onLogout,
     onSubmitGlobalSearch,
     originView: "profile",
-    originSection: "Perfil",
+    originSection: "Profile",
   });
 
   const handleHeaderSearch = useCallback(

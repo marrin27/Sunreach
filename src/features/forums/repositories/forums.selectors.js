@@ -2,7 +2,7 @@ import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
 import { normalizeUserHandle } from "../../user/repositories/normalizers";
 import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "@/api/apiRepository";
 import { MAX_FORUM_RULES } from "./forums.constants";
-import { FOROS_BY_TAB, FOROS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./forums.seed";
+import { FORUMS_BY_TAB, FORUMS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./forums.seed";
 
 /**
  * Normalizes a forum route token for route/id comparisons.
@@ -27,13 +27,13 @@ function normalizeForumRouteToken(value) {
  * @param {string} tabId - Forum tab identifier such as `para-ti` or `nacional`.
  * @returns {Array<Object>} Hydrated forum records for the requested tab.
  */
-export const getForosForTab = (tabId) => {
-  const orderedIds = FOROS_BY_TAB[tabId] ?? [];
+export const getForumsForTab = (tabId) => {
+  const orderedIds = FORUMS_BY_TAB[tabId] ?? [];
   if (orderedIds.length) {
-    return orderedIds.map((id) => FOROS_INDEX.get(id)).filter(Boolean);
+    return orderedIds.map((id) => FORUMS_INDEX.get(id)).filter(Boolean);
   }
 
-  return Array.from(FOROS_INDEX.values());
+  return Array.from(FORUMS_INDEX.values());
 };
 
 /**
@@ -42,10 +42,10 @@ export const getForosForTab = (tabId) => {
  * @param {string} tabId Forum tab id.
  * @returns {Promise<Array<Object>>} Forum records.
  */
-export const listForosForTab = (tabId) =>
+export const listForumsForTab = (tabId) =>
   resolveApiOrMock({
     path: `/forums/tabs/${encodeURIComponent(tabId ?? "")}`,
-    mockResolver: () => getForosForTab(tabId),
+    mockResolver: () => getForumsForTab(tabId),
     validate: isArrayPayload,
     fallbackLabel: "forums tab",
   });
@@ -55,17 +55,17 @@ export const listForosForTab = (tabId) =>
  *
  * @returns {Array<Object>} All forum records from the simulated backend index.
  */
-export const getAllForos = () => Array.from(FOROS_INDEX.values());
+export const getAllForums = () => Array.from(FORUMS_INDEX.values());
 
 /**
  * Retrieves every forum from the backend or mock repository.
  *
  * @returns {Promise<Array<Object>>} Forum records.
  */
-export const listAllForos = () =>
+export const listAllForums = () =>
   resolveApiOrMock({
     path: "/forums",
-    mockResolver: getAllForos,
+    mockResolver: getAllForums,
     validate: isArrayPayload,
     fallbackLabel: "forums",
   });
@@ -76,11 +76,11 @@ export const listAllForos = () =>
  * @param {string} forumId - Canonical forum id.
  * @returns {Object|null} Forum record, or null when no forum exists.
  */
-export const getForoById = (forumId) => {
+export const getForumById = (forumId) => {
   if (!forumId) {
     return null;
   }
-  return FOROS_INDEX.get(forumId) ?? null;
+  return FORUMS_INDEX.get(forumId) ?? null;
 };
 
 /**
@@ -89,14 +89,14 @@ export const getForoById = (forumId) => {
  * @param {string} forumId Canonical forum id.
  * @returns {Promise<Object|null>} Forum record or null.
  */
-export const fetchForoById = (forumId) => {
+export const fetchForumById = (forumId) => {
   if (!forumId) {
     return Promise.resolve(null);
   }
 
   return resolveApiOrMock({
     path: `/forums/${encodeURIComponent(forumId)}`,
-    mockResolver: () => getForoById(forumId),
+    mockResolver: () => getForumById(forumId),
     validate: (payload) => payload === null || isObjectPayload(payload),
     fallbackLabel: "forum",
   });
@@ -111,7 +111,7 @@ export const fetchForoById = (forumId) => {
  * @param {string} forumRouteId - Route id candidate from navigation.
  * @returns {Object|null} Matching forum record, or null when unresolved.
  */
-export const getForoByRouteId = (forumRouteId) => {
+export const getForumByRouteId = (forumRouteId) => {
   if (!forumRouteId) {
     return null;
   }
@@ -119,7 +119,7 @@ export const getForoByRouteId = (forumRouteId) => {
   const normalizedCandidate = normalizeForumRouteToken(forumRouteId);
 
   return (
-    Array.from(FOROS_INDEX.values()).find((forum) => {
+    Array.from(FORUMS_INDEX.values()).find((forum) => {
       const normalizedRouteId = normalizeForumRouteToken(forum.routeId);
       const normalizedForumId = normalizeForumRouteToken(forum.id);
       return normalizedRouteId === normalizedCandidate || normalizedForumId === normalizedCandidate;
@@ -136,12 +136,12 @@ export const getForoByRouteId = (forumRouteId) => {
  * @param {string} forumRouteIdOrId - Route id or canonical id candidate.
  * @returns {Object|null} Matching forum record, or null when unresolved.
  */
-export const getForoByRouteOrId = (forumRouteIdOrId) => {
+export const getForumByRouteOrId = (forumRouteIdOrId) => {
   if (!forumRouteIdOrId) {
     return null;
   }
 
-  return getForoByRouteId(forumRouteIdOrId) ?? getForoById(forumRouteIdOrId) ?? null;
+  return getForumByRouteId(forumRouteIdOrId) ?? getForumById(forumRouteIdOrId) ?? null;
 };
 
 /**
@@ -150,8 +150,8 @@ export const getForoByRouteOrId = (forumRouteIdOrId) => {
  * @param {string} forumId - Canonical forum id.
  * @returns {Array<string>} Forum rules trimmed to `MAX_FORUM_RULES`.
  */
-export const getForoRules = (forumId) => {
-  const forum = getForoById(forumId);
+export const getForumRules = (forumId) => {
+  const forum = getForumById(forumId);
   return Array.isArray(forum?.rules) ? forum.rules.slice(0, MAX_FORUM_RULES) : [];
 };
 
@@ -163,7 +163,7 @@ export const getForoRules = (forumId) => {
  * @returns {string|null} Forum role id, or null when the handle is not a member.
  */
 export const getForumRoleForHandle = (forumId, handle = CURRENT_USER_HANDLE) => {
-  const forum = getForoById(forumId);
+  const forum = getForumById(forumId);
   const normalizedHandle = normalizeUserHandle(handle);
   if (!forum || !normalizedHandle) return null;
 
@@ -178,13 +178,13 @@ export const getForumRoleForHandle = (forumId, handle = CURRENT_USER_HANDLE) => 
  * @param {string} handle - User handle to search for.
  * @returns {Array<Object>} Forums containing the handle in their members list.
  */
-export const getForosByMemberHandle = (handle) => {
+export const getForumsByMemberHandle = (handle) => {
   const normalizedHandle = normalizeUserHandle(handle);
   if (!normalizedHandle) {
     return [];
   }
 
-  return Array.from(FOROS_INDEX.values()).filter((forum) =>
+  return Array.from(FORUMS_INDEX.values()).filter((forum) =>
     forum.members.some((member) => normalizeUserHandle(member.handle) === normalizedHandle)
   );
 };
@@ -203,6 +203,6 @@ export const getForumMemberLimit = () => FORUM_MEMBER_LIMIT;
  * @returns {boolean} True when the user has not reached the forum limit.
  */
 export const canCreateOrJoinMoreForums = (handle = CURRENT_USER_HANDLE) =>
-  getForosByMemberHandle(handle).length < FORUM_MEMBER_LIMIT;
+  getForumsByMemberHandle(handle).length < FORUM_MEMBER_LIMIT;
 
 export { FORUM_ROLE };

@@ -4,7 +4,7 @@
 import ForumsPage from "@/interfaces/Forums";
 import DynamicScopedViewRoute from "@/application/state/DynamicScopedViewRoute";
 import usePageMemory from "@/application/state/usePageMemory";
-import { getForoByRouteOrId } from "@/features/forums/repositories";
+import { getForumByRouteOrId } from "@/features/forums/repositories";
 import { readNavigationContext, resolveSafeReturnPath } from "@/application/routing/query";
 import { normalizeForumDetailTab, normalizeForumsTab } from "@/application/routing/tabs/forumsTabs";
 import { FORUMS_PATH } from "@/application/routing/paths";
@@ -45,15 +45,15 @@ function resolveForumsRouteContract(pathname = FORUMS_PATH, search = "") {
 export function ForumsViewRouteView({ pathname, search = "", tab, forumId, forumTab, onNavigatePath }) {
   const { memory } = usePageMemory("forums", {});
   const resolvedTab = normalizeForumsTab(tab ?? memory.activeTab);
-  const resolvedRouteForum = forumId ? getForoByRouteOrId(forumId) : null;
+  const resolvedRouteForum = forumId ? getForumByRouteOrId(forumId) : null;
   const resolvedForumId = forumId ? resolvedRouteForum?.id ?? null : memory.activeForumId;
   const resolvedForumTab = normalizeForumDetailTab(forumTab ?? memory.activeForumTab);
   const searchParams = new URLSearchParams(search);
   const routeTopic = searchParams.get("topic") ?? undefined;
   const resolvedTopic = routeTopic ?? memory.activeTopicFilter;
   const routeKey = resolvedForumId
-    ? `forums:detail:${resolvedForumId}:${resolvedForumTab ?? "opiniones"}`
-    : `forums:overview:${resolvedTab ?? "inicio"}:${resolvedTopic ?? "para-ti"}`;
+    ? `forums:detail:${resolvedForumId}:${resolvedForumTab ?? "opinions"}`
+    : `forums:overview:${resolvedTab ?? "Home"}:${resolvedTopic ?? "for-you"}`;
   const routeContract = resolveForumsRouteContract(pathname, search);
 
   return (
@@ -95,13 +95,4 @@ export function ForumsViewRouteStandalone({ pathname = FORUMS_PATH, search = "",
       onNavigatePath={onNavigatePath}
     />
   );
-}
-
-/**
- * Default Forums route entry.
- *
- * @returns {import("react").ReactElement} Forums route.
- */
-export default function ForumsRoute() {
-  return <ForumsViewRouteStandalone />;
 }

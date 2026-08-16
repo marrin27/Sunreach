@@ -10,7 +10,7 @@ describe("buildProfileNavigationPath", () => {
       { currentPath: "/history/tabs/news" }
     );
 
-    expect(path).toBe("/@radardeportivo?returnTo=%2Fhistory%2Ftabs%2Fnews");
+    expect(path).toBe("/u/radardeportivo?returnTo=%2Fhistory%2Ftabs%2Fnews");
   });
 
   it("mantiene userId para que perfiles de feeds backend carguen su endpoint", () => {
@@ -20,7 +20,7 @@ describe("buildProfileNavigationPath", () => {
     );
 
     expect(path).toBe(
-      "/@metropolitana24h?userId=user-backend-24&returnTo=%2Fhistory%2Ftabs%2Fnews"
+      "/u/metropolitana24h?userId=user-backend-24&returnTo=%2Fhistory%2Ftabs%2Fnews"
     );
   });
 
@@ -30,7 +30,7 @@ describe("buildProfileNavigationPath", () => {
       { currentPath: "/forums" }
     );
 
-    expect(path).toBe("/@sevillamueve?returnTo=%2Fforums");
+    expect(path).toBe("/u/sevillamueve?returnTo=%2Fforums");
   });
 
   it("construye la ruta de perfil propio con el id backend de auth", () => {
@@ -39,6 +39,6 @@ describe("buildProfileNavigationPath", () => {
       handle: "@BilbaoVigilante",
     });
 
-    expect(path).toBe("/@bilbaovigilante?userId=575e8f13e45c19f089180676");
+    expect(path).toBe("/u/bilbaovigilante?userId=575e8f13e45c19f089180676");
   });
 });

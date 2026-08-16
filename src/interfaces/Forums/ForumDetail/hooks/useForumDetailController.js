@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useI18n } from "@/i18n/I18nContext";
-import { FORUM_ROLE } from "../../../../features/forums/repositories";
+import { FORUM_ROLE } from "@/features/forums/repositories";
 import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
 import { normalizeUserHandle } from "@/features/user/repositories";
 
@@ -175,19 +175,19 @@ export function useForumDetailController({
     () => [
       {
         id: "share-forum",
-        label: t("forums.menu.shareForum", {}, "Compartir foro"),
-        onClick: () => onShowFeedback?.({ message: t("forums.feedback.linkCopied", {}, "Enlace de foro copiado.") }),
+        label: t("forums.menu.shareForum", {}, "Share forum"),
+        onClick: () => onShowFeedback?.({ message: t("forums.feedback.linkCopied", {}, "Forum link copiado.") }),
       },
       {
         id: "mute-forum",
-        label: t("forums.menu.muteForum", {}, "Silenciar foro"),
-        onClick: () => onShowFeedback?.({ message: t("forums.feedback.notificationsMuted", {}, "Notificaciones del foro silenciadas.") }),
+        label: t("forums.menu.muteForum", {}, "Silenciar forum"),
+        onClick: () => onShowFeedback?.({ message: t("forums.feedback.notificationsMuted", {}, "Forum notifications muted.") }),
       },
       ...(canPublishCommunication
         ? [
             {
               id: "publish-communication",
-              label: t("forums.menu.publishCommunication", {}, "Publicar comunicación"),
+              label: t("forums.menu.publishCommunication", {}, "Publish communication"),
               onClick: () => onRequestForumCommunication?.(forum.id),
             },
           ]
@@ -196,7 +196,7 @@ export function useForumDetailController({
         ? [
             {
               id: "edit-forum",
-              label: t("forums.menu.editForum", {}, "Editar foro"),
+              label: t("forums.menu.editForum", {}, "Edit forum"),
               onClick: () => onRequestEditForum?.(forum.id),
             },
           ]
@@ -231,8 +231,8 @@ export function useForumDetailController({
 
     return [
       { id: FORUM_ROLE.ADMIN, label: t("forums.roles.admin", {}, "Admin"), items: byRole[FORUM_ROLE.ADMIN] },
-      { id: FORUM_ROLE.MODERATOR, label: t("forums.roles.moderators", {}, "Moderadores"), items: byRole[FORUM_ROLE.MODERATOR] },
-      { id: FORUM_ROLE.MEMBER, label: t("forums.roles.members", {}, "Miembros"), items: byRole[FORUM_ROLE.MEMBER] },
+      { id: FORUM_ROLE.MODERATOR, label: t("forums.roles.moderators", {}, "Moderators"), items: byRole[FORUM_ROLE.MODERATOR] },
+      { id: FORUM_ROLE.MEMBER, label: t("forums.roles.members", {}, "Members"), items: byRole[FORUM_ROLE.MEMBER] },
     ].filter((section) => section.items.length > 0);
   }, [forum?.members, t]);
 
@@ -245,7 +245,7 @@ export function useForumDetailController({
       {
         id: `${member.handle}-open-profile`,
         icon: "fa-regular fa-user",
-        label: t("aside.viewProfile", {}, "Ver perfil"),
+        label: t("aside.viewProfile", {}, "View profile"),
         onClick: () => onOpenProfile?.(member.profile),
       },
     ];
@@ -261,8 +261,8 @@ export function useForumDetailController({
         id: `${member.handle}-toggle-mod`,
         icon: member.role === FORUM_ROLE.MODERATOR ? "fa-solid fa-user-minus" : "fa-solid fa-user-plus",
         label: member.role === FORUM_ROLE.MODERATOR
-          ? t("forums.menu.removeModerator", {}, "Quitar moderador")
-          : t("forums.menu.assignModerator", {}, "Nombrar moderador"),
+          ? t("forums.menu.removeModerator", {}, "Remove moderador")
+          : t("forums.menu.assignModerator", {}, "Assign moderador"),
         onClick: () =>
           onUpdateMemberRole?.({
             forumId: forum.id,
@@ -278,7 +278,7 @@ export function useForumDetailController({
         roleItems.push({
           id: `${member.handle}-make-admin`,
           icon: "fa-solid fa-shield",
-          label: t("forums.menu.assignAdmin", {}, "Nombrar admin"),
+          label: t("forums.menu.assignAdmin", {}, "Assign admin"),
           onClick: () =>
             onTransferAdmin?.({ forumId: forum.id, targetHandle: member.handle }),
         });
@@ -290,7 +290,7 @@ export function useForumDetailController({
           {
             id: `${member.handle}-expel`,
             icon: "fa-solid fa-user-xmark",
-            label: t("forums.menu.expel", {}, "Expulsar"),
+            label: t("forums.menu.expel", {}, "Expel"),
             onClick: () =>
               onModerateMember?.({
                 forumId: forum.id,
@@ -301,7 +301,7 @@ export function useForumDetailController({
           {
             id: `${member.handle}-ban`,
             icon: "fa-solid fa-ban",
-            label: t("forums.menu.ban", {}, "Banear"),
+            label: t("forums.menu.ban", {}, "Ban"),
             onClick: () =>
               onModerateMember?.({
                 forumId: forum.id,

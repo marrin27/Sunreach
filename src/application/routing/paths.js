@@ -2,9 +2,10 @@
  * Central contract for navigable application paths.
  *
  * Route builders outside this file should compose these path factories instead
- * of duplicating string templates. Dynamic segment defaults use Next-style
- * placeholder names so the same contract is readable in tests and docs.
- */
+ * of duplicating string templates. Dynamic segment defaults use colon-prefixed
+ * placeholder names (react-router-dom style) so the same contract is readable
+ * in tests and docs.
+*/
 export const ROUTE_PATHS = {
   login: "/login",
   home: "/home",
