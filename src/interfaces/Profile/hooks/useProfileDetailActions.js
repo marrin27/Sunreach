@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 
 import { useFollowState } from "./useFollowState";
-import useModalState from "../../../hooks/useModalState";
+import useModalState from "@/hooks/useModalState";
 
 /**
  * Owns modal and action state for profile header/detail controls.

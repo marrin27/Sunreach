@@ -49,7 +49,7 @@ export default function FeedItemCommentComposer({
   return (
     <div
       className={combineClassNames(styles.inlineReplyComposer, className)}
-      aria-label={t("comments.replyComposerLabel", {}, "Responder comentario")}
+      aria-label={t("comments.replyComposerLabel", {}, "Responder comment")}
     >
       <div className={styles.inlineReplyComposerBody} data-target-key={composerKey}>
         <div className={styles.inlineReplyComposerAvatar} aria-hidden="true">

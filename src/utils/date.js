@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, I18N_STORAGE_KEY } from "../i18n/resources";
+import { DEFAULT_LOCALE, I18N_STORAGE_KEY } from "@/i18n/resources";
 
 /**
  * App locale ids mapped to Intl locale ids.

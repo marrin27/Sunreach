@@ -1,13 +1,13 @@
 import styles from "./History.module.css";
 import { useMemo } from "react";
-import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../components/feeds";
+import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
+import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "@/components/feeds";
 import HistoryAside from "./parts/HistoryAside/HistoryAside";
-import useParallelAsideScroll from "../../hooks/useParallelAsideScroll";
+import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
-import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import useHistoryController from "./hooks/useHistoryController";
 import { HISTORY_TABS } from "./feature-data/history.tabs";
 import HistoryTabs from "./parts/HistoryTabs/HistoryTabs";
@@ -71,7 +71,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
             visibilityRootRef={contentRegionRef}
             initialConversationMode={detailConversationMode}
             initialSelectedCommentId={selectedCommentId}
-            autoFocusComposer={detailConversationMode === "discursion"}
+            autoFocusComposer={detailConversationMode === "contribution"}
           />
         ) : (
           <>

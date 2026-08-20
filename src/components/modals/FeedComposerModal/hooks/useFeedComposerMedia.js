@@ -8,8 +8,8 @@ import {
 import {
   getMediaValidationMessage,
   validateMediaFile,
-} from "../../../../utils/mediaValidation";
-import { uploadMediaFile } from "../../../../features/media/repositories";
+} from "@/utils/mediaValidation";
+import { uploadMediaFile } from "@/features/media/repositories";
 
 /**
  * Releases browser object URLs created for local composer previews.

@@ -32,7 +32,7 @@ function adaptParentComment(comment = {}) {
     text: comment.text ?? "",
     likes: Number(comment.likes ?? 0),
     dislikes: Number(comment.dislikes ?? 0),
-    mode: comment.mode ?? "comentarios",
+    mode: comment.mode ?? "comments",
     intent: comment.intent ?? null,
     replies: Array.isArray(comment.replies) ? comment.replies : [],
     repliesLimit: Number(comment.repliesLimit ?? 0),

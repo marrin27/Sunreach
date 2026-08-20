@@ -72,7 +72,7 @@ export default function useListsDetailActions({
 }) {
   const { t } = useI18n();
   const [selectedAddNewsNews, setLocalSelectedAddNewsNews] = useState(null);
-  const [addNewsConversationMode, setLocalAddNewsConversationMode] = useState("comentarios");
+  const [addNewsConversationMode, setLocalAddNewsConversationMode] = useState("comments");
   const [addingNewsForList, setLocalAddingNewsForList] = useState(null);
 
   const handleSelectNews = useCallback(

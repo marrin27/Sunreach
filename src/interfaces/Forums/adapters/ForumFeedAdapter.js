@@ -1,5 +1,5 @@
 import openFeedDetailIfAvailable from "@/application/navigation/bridges/feed/openFeedDetailIfAvailable";
-import { resolveFeedMediaOptions } from "../../../components/feeds/behavior/feedBehaviorAdapterUtils";
+import { resolveFeedMediaOptions } from "@/components/feeds/behavior/feedBehaviorAdapterUtils";
 
 /**
  * Creates the Forum feed behavior contract.

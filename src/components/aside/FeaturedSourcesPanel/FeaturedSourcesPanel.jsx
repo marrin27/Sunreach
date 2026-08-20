@@ -1,6 +1,6 @@
 import styles from "./FeaturedSourcesPanel.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import { formatDisplayHandle } from "../../../utils/text";
+import { formatDisplayHandle } from "@/utils/text";
 
 /**
  * Reusable panel for featured profile sources in asides.

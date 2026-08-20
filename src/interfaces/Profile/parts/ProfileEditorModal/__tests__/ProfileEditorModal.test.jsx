@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import ProfileEditorModal from "../ProfileEditorModal";
 
-jest.mock("../../../../../components/modals/MediaCropModal", () => ({
+jest.mock("@/components/modals/MediaCropModal", () => ({
   MediaCropModal: function MockMediaCropModal({ name, onConfirm, onClose }) {
     return (
       <div role="dialog" aria-label="crop-modal">

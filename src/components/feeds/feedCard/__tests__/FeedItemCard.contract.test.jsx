@@ -114,7 +114,7 @@ describe("Feed styles contract", () => {
           newsedAt: "2026-01-20T11:00:00.000Z",
           likes: 10,
           dislikes: 1,
-          mode: "discursion",
+          mode: "contribution",
           replies: [],
           attachments: {
             media: [],

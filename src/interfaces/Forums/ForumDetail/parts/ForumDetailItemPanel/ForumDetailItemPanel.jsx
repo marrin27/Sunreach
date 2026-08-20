@@ -1,4 +1,4 @@
-import { IconButton } from "../../../../../components/uiUtils/IconButton";
+import { IconButton } from "@/components/uiUtils/IconButton";
 import styles from "./ForumDetailItemPanel.module.css";
 
 /**

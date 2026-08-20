@@ -54,7 +54,7 @@ export function FeedDetailPanel({
   contentComponentProps = {},
   visibilityRootRef,
   variant = "default",
-  initialConversationMode = "comentarios",
+  initialConversationMode = "comments",
   initialSelectedCommentId = null,
   autoFocusComposer = false,
   onMediaSelect,

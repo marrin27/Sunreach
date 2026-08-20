@@ -1,9 +1,9 @@
 import {LISTS_OVERVIEW_DATASET } from "../lists";
 import { normalizeListShape, normalizeNewsShape, normalizeUserShape } from "@/contracts";
 import { USER_DATASET } from "../users";
-import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../features/feeds/repositories/feedDocumentRepository";
+import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "@/features/feeds/repositories/feedDocumentRepository";
 import commentsCollection from "../../../docs/mongodb-model/collections/comments.json";
-import reactionsCollection from "../../../docs/mongodb-model/collections/reactions.json";
+import reactionsCollection from "../../../docs/mongodb-model/collections/feed_interactions.json";
 import reportsCollection from "../../../docs/mongodb-model/collections/reports.json";
 import listItemsCollection from "../../../docs/mongodb-model/collections/listItems.json";
 import notificationsCollection from "../../../docs/mongodb-model/collections/notifications.json";
@@ -392,7 +392,7 @@ describe("schema governance contract", () => {
     });
   });
 
-  test("valida contrato normalizado de news y comentarios", () => {
+  test("valida contrato normalizado de news y comments", () => {
     const newsFeed = listFeedDocuments().filter((feed) => feed.type === "news");
     expect(newsFeed.length).toBeGreaterThan(0);
     newsFeed.forEach((feed, newsIndex) => {

@@ -169,7 +169,7 @@ export default function ProfileTimeline({
         onBack={handleCloseNewsDetail}
         backButtonAriaLabel={t("aria.backButton", {}, "Back to previous view")}
         initialConversationMode={detailConversationMode}
-        autoFocusComposer={detailConversationMode === "discursion"}
+        autoFocusComposer={detailConversationMode === "contribution"}
       />
     );
   }

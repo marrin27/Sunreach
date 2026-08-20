@@ -8,7 +8,7 @@ import {
   EditorField,
   EditorFieldHeader,
   EditorRemoveButton,
-} from "../../../../../../components/modals/EntityEditorModal";
+} from "@/components/modals/EntityEditorModal";
 import { useI18n } from "@/i18n/I18nContext";
 import { useForumEditorRulesState } from "../../context/ForumEditorModalContext";
 import styles from "./ForumEditorRulesField.module.css";

@@ -1,11 +1,11 @@
 import { useCallback, useMemo, useRef } from "react";
 
-import { useScrollRestore } from "../../../hooks/useScrollRestore";
-import useRememberState from "../../../hooks/useRememberState";
-import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
-import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
+import { useScrollRestore } from "@/hooks/useScrollRestore";
+import useRememberState from "@/hooks/useRememberState";
+import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
+import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import { getUserByHandle } from "@/features/user/repositories";
-import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
+import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { clearClientAuthSession } from "@/application/auth/authSession";
 import {
   navigateWithHomeSnapshot,

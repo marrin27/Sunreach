@@ -122,9 +122,9 @@ describe("FeedRouteService and viewPaths", () => {
     expect(
       buildHistoryNewsDetailPath("historial-news-2", {
         tabId: "news",
-        conversation: "discursion",
+        conversation: "contribution",
       })
-    ).toBe("/history/tabs/news?newsId=historial-news-2&conversation=discursion");
+    ).toBe("/history/tabs/news?newsId=historial-news-2&conversation=contribution");
   });
 
 });

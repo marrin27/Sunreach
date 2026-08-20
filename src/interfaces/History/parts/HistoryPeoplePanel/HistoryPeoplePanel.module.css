@@ -80,13 +80,13 @@
 }
 
 .personName {
-  composes: compactDisplayName from "../../../../styles/NewsOpinionHeaderBody.module.css";
+  composes: compactDisplayName from "@/styles/NewsOpinionHeaderBody.module.css";
   font-weight: 700;
   color: var(--secondary-color);
 }
 
 .personHandle {
-  composes: compactHandle from "../../../../styles/NewsOpinionHeaderBody.module.css";
+  composes: compactHandle from "@/styles/NewsOpinionHeaderBody.module.css";
   font-size: 0.95rem;
   color: var(--muted-text);
 }

@@ -13,14 +13,14 @@ describe("HistoryFeedAdapter", () => {
     });
     const news = { id: "historial-news-1" };
 
-    const result = contract.onOpenDetail(news, { conversationMode: "discursion" });
+    const result = contract.onOpenDetail(news, { conversationMode: "contribution" });
 
     expect(result).toBe(true);
     expect(rememberHistoryState).toHaveBeenCalled();
     expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
-      options: { conversationMode: "discursion" },
+      options: { conversationMode: "contribution" },
     });
     expect(onFallbackDetail).not.toHaveBeenCalled();
   });

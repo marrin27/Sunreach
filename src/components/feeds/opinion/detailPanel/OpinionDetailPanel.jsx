@@ -9,7 +9,7 @@ import { buildInitials } from "./opinionDetailFormatters";
 import buildOpinionDetailConfig from "./opinionDetailConfig";
 import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
 import { buildOpinionAfterNews, buildPollOptionToggler } from "../parts/buildOpinionAfterNews";
-import { resolveNewsedAt } from "../../../../contracts/dateContract";
+import { resolveNewsedAt } from "@/contracts/dateContract";
 
 /**
  * Adapts an opinion entity into the shared feed detail panel.
@@ -56,7 +56,6 @@ export default function OpinionDetailPanel({
     selectedPollOptions,
     displayName,
     handle,
-    initials,
     conclusions,
     decorateComments,
     displayedPositions,
@@ -185,7 +184,6 @@ export default function OpinionDetailPanel({
   id: opinion.id,
   displayName: displayName ?? "",
   handle: handle ?? "",
-  initials,
   avatarUrl: createdByUser.avatarUrl ?? opinion.avatarUrl ?? null,
   avatarColor: createdByUser.avatarColor ?? opinion.avatarColor ?? null,
   text: safeOpinion.context,

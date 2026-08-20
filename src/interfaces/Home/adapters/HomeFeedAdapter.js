@@ -1,5 +1,5 @@
 import openFeedDetailIfAvailable from "@/application/navigation/bridges/feed/openFeedDetailIfAvailable";
-import { resolveFeedMediaOptions } from "../../../components/feeds/behavior/feedBehaviorAdapterUtils";
+import { resolveFeedMediaOptions } from "@/components/feeds/behavior/feedBehaviorAdapterUtils";
 
 /**
  * Creates the Home feed behavior contract.
@@ -41,7 +41,7 @@ export function createHomeFeedBehaviorContract({
     if (openedOnRoute) return openedOnRoute;
 
     setSelectedNewsId?.(entity.id);
-    if (options?.conversationMode === "discursion") {
+    if (options?.conversationMode === "contribution") {
       openDiscussion?.(entity.id);
     }
     return null;

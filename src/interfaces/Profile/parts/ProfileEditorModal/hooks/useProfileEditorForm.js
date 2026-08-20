@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import useModalState from "../../../../../hooks/useModalState";
+import useModalState from "@/hooks/useModalState";
 import {
   addCoverTagDraft,
   applyConfirmedCrop,

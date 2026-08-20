@@ -73,7 +73,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
   const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   const [selectedNewsId, setSelectedNewsId] = useState(resolvedInitialSelectedNewsId);
   const [selectedCommentId, setSelectedCommentId] = useState(null);
-  const [detailConversationMode, setDetailConversationMode] = useState("comentarios");
+  const [detailConversationMode, setDetailConversationMode] = useState("comments");
   const [historyNews, setHistoryNews] = useState(HISTORY_NEWS);
   const [historyPeople, setHistoryPeople] = useState(HISTORY_PEOPLE);
 
@@ -201,9 +201,9 @@ export function useHistoryController({ onNavigatePath } = {}) {
     setSelectedNewsId(nextSelectedNewsId);
     setSelectedCommentId(nextSelectedNewsId ? resolvedInitialSelectedCommentId ?? null : null);
     setDetailConversationMode(
-      nextSelectedNewsId && resolvedInitialConversationMode === "discursion"
-        ? "discursion"
-        : "comentarios"
+      nextSelectedNewsId && resolvedInitialConversationMode === "contribution"
+        ? "contribution"
+        : "comments"
     );
   }, [
     newsById,
@@ -347,7 +347,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     // unavailable, while preserving the same conversation/comment options.
     setSelectedNewsId(news.id);
     setSelectedCommentId(options.initialSelectedCommentId ?? options.commentId ?? null);
-    setDetailConversationMode(options.conversationMode === "discursion" ? "discursion" : "comentarios");
+    setDetailConversationMode(options.conversationMode === "contribution" ? "contribution" : "comments");
   }, []);
 
   const historyFeedBehaviorContract = useMemo(
@@ -366,7 +366,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
       return;
     }
 
-    historyFeedBehaviorContract.onOpenDetail(news, { conversationMode: "discursion" });
+    historyFeedBehaviorContract.onOpenDetail(news, { conversationMode: "contribution" });
   };
 
   const handleEditNews = (news) => {
@@ -396,7 +396,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     setSelectedNewsId(null);
     setSelectedCommentId(null);
     closeFeedDetail?.();
-    setDetailConversationMode("comentarios");
+    setDetailConversationMode("comments");
     onNavigatePath?.(buildHistoryTabPath(HISTORY_TAB_IDS.NEWS));
   };
 

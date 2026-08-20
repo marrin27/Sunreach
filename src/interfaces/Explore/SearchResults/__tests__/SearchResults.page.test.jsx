@@ -18,7 +18,7 @@ jest.mock("../feature-data/searchResults.selectors", () => {
   };
 });
 
-jest.mock("../../../../layout/AppThreeColumnScreen", () => ({
+jest.mock("@/layout/AppThreeColumnScreen", () => ({
   __esModule: true,
   default: function MockAppThreeColumnScreen({ sidebar, main, aside }) {
     return (
@@ -31,13 +31,13 @@ jest.mock("../../../../layout/AppThreeColumnScreen", () => ({
   },
 }));
 
-jest.mock("../../../../components/menus/NavigationSidebar", () => ({
+jest.mock("@/components/menus/NavigationSidebar", () => ({
   NavigationSidebar: function MockNavigationSidebar() {
     return <nav aria-label="mock-sidebar" />;
   },
 }));
 
-jest.mock("../../../../components/aside/FeaturedSourcesPanel", () => ({
+jest.mock("@/components/aside/FeaturedSourcesPanel", () => ({
   __esModule: true,
   default: function MockFeaturedSourcesPanel({ items, onItemClick }) {
     return (
@@ -51,7 +51,7 @@ jest.mock("../../../../components/aside/FeaturedSourcesPanel", () => ({
   },
 }));
 
-jest.mock("../../../../components/bars/ExploreSearchBar", () => ({
+jest.mock("@/components/bars/ExploreSearchBar", () => ({
   __esModule: true,
   default: function MockExploreSearchBar({ value, onSubmit }) {
     return (
@@ -63,7 +63,7 @@ jest.mock("../../../../components/bars/ExploreSearchBar", () => ({
   },
 }));
 
-jest.mock("../../../../components/feeds", () => ({
+jest.mock("@/components/feeds", () => ({
   NewsDetailPanel: function MockNewsDetailPanel({ news, onBack }) {
     return (
       <article>

@@ -2,11 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import IconButton from "../../uiUtils/IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
-import { formatRelativeTime } from "../../../utils/date";
-import { getUserByHandle } from "../../../features/user/repositories/selectors";
+import { formatRelativeTime } from "@/utils/date";
+import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
-import { resolveNewsedAt } from "../../../contracts/dateContract";
+import { resolveNewsedAt } from "@/contracts/dateContract";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";
@@ -36,10 +36,10 @@ export default function ReplyModal({
   stanceOptions = [],
   stanceValue = null,
   onStanceChange,
-  initialMode = "comentarios",
+  initialMode = "comments",
 }) {
   const { t } = useI18n();
-  const [mode, setMode] = useState("comentarios");
+  const [mode, setMode] = useState("comments");
   const [text, setText] = useState("");
   const [discussionIntent, setDiscussionIntent] = useState("aclarar");
   const [isAddingLink, setIsAddingLink] = useState(false);
@@ -74,7 +74,7 @@ export default function ReplyModal({
       // Reinitialize transient draft state on every open. Persistent reply
       // state belongs to the caller, not to this modal instance.
       setText("");
-      setMode(allowDiscussion && initialMode === "discursion" ? "discursion" : "comentarios");
+      setMode(allowDiscussion && initialMode === "contribution" ? "contribution" : "comments");
       setIsAddingLink(false);
       setDiscussionIntent("aclarar");
       setIsComposerFocused(false);
@@ -90,8 +90,8 @@ export default function ReplyModal({
   }, [allowDiscussion, initialMode, isOpen, otherStanceOption.id, stanceValue]);
 
   useEffect(() => {
-    if (!allowDiscussion && mode !== "comentarios") {
-      setMode("comentarios");
+    if (!allowDiscussion && mode !== "comments") {
+      setMode("comments");
     }
   }, [allowDiscussion, mode]);
 
@@ -114,7 +114,7 @@ export default function ReplyModal({
   const newsedAt = resolveNewsedAt(news);
   const newsTime = news?.relativeTime ?? (newsedAt ? formatRelativeTime(newsedAt) : "");
   const composerClassName = `${styles.replyComposer} ${isComposerFocused ? styles.replyComposerFocused : ""}`.trim();
-  const isDiscussionMode = allowDiscussion && mode === "discursion";
+  const isDiscussionMode = allowDiscussion && mode === "contribution";
   const hasStanceOptions = stanceSelectOptions.length > 0;
   const sanitizeStanceDraft = (value) =>
     value.replace(/[^\p{L}\p{N}\s]/gu, "").slice(0, 30);
@@ -196,21 +196,21 @@ export default function ReplyModal({
                   <div className={styles.replyComposerModes}>
                     <button
                       type="button"
-                      className={`${styles.replyModeButton} ${mode === "comentarios" ? styles.replyModeButtonActive : ""}`.trim()}
-                      onClick={() => setMode("comentarios")}
-                      aria-pressed={mode === "comentarios"}
+                      className={`${styles.replyModeButton} ${mode === "comments" ? styles.replyModeButtonActive : ""}`.trim()}
+                      onClick={() => setMode("comments")}
+                      aria-pressed={mode === "comments"}
                     >
                       <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
-                      <span>{t("feed.replyTypeComment", {}, "Comentario")}</span>
+                      <span>{t("feed.replyTypeComment", {}, "comment")}</span>
                     </button>
                     <button
                       type="button"
-                      className={`${styles.replyModeButton} ${mode === "discursion" ? styles.replyModeButtonActive : ""}`.trim()}
-                      onClick={() => setMode("discursion")}
-                      aria-pressed={mode === "discursion"}
+                      className={`${styles.replyModeButton} ${mode === "contribution" ? styles.replyModeButtonActive : ""}`.trim()}
+                      onClick={() => setMode("contribution")}
+                      aria-pressed={mode === "contribution"}
                     >
                       <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>
-                      <span>{t("feed.replyTypeContribution", {}, "Aportación")}</span>
+                      <span>{t("feed.replyTypeContribution", {}, "Contribution")}</span>
                     </button>
                   </div>
                 ) : null}
@@ -220,8 +220,8 @@ export default function ReplyModal({
                     className={styles.replyComposerTextarea}
                     placeholder={
                       isDiscussionMode
-                        ? t("feed.discussionContributionPlaceholder", {}, "Escribe una aportación pública")
-                        : t("feed.publicCommentPlaceholder", {}, "Escribe un comentario público…")
+                        ? t("feed.discussionContributionPlaceholder", {}, "Escribe una contribution pública")
+                        : t("feed.publicCommentPlaceholder", {}, "Escribe un comment público…")
                     }
                     value={text}
                     onChange={(event) => {
@@ -353,7 +353,7 @@ export default function ReplyModal({
                   }}
                 >
                   {isDiscussionMode
-                    ? t("feed.contributeAction", {}, "Aportar")
+                    ? t("feed.contributeAction", {}, "contribute")
                     : t("composer.publish", {}, "Publicar")}
                 </button>
               </div>

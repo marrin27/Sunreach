@@ -124,7 +124,7 @@ export default function FeedCommunityNote({
   const communityContributions = Array.isArray(news?.comments)
     ? news.comments.filter(
         (comment) =>
-          comment?.mode === "discursion" &&
+          comment?.mode === "contribution" &&
           typeof comment?.text === "string" &&
           comment.text.trim().length > 0
       )
@@ -165,7 +165,7 @@ export default function FeedCommunityNote({
             onOpenContribution(highlightedContribution);
           }}
         >
-          {t("feed.viewFullContribution", {}, "Ver aportación completa")}
+          {t("feed.viewFullContribution", {}, "Ver contribution completa")}
         </button>
       ) : null}
 

@@ -1,8 +1,7 @@
 import { useMemo } from "react";
 
 import { FOLLOWING_LIMITS } from "../feature-data/following.limits";
-import { FOLLOWING_USERS } from "../../../features/following/repositories/followingRepository";
-import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
+import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import {
   buildFollowingUsers,
   buildInitialProfilePreferences,

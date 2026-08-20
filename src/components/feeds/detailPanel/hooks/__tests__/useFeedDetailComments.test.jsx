@@ -8,7 +8,7 @@ const newsFixture = {
       id: "c1",
       displayName: "Ana",
       handle: "@ana",
-      text: "Comentario 1",
+      text: "comment 1",
       newsedAt: "2026-01-10T10:00:00.000Z",
       likes: 5,
       dislikes: 1,
@@ -29,7 +29,7 @@ const newsFixture = {
       id: "c2",
       displayName: "Beto",
       handle: "@beto",
-      text: "Comentario 2",
+      text: "comment 2",
       newsedAt: "2026-01-11T10:00:00.000Z",
       likes: 1,
       dislikes: 0,
@@ -45,7 +45,7 @@ function setupHook(overrides = {}) {
       currentNews: newsFixture,
       localReplies: {},
       resolvedAllowDiscussion: true,
-      conversationMode: "comentarios",
+      conversationMode: "comments",
       initialSelectedCommentId: null,
       onReplySelect: jest.fn(),
       renderReactionButtons: undefined,
@@ -91,7 +91,7 @@ describe("useFeedDetailComments", () => {
     expect(result.current.preparedComments.map((comment) => comment.id)).toEqual(["c1", "c2"]);
   });
 
-  test("toggle like/dislike de comentario y reply sin mutar estado previo", () => {
+  test("toggle like/dislike de comment y reply sin mutar estado previo", () => {
     const { result } = setupHook();
 
     const initialCommentReactions = result.current.commentReactions;

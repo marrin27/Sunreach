@@ -12,13 +12,13 @@ import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInte
  * 
  * @param {Object} config - Configuration object
  * @param {string} [config.initialSelectedId=null] - Initial selected entity ID
- * @param {string} [config.initialConversationMode='comentarios'] - Initial conversation mode ('comentarios' or 'discursion')
+ * @param {string} [config.initialConversationMode='comments'] - Initial conversation mode ('comments' or 'contribution')
  * @param {boolean} [config.routeFirst=true] - If true, prefer route-based detail (openFeedDetail); if false, use local state
  * @returns {Object} State and action object
  */
 export function useDetailSelection({
   initialSelectedId = null,
-  initialConversationMode = "comentarios",
+  initialConversationMode = "comments",
   routeFirst = true,
 } = {}) {
   const { openFeedDetail } = useFeedInteraction();
@@ -28,7 +28,7 @@ export function useDetailSelection({
   const shouldUseRouteDetail = routeFirst && typeof openFeedDetail === "function";
 
   const openDetail = useCallback((id, options = {}) => {
-    const nextMode = options?.conversationMode === "discursion" ? "discursion" : "comentarios";
+    const nextMode = options?.conversationMode === "contribution" ? "contribution" : "comments";
     if (shouldUseRouteDetail) {
       return;
     }
@@ -41,12 +41,12 @@ export function useDetailSelection({
       return;
     }
     setSelectedId(id ?? null);
-    setDetailConversationMode("discursion");
+    setDetailConversationMode("contribution");
   }, [shouldUseRouteDetail]);
 
   const closeDetail = useCallback(() => {
     setSelectedId(null);
-    setDetailConversationMode("comentarios");
+    setDetailConversationMode("comments");
   }, []);
 
   return {

@@ -1,4 +1,4 @@
-import { formatNumber } from "../../../../../utils/numbers";
+import { formatNumber } from "@/utils/numbers";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumDetailNewsList.module.css";
 

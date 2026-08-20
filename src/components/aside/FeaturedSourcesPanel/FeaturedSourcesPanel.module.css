@@ -91,7 +91,7 @@
 }
 
 .name {
-  composes: compactDisplayName from "../../../styles/NewsOpinionHeaderBody.module.css";
+  composes: compactDisplayName from "@/styles/NewsOpinionHeaderBody.module.css";
   font-size: 0.98rem;
   font-weight: 600;
   color: var(--secondary-color);
@@ -101,7 +101,7 @@
 }
 
 .handle {
-  composes: compactHandle from "../../../styles/NewsOpinionHeaderBody.module.css";
+  composes: compactHandle from "@/styles/NewsOpinionHeaderBody.module.css";
   font-size: var(--font-size-caption);
   color: var(--muted-text);
 }

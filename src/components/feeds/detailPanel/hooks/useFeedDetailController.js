@@ -316,7 +316,7 @@ export function useFeedDetailController({
     setLocalReplies({});
     resetCommentPagination(resolvedNews);
     setThreadNotice(null);
-    if (autoFocusComposer && nextComposerMode === "discursion") {
+    if (autoFocusComposer && nextComposerMode === "contribution") {
       requestAnimationFrame(() => focusInlineComposer());
     }
   }, [
@@ -338,7 +338,7 @@ export function useFeedDetailController({
   }, [selectedCommentId, threadNotice?.commentId]);
 
   useEffect(() => {
-    if (conversationMode === "discursion") setSelectedCommentId(null);
+    if (conversationMode === "contribution") setSelectedCommentId(null);
   }, [conversationMode, setSelectedCommentId]);
 
   const updateReplyDraftForTarget = useCallback((commentId, value, target) => {

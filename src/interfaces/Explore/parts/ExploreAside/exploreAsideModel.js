@@ -1,14 +1,4 @@
-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { getInitials } from "@/utils/text";
-
-/**
- * Returns the standard trend items used in the Explore aside.
- *
- * @returns {Array<Object>} Explore trend items.
- */
-export function buildExploreAsideTrends() {
-  return getExploreParaTiTopTrends();
-}
 
 /**
  * Maps community voices into aside source panel items.

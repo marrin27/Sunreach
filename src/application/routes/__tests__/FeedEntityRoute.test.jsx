@@ -48,7 +48,7 @@ describe("FeedEntityRoute", () => {
       <FeedEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "x" }} />
     );
 
-    await findByTestId("not-found");
+    await findByTestId("not-found").toBeInTheDocument();
   });
 
   it("renders NotFoundPage when the request fails", async () => {
@@ -58,6 +58,6 @@ describe("FeedEntityRoute", () => {
       <FeedEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />
     );
 
-    await findByTestId("not-found");
+    await findByTestId("not-found").toBeInTheDocument();
   });
 });

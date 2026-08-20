@@ -1,5 +1,5 @@
 import { useState } from "react";
-import useModalState from "../../../hooks/useModalState";
+import useModalState from "@/hooks/useModalState";
 
 /**
  * Owns create/edit modal state for user lists.

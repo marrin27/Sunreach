@@ -1,5 +1,5 @@
 import { useI18n } from "@/i18n/I18nContext";
-import { formatDisplayHandle } from "../../../../utils/text";
+import { formatDisplayHandle } from "@/utils/text";
 import styles from "./HistoryPeoplePanel.module.css";
 
 /**

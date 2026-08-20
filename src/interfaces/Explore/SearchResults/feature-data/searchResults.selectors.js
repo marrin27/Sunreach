@@ -1,6 +1,6 @@
-import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "../../../../features/search/repositories/search.repository";
-import { translateStatic } from "../../../../i18n/translateStatic";
-import { toNewsTimestamp } from "../../../../contracts/dateContract";
+import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "@/features/search/repositories/search.repository";
+import { translateStatic } from "@/i18n/translateStatic";
+import { toNewsTimestamp } from "@/contracts/dateContract";
 
 export const SEARCH_RESULT_TABS = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },

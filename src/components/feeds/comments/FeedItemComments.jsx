@@ -276,8 +276,8 @@ function FeedItemCommentsContent({
 
   if (!normalizedComments.length) {
     return (
-      <section className={listSectionClassName} aria-label={t("comments.sectionLabel", {}, "Comentarios")}>
-        <p className={styles.commentEmpty}>{t("comments.empty", {}, "No hay comentarios aún")}</p>
+      <section className={listSectionClassName} aria-label={t("comments.sectionLabel", {}, "comments")}>
+        <p className={styles.commentEmpty}>{t("comments.empty", {}, "No hay comments aún")}</p>
       </section>
     );
   }
@@ -304,7 +304,7 @@ function FeedItemCommentsContent({
   );
 
   return (
-    <section className={listSectionClassName} aria-label={t("comments.sectionLabel", {}, "Comentarios")}>
+    <section className={listSectionClassName} aria-label={t("comments.sectionLabel", {}, "comments")}>
       <div className={styles.commentListWrapper}>
         <ul className={styles.commentList}>
           {normalizedComments.map((comment) => {
@@ -346,8 +346,7 @@ function FeedItemCommentsContent({
                   >
                     <CommentAvatar
                       avatarUrl={commentUser?.avatarUrl ?? comment.avatarUrl}
-                      initials={commentUser?.initials ?? comment.initials}
-                      displayName={commentUser?.displayName ?? comment.displayName}
+                      avatarColor={commentUser?.avatarColor ?? comment.avatarColor}                      displayName={commentUser?.displayName ?? comment.displayName}
                       handle={commentUser?.handle ?? comment.handle}
                     />
                   </button>
@@ -375,7 +374,7 @@ function FeedItemCommentsContent({
                     {activeReplyTarget?.commentId === comment.id && !activeReplyTarget?.replyId ? (
                       <FeedItemCommentComposer
                         target={{ commentId: comment.id }}
-                        placeholder={t("comments.replyPlaceholder", {}, "Responder a este comentario...")}
+                        placeholder={t("comments.replyPlaceholder", {}, "Responder a este comment...")}
                         value={replyDrafts[comment.id] ?? ""}
                         onChange={handleReplyDraftChange}
                         onSubmit={handleReplyDraftSubmit}

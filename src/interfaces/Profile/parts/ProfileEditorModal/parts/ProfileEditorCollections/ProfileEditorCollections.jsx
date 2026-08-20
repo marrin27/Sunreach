@@ -8,9 +8,9 @@ import {
   EditorField,
   EditorFieldHeader,
   EditorRemoveButton,
-} from "../../../../../../components/modals/EntityEditorModal";
-import TagChip, { TagChipList } from "../../../../../../components/uiUtils/TagChip";
-import { TAG_CHIP_LIMITS } from "../../../../../../components/uiUtils/TagChip/tagChipConfig";
+} from "@/components/modals/EntityEditorModal";
+import TagChip, { TagChipList } from "@/components/uiUtils/TagChip";
+import { TAG_CHIP_LIMITS } from "@/components/uiUtils/TagChip/tagChipConfig";
 import styles from "./ProfileEditorCollections.module.css";
 
 /**

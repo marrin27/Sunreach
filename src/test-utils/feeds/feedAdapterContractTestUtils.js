@@ -2,7 +2,7 @@ import {
   FEED_INTERACTION_ACTION,
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
-} from "../../components/feeds/behavior/FeedInteractionRouter";
+} from "@/components/feeds/behavior/FeedInteractionRouter";
 
 /**
  * Expects that openFeedDetail was called with the specified parameters.

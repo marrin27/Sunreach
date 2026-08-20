@@ -55,7 +55,7 @@ export default function NotificationsPage() {
               onBack={detailActions.handleCloseDetail}
               backButtonAriaLabel={t("notifications.backToNotifications", {}, "Back to notifications")}
               visibilityRootRef={refs.contentRegionRef}
-              initialConversationMode="comentarios"
+              initialConversationMode="comments"
               initialSelectedCommentId={selectedCommentId}
             />
           ) : (

@@ -4,7 +4,7 @@ import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext"
 import { I18nProvider } from "@/i18n/I18nContext";
 import FeedComposerModal from "../FeedComposerModal";
 
-jest.mock("../../../../utils/mediaValidation", () => ({
+jest.mock("@/utils/mediaValidation", () => ({
   getMediaValidationMessage: jest.fn(() => "Archivo no valido"),
   validateMediaFile: jest.fn(async () => ({
     isValid: true,

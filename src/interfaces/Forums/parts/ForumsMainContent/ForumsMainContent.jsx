@@ -1,6 +1,6 @@
-import { NewsDetailPanel } from "../../../../components/feeds";
-import ContextNoticeBar from "../../../../components/bars/ContextNoticeBar";
-import { SEARCH_INPUT_LIMITS } from "../../../../features/search/config/searchLimits";
+import { NewsDetailPanel } from "@/components/feeds";
+import ContextNoticeBar from "@/components/bars/ContextNoticeBar";
+import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
 import { ForumDetailProvider } from "../../contexts/ForumDetailContext";
 import ForumDetailView from "../../ForumDetail";
 import ForumsHomeTab from "../ForumsHomeTab/ForumsHomeTab";
@@ -43,11 +43,11 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
     return (
       <NewsDetailPanel
         news={detailSelection.selectedHomeNews}
-        backButtonAriaLabel={t("forums.backToHome", {}, "Volver al inicio de forums")}
+        backButtonAriaLabel={t("forums.backToHome", {}, "Back to forums home")}
         onBack={detailSelection.handleCloseHomeFeedNewsDetail}
         visibilityRootRef={refs.scrollContainerRef}
         initialConversationMode={detailSelection.newsDetailConversationMode}
-        autoFocusComposer={detailSelection.newsDetailConversationMode === "discursion"}
+        autoFocusComposer={detailSelection.newsDetailConversationMode === "contribution"}
       />
     );
   }
@@ -71,8 +71,8 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
       {filters.forumLimitNotice ? (
         <ContextNoticeBar
           text={filters.forumLimitNotice}
-          actionLabel={t("buttons.close", {}, "Cerrar")}
-          actionAriaLabel={t("forums.closeNotice", {}, "Cerrar aviso")}
+          actionLabel={t("buttons.close", {}, "Close")}
+          actionAriaLabel={t("forums.closeNotice", {}, "Close warning")}
           onAction={filters.clearForumLimitNotice}
         />
       ) : null}

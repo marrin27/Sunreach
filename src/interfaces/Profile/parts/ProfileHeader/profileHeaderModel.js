@@ -1,4 +1,4 @@
-import { formatNumber } from "../../../../utils/numbers";
+import { formatNumber } from "@/utils/numbers";
 
 /**
  * Spanish month names accepted by legacy `joined` profile strings.

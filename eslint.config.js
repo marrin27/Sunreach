@@ -93,6 +93,20 @@ export default [
 },
 {
   files: [
+    "**/*.test.{js,jsx}",
+    "**/*.spec.{js,jsx}",
+    "**/__tests__/**/*.{js,jsx}"
+  ],
+
+  rules: {
+    "jest/expect-expect": [
+      "warn",
+      { assertFunctionNames: ["expect", "expectOpenFeedDetailCall"] }
+    ]
+  }
+},
+{
+  files: [
     "**/*.contract.test.{js,jsx}"
   ],
 

@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
-import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
-import useRememberState from "../../../hooks/useRememberState";
-import { useScrollRestore } from "../../../hooks/useScrollRestore";
-import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
+import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
+import useRememberState from "@/hooks/useRememberState";
+import { useScrollRestore } from "@/hooks/useScrollRestore";
+import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import useFollowingDerivedData from "./useFollowingDerivedData";
 import useFollowingDetailActions from "./useFollowingDetailActions";
 import useFollowingNavigation from "./useFollowingNavigation";
@@ -14,7 +14,7 @@ import {
   getFollowingUsers,
   listFollowingUsers,
   FOLLOWING_SUGGESTIONS,
-} from "../../../features/following/repositories/followingRepository";
+} from "@/features/following/repositories/followingRepository";
 
 /**
  * Coordinates the Following interface.

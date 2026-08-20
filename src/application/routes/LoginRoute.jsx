@@ -2,7 +2,6 @@
  * @file Application route for LoginPage.
  */
 import LoginPage from "@/interfaces/Login";
-import { useNavigate } from "react-router-dom";
 import { useUiStore } from "@/application/state/uiStore";
 import { resolveAuthFromPath } from "@/application/auth/authSession";
 import { HOME_PATH } from "@/application/routing/paths";
@@ -18,7 +17,6 @@ import { HOME_PATH } from "@/application/routing/paths";
  */
 export function LoginViewRouteView({ search = "", stateFrom = null, onNavigatePath } = {}) {
   const { setIsAuthenticated } = useUiStore();
-  const navigate = useNavigate();
 
   const handleLogin = () => {
     setIsAuthenticated(true);
@@ -28,7 +26,7 @@ export function LoginViewRouteView({ search = "", stateFrom = null, onNavigatePa
       fallbackPath: HOME_PATH,
     });
 
-    navigate(targetPath, { replace: true });
+    onNavigatePath?.(targetPath)
   };
 
   return <LoginPage onLogin={handleLogin} />;

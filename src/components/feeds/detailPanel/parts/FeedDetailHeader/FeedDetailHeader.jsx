@@ -28,7 +28,7 @@ export default function FeedDetailHeader({
       <span className={styles.newsDetailTitle}>{title}</span>
       {shouldShowReply ? (
         <button type="button" className={styles.newsDetailReplyButton} onClick={onReply}>
-          Comentar
+          comment
         </button>
       ) : null}
     </header>

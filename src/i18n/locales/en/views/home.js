@@ -13,7 +13,7 @@ const home = {
   feedTabsAria: "Feed type at home",
   viewAllSources: "View all",
   removeFilterLabel: "Remove filter",
-  removeFilterAria: "Remove news filter",
+  removeFilterAria: "Remove feed filter",
   noRecentNews: "No recent news from this subscription.",
   noNewsAvailable: "No news available yet.",
   emptyForumNews: "There is no news in your forums yet.",

@@ -1,4 +1,4 @@
-import { SecondaryOptionsMenu } from "../../../../../components/menus/SecondaryOptionsMenu";
+import { SecondaryOptionsMenu } from "@/components/menus/SecondaryOptionsMenu";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumDetailMembersPanel.module.css";
 

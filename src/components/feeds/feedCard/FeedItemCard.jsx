@@ -7,7 +7,7 @@ import {
   repostFeedItem,
   voteFeedItem,
 } from "@/features/feeds/repositories";
-import { getUserByHandle } from "../../../features/user/repositories/selectors";
+import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
 import FeedItemHeader from "./parts/FeedItemHeader/FeedItemHeader";
 import FeedItemBody from "./parts/FeedItemBody/FeedItemBody";
@@ -247,7 +247,7 @@ function BaseFeedItemCard({
   const contextOpenProfile = useNewsProfileAction();
   const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems, item?.id);
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
-  const [replyModalInitialMode, setReplyModalInitialMode] = useState("comentarios");
+  const [replyModalInitialMode, setReplyModalInitialMode] = useState("comments");
   const defaultSelectHandler =
     itemType === ITEM_TYPE.opinion ? openOpinionDetail : openNewsDetail;
   const handlePrimarySelect =
@@ -403,13 +403,13 @@ function BaseFeedItemCard({
     mediaViewer.openMediaViewer(index);
   };
 
-  const handleOpenReplyModal = (mode = "comentarios") => {
-    setReplyModalInitialMode(mode === "discursion" ? "discursion" : "comentarios");
+  const handleOpenReplyModal = (mode = "comments") => {
+    setReplyModalInitialMode(mode === "contribution" ? "contribution" : "comments");
     setIsReplyModalOpen(true);
   };
 
   const handleOpenCommunityContribution = () => {
-    executeDetailOpen({ conversationMode: "discursion" });
+    executeDetailOpen({ conversationMode: "contribution" });
   };
 
   const handleMediaPlaybackStateChange = (mediaId, payload = {}) => {

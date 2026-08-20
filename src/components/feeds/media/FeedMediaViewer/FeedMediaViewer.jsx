@@ -350,8 +350,8 @@ export function FeedMediaViewer({
             .filter(Boolean)
             .join(" ")}
           onClick={handleToggleComments}
-          aria-label={resolvedShowComments ? t("aria.hideComments", {}, "Ocultar comentarios") : t("aria.showComments", {}, "Mostrar comentarios")}
-          title={resolvedShowComments ? t("aria.hideComments", {}, "Ocultar comentarios") : t("buttons.next", {}, "Siguiente")}
+          aria-label={resolvedShowComments ? t("aria.hideComments", {}, "Ocultar comments") : t("aria.showComments", {}, "Mostrar comments")}
+          title={resolvedShowComments ? t("aria.hideComments", {}, "Ocultar comments") : t("buttons.next", {}, "Siguiente")}
         >
           <i
             className={`fa-solid ${resolvedShowComments ? "fa-chevron-right" : "fa-chevron-left"}`}
@@ -396,7 +396,7 @@ export function FeedMediaViewer({
         {resolvedShowComments && DetailPanel && (
           <aside
             className={styles.commentsColumn}
-            aria-label={t("media.detailCommentsAria", {}, "Detalle y comentarios de la publicación")}
+            aria-label={t("media.detailCommentsAria", {}, "Detalle y comments de la publicación")}
           >
             <NewsProfileProvider onOpenProfile={handleOpenProfile}>
               <OpinionProfileProvider onOpenProfile={handleOpenProfile}>

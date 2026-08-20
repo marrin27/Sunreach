@@ -44,11 +44,11 @@ export default function FeedDetailConversationHeader({
             <span className={styles.commentModeLabel}>
               {isDiscussionMode
                 ? t("feed.contributions", {}, "Aportaciones")
-                : t("comments.sectionLabel", {}, "Comentarios")}
+                : t("comments.sectionLabel", {}, "comments")}
             </span>
           </button>
         ) : (
-          <span className={styles.commentModeLabel}>{t("comments.sectionLabel", {}, "Comentarios")}</span>
+          <span className={styles.commentModeLabel}>{t("comments.sectionLabel", {}, "comments")}</span>
         )}
       </div>
       <div className={styles.commentsHeaderActions}>
@@ -56,7 +56,7 @@ export default function FeedDetailConversationHeader({
           tabs={localizedCommentOrderTabs}
           activeTab={commentOrder}
           onTabChange={onCommentOrderChange}
-          ariaLabel={t("comments.sortLabel", {}, "Ordenar comentarios")}
+          ariaLabel={t("comments.sortLabel", {}, "Ordenar comments")}
           className={`${styles.commentsTabs} ${styles.commentModeTabs}`.trim()}
         />
       </div>

@@ -16,7 +16,7 @@ import {
  * @param {Object|null} config.resolvedNews - Original resolved feed entity, used as a fallback for feedRouteParams.
  * @param {string|null} config.selectedCommentId - Currently selected/threaded comment id, if any.
  * @param {Object|null} config.selectedComment - The selected comment object, used as a pagination fallback.
- * @param {string} config.conversationMode - Current conversation mode; parent-comment pagination pauses in "discursion" mode.
+ * @param {string} config.conversationMode - Current conversation mode; parent-comment pagination pauses in "contribution" mode.
  * @param {React.RefObject<HTMLElement>} config.scrollContainerRef - Scroll container used as the intersection-observer root.
  * @returns {Object} Pagination state, sentinel refs, and a resetForNews helper.
  */
@@ -150,7 +150,7 @@ export function useFeedDetailCommentPagination({
   }, [feedRouteParams, repliesPaginationByCommentId, selectedCommentId, setCurrentNews]);
 
   const parentCommentsPaginationObserver = useAutomaticPagination({
-    enabled: Boolean(feedRouteParams && parentCommentsPagination.nextCursor) && conversationMode !== "discursion",
+    enabled: Boolean(feedRouteParams && parentCommentsPagination.nextCursor) && conversationMode !== "contribution",
     hasMore: parentCommentsPagination.hasMore,
     isLoading: parentCommentsPagination.isLoading,
     cursor: parentCommentsPagination.nextCursor,

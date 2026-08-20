@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { formatNewsRelativeTimeLabel } from "../../../utils/date";
+import { formatNewsRelativeTimeLabel } from "@/utils/date";
 import { formatOpinionFormat, formatOpinionStatus } from "./opinionFormatting";
 import {
   buildPollInfoLabel,
@@ -11,9 +11,10 @@ import {
 import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
 import feedCardStyles from "../feedCard/FeedItemCard.module.css";
+import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
 import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
 import { useI18n } from "@/i18n/I18nContext";
-import { resolveNewsedAt } from "../../../contracts/dateContract";
+import { resolveNewsedAt } from "@/contracts/dateContract";
 
 
 /**
@@ -29,7 +30,6 @@ export function buildOpinionFeedItem(opinion = {}) {
     author: {
       displayName: createdByUser.displayName ?? opinion.displayName,
       handle: createdByUser.handle ?? opinion.handle,
-      initials: createdByUser.initials ?? opinion.initials,
       avatarUrl: createdByUser.avatarUrl ?? opinion.avatarUrl,
       avatarColor: createdByUser.avatarColor ?? opinion.avatarColor,
     },
@@ -138,14 +138,18 @@ export function useOpinionCardConfig(opinion) {
           </>
         ),
       }),
+      
       renderAvatar: ({ feedItem }) =>
-        feedItem.author?.avatarUrl ? (
-          <span className={feedCardStyles.avatar}><img className={feedCardStyles.avatarImage} src={feedItem.author.avatarUrl} alt={feedItem.author.displayName ?? ""} loading="lazy" /></span>
-        ) : (
-          <span className={feedCardStyles.avatar} style={{ backgroundColor: feedItem.author?.avatarColor ?? "#2563eb" }}>
-            <span className={feedCardStyles.avatarInitials}>{feedItem.author?.initials}</span>
-          </span>
-        ),
+        renderFeedAvatar({
+          avatarUrl: feedItem.author?.avatarUrl,
+          avatarColor: feedItem.author?.avatarColor,
+          displayName: feedItem.author?.displayName,
+          handle: feedItem.author?.handle,
+          avatarClassName: feedCardStyles.avatar,
+          avatarImageClassName: feedCardStyles.avatarImage,
+          avatarInitialsClassName: feedCardStyles.avatarInitials,
+        }),
+
       mapToActionsItem: (mappedOpinion) => mappedOpinion,
       renderBodyExtras: () =>
         pollOptions.length ? (

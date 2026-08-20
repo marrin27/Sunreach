@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { mapCommentMediaItems, resolveRelativeTimestamp } from "../../comments/hooks/threadUtils";
-import { toNewsTimestamp } from "../../../../contracts/dateContract";
+import { toNewsTimestamp } from "@/contracts/dateContract";
 
 const DEFAULT_REACTION = { likes: 0, dislikes: 0, liked: false, disliked: false };
 
@@ -138,15 +138,15 @@ export function useFeedDetailComments({
   }, [currentNews, localReplies]);
 
   useEffect(() => {
-    if (conversationMode === "discursion") setSelectedCommentId(null);
+    if (conversationMode === "contribution") setSelectedCommentId(null);
   }, [conversationMode]);
 
   const allComments = useMemo(() => currentNews?.comments ?? [], [currentNews]);
 
   const filteredComments = useMemo(() => {
     if (!resolvedAllowDiscussion) return allComments;
-    if (conversationMode === "discursion") return allComments.filter((comment) => comment.mode === "discursion");
-    return allComments.filter((comment) => comment.mode !== "discursion");
+    if (conversationMode === "contribution") return allComments.filter((comment) => comment.mode === "contribution");
+    return allComments.filter((comment) => comment.mode !== "contribution");
   }, [allComments, conversationMode, resolvedAllowDiscussion]);
 
   const replyCollections = useMemo(
@@ -211,7 +211,7 @@ export function useFeedDetailComments({
         setSelectedCommentId(null);
         return;
       }
-      if (conversationMode === "discursion") return;
+      if (conversationMode === "contribution") return;
       setSelectedCommentId(commentId);
     },
     [conversationMode, selectedCommentId]

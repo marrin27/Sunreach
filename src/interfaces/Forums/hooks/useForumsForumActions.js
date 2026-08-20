@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { getForumMemberLimit, getForumByRouteOrId, moderateForumMember, setForumMemberRole, toggleForumMembership, transferForumAdmin } from "../../../features/forums/repositories";
+import { getForumMemberLimit, getForumByRouteOrId, moderateForumMember, setForumMemberRole, toggleForumMembership, transferForumAdmin } from "@/features/forums/repositories";
 import { useI18n } from "@/i18n/I18nContext";
 
 

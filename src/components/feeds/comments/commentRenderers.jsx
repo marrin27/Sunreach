@@ -21,7 +21,7 @@ export function renderCommentMedia(mediaItems = []) {
           {item.type === "video" ? (
             <video src={item.url} className={styles.commentMediaVisual} controls playsInline muted></video>
           ) : (
-            <img src={item.url} alt={item.alt ?? "Contenido relacionado con el comentario"} className={styles.commentMediaVisual} loading="lazy" />
+            <img src={item.url} alt={item.alt ?? "Contenido relacionado con el comment"} className={styles.commentMediaVisual} loading="lazy" />
           )}
         </figure>
       </div>
@@ -36,7 +36,7 @@ export function renderCommentMedia(mediaItems = []) {
             {item.type === "video" ? (
               <video src={item.url} className={styles.commentMediaVisual} controls playsInline muted></video>
             ) : (
-              <img src={item.url} alt={item.alt ?? "Contenido relacionado con el comentario"} className={styles.commentMediaVisual} loading="lazy" />
+              <img src={item.url} alt={item.alt ?? "Contenido relacionado con el comment"} className={styles.commentMediaVisual} loading="lazy" />
             )}
           </figure>
         ))}

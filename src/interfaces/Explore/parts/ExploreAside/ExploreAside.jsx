@@ -1,6 +1,6 @@
 import StandardAside from "@/components/aside/StandardAside";
 import { useI18n } from "@/i18n/I18nContext";
-import { buildExploreAsideTrends, mapCommunityVoicesToSources } from "./exploreAsideModel";
+import {mapCommunityVoicesToSources } from "./exploreAsideModel";
 
 /**
  * Aside for Explore.

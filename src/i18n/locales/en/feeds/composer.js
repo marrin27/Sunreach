@@ -33,7 +33,7 @@ const composer = {
   linkPlaceholder: "Paste link here...",
   editTopicOptional: "Edit topic (optional)",
   addTopicOptional: "Add topic (optional)",
-  openLabel: "Open news composer",
+  openLabel: "Open feed composer",
   selectCropLabel: "Select crop",
   removeFileLabel: "Remove file",
   removeLinkLabel: "Remove link",

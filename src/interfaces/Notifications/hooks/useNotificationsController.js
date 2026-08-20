@@ -3,10 +3,10 @@ import { useClientNavigate } from "@/application/routing/clientNavigation";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
-import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
-import useRememberState from "../../../hooks/useRememberState";
-import { useScrollRestore } from "../../../hooks/useScrollRestore";
-import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
+import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
+import useRememberState from "@/hooks/useRememberState";
+import { useScrollRestore } from "@/hooks/useScrollRestore";
+import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import useSeenNotifications from "../hooks/useSeenNotifications";
 import useNotificationsDerivedData from "./useNotificationsDerivedData";
 import useNotificationsDetailActions from "./useNotificationsDetailActions";

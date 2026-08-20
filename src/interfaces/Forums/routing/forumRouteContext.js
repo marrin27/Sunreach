@@ -1,4 +1,4 @@
-import { getForumById } from "../../../features/forums/repositories";
+import { getForumById } from "@/features/forums/repositories";
 
 /**
  * Resolves the forum scope used by feed routes opened from forum views.

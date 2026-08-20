@@ -1,4 +1,4 @@
-import { TabsNav } from "../../../../../components/menus/TabsNav";
+import { TabsNav } from "@/components/menus/TabsNav";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./SearchResultsHeader.module.css";
 

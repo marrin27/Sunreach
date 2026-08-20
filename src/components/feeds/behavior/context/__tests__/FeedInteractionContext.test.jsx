@@ -50,13 +50,13 @@ describe("FeedInteractionContext", () => {
     );
 
     act(() => {
-      interactionApi.openOpinionDetail({ id: "opinion-context" }, { conversationMode: "discursion" });
+      interactionApi.openOpinionDetail({ id: "opinion-context" }, { conversationMode: "contribution" });
     });
 
     expect(openFeedDetail).toHaveBeenCalledWith({
       entityType: "opinion",
       entity: { id: "opinion-context" },
-      options: { conversationMode: "discursion" },
+      options: { conversationMode: "contribution" },
     });
   });
 

@@ -126,9 +126,9 @@ export default function FeedItemBody({
           item={mappedItem}
           actionItems={buildFeedItemActions("news")}
           stats={mappedItem.stats}
-          onReply={isInteractive ? () => handleDiscussionShortcut("comentarios") : undefined}
+          onReply={isInteractive ? () => handleDiscussionShortcut("comments") : undefined}
           showDiscussionShortcut={isInteractive}
-          onOpenContribution={isInteractive ? () => handleDiscussionShortcut("discursion") : undefined}
+          onOpenContribution={isInteractive ? () => handleDiscussionShortcut("contribution") : undefined}
           showEditShortcut={isInteractive && isCurrentUserItem}
           onEditNews={isInteractive ? onEditNews : undefined}
           onVoteFeedItem={onVoteFeedItem}

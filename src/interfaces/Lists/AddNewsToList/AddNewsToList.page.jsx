@@ -7,13 +7,13 @@ import {
 
 import styles from "./AddNewsToList.module.css";
 import { ADD_NEWS_SEARCH_DATASET, ADD_NEWS_TO_LIST_LIMITS, ADD_NEWS_TO_LIST_TABS, buildUserDefaultDataset } from "./feature-data";
-import { SEARCH_INPUT_LIMITS } from "../../../features/search/config/searchLimits";
-import { TabsNav } from "../../../components/menus/TabsNav";
-import IconButton from "../../../components/uiUtils/IconButton";
-import { FEED_ITEM_TYPE, FeedItemList } from "../../../components/feeds";
+import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
+import { TabsNav } from "@/components/menus/TabsNav";
+import IconButton from "@/components/uiUtils/IconButton";
+import { FEED_ITEM_TYPE, FeedItemList } from "@/components/feeds";
 import { useAddNewsToListContext } from "../contexts/AddNewsToListContext";
 import { useI18n } from "@/i18n/I18nContext";
-import { getListDisplayName } from "../../../features/lists/model/listFormatting";
+import { getListDisplayName } from "@/features/lists/model/listFormatting";
 
 /**
  * Renders the add-news flow inside the Lists interface.

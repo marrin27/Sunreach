@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from "react";
 
-import useModalState from "../../../hooks/useModalState";
+import useModalState from "@/hooks/useModalState";
 
 /**
  * Centralizes Home composer modal state, presets, and external open intents.

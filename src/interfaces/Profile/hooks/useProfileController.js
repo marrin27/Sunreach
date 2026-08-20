@@ -2,15 +2,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useClientNavigate } from "@/application/routing/clientNavigation";
 
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
-import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
-import useRememberState from "../../../hooks/useRememberState";
-import { useScrollRestore } from "../../../hooks/useScrollRestore";
-import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
+import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
+import useRememberState from "@/hooks/useRememberState";
+import { useScrollRestore } from "@/hooks/useScrollRestore";
+import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import useProfileDerivedData from "./useProfileDerivedData";
 import useProfileDetailActions from "./useProfileDetailActions";
-import useProfileNavigation from "./useProfileViewNavigation";
+import useProfileViewNavigation from "./useProfileViewNavigation";
 import { buildProfileTabPath } from "@/application/routing/viewPaths";
-import { buildPathWithQuery } from "@/application/routing/query";
 
 /**
  * Coordinates Profile page state, route-backed tabs, scroll memory, and actions.
@@ -86,7 +85,7 @@ export default function useProfileController({
 
   usePersistOnUnmount({ didRememberRef, persist: rememberProfileState });
 
-  const navigation = useProfileNavigation({
+  const navigation = useProfileViewNavigation({
     normalizedHandle: derivedData.normalizedHandle,
     profile: derivedData.profile,
     fallbackProfile,

@@ -1,4 +1,4 @@
-import ForumHomeFeedSection from "../../../../components/feeds/forumHome/ForumHomeFeedSection";
+import ForumHomeFeedSection from "@/components/feeds/forumHome/ForumHomeFeedSection";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**

@@ -74,7 +74,7 @@ export default function FeedItemCommentThread({
                   >
                     {renderAvatar({
                       avatarUrl: replyUser?.avatarUrl ?? reply.avatarUrl,
-                      initials: replyUser?.initials ?? reply.initials,
+                      avatarColor: replyUser?.avatarColor ?? reply.avatarColor,
                       displayName: replyUser?.displayName ?? reply.displayName,
                       handle: replyUser?.handle ?? reply.handle,
                     })}

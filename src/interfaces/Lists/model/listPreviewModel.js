@@ -1,4 +1,4 @@
-import { LIST_LIMITS } from "../../../features/lists/model/listLimits";
+import { LIST_LIMITS } from "@/features/lists/model/listLimits";
 import { buildListMetaLabel } from "./listPermissionsModel";
 
 /**

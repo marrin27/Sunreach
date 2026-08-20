@@ -55,7 +55,7 @@ describe("feed detail api", () => {
           _id: "comment-1",
           feedId: "feed-1",
           authorId: "user-2",
-          text: "Comentario",
+          text: "comment",
           likes: 1,
           dislikes: 0,
           createdAt: "2026-05-31T08:00:00.000Z",
@@ -102,7 +102,7 @@ describe("feed detail api", () => {
           expect.objectContaining({
             id: "comment-1",
             newsedAt: "2026-05-31T08:00:00.000Z",
-            text: "Comentario",
+            text: "comment",
           }),
         ],
       }),

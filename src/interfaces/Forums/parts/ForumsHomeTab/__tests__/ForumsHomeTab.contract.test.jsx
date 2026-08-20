@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import ForumsHomeTab from "../ForumsHomeTab";
 
-jest.mock("../../../../../components/feeds/forumHome/ForumHomeFeedSection", () => ({
+jest.mock("@/components/feeds/forumHome/ForumHomeFeedSection", () => ({
   __esModule: true,
   default: ({ feedBehaviorContract }) => (
     <div data-testid="forum-home-contract">
@@ -13,7 +13,7 @@ jest.mock("../../../../../components/feeds/forumHome/ForumHomeFeedSection", () =
 }));
 
 describe("ForumsHomeTab feed contract", () => {
-  it("pasa el adapter de news al feed de inicio", () => {
+  it("Move the news widget to the home feed.", () => {
     render(
       <I18nProvider>
         <ForumsHomeTab

@@ -18,9 +18,6 @@ export function navigateWithHomeSnapshot({
   rememberState,
   onNavigate,
   destinationId,
-  originSection = HOME_ORIGIN_SECTION,
-  destinationPolicies,
-  basePayload,
 } = {}) {
   if (typeof onNavigate !== "function" || !destinationId) {
     return undefined;
@@ -29,13 +26,8 @@ export function navigateWithHomeSnapshot({
   const stateSnapshot =
     typeof rememberState === "function" ? rememberState() : undefined;
 
-  onNavigate(destinationId, {
-    originView: HOME_ORIGIN_VIEW,
-    originSection,
-    stateSnapshot,
-    destinationPolicies,
-    ...(basePayload ?? {}),
-  });
+  
+onNavigate(destinationId);
 
   return stateSnapshot;
 }

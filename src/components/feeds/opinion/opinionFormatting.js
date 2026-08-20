@@ -1,4 +1,4 @@
-import { formatNumber } from "../../../utils/numbers";
+import { formatNumber } from "@/utils/numbers";
 
 /**
  * Formats the status metadata shown on opinion cards and detail panels.

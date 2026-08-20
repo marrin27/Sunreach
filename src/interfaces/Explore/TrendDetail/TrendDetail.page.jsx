@@ -1,12 +1,12 @@
 import styles from "./TrendDetail.module.css";
-import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
+import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import TrendDetailAside from "./parts/TrendDetailAside/TrendDetailAside";
-import { TabsNav } from "../../../components/menus/TabsNav";
-import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "../../../components/feeds";
-import IconButton from "../../../components/uiUtils/IconButton";
+import { TabsNav } from "@/components/menus/TabsNav";
+import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "@/components/feeds";
+import IconButton from "@/components/uiUtils/IconButton";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
-import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
 import useTrendDetailController, { TREND_DETAIL_CONVERSATION_TABS } from "./hooks/useTrendDetailController";
 
@@ -145,7 +145,7 @@ export default function TrendDetailPage({
       }}
       visibilityRootRef={contentRegionRef}
       initialConversationMode={detailConversationMode}
-      autoFocusComposer={detailConversationMode === "discursion"}
+      autoFocusComposer={detailConversationMode === "contribution"}
     />
   );
 

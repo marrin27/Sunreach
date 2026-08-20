@@ -2,11 +2,11 @@ import {
   FEED_INTERACTION_ACTION,
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
-} from "../../../../components/feeds/behavior/FeedInteractionRouter";
-import FeedRouteService from "../../../../application/navigation/bridges/feed/feedRouteService";
+} from "@/components/feeds/behavior/FeedInteractionRouter";
+import FeedRouteService from "@/application/navigation/bridges/feed/feedRouteService";
 import {  expectFeedProfileInteraction,
   expectOpenFeedDetailCall,
-} from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
+} from "@/test-utils/feeds/feedAdapterContractTestUtils";
 import { createListDetailFeedBehaviorContract } from "../ListDetailFeedAdapter";
 
 describe("ListDetailFeedAdapter", () => {

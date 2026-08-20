@@ -1,5 +1,5 @@
 import usersCollection from "@docs/mongodb-model/collections/users.json";
-import { getInitials } from "../utils/text";
+import { getInitials } from "@/utils/text";
 
 const BACKEND_ONLY_USER_FIELDS = new Set([
   "passwordHash",

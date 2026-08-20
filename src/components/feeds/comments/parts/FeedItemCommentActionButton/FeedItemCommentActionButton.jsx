@@ -1,5 +1,5 @@
 import styles from "./FeedItemCommentActionButton.module.css";
-import { formatNumber } from "../../../../../utils/numbers";
+import { formatNumber } from "@/utils/numbers";
 
 /**
  * Icon/count button used by comment toolbars.

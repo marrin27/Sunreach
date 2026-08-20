@@ -1,4 +1,4 @@
- import { listCanonicalNews } from "../../../dataSource/canonicalFeeds";
+ import { listCanonicalNews } from "@/dataSource/canonicalFeeds";
  import { getUserByHandle } from "@/features/user/repositories";
 
  /**

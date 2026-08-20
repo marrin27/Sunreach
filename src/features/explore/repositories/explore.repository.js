@@ -13,6 +13,13 @@ import {
   resolveApiOrMock,
 } from "@/api/apiRepository";
 
+export const exploreVoiceUsers = new Proxy(
+  {},
+  {
+    get: (_target, handle) => (typeof handle === "string" ? getUserByHandle(handle) : undefined),
+  }
+);
+
 /**
  * Retrieves timelines keyed by Explore tab id.
  *

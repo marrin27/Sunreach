@@ -3,7 +3,7 @@ import {
   EditorCoverUpload,
   EditorMediaSection,
   EditorMediaStage,
-} from "../../../../../../components/modals/EntityEditorModal";
+} from "@/components/modals/EntityEditorModal";
 import styles from "./ProfileEditorMediaSection.module.css";
 import { buildCropImageStyle } from "../../hooks/useProfileEditorForm";
 

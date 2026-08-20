@@ -55,13 +55,13 @@ export default function ListsPage({ onNavigatePath } = {}) {
             news={selectedAddNewsNews}
             onBack={() => {
               controller.detailActions.setLocalSelectedAddNewsNews(null);
-              controller.detailActions.setLocalAddNewsConversationMode("comentarios");
+              controller.detailActions.setLocalAddNewsConversationMode("comments");
             }}
             backButtonAriaLabel="Volver a los resultados"
             onEditNews={controller.listDetailContextValue.onEditNews}
             visibilityRootRef={controller.refs.scrollContainerRef}
             initialConversationMode={controller.detailActions.addNewsState.addNewsConversationMode}
-            autoFocusComposer={controller.detailActions.addNewsState.addNewsConversationMode === "discursion"}
+            autoFocusComposer={controller.detailActions.addNewsState.addNewsConversationMode === "contribution"}
           />
         ) : (
           <AddNewsToListProvider value={controller.addNewsToListContextValue}>
@@ -84,7 +84,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
                 onEditNews={controller.listDetailContextValue.onEditNews}
                 visibilityRootRef={controller.refs.scrollContainerRef}
                 initialConversationMode={controller.detailConversationMode}
-                autoFocusComposer={controller.detailConversationMode === "discursion"}
+                autoFocusComposer={controller.detailConversationMode === "contribution"}
               />
             ) : controller.derivedData.activeList ? (
               // ListDetail consumes actions through context to avoid

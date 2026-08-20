@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
-import { normalizeUserHandle } from "../../../../features/user/repositories/normalizers";
+import { normalizeUserHandle } from "@/features/user/repositories/normalizers";
 import { formatOpinionFormat, formatOpinionStatus } from "../opinionFormatting";
 import {
   buildPollInfoLabel,
@@ -36,7 +36,7 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
   const createdByUser = safeOpinion.createdBy ?? {};
   const displayName = createdByUser.displayName ?? safeOpinion.displayName;
   const handle = createdByUser.handle ?? safeOpinion.handle;
-  const initials = createdByUser.initials ?? buildInitials(displayName, handle) ?? "";
+  const initials = buildInitials(displayName, handle) ?? "";
 
   const conclusions = useMemo(
     () => (Array.isArray(safeOpinion.conclusions) ? safeOpinion.conclusions.filter(Boolean) : []),

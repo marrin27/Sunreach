@@ -1,4 +1,4 @@
-import { translateStatic } from "../i18n/translateStatic";
+import { translateStatic } from "@/i18n/translateStatic";
 
 /**
  * Media validation rules used by composers and discussion attachments.

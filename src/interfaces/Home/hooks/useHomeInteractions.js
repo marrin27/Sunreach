@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useClientLocation } from "@/application/routing/clientNavigation";
 
-import { FEED_ITEM_TYPE } from "../../../components/feeds";
-import useDetailSelection from "../../../hooks/useDetailSelection";
+import { FEED_ITEM_TYPE } from "@/components/feeds";
+import useDetailSelection from "@/hooks/useDetailSelection";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
-} from "../../../application/navigation/bridges/feed/feedRouteScrollPolicy";
+} from "@/application/navigation/bridges/feed/feedRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
-import FeedRouteService from "../../../application/navigation/bridges/feed/feedRouteService";
+import FeedRouteService from "@/application/navigation/bridges/feed/feedRouteService";
 import { createHomeFeedBehaviorContract } from "../adapters/HomeFeedAdapter";
 
 /**

@@ -2,14 +2,14 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 
 import useHomeFeedState from "../useHomeFeedState";
 import { listNews } from "../../feature-data/home.api";
-import { listFollowingUsers } from "../../../../features/following/repositories/followingRepository";
+import { listFollowingUsers } from "@/features/following/repositories/followingRepository";
 
 jest.mock("../../feature-data/home.api", () => ({
   __esModule: true,
   listNews: jest.fn(),
 }));
 
-jest.mock("../../../../features/following/repositories/followingRepository", () => ({
+jest.mock("@/features/following/repositories/followingRepository", () => ({
   __esModule: true,
   listFollowingUsers: jest.fn(),
 }));

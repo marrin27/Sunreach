@@ -1,4 +1,4 @@
-import { FEED_ITEM_TYPE, FeedItemList } from "../../../../../components/feeds";
+import { FEED_ITEM_TYPE, FeedItemList } from "@/components/feeds";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./NewsResultsList.module.css";
 

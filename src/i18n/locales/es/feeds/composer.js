@@ -33,7 +33,7 @@ const composer = {
   linkPlaceholder: "Pega aquí el enlace...",
   editTopicOptional: "Editar temática (opcional)",
   addTopicOptional: "Añadir temática (opcional)",
-  openLabel: "Abrir compositor de noticias",
+  openLabel: "Abrir compositor de feeds",
   selectCropLabel: "Seleccionar recorte",
   removeFileLabel: "Quitar archivo",
   removeLinkLabel: "Quitar enlace",

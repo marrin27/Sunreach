@@ -1,8 +1,8 @@
 /**
  * Pure transformation helpers for the Notifications interface.
  */
-import { formatRelativeTime } from "../../../utils/date";
-import { resolveNewsedAt } from "../../../contracts/dateContract";
+import { formatRelativeTime } from "@/utils/date";
+import { resolveNewsedAt } from "@/contracts/dateContract";
 
 const MAX_PREVIEW_LENGTH = 160;
 

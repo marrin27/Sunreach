@@ -1,17 +1,18 @@
 import exploreSharedStyles from "../shared/ExploreShared.module.css";
 import styles from "./SearchResults.module.css";
 import { SEARCH_RESULT_TABS } from "./feature-data/searchResults.selectors";
-import { NewsDetailPanel } from "../../../components/feeds";
-import { NavigationSidebar } from "../../../components/menus/NavigationSidebar";
-import SearchResultsAside from "./parts/SearchResultsAside/SearchResultsAside";import { SEARCH_INPUT_LIMITS } from "../../../features/search/config/searchLimits";
-import ExploreSearchBar from "../../../components/bars/ExploreSearchBar";
+import { NewsDetailPanel } from "@/components/feeds";
+import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
+import SearchResultsAside from "./parts/SearchResultsAside/SearchResultsAside";
+import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
+import ExploreSearchBar from "@/components/bars/ExploreSearchBar";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
 import PeopleResultsList from "./parts/PeopleResultsList/PeopleResultsList";
 import NewsResultsList from "./parts/NewsResultsList/NewsResultsList";
-import AppThreeColumnScreen from "../../../layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import useSearchResultsController from "./hooks/useSearchResultsController";
 
 /**
@@ -73,7 +74,7 @@ export default function SearchResultsView() {
             onEditNews={handleEditNews}
             visibilityRootRef={contentRegionRef}
             initialConversationMode={detailConversationMode}
-            autoFocusComposer={detailConversationMode === "discursion"}
+            autoFocusComposer={detailConversationMode === "contribution"}
           />
         ) : (
           <>

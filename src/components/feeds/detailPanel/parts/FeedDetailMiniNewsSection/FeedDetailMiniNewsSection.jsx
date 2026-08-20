@@ -5,14 +5,27 @@ import FeedItemLinkPreviews from "../../../feedCard/parts/FeedItemLinkPreviews/F
 import { useI18n } from "@/i18n/I18nContext";
 
 import FeedItemSecondaryMenu from "../../../feedCard/parts/FeedItemSecondaryMenu/FeedItemSecondaryMenu";
-import { formatAbsoluteTime, formatRelativeTime } from "../../../../../utils/date";
-import { getUserByHandle } from "../../../../../features/user/repositories/selectors";
+import FeedItemHeader from "../../../feedCard/parts/FeedItemHeader/FeedItemHeader";
+import { renderFeedAvatar } from "../../../shared/avatar/renderFeedAvatar";
+import { formatAbsoluteTime, formatRelativeTime } from "@/utils/date";
+import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { getReputationState } from "../../../news/reputationState";
-import { resolveNewsedAt } from "../../../../../contracts/dateContract";
+import { resolveNewsedAt } from "@/contracts/dateContract";
 import NewsStatusLabel from "../../../shared/NewsStatusLabel";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";
-import cardStyles from "../../../feedCard/FeedItemCard.module.css";
 import styles from "./FeedDetailMiniNewsSection.module.css";
+
+const MINI_NEWS_HEADER_CLASSES = {
+  container: styles.miniNewsHeaderContainer,
+  avatarButton: styles.miniNewsAvatarButton,
+  metaWrapper: styles.miniNewsIdentity,
+  primaryRow: styles.miniNewsTopRow,
+  secondaryRow: styles.miniNewsSecondaryMetaRow,
+  authorButton: styles.miniNewsAuthorButton,
+  displayName: styles.miniNewsDisplayName,
+  handle: styles.miniNewsHandle,
+  time: styles.miniNewsTime,
+};
 
 /**
  * Renders inline media for the compact news block inside detail panels.
@@ -160,12 +173,10 @@ export default function FeedDetailMiniNewsSection({
   const { t } = useI18n();
   if (!news) return null;
 
-  const displayName = news.displayName ?? news.author?.displayName ?? "";
-  const handle = news.handle ?? news.author?.handle ?? "";
-  const normalizedHandle = handle ? (handle.startsWith("@") ? handle : `@${handle}`) : "";
-  const avatarUrl = news.avatarUrl ?? news.avatar ?? news.author?.avatarUrl ?? news.author?.avatar ?? "";
+  const displayName = news.displayName ?? news.author?.displayName ?? news.createdBy?.displayName ?? "";  
+  const handle = news.handle ?? news.author?.handle ?? news.createdBy?.handle ?? "";
+  const avatarUrl = news.avatarUrl ?? news.avatar ?? news.author?.avatarUrl ?? news.author?.avatar ?? news.createdBy?.avatarUrl ?? news.createdBy?.avatar ?? "";const avatarColor = news.avatarColor ?? news.author?.avatarColor ?? news.createdBy?.avatarColor ?? "#2563eb";
   const resolvedUser = getUserByHandle(handle, news);
-  const initials = (displayName || handle || "??").replace("@", "").slice(0, 2).toUpperCase();
   const newsedAt = resolveNewsedAt(news);
   const timestampLabel = newsedAt ? formatRelativeTime(newsedAt) : "";
   const absoluteTimestampLabel = newsedAt ? formatAbsoluteTime(newsedAt) : "";
@@ -187,42 +198,29 @@ export default function FeedDetailMiniNewsSection({
   return (
     <section className={styles.miniNewsBlock} aria-label={t("feed.newsContentAria", {}, "Contenido de la noticia")}>
       <div className={styles.miniNewsHeaderRow}>
-        <button
-          type="button"
-          className={styles.miniNewsAvatarButton}
-          onClick={(e) => {
-            e.stopPropagation();
-            onOpenProfile?.(resolvedUser ?? news);
-          }}
-          aria-label={t("aria.openProfileAria", { name: displayName || handle || "la cuenta" }, `Abrir perfil de ${displayName || handle || "la cuenta"}`)}
-        >
-          {avatarUrl ? (
-            <img src={avatarUrl} alt="" className={styles.miniNewsAvatar} />
-          ) : (
-            <span className={styles.miniNewsAvatarFallback} aria-hidden="true">{initials}</span>
-          )}
-        </button>
-
-        <div className={styles.miniNewsIdentity}>
-          <div className={styles.miniNewsTopRow}>
-            <button
-              type="button"
-              className={styles.miniNewsAuthorButton}
-              onClick={(event) => {
-                event.stopPropagation();
-                onOpenProfile?.(resolvedUser ?? news);
-              }}
-              aria-label={t("aria.openProfileAria", { name: displayName || handle || "la cuenta" }, `Abrir perfil de ${displayName || handle || "la cuenta"}`)}
-            >
-              <span className={styles.miniNewsDisplayName}>{displayName}</span>
-              {normalizedHandle ? <span className={styles.miniNewsHandle}>{normalizedHandle}</span> : null}
-            </button>
-            {timestampLabel ? <time className={styles.miniNewsTime} dateTime={newsedAt ?? undefined}>· {timestampLabel}</time> : null}
-          </div>
-          {defaultSecondaryMeta ? (
-            <div className={styles.miniNewsSecondaryMetaRow}>{defaultSecondaryMeta}</div>
-          ) : null}
-        </div>
+        <FeedItemHeader
+          classes={MINI_NEWS_HEADER_CLASSES}
+          onOpenProfile={onOpenProfile}
+          profile={resolvedUser ?? news}
+          profileAriaLabel={t("aria.openProfileAria", { name: displayName || handle || "la cuenta" }, `Abrir perfil de ${displayName || handle || "la cuenta"}`)}
+          displayName={displayName}
+          handle={handle}
+          timeLabel={timestampLabel}
+          showTime={Boolean(timestampLabel)}
+          clickableAuthor
+          renderAvatar={() =>
+            renderFeedAvatar({
+              avatarUrl,
+              avatarColor,
+              displayName,
+              handle,
+              avatarClassName: styles.miniNewsAvatarWrapper,
+              avatarImageClassName: styles.miniNewsAvatarImage,
+              avatarInitialsClassName: styles.miniNewsAvatarFallback,
+            })
+          }
+          renderSecondary={defaultSecondaryMeta ? () => defaultSecondaryMeta : undefined}
+        />
 
         {showMenu ? (
           <div className={styles.miniNewsMenuWrapper}>
@@ -234,7 +232,6 @@ export default function FeedDetailMiniNewsSection({
       {news.text ? <p className={styles.miniNewsText}>{news.text}</p> : null}
       {mediaItems.length ? (
         <FeedDetailMiniMediaGrid
-          styles={styles}
           mediaItems={mediaItems}
           isCompact={isCompact}
           onMediaSelect={onMediaSelect}

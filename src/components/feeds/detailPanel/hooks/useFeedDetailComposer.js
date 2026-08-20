@@ -13,7 +13,7 @@ import { uploadMediaFile } from "@/features/media/repositories";
  * @param {Object|null} config.currentNews - Current (possibly locally updated) feed entity.
  * @param {Function} config.setCurrentNews - Setter for the parent's currentNews state.
  * @param {boolean} config.resolvedAllowDiscussion - Whether discussion mode is allowed for this entity.
- * @param {string} config.initialConversationMode - Initial conversation mode ("discursion" or "comentarios").
+ * @param {string} config.initialConversationMode - Initial conversation mode ("contribution" or "comments").
  * @param {Function} [config.onCreateComment] - Optional async comment creation handler.
  * @param {Function} [config.onNewsUpdate] - Called when a local comment updates the entity.
  * @param {Function} config.showFeedback - Feedback/toast handler for upload/validation errors.
@@ -41,16 +41,16 @@ export function useFeedDetailComposer({
   const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
   const [discussionLinkDraft, setDiscussionLinkDraft] = useState("");
 
-  const isDiscussionMode = resolvedAllowDiscussion && conversationMode === "discursion";
+  const isDiscussionMode = resolvedAllowDiscussion && conversationMode === "contribution";
 
   useEffect(() => {
-    if (!resolvedAllowDiscussion && conversationMode !== "comentarios") {
-      setConversationMode("comentarios");
+    if (!resolvedAllowDiscussion && conversationMode !== "comments") {
+      setConversationMode("comments");
     }
   }, [resolvedAllowDiscussion, conversationMode]);
 
   useEffect(() => {
-    if (conversationMode !== "discursion") {
+    if (conversationMode !== "contribution") {
       setDiscussionError(false);
       return;
     }
@@ -62,13 +62,13 @@ export function useFeedDetailComposer({
 
   const handleConversationModeToggle = useCallback(() => {
     if (!resolvedAllowDiscussion) return;
-    setConversationMode((previous) => (previous === "discursion" ? "comentarios" : "discursion"));
+    setConversationMode((previous) => (previous === "contribution" ? "comments" : "contribution"));
     setDiscussionError(false);
   }, [resolvedAllowDiscussion]);
 
   const handleOpenContributionSection = useCallback(() => {
     if (!resolvedAllowDiscussion) return;
-    setConversationMode("discursion");
+    setConversationMode("contribution");
     setDiscussionError(false);
     requestAnimationFrame(() => {
       if (!scrollContainerRef.current) return;
@@ -110,8 +110,8 @@ export function useFeedDetailComposer({
     const trimmedValue = (inlineCommentValue ?? "").trim();
     if (!targetNewsId || !trimmedValue) return;
 
-    const nextMode = resolvedAllowDiscussion ? conversationMode : "comentarios";
-    const isDiscussion = resolvedAllowDiscussion && nextMode === "discursion";
+    const nextMode = resolvedAllowDiscussion ? conversationMode : "comments";
+    const isDiscussion = resolvedAllowDiscussion && nextMode === "contribution";
     const attachmentPayload = discussionAttachments;
     const intentPayload = discussionIntent;
     const hasEvidence =
@@ -231,16 +231,16 @@ export function useFeedDetailComposer({
   }, [discussionAttachments, isDiscussionMode]);
 
   const composerPlaceholder = isDiscussionMode
-    ? t("feed.discussionContributionPlaceholder", {}, "Escribe una aportación pública")
-    : t("feed.publicCommentPlaceholder", {}, "Escribe un comentario público…");
+    ? t("feed.discussionContributionPlaceholder", {}, "Escribe una contribution pública")
+    : t("feed.publicCommentPlaceholder", {}, "Escribe un comment público…");
   const composerAriaLabel = isDiscussionMode
     ? t("feed.discussionComposerAria", {}, "Añade una discusión con evidencias")
-    : t("feed.publicCommentPlaceholder", {}, "Escribe un comentario público");
+    : t("feed.publicCommentPlaceholder", {}, "Escribe un comment público");
   const composerSubmitLabel = isDiscussionMode
-    ? t("feed.contributeAction", {}, "Aportar")
+    ? t("feed.contributeAction", {}, "contribute")
     : isSubmittingInlineComment
-    ? t("feed.commenting", {}, "Comentando...")
-    : t("feed.commentAction", {}, "Comentar");
+    ? t("feed.commenting", {}, "commenting...")
+    : t("feed.commentAction", {}, "comment");
 
   const isComposerSubmitDisabled =
     isSubmittingInlineComment || !inlineCommentValue.trim() || (isDiscussionMode && !hasDiscussionEvidence);
@@ -255,7 +255,7 @@ export function useFeedDetailComposer({
   );
 
   const resetForNews = useCallback(() => {
-    const nextMode = initialConversationMode === "discursion" ? "discursion" : "comentarios";
+    const nextMode = initialConversationMode === "contribution" ? "contribution" : "comments";
     setInlineCommentValue("");
     setConversationMode(nextMode);
     setIsSubmittingInlineComment(false);

@@ -1,7 +1,7 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { buildMockNews } from "@/features/feeds/entities/news";
-import { adaptFeedEnvelopeItemToNews } from "../../../features/feeds/repositories/feedEnvelopeAdapter";
-import { buildFeedListPath } from "../../../features/feeds/repositories/feedPaginationApi";
+import { adaptFeedEnvelopeItemToNews } from "@/features/feeds/repositories/feedEnvelopeAdapter";
+import { buildFeedListPath } from "@/features/feeds/repositories/feedPaginationApi";
 import { CURRENT_USER } from "./home.data";
 import { HOME_LIMITS } from "./home.limits";
 
@@ -137,7 +137,7 @@ export async function createNews(payload) {
  */
 export async function createNewsComment(newsId, payload) {
   if (!isMockApiMode()) {
-    throw new Error("La creacion de comentarios no esta conectada a un endpoint backend vigente.");
+    throw new Error("La creacion de comments no esta conectada a un endpoint backend vigente.");
   }
 
   const newsedAt = new Date().toISOString();
@@ -150,7 +150,7 @@ export async function createNewsComment(newsId, payload) {
     text: payload?.text ?? "",
     newsedAt,
     intent: payload?.intent,
-    mode: payload?.mode ?? "comentarios",
+    mode: payload?.mode ?? "comments",
     likes: 0,
     dislikes: 0,
     replies: [],

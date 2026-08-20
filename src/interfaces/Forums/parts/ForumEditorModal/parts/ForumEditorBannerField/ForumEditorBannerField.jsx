@@ -2,7 +2,7 @@ import {
   EditorCoverUpload,
   EditorMediaSection,
   EditorMediaStage,
-} from "../../../../../../components/modals/EntityEditorModal";
+} from "@/components/modals/EntityEditorModal";
 import { useI18n } from "@/i18n/I18nContext";
 import { useForumEditorBannerState } from "../../context/ForumEditorModalContext";
 import styles from "./ForumEditorBannerField.module.css";

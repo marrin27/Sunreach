@@ -1,5 +1,5 @@
-import FeedRouteService from "../../../../../application/navigation/bridges/feed/feedRouteService";
-import { expectOpenFeedDetailCall } from "../../../../../test-utils/feeds/feedAdapterContractTestUtils";
+import FeedRouteService from "@/application/navigation/bridges/feed/feedRouteService";
+import { expectOpenFeedDetailCall } from "@/test-utils/feeds/feedAdapterContractTestUtils";
 import { createSearchResultsFeedBehaviorContract } from "../searchResultsFeedAdapter";
 
 describe("searchResultsFeedAdapter", () => {

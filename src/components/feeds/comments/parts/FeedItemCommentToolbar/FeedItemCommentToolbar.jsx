@@ -48,7 +48,7 @@ export default function FeedItemCommentToolbar({
         label={
           reply
             ? t("comments.replyToUser", { name: reply.displayName }, "Responder a {{name}}")
-            : t("comments.replyPlaceholder", {}, "Responder a este comentario...")
+            : t("comments.replyPlaceholder", {}, "Responder a este comment...")
         }
         title={reply ? t("comments.replyToUser", { name: reply.displayName }, "Responder a {{name}}") : undefined}
         showCount={!reply}

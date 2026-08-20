@@ -1,4 +1,4 @@
-import TagChip from "../../../../uiUtils/TagChip";
+import TagChip from "@/components/uiUtils/TagChip";
 import { FEED_COMPOSER_LIMITS } from "../../config/feedComposerConfig";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./FeedComposerEntryEditor.module.css";

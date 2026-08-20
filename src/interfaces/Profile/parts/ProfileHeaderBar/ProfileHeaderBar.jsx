@@ -1,7 +1,7 @@
-import IconButton from "../../../../components/uiUtils/IconButton";
+import IconButton from "@/components/uiUtils/IconButton";
 import styles from "./ProfileHeaderBar.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import { formatDisplayHandle } from "../../../../utils/text";
+import { formatDisplayHandle } from "@/utils/text";
 
 /**
  * Sticky top bar shared by the loaded profile header and the "unavailable"

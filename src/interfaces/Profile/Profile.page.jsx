@@ -1,8 +1,8 @@
 import { useState } from "react";
 import styles from "./Profile.module.css";
-import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import { FeedMediaViewer } from "../../components/feeds";
-import ConfirmationDialog from "../../components/uiUtils/ConfirmationDialog";
+import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
+import { FeedMediaViewer } from "@/components/feeds";
+import ConfirmationDialog from "@/components/uiUtils/ConfirmationDialog";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import { OpinionProfileProvider } from "@/components/feeds/profileActions/OpinionProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
@@ -12,7 +12,7 @@ import ProfileEditorModal from "./parts/ProfileEditorModal";
 import { useProfileController } from "./hooks";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "@/application/state/context/viewStateScope.helpers";
-import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**

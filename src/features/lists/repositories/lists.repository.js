@@ -6,7 +6,7 @@
  */
 import { LISTS_FEATURED_SOURCES_DATASET } from "./lists.featuredSources";
 import { LISTS_OVERVIEW_DATASET } from "./lists.overview";
-import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
+import { isArrayPayload, isObjectPayload,resolveApiOrMock } from "@/api/apiRepository";
 import { hydrateNewsCollection, hydrateUserCollection } from "@/contracts/hydration";
 import { normalizeListShape } from "@/contracts/normalizers";
 import { hydrateUserEntry } from "../../user/repositories/selectors";
@@ -52,9 +52,9 @@ export function listListsOverview() {
   return resolveApiOrMock({
     path: "/lists",
     mockResolver: getListsOverview,
-    validate: isArrayPayload,
+    validate: (data) => isArrayPayload(data) || (isObjectPayload(data) && isArrayPayload(data.items)),
     fallbackLabel: "lists",
-  });
+  }).then((payload) => (Array.isArray(payload) ? payload : payload.items));
 }
 
 /**

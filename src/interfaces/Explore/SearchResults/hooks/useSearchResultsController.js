@@ -10,28 +10,28 @@ import { buildSearchResultsPath } from "@/application/routing/viewPaths";
 import {
   communityVoices,
   listCommunityVoices,
-} from "../../../../features/explore/repositories/explore.repository";
+} from "@/features/explore/repositories/explore.repository";
 import {
   SEARCH_NEWS_RESULTS,
   SEARCH_PEOPLE_RESULTS,
   listSearchNewsResults,
   listSearchPeopleResults,
-} from "../../../../features/search/repositories/search.repository";
+} from "@/features/search/repositories/search.repository";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useExploreSearchContext } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
-import useDetailSelection from "../../../../hooks/useDetailSelection";
-import usePersistOnUnmount from "../../../../hooks/usePersistOnUnmount";
-import useProfileNavigation from "../../../../hooks/useProfileNavigation";
-import useQueryHydration from "../../../../hooks/useQueryHydration";
-import useRememberState from "../../../../hooks/useRememberState";
-import { useScrollRestore } from "../../../../hooks/useScrollRestore";
-import useViewNavigationActions from "../../../../hooks/useViewNavigationActions";
-import { getUserByHandle } from "../../../../features/user/repositories/selectors";
-import { getInitials } from "../../../../utils/text";
-import useParallelAsideScroll from "../../../../hooks/useParallelAsideScroll";
+import useDetailSelection from "@/hooks/useDetailSelection";
+import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
+import useProfileNavigation from "@/hooks/useProfileNavigation";
+import useQueryHydration from "@/hooks/useQueryHydration";
+import useRememberState from "@/hooks/useRememberState";
+import { useScrollRestore } from "@/hooks/useScrollRestore";
+import useViewNavigationActions from "@/hooks/useViewNavigationActions";
+import { getUserByHandle } from "@/features/user/repositories/selectors";
+import { getInitials } from "@/utils/text";
+import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import {
   buildSearchResultDataset,
   getSearchActiveSections,

@@ -9,25 +9,25 @@ import {
   communityVoices,
   exploreTimelines,
   exploreVoiceUsers,
-} from "../../../../features/explore/repositories/explore.repository";
+} from "@/features/explore/repositories/explore.repository";
 import {
   buildTrendDetailNarrative,
   findTrendById,
   getTrendSinceLabelKey,
 } from "../../feature-data/explore.trends";
-import { getInitials } from "../../../../utils/text";
+import { getInitials } from "@/utils/text";
 import { buildTrendNews } from "../feature-data/trendDetail.news";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
-import useParallelAsideScroll from "../../../../hooks/useParallelAsideScroll";
-import { useScrollRestore } from "../../../../hooks/useScrollRestore";
-import useProfileNavigation from "../../../../hooks/useProfileNavigation";
-import useRememberState from "../../../../hooks/useRememberState";
-import usePersistOnUnmount from "../../../../hooks/usePersistOnUnmount";
-import useDetailSelection from "../../../../hooks/useDetailSelection";
+import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
+import { useScrollRestore } from "@/hooks/useScrollRestore";
+import useProfileNavigation from "@/hooks/useProfileNavigation";
+import useRememberState from "@/hooks/useRememberState";
+import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
+import useDetailSelection from "@/hooks/useDetailSelection";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useI18n } from "@/i18n/I18nContext";
-import { translateStatic } from "../../../../i18n/translateStatic";
+import { translateStatic } from "@/i18n/translateStatic";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { createTrendDetailFeedBehaviorContract } from "../adapters/trendDetailFeedAdapter";
 

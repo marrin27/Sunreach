@@ -1,16 +1,16 @@
 import styles from "./Home.module.css";
-import { FeedItemList, NewsDetailPanel } from "../../components/feeds";
-import ForumHomeFeedSection from "../../components/feeds/forumHome/ForumHomeFeedSection";
-import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
-import FeedComposerModal from "../../components/modals/FeedComposerModal";
-import EntityFilterBar from "../../components/bars/EntityFilterBar/EntityFilterBar";
-import ContextNoticeBar from "../../components/bars/ContextNoticeBar";
-import { TabsNav } from "../../components/menus/TabsNav";
+import { FeedItemList, NewsDetailPanel } from "@/components/feeds";
+import ForumHomeFeedSection from "@/components/feeds/forumHome/ForumHomeFeedSection";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
+import FeedComposerModal from "@/components/modals/FeedComposerModal";
+import EntityFilterBar from "@/components/bars/EntityFilterBar/EntityFilterBar";
+import ContextNoticeBar from "@/components/bars/ContextNoticeBar";
+import { TabsNav } from "@/components/menus/TabsNav";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
+import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import HomeAside from "./parts/HomeAside/HomeAside";import { useI18n } from "@/i18n/I18nContext";
 import { HOME_FEED_TABS, normalizeHomeFeedTab } from "@/application/routing/tabs/homeFeedTabs";
 import {
@@ -134,14 +134,14 @@ export default function HomePage({
         <NewsDetailPanel
           className={styles.feedDetail}
           news={selectedFeedEntity}
-          backButtonAriaLabel={t("aria.backToHome", {}, "Volver al inicio")}
+          backButtonAriaLabel={t("aria.backToHome", {}, "Back to home")}
           onBack={handleCloseNewsDetail}
           onCreateComment={createNewsComment}
           onNewsUpdate={handleDetailNewsUpdate}
           onEditNews={handleEditNews}
           visibilityRootRef={scrollContainerRef}
           initialConversationMode={detailConversationMode}
-          autoFocusComposer={detailConversationMode === "discursion"}
+          autoFocusComposer={detailConversationMode === "contribution"}
         />
       ) : (
         <>
@@ -150,7 +150,7 @@ export default function HomePage({
               type="button"
               className={styles.composerLauncher}
               onClick={handleOpenModal}
-              aria-label={t("composer.openLabel", {}, "Abrir compositor de noticias")}
+              aria-label={t("composer.openLabel", {}, "Open feed Composer")}
             >
               {CURRENT_USER?.avatarUrl ? (
                 <img
@@ -164,7 +164,7 @@ export default function HomePage({
                 </span>
               )}
               <span className={styles.composerLauncherText}>
-                {t("composer.whatsHappening", {}, "¿Qué está pasando?")}
+                {t("composer.whatsHappening", {}, "¿What is happening?")}
               </span>
             </button>
             <TabsNav
@@ -172,7 +172,7 @@ export default function HomePage({
               variant="menu-panel"
               activeTab={activeFeedTab}
               onTabChange={handleSelectFeedTab}
-              ariaLabel={t("home.feedTabsAria", {}, "Tipo de feed en inicio")}
+              ariaLabel={t("home.feedTabsAria", {}, "Feed type in home")}
             />
             {activeFeedTab === "following" ? (
               <>
@@ -183,7 +183,7 @@ export default function HomePage({
                   actionLabel={t("home.subscriptionFilterLabel", {}, "Following")}
                   actionIcon="fa-solid fa-user-check"
                   onAction={handleOpenSubscriptionsPanel}
-                  emptyLabel={t("home.noSubscriptionsLabel", {}, "Aún no sigues a ningún medio.")}
+                  emptyLabel={t("home.noSubscriptionsLabel", {}, "You don't follow any sources yet.")}
                 />
                 {activeSubscription ? (
                   <ContextNoticeBar
@@ -193,7 +193,7 @@ export default function HomePage({
                       </>
                     }
                     actionLabel={t("home.removeFilterLabel", {}, "Remove filter")}
-                    actionAriaLabel={t("home.removeFilterAria", {}, "Remove filter de noticias")}
+                    actionAriaLabel={t("home.removeFilterAria", {}, "Remove feed filter ")}
                     onAction={() => handleToggleSubscription(activeSubscription.id)}
                   />
                 ) : null}

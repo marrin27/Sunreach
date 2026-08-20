@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
-import { getExploreParaTiTopTrends } from "../../../features/explore/repositories/explore.repository";
-import { LISTS_FEATURED_SOURCES } from "../../../features/lists/repositories/lists.repository";
+import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
+import { LISTS_FEATURED_SOURCES } from "@/features/lists/repositories/lists.repository";
 import { buildListsIndex } from "../model/listPreviewModel";
 
 /**

@@ -2,13 +2,13 @@ import { useCallback, useEffect, useMemo } from "react";
 
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
-import { useUserLists } from "../../../../../features/lists/contexts/UserListsContext";
+import { useUserLists } from "@/features/lists/contexts/UserListsContext";
 import { useI18n } from "@/i18n/I18nContext";
-import useDetailSelection from "../../../../../hooks/useDetailSelection";
-import { LISTS_OVERVIEW } from "../../../../../features/lists/repositories/lists.repository";
+import useDetailSelection from "@/hooks/useDetailSelection";
+import { LISTS_OVERVIEW } from "@/features/lists/repositories/lists.repository";
 import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
 import { getOpinionsByUserHandle } from "@/features/feeds/entities/opinion";
-import { getListDisplayName } from "../../../../../features/lists/model/listFormatting";
+import { getListDisplayName } from "@/features/lists/model/listFormatting";
 import { createProfileFeedBehaviorContract } from "../../../adapters/ProfileFeedAdapter";
 import { buildProfileTabPath } from "@/application/routing/viewPaths";
 

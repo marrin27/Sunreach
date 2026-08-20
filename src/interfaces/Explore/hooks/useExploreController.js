@@ -7,18 +7,18 @@ import {
 } from "react";
 import { useClientNavigate } from "@/application/routing/clientNavigation";
 
-import { SEARCH_INPUT_LIMITS } from "../../../features/search/config/searchLimits";
-import useRememberState from "../../../hooks/useRememberState";
-import { useScrollRestore } from "../../../hooks/useScrollRestore";
-import useQueryHydration from "../../../hooks/useQueryHydration";
-import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
+import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
+import useRememberState from "@/hooks/useRememberState";
+import { useScrollRestore } from "@/hooks/useScrollRestore";
+import useQueryHydration from "@/hooks/useQueryHydration";
+import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import {
   SEARCH_SUGGESTION_USERS as searchSuggestionUsers,
   listSearchPeopleResults,
-} from "../../../features/search/repositories/search.repository";
-import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "../../../features/search/config/searchSuggestionQuickActions";
+} from "@/features/search/repositories/search.repository";
+import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "@/features/search/config/searchSuggestionQuickActions";
 import { buildExploreTabPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
-import { buildSearchSuggestionEntries } from "../../../features/search/model/searchSuggestions";
+import { buildSearchSuggestionEntries } from "@/features/search/model/searchSuggestions";
 import { useI18n } from "@/i18n/I18nContext";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;

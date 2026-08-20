@@ -1,4 +1,4 @@
-import { getCanonicalNewsEntities } from "../../../../features/feeds/repositories/feedEntityRepository";
+import { getCanonicalNewsEntities } from "@/features/feeds/repositories/feedEntityRepository";
 
 /**
  * Builds a deterministic numeric seed from a trend identifier.

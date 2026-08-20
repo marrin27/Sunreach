@@ -1,11 +1,12 @@
-import { formatNewsRelativeTimeLabel } from "../../../utils/date";
+import { formatNewsRelativeTimeLabel } from "@/utils/date";
 import { getReputationState } from "./reputationState";
 import NewsDetailPanel from "./NewsDetailPanel";
 import NewsStatusLabel from "../shared/NewsStatusLabel";
 import TagChip from "../../uiUtils/TagChip";
 import styles from "../feedCard/FeedItemCard.module.css";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
-import { resolveNewsedAt } from "../../../contracts/dateContract";
+import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
+import { resolveNewsedAt } from "@/contracts/dateContract";
 
 /**
  * Converts a domain news entity into the normalized feed-card item shape.
@@ -35,7 +36,6 @@ export function buildNewsFeedItem(news = {}) {
     author: {
       displayName: news.displayName,
       handle: news.handle,
-      initials: news.initials,
       avatarUrl: news.avatarUrl ?? news.avatar,
       avatarColor: news.avatarColor,
     },
@@ -113,20 +113,17 @@ export function createNewsCardConfig(t) {
     };
   },
   renderAvatar: ({ feedItem }) => {
-    if (feedItem.author?.avatarUrl) {
-      return (
-        <span className={styles.avatar}>
-          <img className={styles.avatarImage} src={feedItem.author.avatarUrl} alt={feedItem.author.displayName ?? ""} loading="lazy" />
-        </span>
-      );
-    }
-
-    return (
-      <span className={styles.avatar} style={{ backgroundColor: feedItem.author?.avatarColor ?? "#2563eb" }}>
-        <span className={styles.avatarInitials}>{feedItem.author?.initials}</span>
-      </span>
-    );
+    return renderFeedAvatar({
+      avatarUrl: feedItem.author?.avatarUrl,
+      avatarColor: feedItem.author?.avatarColor,
+      displayName: feedItem.author?.displayName,
+      handle: feedItem.author?.handle,
+      avatarClassName: styles.avatar,
+      avatarImageClassName: styles.avatarImage,
+      avatarInitialsClassName: styles.avatarInitials,
+    });
   },
+
   mapToActionsItem: (item) => item,
   DetailPanelComponent: NewsDetailPanel,
   buildDetailPanelProps: (news) => ({ news }),
@@ -139,7 +136,7 @@ export function createNewsCardConfig(t) {
       showActions: true,
     },
     replyModalProps: {
-      initialMode: "discursion",
+      initialMode: "contribution",
     },
     }),
   };

@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import { getUserByHandle } from "@/features/user/repositories";
-import useViewNavigationActions from "../../../hooks/useViewNavigationActions";
+import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 
 /**
  * Builds navigation handlers for the Notifications interface.

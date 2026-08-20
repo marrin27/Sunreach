@@ -3,13 +3,13 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
-import { useUserLists } from "../../../features/lists/contexts/UserListsContext";
+import { useUserLists } from "@/features/lists/contexts/UserListsContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
-import useDetailSelection from "../../../hooks/useDetailSelection";
-import usePersistOnUnmount from "../../../hooks/usePersistOnUnmount";
-import useRememberState from "../../../hooks/useRememberState";
-import { useScrollRestore } from "../../../hooks/useScrollRestore";
-import useParallelAsideScroll from "../../../hooks/useParallelAsideScroll";
+import useDetailSelection from "@/hooks/useDetailSelection";
+import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
+import useRememberState from "@/hooks/useRememberState";
+import { useScrollRestore } from "@/hooks/useScrollRestore";
+import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import useListContextMenu from "../hooks/useListContextMenu";
 import useListEditor from "../hooks/useListEditor";
 import useListSelection from "../hooks/useListSelection";
@@ -232,7 +232,7 @@ export default function useListsController({ onNavigatePath } = {}) {
           // whole Lists route; the target list must remain in context.
           detailActions.setLocalSelectedAddNewsNews(news);
           detailActions.setLocalAddNewsConversationMode(
-            options.conversationMode === "discursion" ? "discursion" : "comentarios"
+            options.conversationMode === "contribution" ? "contribution" : "comments"
           );
         },
       }),

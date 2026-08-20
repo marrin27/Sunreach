@@ -2,28 +2,28 @@ import { useMemo, useRef } from "react";
 
 import styles from "./Explore.module.css";
 import sharedStyles from "./shared/ExploreShared.module.css";
-import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
-import ExploreAside from "./parts/ExploreAside/ExploreAside";import { TabsNav } from "../../components/menus/TabsNav";
+import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
+import ExploreAside from "./parts/ExploreAside/ExploreAside";import { TabsNav } from "@/components/menus/TabsNav";
 import {
   communityVoices,
   exploreTimelines,
-} from "../../features/explore/repositories/explore.repository";
+} from "@/features/explore/repositories/explore.repository";
 import { getTrendSinceLabelKey } from "./feature-data/explore.trends";
 import { EXPLORE_TABS } from "./feature-data/explore.tabs";
-import { getInitials } from "../../utils/text";
-import ExploreSearchBar from "../../components/bars/ExploreSearchBar";
-import { getUserByHandle } from "../../features/user/repositories/selectors";
+import { getInitials } from "@/utils/text";
+import ExploreSearchBar from "@/components/bars/ExploreSearchBar";
+import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { EXPLORE_LIMITS } from "./feature-data/explore.limits";
 import { buildSearchResultsPath } from "@/application/routing/viewPaths";
-import useParallelAsideScroll from "../../hooks/useParallelAsideScroll";
-import useProfileNavigation from "../../hooks/useProfileNavigation";
-import useViewNavigationActions from "../../hooks/useViewNavigationActions";
+import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
+import useProfileNavigation from "@/hooks/useProfileNavigation";
+import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { useI18n } from "@/i18n/I18nContext";
 import useExploreController from "./hooks/useExploreController";
-import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 
 /**
  * ExplorePage component.
@@ -304,7 +304,7 @@ export default function ExplorePage({
                                           <div className={styles.trendAvatars} {...voiceGroupProps}>
                                             {voiceUsers.map((profile, index) => (
                                               <span
-                                                key={`${trend.id}-${profile.name}-${index}`}
+                                                key={`${trend.id}-${profile.displayName}-${index}`}
                                                 className={styles.trendAvatar}
                                                 style={{
                                                   "--trend-avatar-color":
@@ -315,7 +315,7 @@ export default function ExplorePage({
                                                 title={profile.bio ? `${profile.displayName} · ${profile.bio}` : profile.displayName}
 
                                               >
-                                                {getInitials(profile.name)}
+                                                {getInitials(profile.displayName)}
                                               </span>
                                             ))}
                                           </div>

@@ -2,10 +2,10 @@
  * Public barrel for the `forums` feature domain.
  *
  * Purpose:
- * - Encapsula la lógica de dominio de Forums: resolución de forums, reglas,
- *   membresías y contenido específico del dominio.
- * - Es la fachada pública que consumen: Home, el enrutador y adaptadores de
- *   rutas cuando se resuelven entidades relacionadas con forums.
+ * - Encapsulates the Forums domain logic: forum resolution, rules,
+ *   memberships, and domain-specific content.
+ * - Serves as the public facade consumed by Home, the router, and route
+ *   adapters when resolving entities related to forums.
  *
  * Public exports (via `repositories/index.js`):
  * - getAllForums()
@@ -15,8 +15,8 @@
  * - createForum(), toggleForumMembership(), etc.
  *
  * Import rule:
- * - Importar siempre desde `@/features/forums` (este barrel).
- * - No importar desde sub-módulos internos como
+ * - Always import from `@/features/forums` (this barrel).
+ * - Do not import from internal sub-modules such as
  *   `@/features/forums/repositories/selectors`.
  */
 

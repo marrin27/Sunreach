@@ -1,7 +1,7 @@
 import styles from "./Forums.module.css";
-import { NavigationSidebar } from "../../components/menus/NavigationSidebar";
+import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import ForumsAside from "./parts/ForumsAside/ForumsAside";
-import AppThreeColumnScreen from "../../layout/AppThreeColumnScreen";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { ForumProfileProvider } from "./contexts/ForumProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import ForumsMainContent from "./parts/ForumsMainContent/ForumsMainContent";

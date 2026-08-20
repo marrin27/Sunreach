@@ -9,9 +9,9 @@
  * - Scroll and focus management
  */
 
-import { formatRelativeTime } from "../../../../utils/date";
-import { getUserByHandle } from "../../../../features/user/repositories/selectors";
-import { resolveNewsedAt } from "../../../../contracts/dateContract";
+import { formatRelativeTime } from "@/utils/date";
+import { getUserByHandle } from "@/features/user/repositories/selectors";
+import { resolveNewsedAt } from "@/contracts/dateContract";
 
 /**
  * Initials for current/authenticated user in threads.
@@ -42,41 +42,6 @@ export const EMPTY_REPLIES = [];
  */
 export function combineClassNames(...classes) {
   return classes.filter(Boolean).join(" ");
-}
-
-/**
- * Resolves avatar initials from provided data or derives from displayName/handle.
- * 
- * Priority: initials param > displayName > handle
- * Returns up to 2 characters, uppercase.
- * 
- * @param {string} [initials] - Provided initials
- * @param {string} [displayName] - Full display name
- * @param {string} [handle] - User handle (@username or username)
- * @returns {string} 2-character initials or "??" if no data provided
- * 
- * @example
- * resolveAvatarInitials("AB", undefined, undefined) // "AB"
- * resolveAvatarInitials(undefined, "John Doe", undefined) // "JD"
- * resolveAvatarInitials(undefined, undefined, "@john") // "JO"
- */
-export function resolveAvatarInitials(initials, displayName, handle) {
-  if (typeof initials === "string" && initials.trim()) {
-    return initials.trim().slice(0, 2).toUpperCase();
-  }
-
-  const baseLabel = displayName?.trim() || handle?.replace(/^@/, "")?.trim();
-  if (!baseLabel) {
-    return "??";
-  }
-
-  return baseLabel
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
 }
 
 /**
@@ -256,7 +221,7 @@ export function mapCommentMediaItems(comment) {
       mediaSources.push({
         id: `${comment.id ?? "comment"}-media-main`,
         url: mediaUrl,
-        alt: comment.media?.alt ?? "Contenido relacionado con el comentario",
+        alt: comment.media?.alt ?? "Contenido relacionado con el comment",
         type: comment.media?.type ?? "image",
         poster: comment.media?.poster ?? comment.media?.thumbnail ?? comment.media?.previewUrl,
         aspectRatio: comment.media?.aspectRatio ?? null,
@@ -279,7 +244,7 @@ export function mapCommentMediaItems(comment) {
       mediaSources.push({
         id: item?.id ?? `${comment.id ?? "comment"}-attachment-${index}`,
         url,
-        alt: item?.alt ?? "Contenido relacionado con el comentario",
+        alt: item?.alt ?? "Contenido relacionado con el comment",
         type: item?.type ?? "image",
         poster: item?.poster ?? item?.thumbnail ?? item?.previewUrl,
         aspectRatio: item?.aspectRatio ?? null,
