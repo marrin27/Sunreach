@@ -38,7 +38,7 @@ export default function ForumHomeFeedSection({
           setActiveForumFeedId(null);
           handleSelectForumsTab?.("mis-forums");
         }}
-        emptyLabel={t("forums.noForumsLabel", {}, "Aún no perteneces a forums.")}
+        emptyLabel={t("forums.noForumsLabel", {}, "Aún no perteneces a ningun foro.")}
         mediaVariant="banner"
       />
 

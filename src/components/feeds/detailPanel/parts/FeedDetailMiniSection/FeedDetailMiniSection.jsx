@@ -11,20 +11,21 @@ import { formatAbsoluteTime, formatRelativeTime } from "@/utils/date";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { getReputationState } from "../../../news/reputationState";
 import { resolveNewsedAt } from "@/contracts/dateContract";
-import NewsStatusLabel from "../../../shared/NewsStatusLabel";
+import ReputationBadge from "../../../shared/ReputationBadge/ReputationBadge";
+import { getNewsReputationSeverity } from "@/features/feeds/entities/news/reputationStatus";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";
-import styles from "./FeedDetailMiniNewsSection.module.css";
+import styles from "./FeedDetailMiniSection.module.css";
 
 const MINI_NEWS_HEADER_CLASSES = {
-  container: styles.miniNewsHeaderContainer,
-  avatarButton: styles.miniNewsAvatarButton,
-  metaWrapper: styles.miniNewsIdentity,
-  primaryRow: styles.miniNewsTopRow,
-  secondaryRow: styles.miniNewsSecondaryMetaRow,
-  authorButton: styles.miniNewsAuthorButton,
-  displayName: styles.miniNewsDisplayName,
-  handle: styles.miniNewsHandle,
-  time: styles.miniNewsTime,
+  container: styles.miniHeaderContainer,
+  avatarButton: styles.miniAvatarButton,
+  metaWrapper: styles.miniIdentity,
+  primaryRow: styles.miniTopRow,
+  secondaryRow: styles.miniSecondaryMetaRow,
+  authorButton: styles.miniAuthorButton,
+  displayName: styles.miniDisplayName,
+  handle: styles.miniHandle,
+  time: styles.miniTime,
 };
 
 /**
@@ -51,11 +52,11 @@ function FeedDetailMiniMediaGrid({
     const item = mediaItems[0];
     return (
       <div
-        className={styles.miniNewsMedia}
+        className={styles.miniMedia}
         style={item.aspectRatio ? { "--media-aspect-ratio": item.aspectRatio } : undefined}
       >
         {item.type === "video" ? (
-          <div className={styles.miniNewsMediaSingle}>
+          <div className={styles.miniMediaSingle}>
             <FeedVideoPlayer
               source={item.url}
               poster={item.poster}
@@ -77,7 +78,7 @@ function FeedDetailMiniMediaGrid({
         ) : (
           <button
             type="button"
-            className={`${styles.miniNewsMediaButton} ${styles.miniNewsMediaSingle}`.trim()}
+            className={`${styles.miniMediaButton} ${styles.miniMediaSingle}`.trim()}
             onClick={() => onMediaSelect?.(item)}
             aria-label={t("media.openImageLabel", {}, "Abrir imagen ampliada")}
           >
@@ -93,17 +94,17 @@ function FeedDetailMiniMediaGrid({
   }
 
   const mediaGridClassName = [
-    styles.miniNewsMediaGrid,
+    styles.miniMediaGrid,
     styles[`miniMediaGridCount${Math.min(mediaItems.length, 4)}`],
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <div className={styles.miniNewsMedia}>
+    <div className={styles.miniMedia}>
       <div className={mediaGridClassName}>
         {mediaItems.slice(0, 4).map((item) => (
-          <div key={item.id ?? item.url} className={styles.miniNewsMediaItem}>
+          <div key={item.id ?? item.url} className={styles.miniMediaItem}>
             {item.type === "video" ? (
               <FeedVideoPlayer
                 source={item.url}
@@ -125,7 +126,7 @@ function FeedDetailMiniMediaGrid({
             ) : (
               <button
                 type="button"
-                className={styles.miniNewsMediaButton}
+                className={styles.miniMediaButton}
                 onClick={() => onMediaSelect?.(item)}
                 aria-label={t("media.openImageLabel", {}, "Abrir imagen ampliada")}
               >
@@ -152,7 +153,7 @@ function FeedDetailMiniMediaGrid({
  * @param {Object} props
  * @returns {JSX.Element|null}
  */
-export default function FeedDetailMiniNewsSection({
+export default function FeedDetailMiniSection({
   news,
   pageLabel,
   entryIndex = 0,
@@ -175,7 +176,7 @@ export default function FeedDetailMiniNewsSection({
 
   const displayName = news.displayName ?? news.author?.displayName ?? news.createdBy?.displayName ?? "";  
   const handle = news.handle ?? news.author?.handle ?? news.createdBy?.handle ?? "";
-  const avatarUrl = news.avatarUrl ?? news.avatar ?? news.author?.avatarUrl ?? news.author?.avatar ?? news.createdBy?.avatarUrl ?? news.createdBy?.avatar ?? "";const avatarColor = news.avatarColor ?? news.author?.avatarColor ?? news.createdBy?.avatarColor ?? "#2563eb";
+  const avatarUrl = news.avatarUrl ?? news.avatar ?? news.author?.avatarUrl ?? news.author?.avatar ?? news.createdBy?.avatarUrl ?? news.createdBy?.avatar ?? "";
   const resolvedUser = getUserByHandle(handle, news);
   const newsedAt = resolveNewsedAt(news);
   const timestampLabel = newsedAt ? formatRelativeTime(newsedAt) : "";
@@ -189,15 +190,19 @@ export default function FeedDetailMiniNewsSection({
   // primary news item owns the status displayed in detail.
   const defaultSecondaryMeta = secondaryMeta ?? (
     <>
-      <NewsStatusLabel status={detailReputationState?.status} label={detailReputationState?.label} icon={detailReputationState?.icon} />
-      {pageLabel ? <span className={styles.miniNewsPageCount}>{pageLabel}</span> : null}
-      {!pageLabel && totalPages > 1 ? <span className={styles.miniNewsPageCount}>{t("feed.pagesCount", { count: totalPages }, `${totalPages} páginas`)}</span> : null}
+      <ReputationBadge
+        severity={getNewsReputationSeverity(detailReputationState?.status)}
+        label={detailReputationState?.label}
+        icon={detailReputationState?.icon}
+      />
+      {pageLabel ? <span className={styles.miniPageCount}>{pageLabel}</span> : null}
+      {!pageLabel && totalPages > 1 ? <span className={styles.miniPageCount}>{t("feed.pagesCount", { count: totalPages }, `${totalPages} páginas`)}</span> : null}
     </>
   );
 
   return (
-    <section className={styles.miniNewsBlock} aria-label={t("feed.newsContentAria", {}, "Contenido de la noticia")}>
-      <div className={styles.miniNewsHeaderRow}>
+    <section className={styles.miniBlock} aria-label={t("feed.newsContentAria", {}, "Contenido de la noticia")}>
+      <div className={styles.miniHeaderRow}>
         <FeedItemHeader
           classes={MINI_NEWS_HEADER_CLASSES}
           onOpenProfile={onOpenProfile}
@@ -211,25 +216,24 @@ export default function FeedDetailMiniNewsSection({
           renderAvatar={() =>
             renderFeedAvatar({
               avatarUrl,
-              avatarColor,
               displayName,
               handle,
-              avatarClassName: styles.miniNewsAvatarWrapper,
-              avatarImageClassName: styles.miniNewsAvatarImage,
-              avatarInitialsClassName: styles.miniNewsAvatarFallback,
+              avatarClassName: styles.miniAvatarWrapper,
+              avatarImageClassName: styles.miniAvatarImage,
+              avatarInitialsClassName: styles.miniAvatarFallback,
             })
           }
           renderSecondary={defaultSecondaryMeta ? () => defaultSecondaryMeta : undefined}
         />
 
         {showMenu ? (
-          <div className={styles.miniNewsMenuWrapper}>
+          <div className={styles.miniMenuWrapper}>
             <FeedItemSecondaryMenu type="news" item={news} />
           </div>
         ) : null}
       </div>
 
-      {news.text ? <p className={styles.miniNewsText}>{news.text}</p> : null}
+      {news.text ? <p className={styles.miniText}>{news.text}</p> : null}
       {mediaItems.length ? (
         <FeedDetailMiniMediaGrid
           mediaItems={mediaItems}
@@ -252,11 +256,11 @@ export default function FeedDetailMiniNewsSection({
         onOpenContribution={onOpenContributionSection}
       />
       {absoluteTimestampLabel ? (
-        <time className={styles.miniNewsAbsoluteTime} dateTime={newsedAt ?? undefined}>{absoluteTimestampLabel}</time>
+        <time className={styles.miniAbsoluteTime} dateTime={newsedAt ?? undefined}>{absoluteTimestampLabel}</time>
       ) : null}
 
       {showActions ? (
-        <div className={styles.miniNewsActionsRow}>
+        <div className={styles.miniActionsRow}>
           <FeedItemActions
             item={news}
             actionItems={buildFeedItemActions("news")}

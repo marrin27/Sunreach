@@ -88,13 +88,6 @@ export function buildSubscriptions(
       return;
     }
 
-    const initials = entry.initials
-      ? entry.initials
-      : (entry.displayName ?? entry.handle ?? "Cuenta")
-          .replace("@", "")
-          .slice(0, 2)
-          .toUpperCase();
-
     const normalizedHandle = entry.handle
       ? normalizeUserHandle(entry.handle, entry.id)
       : null;
@@ -110,9 +103,7 @@ export function buildSubscriptions(
       id: key,
       displayName: entry.displayName ?? entry.handle ?? "Cuenta",
       handle: entry.handle ?? null,
-      initials,
       hasUnseenContent: datasetUser?.hasUnseenContent ?? false,
-      avatarColor: datasetUser?.avatarColor ?? undefined,
     });
   });
 

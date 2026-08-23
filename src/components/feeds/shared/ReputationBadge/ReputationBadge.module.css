@@ -1,0 +1,16 @@
+.statusLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.statusIcon {
+  font-size: 0.8rem;
+}
+
+.statusLabel[data-severity="positive"] { color: var(--color-success); }
+.statusLabel[data-severity="neutral"] { color: var(--color-text-muted); }
+.statusLabel[data-severity="warning"] { color: var(--color-warning); }
+.statusLabel[data-severity="danger"] { color: var(--color-danger); }

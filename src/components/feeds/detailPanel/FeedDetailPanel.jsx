@@ -1,6 +1,6 @@
 import { useMemo, useRef } from "react";
 import styles from "./FeedDetailPanel.module.css";
-import FeedItemCommentActionButton from "../comments/parts/FeedItemCommentActionButton/FeedItemCommentActionButton";
+import FeedCommentActionButton from "../comments/parts/FeedCommentActionButton/FeedCommentActionButton";
 import FeedDetailHeader from "./parts/FeedDetailHeader/FeedDetailHeader";
 import FeedDetailMeta from "./parts/FeedDetailMeta/FeedDetailMeta";
 import FeedDetailContentComposer from "./parts/FeedDetailContentComposer/FeedDetailContentComposer";
@@ -15,8 +15,7 @@ import { NavigationSidebar } from "../../menus/NavigationSidebar";
 import FeedDetailAside from "./parts/FeedDetailAside/FeedDetailAside";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories";
-import { getUserByHandle } from "@/features/user/repositories/selectors";
+import { getCurrentUser } from "@/features/user/repositories";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
 import { applyFeedEntityMediaContract } from "../shared/media/normalizeMediaItem";
@@ -171,7 +170,7 @@ const resolvedNews = useMemo(
 
   const renderReactionButtons = ({ reaction, onLike, onDislike }) => (
     <>
-      <FeedItemCommentActionButton
+      <FeedCommentActionButton
         label={t("feed.actions.like", {}, "Me gusta")}
         title={t("feed.actions.like", {}, "Me gusta")}
         icon="fa-regular fa-thumbs-up"
@@ -180,7 +179,7 @@ const resolvedNews = useMemo(
         isActive={reaction?.liked}
         onClick={onLike}
       />
-      <FeedItemCommentActionButton
+      <FeedCommentActionButton
         label={t("feed.actions.dislike", {}, "No me gusta")}
         title={t("feed.actions.dislike", {}, "No me gusta")}
         icon="fa-regular fa-thumbs-down"
@@ -340,7 +339,7 @@ const resolvedNews = useMemo(
 
   const handleNavigate = (label) => {
     if (label === t("nav.items.profile", {}, "Perfil")) {
-      const currentUser = getUserByHandle(CURRENT_USER_HANDLE);
+      const currentUser = getCurrentUser();
       if (currentUser) {
         resolvedOpenProfile?.(currentUser);
       }

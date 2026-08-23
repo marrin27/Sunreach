@@ -2,11 +2,11 @@ import { useCallback, useEffect, useMemo } from "react";
 
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
-import { useUserLists } from "@/features/lists/contexts/UserListsContext";
+import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useI18n } from "@/i18n/I18nContext";
 import useDetailSelection from "@/hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "@/features/lists/repositories/lists.repository";
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { getOpinionsByUserHandle } from "@/features/feeds/entities/opinion";
 import { getListDisplayName } from "@/features/lists/model/listFormatting";
 import { createProfileFeedBehaviorContract } from "../../../adapters/ProfileFeedAdapter";
@@ -56,7 +56,7 @@ export default function useProfileTimelineController({
   const isOwnProfile =
     typeof explicitIsOwnProfile === "boolean"
       ? explicitIsOwnProfile
-      : normalizedUserHandle === CURRENT_USER_HANDLE.toLowerCase();
+      : normalizedUserHandle === (getCurrentUser()?.handle ?? "").toLowerCase();
 
   const timelineEntries = useMemo(() => profile?.timeline ?? [], [profile?.timeline]);
 

@@ -14,7 +14,7 @@ import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import HomeAside from "./parts/HomeAside/HomeAside";import { useI18n } from "@/i18n/I18nContext";
 import { HOME_FEED_TABS, normalizeHomeFeedTab } from "@/application/routing/tabs/homeFeedTabs";
 import {
-  CURRENT_USER,
+  getCurrentUser,
 } from "./feature-data";
 import { useHomeController } from "./hooks";
 
@@ -128,6 +128,8 @@ export default function HomePage({
     initialActiveFeedTab: resolvedInitialActiveFeedTab,
   });
 
+  const currentUser = getCurrentUser();
+
   const homeMain = (
     <section className={styles.feed} aria-label={t("home.feedSectionLabel", {}, "Noticias más recientes")}>
       {selectedFeedEntity ? (
@@ -152,15 +154,15 @@ export default function HomePage({
               onClick={handleOpenModal}
               aria-label={t("composer.openLabel", {}, "Open feed Composer")}
             >
-              {CURRENT_USER?.avatarUrl ? (
+            {currentUser?.avatarUrl ? (
                 <img
-                  src={CURRENT_USER.avatarUrl}
-                  alt={CURRENT_USER.displayName}
+                  src={currentUser.avatarUrl}
+                  alt={currentUser.displayName}
                   className={styles.composerLauncherAvatar}
                 />
               ) : (
                 <span className={styles.composerLauncherAvatar}>
-                  {CURRENT_USER?.initials ?? "TU"}
+                  {currentUser?.initials ?? "TU"}
                 </span>
               )}
               <span className={styles.composerLauncherText}>
@@ -277,7 +279,7 @@ export default function HomePage({
       onClose={handleCloseModal}
       onPublish={publishComposer}
       presetFeed={activeComposerPreset}
-      currentUser={CURRENT_USER}
+      currentUser={currentUser}
       forumContext={composerForumContext}
       availableForums={availableForumTargets}
     />

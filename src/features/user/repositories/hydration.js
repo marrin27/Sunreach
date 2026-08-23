@@ -5,10 +5,10 @@
  * normalization, and lightweight identity hydration share one user contract
  * without making UI surfaces read mock datasets directly.
  */
-import { USER_DATASET } from "./user.dataset";
+import { USER_DATASET } from "./user.mock";
 import { normalizeCanonicalHandle } from "@/dataSource/canonicalUsers";
 import { normalizeUserShape } from "@/contracts/normalizers";
-
+import { getInitials } from "@/utils/text";
 /**
  * Maps a stable string to a bounded numeric range.
  *
@@ -79,15 +79,7 @@ export function buildFallbackUser(normalizedHandle, fallbackUser = {}) {
       .replace(/[-_]/g, " ")
       .replace(/\b\w/g, (char) => char.toUpperCase());
 
-  const initials =
-    fallbackUser.initials ||
-    displayName
-      .split(" ")
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((word) => word[0])
-      .join("")
-      .toUpperCase();
+  const initials = getInitials(displayName);
 
   return withForumMemberships({
     id: normalizedHandle.slice(1),
@@ -103,7 +95,7 @@ export function buildFallbackUser(normalizedHandle, fallbackUser = {}) {
       "Fotografía abstracta utilizada como cabecera del perfil.",
     bio:
       fallbackUser.bio ||
-      "Perfil en construcción. Añadiremos más información cuando esta cuenta publique su primera actualización.",
+      "Este usuario no existe",
     location: fallbackUser.location || "Ubicación no especificada",
     website: fallbackUser.website || null,
     joined: fallbackUser.joined || "Sin fecha de incorporación visible",
@@ -153,7 +145,7 @@ export function hydrateUserEntryWithResolver(entry = {}, getUserByHandle) {
     return {
       displayName: entry?.displayName ?? "",
       handle: entry?.handle ?? "",
-      initials: entry?.initials ?? "",
+      initials: getInitials(entry?.displayName ?? ""),
       avatarUrl: entry?.avatarUrl ?? null,
       bio: entry?.bio ?? "",
       location: entry?.location ?? "",

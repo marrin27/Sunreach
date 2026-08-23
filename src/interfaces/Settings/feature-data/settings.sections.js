@@ -1,5 +1,5 @@
-import { CURRENT_USER } from "@/features/user/repositories/currentUser";
-
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
+import { isMockApiMode } from "@/api/httpClient";
 /**
  * Controls grouped by Settings section.
  *
@@ -10,9 +10,9 @@ import { CURRENT_USER } from "@/features/user/repositories/currentUser";
  */
 export const SETTINGS_BY_SECTION = {
   account: [
-    { id: "display-name", labelKey: "settings.items.displayName", type: "static", value: CURRENT_USER.displayName },
-    { id: "username", labelKey: "settings.items.username", type: "static", value: CURRENT_USER.handle },
-    { id: "email-address", labelKey: "settings.items.emailAddress", type: "static", value: CURRENT_USER.email },
+    { id: "display-name", labelKey: "settings.items.displayName", type: "static", get value() { return getCurrentUser()?.displayName ?? ""; } },
+    { id: "username", labelKey: "settings.items.username", type: "static", get value() { return getCurrentUser()?.handle ?? ""; } },
+    { id: "email-address", labelKey: "settings.items.emailAddress", type: "static", get value() { return getCurrentUser()?.email ?? ""; } },
     {
       id: "account-type",
       labelKey: "settings.items.accountType",
@@ -414,7 +414,7 @@ export const SETTINGS_BY_SECTION = {
       id: "app-version",
       labelKey: "settings.items.appVersion",
       type: "static",
-      value: "Sunreach Â· v1.0.0",
+      value: "Sunreach · v1.0.0"    
     },
     {
       id: "build-channel",
@@ -426,7 +426,11 @@ export const SETTINGS_BY_SECTION = {
       id: "data-source",
       labelKey: "settings.items.dataSource",
       type: "static",
-      valueKey: "settings.values.simulatedBackend",
+      get valueKey() {
+        return isMockApiMode()
+          ? "settings.values.simulatedBackend"
+          : "settings.values.liveBackend";
+      },
     },
     { id: "release-notes", labelKey: "settings.items.releaseNotes", type: "drilldown", defaultValue: null },
     { id: "legal-info", labelKey: "settings.items.legalInfo", type: "drilldown", defaultValue: null },

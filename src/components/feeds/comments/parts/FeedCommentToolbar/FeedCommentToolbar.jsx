@@ -1,12 +1,12 @@
-import FeedItemCommentActionButton from "../FeedItemCommentActionButton/FeedItemCommentActionButton";
+import FeedCommentActionButton from "../FeedCommentActionButton/FeedCommentActionButton";
 import { useI18n } from "@/i18n/I18nContext";
 
-import styles from "./FeedItemCommentToolbar.module.css";
+import styles from "./FeedCommentToolbar.module.css";
 
 /**
  * Renders reply and reaction controls for comments and replies.
  *
- * The toolbar builds the reply target shape consumed by `useFeedItemComments`
+ * The toolbar builds the reply target shape consumed by `useFeedComments`
  * and delegates like/dislike rendering to the feed owner when a custom reaction
  * renderer is supplied.
  *
@@ -22,7 +22,7 @@ import styles from "./FeedItemCommentToolbar.module.css";
  * @param {Function} [props.onDislike] - Dislike handler.
  * @returns {import("react").ReactElement} Comment action toolbar.
  */
-export default function FeedItemCommentToolbar({
+export default function FeedCommentToolbar({
   comment,
   reply,
   reaction,
@@ -39,7 +39,7 @@ export default function FeedItemCommentToolbar({
 
   return (
     <div className={styles.commentActions}>
-      <FeedItemCommentActionButton
+      <FeedCommentActionButton
         className={reply ? styles.commentActionButtonIconOnly : ""}
         isActive={isActive}
         icon="fa-regular fa-comment-dots"

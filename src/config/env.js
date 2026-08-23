@@ -13,12 +13,7 @@ const PUBLIC_ENV_KEYS = new Set([
   "VITE_API_MODE",
   "VITE_API_URL",
   "VITE_DEFAULT_LANGUAGE",
-  "NEXT_PUBLIC_API_MODE",
-  "NEXT_PUBLIC_API_URL",
-  "REACT_APP_API_MODE",
-  "REACT_APP_API_URL",
-  "API_MODE",
-  "API_URL",
+  "VITE_MOCK_DOMAINS",
 ]);
 
 export function getEnv(key, fallback) {
@@ -32,12 +27,7 @@ export function getEnv(key, fallback) {
     VITE_API_MODE: () => viteEnv.VITE_API_MODE ?? processEnv.VITE_API_MODE,
     VITE_API_URL: () => viteEnv.VITE_API_URL ?? processEnv.VITE_API_URL,
     VITE_DEFAULT_LANGUAGE: () => viteEnv.VITE_DEFAULT_LANGUAGE ?? processEnv.VITE_DEFAULT_LANGUAGE,
-    NEXT_PUBLIC_API_MODE: () => viteEnv.VITE_API_MODE ?? processEnv.NEXT_PUBLIC_API_MODE ?? processEnv.API_MODE,
-    NEXT_PUBLIC_API_URL: () => viteEnv.VITE_API_URL ?? processEnv.NEXT_PUBLIC_API_URL ?? processEnv.API_URL,
-    REACT_APP_API_MODE: () => viteEnv.VITE_API_MODE ?? processEnv.REACT_APP_API_MODE ?? processEnv.API_MODE,
-    REACT_APP_API_URL: () => viteEnv.VITE_API_URL ?? processEnv.REACT_APP_API_URL ?? processEnv.API_URL,
-    API_MODE: () => processEnv.API_MODE ?? viteEnv.VITE_API_MODE,
-    API_URL: () => processEnv.API_URL ?? viteEnv.VITE_API_URL,
+    VITE_MOCK_DOMAINS: () => viteEnv.VITE_MOCK_DOMAINS ?? processEnv.VITE_MOCK_DOMAINS,
   };
 
   const value = publicEnvReaders[key]?.() ?? viteEnv[key] ?? processEnv[key];

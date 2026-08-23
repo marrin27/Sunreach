@@ -30,7 +30,7 @@ export default function OpinionDetailPanel({
   onOpenProfile,
   visibilityRootRef,
   hideHeader = false,
-  useMiniNewsHeader = false,
+  useminiHeader = false,
   variant = "default",
   contentComponentProps = {},
   onMediaSelect,
@@ -185,7 +185,6 @@ export default function OpinionDetailPanel({
   displayName: displayName ?? "",
   handle: handle ?? "",
   avatarUrl: createdByUser.avatarUrl ?? opinion.avatarUrl ?? null,
-  avatarColor: createdByUser.avatarColor ?? opinion.avatarColor ?? null,
   text: safeOpinion.context,
   newsedAt: resolveNewsedAt(safeOpinion),
   media: safeOpinion.media ?? null,
@@ -305,7 +304,7 @@ export default function OpinionDetailPanel({
       config={detailConfig}
       visibilityRootRef={visibilityRootRef}
       hideHeader={hideHeader}
-      useMiniNewsHeader={useMiniNewsHeader}
+      useminiHeader={useminiHeader}
       variant={variant}
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}

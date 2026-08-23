@@ -1,4 +1,4 @@
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories";
+import { getCurrentUser } from "@/features/user/repositories";
 import partStyles from "./FeedItemBody.module.css";
 import FeedItemActions from "../../../actions/FeedItemActionsBar";
 import { useI18n } from "@/i18n/I18nContext";
@@ -71,7 +71,7 @@ export default function FeedItemBody({
       .toLowerCase();
   const isCurrentUserItem =
     normalizedAuthorHandle &&
-    normalizedAuthorHandle === CURRENT_USER_HANDLE.toLowerCase();
+    normalizedAuthorHandle === (getCurrentUser()?.handle ?? "").toLowerCase();
 
   return (
     <div className={styles.body}>

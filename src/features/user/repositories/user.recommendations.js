@@ -1,5 +1,6 @@
 import { USER_CORE_DATASET } from "./user.core";
 import { normalizeCanonicalHandle } from "@/dataSource/canonicalUsers";
+import { getInitials } from "@/utils/text"
 
 /**
  * Resolves canonical identity fields for a recommendation entry.
@@ -20,7 +21,7 @@ function getUserIdentity(handle, fallback = {}) {
 
   return {
     id: canonicalUser.id ?? fallback.id ?? "",
-    initials: canonicalUser.initials ?? fallback.initials ?? "",
+    initials: getInitials(canonicalUser.displayName ?? fallback.displayName ?? ""),
     displayName: canonicalUser.displayName ?? fallback.displayName ?? "",
     avatarUrl: canonicalUser.avatarUrl ?? fallback.avatarUrl ?? null,
     bio: canonicalUser.bio ?? "",

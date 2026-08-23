@@ -24,19 +24,30 @@ export class HttpRequestError extends Error {
  * @returns {string} Normalized API mode. Defaults to `mock`.
  */
 export function getApiMode() {
-  return String(
-    getEnv("NEXT_PUBLIC_API_MODE", getEnv("REACT_APP_API_MODE", getEnv("API_MODE", "mock")))
-  )
-    .trim()
-    .toLowerCase();
+  return String(getEnv("VITE_API_MODE", "mock")).trim().toLowerCase();
 }
+
+const MOCK_DOMAIN_OVERRIDES = new Set(
+  String(getEnv("VITE_MOCK_DOMAINS", ""))
+    .split(",")
+    .map((domain) => domain.trim().toLowerCase())
+    .filter(Boolean)
+);
 
 /**
  * Reports whether repositories should use local mock behavior.
  *
+ * A domain can be forced into mock mode independently of the global API mode
+ * via `VITE_MOCK_DOMAINS` (comma-separated), for backend surfaces that are
+ * not live yet even while the rest of the app runs in real mode.
+ *
+ * @param {string} [domain] Optional domain key (e.g. "following", "settings").
  * @returns {boolean}
  */
-export function isMockApiMode() {
+export function isMockApiMode(domain) {
+  if (domain && MOCK_DOMAIN_OVERRIDES.has(domain.toLowerCase())) {
+    return true;
+  }
   return getApiMode() === "mock";
 }
 
@@ -46,7 +57,7 @@ export function isMockApiMode() {
  * @returns {string} Base URL for relative API requests.
  */
 export function getApiBaseUrl() {
-  return getEnv("NEXT_PUBLIC_API_URL", getEnv("REACT_APP_API_URL", DEFAULT_BASE_URL));
+  return getEnv("VITE_API_URL", DEFAULT_BASE_URL);
 }
 
 /**

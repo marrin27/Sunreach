@@ -14,7 +14,7 @@ import {
   NOTIFICATION_NEWS_SEED_DATE,
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TEMPLATES,
-} from "./notification.source";
+} from "./notification.mock";
 import { hydrateUserCollection } from "@/contracts/hydration";
 import { normalizeNotificationShape } from "@/contracts/normalizers";
 import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";

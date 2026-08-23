@@ -8,7 +8,7 @@
 import {
    FOLLOWING_USERS_DATASET,
    FOLLOWING_SUGGESTIONS_DATASET,
-} from "./following.source";
+} from "./following.mock";
 import http, { isMockApiMode } from "@/api/httpClient";
 import { hydrateUserEntry } from "../../user/repositories/selectors";
 import { normalizeUserShape } from "@/contracts/normalizers";
@@ -31,7 +31,7 @@ export function getFollowingUsers() {
  * @returns {Promise<Array<Object>>} Hydrated followed users.
  */
 export async function listFollowingUsers() {
-  if (isMockApiMode()) {
+  if (isMockApiMode("following")) {
     return getFollowingUsers();
   }
 

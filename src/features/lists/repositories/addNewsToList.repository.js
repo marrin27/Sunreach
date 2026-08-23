@@ -1,6 +1,6 @@
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { buildMockNews } from "@/features/feeds/entities/news";
-import { getUserByHandle, hydrateUserEntry } from "@/features/user/repositories";
+import { hydrateUserEntry } from "@/features/user/repositories";
 import { toNewsTimestamp } from "@/contracts/dateContract";
 import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
 
@@ -10,7 +10,7 @@ import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
  * @returns {Array<Object>} Profile-hydrated news entries.
  */
 function normalizeUserTimelineNews() {
-  const profile = getUserByHandle(CURRENT_USER_HANDLE);
+  const profile = getCurrentUser();
   const timeline = Array.isArray(profile?.timeline) ? profile.timeline : [];
 
   return timeline.map((news) => {

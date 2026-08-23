@@ -4,6 +4,7 @@ import { normalizeNewsShape, normalizeNewsStats } from "@/contracts/normalizers"
 import { canonicalUsersById, canonicalUsersByHandle, getUserIdentity } from "@/dataSource/canonicalUsers";
 import { computeFeedStatsFields } from "@/dataSource/feedStatsFields";
 import { toArray } from "@/dataSource/collectionUtils";
+import { buildNewsReputation } from "../entities/news/normalizers";
 import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../model/feedRouteParams";
 
 const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
@@ -19,7 +20,7 @@ function getForum(feed = {}) {
 
 function normalizePage(page = {}, feed = {}) {
   const identity = getUserIdentity(feed.authorId);
-  return {
+  const normalizedPage = {
     ...page,
     id: page._id ?? "",
     _id: page._id,
@@ -35,6 +36,7 @@ function normalizePage(page = {}, feed = {}) {
       links: toArray(page.attachments?.links),
     },
   };
+  return { ...normalizedPage, reputation: buildNewsReputation(normalizedPage) };
 }
 
 export function findFeedByRoute({ scope, ownerSlug, feedType, publicId } = {}) {
@@ -137,11 +139,12 @@ export function adaptFeedDocumentToUiEntity(feed = {}) {
     };
   }
 
-  return normalizeNewsShape({
+  const normalizedNews = normalizeNewsShape({
     ...base,
     tone: feed.newsData?.tone ?? "",
     pages: toArray(feed.newsData?.pages).map((page) => normalizePage(page, feed)),
   });
+  return { ...normalizedNews, reputation: buildNewsReputation(normalizedNews) };
 }
 
 export function resolveFeedRouteEntity(routeParams = {}) {

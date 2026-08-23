@@ -1,8 +1,8 @@
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { normalizeUserHandle } from "../../user/repositories/normalizers";
 import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "@/api/apiRepository";
 import { MAX_FORUM_RULES } from "./forums.constants";
-import { FORUMS_BY_TAB, FORUMS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./forums.seed";
+import { FORUMS_BY_TAB, FORUMS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./forums.mock";
 
 /**
  * Normalizes a forum route token for route/id comparisons.
@@ -47,7 +47,7 @@ export const listForumsForTab = (tabId) =>
     path: `/forums/tabs/${encodeURIComponent(tabId ?? "")}`,
     mockResolver: () => getForumsForTab(tabId),
     validate: isArrayPayload,
-    fallbackLabel: "forums tab",
+    domain: "forums",
   });
 
 /**
@@ -67,7 +67,7 @@ export const listAllForums = () =>
     path: "/forums",
     mockResolver: getAllForums,
     validate: isArrayPayload,
-    fallbackLabel: "forums",
+    domain: "forums",
   });
 
 /**
@@ -98,7 +98,7 @@ export const fetchForumById = (forumId) => {
     path: `/forums/${encodeURIComponent(forumId)}`,
     mockResolver: () => getForumById(forumId),
     validate: (payload) => payload === null || isObjectPayload(payload),
-    fallbackLabel: "forum",
+    domain: "forums",
   });
 };
 
@@ -159,10 +159,10 @@ export const getForumRules = (forumId) => {
  * Finds a member role for a handle in a forum.
  *
  * @param {string} forumId - Canonical forum id.
- * @param {string} [handle=CURRENT_USER_HANDLE] - User handle to resolve.
+ * @param {string} [handle] - User handle to resolve; defaults to the current user's handle.
  * @returns {string|null} Forum role id, or null when the handle is not a member.
  */
-export const getForumRoleForHandle = (forumId, handle = CURRENT_USER_HANDLE) => {
+export const getForumRoleForHandle = (forumId, handle = getCurrentUser()?.handle) => {
   const forum = getForumById(forumId);
   const normalizedHandle = normalizeUserHandle(handle);
   if (!forum || !normalizedHandle) return null;
@@ -199,10 +199,10 @@ export const getForumMemberLimit = () => FORUM_MEMBER_LIMIT;
 /**
  * Checks whether a handle can create or join another forum.
  *
- * @param {string} [handle=CURRENT_USER_HANDLE] - User handle to check.
+ * @param {string} [handle] - User handle to check; defaults to the current user's handle.
  * @returns {boolean} True when the user has not reached the forum limit.
  */
-export const canCreateOrJoinMoreForums = (handle = CURRENT_USER_HANDLE) =>
+export const canCreateOrJoinMoreForums = (handle = getCurrentUser()?.handle) =>
   getForumsByMemberHandle(handle).length < FORUM_MEMBER_LIMIT;
 
 export { FORUM_ROLE };

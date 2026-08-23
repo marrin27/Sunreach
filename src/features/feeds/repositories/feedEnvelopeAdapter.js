@@ -21,7 +21,7 @@ function normalizeFeedForum(forum = null) {
 }
 
 function normalizeFeedAuthor(author = null) {
-  const safeAuthor = toObject(author);
+  const { initials: _legacyInitials, ...safeAuthor } = toObject(author);
   if (!Object.keys(safeAuthor).length) {
     return null;
   }
@@ -31,9 +31,7 @@ function normalizeFeedAuthor(author = null) {
     id: String(safeAuthor.id ?? safeAuthor._id ?? ""),
     displayName: safeAuthor.displayName ?? "",
     handle: safeAuthor.handle ?? "",
-    initials: safeAuthor.initials ?? "",
     avatarUrl: safeAuthor.avatarUrl ?? null,
-    avatarColor: safeAuthor.avatarColor ?? null,
     isVerified: safeAuthor.isVerified ?? false,
   };
 }
@@ -57,7 +55,7 @@ function normalizeFeedStats(stats = {}) {
  * @returns {Object} Normalized news entity.
  */
 export function adaptFeedEnvelopeItemToNews(item = {}) {
-  const entity = toObject(item?.entity);
+  const { initials: _legacyInitials, ...entity } = toObject(item?.entity);
   const author = normalizeFeedAuthor(item?.author);
   const publishedAt = entity.publishedAt ?? item.publishedAt ?? entity.newsedAt ?? item.newsedAt ?? null;
   const entityId = String(entity.id ?? entity._id ?? item.entityId ?? "");
@@ -74,9 +72,7 @@ export function adaptFeedEnvelopeItemToNews(item = {}) {
     publishedAt,
     displayName: entity.displayName ?? author?.displayName ?? "",
     handle: entity.handle ?? author?.handle ?? "",
-    initials: entity.initials ?? author?.initials ?? "",
     avatarUrl: entity.avatarUrl ?? author?.avatarUrl ?? null,
-    avatarColor: entity.avatarColor ?? author?.avatarColor ?? null,
     isVerified: entity.isVerified ?? author?.isVerified ?? false,
     authorId: entity.authorId ?? author?.id ?? "",
     createdBy: entity.createdBy ?? author,

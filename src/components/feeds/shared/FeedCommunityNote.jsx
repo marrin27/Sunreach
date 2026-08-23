@@ -1,16 +1,17 @@
 import { getReputationState } from "../news/reputationState";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./FeedCommunityNote.module.css";
+import { NEWS_REPUTATION_STATUS } from "@/features/feeds/entities/news/reputationStatus";
 
 /**
- * Resolves a displaand thebel for a community-note source link.
+ * Resolves a display label for a community-note source link.
  *
  * @param {string|Object} link Raw link value.
  * @param {number} fallbackIndex Index used for fallback labels.
  * @returns {string}
  */
 function resolveLinkLabel(link, fallbackIndex) {
-  if (!link) return `Fuente ${fallbackIndex + 1}`;
+  if (!link) return `Source ${fallbackIndex + 1}`;
 
   if (typeof link === "string") {
     try {
@@ -33,7 +34,7 @@ function resolveLinkLabel(link, fallbackIndex) {
     }
   }
 
-  return `Fuente ${fallbackIndex + 1}`;
+  return `Source ${fallbackIndex + 1}`;
 }
 
 /**
@@ -59,7 +60,7 @@ function normalizeCommunityMediaItems(highlightedContribution) {
             id: `community-media-${index}`,
             type: "image",
             url: entry,
-            alt: "Adjunto de nota comunitaria",
+            alt: "Community note attachment",
           };
         }
 
@@ -70,7 +71,7 @@ function normalizeCommunityMediaItems(highlightedContribution) {
           id: entry.id ?? `community-media-${index}`,
           type: entry.type === "video" ? "video" : "image",
           url,
-          alt: entry.alt ?? "Adjunto de nota comunitaria",
+          alt: entry.alt ?? "Community note attachment",
           poster: entry.poster ?? entry.thumbnail,
         };
       })
@@ -81,7 +82,7 @@ function normalizeCommunityMediaItems(highlightedContribution) {
   if (!fallbackMedia) return [];
 
   if (typeof fallbackMedia === "string") {
-    return [{ id: "community-media-fallback", type: "image", url: fallbackMedia, alt: "Adjunto de nota comunitaria" }];
+    return [{ id: "community-media-fallback", type: "image", url: fallbackMedia, alt: "Community note attachment" }];
   }
 
   const mediaUrl = fallbackMedia.url ?? fallbackMedia.src ?? fallbackMedia.previewUrl;
@@ -92,7 +93,7 @@ function normalizeCommunityMediaItems(highlightedContribution) {
       id: fallbackMedia.id ?? "community-media-fallback",
       type: fallbackMedia.type === "video" ? "video" : "image",
       url: mediaUrl,
-      alt: fallbackMedia.alt ?? "Adjunto de nota comunitaria",
+      alt: fallbackMedia.alt ?? "Community note attachment",
       poster: fallbackMedia.poster ?? fallbackMedia.thumbnail,
     },
   ];
@@ -120,7 +121,9 @@ export default function FeedCommunityNote({
 }) {
   const { t } = useI18n();
   const reputationState = reputationStateProp ?? getReputationState(news);
-  const hasNegativeReputation = reputationState?.status === "dudosa" || reputationState?.status === "falsa";
+  const hasNegativeReputation =
+    reputationState?.status === NEWS_REPUTATION_STATUS.DISPUTED ||
+    reputationState?.status === NEWS_REPUTATION_STATUS.FALSE;
   const communityContributions = Array.isArray(news?.comments)
     ? news.comments.filter(
         (comment) =>
@@ -149,10 +152,10 @@ export default function FeedCommunityNote({
       : [];
 
   return (
-    <section className={styles.communityNote} aria-label={t("feed.communityNoteAria", {}, "Nota de la comunidad")}>
+    <section className={styles.communityNote} aria-label={t("feed.communityNoteAria", {}, "Community note")}>
       <header className={styles.communityNoteHeader}>
         <i className="fa-solid fa-circle-info" aria-hidden="true"></i>
-        <span>{t("feed.communityNoteLabel", {}, "Los lectores añadieron contexto")}</span>
+        <span>{t("feed.communityNoteLabel", {}, "Readers added context")}</span>
       </header>
       <p className={styles.communityNoteText}>{highlightedContribution.text}</p>
 
@@ -165,7 +168,7 @@ export default function FeedCommunityNote({
             onOpenContribution(highlightedContribution);
           }}
         >
-          {t("feed.viewFullContribution", {}, "Ver contribution completa")}
+          {t("feed.viewFullContribution", {}, "View full contribution")}
         </button>
       ) : null}
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import FeedItemComments from "../../../comments/FeedItemComments";
+import FeedComments from "../../../comments/FeedComments";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./FeedDetailBody.module.css";
 
@@ -51,7 +51,7 @@ export default function FeedDetailBody({
             {conversationHeader}
             {commentComposer}
             {preparedComments.length ? (
-              <FeedItemComments
+              <FeedComments
                 comments={preparedComments}
                 paginationSentinelRef={parentCommentsPaginationSentinelRef}
                 replyPaginationSentinelRef={repliesPaginationSentinelRef}

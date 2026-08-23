@@ -16,7 +16,7 @@
  *   desde `@/repositories/user/selectors` ni otros sub-módulos.
  */
 
-export { CURRENT_USER_HANDLE, CURRENT_USER } from "./currentUser";
+export { MOCK_CURRENT_USER_HANDLE, getCurrentUser } from "./currentUser";
 export {
   getAllUsers,
   getUserByHandle,

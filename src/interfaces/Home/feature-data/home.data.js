@@ -1,5 +1,5 @@
 import { LISTS_FEATURED_SOURCES } from "@/features/lists/repositories/lists.repository";
-export { CURRENT_USER } from "@/features/user/repositories/currentUser";
+export { getCurrentUser } from "@/features/user/repositories/currentUser";
 
 /**
  * Featured source rail used by Home.
@@ -43,9 +43,7 @@ export function buildHomeSourcesFromFeed(newsItems = [], limit = 4) {
       userId,
       displayName: item?.displayName ?? item?.createdBy?.displayName ?? handle,
       handle,
-      initials: item?.initials ?? item?.createdBy?.initials ?? "",
       avatarUrl: item?.avatarUrl ?? item?.createdBy?.avatarUrl ?? null,
-      avatarColor: item?.avatarColor ?? item?.createdBy?.avatarColor ?? null,
       bio: item?.bio ?? item?.createdBy?.bio ?? "",
     });
   });

@@ -2,9 +2,9 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 import { LIST_LIMITS } from "../model/listLimits";
 import { LISTS_OVERVIEW, listListsOverview } from "../repositories/lists.repository";
-import { CURRENT_USER_HANDLE, getUserByHandle } from "@/features/user/repositories";
+import { getCurrentUser } from "@/features/user/repositories";;
 
-const UserListsContext = createContext();
+const ListsUserContext = createContext();
 
 /**
  * Applies list limits to a list before it enters mutable user-list state.
@@ -75,9 +75,9 @@ export function UserListsProvider({ children }) {
   }, []);
 
   const currentUser = useMemo(
-    () => getUserByHandle(CURRENT_USER_HANDLE),
+    () => getCurrentUser(),
     []
-  );
+  );;
 
   const ownedLists = useMemo(
     () =>
@@ -227,9 +227,9 @@ export function UserListsProvider({ children }) {
   );
 
   return (
-    <UserListsContext.Provider value={contextValue}>
+    <ListsUserContext.Provider value={contextValue}>
       {children}
-    </UserListsContext.Provider>
+    </ListsUserContext.Provider>
   );
 }
 
@@ -239,7 +239,7 @@ export function UserListsProvider({ children }) {
  * @returns {object} Lists, ownership selectors, and list/news mutation helpers.
  */
 export function useUserLists() {
-  const context = useContext(UserListsContext);
+  const context = useContext(ListsUserContext);
 
   if (!context) {
     throw new Error("useUserLists must be used within UserListsProvider");

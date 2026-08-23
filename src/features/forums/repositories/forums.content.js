@@ -1,4 +1,4 @@
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { getUserByHandle } from "../../user/repositories/selectors";
 import { getOpinionsByForumId } from "../../feeds/entities/opinion/selectors";
 import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "@/api/apiRepository";
@@ -16,7 +16,7 @@ import {
   FORUM_DRAFT_PUBLICATIONS,
   FORUM_NEWS_GROUP_SIZE,
   FORUM_ROLE,
-} from "./forums.seed";
+} from "./forums.mock";
 import { getForumById, getForumRoleForHandle } from "./forums.selectors";
 
 /**
@@ -131,7 +131,7 @@ export const listForumOpinions = (forumId) =>
     path: `/forums/${encodeURIComponent(forumId ?? "")}/opinions`,
     mockResolver: () => getForumOpinions(forumId),
     validate: isArrayPayload,
-    fallbackLabel: "forum opinions",
+    domain: "forums",
   });
 
 /**
@@ -200,7 +200,7 @@ export const listForumPublications = (forumId) =>
     path: `/forums/${encodeURIComponent(forumId ?? "")}/publications`,
     mockResolver: () => getForumPublications(forumId),
     validate: isArrayPayload,
-    fallbackLabel: "forum publications",
+    domain: "forums",
   });
 
 /**
@@ -310,7 +310,7 @@ export const listForumNewsItems = (forumId) =>
     path: `/forums/${encodeURIComponent(forumId ?? "")}/news`,
     mockResolver: () => getForumNewsItems(forumId),
     validate: isArrayPayload,
-    fallbackLabel: "forum news",
+    domain: "forums",
   });
 
 /**
@@ -335,7 +335,7 @@ export const listForumOpinionItems = (forumId) =>
     path: `/forums/${encodeURIComponent(forumId ?? "")}/opinion-items`,
     mockResolver: () => getForumOpinionItems(forumId),
     validate: isArrayPayload,
-    fallbackLabel: "forum opinion items",
+    domain: "forums",
   });
 
 /**
@@ -346,11 +346,11 @@ export const listForumOpinionItems = (forumId) =>
  *
  * @param {Object} config - Communication config.
  * @param {string} config.forumId - Forum that owns the communication.
- * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Publishing user handle.
+ * @param {string} [config.actorHandle] - Publishing user handle; defaults to the current user's handle.
  * @param {string} config.context - Communication body text.
  * @returns {Object|null} Created communication, or null when permission fails.
  */
-export const publishForumCommunication = ({ forumId, actorHandle = CURRENT_USER_HANDLE, context } = {}) => {
+export const publishForumCommunication = ({ forumId, actorHandle = getCurrentUser()?.handle, context } = {}) => {
   const forum = getForumById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
   const author = getUserByHandle(actorHandle);
@@ -404,14 +404,14 @@ export const getForumCommunicationItems = (forumId) => {
  * @param {string} config.forumId - Forum where the content lives.
  * @param {string} config.contentId - Reported entity id.
  * @param {string} [config.contentType="noticia"] - Reported content type label.
- * @param {string} [config.reporterHandle=CURRENT_USER_HANDLE] - Reporting user handle.
+ * @param {string} [config.reporterHandle] - Reporting user handle; defaults to the current user's handle.
  * @returns {Object} Result with `success` and optional `reportId`.
  */
 export const reportForumContent = ({
   forumId,
   contentId,
   contentType = "noticia",
-  reporterHandle = CURRENT_USER_HANDLE,
+  reporterHandle = getCurrentUser()?.handle,
 } = {}) => {
   if (!forumId || !contentId || !reporterHandle) return { success: false };
   return { success: true, reportId: `${forumId}-${contentType}-${contentId}-${Date.now()}` };
@@ -428,5 +428,5 @@ export const createForumContentReport = (payload = {}) =>
     path: "/forums/reports",
     mockResolver: () => reportForumContent(payload),
     validate: isObjectPayload,
-    fallbackLabel: "forum report",
+    domain: "forums",
   });

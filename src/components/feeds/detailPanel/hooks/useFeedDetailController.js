@@ -10,7 +10,7 @@ import { normalizeReplyDraft, buildReplyTargetKey } from "../utils/replyUtils";
 import { useFeedDetailMediaViewer } from "./useFeedDetailMediaViewer";
 import { useFeedDetailComposer } from "./useFeedDetailComposer";
 import { useFeedDetailCommentPagination } from "./useFeedDetailCommentPagination";
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { normalizeUserHandle } from "@/features/user/repositories/normalizers";
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL =
@@ -185,7 +185,7 @@ export function useFeedDetailController({
     scrollContainerRef: scrollRef,
   });
 
-  const normalizedCurrentHandle = normalizeUserHandle(CURRENT_USER_HANDLE);
+  const normalizedCurrentHandle = normalizeUserHandle(getCurrentUser()?.handle);
   const normalizedNewsHandle = normalizeUserHandle(currentNews?.handle, currentNews?.id);
   const isCurrentUserNews = normalizedNewsHandle && normalizedNewsHandle === normalizedCurrentHandle;
   const shouldShowEditShortcut = isCurrentUserNews && typeof onEditNews === "function";

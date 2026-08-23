@@ -7,7 +7,7 @@
  * simulated Forums backend.
  */
 export { MAX_FORUM_RULES } from "./forums.constants";
-export { FORUMS_FEATURED_SOURCES, FORUM_ROLE } from "./forums.seed";
+export { FORUMS_FEATURED_SOURCES, FORUM_ROLE } from "./forums.mock";
 export {
   canCreateOrJoinMoreForums,
   getAllForums,

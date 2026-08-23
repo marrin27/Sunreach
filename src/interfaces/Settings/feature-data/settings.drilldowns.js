@@ -1,5 +1,4 @@
-import { CURRENT_USER } from "@/features/user/repositories/currentUser";
-
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 /**
  * Secondary settings panels opened from drilldown controls.
  *
@@ -303,21 +302,27 @@ export const SETTINGS_DRILLDOWN = {
         id: "profile-picture",
         labelKey: "settings.items.profilePicture",
         type: "static",
-        valueKey: CURRENT_USER.avatarUrl
-          ? "settings.values.profilePictureConfigured"
-          : "settings.values.profilePictureMissing",
+        get valueKey() {
+          return getCurrentUser()?.avatarUrl
+            ? "settings.values.profilePictureConfigured"
+            : "settings.values.profilePictureMissing";
+        },
       },
       {
         id: "profile-bio",
         labelKey: "settings.items.profileBio",
         type: "static",
-        value: CURRENT_USER.bio,
+        get value() {
+          return getCurrentUser()?.bio ?? "";
+        },
       },
       {
         id: "joined-date",
         labelKey: "settings.items.joinedDate",
         type: "static",
-        value: CURRENT_USER.joined,
+        get value() {
+          return getCurrentUser()?.joined ?? "";
+        },
       },
       {
         id: "profile-account-type",
@@ -329,7 +334,9 @@ export const SETTINGS_DRILLDOWN = {
         id: "profile-website",
         labelKey: "settings.items.profileWebsite",
         type: "static",
-        value: CURRENT_USER.website,
+        get value() {
+          return getCurrentUser()?.website ?? "";
+        },
       },
     ],
   },
@@ -347,7 +354,9 @@ export const SETTINGS_DRILLDOWN = {
         id: "own-news-export",
         labelKey: "settings.items.ownNewsExport",
         type: "static",
-        value: String(CURRENT_USER.stats?.news ?? 0),
+        get value() {
+          return String(getCurrentUser()?.stats?.news ?? 0);
+        },
       },
       {
         id: "account-deactivation",

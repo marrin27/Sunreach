@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./FeedItemActions.module.css";
 import ListEditorModal from "../../modals/ListEditorModal/ListEditorModal";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
-import { useUserLists } from "@/features/lists/contexts/UserListsContext";
+import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { getListDisplayName } from "@/features/lists/model/listFormatting";
 import { formatNumber } from "@/utils/numbers";
@@ -140,7 +140,7 @@ function buildRepostStateFromResponse(previous, value) {
  * optional edit/discussion shortcuts.
  *
  * The component intentionally keeps like/dislike/renew state local for the mock
- * feed interaction model, while list mutations go through `UserListsContext` so
+ * feed interaction model, while list mutations go through `ListsUserContext` so
  * saved state remains shared across views.
  *
  * @param {Object} props - Action bar props.

@@ -1,4 +1,4 @@
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { getUserByHandle } from "../../user/repositories/selectors";
 import { normalizeUserHandle } from "../../user/repositories/normalizers";
 import { isObjectPayload, mutateApiOrMock } from "@/api/apiRepository";
@@ -14,7 +14,7 @@ import {
   FORUMS_INDEX,
   FORUM_ROLE,
   FORUM_MEMBER_LIMIT,
-} from "./forums.seed";
+} from "./forums.mock";
 import {
   canCreateOrJoinMoreForums,
   getForumById,
@@ -29,14 +29,14 @@ import {
  *
  * @param {Object} config - Role update config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Acting user handle.
+ * @param {string} [config.actorHandle] - Acting user handle; defaults to the current user's handle.
  * @param {string} config.targetHandle - Member handle to update.
  * @param {string} config.nextRole - Target role from `FORUM_ROLE`.
  * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
  */
 export const setForumMemberRole = ({
   forumId,
-  actorHandle = CURRENT_USER_HANDLE,
+  actorHandle = getCurrentUser()?.handle,
   targetHandle,
   nextRole,
 } = {}) => {
@@ -74,7 +74,7 @@ export const updateForumMemberRole = (payload = {}) =>
     payload,
     mockResolver: () => setForumMemberRole(payload),
     validate: isObjectPayload,
-    fallbackLabel: "forum member role",
+    domain: "forums",
   });
 
 /**
@@ -85,13 +85,13 @@ export const updateForumMemberRole = (payload = {}) =>
  *
  * @param {Object} config - Transfer config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Current admin handle.
+ * @param {string} [config.actorHandle] - Current admin handle; defaults to the current user's handle.
  * @param {string} config.targetHandle - Moderator handle receiving admin role.
  * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
  */
 export const transferForumAdmin = ({
   forumId,
-  actorHandle = CURRENT_USER_HANDLE,
+  actorHandle = getCurrentUser()?.handle,
   targetHandle,
 } = {}) => {
   const forum = getForumById(forumId);
@@ -129,7 +129,7 @@ export const transferForumAdminRole = (payload = {}) =>
     payload,
     mockResolver: () => transferForumAdmin(payload),
     validate: isObjectPayload,
-    fallbackLabel: "forum admin transfer",
+    domain: "forums",
   });
 
 /**
@@ -140,14 +140,14 @@ export const transferForumAdminRole = (payload = {}) =>
  *
  * @param {Object} config - Moderation config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Acting user handle.
+ * @param {string} [config.actorHandle] - Acting user handle; defaults to the current user's handle.
  * @param {string} config.targetHandle - Member handle to remove or ban.
  * @param {string} [config.action="expel"] - Use `ban` to persist a banned handle.
  * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
  */
 export const moderateForumMember = ({
   forumId,
-  actorHandle = CURRENT_USER_HANDLE,
+  actorHandle = getCurrentUser()?.handle,
   targetHandle,
   action = "expel",
 } = {}) => {
@@ -191,7 +191,7 @@ export const moderateForumMemberRemote = (payload = {}) =>
     payload,
     mockResolver: () => moderateForumMember(payload),
     validate: isObjectPayload,
-    fallbackLabel: "forum member moderation",
+    domain: "forums",
   });
 
 /**
@@ -202,12 +202,12 @@ export const moderateForumMemberRemote = (payload = {}) =>
  *
  * @param {Object} config - Membership toggle config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.handle=CURRENT_USER_HANDLE] - User handle to toggle.
+ * @param {string} [config.handle] - User handle to toggle; defaults to the current user's handle.
  * @returns {Object} Mutation result with `success`, status/reason, and optional forum.
  */
 export const toggleForumMembership = ({
   forumId,
-  handle = CURRENT_USER_HANDLE,
+  handle = getCurrentUser()?.handle,
 } = {}) => {
   const forum = getForumById(forumId);
   const normalizedHandle = normalizeUserHandle(handle);
@@ -274,7 +274,7 @@ export const toggleForumMembershipRemote = (payload = {}) =>
     payload,
     mockResolver: () => toggleForumMembership(payload),
     validate: isObjectPayload,
-    fallbackLabel: "forum membership",
+    domain: "forums",
   });
 
 /**
@@ -362,7 +362,7 @@ export const createForumRemote = (payload = {}) =>
     payload,
     mockResolver: () => createForum(payload),
     validate: (value) => value === null || isObjectPayload(value),
-    fallbackLabel: "forum creation",
+    domain: "forums",
   });
 
 /**
@@ -373,11 +373,11 @@ export const createForumRemote = (payload = {}) =>
  *
  * @param {Object} config - Forum update config.
  * @param {string} config.forumId - Canonical forum id.
- * @param {string} [config.actorHandle=CURRENT_USER_HANDLE] - Acting user handle.
+ * @param {string} [config.actorHandle] - Acting user handle; defaults to the current user's handle.
  * @param {Object} [config.patch={}] - Partial metadata patch.
  * @returns {Object} Mutation result with `success`, and either `forum` or `reason`.
  */
-export const updateForum = ({ forumId, actorHandle = CURRENT_USER_HANDLE, patch = {} } = {}) => {
+export const updateForum = ({ forumId, actorHandle = getCurrentUser()?.handle, patch = {} } = {}) => {
   const forum = getForumById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
   if (!forum || actorRole !== FORUM_ROLE.ADMIN) {
@@ -416,5 +416,5 @@ export const updateForumRemote = (payload = {}) =>
     payload,
     mockResolver: () => updateForum(payload),
     validate: isObjectPayload,
-    fallbackLabel: "forum update",
+    domain: "forums",
   });

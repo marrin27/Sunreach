@@ -1,33 +1,45 @@
 import { formatRelativeTime } from "@/utils/date";
+import {
+  NEWS_REPUTATION_STATUS,
+  DEFAULT_NEWS_REPUTATION_STATUS,
+  isCompletedReputationStatus,
+  isValidReputationStatus,
+} from "@/features/feeds/entities/news/reputationStatus";
 
-const STATUS_CONFIG = {
-  veraz: {
-    label: "Veraz",
-    icon: "fa-solid fa-circle-check",
+ const STATUS_CONFIG = {
+  [NEWS_REPUTATION_STATUS.VERIFIED]: {
+     label: "Verified",
+     icon: "fa-solid fa-circle-check",
+     description:
+       "This news story has been verified by the algorithm and is supported by consistent evidence.",
+   },
+  [NEWS_REPUTATION_STATUS.PENDING]: {
+    label: "Pending verification",
+     icon: "fa-solid fa-circle-question",
+     description:
+      "This news story is currently being verified by the algorithm. Its reliability is pending confirmation",
+   },
+  [NEWS_REPUTATION_STATUS.DISPUTED]: {
+     label: "Disputed",
+     icon: "fa-solid fa-circle-exclamation",
+     description:
+       "This news story lacks solid proof or the available evidence is of low quality.",
+   },
+  [NEWS_REPUTATION_STATUS.FALSE]: {
+     label: "False",
+     icon: "fa-solid fa-circle-xmark",
+     description:
+       "This news story has been debunked by the algorithm after detecting misleading data or fallacies.",
+   },
+  [NEWS_REPUTATION_STATUS.UNAVAILABLE]: {
+    label: "Unavailable",
+    icon: "fa-solid fa-circle-minus",
     description:
-      "Esta noticia ha sido confirmada por el algoritmo de verificacion y cuenta con evidencia consistente.",
+      "Failed to load the verification result for this news story. Please try again later",
   },
-  "no-verificada": {
-    label: "No verificada",
-    icon: "fa-solid fa-circle-question",
-    description:
-      "Esta noticia aun no ha sido verificada por el algoritmo. Su confiabilidad esta pendiente de revision.",
-  },
-  dudosa: {
-    label: "Dudosa",
-    icon: "fa-solid fa-circle-exclamation",
-    description:
-      "Esta noticia carece de pruebas solidas o las evidencias disponibles son de baja calidad.",
-  },
-  falsa: {
-    label: "Falsa",
-    icon: "fa-solid fa-circle-xmark",
-    description:
-      "Esta noticia ha sido desmentida por el algoritmo al detectar datos enganosos o falacias.",
-  },
-};
+ };
 
-const DEFAULT_STATUS = "no-verificada";
+const DEFAULT_STATUS = DEFAULT_NEWS_REPUTATION_STATUS;
 
 /**
  * Resolves the user-facing reputation state for a news item.
@@ -58,14 +70,14 @@ export function getReputationState(news, { now = Date.now(), t = null } = {}) {
     news.reputationStatus ||
     news.trustStatus ||
     DEFAULT_STATUS;
-  const status = STATUS_CONFIG[rawStatus] ? rawStatus : DEFAULT_STATUS;
+  const status = isValidReputationStatus(rawStatus) ? rawStatus : DEFAULT_STATUS;
   const updatedAt =
     (typeof reputation === "object" ? reputation?.updatedAt : null) ||
     news.reputationUpdatedAt ||
     news.trustUpdatedAt ||
     null;
   const updatedLabel =
-    status === "no-verificada" || !updatedAt
+    !isCompletedReputationStatus(status) || !updatedAt
       ? ""
       : formatRelativeTime(updatedAt, { now });
 

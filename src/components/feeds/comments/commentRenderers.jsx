@@ -1,6 +1,6 @@
 import { getLinkPreviewData } from "../shared/linkPreviews/linkPreviewData";
 import { formatMention, resolveUserForEntry, combineClassNames } from "./hooks/threadUtils";
-import styles from "./FeedItemComments.module.css";
+import styles from "./FeedComments.module.css";
 
 /**
  * Renders comment media using the compact grid rules shared by feed comments.

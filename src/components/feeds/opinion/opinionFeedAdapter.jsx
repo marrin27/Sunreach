@@ -31,7 +31,6 @@ export function buildOpinionFeedItem(opinion = {}) {
       displayName: createdByUser.displayName ?? opinion.displayName,
       handle: createdByUser.handle ?? opinion.handle,
       avatarUrl: createdByUser.avatarUrl ?? opinion.avatarUrl,
-      avatarColor: createdByUser.avatarColor ?? opinion.avatarColor,
     },
     newsedAt: resolveNewsedAt(opinion),
     text: opinion.context,
@@ -142,7 +141,6 @@ export function useOpinionCardConfig(opinion) {
       renderAvatar: ({ feedItem }) =>
         renderFeedAvatar({
           avatarUrl: feedItem.author?.avatarUrl,
-          avatarColor: feedItem.author?.avatarColor,
           displayName: feedItem.author?.displayName,
           handle: feedItem.author?.handle,
           avatarClassName: feedCardStyles.avatar,

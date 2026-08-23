@@ -1,0 +1,63 @@
+import { REPUTATION_SEVERITY } from "../../entities/reputationSeverity";
+
+/**
+ * Canonical news reputation statuses.
+ *
+ * Single source of truth for reputation status ids. Both the data layer
+ * (entities/news/normalizers.js) and the presentation layer
+ * (components/feeds/news/reputationState.js) read from here so a new status
+ * can't be added in one place and forgotten in the other.
+ */
+export const NEWS_REPUTATION_STATUS = Object.freeze({
+  VERIFIED: "verified",
+  PENDING: "pending",
+  DISPUTED: "disputed",
+  FALSE: "false",
+  UNAVAILABLE: "unavailable",
+});
+
+export const NEWS_REPUTATION_STATUS_VALUES = Object.freeze(
+  Object.values(NEWS_REPUTATION_STATUS)
+);
+
+export const DEFAULT_NEWS_REPUTATION_STATUS = NEWS_REPUTATION_STATUS.PENDING;
+
+/**
+ * Statuses that represent a finished verification check and can carry a real
+ * `updatedAt` timestamp. PENDING (not checked yet) and UNAVAILABLE (checked,
+ * but the result could not be loaded) never do.
+ */
+export const COMPLETED_NEWS_REPUTATION_STATUSES = Object.freeze([
+  NEWS_REPUTATION_STATUS.VERIFIED,
+  NEWS_REPUTATION_STATUS.DISPUTED,
+  NEWS_REPUTATION_STATUS.FALSE,
+]);
+
+/**
+ * @param {string} status
+ * @returns {boolean} Whether the status represents a finished check.
+ */
+export function isCompletedReputationStatus(status) {
+  return COMPLETED_NEWS_REPUTATION_STATUSES.includes(status);
+}
+
+/**
+ * @param {string} status
+ * @returns {boolean} Whether the status is a recognized reputation status id.
+ */
+export function isValidReputationStatus(status) {
+  return NEWS_REPUTATION_STATUS_VALUES.includes(status);
+}
+
+
+export const NEWS_REPUTATION_SEVERITY_BY_STATUS = Object.freeze({
+  [NEWS_REPUTATION_STATUS.VERIFIED]: REPUTATION_SEVERITY.POSITIVE,
+  [NEWS_REPUTATION_STATUS.PENDING]: REPUTATION_SEVERITY.NEUTRAL,
+  [NEWS_REPUTATION_STATUS.DISPUTED]: REPUTATION_SEVERITY.WARNING,
+  [NEWS_REPUTATION_STATUS.FALSE]: REPUTATION_SEVERITY.DANGER,
+  [NEWS_REPUTATION_STATUS.UNAVAILABLE]: REPUTATION_SEVERITY.NEUTRAL,
+});
+
+export function getNewsReputationSeverity(status) {
+  return NEWS_REPUTATION_SEVERITY_BY_STATUS[status] ?? REPUTATION_SEVERITY.NEUTRAL;
+}

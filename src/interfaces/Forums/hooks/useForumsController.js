@@ -13,7 +13,7 @@ import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "@/application/state/context/viewStateScope.helpers";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { getUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { useI18n } from "@/i18n/I18nContext";
@@ -144,7 +144,7 @@ export default function useForumsController({
   });
 
 
-  const currentUserHandle = useMemo(() => normalizeUserHandle(CURRENT_USER_HANDLE), []);
+  const currentUserHandle = useMemo(() => normalizeUserHandle(getCurrentUser()?.handle), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
   const featuredSources = useMemo(() => FORUMS_FEATURED_SOURCES, []);
   const localizedMainTabs = useMemo(

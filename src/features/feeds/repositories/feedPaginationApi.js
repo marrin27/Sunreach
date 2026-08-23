@@ -79,7 +79,6 @@ function adaptComment(comment = {}) {
     newsedAt: createdAt,
     displayName: comment.displayName ?? "",
     handle: comment.handle ?? "",
-    initials: comment.initials ?? "",
     avatarUrl: comment.avatarUrl ?? null,
     text: comment.text ?? "",
     likes: Number(comment.likes ?? 0),

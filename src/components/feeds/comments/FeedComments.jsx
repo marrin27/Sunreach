@@ -3,12 +3,12 @@ import { useI18n } from "@/i18n/I18nContext";
 import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
 import { FeedThreadProvider, useFeedThread } from "@/components/feeds/comments/context/FeedThreadContext";
 import ContextNoticeBar from "../../bars/ContextNoticeBar";
-import FeedItemCommentComposer from "./parts/FeedItemCommentComposer/FeedItemCommentComposer";
-import FeedItemCommentThread from "./parts/FeedItemCommentThread/FeedItemCommentThread";
-import FeedItemCommentToolbar from "./parts/FeedItemCommentToolbar/FeedItemCommentToolbar";
-import CommentAvatar from "./parts/CommentAvatar/CommentAvatar";
+import FeedCommentComposer from "./parts/FeedCommentComposer/FeedCommentComposer";
+import FeedCommentThread from "./parts/FeedCommentThread/FeedCommentThread";
+import FeedCommentToolbar from "./parts/FeedCommentToolbar/FeedCommentToolbar";
+import CommentAvatar from "./parts/FeedCommentAvatar/FeedCommentAvatar";
 import { renderCommentLink, renderCommentMedia, renderCommentMeta } from "./commentRenderers";
-import { useFeedItemComments } from "./hooks/useFeedItemComments";
+import { useFeedComments } from "./hooks/useFeedComments";
 import {
   combineClassNames,
   getScrollParent,
@@ -17,14 +17,14 @@ import {
   resolveUserForEntry,
 } from "./hooks/threadUtils";
 
-import styles from "./FeedItemComments.module.css";
+import styles from "./FeedComments.module.css";
 
 /**
  * Renders the comment list and owns the DOM behavior around active reply threads.
  *
  * This component bridges three sources of state: direct props from feed cards,
  * optional `FeedThreadContext` values from detail panels, and local transient
- * state from `useFeedItemComments`. It also reports thread notice visibility to
+ * state from `useFeedComments`. It also reports thread notice visibility to
  * the parent detail panel without forcing scroll progress through React state.
  *
  * @param {Object} props - Comment list props.
@@ -49,7 +49,7 @@ import styles from "./FeedItemComments.module.css";
  * @param {"default"|"compact"} [props.variant="default"] - Visual density variant.
  * @returns {import("react").ReactElement} Comment list with optional active reply thread.
  */
-function FeedItemCommentsContent({
+function FeedCommentsContent({
   comments = [],
   selectedCommentId: selectedCommentIdProp,
   selectedComment: selectedCommentProp,
@@ -108,7 +108,7 @@ function FeedItemCommentsContent({
     normalizedSelectedReplies,
     replyDrafts,
     setActiveReplyTarget,
-  } = useFeedItemComments({
+  } = useFeedComments({
     comments,
     selectedComment,
     selectedCommentId,
@@ -291,7 +291,7 @@ function FeedItemCommentsContent({
     };
 
   const renderReplyActions = (commentId, reply) => (
-    <FeedItemCommentToolbar
+    <FeedCommentToolbar
       comment={{ id: commentId }}
       reply={reply}
       reaction={getReplyReaction(commentId, reply)}
@@ -346,7 +346,7 @@ function FeedItemCommentsContent({
                   >
                     <CommentAvatar
                       avatarUrl={commentUser?.avatarUrl ?? comment.avatarUrl}
-                      avatarColor={commentUser?.avatarColor ?? comment.avatarColor}                      displayName={commentUser?.displayName ?? comment.displayName}
+                      displayName={commentUser?.displayName ?? comment.displayName}
                       handle={commentUser?.handle ?? comment.handle}
                     />
                   </button>
@@ -356,7 +356,7 @@ function FeedItemCommentsContent({
                     {renderCommentMedia(mediaItems)}
                     {renderCommentLink(comment, mediaItems)}
                     <div className={styles.commentFooter}>
-                      <FeedItemCommentToolbar
+                      <FeedCommentToolbar
                         comment={comment}
                         reaction={commentReaction}
                         replyCount={
@@ -372,7 +372,7 @@ function FeedItemCommentsContent({
                       />
                     </div>
                     {activeReplyTarget?.commentId === comment.id && !activeReplyTarget?.replyId ? (
-                      <FeedItemCommentComposer
+                      <FeedCommentComposer
                         target={{ commentId: comment.id }}
                         placeholder={t("comments.replyPlaceholder", {}, "Responder a este comment...")}
                         value={replyDrafts[comment.id] ?? ""}
@@ -406,7 +406,7 @@ function FeedItemCommentsContent({
                   />
                 ) : null}
                 {isThreadActive ? (
-                  <FeedItemCommentThread
+                  <FeedCommentThread
                     comment={comment}
                     replies={replies}
                     isActive={isThreadActive}
@@ -449,8 +449,8 @@ function FeedItemCommentsContent({
  * @param {boolean} [props.useThreadProvider=false] - Whether to mount a local thread provider.
  * @returns {import("react").ReactElement} Comment list content, optionally provider-wrapped.
  */
-export default function FeedItemComments({ comments = [], threadContextValue, useThreadProvider = false, ...props }) {
-  const content = <FeedItemCommentsContent comments={comments} {...props} />;
+export default function FeedComments({ comments = [], threadContextValue, useThreadProvider = false, ...props }) {
+  const content = <FeedCommentsContent comments={comments} {...props} />;
 
   if (useThreadProvider) {
     return <FeedThreadProvider value={threadContextValue}>{content}</FeedThreadProvider>;

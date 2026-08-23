@@ -13,7 +13,4 @@ export const COMMUNITY_VOICE_BLUEPRINTS = [
   {
     "handle": "@santiagocrew",
   },
-  {
-    "handle": "@HuertoEnAzotea",
-  }
 ];

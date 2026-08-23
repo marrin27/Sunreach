@@ -1,5 +1,5 @@
 import { listCanonicalFollowingForHandle } from "@/dataSource/canonicalFollows";
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { MOCK_CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
 import { getUserByHandle } from "../../user/repositories/selectors";
 
 /**
@@ -12,7 +12,7 @@ import { getUserByHandle } from "../../user/repositories/selectors";
  *
  * @type {Array<Object>}
  */
-export const FOLLOWING_USERS_DATASET = listCanonicalFollowingForHandle(CURRENT_USER_HANDLE).map(
+export const FOLLOWING_USERS_DATASET = listCanonicalFollowingForHandle(MOCK_CURRENT_USER_HANDLE).map(
   (rawUser) => {
     const user = getUserByHandle(rawUser.handle) ?? rawUser;
 

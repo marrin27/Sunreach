@@ -1,5 +1,6 @@
 import { useUiStore, UiStoreProvider } from "@/application/state/uiStore";
 import { useBootstrapSession } from "@/application/auth/useBootstrapSession";
+import AppBootSplash from "@/application/AppBootSplash";
 import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
 import { UserListsProvider } from "@/features/lists/contexts";
 import { MediaPlaybackProvider } from "@/components/feeds/media/context/MediaPlaybackContext";
@@ -20,7 +21,7 @@ function AuthBootstrapGate({ children }) {
   });
 
   if (!ready) {
-    return null; // Here you can put a full-screen spinner if you want.
+    return <AppBootSplash />;
   }
 
   return children;

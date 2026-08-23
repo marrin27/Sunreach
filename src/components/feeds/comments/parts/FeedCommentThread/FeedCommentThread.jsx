@@ -1,7 +1,7 @@
-import FeedItemCommentComposer from "../FeedItemCommentComposer/FeedItemCommentComposer";
+import FeedCommentComposer from "../FeedCommentComposer/FeedCommentComposer";
 import { useI18n } from "@/i18n/I18nContext";
 import { combineClassNames, resolveUserForEntry } from "../../hooks/threadUtils";
-import threadStyles from "./FeedItemCommentThread.module.css";
+import threadStyles from "./FeedCommentThread.module.css";
 
 /**
  * Renders the reply thread for the currently selected comment.
@@ -30,7 +30,7 @@ import threadStyles from "./FeedItemCommentThread.module.css";
  * @param {Function} props.mapCommentMediaItems - Media normalization helper.
  * @returns {import("react").ReactElement} Active reply-thread block.
  */
-export default function FeedItemCommentThread({
+export default function FeedCommentThread({
   comment,
   replies,
   isActive,
@@ -74,7 +74,6 @@ export default function FeedItemCommentThread({
                   >
                     {renderAvatar({
                       avatarUrl: replyUser?.avatarUrl ?? reply.avatarUrl,
-                      avatarColor: replyUser?.avatarColor ?? reply.avatarColor,
                       displayName: replyUser?.displayName ?? reply.displayName,
                       handle: replyUser?.handle ?? reply.handle,
                     })}
@@ -87,7 +86,7 @@ export default function FeedItemCommentThread({
                     <div className={threadStyles.commentReplyFooter}>
                       {renderReplyActions(comment.id, reply)}
                       {activeReplyTarget?.commentId === comment.id && activeReplyTarget?.replyId === reply.id ? (
-                        <FeedItemCommentComposer
+                        <FeedCommentComposer
                           target={{ commentId: comment.id, replyId: reply.id }}
                           placeholder={t('comments.replyToUserPlaceholder', { name: reply.displayName }, `Responder a ${reply.displayName}...`)}
                           value={replyDrafts[`${comment.id}-${reply.id}`] ?? ""}

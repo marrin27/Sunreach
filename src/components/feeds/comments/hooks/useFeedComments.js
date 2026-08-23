@@ -18,7 +18,7 @@ import { buildTargetKey, EMPTY_REPLIES, resolveRelativeTimestamp } from "./threa
  * @param {Function} [options.onReplySelect] - Called when a reply target is opened.
  * @returns {Object} Normalized comments, active thread state, draft state, and handlers.
  */
-export function useFeedItemComments({
+export function useFeedComments({
   comments = [],
   selectedComment,
   selectedCommentId,

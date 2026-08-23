@@ -3,7 +3,6 @@
  * @property {string} id - Unique news identifier
  * @property {string} displayName - Author display name
  * @property {string} handle - Author handle
- * @property {string} initials - Author initials
  * @property {string} avatarUrl - Author avatar URL
  * @property {string} tone - Tone of the news (e.g., "positive", "negative", "neutral")
  * @property {string} text - News content text

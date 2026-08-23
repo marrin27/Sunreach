@@ -56,7 +56,7 @@ export default function buildOpinionDetailConfig({
           detailPanelProps: {
             variant: "compact",
             hideHeader: true,
-            useMiniNewsHeader: true,
+            useminiHeader: true,
           },
           ...(contentComponentProps?.mediaViewerProps ?? {}),
         },

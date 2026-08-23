@@ -404,7 +404,7 @@ export function FeedMediaViewer({
                   {...resolvedDetailProps}
                   className={styles.commentsPanel}
                   hideHeader
-                  useMiniNewsHeader
+                  useminiHeader
                   variant="compact"
                   onMediaSelect={handleSelectMedia}
                   activeMediaState={activeMediaState}

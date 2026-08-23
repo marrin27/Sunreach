@@ -7,7 +7,7 @@
 import {
   SEARCH_PEOPLE_RESULTS_DATASET,
   SEARCH_NEWS_RESULTS_DATASET,
-} from "./search.source";
+} from "./search.mock";
 import { getUserByHandle } from "../../user/repositories/selectors";
 import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
 

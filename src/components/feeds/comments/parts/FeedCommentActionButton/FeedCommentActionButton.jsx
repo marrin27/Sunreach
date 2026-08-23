@@ -1,4 +1,4 @@
-import styles from "./FeedItemCommentActionButton.module.css";
+import styles from "./FeedCommentActionButton.module.css";
 import { formatNumber } from "@/utils/numbers";
 
 /**
@@ -17,7 +17,7 @@ import { formatNumber } from "@/utils/numbers";
  * @param {string} [props.className=""] - Optional extra class name.
  * @returns {import("react").ReactElement} Accessible comment action button.
  */
-export function FeedItemCommentActionButton({
+export function FeedCommentActionButton({
   isActive = false,
   onClick,
   onKeyDown,
@@ -54,4 +54,4 @@ export function FeedItemCommentActionButton({
   );
 }
 
-export default FeedItemCommentActionButton;
+export default FeedCommentActionButton;

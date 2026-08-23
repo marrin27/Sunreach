@@ -16,11 +16,8 @@ export function buildMockNews(referenceDate = NEWS_REFERENCE_DATE) {
   const offsetMs = resolveNewsDateOffset(referenceDate);
   const newsFeeds = listFeedDocuments().filter((feed) => feed.type === "news");
 
-  return newsFeeds.map((feed, index) => {
+  return newsFeeds.map((feed) => {
     const news = adaptFeedDocumentToUiEntity(feed);
-    return hydrateNews(shiftNewsDates(news, offsetMs), {
-      index,
-      referenceTime: referenceDate,
-    });
+    return hydrateNews(shiftNewsDates(news, offsetMs));
   });
 }

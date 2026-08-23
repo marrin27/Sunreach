@@ -1,12 +1,12 @@
 import { resolveNewsedAt } from "@/contracts/dateContract";
+import {
+  DEFAULT_NEWS_REPUTATION_STATUS,
+  isCompletedReputationStatus,
+  isValidReputationStatus,
+} from "./reputationStatus";
+
 
 export const NEWS_REFERENCE_DATE = "2024-10-18T12:00:00.000Z";
-
-/**
- * Supported news reputation states.
- * @type {Array<string>}
- */
-export const NEWS_REPUTATION_STATES = ["veraz", "no-verificada", "dudosa", "falsa"];
 
 const MINUTE_MS = 60 * 1000;
 const HOUR_MS = 60 * MINUTE_MS;
@@ -15,8 +15,11 @@ const DAY_MS = 24 * HOUR_MS;
 /**
  * Builds deterministic reputation metadata for a news item.
  *
- * Existing reputation fields win. Otherwise, the status cycles by index so mock
- * feeds include varied verification states without hardcoding every item.
+ * Existing reputation fields win. When no real reputation data is present on
+ * the entity, this returns the honest "no-verificada" (unverified) state
+ * instead of fabricating a specific status — silently inventing "true" or
+ * "false" for an item with no backing data would be actively misleading for * a trust/verification feature, and would mask missing reputation data from
+ * a real backend integration instead of surfacing it.
  *
  * @param {Object} news - Raw or normalized news item.
  * @param {number} [index=0] - Item position used for fallback status.
@@ -25,17 +28,16 @@ const DAY_MS = 24 * HOUR_MS;
  */
 export function buildNewsReputation(news, index = 0, referenceTime = NEWS_REFERENCE_DATE) {
   if (!news) {
-    return { status: "no-verificada", updatedAt: null };
+    return { status: DEFAULT_NEWS_REPUTATION_STATUS, updatedAt: null };
   }
 
   const rawStatus =
     news.reputation?.status ??
     news.reputationStatus ??
-    news.trustStatus ??
-    NEWS_REPUTATION_STATES[index % NEWS_REPUTATION_STATES.length];
-  const status = NEWS_REPUTATION_STATES.includes(rawStatus) ? rawStatus : "no-verificada";
+    news.trustStatus;
+  const status = isValidReputationStatus(rawStatus) ? rawStatus : DEFAULT_NEWS_REPUTATION_STATUS
   const updatedAt =
-    status === "no-verificada"
+    !isCompletedReputationStatus(status)
       ? null
       : news.reputation?.updatedAt ??
         news.reputationUpdatedAt ??

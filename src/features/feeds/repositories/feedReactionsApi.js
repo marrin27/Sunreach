@@ -1,4 +1,4 @@
-import httpClient from "@/api/httpClient";
+import httpClient, { isMockApiMode } from "@/api/httpClient";
 import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../model/feedRouteParams";
 
 const SUPPORTED_ENTITY_TYPES = new Set(["news", "opinion"]);
@@ -113,6 +113,19 @@ export function normalizeFeedReactionResponse(payload = {}) {
 export async function voteFeedItem(options = {}) {
   const routeParams = resolveRouteParams(options);
   const safeValue = resolveVoteValue(options.value);
+
+  if (isMockApiMode()) {
+    // FeedItemActionsBar already applies the vote optimistically before this
+    // resolves; mock mode just echoes the requested value back so the
+    // reconciliation step in toggleInteraction doesn't fight that local state.
+    return normalizeFeedReactionResponse({
+      postId: routeParams.publicId,
+      entityType: routeParams.feedType,
+      kind: "vote",
+      value: safeValue,
+    });
+  }
+
   const payload = await httpClient.post(buildFeedReactionPath(routeParams, "vote"), {
     value: safeValue,
   });
@@ -122,7 +135,10 @@ export async function voteFeedItem(options = {}) {
 
 export async function deleteFeedItemVote(options = {}) {
   const routeParams = resolveRouteParams(options);
-  await httpClient.delete(buildFeedReactionPath(routeParams, "vote"));
+
+  if (!isMockApiMode()) {
+    await httpClient.delete(buildFeedReactionPath(routeParams, "vote"));
+  }
 
   return normalizeFeedReactionResponse({
     postId: routeParams.publicId,
@@ -134,6 +150,19 @@ export async function deleteFeedItemVote(options = {}) {
 
 export async function repostFeedItem(options = {}) {
   const routeParams = resolveRouteParams(options);
+
+  if (isMockApiMode()) {
+    // Reposts are idempotent server-side (backend README: "increments stats
+    // only when the repost becomes active for the first time"), so the mock
+    // always echoes back the active state.
+    return normalizeFeedReactionResponse({
+      postId: routeParams.publicId,
+      entityType: routeParams.feedType,
+      kind: "repost",
+      value: 1,
+    });
+  }
+
   const payload = await httpClient.post(buildFeedReactionPath(routeParams, "repost"));
 
   return normalizeFeedReactionResponse(payload);

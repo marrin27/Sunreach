@@ -2,7 +2,7 @@ import { formatRelativeTime } from "@/utils/date";
 import { resolveNewsedAt, toNewsTimestamp } from "@/contracts/dateContract";
 import { getForumsByMemberHandle } from "./forums.selectors";
 import { getForumPublications } from "./forums.content";
-
+import { getInitials } from "@/utils/text";
 /**
  * Adds relative time labels to a forum feed comment and its direct replies.
  *
@@ -60,12 +60,7 @@ export function buildForumHomeFeedData({ currentUserHandle, activeForumFeedId = 
   const feedForumItems = forumsHomeForums.map((forum) => ({
     id: forum.id,
     displayName: forum.title,
-    initials: forum.title
-      .split(" ")
-      .slice(0, 2)
-      .map((token) => token[0])
-      .join("")
-      .toUpperCase(),
+    initials: getInitials(forum.title),
     avatarUrl: forum.bannerUrl,
   }));
 

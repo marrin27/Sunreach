@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useI18n } from "@/i18n/I18nContext";
 import { FORUM_ROLE } from "@/features/forums/repositories";
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { normalizeUserHandle } from "@/features/user/repositories";
 
 /**
@@ -121,7 +121,7 @@ export function useForumDetailController({
   );
 
   const isCurrentUserMember = useMemo(() => {
-    const currentHandle = normalizeUserHandle(CURRENT_USER_HANDLE);
+    const currentHandle = normalizeUserHandle(getCurrentUser()?.handle);
     return forum?.members?.some(
       (member) => normalizeUserHandle(member.handle) === currentHandle
     );
@@ -132,9 +132,8 @@ export function useForumDetailController({
     forum?.members?.find(
       (member) =>
         normalizeUserHandle(member.handle) ===
-        normalizeUserHandle(CURRENT_USER_HANDLE)
+        normalizeUserHandle(getCurrentUser()?.handle)
     )?.role;
-
   const canManageForum = currentMemberRole === FORUM_ROLE.ADMIN;
   const canModerateForum =
     currentMemberRole === FORUM_ROLE.ADMIN ||
@@ -236,9 +235,9 @@ export function useForumDetailController({
     ].filter((section) => section.items.length > 0);
   }, [forum?.members, t]);
 
-  const getMemberMenuItems = (member, onOpenProfile) => {
+    const getMemberMenuItems = (member, onOpenProfile) => {
     const normalizedTarget = normalizeUserHandle(member?.handle);
-    const normalizedCurrent = normalizeUserHandle(CURRENT_USER_HANDLE);
+    const normalizedCurrent = normalizeUserHandle(getCurrentUser()?.handle);
     const isSelf = normalizedTarget && normalizedTarget === normalizedCurrent;
 
     const baseItems = [

@@ -57,7 +57,7 @@ export default function useFollowingController() {
 
   const [profilePreferences, setProfilePreferences] = useState(() => ({}));
   const [followingUsers, setFollowingUsers] = useState(() =>
-    isMockApiMode() ? getFollowingUsers() : []
+    isMockApiMode("following") ? getFollowingUsers() : []
   );
   const [isLoadingFollowingUsers, setIsLoadingFollowingUsers] = useState(true);
 

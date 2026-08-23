@@ -2,7 +2,7 @@ import http, { isMockApiMode } from "@/api/httpClient";
 import { buildMockNews } from "@/features/feeds/entities/news";
 import { adaptFeedEnvelopeItemToNews } from "@/features/feeds/repositories/feedEnvelopeAdapter";
 import { buildFeedListPath } from "@/features/feeds/repositories/feedPaginationApi";
-import { CURRENT_USER } from "./home.data";
+import { getCurrentUser } from "./home.data";
 import { HOME_LIMITS } from "./home.limits";
 
 const HOME_FEED_SOURCE = "users";
@@ -73,15 +73,16 @@ export async function createNews(payload) {
     throw new Error("La creacion de feeds no esta conectada a un endpoint backend vigente.");
   }
 
+  const currentUser = getCurrentUser();
   const newsedAt = new Date().toISOString();
   // Keep mock-created records aligned with the repository contract so they can
   // be rendered by any feed surface without adapter-specific branches.
   const mockNews = {
     id: `mock-news-${Date.now()}`,
-    displayName: CURRENT_USER.displayName,
-    handle: CURRENT_USER.handle,
-    initials: CURRENT_USER.initials,
-    avatarUrl: CURRENT_USER.avatarUrl,
+    displayName: currentUser.displayName,
+    handle: currentUser.handle,
+    initials: currentUser.initials,
+    avatarUrl: currentUser.avatarUrl,
     tone: payload?.topic ?? null,
     text: payload?.text ?? "",
     newsedAt,
@@ -101,10 +102,10 @@ export async function createNews(payload) {
     pages: Array.isArray(payload?.pages)
       ? payload.pages.map((page, index) => ({
           id: page.id ?? `mock-news-${Date.now()}-page-${index}`,
-          displayName: CURRENT_USER.displayName,
-          handle: CURRENT_USER.handle,
-          initials: CURRENT_USER.initials,
-          avatarUrl: CURRENT_USER.avatarUrl,
+          displayName: currentUser.displayName,
+          handle: currentUser.handle,
+          initials: currentUser.initials,
+          avatarUrl: currentUser.avatarUrl,
           tone: page?.topic ?? null,
           text: page?.text ?? "",
           newsedAt,
@@ -140,13 +141,14 @@ export async function createNewsComment(newsId, payload) {
     throw new Error("La creacion de comments no esta conectada a un endpoint backend vigente.");
   }
 
+  const currentUser = getCurrentUser();
   const newsedAt = new Date().toISOString();
   const mockComment = {
     id: `mock-comment-${Date.now()}`,
-    displayName: CURRENT_USER.displayName,
-    handle: CURRENT_USER.handle,
-    initials: CURRENT_USER.initials,
-    avatarUrl: CURRENT_USER.avatarUrl,
+    displayName: currentUser.displayName,
+    handle: currentUser.handle,
+    initials: currentUser.initials,
+    avatarUrl: currentUser.avatarUrl,
     text: payload?.text ?? "",
     newsedAt,
     intent: payload?.intent,

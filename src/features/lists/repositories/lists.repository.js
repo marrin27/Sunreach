@@ -4,8 +4,8 @@
  * This repository hydrates raw list mock data into the shared list and news
  * contracts before any interface consumes it.
  */
-import { LISTS_FEATURED_SOURCES_DATASET } from "./lists.featuredSources";
-import { LISTS_OVERVIEW_DATASET } from "./lists.overview";
+import { LISTS_FEATURED_SOURCES_DATASET } from "./lists.featuredSources.mock";
+import { LISTS_OVERVIEW_DATASET } from "./lists.overview.mock";
 import { isArrayPayload, isObjectPayload,resolveApiOrMock } from "@/api/apiRepository";
 import { hydrateNewsCollection, hydrateUserCollection } from "@/contracts/hydration";
 import { normalizeListShape } from "@/contracts/normalizers";
@@ -53,7 +53,7 @@ export function listListsOverview() {
     path: "/lists",
     mockResolver: getListsOverview,
     validate: (data) => isArrayPayload(data) || (isObjectPayload(data) && isArrayPayload(data.items)),
-    fallbackLabel: "lists",
+    domain: "lists",
   }).then((payload) => (Array.isArray(payload) ? payload : payload.items));
 }
 
@@ -91,7 +91,7 @@ export function listFeaturedSources() {
     path: "/lists/featured-sources",
     mockResolver: getFeaturedSources,
     validate: isArrayPayload,
-    fallbackLabel: "list featured sources",
+    domain: "lists",
   });
 }
 

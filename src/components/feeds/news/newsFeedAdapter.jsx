@@ -1,8 +1,8 @@
 import { formatNewsRelativeTimeLabel } from "@/utils/date";
 import { getReputationState } from "./reputationState";
 import NewsDetailPanel from "./NewsDetailPanel";
-import NewsStatusLabel from "../shared/NewsStatusLabel";
-import TagChip from "../../uiUtils/TagChip";
+import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
+import { getNewsReputationSeverity } from "@/features/feeds/entities/news/reputationStatus";import TagChip from "../../uiUtils/TagChip";
 import styles from "../feedCard/FeedItemCard.module.css";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
@@ -37,7 +37,6 @@ export function buildNewsFeedItem(news = {}) {
       displayName: news.displayName,
       handle: news.handle,
       avatarUrl: news.avatarUrl ?? news.avatar,
-      avatarColor: news.avatarColor,
     },
     newsedAt: resolveNewsedAt(news),
     text: news.text,
@@ -106,7 +105,11 @@ export function createNewsCardConfig(t) {
       renderPrimaryExtra: () => (item?.tone ? <TagChip label={item.tone} variant="static" /> : null),
       renderSecondary: () => (
         <>
-          <NewsStatusLabel status={reputationState?.status} label={reputationState?.label} icon={reputationState?.icon} />
+          <ReputationBadge
+            severity={getNewsReputationSeverity(reputationState?.status)}
+            label={reputationState?.label}
+            icon={reputationState?.icon}
+          />          
           {totalPages > 1 ? <span className={styles.secondaryMetaText}>{tx("feed.pagesCount", { count: totalPages }, `${totalPages} páginas`)}</span> : null}
         </>
       ),
@@ -115,7 +118,6 @@ export function createNewsCardConfig(t) {
   renderAvatar: ({ feedItem }) => {
     return renderFeedAvatar({
       avatarUrl: feedItem.author?.avatarUrl,
-      avatarColor: feedItem.author?.avatarColor,
       displayName: feedItem.author?.displayName,
       handle: feedItem.author?.handle,
       avatarClassName: styles.avatar,

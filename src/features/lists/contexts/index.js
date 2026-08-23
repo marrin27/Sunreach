@@ -4,4 +4,4 @@
  * Exports shared context and custom hooks for the Lists feature.
  */
 
-export { UserListsProvider } from "./UserListsContext";
+export { UserListsProvider } from "./ListsUserContext";

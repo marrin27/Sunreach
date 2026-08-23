@@ -14,6 +14,7 @@ import {
   filterTimelineNews,
 } from "../feature-data";
 import { listNews } from "../feature-data/home.api";
+import { getInitials } from "@/utils/text";
 
 /**
  * Owns Home feed loading and derived feed collections.
@@ -124,12 +125,7 @@ export default function useHomeFeedState({
         id,
         title,
         displayName: title,
-        initials: title
-          .split(" ")
-          .slice(0, 2)
-          .map((token) => token[0])
-          .join("")
-          .toUpperCase(),
+        initials: getInitials(title),
         avatarUrl: forum.bannerUrl ?? null,
       });
     });

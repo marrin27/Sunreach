@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { normalizeUserHandle } from "@/features/user/repositories/normalizers";
 import { formatOpinionFormat, formatOpinionStatus } from "../opinionFormatting";
 import {
@@ -113,7 +113,7 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
       : "";
   const isOpinionAuthor = useMemo(() => {
     const createdHandle = normalizeUserHandle(createdByUser.handle ?? safeOpinion.handle);
-    const currentHandle = normalizeUserHandle(CURRENT_USER_HANDLE);
+    const currentHandle = normalizeUserHandle(getCurrentUser()?.handle);
     return Boolean(createdHandle && currentHandle && createdHandle === currentHandle);
   }, [createdByUser.handle, safeOpinion.handle]);
 

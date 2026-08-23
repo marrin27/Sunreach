@@ -1,5 +1,6 @@
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
+import { getFeedAuthorInitials } from "@/components/feeds/shared/avatar/renderFeedAvatar";
 
 const FEATURED_SOURCE_HANDLES = ["@BilbaoVigilante", "@SevillaMueve", "@RadioCosta"];
 
@@ -25,8 +26,7 @@ export function buildFeedDetailFeaturedSources() {
       id: profile.id,
       displayName: profile.displayName,
       handle: profile.handle,
-      initials: profile.initials,
-      avatarColor: profile.avatarColor,
+      initials: getFeedAuthorInitials(profile.displayName, profile.handle),
       bio: profile.bio,
     }));
 }

@@ -5,7 +5,7 @@ import {
   combineClassNames,
 } from "../../hooks/threadUtils";
 import { useI18n } from "@/i18n/I18nContext";
-import styles from "./FeedItemCommentComposer.module.css";
+import styles from "./FeedCommentComposer.module.css";
 
 /**
  * Resizes an inline reply textarea to fit its content.
@@ -35,7 +35,7 @@ function autosizeTextarea(element) {
  * @param {string} [props.className=""] - Optional extra class name.
  * @returns {import("react").ReactElement} Inline reply composer.
  */
-export default function FeedItemCommentComposer({
+export default function FeedCommentComposer({
   target,
   value,
   placeholder,

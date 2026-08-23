@@ -1,4 +1,5 @@
 import { withNewsedAt } from "./dateContract";
+import { getInitials } from "@/utils/text";
 
 /**
  * Returns a plain object or an empty object for invalid input.
@@ -65,7 +66,7 @@ function normalizeAttachments(attachments = {}) {
  * @returns {Object} Comment with identity fields, `newsedAt`, counters, and normalized replies.
  */
 export function normalizeCommentShape(comment = {}) {
-  const safeComment = toObject(comment);
+  const { initials: _legacyInitials, ...safeComment } = toObject(comment);
   const normalized = withNewsedAt({
     ...safeComment,
     id: String(safeComment.id ?? ""),
@@ -95,7 +96,7 @@ export function normalizeCommentShape(comment = {}) {
  * @returns {Object} News item with identity fields, `newsedAt`, stats, comments, and attachments.
  */
 export function normalizeNewsShape(news = {}) {
-  const safeNews = toObject(news);
+  const { initials: _legacyInitials, ...safeNews } = toObject(news);
   return withNewsedAt({
     ...safeNews,
     id: String(safeNews.id ?? ""),
@@ -118,13 +119,13 @@ export function normalizeNewsShape(news = {}) {
  * @returns {Object} User with required identity, stats, collections, and timeline fields.
  */
 export function normalizeUserShape(user = {}) {
-  const safeUser = toObject(user);
+  const { initials: _legacyInitials, ...safeUser } = toObject(user);
   return {
     ...safeUser,
     id: String(safeUser.id ?? safeUser._id ?? ""),
     displayName: safeUser.displayName ?? "",
     handle: normalizeHandleValue(safeUser.handle),
-    initials: safeUser.initials ?? "",
+    initials: getInitials(safeUser.displayName ?? ""),
     avatarUrl: safeUser.avatarUrl ?? null,
     coverImage: safeUser.coverImage ?? null,
     coverAlt: safeUser.coverAlt ?? "",

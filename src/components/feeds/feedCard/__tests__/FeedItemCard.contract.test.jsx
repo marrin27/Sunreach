@@ -2,7 +2,7 @@ import { fireEvent, render } from "@testing-library/react";
 
 import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
 import { I18nProvider } from "@/i18n/I18nContext";
-import { UserListsProvider } from "@/features/lists/contexts/UserListsContext";
+import { UserListsProvider } from "@/features/lists/contexts/ListsUserContext";
 import NewsCard from "../../news/NewsCard";
 import OpinionCard from "../../opinion/card/OpinionCard";
 

@@ -6,8 +6,7 @@ import {
   publishForumDraftOpinion,
   publishForumDraftPublication,
 } from "@/features/forums/repositories";
-import { createNews, CURRENT_USER, publishHomeComposerDraft } from "../feature-data";
-
+import { createNews, getCurrentUser, publishHomeComposerDraft } from "../feature-data";
 /**
  * Owns Home composer visibility, presets, forum targets, and publish behavior.
  *
@@ -33,22 +32,24 @@ export default function useHomeComposer({
   composerPresetFeed,
   appendPublishedNews,
 }) {
+  const currentUser = getCurrentUser();
+
   const availableForumTargets = useMemo(
     () =>
-      getForumsByMemberHandle(CURRENT_USER.handle).map((forum) => ({
+      getForumsByMemberHandle(currentUser?.handle).map((forum) => ({
         id: forum.id,
         title: forum.title,
         bannerUrl: forum.bannerUrl ?? null,
         bannerAlt: forum.bannerAlt ?? forum.title,
       })),
-    []
+    [currentUser?.handle]
   );
 
   const handlePublishNews = useCallback(
     async (payload) => {
       const result = await publishHomeComposerDraft(payload, {
         createNews,
-        currentUser: CURRENT_USER,
+        currentUser: getCurrentUser(),
         publishForumDraftOpinion,
         publishForumDraftPublication,
         dispatchPublishedEvent: () => {

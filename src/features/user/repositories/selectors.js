@@ -1,4 +1,4 @@
-import { USER_DATASET } from "./user.dataset";
+import { USER_DATASET } from "./user.mock";
 import { normalizeUserShape } from "@/contracts/normalizers";
 import {
   buildFallbackUser,

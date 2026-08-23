@@ -16,12 +16,13 @@ export async function resolveApiOrMock({
   path,
   mockResolver,
   validate,
+  domain,
 } = {}) {
   if (typeof mockResolver !== "function") {
     throw new Error("mockResolver is required");
   }
 
-  if (isMockApiMode()) {
+  if (isMockApiMode(domain)) {
     return mockResolver();
   }
 
@@ -52,12 +53,13 @@ export async function mutateApiOrMock({
   payload,
   mockResolver,
   validate,
+  domain,
 } = {}) {
   if (typeof mockResolver !== "function") {
     throw new Error("mockResolver is required");
   }
 
-  if (isMockApiMode()) {
+  if (isMockApiMode(domain)) {
     return mockResolver();
   }
 
