@@ -111,7 +111,6 @@ export default function ProfileHeader({
             ) : (
               <div
                 className={styles.avatarInitials}
-                style={{ "--profile-avatar-color": profile.avatarColor ?? undefined }}
                 aria-hidden="true"
               >
                 {profile.initials}

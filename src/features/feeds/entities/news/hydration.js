@@ -21,7 +21,7 @@ export function hydrateNews(news) {
     ...hydrateUserEntry(news),
     comments: hydrateCommentThread(news.comments, hydrateUserEntry),
     pages: Array.isArray(news.pages)
-      ? hydrateNewsCollection(news.pages, hydrateUserEntry).map((page, pageIndex) => ({
+      ? hydrateNewsCollection(news.pages, hydrateUserEntry).map((page) => ({
           ...page,
           ...normalizeNewsShape(page),
           routeId: String(page.routeId ?? page.id),

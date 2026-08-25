@@ -23,18 +23,17 @@ import { buildCropImageStyle } from "../../hooks/useProfileEditorForm";
 export default function ProfileEditorMediaSection({
   editableProfile,
   media,
-  profile,
   t,
 }) {
   return (
     <EditorMediaSection
       fullBleed
-      ariaLabel={t("profile.customizeMediaAria", {}, "Personaliza las imÃ¡genes principales de tu perfil")}
+      ariaLabel={t("profile.customizeMediaAria", {}, "Personaliza las imágenes principales de tu perfil")}
     >
       <EditorMediaStage>
         <EditorCoverUpload
           previewUrl={media.currentCoverPreview}
-          previewAlt={t("profile.bannerPreviewAlt", {}, "PrevisualizaciÃ³n del banner")}
+          previewAlt={t("profile.bannerPreviewAlt", {}, "Previsualización  del banner")}
           imageStyle={buildCropImageStyle(editableProfile.coverCrop)}
           onRequestFile={() => media.coverFileInputRef.current?.click()}
           fileInputRef={media.coverFileInputRef}
@@ -46,14 +45,11 @@ export default function ProfileEditorMediaSection({
           className={styles.avatarEditorWrapper}
           data-has-image={media.currentAvatarPreview ? "true" : "false"}
         >
-          <div
-            className={styles.avatarPreviewFrame}
-            style={{ "--profile-editor-avatar-color": profile?.avatarColor ?? undefined }}
-          >
+          <div className={styles.avatarPreviewFrame}>
             {media.currentAvatarPreview ? (
               <img
                 src={media.currentAvatarPreview}
-                alt={t("profile.avatarPreviewAlt", {}, "PrevisualizaciÃ³n del avatar")}
+                alt={t("profile.avatarPreviewAlt", {}, "Previsualización  del avatar")}
                 className={styles.avatarImage}
                 style={buildCropImageStyle(editableProfile.avatarCrop)}
               />

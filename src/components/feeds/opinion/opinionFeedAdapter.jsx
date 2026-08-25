@@ -12,7 +12,9 @@ import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
 import feedCardStyles from "../feedCard/FeedItemCard.module.css";
 import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
-import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
+import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
+import { getOpinionIntegrityState } from "./opinionIntegrityState";
+import { getOpinionIntegritySeverity } from "@/features/feeds/entities/opinion/opinionIntegrityStatus";import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
 import { useI18n } from "@/i18n/I18nContext";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 
@@ -78,6 +80,7 @@ export function useOpinionCardConfig(opinion) {
       status: opinion?.status,
       participantCount: opinion?.participantCount,
     }, t);
+    const integrityState = getOpinionIntegrityState(opinion, { t });
     const opinionFormatLabel = formatOpinionFormat(opinion?.format, t);
     const specialFormatMetaLabel =
       opinion?.format && opinion.format !== "default" && opinionFormatLabel
@@ -134,6 +137,11 @@ export function useOpinionCardConfig(opinion) {
             </span>
             {specialFormatMetaLabel ? <span className={styles.metaDetail}>{specialFormatMetaLabel}</span> : null}
             {pollInfoLabel ? <span className={styles.metaDetail}>{pollInfoLabel}</span> : status.detail ? <span className={styles.metaDetail}>{status.detail}</span> : null}
+            <ReputationBadge
+              severity={getOpinionIntegritySeverity(integrityState.status)}
+              label={integrityState.label}
+              icon={integrityState.icon}
+            />
           </>
         ),
       }),

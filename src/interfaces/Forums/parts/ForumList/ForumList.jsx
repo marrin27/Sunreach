@@ -18,8 +18,37 @@ import styles from "./ForumList.module.css";
  * @param {boolean} [props.showRoleChip=false] - Whether to show current-user role chips.
  * @returns {import("react").ReactElement} Forum card list.
  */
-export default function ForumList({ forums, getCurrentRoleLabel, handleOpenForumDetail, handleOpenProfile, showRoleChip = false }) {
+export default function ForumList({
+  forums,
+  getCurrentRoleLabel,
+  handleOpenForumDetail,
+  handleOpenProfile,
+  showRoleChip = false,
+  emptyMessage,
+  emptyActionLabel,
+  onEmptyAction,
+}) {
   const { t } = useI18n();
+
+  if (!forums.length) {
+    return (
+      <div className={styles.emptyState}>
+        <span className={styles.emptyIcon} aria-hidden="true">
+          <i className="fa-solid fa-people-group"></i>
+        </span>
+        <p className={styles.emptyText}>
+          {emptyMessage ?? t("forums.emptyGeneric", {}, "No forums to show yet.")}
+        </p>
+        {emptyActionLabel && onEmptyAction ? (
+          <button type="button" className={styles.emptyCta} onClick={onEmptyAction}>
+            <i className="fa-solid fa-compass" aria-hidden="true"></i>
+            {emptyActionLabel}
+          </button>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <ul className={styles.forumList}>
       {forums.map((forum) => {

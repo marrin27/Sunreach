@@ -39,7 +39,7 @@ export function listExploreTimelines() {
     path: "/explore/timelines",
     mockResolver: getExploreTimelines,
     validate: isObjectPayload,
-    fallbackLabel: "explore timelines",
+    domain: "explore",
   });
 }
 
@@ -109,7 +109,7 @@ export function listExploreParaTiTopTrends(limit = 3) {
     path: `/explore/top-trends?limit=${encodeURIComponent(limit)}`,
     mockResolver: () => getExploreParaTiTopTrends(limit),
     validate: isArrayPayload,
-    fallbackLabel: "explore top trends",
+    domain: "explore",
   });
 }
 

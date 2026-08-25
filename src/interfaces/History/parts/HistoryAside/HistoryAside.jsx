@@ -1,5 +1,4 @@
 import StandardAside from "@/components/aside/StandardAside";
-import { HISTORY_SOURCES } from "@/features/history/repositories/historyRepository";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
@@ -12,7 +11,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {Function} props.onOpenProfile - Source item click callback.
  * @returns {import("react").ReactElement} History aside.
  */
-export default function HistoryAside({ topExploreTrends, onAsideSearchSubmit, onNavigate, onOpenProfile }) {
+export default function HistoryAside({ topExploreTrends, historySources, onAsideSearchSubmit, onNavigate, onOpenProfile }) {
   const { t } = useI18n();
   return (
     <StandardAside
@@ -26,7 +25,7 @@ export default function HistoryAside({ topExploreTrends, onAsideSearchSubmit, on
       sources={{
         title: t("history.sourcesTitle", {}, "Sources that keep you up to date"),
         titleId: "history-featured-sources",
-        items: HISTORY_SOURCES,
+        items: historySources,
         headerActionLabel: t("history.manageLists", {}, "Manage lists"),
         headerActionIcon: "fa-solid fa-list-check",
         onHeaderAction: () => onNavigate("Lists"),

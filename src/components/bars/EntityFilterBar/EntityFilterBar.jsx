@@ -52,9 +52,6 @@ export default function EntityFilterBar({
       <div className={styles.scroll}>
         {items.map((item) => {
           const isActive = item.id === activeId;
-          const avatarStyle = item.avatarColor
-            ? { "--avatar-color": item.avatarColor }
-            : undefined;
 
           return (
             <button
@@ -68,7 +65,6 @@ export default function EntityFilterBar({
             >
               <AvatarPresenceIndicator
                 className={styles.avatarWrapper}
-                style={avatarStyle}
                 hasIndicator={!isBannerVariant && item.hasUnseenContent}
                 indicatorLabel={t("following.hasNewPosts", { name: item.displayName }, `${item.displayName} tiene publicaciones nuevas`)}
               >

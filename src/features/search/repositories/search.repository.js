@@ -81,6 +81,15 @@ export function getSearchSuggestionUsers() {
 }
 
 /**
+ * Retrieves user suggestions for search autocomplete from the backend or mock repository.
+ *
+ * @returns {Promise<Array<Object>>} First four people results.
+ */
+export function listSearchSuggestionUsers() {
+  return listSearchPeopleResults().then((results) => results.slice(0, 4));
+}
+
+/**
  * Retrieves hydrated news results for Search.
  *
  * @returns {Array<Object>} News search results.
@@ -99,7 +108,7 @@ export function listSearchNewsResults() {
     path: "/search/news",
     mockResolver: getSearchNewsResults,
     validate: isArrayPayload,
-    fallbackLabel: "news search",
+    domain: "search",
   });
 }
 

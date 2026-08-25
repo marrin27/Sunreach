@@ -1,7 +1,7 @@
 import {LISTS_OVERVIEW_DATASET } from "../lists";
 import { normalizeListShape, normalizeNewsShape, normalizeUserShape } from "@/contracts";
 import { USER_DATASET } from "../users";
-import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "@/features/feeds/repositories/feedDocumentRepository";
+import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "@/features/feeds/repositories/feedDocument.repository.mock";
 import commentsCollection from "../../../docs/mongodb-model/collections/comments.json";
 import reactionsCollection from "../../../docs/mongodb-model/collections/feed_interactions.json";
 import reportsCollection from "../../../docs/mongodb-model/collections/reports.json";
@@ -355,7 +355,7 @@ describe("schema governance contract", () => {
     });
   });
 
-  test("valida contrato de media simulada y perfiles sin avatarColor", () => {
+  test("valida contrato de media simulada y perfiles", () => {
     const mediaBackedCollections = {
       feeds: listFeedDocuments(),
       comments: commentsCollection,
@@ -378,9 +378,6 @@ describe("schema governance contract", () => {
     expect(externalMediaUrls).toEqual([]);
     expect(invalidSimulatedMediaUrls).toEqual([]);
 
-    usersCollection.forEach((user) => {
-      expect(typeof user.avatarColor).toBe("undefined");
-    });
   });
 
   test("valida contrato normalizado de usuarios", () => {

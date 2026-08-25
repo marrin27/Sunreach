@@ -7,12 +7,27 @@ import { REPUTATION_SEVERITY } from "../../entities/reputationSeverity";
  * (entities/news/normalizers.js) and the presentation layer
  * (components/feeds/news/reputationState.js) read from here so a new status
  * can't be added in one place and forgotten in the other.
+ * 
+ * This is a permanent, discrete presentation layer for a 0-120 numeric
+ * reliability score (algorithm and thresholds not yet designed) - not a
+ * temporary placeholder. Users see this label/color at a glance; the raw
+ * score (with its scales) will be exposed separately through an
+ * interaction not yet decided. Whoever designs the scoring system should
+ * resolve a raw score down to one of these ids - this file should not need
+ * to change to accommodate that, only whatever function performs the
+ * score-to-status mapping.
+ *
+ * All values below are mutually exclusive outcomes of the SAME check, not
+ * independent axes: PENDING means nothing is known about the item yet,
+ * including whether it's disguised content - a news item cannot be PENDING
+ * and DISGUISED_AS_OPINION at once, it resolves to exactly one of these.
  */
 export const NEWS_REPUTATION_STATUS = Object.freeze({
   VERIFIED: "verified",
   PENDING: "pending",
   DISPUTED: "disputed",
   FALSE: "false",
+  DISGUISED_AS_OPINION: "disguised-as-opinion",
   UNAVAILABLE: "unavailable",
 });
 
@@ -31,6 +46,7 @@ export const COMPLETED_NEWS_REPUTATION_STATUSES = Object.freeze([
   NEWS_REPUTATION_STATUS.VERIFIED,
   NEWS_REPUTATION_STATUS.DISPUTED,
   NEWS_REPUTATION_STATUS.FALSE,
+  NEWS_REPUTATION_STATUS.DISGUISED_AS_OPINION,
 ]);
 
 /**
@@ -55,6 +71,7 @@ export const NEWS_REPUTATION_SEVERITY_BY_STATUS = Object.freeze({
   [NEWS_REPUTATION_STATUS.PENDING]: REPUTATION_SEVERITY.NEUTRAL,
   [NEWS_REPUTATION_STATUS.DISPUTED]: REPUTATION_SEVERITY.WARNING,
   [NEWS_REPUTATION_STATUS.FALSE]: REPUTATION_SEVERITY.DANGER,
+  [NEWS_REPUTATION_STATUS.DISGUISED_AS_OPINION]: REPUTATION_SEVERITY.DANGER,
   [NEWS_REPUTATION_STATUS.UNAVAILABLE]: REPUTATION_SEVERITY.NEUTRAL,
 });
 

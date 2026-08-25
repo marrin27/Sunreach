@@ -7,7 +7,9 @@ import { useOpinionProfileAction } from "@/components/feeds/profileActions/Opini
 import { useI18n } from "@/i18n/I18nContext";
 import { buildInitials } from "./opinionDetailFormatters";
 import buildOpinionDetailConfig from "./opinionDetailConfig";
-import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
+import ReputationBadge from "../../shared/ReputationBadge/ReputationBadge";
+import { getOpinionIntegrityState } from "../opinionIntegrityState";
+import { getOpinionIntegritySeverity } from "@/features/feeds/entities/opinion/opinionIntegrityStatus";import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
 import { buildOpinionAfterNews, buildPollOptionToggler } from "../parts/buildOpinionAfterNews";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 
@@ -226,6 +228,7 @@ export default function OpinionDetailPanel({
     : isAma
     ? amaStatusDetail
     : opinionStatus.detail;
+  const integrityState = getOpinionIntegrityState(safeOpinion, { t });
   const statusRow = (
     <div className={styles.metaRowSecondary}>
       <span
@@ -243,6 +246,11 @@ export default function OpinionDetailPanel({
       {statusDetailLabel ? (
         <span className={styles.metaDetail}>{statusDetailLabel}</span>
       ) : null}
+      <ReputationBadge
+        severity={getOpinionIntegritySeverity(integrityState.status)}
+        label={integrityState.label}
+        icon={integrityState.icon}
+      />
     </div>
   );
 

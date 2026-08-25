@@ -72,7 +72,7 @@ export function listHistoryNews() {
     path: "/history/news",
     mockResolver: getHistoryNews,
     validate: isArrayPayload,
-    fallbackLabel: "history news",
+    domain: "history",
   });
 }
 
@@ -95,7 +95,7 @@ export function listHistoryPeople() {
     path: "/history/people",
     mockResolver: getHistoryPeople,
     validate: isArrayPayload,
-    fallbackLabel: "history people",
+    domain: "history",
   });
 }
 
@@ -118,7 +118,7 @@ export function listHistorySources() {
     path: "/history/sources",
     mockResolver: getHistorySources,
     validate: isArrayPayload,
-    fallbackLabel: "history sources",
+    domain: "history",
   });
 }
 

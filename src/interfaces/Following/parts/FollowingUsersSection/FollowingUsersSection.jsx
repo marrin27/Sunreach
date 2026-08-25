@@ -113,7 +113,6 @@ export default function FollowingUsersSection({
                     ) : (
                       <span
                         className={styles.profileAvatarInitials}
-                        style={{ "--avatar-color": profile.avatarColor }}
                         aria-hidden="true"
                       >
                         {profile.initials}

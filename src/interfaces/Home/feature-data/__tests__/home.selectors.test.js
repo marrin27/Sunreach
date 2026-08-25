@@ -38,7 +38,6 @@ describe("home.selectors", () => {
         displayName: "Agencia Uno",
         handle: "@agenciauno",
         hasUnseenContent: true,
-        avatarColor: "#123456",
       },
     ];
 
@@ -74,7 +73,6 @@ describe("home.selectors", () => {
     expect(subscriptions[0]).toMatchObject({
       id: "@agenciauno",
       hasUnseenContent: true,
-      avatarColor: "#123456",
     });
     expect(subscriptions[1]).toMatchObject({
       id: "Editorial Local",

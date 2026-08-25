@@ -1,4 +1,3 @@
-import { SEARCH_PEOPLE_RESULTS, SEARCH_NEWS_RESULTS } from "@/features/search/repositories/search.repository";
 import { translateStatic } from "@/i18n/translateStatic";
 import { toNewsTimestamp } from "@/contracts/dateContract";
 
@@ -11,15 +10,13 @@ export const SEARCH_RESULT_TABS = [
 /**
  * Builds tab-specific search result datasets from repository snapshots.
  *
- * @param {object} [params]
- * @param {Array<object>} [params.people=SEARCH_PEOPLE_RESULTS] People results.
- * @param {Array<object>} [params.news=SEARCH_NEWS_RESULTS] News results.
+ * @param {object} params
+ * @param {Array<object>} params.people People results — no default; callers must
+ * always pass the current (possibly backend-loaded) results explicitly.
+ * @param {Array<object>} params.news News results — same rule.
  * @returns {object} Dataset keyed by search tab id.
  */
-export function buildSearchResultDataset({
-  people = SEARCH_PEOPLE_RESULTS,
-  news = SEARCH_NEWS_RESULTS,
-} = {}) {
+export function buildSearchResultDataset({ people, news }) {
   const recentNews = [...news].sort(
     (firstNews, secondNews) => toNewsTimestamp(secondNews) - toNewsTimestamp(firstNews)
   );

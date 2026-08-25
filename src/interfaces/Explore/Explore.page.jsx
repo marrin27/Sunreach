@@ -1,12 +1,14 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./Explore.module.css";
 import sharedStyles from "./shared/ExploreShared.module.css";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import ExploreAside from "./parts/ExploreAside/ExploreAside";import { TabsNav } from "@/components/menus/TabsNav";
 import {
-  communityVoices,
-  exploreTimelines,
+  communityVoices as INITIAL_COMMUNITY_VOICES,
+  exploreTimelines as INITIAL_EXPLORE_TIMELINES,
+  listCommunityVoices,
+  listExploreTimelines,
 } from "@/features/explore/repositories/explore.repository";
 import { getTrendSinceLabelKey } from "./feature-data/explore.trends";
 import { EXPLORE_TABS } from "./feature-data/explore.tabs";
@@ -101,13 +103,39 @@ export default function ExplorePage({
     didRememberRef,
   } = controller;
 
+  const [communityVoices, setCommunityVoices] = useState(INITIAL_COMMUNITY_VOICES);
+  const [exploreTimelines, setExploreTimelines] = useState(INITIAL_EXPLORE_TIMELINES);
+
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadExploreData() {
+      const [nextTimelines, nextVoices] = await Promise.all([
+        listExploreTimelines(),
+        listCommunityVoices(),
+      ]);
+
+      if (!isActive) {
+        return;
+      }
+
+      setExploreTimelines(nextTimelines);
+      setCommunityVoices(nextVoices);
+    }
+
+    loadExploreData();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
   const activeTimeline = useMemo(
     () => exploreTimelines[activeTab] ?? exploreTimelines["for-you"],
-    [activeTab]
+    [activeTab,exploreTimelines]
   );
-
   const hydratedExploreTabs = useMemo(
     () => EXPLORE_TABS.map((tab) => ({
       ...tab,
@@ -143,7 +171,7 @@ export default function ExplorePage({
       })
       .filter(Boolean)
       .slice(0, EXPLORE_LIMITS.trendItemsMax);
-  }, [activeTab, activeTimeline]);
+  }, [activeTab, activeTimeline, exploreTimelines]);
 
   const decoratedTimelineEntries = useMemo(
     () => {
@@ -307,9 +335,7 @@ export default function ExplorePage({
                                                 key={`${trend.id}-${profile.displayName}-${index}`}
                                                 className={styles.trendAvatar}
                                                 style={{
-                                                  "--trend-avatar-color":
-                                                    profile.avatarColor ??
-                                                    "linear-gradient(135deg, #2563eb, #2563eb)",
+                                                  "--trend-avatar-color": "var(--color-brand-primary)",
                                                 }}
                                                 aria-hidden="true"
                                                 title={profile.bio ? `${profile.displayName} · ${profile.bio}` : profile.displayName}

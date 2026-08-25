@@ -15,9 +15,11 @@ import { useViewStateScope } from "@/application/state/context/ViewStateScopeCon
 import {
   HISTORY_PEOPLE,
   HISTORY_NEWS,
+  HISTORY_SOURCES,
   listHistoryNews,
   listHistoryPeople,
-} from "@/features/history/repositories/historyRepository";
+  listHistorySources,
+} from "@/features/history/repositories/history.repository";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
 import { createHistoryFeedBehaviorContract } from "../adapters/HistoryFeedAdapter";
 import { createHistorySnapshot, persistHistorySnapshot } from "../state/historySnapshot";
@@ -76,6 +78,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
   const [detailConversationMode, setDetailConversationMode] = useState("comments");
   const [historyNews, setHistoryNews] = useState(HISTORY_NEWS);
   const [historyPeople, setHistoryPeople] = useState(HISTORY_PEOPLE);
+  const [historySources, setHistorySources] = useState(HISTORY_SOURCES);
 
   const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
   const limitedHistoryNews = useMemo(
@@ -105,9 +108,10 @@ export function useHistoryController({ onNavigatePath } = {}) {
     let isActive = true;
 
     async function loadHistoryData() {
-      const [nextNews, nextPeople] = await Promise.all([
+      const [nextNews, nextPeople, nextSources] = await Promise.all([
         listHistoryNews(),
         listHistoryPeople(),
+        listHistorySources(),
       ]);
 
       if (!isActive) {
@@ -116,6 +120,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
 
       setHistoryNews(nextNews);
       setHistoryPeople(nextPeople);
+      setHistorySources(nextSources);
     }
 
     loadHistoryData();
@@ -419,6 +424,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     handleOpenProfile,
     handleTabChange,
     historyFeedBehaviorContract,
+    historySources,
     scrollContainerRef,
     selectedNews,
     selectedCommentId,

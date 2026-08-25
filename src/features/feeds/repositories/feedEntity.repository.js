@@ -8,8 +8,8 @@
 import { buildMockNews } from "@/features/feeds/entities/news/selectors";
 import { getOpinionById } from "@/features/feeds/entities/opinion/selectors";
 import { getListsOverview } from "@/features/lists/repositories/lists.repository";
-import { getNotificationNews } from "@/features/notifications/repositories/notificationRepository";
-import { getHistoryNews } from "@/features/history/repositories/historyRepository";
+import { getNotificationNews } from "@/features/notifications/repositories/notification.repository";
+import { getHistoryNews } from "@/features/history/repositories/history.repository";
 import {
   getAllForums,
   getForumByRouteOrId,
@@ -21,7 +21,7 @@ import { getAllUsers } from "@/features/user/repositories/selectors";
 import {
   findFeedByIdOrPublicId,
   adaptFeedDocumentToUiEntity,
-} from "@/features/feeds/repositories/feedDocumentRepository";
+} from "@/features/feeds/repositories/feedDocument.repository.mock";
 
 /**
  * Resolves the canonical forum id from a feed route scope context.

@@ -134,6 +134,19 @@ export default function ListsPage({ onNavigatePath } = {}) {
                     controller.detailActions.confirms.requestRemoveSavedConfirm(list);
                     controller.closeListMenu();
                   }}
+                  emptyMessage={
+                    controller.listSearchValue.trim()
+                      ? t(
+                          "lists.emptySearch",
+                          { query: controller.listSearchValue.trim() },
+                          `No lists found for "${controller.listSearchValue.trim()}".`
+                        )
+                      : t("lists.emptyOverview", {}, "You haven't created any lists yet.")
+                  }
+                  emptyActionLabel={
+                    controller.listSearchValue.trim() ? undefined : t("lists.createFirst", {}, "Create a list")
+                  }
+                  onEmptyAction={controller.listSearchValue.trim() ? undefined : controller.openCreate}
                 />
               </>
             )}

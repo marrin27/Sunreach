@@ -257,6 +257,7 @@ const settings = {
     noRecentActivity: "Aucune activité récente",
     previewBuild: "Aperçu",
     simulatedBackend: "Backend simulé",
+    liveBackend: "Backend en direct",
     releaseFocusSettings: "Paramètres, profils et navigation",
     unsplashImages: "Unsplash",
     fontAwesomeIcons: "Font Awesome",

@@ -1,5 +1,5 @@
 import FeedRouteService from "../feedRouteService";
-import { listFeedDocuments } from "@/features/feeds/repositories/feedDocumentRepository";
+import { listFeedDocuments } from "@/features/feeds/repositories/feedDocument.repository.mock";
 import { getFeedRouteParts } from "@/features/feeds/model/feedRouteParams";
 
 const entity = {

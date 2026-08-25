@@ -6,10 +6,13 @@ import {
 } from "react";
 
 import {
-  communityVoices,
-  exploreTimelines,
+  communityVoices as INITIAL_COMMUNITY_VOICES,
+  exploreTimelines as INITIAL_EXPLORE_TIMELINES,
   exploreVoiceUsers,
+  listCommunityVoices,
+  listExploreTimelines,
 } from "@/features/explore/repositories/explore.repository";
+
 import {
   buildTrendDetailNarrative,
   findTrendById,
@@ -79,15 +82,42 @@ export default function useTrendDetailController({
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
   const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
+  const [communityVoices, setCommunityVoices] = useState(INITIAL_COMMUNITY_VOICES);
+  const [exploreTimelines, setExploreTimelines] = useState(INITIAL_EXPLORE_TIMELINES);
   const scrollAreaRef = useRef(null);
 
   useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
+
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadExploreData() {
+      const [nextTimelines, nextVoices] = await Promise.all([
+        listExploreTimelines(),
+        listCommunityVoices(),
+      ]);
+
+      if (!isActive) {
+        return;
+      }
+
+      setExploreTimelines(nextTimelines);
+      setCommunityVoices(nextVoices);
+    }
+
+    loadExploreData();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   const didHydrateSelectionRef = useRef(false);
   const lastTrendIdRef = useRef(null);
 
   const trendContext = useMemo(
     () => findTrendById(exploreTimelines, trendId),
-    [trendId]
+    [exploreTimelines, trendId]
   );
 
   const resolvedTrend = useMemo(() => {
@@ -263,7 +293,7 @@ export default function useTrendDetailController({
         initials: getInitials(voice.name),
         bio: voice.bio,
       })),
-    []
+    [communityVoices]
   );
 
   return {

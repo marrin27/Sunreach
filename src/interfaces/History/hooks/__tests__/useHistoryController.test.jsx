@@ -3,7 +3,7 @@ import { act, renderHook } from "@testing-library/react";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { FeedInteractionProvider, useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
-import { HISTORY_NEWS } from "@/features/history/repositories/historyRepository";
+import { HISTORY_NEWS } from "@/features/history/repositories/history.repository";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
 import useHistoryController from "../useHistoryController";
 

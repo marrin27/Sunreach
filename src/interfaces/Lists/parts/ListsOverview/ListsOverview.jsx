@@ -1,5 +1,6 @@
 import ListsOverviewItem from "../ListsOverviewItem/ListsOverviewItem";
 import styles from "./ListsOverview.module.css";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders the list overview collection.
@@ -23,7 +24,31 @@ export default function ListsOverview({
   onEdit,
   onDelete,
   onRemoveSaved,
+  emptyMessage,
+  emptyActionLabel,
+  onEmptyAction,
 }) {
+  const { t } = useI18n();
+
+  if (!lists.length) {
+    return (
+      <div className={styles.emptyState}>
+        <span className={styles.emptyIcon} aria-hidden="true">
+          <i className="fa-solid fa-folder-open"></i>
+        </span>
+        <p className={styles.emptyText}>
+          {emptyMessage ?? t("lists.emptyGeneric", {}, "No lists to show.")}
+        </p>
+        {emptyActionLabel && onEmptyAction ? (
+          <button type="button" className={styles.emptyCta} onClick={onEmptyAction}>
+            <i className="fa-solid fa-plus" aria-hidden="true"></i>
+            {emptyActionLabel}
+          </button>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <div className={styles.listsOverview}>
       <div className={styles.listsGrid}>

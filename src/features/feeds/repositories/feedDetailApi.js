@@ -1,6 +1,6 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { adaptFeedEnvelopeItemToNews } from "./feedEnvelopeAdapter";
-import { resolveFeedRouteEntity } from "./feedDocumentRepository";
+import { resolveFeedRouteEntity } from "./feedDocument.repository.mock";
 
 function normalizeRouteSegment(value) {
   return String(value ?? "").trim();

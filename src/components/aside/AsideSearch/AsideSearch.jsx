@@ -6,7 +6,7 @@ import {
 } from "react";
 
 import styles from "./AsideSearch.module.css";
-import { SEARCH_SUGGESTION_USERS } from "@/features/search/repositories/search.repository";
+import { SEARCH_SUGGESTION_USERS, listSearchSuggestionUsers } from "@/features/search/repositories/search.repository";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "@/features/search/config/searchSuggestionQuickActions";
 import { getInitials, formatDisplayHandle } from "@/utils/text";
 import { buildSearchSuggestionEntries } from "@/features/search/model/searchSuggestions";
@@ -45,17 +45,33 @@ export default function AsideSearch({
   // closes from the input losing focus.
   const blurTimeoutRef = useRef(null);
 
+  const [suggestionUsers, setSuggestionUsers] = useState(SEARCH_SUGGESTION_USERS);
+
+  useEffect(() => {
+    let isActive = true;
+
+    listSearchSuggestionUsers().then((users) => {
+      if (isActive) {
+        setSuggestionUsers(users);
+      }
+    });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   // Aside search intentionally reuses Explore suggestions to keep shortcut and
   // profile projections consistent across global and contextual search entrypoints.
   const suggestionEntries = useMemo(() => {
     return buildSearchSuggestionEntries({
       query: searchValue,
       actions: SEARCH_SUGGESTION_QUICK_ACTIONS,
-      profiles: SEARCH_SUGGESTION_USERS,
+      profiles: suggestionUsers,
       t,
       fallbackQueryLabel: t("aside.searchFallbackQuery"),
     });
-  }, [searchValue, t]);
+  }, [searchValue, t,suggestionUsers]);
 
   useEffect(() => {
     setHighlightedIndex(0);

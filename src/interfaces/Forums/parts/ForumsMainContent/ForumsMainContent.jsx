@@ -84,6 +84,11 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
           handleOpenProfile={navigation.handleOpenProfile}
+          emptyMessage={t(
+            "forums.emptySearch",
+            { query: filters.submittedSearchQuery },
+            `No results found for "${filters.submittedSearchQuery}".`
+          )}
         />
       ) : filters.activeTab === "home" ? (
         <ForumsHomeTab
@@ -103,6 +108,9 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
           handleOpenProfile={navigation.handleOpenProfile}
+          emptyMessage={t("forums.emptyMyForums", {}, "You haven't joined any forums yet.")}
+          emptyActionLabel={t("forums.discoverForums", {}, "Discover forums")}
+          onEmptyAction={() => filters.handleSelectTab("suggested")}
         />
       ) : (
         <ForumList
@@ -110,6 +118,7 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
           handleOpenProfile={navigation.handleOpenProfile}
+          emptyMessage={t("forums.emptySuggested", {}, "No suggested forums for this topic yet.")}
         />
       )}
     </div>

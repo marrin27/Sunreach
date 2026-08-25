@@ -5,8 +5,8 @@
  * Keep consumers importing from `@/features/feeds/repositories`.
  */
 
-export * from "./feedDocumentRepository";
-export * from "./feedEntityRepository";
+export * from "./feedDocument.repository.mock";
+export * from "./feedEntity.repository";
 export * from "./feedEnvelopeAdapter";
 export * from "./feedPaginationApi";
 export * from "./feedReactionsApi";

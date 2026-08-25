@@ -10,6 +10,10 @@ const lists = {
   saveList: "Enregistrer la liste",
   openFullList: "Ouvrir la liste complète",
   noSavedPosts: "Aucun message enregistré pour l'instant",
+  emptyGeneric: "Aucune liste à afficher.",
+  emptySearch: "Aucune liste trouvée pour \"{{query}}\".",
+  emptyOverview: "Vous n'avez encore créé aucune liste.",
+  createFirst: "Créer une liste",
   meta: {
     you: "Vous",
     unknownAuthor: "Auteur inconnu",

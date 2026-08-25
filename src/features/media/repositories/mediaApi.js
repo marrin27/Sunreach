@@ -58,6 +58,10 @@ export function getMedia(mediaId) {
     return Promise.resolve(null);
   }
 
+  if (isMockApiMode()) {
+    return Promise.resolve(null);
+  }
+
   return http.get(`/media/${encodeURIComponent(mediaId)}`);
 }
 
@@ -69,6 +73,10 @@ export function getMedia(mediaId) {
  */
 export function deleteMedia(mediaId) {
   if (!mediaId) {
+    return Promise.resolve(null);
+  }
+
+  if (isMockApiMode()) {
     return Promise.resolve(null);
   }
 

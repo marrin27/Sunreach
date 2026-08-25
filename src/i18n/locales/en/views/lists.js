@@ -10,6 +10,10 @@ const lists = {
   saveList: "Save list",
   openFullList: "Open full list",
   noSavedPosts: "No saved posts yet",
+  emptyGeneric: "No lists to show.",
+  emptySearch: "No lists found for \"{{query}}\".",
+  emptyOverview: "You haven't created any lists yet.",
+  createFirst: "Create a list",
   meta: {
     you: "You",
     unknownAuthor: "Unknown author",

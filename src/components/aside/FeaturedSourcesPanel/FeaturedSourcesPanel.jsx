@@ -46,10 +46,6 @@ export default function FeaturedSourcesPanel({
 
       <div className={styles.list}>
         {items.map((item) => {
-          const avatarStyle = item.avatarColor
-            ? { "--avatar-color": item.avatarColor }
-            : undefined;
-
           return (
             <button
               key={item.id ?? item.handle ?? item.displayName}
@@ -60,7 +56,6 @@ export default function FeaturedSourcesPanel({
             >
               <span
                 className={styles.avatar}
-                style={avatarStyle}
                 aria-hidden="true"
               >
                 {item.initials}

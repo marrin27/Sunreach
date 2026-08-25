@@ -36,7 +36,6 @@ const baseProfile = {
   website: "https://noticias.local",
   email: "hola@noticias.local",
   avatarUrl: "https://cdn/avatar.jpg",
-  avatarColor: "#2563eb",
   coverImage: "https://cdn/cover.jpg",
   highlights: ["Premio local"],
   tags: ["Tecnología"],

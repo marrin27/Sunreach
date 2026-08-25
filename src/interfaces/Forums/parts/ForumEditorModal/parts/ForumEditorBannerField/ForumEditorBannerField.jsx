@@ -48,7 +48,7 @@ export default function ForumEditorBannerField() {
       <EditorMediaStage>
         <EditorCoverUpload
           previewUrl={draft.bannerPreview}
-          previewAlt={t("forum.bannerPreviewAlt", {}, "PrevisualizaciÃ³n del banner del forum")}
+          previewAlt={t("forum.bannerPreviewAlt", {}, "Previsualización  del banner del forum")}
           imageStyle={buildCropImageStyle(draft.bannerCrop)}
           onRequestFile={onRequestFile}
           fileInputRef={fileInputRef}

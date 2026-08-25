@@ -6,7 +6,7 @@ import {
   getFollowingUsers,
   listFollowingUsers,
   listFollowingSuggestions,
-} from "../followingRepository";
+} from "../following.repository";
 import { hydrateUserEntry } from "../../../user/repositories/selectors";
 
 jest.mock("@/api/httpClient", () => ({

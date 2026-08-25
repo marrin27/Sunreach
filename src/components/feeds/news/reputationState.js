@@ -37,6 +37,11 @@ import {
     description:
       "Failed to load the verification result for this news story. Please try again later",
   },
+  [NEWS_REPUTATION_STATUS.DISGUISED_AS_OPINION]: {
+    label: "Misrepresented as opinion",
+    icon: "fa-solid fa-triangle-exclamation",
+    description: "This story presents itself as objective reporting but functions as opinion content, borrowing news-level credibility without disclosing its subjective framing.",
+  },
  };
 
 const DEFAULT_STATUS = DEFAULT_NEWS_REPUTATION_STATUS;

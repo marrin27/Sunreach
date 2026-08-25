@@ -14,7 +14,7 @@ import {
   sanitizeRouteSegment,
 } from "@/application/navigation/originViewPaths";
 import FeedRouteService from "./feedRouteService";
-import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntityRepository";
+import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntity.repository";
 import { HOME_PATH } from "@/application/routing/paths";
 
 /**

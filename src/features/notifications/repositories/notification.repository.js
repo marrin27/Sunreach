@@ -181,7 +181,7 @@ export function listNotificationNews() {
     path: "/notifications/news",
     mockResolver: getNotificationNews,
     validate: isArrayPayload,
-    fallbackLabel: "notification news",
+    domain: "notifications",
   });
 }
 
@@ -208,7 +208,7 @@ export function listNotificationItems() {
     path: "/notifications",
     mockResolver: getNotificationItems,
     validate: isArrayPayload,
-    fallbackLabel: "notifications",
+    domain: "notifications",
   });
 }
 
@@ -244,7 +244,7 @@ export function listNotificationSources() {
     path: "/notifications/sources",
     mockResolver: getNotificationSources,
     validate: isArrayPayload,
-    fallbackLabel: "notification sources",
+    domain: "notifications",
   });
 }
 

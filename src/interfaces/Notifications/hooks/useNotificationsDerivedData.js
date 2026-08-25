@@ -8,7 +8,7 @@ import {
   listNotificationItems,
   listNotificationNews,
   listNotificationSources,
-} from "@/features/notifications/repositories/notificationRepository";
+} from "@/features/notifications/repositories/notification.repository";
 import {
   buildNotifications,
   buildNewsById,

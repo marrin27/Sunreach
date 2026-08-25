@@ -14,7 +14,7 @@ import {
   getFollowingUsers,
   listFollowingUsers,
   FOLLOWING_SUGGESTIONS,
-} from "@/features/following/repositories/followingRepository";
+} from "@/features/following/repositories/following.repository";
 
 /**
  * Coordinates the Following interface.

@@ -11,7 +11,7 @@ const STATUS_CONFIG = {
     description: "",
   },
   [OPINION_INTEGRITY_STATUS.DISGUISED_AS_NEWS]: {
-    label: "Misleading content",
+    label: "Misrepresented as news",
     icon: "fa-solid fa-triangle-exclamation",
     description:
       "This opinion presents itself as neutral reporting but functions as news content, bypassing the news verification process.",

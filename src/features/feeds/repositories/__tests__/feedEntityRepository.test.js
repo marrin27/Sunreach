@@ -1,9 +1,9 @@
-import { resolveFeedEntity } from "../feedEntityRepository";
+import { resolveFeedEntity } from "../feedEntity.repository";
 import { getOpinionById } from "../../entities/opinion/selectors";
 import { buildMockNews } from "../../entities/news/selectors";
 import { getForumsForTab, getForumById, getForumNewsItems, getForumPublications } from "@/features/forums/repositories";
-import { getHistoryNews } from "@/features/history/repositories/historyRepository";
-import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../feedDocumentRepository";
+import { getHistoryNews } from "@/features/history/repositories/history.repository";
+import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../feedDocument.repository.mock";
 
 describe("feedEntityRepository", () => {
   it("resolves a news by id", () => {

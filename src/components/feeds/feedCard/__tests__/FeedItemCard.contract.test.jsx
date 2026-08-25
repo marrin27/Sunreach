@@ -12,7 +12,6 @@ const baseNews = {
   handle: "@anaperez",
   initials: "AP",
   avatarUrl: "",
-  avatarColor: "#2563eb",
   newsedAt: "2026-01-20T10:00:00.000Z",
   text: "News de prueba para contrato de estilos",
   media: null,
@@ -41,7 +40,6 @@ const baseOpinion = {
     handle: "@luismora",
     initials: "LM",
     avatarUrl: "",
-    avatarColor: "#0ea5e9",
   },
   stats: {
     replies: 1,
