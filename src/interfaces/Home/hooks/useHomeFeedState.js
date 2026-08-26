@@ -213,7 +213,7 @@ export default function useHomeFeedState({
           return;
         }
 
-        setNewsError("No se pudieron cargar las noticias. Inténtalo de nuevo más tarde.");
+        setNewsError("Could not load news. Please try again later.");
       } finally {
         // Ensure loading state is cleared only if still active
         if (isActive) {

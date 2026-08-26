@@ -240,7 +240,7 @@ export default function ExplorePage({
   }
 
   const mainContent = (
-    <section className={sharedStyles.exploreFeed} aria-label={t("explore.mainFeedLabel", {}, "Descubrimiento")}>
+    <section className={sharedStyles.exploreFeed} aria-label={t("explore.mainFeedLabel", {}, "Discovery")}>
       <div className={styles.scrollArea}>
         <div className={styles.stickyRegion}>
                   <ExploreSearchBar
@@ -256,7 +256,7 @@ export default function ExplorePage({
                     highlightedSuggestionIndex={highlightedSuggestionIndex}
                     onSuggestionClick={handleSuggestionClick}
                     maxLength={limitSearchMaxLength}
-                    filterAriaLabel={t("aria.openExploreFilters", {}, "Abrir filtros de exploración")}
+                    filterAriaLabel={t("aria.openExploreFilters", {}, "Open explore filters")}
                     classNames={{
                       searchRow: sharedStyles.searchRow,
                       filterButton: sharedStyles.filterButton,
@@ -278,7 +278,7 @@ export default function ExplorePage({
                   />
 
                   <TabsNav
-                    ariaLabel={t("explore.sectionsAria", {}, "Secciones de exploración")}
+                    ariaLabel={t("explore.sectionsAria", {}, "Explore sections")}
                     variant="menu-line"
                     tabs={hydratedExploreTabs}
                     activeTab={activeTab}
@@ -288,7 +288,7 @@ export default function ExplorePage({
 
         <div className={styles.timeline}>
           <div className={styles.mainColumn}>
-            <section className={styles.trendSection} aria-label={t("explore.trendsSectionLabel", {}, "Temas destacados")}>
+            <section className={styles.trendSection} aria-label={t("explore.trendsSectionLabel", {}, "Featured topics")}>
               <ul className={styles.trendList}>
                           {decoratedTimelineEntries.map((trend) => {
                             const voiceUsers = trend.voiceUsers;
@@ -297,7 +297,7 @@ export default function ExplorePage({
                             const voiceGroupProps = voiceUsers.length
                               ? {
                                   role: "group",
-                                  "aria-label": t("explore.trendVoicesLabel", { topic: trend.topic, voices: voiceNames.join(", ") }, `Perfiles que difunden ${trend.topic}: ${voiceNames.join(", ")}`),
+                                  "aria-label": t("explore.trendVoicesLabel", { topic: trend.topic, voices: voiceNames.join(", ") }, `Profiles broadcasting ${trend.topic}: ${voiceNames.join(", ")}`),
                                 }
                               : { "aria-hidden": true };
 

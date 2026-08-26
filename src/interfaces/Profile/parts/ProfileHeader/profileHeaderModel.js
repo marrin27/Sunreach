@@ -22,7 +22,7 @@ const JOINED_MONTH_INDEX = {
 };
 
 /**
- * Converts stored Spanish joined text into a localized display label.
+ * Converts stored joined text into a localized display label.
  *
  * Existing mock profiles store `joined` as display text, so this parser preserves
  * unknown formats while localizing known month/year strings.

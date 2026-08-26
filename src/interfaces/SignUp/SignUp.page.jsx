@@ -46,7 +46,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                   {t(
                     "signup.highlights.security.description",
                     {},
-                    "Contraseñas encriptadas y datos protegidos con estándares de seguridad internacionales."
+                    "Encrypted passwords and data protected with international security standards."
                   )}
                 </p>
               </div>
@@ -59,13 +59,13 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
               />
               <div className={styles.highlightCopy}>
                 <h2 className={styles.highlightTitle}>
-                  {t("signup.highlights.personalization.title", {}, "Personalización total")}
+                  {t("signup.highlights.personalization.title", {}, "Full customization")}
                 </h2>
                 <p className={styles.highlightDescription}>
                   {t(
                     "signup.highlights.personalization.description",
                     {},
-                    "Configura tu perfil, elige tus temas favoritos y sigue lo que más te importa."
+                    "Set up your profile, choose your favorite topics, and follow what matters most to you."
                   )}
                 </p>
               </div>
@@ -96,7 +96,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
           <div className={styles.formHeader}>
             <span className={styles.formMark} aria-hidden="true" />
             <h1 id="signup-title" className={styles.formTitle}>
-              {t("signup.heroTitle", {}, "Únete a la conversación")}
+              {t("signup.heroTitle", {}, "Join the conversation")}
             </h1>
             <p className={styles.formSubtitle}>
               {t(
@@ -133,7 +133,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                   {t(
                     "signup.validation.handleHint",
                     {},
-                    "3-30 caracteres (letras, números, guiones y guiones bajos)"
+                    "3-30 characters (letters, numbers, hyphens and underscores)"
                   )}
                 </span>
               )}
@@ -142,7 +142,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
             {/* Email Field */}
             <div className={styles.fieldGroup}>
               <label htmlFor="email" className={styles.fieldLabel}>
-                {t("signup.emailLabel", {}, "Correo electrónico")}
+                {t("signup.emailLabel", {}, "Email")}
               </label>
               <input
                 id="email"
@@ -165,7 +165,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
             {/* Password Field */}
             <div className={styles.fieldGroup}>
               <label htmlFor="password" className={styles.fieldLabel}>
-                {t("signup.passwordLabel", {}, "Contraseña")}
+                {t("signup.passwordLabel", {}, "Password")}
               </label>
               <div className={styles.passwordField}>
                 <input
@@ -187,13 +187,13 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                   onClick={actions.togglePasswordVisibility}
                   aria-label={
                     form.showPassword
-                      ? t("signup.hidePasswordAria", {}, "Ocultar contraseña")
-                      : t("signup.showPasswordAria", {}, "Mostrar contraseña")
+                      ? t("signup.hidePasswordAria", {}, "Hide password")
+                      : t("signup.showPasswordAria", {}, "Show password")
                   }
                   title={
                     form.showPassword
-                      ? t("signup.hidePasswordAria", {}, "Ocultar contraseña")
-                      : t("signup.showPasswordAria", {}, "Mostrar contraseña")
+                      ? t("signup.hidePasswordAria", {}, "Hide password")
+                      : t("signup.showPasswordAria", {}, "Show password")
                   }
                   disabled={form.loading}
                 >
@@ -210,7 +210,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                   {t(
                     "signup.validation.passwordHint",
                     {},
-                    "Mínimo 8 caracteres, con mayúscula, número y símbolo especial"
+                    "Minimum 8 characters, with uppercase, number and special symbol"
                   )}
                 </span>
               )}
@@ -219,7 +219,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
             {/* Password Confirm Field */}
             <div className={styles.fieldGroup}>
               <label htmlFor="passwordConfirm" className={styles.fieldLabel}>
-                {t("signup.passwordConfirmLabel", {}, "Confirmar contraseña")}
+                {t("signup.passwordConfirmLabel", {}, "Confirm password")}
               </label>
               <div className={styles.passwordField}>
                 <input
@@ -241,13 +241,13 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                   onClick={actions.togglePasswordConfirmVisibility}
                   aria-label={
                     form.showPasswordConfirm
-                      ? t("signup.hidePasswordAria", {}, "Ocultar contraseña")
-                      : t("signup.showPasswordAria", {}, "Mostrar contraseña")
+                      ? t("signup.hidePasswordAria", {}, "Hide password")
+                      : t("signup.showPasswordAria", {}, "Show password")
                   }
                   title={
                     form.showPasswordConfirm
-                      ? t("signup.hidePasswordAria", {}, "Ocultar contraseña")
-                      : t("signup.showPasswordAria", {}, "Mostrar contraseña")
+                      ? t("signup.hidePasswordAria", {}, "Hide password")
+                      : t("signup.showPasswordAria", {}, "Show password")
                   }
                   disabled={form.loading}
                 >
@@ -266,7 +266,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                   {t(
                     validations.passwordConfirm.error,
                     {},
-                    "Las contraseñas no coinciden"
+                    "Passwords do not match"
                   )}
                 </span>
               ) : null}
@@ -284,10 +284,10 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
               />
               <span>
                 {t("signup.agreeTerms", {}, "I accept the")}{" "}
-                <strong>{t("login.terms", {}, "Términos de servicio")}</strong>
+                <strong>{t("login.terms", {}, "Terms of service")}</strong>
                 {" "}
                 {t("login.legalConnector", {}, "and the")}{" "}
-                <strong>{t("login.privacyPolicy", {}, "Política de privacidad")}</strong>
+                <strong>{t("login.privacyPolicy", {}, "Privacy policy")}</strong>
               </span>
             </label>
 
@@ -298,7 +298,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
               disabled={form.loading || !form.canSubmit}
             >
               {form.loading
-                ? t("signup.registering", {}, "Creando cuenta…")
+                ? t("signup.registering", {}, "Creating account…")
                 : t("signup.signUp", {}, "Sign up")}
             </button>
 
@@ -311,14 +311,14 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
 
             {/* Navigation to Login */}
             <p className={styles.navLink}>
-              {t("signup.hasAccount", {}, "¿Ya tienes cuenta?")}
+              {t("signup.hasAccount", {}, "Already have an account?")}
               <button
                 type="button"
                 className={styles.linkButton}
                 onClick={actions.navigateToLogin}
                 disabled={form.loading}
               >
-                {t("signup.signIn", {}, "Inicia sesión")}
+                {t("signup.signIn", {}, "Log in")}
               </button>
             </p>
           </form>

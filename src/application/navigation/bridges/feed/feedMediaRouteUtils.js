@@ -9,7 +9,7 @@ import { normalizeMediaCollection } from "@/components/feeds/shared/media/normal
  */
 function buildOpinionMediaItems(opinion) {
   return normalizeMediaCollection(opinion?.media ?? [], {
-    defaultAlt: "Contenido de la opinión",
+    defaultAlt: "Opinion content",
     idFactory: (_, index) => `${opinion?.id ?? "opinion"}-media-${index}`,
   }).map((mediaItem, index) => ({
     ...mediaItem,

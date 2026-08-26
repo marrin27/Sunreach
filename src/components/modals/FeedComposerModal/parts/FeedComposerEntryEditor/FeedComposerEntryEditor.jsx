@@ -69,7 +69,7 @@ export default function FeedComposerEntryEditor({ state, derived, actions, refs,
             }
           }}
           className={styles.composerTextarea}
-          placeholder={t("composer.whatsHappening", {}, "¿Qué está pasando?")}
+          placeholder={t("composer.whatsHappening", {}, "What's happening?")}
           rows={1}
           maxLength={FEED_COMPOSER_LIMITS.contentMaxLength}
           value={entry.contentValue}
@@ -93,7 +93,7 @@ export default function FeedComposerEntryEditor({ state, derived, actions, refs,
       </label>
       {entry.contentError ? (
         <span className={`${styles.composerError} ${styles.composerFieldMessage}`.trim()} role="alert">
-          {t("composer.describeNewsRequired", {}, "Describe la noticia. Este campo no puede quedar vacío.")}
+          {t("composer.describeNewsRequired", {}, "Describe the post. This field cannot be empty.")}
         </span>
       ) : null}
       <span
@@ -118,11 +118,11 @@ export default function FeedComposerEntryEditor({ state, derived, actions, refs,
         onCancel={handleCancelTopicEditing}
         onRemove={handleRemoveTopic}
         onEditRequest={handleStartTopicEditing}
-        placeholder={t("composer.topicPlaceholder", {}, "Escribe la temática...")}
+        placeholder={t("composer.topicPlaceholder", {}, "Write the topic...")}
         confirmLabel={t("buttons.save", {}, "Guardar")}
         cancelLabel={t("buttons.cancel", {}, "Cancel")}
-        removeAriaLabel={t("composer.removeTopic", {}, "Quitar temática")}
-        chipAriaLabel={t("composer.editTopicAria", {}, "Haz clic para editar la temática")}
+        removeAriaLabel={t("composer.removeTopic", {}, "Remove topic")}
+        chipAriaLabel={t("composer.editTopicAria", {}, "Click to edit the topic")}
         inputRef={topicInputRef}
       />
 
@@ -138,7 +138,7 @@ export default function FeedComposerEntryEditor({ state, derived, actions, refs,
                 linkValue: event.target.value,
               }))
             }
-            placeholder={t("composer.linkPlaceholder", {}, "Pega aquí el enlace...")}
+            placeholder={t("composer.linkPlaceholder", {}, "Paste the link here...")}
             onKeyDown={(event) => {
               if (event.key === "Enter") {
                 event.preventDefault();
@@ -164,7 +164,7 @@ export default function FeedComposerEntryEditor({ state, derived, actions, refs,
               onClick={handleAddLink}
               disabled={!entry.linkValue.trim()}
             >
-              {t("buttons.add", {}, "Añadir")}
+              {t("buttons.add", {}, "Add")}
             </button>
           </div>
         </div>

@@ -29,7 +29,7 @@ export default function FeedDetailPrimaryNewsBlock({
       ref={isActiveNews ? setActiveItemRef : null}
     >
       {renderMiniHeader(currentNews ?? resolvedNews, {
-        pageLabel: resolvedShowPageLabel ? "Página 1" : null,
+        pageLabel: resolvedShowPageLabel ? "Page 1" : null,
         showActions: mergedContentComponentProps?.showActions,
       })}
     </div>

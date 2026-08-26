@@ -1,11 +1,11 @@
 /**
- * Publica el borrador del compositor de Home y devuelve el contenido creado.
+ * Publishes the Home composer draft and returns the created content.
  *
- * Contrato de retorno para consumidores como `useComposerState`:
- * - `createdItem`: entidad creada (`news` u `opinion`).
+ * Return contract for consumers like `useComposerState`:
+ * - `createdItem`: created entity (`news` or `opinion`).
  * - `createdType`: "news" | "opinion".
- * - `forumOnly`: `true` cuando el contenido se publica solo en forum.
- * - `shouldAppendToTimeline`: `true` cuando Home debe añadir el resultado al `newsCollection`.
+ * - `forumOnly`: `true` when content is published only in forum.
+ * - `shouldAppendToTimeline`: `true` when Home should append the result to `newsCollection`.
  */
 export async function publishHomeComposerDraft(payload, deps = {}) {
   const {

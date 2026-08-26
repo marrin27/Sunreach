@@ -39,17 +39,17 @@ export default function ListEditorModal({
     {
       id: "list-title",
       type: "text",
-      label: t("lists.editor.fieldName", {}, "Título"),
+      label: t("lists.editor.fieldName", {}, "Title"),
       value: safeValues.name,
       maxLength: LIST_LIMITS.titleMaxLength,
       onChange: (event) =>
         onChange?.({ ...safeValues, name: event.target.value }),
-      errorText: isNameEmpty ? t("lists.errors.titleRequired", {}, "El titulo no se puede dejar vacio.") : "",
+      errorText: isNameEmpty ? t("lists.errors.titleRequired", {}, "The title cannot be empty.") : "",
     },
     {
       id: "list-description",
       type: "textarea",
-      label: t("lists.editor.fieldDescription", {}, "Descripción"),
+      label: t("lists.editor.fieldDescription", {}, "Description"),
       value: safeValues.description,
       maxLength: LIST_LIMITS.descriptionMaxLength,
       onChange: (event) =>
@@ -58,14 +58,14 @@ export default function ListEditorModal({
     {
       id: "list-visibility",
       type: "radio",
-      label: t("lists.editor.fieldPrivacy", {}, "Privacidad"),
+      label: t("lists.editor.fieldPrivacy", {}, "Privacy"),
       name: "list-visibility",
       value: safeValues.visibility,
       onChange: (event) =>
         onChange?.({ ...safeValues, visibility: event.target.value }),
       options: [
-        { id: "visibility-public", value: "public", label: t("lists.meta.visibilityPublic", {}, "Pública") },
-        { id: "visibility-private", value: "private", label: t("lists.meta.visibilityPrivate", {}, "Privada") },
+        { id: "visibility-public", value: "public", label: t("lists.meta.visibilityPublic", {}, "Public") },
+        { id: "visibility-private", value: "private", label: t("lists.meta.visibilityPrivate", {}, "Private") },
       ],
     },
   ];

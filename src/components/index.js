@@ -2,15 +2,14 @@
  * Public barrel for UI components.
  *
  * Purpose:
- * - Agrupa componentes reutilizables de la aplicación: aside, bars, feeds,
- *   menus, modals y utilidades UI.
- * - Facilita importaciones canónicas: `@/components/{sub}` o desde este
- *   barrel principal cuando convenga.
+ * - Groups reusable application components: aside, bars, feeds,
+ *   menus, modals and UI utilities.
+ * - Facilitates canonical imports: `@/components/{sub}` or from this
+ *   main barrel when appropriate.
  *
  * Import rules:
- * - Preferir importar desde sub-barrels (ej. `@/components/feeds`).
- * - Evitar rutas profundas a archivos concretos dentro de carpetas de
- *   componentes.
+ * - Prefer importing from sub-barrels (e.g. `@/components/feeds`).
+ * - Avoid deep routes to specific files within component folders.
  */
 
 export * from "./aside/index.js";

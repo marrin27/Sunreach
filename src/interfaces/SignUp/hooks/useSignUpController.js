@@ -13,12 +13,12 @@ import {
 } from "../feature-data";
 
 /**
- * Controla el formulario de registro y el flujo de envío.
+ * Controls the sign-up form and submission flow.
  *
  * @param {object} [params]
- * @param {Function} [params.onSignUp] Callback ejecutado tras el registro exitoso.
- * @param {Function} [params.onNavigateToLogin] Callback para navegar a login.
- * @returns {object} Modelo de vista del registro y acciones.
+ * @param {Function} [params.onSignUp] Callback executed after successful registration.
+ * @param {Function} [params.onNavigateToLogin] Callback to navigate to login.
+ * @returns {object} Sign-up view model and actions.
  */
 export function useSignUpController({ onSignUp, onNavigateToLogin } = {}) {
   const { t } = useI18n();
@@ -57,7 +57,7 @@ export function useSignUpController({ onSignUp, onNavigateToLogin } = {}) {
     [password, passwordConfirm]
   );
 
-  // Verifica si el formulario es válido para envío
+  // Check if the form is valid for submission
   const canSubmit = useMemo(
     () =>
       Boolean(
@@ -114,7 +114,7 @@ export function useSignUpController({ onSignUp, onNavigateToLogin } = {}) {
     } catch (err) {
       clearClientAuthSession();
 
-      // Determina si es un error de campo específico
+      // Determine if it is a specific field error
       const errorKey = err?.messageKey || err?.message || "signup.errors.registration";
 
       if (

@@ -66,7 +66,7 @@ export default function useForumsForumActions({
     (forumId) => {
       const result = toggleForumMembership({ forumId, handle: currentUserHandle });
       if (!result?.success && result?.reason === "limit") {
-        setForumLimitNotice(t("forums.limitReached", { limit: result.limit }, `Has alcanzado el límite de ${result.limit} forums.`));
+        setForumLimitNotice(t("forums.limitReached", { limit: result.limit }, `You have reached the limit of ${result.limit} forums.`));
         return result;
       }
       if (result?.success) {
@@ -151,7 +151,7 @@ export default function useForumsForumActions({
   );
 
   const buildLimitMessage = useCallback(
-    () => t("forums.limitReached", { limit: getForumMemberLimit() }, `Has alcanzado el límite de ${getForumMemberLimit()} forums.`),
+    () => t("forums.limitReached", { limit: getForumMemberLimit() }, `You have reached the limit of ${getForumMemberLimit()} forums.`),
     [t]
   );
 

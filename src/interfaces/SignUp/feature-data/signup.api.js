@@ -51,11 +51,11 @@ function isRejectedAuthResponse(error) {
 }
 
 /**
- * Sanitiza entrada de usuario para prevenir XSS.
- * Remueve caracteres especiales peligrosos pero mantiene los válidos.
+ * Sanitizes user input to prevent XSS.
+ * Removes dangerous special characters but keeps valid ones.
  *
- * @param {string} input - Valor a sanitizar.
- * @returns {string} Valor sanitizado.
+ * @param {string} input - Value to sanitize.
+ * @returns {string} Sanitized value.
  */
 function sanitizeInput(input) {
   if (typeof input !== "string") {
@@ -63,14 +63,14 @@ function sanitizeInput(input) {
   }
   return input
     .trim()
-    .replace(/[<>"/]/g, "") // Previene XSS básico
-    .substring(0, 256); // Limita longitud
+    .replace(/[<>"/]/g, "") // Prevents basic XSS
+    .substring(0, 256); // Limits length
 }
 
 /**
- * Valida el formato y contenido de un handle.
+ * Validates the format and content of a handle.
  *
- * @param {string} handle - Handle a validar.
+ * @param {string} handle - Handle to validate.
  * @returns {{valid: boolean, error?: string}}
  */
 export function validateHandle(handle) {
@@ -88,7 +88,7 @@ export function validateHandle(handle) {
     return { valid: false, error: SIGNUP_ERROR_KEYS.invalidHandle };
   }
 
-  // Normaliza handle (remueve @ si existe)
+  // Normalize handle (removes @ if present)
   const normalizedHandle = sanitized.startsWith("@") ? sanitized.slice(1) : sanitized;
 
   if (!SIGNUP_VALIDATION_RULES.handle.pattern.test(normalizedHandle)) {
@@ -99,9 +99,9 @@ export function validateHandle(handle) {
 }
 
 /**
- * Valida el formato de un email.
+ * Validates the format of an email.
  *
- * @param {string} email - Email a validar.
+ * @param {string} email - Email to validate.
  * @returns {{valid: boolean, error?: string}}
  */
 export function validateEmail(email) {
@@ -119,10 +119,10 @@ export function validateEmail(email) {
 }
 
 /**
- * Valida la fortaleza de una contraseña.
- * Requiere: mínimo 8 caracteres, al menos una mayúscula, un número y un carácter especial.
+ * Validates password strength.
+ * Requires: minimum 8 characters, at least one uppercase letter, one number, and one special character.
  *
- * @param {string} password - Contraseña a validar.
+ * @param {string} password - Password to validate.
  * @returns {{valid: boolean, error?: string}}
  */
 export function validatePassword(password) {
@@ -138,7 +138,7 @@ export function validatePassword(password) {
     return { valid: false, error: SIGNUP_ERROR_KEYS.invalidPassword };
   }
 
-  // Verifica fortaleza de contraseña
+  // Check password strength
   const hasUpperCase = /[A-Z]/.test(password);
   const hasLowerCase = /[a-z]/.test(password);
   const hasNumbers = /\d/.test(password);
@@ -178,17 +178,17 @@ function normalizeSignUpResponse(payload = {}) {
 }
 
 /**
- * Registra un nuevo usuario.
+ * Registers a new user.
  *
  * Real API mode expects `POST /auth/signup` to receive:
  * `{ handle, email, password, passwordConfirm }`
  * and return: `{ accessToken, refreshToken, tokenType, expiresIn, refreshExpiresIn, user }`
  *
  * @param {Object} credentials
- * @param {string} credentials.handle - Handle/username del usuario.
- * @param {string} credentials.email - Email del usuario.
- * @param {string} credentials.password - Contraseña.
- * @param {string} credentials.passwordConfirm - Confirmación de contraseña.
+ * @param {string} credentials.handle - User handle/username.
+ * @param {string} credentials.email - User email.
+ * @param {string} credentials.password - Password.
+ * @param {string} credentials.passwordConfirm - Password confirmation.
  * @returns {Promise<{token: string, user: Object}>}
  */
 export async function signUpRequest({ handle, email, password, passwordConfirm }) {
@@ -197,30 +197,30 @@ export async function signUpRequest({ handle, email, password, passwordConfirm }
   const passwordValue = typeof password === "string" ? password : "";
   const passwordConfirmValue = typeof passwordConfirm === "string" ? passwordConfirm : "";
 
-  // Validación de campos vacíos
+  // Validate empty fields
   if (!handleValue || !emailValue || !passwordValue || !passwordConfirmValue) {
     throw new SignUpAuthError(SIGNUP_ERROR_KEYS.emptyFields);
   }
 
-  // Validación de handle
+  // Validate handle
   const handleValidation = validateHandle(handleValue);
   if (!handleValidation.valid) {
     throw new SignUpAuthError(handleValidation.error);
   }
 
-  // Validación de email
+  // Validate email
   const emailValidation = validateEmail(emailValue);
   if (!emailValidation.valid) {
     throw new SignUpAuthError(emailValidation.error);
   }
 
-  // Validación de contraseña
+  // Validate password
   const passwordValidation = validatePassword(passwordValue);
   if (!passwordValidation.valid) {
     throw new SignUpAuthError(passwordValidation.error);
   }
 
-  // Validación de coincidencia de contraseñas
+  // Validate password match
   if (passwordValue !== passwordConfirmValue) {
     throw new SignUpAuthError(SIGNUP_ERROR_KEYS.passwordMismatch);
   }
@@ -241,10 +241,10 @@ export async function signUpRequest({ handle, email, password, passwordConfirm }
     return normalizeSignUpResponse(data);
   } catch (error) {
     
-    // Manejo de errores específicos
+    // Handle specific errors
     const status = Number(error?.status ?? error?.response?.status ?? 0);
     if (status === 409) {
-      // Conflicto: usuario o email ya existe
+      // Conflict: user or email already exists
       const message = error?.message ?? "";
       if (message.toLowerCase().includes("handle")) {
         throw new SignUpAuthError(SIGNUP_ERROR_KEYS.handleAlreadyTaken);

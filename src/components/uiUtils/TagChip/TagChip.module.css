@@ -136,8 +136,8 @@
 }
 
 /*
- * Contenedor reutilizable para mostrar listas de chips visuales en las fichas
- * del perfil. Se replica la estructura flex del antiguo módulo ProfileTags.
+ * Reusable container to display visual chip lists in profile cards.
+ * Replicates the flex structure of the old ProfileTags module.
  */
 .chipList {
   display: flex;

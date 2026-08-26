@@ -277,7 +277,7 @@ function FeedCommentsContent({
   if (!normalizedComments.length) {
     return (
       <section className={listSectionClassName} aria-label={t("comments.sectionLabel", {}, "comments")}>
-        <p className={styles.commentEmpty}>{t("comments.empty", {}, "No hay comments aún")}</p>
+        <p className={styles.commentEmpty}>{t("comments.empty", {}, "No comments yet")}</p>
       </section>
     );
   }

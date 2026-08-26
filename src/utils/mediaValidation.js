@@ -101,7 +101,7 @@ const loadImageMetadata = (file) =>
 
     image.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error(translateStatic("media.errors.readImage", {}, "No se pudo leer la imagen")));
+      reject(new Error(translateStatic("media.errors.readImage", {}, "Could not read the image")));
     };
 
     image.src = url;
@@ -130,7 +130,7 @@ const loadVideoMetadata = (file) =>
 
     video.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error(translateStatic("media.errors.readVideo", {}, "No se pudo leer el video")));
+      reject(new Error(translateStatic("media.errors.readVideo", {}, "Could not read the video")));
     };
 
     video.src = url;
@@ -258,26 +258,26 @@ export const validateMediaFile = async (file) => {
 export const getMediaValidationMessage = (file, reason) => {
   const name = file?.name
     ? `“${file.name}”`
-    : translateStatic("media.validation.defaultFileName", {}, "El archivo");
+    : translateStatic("media.validation.defaultFileName", {}, "The file");
   const isVideo = file?.type?.startsWith("video/");
   const mediaLabel = isVideo
     ? translateStatic("media.validation.videoLabel", {}, "video")
-    : translateStatic("media.validation.imageLabel", {}, "imagen");
+    : translateStatic("media.validation.imageLabel", {}, "image");
 
   switch (reason) {
     case "format":
-      return translateStatic("media.validation.format", { name, mediaLabel }, "{{name}} no es un {{mediaLabel}} permitido.");
+      return translateStatic("media.validation.format", { name, mediaLabel }, "{{name}} is not an allowed {{mediaLabel}}.");
     case "size-min":
-      return translateStatic("media.validation.sizeMin", { name }, "{{name}} está por debajo del peso mínimo.");
+      return translateStatic("media.validation.sizeMin", { name }, "{{name}} is below the minimum weight.");
     case "size-max":
-      return translateStatic("media.validation.sizeMax", { name }, "{{name}} supera el peso máximo permitido.");
+      return translateStatic("media.validation.sizeMax", { name }, "{{name}} exceeds the maximum allowed weight.");
     case "ratio":
-      return translateStatic("media.validation.ratio", { name }, "{{name}} no respeta las relaciones de aspecto permitidas.");
+      return translateStatic("media.validation.ratio", { name }, "{{name}} does not meet the allowed aspect ratios.");
     case "resolution-min":
-      return translateStatic("media.validation.resolutionMin", { name }, "{{name}} no alcanza la resolución mínima.");
+      return translateStatic("media.validation.resolutionMin", { name }, "{{name}} does not meet the minimum resolution.");
     case "duration-max":
-      return translateStatic("media.validation.durationMax", { name }, "{{name}} supera la duración máxima.");
+      return translateStatic("media.validation.durationMax", { name }, "{{name}} exceeds the maximum duration.");
     default:
-      return translateStatic("media.validation.default", { name }, "{{name}} no cumple con los requisitos.");
+      return translateStatic("media.validation.default", { name }, "{{name}} does not meet the requirements.");
   }
 };

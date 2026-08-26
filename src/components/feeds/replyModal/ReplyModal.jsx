@@ -133,12 +133,12 @@ export default function ReplyModal({
       className={styles.modalBackdrop}
       role="dialog"
       aria-modal="true"
-      aria-label={t("feed.replyModalLabel", {}, "Responder publicación")}
+      aria-label={t("feed.replyModalLabel", {}, "Reply to post")}
       onClick={(event) => event.stopPropagation()}
     >
       <div className={styles.replyModalSurface} onClick={(event) => event.stopPropagation()}>
         <header className={styles.replyModalHeader}>
-          <h2 className={styles.replyModalTitle}>{t("feed.actions.reply", {}, "Responder")}</h2>
+          <h2 className={styles.replyModalTitle}>{t("feed.actions.reply", {}, "Reply")}</h2>
           <IconButton
             className={styles.replyModalClose}
             icon="fa-solid fa-xmark"
@@ -147,7 +147,7 @@ export default function ReplyModal({
           />
         </header>
         <div className={styles.replyModalBody}>
-          <article className={styles.replyPreview} aria-label={t("feed.originalPostLabel", {}, "Publicación original")}>
+          <article className={styles.replyPreview} aria-label={t("feed.originalPostLabel", {}, "Original post")}>
             <button
               type="button"
               className={`${styles.replyPreviewAvatar} ${styles.replyPreviewAvatarButton}`.trim()}
@@ -178,7 +178,7 @@ export default function ReplyModal({
             </div>
           </article>
 
-          <section className={composerClassName} aria-label={t("feed.replyComposerLabel", {}, "Compositor de respuesta")}>
+          <section className={composerClassName} aria-label={t("feed.replyComposerLabel", {}, "Reply composer")}>
             <div className={styles.replyComposerBody}>
               <div className={styles.replyComposerAvatar} aria-hidden="true">
                 {CURRENT_USER_AVATAR_URL ? (
@@ -218,11 +218,11 @@ export default function ReplyModal({
                   <textarea
                     ref={textareaRef}
                     className={styles.replyComposerTextarea}
-                    placeholder={
-                      isDiscussionMode
-                        ? t("feed.discussionContributionPlaceholder", {}, "Escribe una contribution pública")
-                        : t("feed.publicCommentPlaceholder", {}, "Escribe un comment público…")
-                    }
+placeholder={
+                        isDiscussionMode
+                          ? t("feed.discussionContributionPlaceholder", {}, "Write a public contribution")
+                          : t("feed.publicCommentPlaceholder", {}, "Write a public comment…")
+                      }
                     value={text}
                     onChange={(event) => {
                       setText(event.target.value);
@@ -243,7 +243,7 @@ export default function ReplyModal({
                       <label className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}>
                         <input className={styles.hiddenInput} type="file" accept="image/*,video/*" multiple />
                         <i className="fa-regular fa-image" aria-hidden="true"></i>
-                        <span className="sr-only">{t("composer.attachMediaLabel", {}, "Adjuntar multimedia")}</span>
+                        <span className="sr-only">{t("composer.attachMediaLabel", {}, "Attach media")}</span>
                       </label>
                       <button
                         type="button"
@@ -252,7 +252,7 @@ export default function ReplyModal({
                         onClick={() => setIsAddingLink((prev) => !prev)}
                       >
                         <i className="fa-solid fa-link" aria-hidden="true"></i>
-                        <span className="sr-only">{t("composer.addLink", {}, "Añadir enlace")}</span>
+                        <span className="sr-only">{t("composer.addLink", {}, "Add link")}</span>
                       </button>
                       <div className={styles.discussionToggleGroup}>
                         {discussionIntentOptions.map((option) => {
@@ -285,14 +285,14 @@ export default function ReplyModal({
                           multiple
                         />
                         <i className="fa-regular fa-image" aria-hidden="true"></i>
-                        <span className="sr-only">{t("composer.attachMediaLabel", {}, "Adjuntar multimedia")}</span>
+                        <span className="sr-only">{t("composer.attachMediaLabel", {}, "Attach media")}</span>
                       </label>
                       <button
                         type="button"
                         className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}
                       >
                         <i className="fa-solid fa-link" aria-hidden="true"></i>
-                        <span className="sr-only">{t("composer.addLink", {}, "Añadir enlace")}</span>
+                        <span className="sr-only">{t("composer.addLink", {}, "Add link")}</span>
                       </button>
                       {hasStanceOptions ? (
                         <div className={styles.replyComposerStanceRow}>
@@ -354,7 +354,7 @@ export default function ReplyModal({
                 >
                   {isDiscussionMode
                     ? t("feed.contributeAction", {}, "contribute")
-                    : t("composer.publish", {}, "Publicar")}
+                    : t("composer.publish", {}, "Publish")}
                 </button>
               </div>
             </div>

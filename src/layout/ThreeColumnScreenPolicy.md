@@ -1,25 +1,25 @@
-# Política de Scaffold para pantallas de 3 columnas
+# Scaffold Policy for 3-Column Screens
 
-## Regla general (obligatoria)
+## General Rule (mandatory)
 
-Todas las vistas de 3 columnas deben usar `AppThreeColumnScreen` como única fuente de verdad para:
+All 3-column views must use `AppThreeColumnScreen` as the single source of truth for:
 
 - `layoutStyles.page`
 - `layoutStyles.layout`
 - `layoutStyles.contentRegion`
 - `AppThreeColumnScreen.module.css` (`threeColumnLayout`, `threeColumnMain`, `threeColumnAside`, `threeColumnAsideInner`)
 
-Esto evita divergencias de scroll/sticky/anchos entre interfaces.
+This prevents scroll/sticky/width divergences between interfaces.
 
-## Excepciones documentadas (temporales)
+## Documented Exceptions (temporary)
 
-Solo se permiten montajes manuales cuando exista una razón técnica explícita:
+Manual mounts are only allowed when there is an explicit technical reason:
 
-1. **`Explore` y sus variantes**  
-   Mantienen composición propia por diferencias de navegación/rail específico de explore.
+1. **`Explore` and its variants**  
+   Maintain their own composition due to explore-specific navigation/rail differences.
 2. **`Profile`**  
-   Tiene doble cascarón condicional (perfil encontrado/no encontrado) y modales acoplados al layout actual.
-3. **`FeedDetailPanel` con `withThreeColumnLayout`**  
-   Reutiliza estructura embebida para abrir detalle fuera de rutas estándar.
+   Has a conditional double shell (profile found/not found) and modals coupled to the current layout.
+3. **`FeedDetailPanel` with `withThreeColumnLayout`**  
+   Reuses embedded structure to open detail outside standard routes.
 
-Si una excepción deja de ser necesaria, debe migrarse a `AppThreeColumnScreen`.
+If an exception is no longer needed, it must be migrated to `AppThreeColumnScreen`.

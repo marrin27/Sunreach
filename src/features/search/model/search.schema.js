@@ -1,7 +1,7 @@
 /**
  * Search feature schema definitions.
  *
- * Documenta las formas de los resultados de búsqueda y sugerencias.
+ * Documents the shapes of search results and suggestions.
  */
 
 /**

@@ -59,14 +59,14 @@ export default function HistoryPage({ onNavigatePath } = {}) {
   useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
 
   const historyMain = (
-    <section className={styles.historyMain} aria-label={t("history.mainSectionLabel", {}, "Actividad reciente")}>
+    <section className={styles.historyMain} aria-label={t("history.mainSectionLabel", {}, "Recent activity")}>
       <div className={styles.historyScrollArea} ref={scrollContainerRef}>
         {selectedNews ? (
           <NewsDetailPanel
             className={styles.historyDetailPanel}
             news={selectedNews}
             onBack={handleCloseNewsDetail}
-            backButtonAriaLabel={t("aria.backToHistory", {}, "Volver al historial")}
+            backButtonAriaLabel={t("aria.backToHistory", {}, "Back to history")}
             onEditNews={handleEditNews}
             visibilityRootRef={contentRegionRef}
             initialConversationMode={detailConversationMode}
@@ -78,24 +78,24 @@ export default function HistoryPage({ onNavigatePath } = {}) {
             <HistoryTabs tabs={hydratedHistoryTabs} activeTab={activeTab} onTabChange={handleTabChange} />
             <div className={styles.historyBody}>
               {activeTab === "news" ? (
-                <section id="history-panel-news" aria-label={t("history.newsHistoryLabel", {}, "Historial de publicaciones")} role="tabpanel" tabIndex={0}>
+                <section id="history-panel-news" aria-label={t("history.newsHistoryLabel", {}, "Post history")} role="tabpanel" tabIndex={0}>
                   <FeedItemList
                     type={FEED_ITEM_TYPE.news}
                     items={activeNews}
-                    emptyMessage={t("history.emptyNews", {}, "Todavía no guardaste publicaciones aquí.")}
+                    emptyMessage={t("history.emptyNews", {}, "You haven't saved any posts here yet.")}
                     feedBehaviorContract={{ ...historyFeedBehaviorContract, onOpenProfile: handleOpenProfile }}
                     onEditNews={handleEditNews}
                   />
                 </section>
               ) : null}
               {activeTab === "people" ? (
-                <section id="history-panel-personas" aria-label={t("history.followedUsersLabel", {}, "Perfiles seguidos recientemente")} role="tabpanel" tabIndex={0}>
+                <section id="history-panel-personas" aria-label={t("history.followedUsersLabel", {}, "Recently followed profiles")} role="tabpanel" tabIndex={0}>
                   <HistoryPeoplePanel people={activePeople} onOpenProfile={handleOpenProfile} />
                 </section>
               ) : null}
               {activeTab === "direct" ? (
-                <section id="history-panel-directo" aria-label={t("history.directsHistoryLabel", {}, "Historial de directos")} role="tabpanel" tabIndex={0}>
-                  <p className={styles.emptyState}>{t("history.emptyDirect", {}, "Los directos estarán disponibles próximamente en esta sección.")}</p>
+                <section id="history-panel-directo" aria-label={t("history.directsHistoryLabel", {}, "Live history")} role="tabpanel" tabIndex={0}>
+                  <p className={styles.emptyState}>{t("history.emptyDirect", {}, "Live streams will be available soon in this section.")}</p>
                 </section>
               ) : null}
             </div>

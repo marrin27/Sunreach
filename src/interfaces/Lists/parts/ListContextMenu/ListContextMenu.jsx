@@ -43,7 +43,7 @@ export default function ListContextMenu({
             onAddNews?.(list);
           }}
         >
-          <i className="fa-solid fa-circle-plus"></i> {t("profile.addPost", {}, "Añadir publicación")}
+          <i className="fa-solid fa-circle-plus"></i> {t("profile.addPost", {}, "Add post")}
         </button>
       )}
 
@@ -56,7 +56,7 @@ export default function ListContextMenu({
             onEdit?.(list);
           }}
         >
-          <i className="fa-solid fa-pen"></i> {t("buttons.edit", {}, "Editar")}
+          <i className="fa-solid fa-pen"></i> {t("buttons.edit", {}, "Edit")}
         </button>
       )}
 
@@ -69,7 +69,7 @@ export default function ListContextMenu({
             onDelete?.(list);
           }}
         >
-          <i className="fa-solid fa-trash"></i> {t("buttons.delete", {}, "Eliminar")}
+          <i className="fa-solid fa-trash"></i> {t("buttons.delete", {}, "Delete")}
         </button>
       )}
 
@@ -82,7 +82,7 @@ export default function ListContextMenu({
             onRemoveSaved?.(list);
           }}
         >
-          <i className="fa-solid fa-xmark"></i> {t("lists.removeSavedList", {}, "Quitar lista de guardadas")}
+          <i className="fa-solid fa-xmark"></i> {t("lists.removeSavedList", {}, "Remove saved list")}
         </button>
       )}
     </div>

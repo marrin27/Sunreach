@@ -402,7 +402,7 @@ export default function FeedItemActionsBar({
       : "feed.editPostLabel";
   const editLabelFallback =
     String(feedItem?.type ?? "").toLowerCase() === "opinion"
-      ? "Editar opinión"
+      ? "Edit opinion"
       : "Edit news";
 
   return (

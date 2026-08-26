@@ -38,23 +38,23 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
       {isOpen ? (
         <EntityEditorModal
           isOpen={isOpen}
-          title={t("profile.editProfile", {}, "Editar perfil")}
+          title={t("profile.editProfile", {}, "Edit profile")}
           titleId="edit-profile-title"
           onRequestClose={handleClose}
           isSaving={isSaving}
           primaryAction={{
-            label: t("lists.saveChanges", {}, "Guardar cambios"),
+            label: t("lists.saveChanges", {}, "Save changes"),
             onClick: handleSave,
           }}
           secondaryAction={{
             label: t("buttons.cancel", {}, "Cancel"),
             onClick: handleClose,
           }}
-          closeConfirmTitle={t("modals.discardChanges", {}, "Descartar cambios")}
+          closeConfirmTitle={t("modals.discardChanges", {}, "Discard changes")}
           closeConfirmDescription={t(
             "profile.closeEditorConfirm",
             {},
-            "Si cierras ahora, se perderán los cambios del perfil. ¿Quieres continuar?"
+            "If you close now, profile changes will be lost. Do you want to continue?"
           )}
         >
           <ProfileEditorMediaSection

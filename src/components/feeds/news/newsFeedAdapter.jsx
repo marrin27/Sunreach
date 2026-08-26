@@ -110,7 +110,7 @@ export function createNewsCardConfig(t) {
             label={reputationState?.label}
             icon={reputationState?.icon}
           />          
-          {totalPages > 1 ? <span className={styles.secondaryMetaText}>{tx("feed.pagesCount", { count: totalPages }, `${totalPages} páginas`)}</span> : null}
+          {totalPages > 1 ? <span className={styles.secondaryMetaText}>{tx("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}</span> : null}
         </>
       ),
     };

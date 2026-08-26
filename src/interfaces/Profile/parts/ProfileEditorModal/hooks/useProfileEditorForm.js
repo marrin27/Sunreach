@@ -322,7 +322,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
     // profile-specific labels, limits, and draft mutations.
     {
       id: "profile-display-name",
-      label: t("profile.fieldName", {}, "Nombre"),
+      label: t("profile.fieldName", {}, "Name"),
       type: "text",
       value: editableProfile.displayName,
       maxLength: PROFILE_EDITOR_LIMITS.nameMaxLength,
@@ -332,7 +332,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
     },
     {
       id: "profile-bio",
-      label: t("profile.fieldBio", {}, "Biografía"),
+      label: t("profile.fieldBio", {}, "Bio"),
       type: "textarea",
       value: editableProfile.bio,
       rows: 4,
@@ -342,7 +342,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
     },
     {
       id: "profile-location",
-      label: t("profile.fieldLocation", {}, "Ubicación"),
+      label: t("profile.fieldLocation", {}, "Location"),
       type: "text",
       value: editableProfile.location,
       maxLength: PROFILE_EDITOR_LIMITS.locationMaxLength,
@@ -351,7 +351,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
     },
     {
       id: "profile-website",
-      label: t("profile.fieldWebsite", {}, "Sitio web"),
+      label: t("profile.fieldWebsite", {}, "Website"),
       type: "url",
       value: editableProfile.website,
       maxLength: PROFILE_EDITOR_LIMITS.websiteMaxLength,
@@ -360,7 +360,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
     },
     {
       id: "profile-email",
-      label: t("profile.fieldEmail", {}, "Correo"),
+      label: t("profile.fieldEmail", {}, "Email"),
       type: "email",
       value: editableProfile.email,
       maxLength: PROFILE_EDITOR_LIMITS.emailMaxLength,

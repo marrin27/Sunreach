@@ -1,4 +1,4 @@
-import { REPUTATION_SEVERITY } from "../../shared/reputationSeverity";
+import { REPUTATION_SEVERITY } from "../reputationSeverity";
 
 /**
  * Canonical opinion integrity statuses.

@@ -34,13 +34,13 @@ export function getListPermissions(list) {
 export function buildListMetaLabel(list, t = (_key, _params, fallback) => fallback) {
   const isOwnList = Boolean(list?.createdBy?.isCurrentUser);
   const creatorLabel = isOwnList
-    ? list?.createdBy?.displayName || t("lists.meta.you", {}, "Tú")
-    : list?.createdBy?.displayName || t("lists.meta.unknownAuthor", {}, "Autor desconocido");
+    ? list?.createdBy?.displayName || t("lists.meta.you", {}, "You")
+    : list?.createdBy?.displayName || t("lists.meta.unknownAuthor", {}, "Unknown author");
   const visibilityLabel =
     list?.visibility === "public"
-      ? t("lists.meta.visibilityPublic", {}, "Pública")
-      : t("lists.meta.visibilityPrivate", {}, "Privada");
-  const newsCountLabel = t("lists.meta.newsCount", { count: list?.news?.length ?? 0 }, `${list?.news?.length ?? 0} noticias`);
+      ? t("lists.meta.visibilityPublic", {}, "Public")
+      : t("lists.meta.visibilityPrivate", {}, "Private");
+  const newsCountLabel = t("lists.meta.newsCount", { count: list?.news?.length ?? 0 }, `${list?.news?.length ?? 0} posts`);
 
   return [creatorLabel, visibilityLabel, newsCountLabel].join(" · ");
 }

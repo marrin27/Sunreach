@@ -32,7 +32,7 @@ export default function MediaCropModal({
   onClose,
 }) {
   const { t } = useI18n();
-  const resolvedTitle = title ?? t("composer.selectCropLabel", {}, "Seleccionar recorte");
+  const resolvedTitle = title ?? t("composer.selectCropLabel", {}, "Select crop");
   const [isCloseConfirmOpen, setIsCloseConfirmOpen] = useState(false);
 
   const stageRef = useRef(null);
@@ -341,8 +341,8 @@ export default function MediaCropModal({
                   type="button"
                   className={styles.cropControlButton}
                   onClick={handleResetCrop}
-                  title={t("media.resetCropLabel", {}, "Restablecer recorte")}
-                  aria-label={t("media.resetCropLabel", {}, "Restablecer recorte")}
+                  title={t("media.resetCropLabel", {}, "Reset crop")}
+                  aria-label={t("media.resetCropLabel", {}, "Reset crop")}
                 >
                   <i className="fa-solid fa-rotate-left" aria-hidden="true"></i>
                 </button>
@@ -357,7 +357,7 @@ export default function MediaCropModal({
                   step="0.01"
                   value={state?.zoom ?? 1}
                   onChange={(event) => setZoom(Number(event.target.value))}
-                  aria-label={t("media.zoomLabel", {}, "Zoom de la imagen")}
+                  aria-label={t("media.zoomLabel", {}, "Image zoom")}
                 />
                 <i className="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
               </div>
@@ -367,7 +367,7 @@ export default function MediaCropModal({
                 className={styles.cropConfirmButton}
                 onClick={handleConfirmCrop}
               >
-                {t("buttons.confirm", {}, "Confirmar")}
+                {t("buttons.confirm", {}, "Confirm")}
               </button>
             </div>
           </div>
@@ -376,8 +376,8 @@ export default function MediaCropModal({
 
       <ConfirmationDialog
         isOpen={isCloseConfirmOpen}
-        title={t("media.discardChangesLabel", {}, "Descartar ajustes")}
-        description={t("modals.loseChangesConfirm", {}, "Si cierras ahora, se perderán los cambios del recorte. ¿Quieres continuar?")}
+        title={t("media.discardChangesLabel", {}, "Discard adjustments")}
+        description={t("modals.loseChangesConfirm", {}, "If you close now, crop changes will be lost. Do you want to continue?")}
         confirmLabel={t("buttons.close", {}, "Cerrar")}
         cancelLabel={t("buttons.cancel", {}, "Cancel")}
         closeLabel={t("buttons.close", {}, "Cerrar")}

@@ -27,17 +27,17 @@ export default function ForumEditorRulesField() {
 
   return (
     <EditorField>
-      <EditorFieldHeader label={t("forum.rules", {}, "Normas")} className={styles.rulesHeader}>
+      <EditorFieldHeader label={t("forum.rules", {}, "Rules")} className={styles.rulesHeader}>
         <EditorAddButton
           onClick={onAddRule}
           disabled={(rules ?? []).length >= maxRules}
         >
-          {t("forum.addRule", {}, "AÃ±adir")}
+          {t("forum.addRule", {}, "Add")}
         </EditorAddButton>
       </EditorFieldHeader>
       <EditorEditableList>
         {(rules ?? []).length === 0 ? (
-          <EditorEmptyMessage>{t("forum.addRuleEmpty", {}, "AÃ±ade la primera norma del forum.")}</EditorEmptyMessage>
+          <EditorEmptyMessage>{t("forum.addRuleEmpty", {}, "Add the first forum rule.")}</EditorEmptyMessage>
         ) : (
           rules.map((rule, index) => (
             <EditorEditableItem key={`forum-rule-${index}`}>
@@ -45,12 +45,12 @@ export default function ForumEditorRulesField() {
                 type="text"
                 value={rule}
                 onChange={(event) => onRuleChange(index, event.target.value)}
-                placeholder={t("forum.forumRules", {}, "Norma del forum")}
+                placeholder={t("forum.forumRules", {}, "Forum rule")}
               />
               <EditorEditableActions>
                 <EditorRemoveButton
                   onClick={() => onRemoveRule(index)}
-                  label={t("forum.removeRule", {}, "Eliminar norma")}
+                  label={t("forum.removeRule", {}, "Remove rule")}
                 />
               </EditorEditableActions>
             </EditorEditableItem>

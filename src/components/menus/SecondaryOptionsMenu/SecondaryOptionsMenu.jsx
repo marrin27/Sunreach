@@ -143,7 +143,7 @@ export default function SecondaryOptionsMenu({
         onClick={() => setIsMenuOpen((current) => !current)}
         aria-haspopup="menu"
         aria-expanded={isMenuOpen}
-        aria-label={buttonAriaLabel ?? buttonLabel ?? t("common.moreOptions", {}, "Más opciones")}
+        aria-label={buttonAriaLabel ?? buttonLabel ?? t("common.moreOptions", {}, "More options")}
       >
         <i className="fa-solid fa-ellipsis-vertical" aria-hidden="true" />
       </button>

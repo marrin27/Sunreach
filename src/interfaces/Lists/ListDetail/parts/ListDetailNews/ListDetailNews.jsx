@@ -30,14 +30,14 @@ export default function ListDetailNews({
   const { t } = useI18n();
   if (!hasNews) {
     return (
-      <p className={styles.emptyListMessage}>{t("lists.emptyListDetail", {}, "Aún no has guardado publicaciones en esta lista.")}</p>
+      <p className={styles.emptyListMessage}>{t("lists.emptyListDetail", {}, "You haven't saved any posts in this list yet.")}</p>
     );
   }
 
   return (
-    <section className={styles.detailNews} aria-label={t("lists.savedPostsIn", { name: listName }, `Publicaciones guardadas en ${listName}`)}>
+    <section className={styles.detailNews} aria-label={t("lists.savedPostsIn", { name: listName }, `Posts saved in ${listName}`)}>
       <header className={styles.newsHeader}>
-        <h2 className={styles.newsTitle}>{t("lists.savedPosts", {}, "Publicaciones guardadas")}</h2>
+        <h2 className={styles.newsTitle}>{t("lists.savedPosts", {}, "Saved posts")}</h2>
         <div className={styles.sortControl}>
           <span className={styles.sortIcon} aria-hidden>
             <i className="fa-solid fa-caret-down"></i>
@@ -46,13 +46,13 @@ export default function ListDetailNews({
             className={styles.sortSelect}
             value={sortMode}
             onChange={(event) => onSortChange(event.target.value)}
-            aria-label={t("lists.sortPosts", {}, "Ordenar publicaciones")}
+            aria-label={t("lists.sortPosts", {}, "Sort posts")}
           >
-            <option value="recent">{t("lists.sort.recent", {}, "Más recientes primero")}</option>
-            <option value="oldest">{t("lists.sort.oldest", {}, "Más antiguos primero")}</option>
-            <option value="added-desc">{t("lists.sort.addedRecent", {}, "Incluidas recientemente")}</option>
-            <option value="added-asc">{t("lists.sort.addedFirst", {}, "Incluidas primero")}</option>
-            <option value="popular">{t("lists.sort.popular", {}, "Más populares")}</option>
+            <option value="recent">{t("lists.sort.recent", {}, "Most recent first")}</option>
+            <option value="oldest">{t("lists.sort.oldest", {}, "Oldest first")}</option>
+            <option value="added-desc">{t("lists.sort.addedRecent", {}, "Recently added")}</option>
+            <option value="added-asc">{t("lists.sort.addedFirst", {}, "Added first")}</option>
+            <option value="popular">{t("lists.sort.popular", {}, "Most popular")}</option>
             <option value="manual">{t("lists.sort.manual", {}, "Manual")}</option>
           </select>
         </div>

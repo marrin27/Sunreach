@@ -25,14 +25,14 @@ export default function SearchResultsHeader({
   return (
     <header className={styles.resultsHeader}>
       <div className={styles.resultsHeadline}>
-        <h1 className={styles.resultsTitle}>{t("search.results", {}, "Resultados")}</h1>
+        <h1 className={styles.resultsTitle}>{t("search.results", {}, "Results")}</h1>
         <p className={styles.queryLabel}>
-          {t("search.showingMatches", {}, "Mostrando coincidencias para")} <strong>{submittedQuery || t("aside.searchFallbackQuery", {}, "tu búsqueda")}</strong>
+          {t("search.showingMatches", {}, "Showing matches for")} <strong>{submittedQuery || t("aside.searchFallbackQuery", {}, "your search")}</strong>
         </p>
       </div>
 
       <TabsNav
-        ariaLabel={t("search.filterResults", {}, "Filtrar resultados")}
+        ariaLabel={t("search.filterResults", {}, "Filter results")}
         className={styles.resultsNav}
         tabs={tabs}
         activeTab={activeTab}

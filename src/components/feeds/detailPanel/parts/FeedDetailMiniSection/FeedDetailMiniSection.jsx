@@ -60,7 +60,7 @@ function FeedDetailMiniMediaGrid({
             <FeedVideoPlayer
               source={item.url}
               poster={item.poster}
-              alt={item.alt || "Video de la publicación"}
+              alt={item.alt || "Post video"}
               objectFit={item.objectFit}
               onExpand={() => onMediaSelect?.(item)}
               variant="inline"
@@ -84,7 +84,7 @@ function FeedDetailMiniMediaGrid({
           >
             <img
               src={item.url}
-              alt={item.alt || "Contenido visual de la publicación"}
+              alt={item.alt || "Post visual content"}
               style={item.objectFit ? { objectFit: item.objectFit } : undefined}
             />
           </button>
@@ -109,7 +109,7 @@ function FeedDetailMiniMediaGrid({
               <FeedVideoPlayer
                 source={item.url}
                 poster={item.poster}
-                alt={item.alt || "Video de la publicación"}
+                alt={item.alt || "Post video"}
                 objectFit={item.objectFit}
                 onExpand={() => onMediaSelect?.(item)}
                 variant="inline"
@@ -128,11 +128,11 @@ function FeedDetailMiniMediaGrid({
                 type="button"
                 className={styles.miniMediaButton}
                 onClick={() => onMediaSelect?.(item)}
-                aria-label={t("media.openImageLabel", {}, "Abrir imagen ampliada")}
+aria-label={t("media.openImageLabel", {}, "Open enlarged image")}
               >
                 <img
                   src={item.url}
-                  alt={item.alt || "Contenido visual de la publicación"}
+                  alt={item.alt || "Post visual content"}
                   style={item.objectFit ? { objectFit: item.objectFit } : undefined}
                 />
               </button>
@@ -196,7 +196,7 @@ export default function FeedDetailMiniSection({
         icon={detailReputationState?.icon}
       />
       {pageLabel ? <span className={styles.miniPageCount}>{pageLabel}</span> : null}
-      {!pageLabel && totalPages > 1 ? <span className={styles.miniPageCount}>{t("feed.pagesCount", { count: totalPages }, `${totalPages} páginas`)}</span> : null}
+      {!pageLabel && totalPages > 1 ? <span className={styles.miniPageCount}>{t("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}</span> : null}
     </>
   );
 

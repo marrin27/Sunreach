@@ -13,7 +13,7 @@ import FeedVideoControls from "../FeedVideoControls";
  * @param {object} props
  * @param {string} props.source Video source URL.
  * @param {string} props.poster Optional poster image URL.
- * @param {string} [props.alt="Video de la publicación"] Accessible video label.
+ * @param {string} [props.alt="Post video"] Accessible video label.
  * @param {Function} props.onExpand Expand/collapse callback.
  * @param {boolean} [props.showExpandButton=true] Whether the expand control is
  * visible.
@@ -31,7 +31,7 @@ import FeedVideoControls from "../FeedVideoControls";
 export default function FeedVideoPlayer({
   source,
   poster,
-  alt = "Video de la publicación",
+  alt = "Post video",
   onExpand,
   showExpandButton = true,
   controlsVariant = "full",
@@ -268,8 +268,6 @@ export default function FeedVideoPlayer({
 
     setVolume(normalizedVolume);
     setIsMuted(shouldMute);
-    video.volume = normalizedVolume;
-    video.muted = shouldMute;
   };
 
   const openVolumePopover = () => {
@@ -323,11 +321,9 @@ export default function FeedVideoPlayer({
       const restoredVolume = volume === 0 ? 1 : Math.max(volume, 0.3);
       setVolume(restoredVolume);
       setIsMuted(false);
-      video.volume = restoredVolume;
-      video.muted = false;
+
     } else {
       setIsMuted(true);
-      video.muted = true;
     }
 
     openVolumePopover();

@@ -1,10 +1,10 @@
-/* Contenedor principal del formulario. Mantiene el buscador pegado al resto */
-/* del panel para replicar la integración solicitada en los asides. */
+/* Main form container. Keeps the search bar attached to the rest */
+/* of the panel to replicate the requested integration in the asides. */
 .searchForm {
   position: relative;
 }
 
-/* Campo de búsqueda circular replicando el estilo y el alto de la vista de Explorar. */
+/* Circular search field replicating the style and height of the Explore view. */
 .searchField {
   display: flex;
   align-items: center;
@@ -59,7 +59,7 @@
   padding: 8px 0;
 }
 
-/* Botón que actúa como cada fila de sugerencia. */
+/* Button that acts as each suggestion row. */
 .suggestionItem {
   display: flex;
   align-items: center;

@@ -24,7 +24,7 @@ export function buildInlineMediaItems(entry, entryIndex = 0) {
   if (entry.media) {
     const normalizedMainMedia = normalizeMediaItem(entry.media, {
       idFallback: entry.id ? `${entry.id}-media-main` : `${entryId}-media-main`,
-      defaultAlt: entry.mediaAlt ?? "Contenido relacionado con la publicación",
+      defaultAlt: entry.mediaAlt ?? "Content related to the post",
     });
 
     if (normalizedMainMedia) {
@@ -40,7 +40,7 @@ export function buildInlineMediaItems(entry, entryIndex = 0) {
   }
 
   normalizeMediaCollection(entry.attachments?.media ?? [], {
-    defaultAlt: entry.mediaAlt ?? "Contenido relacionado con la publicación",
+    defaultAlt: entry.mediaAlt ?? "Content related to the post",
     idFactory: (_, index) => `${entryId}-attachment-${index}`,
   }).forEach((normalizedMediaItem) => {
     items.push({

@@ -131,7 +131,7 @@ export default function HomePage({
   const currentUser = getCurrentUser();
 
   const homeMain = (
-    <section className={styles.feed} aria-label={t("home.feedSectionLabel", {}, "Noticias más recientes")}>
+    <section className={styles.feed} aria-label={t("home.feedSectionLabel", {}, "Most recent news")}>
       {selectedFeedEntity ? (
         <NewsDetailPanel
           className={styles.feedDetail}
@@ -166,7 +166,7 @@ export default function HomePage({
                 </span>
               )}
               <span className={styles.composerLauncherText}>
-                {t("composer.whatsHappening", {}, "¿What is happening?")}
+                {t("composer.whatsHappening", {}, "What's happening?")}
               </span>
             </button>
             <TabsNav
@@ -204,11 +204,11 @@ export default function HomePage({
                   items={timelineNews}
                   isLoading={isLoadingNews}
                   error={newsError}
-                  loadingMessage={t("ui.loadingNews", {}, "Cargando noticias...")}
+                  loadingMessage={t("ui.loadingNews", {}, "Loading news...")}
                   emptyMessage={
                     activeSubscription
-                      ? t("home.noRecentNews", {}, "No hay noticias recientes de esta suscripción.")
-                      : t("home.noNewsAvailable", {}, "Aún no hay noticias disponibles.")
+                       ? t("home.noRecentNews", {}, "No recent news from this subscription.")
+                       : t("home.noNewsAvailable", {}, "No news available yet.")
                   }
                   feedBehaviorContract={{
                     ...homeFeedBehaviorContract,
@@ -229,7 +229,7 @@ export default function HomePage({
                   ...homeFeedBehaviorContract,
                   onOpenProfile: handleProfileOpen,
                 }}
-                emptyMessage={t("home.emptyForumNews", {}, "Aún no hay noticias en tus forums.")}
+                emptyMessage={t("home.emptyForumNews", {}, "No news in your forums yet.")}
               />
             )}
           </div>

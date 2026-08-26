@@ -38,8 +38,8 @@
    Compact mode (mini news-detail panels)
    =============================
 
-   En una columna estrecha (~400px) el grid de "pills" queda feo (se parte en 2-3 filas).
-   Aquí lo convertimos en una barra compacta tipo Twitter: una sola fila, icono + contador.
+   In a narrow column (~400px) the "pills" grid looks bad (breaks into 2-3 rows).
+   Here we convert it to a compact Twitter-style bar: a single row, icon + counter.
 */
 
 .newsActionsVertical {
@@ -222,7 +222,7 @@
     align-items: center;
   }
 
-  /* En columna estrecha queremos una barra real (una fila), no un grid de “píldoras”. */
+  /* In a narrow column we want a real bar (one row), not a grid of "pills". */
   .newsActions {
     display: flex;
     flex-wrap: nowrap;

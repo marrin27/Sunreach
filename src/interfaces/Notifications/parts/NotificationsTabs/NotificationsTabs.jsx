@@ -17,7 +17,7 @@ export default function NotificationsTabs({ tabs, activeTab, onTabChange }) {
       <div
         className={styles.notificationsTablist}
         role="tablist"
-        aria-label={t("notifications.categoryTabsLabel", {}, "Categorías de notificaciones")}
+        aria-label={t("notifications.categoryTabsLabel", {}, "Notification categories")}
       >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;

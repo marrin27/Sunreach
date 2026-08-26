@@ -24,7 +24,7 @@ export default function FeedbackToastRenderer() {
       className={toastStyles.stack}
       role="region"
       aria-live="polite"
-      aria-label={t("aria.confirmationMessages", {}, "Mensajes de confirmación")}
+      aria-label={t("aria.confirmationMessages", {}, "Confirmation messages")}
     >
       {messages.map((item) => (
         <ConfirmationToast

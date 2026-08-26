@@ -25,13 +25,13 @@ export const nowIso = () => new Date().toISOString();
 export const buildForumRules = ({ forumTitle, maxForumRules }) => {
   const normalizedTitle = forumTitle ?? "el forum";
   return [
-    `Publica contenido verificable y relacionado con ${normalizedTitle.toLowerCase()}.`,
-    "Usa un lenguaje respetuoso en opiniones y respuestas.",
-    "Evita duplicados; añade contexto nuevo antes de publicar.",
-    "No compartas datos personales ni información sensible.",
-    "Incluye fuentes cuando afirmes cifras o hechos relevantes.",
-    "No utilices títulos engañosos ni fuera de contexto.",
-    "Señala claramente cuando una publicación sea actualización de otra.",
+    `Publish verifiable content related to ${normalizedTitle.toLowerCase()}.`,
+    "Use respectful language in opinions and replies.",
+    "Avoid duplicates; add new context before publishing.",
+    "Do not share personal data or sensitive information.",
+    "Include sources when stating figures or relevant facts.",
+    "Do not use misleading or out-of-context titles.",
+    "Clearly indicate when a post is an update of another.",
   ].slice(0, maxForumRules);
 };
 

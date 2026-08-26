@@ -55,7 +55,7 @@ export default function AppThreeColumnScreen({
           <aside
             ref={asideRef}
             className={`${screenLayoutStyles.threeColumnAside} ${asideClassName}`.trim()}
-            aria-label={t("aria.contextPanel", {}, "Panel de contexto")}
+            aria-label={t("aria.contextPanel", {}, "Context panel")}
           >
             <div
               className={`${screenLayoutStyles.threeColumnAsideInner} ${asideInnerClassName}`.trim()}

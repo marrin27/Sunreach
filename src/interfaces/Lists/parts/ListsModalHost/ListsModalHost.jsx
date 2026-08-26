@@ -35,8 +35,8 @@ export default function ListsModalHost({
     <>
       <ListEditorModal
         isOpen={isListEditorOpen}
-        title={editingList ? t("lists.editList", {}, "Editar lista") : t("lists.newList", {}, "Nueva lista")}
-        confirmLabel={editingList ? t("lists.saveChanges", {}, "Guardar cambios") : t("lists.createList", {}, "Crear lista")}
+        title={editingList ? t("lists.editList", {}, "Edit list") : t("lists.newList", {}, "New list")}
+        confirmLabel={editingList ? t("lists.saveChanges", {}, "Save changes") : t("lists.createList", {}, "Create list")}
         values={editValues}
         onChange={setEditValues}
         onCancel={onCloseAllModals}
@@ -45,9 +45,9 @@ export default function ListsModalHost({
 
       <ConfirmationDialog
         isOpen={isDeleteConfirmOpen}
-        title={t("lists.deleteListTitle", { name: deleteConfirmList?.name ?? "" }, `Eliminar lista "${deleteConfirmList?.name ?? ""}"`)}
-        description={t("lists.deleteListDescription", {}, "Esta acción no se puede deshacer. ¿Quieres eliminar la lista?")}
-        confirmLabel={t("buttons.delete", {}, "Eliminar")}
+        title={t("lists.deleteListTitle", { name: deleteConfirmList?.name ?? "" }, `Delete list "${deleteConfirmList?.name ?? ""}"`)}
+        description={t("lists.deleteListDescription", {}, "This action cannot be undone. Do you want to delete the list?")}
+        confirmLabel={t("buttons.delete", {}, "Delete")}
         cancelLabel={t("buttons.cancel", {}, "Cancel")}
         onCancel={cancelDeleteConfirm}
         onConfirm={confirmDelete}
@@ -55,9 +55,9 @@ export default function ListsModalHost({
 
       <ConfirmationDialog
         isOpen={isRemoveSavedConfirmOpen}
-        title={t("lists.removeListTitle", { name: removeSavedConfirmList?.name ?? "" }, `Quitar lista "${removeSavedConfirmList?.name ?? ""}"`)}
-        description={t("lists.removeListDescription", {}, "Esta lista dejará de aparecer en tu colección guardada. ¿Seguro que quieres continuar?")}
-        confirmLabel={t("buttons.remove", {}, "Quitar")}
+        title={t("lists.removeListTitle", { name: removeSavedConfirmList?.name ?? "" }, `Remove list "${removeSavedConfirmList?.name ?? ""}"`)}
+        description={t("lists.removeListDescription", {}, "This list will no longer appear in your saved collection. Are you sure you want to continue?")}
+        confirmLabel={t("buttons.remove", {}, "Remove")}
         cancelLabel={t("buttons.cancel", {}, "Cancel")}
         onCancel={cancelRemoveSavedConfirm}
         onConfirm={confirmRemoveSaved}
@@ -65,9 +65,9 @@ export default function ListsModalHost({
 
       <ConfirmationDialog
         isOpen={isBulkDeleteConfirmOpen}
-        title={t("lists.deleteSelectedTitle", {}, "Eliminar listas seleccionadas")}
-        description={t("modals.areYouSure", {}, "¿Quieres continuar?")}
-        confirmLabel={t("buttons.delete", {}, "Eliminar")}
+        title={t("lists.deleteSelectedTitle", {}, "Delete selected lists")}
+        description={t("modals.areYouSure", {}, "Do you want to continue?")}
+        confirmLabel={t("buttons.delete", {}, "Delete")}
         cancelLabel={t("buttons.cancel", {}, "Cancel")}
         onCancel={closeBulkDeleteConfirm}
         onConfirm={confirmBulkDelete}

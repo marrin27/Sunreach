@@ -45,12 +45,12 @@ export const FORUM_ROLE = {
 export const FORUMS_BASE = [
   {
     id: "alertas-urbanas-en-tiempo-real",
-    title: "Alertas urbanas en tiempo real",
+    title: "Real-time urban alerts",
     description:
-      "Red coordinada para reportar cortes de tráfico, incidencias vecinales y servicios esenciales en cada distrito.",
+      "Coordinated network to report traffic cuts, neighborhood incidents and essential services in each district.",
     bannerUrl:
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Panel luminoso de tráfico urbano durante la noche.",
+    bannerAlt: "Urban traffic light panel at night.",
     createdBy: "@tu_redaccion",
     memberCount: 2840,
     discussionCount: 68,
@@ -63,9 +63,9 @@ export const FORUMS_BASE = [
   },
   {
     id: "economia-cotidiana-y-consumo",
-    title: "Economía cotidiana y consumo",
+    title: "Everyday economy and consumption",
     description:
-      "Seguimiento compartido de precios, consumo responsable y cambios en tarifas energéticas que afectan al día a día.",
+      "Shared tracking of prices, responsible consumption and changes in energy rates affecting daily life.",
     bannerUrl:
       "https://images.unsplash.com/photo-1518459031867-a89b944bffe4?auto=format&fit=crop&w=1400&q=80",
     bannerAlt: "Persona revisando gráficos económicos en una tableta.",
@@ -81,12 +81,12 @@ export const FORUMS_BASE = [
   },
   {
     id: "clima-extremo-y-emergencias",
-    title: "Clima extremo y emergencias",
+    title: "Extreme weather and emergencies",
     description:
-      "Canal para alertas meteorológicas, rutas seguras y reportes de daños tras tormentas.",
+      "Channel for weather alerts, safe routes and damage reports after storms.",
     bannerUrl:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Nubes de tormenta sobre una ciudad costera.",
+    bannerAlt: "Storm clouds over a coastal city.",
     createdBy: "@RadioCosta",
     memberCount: 3210,
     discussionCount: 75,
@@ -99,12 +99,12 @@ export const FORUMS_BASE = [
   },
   {
     id: "movilidad-urbana-y-transporte",
-    title: "Movilidad urbana y transporte",
+    title: "Urban mobility and transport",
     description:
-      "Mesa abierta para analizar cambios en líneas de transporte, cortes y planes de movilidad sostenible.",
+      "Open table to analyze changes in transport lines, cuts and sustainable mobility plans.",
     bannerUrl:
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Cruce urbano con tráfico y señalización luminosa.",
+    bannerAlt: "Urban crossroads with traffic and lighting signals.",
     createdBy: "@SevillaMueve",
     memberCount: 1675,
     discussionCount: 39,
@@ -117,12 +117,12 @@ export const FORUMS_BASE = [
   },
   {
     id: "escala-internacional",
-    title: "Escala internacional",
+    title: "International scale",
     description:
-      "Cobertura colaborativa de cumbres, acuerdos multilaterales y coyunturas que impactan en Europa.",
+      "Collaborative coverage of summits, multilateral agreements and situations impacting Europe.",
     bannerUrl:
       "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Sala de conferencias con personas en una mesa redonda.",
+    bannerAlt: "Conference room with people around a round table.",
     createdBy: "@agenciaglobal",
     memberCount: 2450,
     discussionCount: 58,
@@ -135,12 +135,12 @@ export const FORUMS_BASE = [
   },
   {
     id: "barrios-seguros",
-    title: "Barrios seguros",
+    title: "Safe neighborhoods",
     description:
-      "Mapa colaborativo de incidencias, alertas de seguridad y rutas de apoyo vecinal.",
+      "Collaborative map of incidents, security alerts and neighborhood support routes.",
     bannerUrl:
       "https://images.unsplash.com/photo-1486308510493-aa64833637b9?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Mapa urbano iluminado sobre una mesa de trabajo.",
+    bannerAlt: "Urban map illuminated on a work desk.",
     createdBy: "@BilbaoVigilante",
     memberCount: 980,
     discussionCount: 21,
@@ -153,12 +153,12 @@ export const FORUMS_BASE = [
   },
   {
     id: "cultura-local-y-agendas",
-    title: "Cultura local y agendas",
+    title: "Local culture and agendas",
     description:
-      "Agenda compartida de festivales, exposiciones y encuentros culturales con verificación de horarios.",
+      "Shared agenda of festivals, exhibitions and cultural events with schedule verification.",
     bannerUrl:
       "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Escenario con luces de evento cultural.",
+    bannerAlt: "Stage with event lighting.",
     createdBy: "@RadioCosta",
     memberCount: 1265,
     discussionCount: 34,
@@ -171,12 +171,12 @@ export const FORUMS_BASE = [
   },
   {
     id: "deporte-comunitario",
-    title: "Deporte comunitario",
+    title: "Community sports",
     description:
-      "Seguimiento de ligas locales, clubes de barrio y cobertura de eventos deportivos con participación ciudadana.",
+      "Tracking of local leagues, neighborhood clubs and sports event coverage with citizen participation.",
     bannerUrl:
       "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Campo deportivo iluminado al atardecer.",
+    bannerAlt: "Sports field illuminated at sunset.",
     createdBy: "@tu_redaccion",
     memberCount: 1540,
     discussionCount: 29,
@@ -189,12 +189,12 @@ export const FORUMS_BASE = [
   },
   {
     id: "investigacion-publica",
-    title: "Investigación pública",
+    title: "Public research",
     description:
-      "Espacio para compartir hallazgos, documentos abiertos y procesos de verificación colaborativa.",
+      "Space to share findings, open documents and collaborative verification processes.",
     bannerUrl:
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Mesa con documentos y portátiles durante una investigación.",
+    bannerAlt: "Table with documents and laptops during research.",
     createdBy: "@agenciaglobal",
     memberCount: 2110,
     discussionCount: 51,
@@ -207,12 +207,12 @@ export const FORUMS_BASE = [
   },
   {
     id: "vivienda-y-ciudad",
-    title: "Vivienda y ciudad",
+    title: "Housing and city",
     description:
-      "Conversación sobre alquileres, vivienda pública y reportes de nuevas promociones urbanas.",
+      "Conversation about rentals, public housing and reports of new urban developments.",
     bannerUrl:
       "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Bloques de viviendas en un barrio urbano.",
+    bannerAlt: "Apartment blocks in an urban neighborhood.",
     createdBy: "@BilbaoVigilante",
     memberCount: 1435,
     discussionCount: 26,
@@ -225,12 +225,12 @@ export const FORUMS_BASE = [
   },
   {
     id: "salud-publica-y-bienestar",
-    title: "Salud pública y bienestar",
+    title: "Public health and wellbeing",
     description:
-      "Resumenes diarios de campañas, alertas sanitarias y recursos comunitarios verificados.",
+      "Daily summaries of campaigns, health alerts and verified community resources.",
     bannerUrl:
       "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Profesionales de salud en un pasillo hospitalario.",
+    bannerAlt: "Health professionals in a hospital corridor.",
     createdBy: "@RadioCosta",
     memberCount: 1750,
     discussionCount: 33,
@@ -243,12 +243,12 @@ export const FORUMS_BASE = [
   },
   {
     id: "innovacion-local",
-    title: "Innovación local",
+    title: "Local innovation",
     description:
-      "Buenas prácticas de innovación cívica, pilotos tecnológicos y laboratorios ciudadanos.",
+      "Best practices in civic innovation, technological pilots and citizen laboratories.",
     bannerUrl:
       "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Mesa con prototipos tecnológicos y portátiles.",
+    bannerAlt: "Table with technological prototypes and laptops.",
     createdBy: "@tu_redaccion",
     memberCount: 1180,
     discussionCount: 19,
@@ -261,12 +261,12 @@ export const FORUMS_BASE = [
   },
   {
     id: "deportes-de-elite",
-    title: "Deportes de élite",
+    title: "Elite sports",
     description:
-      "Cobertura cruzada de competiciones internacionales, análisis de rendimiento y agenda de partidos.",
+      "Cross coverage of international competitions, performance analysis and match schedules.",
     bannerUrl:
       "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Estadio iluminado durante una competición.",
+    bannerAlt: "Stadium illuminated during a competition.",
     createdBy: "@agenciaglobal",
     memberCount: 2380,
     discussionCount: 47,
@@ -412,8 +412,8 @@ export const FORUM_DRAFT_OPINIONS = [];
 export const FORUM_DRAFT_COMMUNICATIONS = [
   {
     id: "alertas-urbanas-en-tiempo-real-communication-seed-1",
-    context:
-      "Comunicado de moderación: durante la alerta de tráfico priorizaremos incidencias verificadas con ubicación exacta para evitar duplicados.",
+context:
+       "Moderation notice: during the traffic alert we will prioritize verified incidents with exact location to avoid duplicates.",
     newsedAt: "2026-01-12T08:30:00.000Z",
     status: "active",
     format: "default",
@@ -428,8 +428,8 @@ export const FORUM_DRAFT_COMMUNICATIONS = [
   },
   {
     id: "economia-cotidiana-y-consumo-communication-seed-1",
-    context:
-      "Comunicado oficial: el hilo de tarifas energéticas se centraliza en una sola publicación para consolidar fuentes y actualizaciones horarias.",
+context:
+       "Official notice: the energy rates thread is centralized in a single post to consolidate sources and schedule updates.",
     newsedAt: "2026-01-11T16:10:00.000Z",
     status: "active",
     format: "default",
@@ -444,8 +444,8 @@ export const FORUM_DRAFT_COMMUNICATIONS = [
   },
   {
     id: "clima-extremo-y-emergencias-communication-seed-1",
-    context:
-      "Comunicación de moderación: en episodios de viento fuerte marcad si la vía está cortada o solo parcialmente afectada para mejorar el mapa compartido.",
+context:
+       "Moderation communication: in strong wind episodes mark whether the road is closed or only partially affected to improve the shared map.",
     newsedAt: "2026-01-10T11:45:00.000Z",
     status: "active",
     format: "default",

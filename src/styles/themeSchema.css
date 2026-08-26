@@ -22,7 +22,7 @@
   --color-surface-overlay-soft: rgba(255, 255, 255, 0.65);
   --color-surface-overlay-strong: rgba(255, 255, 255, 0.84);
 
-  /* Alias semánticos para compatibilidad progresiva */
+  /* Semantic aliases for progressive compatibility */
   --primary-color: var(--color-text-primary);
   --secondary-color: var(--color-text-primary);
   --muted-text: var(--color-text-muted);
@@ -48,7 +48,7 @@
   --layout-main-gap: 16px;
   --layout-sidebar-width: 264px;
 
-  /* Tipografía */
+  /* Typography */
   --font-size-body: 1rem;
   --font-size-meta: 0.88rem;
 

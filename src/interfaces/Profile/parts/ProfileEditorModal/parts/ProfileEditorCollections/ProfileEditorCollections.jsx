@@ -33,18 +33,18 @@ export default function ProfileEditorCollections({
   return (
     <>
       <EditorField>
-        <EditorFieldHeader label={t("profile.recognitions", {}, "Reconocimientos")}>
+        <EditorFieldHeader label={t("profile.recognitions", {}, "Recognitions")}>
           <EditorAddButton
             onClick={collections.handleAddHighlight}
             disabled={!collections.canAddMoreHighlights}
           >
-            {t("profile.addHighlight", {}, "AÃ±adir")}
+            {t("profile.addHighlight", {}, "Add")}
           </EditorAddButton>
         </EditorFieldHeader>
         <EditorEditableList>
           {(editableProfile.highlights ?? []).length === 0 ? (
             <EditorEmptyMessage>
-              {t("profile.addRecognition", {}, "AÃ±ade tu primer reconocimiento.")}
+              {t("profile.addRecognition", {}, "Add your first recognition.")}
             </EditorEmptyMessage>
           ) : (
             editableProfile.highlights.map((highlight, index) => (
@@ -70,12 +70,12 @@ export default function ProfileEditorCollections({
       </EditorField>
 
       <EditorField>
-        <EditorFieldHeader label={t("profile.highlights", {}, "Coberturas destacadas")}>
+        <EditorFieldHeader label={t("profile.highlights", {}, "Featured coverages")}>
           <EditorAddButton
             onClick={collections.handleAddCoverTag}
             disabled={!collections.canAddMoreCoverTags}
           >
-            {t("profile.addHighlight", {}, "AÃ±adir")}
+            {t("profile.addHighlight", {}, "Add")}
           </EditorAddButton>
         </EditorFieldHeader>
       </EditorField>
@@ -83,7 +83,7 @@ export default function ProfileEditorCollections({
       <div className={styles.coverTagEditor}>
         {collections.currentCoverTags.length === 0 ? (
           <EditorEmptyMessage as="p">
-            {t("profile.emptyCoverTags", {}, "AÃ±ade tus coberturas mÃ¡s relevantes.")}
+            {t("profile.emptyCoverTags", {}, "Add your most relevant coverages.")}
           </EditorEmptyMessage>
         ) : (
           <TagChipList>
@@ -95,7 +95,7 @@ export default function ProfileEditorCollections({
                   <TagChip
                     // Empty drafts still render a chip label so the edit control
                     // remains visible while the user is creating a new tag.
-                    label={label || t("profile.coverageLabel", {}, "Cobertura")}
+                    label={label || t("profile.coverageLabel", {}, "Coverage")}
                     isEditing={isEditingTag}
                     draftValue={collections.tagDraft}
                     onDraftChange={collections.setTagDraft}
@@ -103,19 +103,19 @@ export default function ProfileEditorCollections({
                     onCancel={collections.handleCancelCoverTagEditing}
                     onRemove={() => collections.handleRemoveCoverTag(index)}
                     onEditRequest={() => collections.handleStartEditingCoverTag(index)}
-                    placeholder={t("profile.coveragePlaceholder", {}, "Cobertura...")}
+                    placeholder={t("profile.coveragePlaceholder", {}, "Coverage...")}
                     maxLength={TAG_CHIP_LIMITS.maxLength}
                     confirmLabel={t("buttons.save", {}, "Guardar")}
                     cancelLabel={t("buttons.cancel", {}, "Cancel")}
                     removeAriaLabel={t(
                       "profile.removeCoverageAria",
                       { name: label || index + 1 },
-                      `Eliminar cobertura ${label || index + 1}`
+                      `Remove coverage ${label || index + 1}`
                     )}
                     chipAriaLabel={t(
                       "profile.editCoverageAria",
                       { name: label || index + 1 },
-                      `Haz clic para editar la cobertura ${label || index + 1}`
+                      `Click to edit coverage ${label || index + 1}`
                     )}
                     inputRef={isEditingTag ? collections.coverTagInputRef : undefined}
                   />

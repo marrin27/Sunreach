@@ -99,7 +99,7 @@ export function buildOpinionAfterNews({
                       <p className={styles.amaAnswerText}>{question.answer.text}</p>
                     </div>
                   ) : (
-                    <p className={styles.amaAnswerPending}>{t("feed.ama.noAnswersYet", {}, "Sin respuesta todavía.")}</p>
+                    <p className={styles.amaAnswerPending}>{t("feed.ama.noAnswersYet", {}, "No answer yet.")}</p>
                   )}
                 </div>
               </li>

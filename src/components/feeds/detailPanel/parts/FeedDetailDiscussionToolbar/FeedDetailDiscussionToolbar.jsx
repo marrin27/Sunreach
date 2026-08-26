@@ -46,11 +46,11 @@ export default function FeedDetailDiscussionToolbar({
         <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
           <input type="file" accept="image/*,video/*" multiple hidden onChange={onFileSelect} />
           <i className="fa-regular fa-image" aria-hidden="true"></i>
-          <span className={styles.discussionSwitchLabelSrOnly}>{t("composer.attachMediaLabel", {}, "Adjuntar multimedia")}</span>
+          <span className={styles.discussionSwitchLabelSrOnly}>{t("composer.attachMediaLabel", {}, "Attach media")}</span>
         </label>
         <button type="button" className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()} onClick={onToggleLinkInput}>
           <i className="fa-solid fa-link" aria-hidden="true"></i>
-          <span className={styles.discussionSwitchLabelSrOnly}>{t("composer.addLink", {}, "Añadir enlace")}</span>
+          <span className={styles.discussionSwitchLabelSrOnly}>{t("composer.addLink", {}, "Add link")}</span>
         </button>
       </div>
       <div className={styles.discussionFields}>
@@ -58,7 +58,7 @@ export default function FeedDetailDiscussionToolbar({
           <div className={styles.discussionMediaGrid}>
             {(discussionAttachments.media ?? []).map((media) => (
               <div key={media.id} className={styles.discussionMediaItem}>
-                <img src={media.url} alt={media.name ?? t("common.attachment", {}, "Adjunto")} className={styles.discussionMedia} />
+                <img src={media.url} alt={media.name ?? t("common.attachment", {}, "Attachment")} className={styles.discussionMedia} />
                 <button type="button" className={styles.discussionRemoveAttachment} onClick={() => onRemoveMedia(media.id)}>
                   <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
@@ -84,11 +84,11 @@ export default function FeedDetailDiscussionToolbar({
             <input type="url" value={discussionLinkDraft} onChange={(event) => onLinkDraftChange(event.target.value)} placeholder={t("ui.url.placeholder", {}, "https://")} />
             <div className={styles.discussionLinkActions}>
               <button type="button" className={styles.discussionLinkCancel} onClick={onToggleLinkInput}>{t("buttons.cancel", {}, "Cancel")}</button>
-              <button type="button" className={styles.discussionLinkConfirm} onClick={onConfirmLink} disabled={!discussionLinkDraft.trim()}>{t("buttons.add", {}, "Añadir")}</button>
+              <button type="button" className={styles.discussionLinkConfirm} onClick={onConfirmLink} disabled={!discussionLinkDraft.trim()}>{t("buttons.add", {}, "Add")}</button>
             </div>
           </div>
         ) : null}
-        {discussionError ? <p className={styles.discussionError}>{t("composer.attachmentsRequired", {}, "Añade al menos una evidencia multimedia o enlace.")}</p> : null}
+        {discussionError ? <p className={styles.discussionError}>{t("composer.attachmentsRequired", {}, "Add at least one evidence media or link.")}</p> : null}
       </div>
     </div>
   );

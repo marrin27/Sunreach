@@ -102,7 +102,7 @@ export default function FeedCommentThread({
           })}
         </ul>
       ) : (
-        <p className={threadStyles.commentReplyEmpty}>{t('comments.noRepliesYet', {}, 'No hay respuestas aún')}</p>
+        <p className={threadStyles.commentReplyEmpty}>{t('comments.noRepliesYet', {}, 'No replies yet')}</p>
       )}
       <div ref={replyPaginationSentinelRef} className={threadStyles.replyPaginationSentinel} aria-hidden="true" />
     </div>

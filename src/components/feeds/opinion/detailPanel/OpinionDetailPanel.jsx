@@ -122,7 +122,7 @@ export default function OpinionDetailPanel({
         <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
           <input className={styles.hiddenInput} type="file" accept="image/*,video/*" multiple />
           <i className="fa-regular fa-image" aria-hidden="true"></i>
-          <span className="sr-only">{t("composer.attachMediaLabel", {}, "Adjuntar multimedia")}</span>
+          <span className="sr-only">{t("composer.attachMediaLabel", {}, "Attach media")}</span>
         </label>
         <button
           type="button"
@@ -130,7 +130,7 @@ export default function OpinionDetailPanel({
           aria-pressed={false}
         >
           <i className="fa-solid fa-link" aria-hidden="true"></i>
-          <span className="sr-only">{t("composer.addLink", {}, "Añadir enlace")}</span>
+          <span className="sr-only">{t("composer.addLink", {}, "Add link")}</span>
         </button>
         {stanceSelectOptions.length ? (
           <div className={styles.commentComposerStanceRow}>
@@ -219,7 +219,7 @@ export default function OpinionDetailPanel({
     ? t("feed.opinionTypes.debate", {}, "Debate")
     : isAma
     ? t("feed.opinionTypes.ama", {}, "AMA")
-    : t("feed.opinionTypes.opinion", {}, "Opinión");
+    : t("feed.opinionTypes.opinion", {}, "Opinion");
   const amaStatusDetail = isAma
     ? t("feed.amaQuestionsCount", { count: amaQuestions.length }, "{{count}} preguntas")
     : "";

@@ -183,7 +183,7 @@ export function FeedMediaViewer({
     if (!currentItem) {
       return (
         <div className={styles.mediaEmpty}>
-          <p>{t('media.noGraphicContent', {}, 'No hay contenido gráfico disponible.')}</p>
+          <p>{t('media.noGraphicContent', {}, 'No graphic content available.')}</p>
         </div>
       );
     }
@@ -196,7 +196,7 @@ export function FeedMediaViewer({
               key={currentItem.id || currentItem.url}
               source={currentItem.url}
               poster={currentItem.poster}
-              alt={currentItem.alt || "Video de la publicación"}
+              alt={currentItem.alt || "Post video"}
               objectFit={currentItem.objectFit}
               onExpand={handleClose}
               variant="viewer"
@@ -225,7 +225,7 @@ export function FeedMediaViewer({
         <div className={styles.mediaContent}>
           <img
             src={currentItem.url}
-            alt={currentItem.alt || "Contenido visual de la publicación"}
+            alt={currentItem.alt || "Post visual content"}
             className={styles.mediaImage}
           />
         </div>
@@ -323,7 +323,7 @@ export function FeedMediaViewer({
       className={styles.overlay}
       role="dialog"
       aria-modal="true"
-      aria-label={t('media.viewerLabel', {}, 'Visor multimedia de la publicación')}
+      aria-label={t('media.viewerLabel', {}, 'Post media viewer')}
       onKeyDown={handleKeyDown}
       onClick={handleOverlayClick}
       tabIndex={-1}
@@ -396,7 +396,7 @@ export function FeedMediaViewer({
         {resolvedShowComments && DetailPanel && (
           <aside
             className={styles.commentsColumn}
-            aria-label={t("media.detailCommentsAria", {}, "Detalle y comments de la publicación")}
+            aria-label={t("media.detailCommentsAria", {}, "Post detail and comments")}
           >
             <NewsProfileProvider onOpenProfile={handleOpenProfile}>
               <OpinionProfileProvider onOpenProfile={handleOpenProfile}>

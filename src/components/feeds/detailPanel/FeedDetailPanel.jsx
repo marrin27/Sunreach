@@ -349,7 +349,7 @@ const resolvedNews = useMemo(
   };
 
   const detailPanelMain = (
-            <section className={styles.routeMainPanel} aria-label={t("feed.detailSectionLabel", {}, "Detalle de publicación")}>
+            <section className={styles.routeMainPanel} aria-label={t("feed.detailSectionLabel", {}, "Post detail")}>
               {detailPanelContent}
             </section>
           )

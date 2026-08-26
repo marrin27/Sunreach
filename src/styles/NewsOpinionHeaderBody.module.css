@@ -1,4 +1,4 @@
-/* Primitivas compartidas para cabeceras y body compactos en news/opinión/perfiles. */
+/* Shared primitives for compact headers and body in news/opinion/profiles. */
 .compactHeader {
   display: flex;
   align-items: flex-start;

@@ -231,11 +231,11 @@ export function useFeedDetailComposer({
   }, [discussionAttachments, isDiscussionMode]);
 
   const composerPlaceholder = isDiscussionMode
-    ? t("feed.discussionContributionPlaceholder", {}, "Escribe una contribution pública")
-    : t("feed.publicCommentPlaceholder", {}, "Escribe un comment público…");
+    ? t("feed.discussionContributionPlaceholder", {}, "Write a public contribution")
+    : t("feed.publicCommentPlaceholder", {}, "Write a public comment…");
   const composerAriaLabel = isDiscussionMode
-    ? t("feed.discussionComposerAria", {}, "Añade una discusión con evidencias")
-    : t("feed.publicCommentPlaceholder", {}, "Escribe un comment público");
+    ? t("feed.discussionComposerAria", {}, "Add a discussion with evidence")
+    : t("feed.publicCommentPlaceholder", {}, "Write a public comment");
   const composerSubmitLabel = isDiscussionMode
     ? t("feed.contributeAction", {}, "contribute")
     : isSubmittingInlineComment

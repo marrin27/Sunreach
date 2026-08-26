@@ -28,17 +28,17 @@ export default function ProfileEditorMediaSection({
   return (
     <EditorMediaSection
       fullBleed
-      ariaLabel={t("profile.customizeMediaAria", {}, "Personaliza las imágenes principales de tu perfil")}
+      ariaLabel={t("profile.customizeMediaAria", {}, "Customize your profile's main images")}
     >
       <EditorMediaStage>
         <EditorCoverUpload
           previewUrl={media.currentCoverPreview}
-          previewAlt={t("profile.bannerPreviewAlt", {}, "Previsualización  del banner")}
+          previewAlt={t("profile.bannerPreviewAlt", {}, "Banner preview")}
           imageStyle={buildCropImageStyle(editableProfile.coverCrop)}
           onRequestFile={() => media.coverFileInputRef.current?.click()}
           fileInputRef={media.coverFileInputRef}
           onFileChange={media.handleCoverFileChange}
-          actionLabel={t("profile.changeBanner", {}, "Cambiar banner")}
+          actionLabel={t("profile.changeBanner", {}, "Change banner")}
         />
 
         <div
@@ -49,7 +49,7 @@ export default function ProfileEditorMediaSection({
             {media.currentAvatarPreview ? (
               <img
                 src={media.currentAvatarPreview}
-                alt={t("profile.avatarPreviewAlt", {}, "Previsualización  del avatar")}
+                alt={t("profile.avatarPreviewAlt", {}, "Avatar preview")}
                 className={styles.avatarImage}
                 style={buildCropImageStyle(editableProfile.avatarCrop)}
               />
@@ -63,7 +63,7 @@ export default function ProfileEditorMediaSection({
             onRequestFile={() => media.avatarFileInputRef.current?.click()}
             fileInputRef={media.avatarFileInputRef}
             onFileChange={media.handleAvatarFileChange}
-            actionLabel={t("profile.changeAvatar", {}, "Cambiar avatar")}
+            actionLabel={t("profile.changeAvatar", {}, "Change avatar")}
           />
         </div>
       </EditorMediaStage>

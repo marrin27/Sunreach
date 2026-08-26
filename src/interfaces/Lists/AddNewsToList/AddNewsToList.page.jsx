@@ -78,15 +78,15 @@ export default function AddNewsToListView({
 
   const targetListName = getListDisplayName(targetList, t);
   const listHeadline = targetListName
-    ? t("search.addResultsTo", { listName: targetListName }, `Añadir a "${targetListName}"`)
-    : t("search.addResultsDefault", {}, "Añadir a la lista");
+    ? t("search.addResultsTo", { listName: targetListName }, `Add to "${targetListName}"`)
+    : t("search.addResultsDefault", {}, "Add to list");
 
   const queryLabel = isSearchMode
-    ? t("search.showingResults", { query: submittedQuery }, `Mostrando resultados para "${submittedQuery}"`)
-    : t("lists.showingProfilePosts", {}, "Mostrando publicaciones de tu perfil");
+    ? t("search.showingResults", { query: submittedQuery }, `Showing results for "${submittedQuery}"`)
+    : t("lists.showingProfilePosts", {}, "Showing posts from your profile");
 
   return (
-    <section className={styles.searchResults} aria-label={t("lists.addNewsAria", {}, "Añadir noticias a una lista")}>
+    <section className={styles.searchResults} aria-label={t("lists.addNewsAria", {}, "Add news to a list")}>
       <div className={scrollClasses} ref={resultsScrollRef}>
         
         {/* Sticky header */}
@@ -98,13 +98,13 @@ export default function AddNewsToListView({
             <IconButton
               className={styles.backButton}
               icon="fa-solid fa-arrow-left"
-              label={t("lists.backToList", {}, "Volver a la lista")}
+              label={t("lists.backToList", {}, "Back to list")}
               onClick={onBack}
             />
             <button
               type="button"
               className={styles.filterButton}
-              aria-label={t("search.filterResults", {}, "Filtrar resultados")}
+              aria-label={t("search.filterResults", {}, "Filter results")}
             >
               <i className="fa-solid fa-sliders" aria-hidden="true"></i>
             </button>
@@ -112,8 +112,8 @@ export default function AddNewsToListView({
               <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
               <input
                 type="search"
-                placeholder={t("aside.searchPlaceholder", {}, "Buscar noticias")}
-                aria-label={t("aside.searchAria", {}, "Buscar noticias")}
+                placeholder={t("aside.searchPlaceholder", {}, "Search news")}
+                aria-label={t("aside.searchAria", {}, "Search news")}
                 value={searchValue}
                 maxLength={SEARCH_INPUT_LIMITS.maxLength}
                 onChange={(e) => setSearchValue(e.target.value)}
@@ -141,7 +141,7 @@ export default function AddNewsToListView({
 
           {/* News list */}
           {activeResultSet.news.length > 0 ? (
-            <section aria-label={t("lists.availablePosts", {}, "Publicaciones disponibles")}>
+            <section aria-label={t("lists.availablePosts", {}, "Available posts")}>
               <FeedItemList
                 type={FEED_ITEM_TYPE.news}
                 items={activeResultSet.news}
@@ -151,7 +151,7 @@ export default function AddNewsToListView({
               />
             </section>
           ) : (
-            <p className={styles.emptyState}>{t("search.noResults", {}, "No hay publicaciones para mostrar todavía.")}</p>
+            <p className={styles.emptyState}>{t("search.noResults", {}, "No posts to show yet.")}</p>
           )}
         </div>
       </div>

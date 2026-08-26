@@ -62,7 +62,7 @@ export default function SearchResultsView() {
   const searchResultsMain = (
     <section
       className={`${exploreSharedStyles.exploreFeed} ${styles.searchResults}`.trim()}
-      aria-label={t("search.searchResults", {}, "Resultados de búsqueda")}
+      aria-label={t("search.searchResults", {}, "Search results")}
     >
       <div className={resultsScrollClassName.join(" ")} ref={resultsScrollRef}>
         {selectedNews ? (
@@ -70,7 +70,7 @@ export default function SearchResultsView() {
             news={selectedNews}
             className={styles.resultsDetailPanel}
             onBack={handleCloseNewsDetail}
-            backButtonAriaLabel={t("search.backToResults", {}, "Volver a los resultados")}
+            backButtonAriaLabel={t("search.backToResults", {}, "Back to results")}
             onEditNews={handleEditNews}
             visibilityRootRef={contentRegionRef}
             initialConversationMode={detailConversationMode}
@@ -86,7 +86,7 @@ export default function SearchResultsView() {
                 onSubmit={handleSubmit}
                 onClose={onBack}
                 maxLength={SEARCH_INPUT_LIMITS.maxLength}
-                filterAriaLabel={t("search.openFilters", {}, "Abrir filtros de búsqueda")}
+                filterAriaLabel={t("search.openFilters", {}, "Open search filters")}
                 classNames={{
                   searchRow: exploreSharedStyles.searchRow,
                   searchRowSearchResults: styles.searchHeader,
@@ -127,7 +127,7 @@ export default function SearchResultsView() {
 
               {activeSections.isEmpty ? (
                 <p className={styles.emptyState}>
-                  {t("search.noResults", {}, "No hay resultados disponibles en esta pestaña todavía.")}
+                  {t("search.noResults", {}, "No results available in this tab yet.")}
                 </p>
               ) : null}
             </div>

@@ -63,8 +63,8 @@ export default function TrendDetailPage({
       className={styles.detailMain}
       aria-label={
         resolvedTrend
-          ? t("explore.trendDetailAria", { topic: resolvedTrend.topic }, `Detalle ampliado de ${resolvedTrend.topic}`)
-          : t("explore.trendDetailFallbackAria", {}, "Detalle de tendencia")
+          ? t("explore.trendDetailAria", { topic: resolvedTrend.topic }, `Expanded detail of ${resolvedTrend.topic}`)
+          : t("explore.trendDetailFallbackAria", {}, "Trend detail")
       }
     >
       <div className={styles.scrollArea} ref={scrollAreaRef}>
@@ -72,12 +72,12 @@ export default function TrendDetailPage({
                         <IconButton
                           className={styles.backButton}
                           icon="fa-solid fa-arrow-left"
-                          label={t("explore.backToExplore", {}, "Volver a explorar")}
+                          label={t("explore.backToExplore", {}, "Back to explore")}
                           onClick={handleBack}
                         />
                         <div className={styles.headerContent}>
                           <h1 className={styles.detailTitle}>
-                            {resolvedTrend ? resolvedTrend.topic : t("explore.trendNotFoundTitle", {}, "Tendencia no encontrada")}
+                            {resolvedTrend ? resolvedTrend.topic : t("explore.trendNotFoundTitle", {}, "Trend not found")}
                           </h1>
                           {resolvedTrend ? (
                             <p className={styles.detailMeta}>{activityLabel}</p>
@@ -93,19 +93,19 @@ export default function TrendDetailPage({
                         </div>
                       ) : (
                         <p className={styles.detailBodyFallback}>
-                          {t("explore.trendNotFoundMessage", {}, "No hemos encontrado información sobre la tendencia seleccionada.")}
+                          {t("explore.trendNotFoundMessage", {}, "We couldn't find information about the selected trend.")}
                         </p>
                       )}
 
                       {trendNews.length > 0 ? (
                         <section
                           className={styles.detailNews}
-                          aria-label={t("explore.trendRelatedPostsLabel", {}, "Publicaciones vinculadas a la tendencia")}
+                          aria-label={t("explore.trendRelatedPostsLabel", {}, "Posts linked to the trend")}
                         >
                           <header className={styles.newsHeader}>
-                            <h2 className={styles.newsTitle}>{t("explore.conversationTitle", {}, "Conversación")}</h2>
+                            <h2 className={styles.newsTitle}>{t("explore.conversationTitle", {}, "Conversation")}</h2>
                             <TabsNav
-                              ariaLabel={t("explore.trendPostsFilterAria", {}, "Filtro de publicaciones de la tendencia")}
+                              ariaLabel={t("explore.trendPostsFilterAria", {}, "Trend posts filter")}
                               className={styles.newsTabs}
                               tabs={TREND_DETAIL_CONVERSATION_TABS}
                               activeTab={activeConversationTab}
@@ -132,9 +132,9 @@ export default function TrendDetailPage({
   ) : (
     <NewsDetailPanel
       news={selectedNews}
-      title={t("explore.newsTitle", {}, "Noticia")}
+      title={t("explore.newsTitle", {}, "News")}
       onBack={handleCloseNewsDetail}
-      backButtonAriaLabel={t("explore.backToTrendConversation", {}, "Volver a la conversación de la tendencia")}
+      backButtonAriaLabel={t("explore.backToTrendConversation", {}, "Back to the trend conversation")}
       showReplyButton={!isInlineComposerVisible}
       onReply={handleFocusInlineComposer}
       onEditNews={handleEditNews}

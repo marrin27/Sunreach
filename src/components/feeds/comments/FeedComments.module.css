@@ -1,10 +1,10 @@
 /*
- * Responsabilidades de este CSS central:
- * - layout del listado principal de comments;
- * - tokens compartidos por comments/respuestas;
- * - estados globales realmente comunes (hover/focus/active/compact).
+ * Responsibilities of this central CSS:
+ * - main comments list layout;
+ * - shared tokens for comments/replies;
+ * - truly common global states (hover/focus/active/compact).
  *
- * Los estilos propios de parts/ deben vivir en su módulo local.
+ * Styles specific to parts/ should live in their local module.
  */
 
 /* ========================================

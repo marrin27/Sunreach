@@ -81,8 +81,8 @@ export default function FeedComposerFooter(props) {
           type="button"
           className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
           onClick={onAddMediaClick}
-          title={t("composer.addMedia", {}, "Añadir imagen o vídeo")}
-          aria-label={t("composer.addMedia", {}, "Añadir imagen o vídeo")}
+          title={t("composer.addMedia", {}, "Add image or video")}
+          aria-label={t("composer.addMedia", {}, "Add image or video")}
         >
           <i className="fa-regular fa-image" aria-hidden="true"></i>
         </button>
@@ -99,8 +99,8 @@ export default function FeedComposerFooter(props) {
           type="button"
           className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}
           onClick={onToggleLinkInput}
-          title={t("composer.addLink", {}, "Añadir enlace")}
-          aria-label={t("composer.addLink", {}, "Añadir enlace")}
+          title={t("composer.addLink", {}, "Add link")}
+          aria-label={t("composer.addLink", {}, "Add link")}
           aria-pressed={activeEntry.isAddingLink}
         >
           <i className="fa-solid fa-link" aria-hidden="true"></i>
@@ -125,11 +125,11 @@ export default function FeedComposerFooter(props) {
       {shouldRequireAttachments ? (
         <div className={styles.composerAttachmentFeedback}>
           <span className={styles.composerHelper}>
-            {t("composer.attachmentsRequired", {}, "Añade al menos un recurso multimedia o un enlace.")}
+            {t("composer.attachmentsRequired", {}, "Add at least one media resource or link.")}
           </span>
           {activeEntry.attachmentError ? (
             <span className={styles.composerError} role="alert">
-              {t("composer.attachmentsRequiredError", {}, "Añade al menos un recurso multimedia o un enlace. Este campo no puede quedar vacío.")}
+              {t("composer.attachmentsRequiredError", {}, "Add at least one media resource or link. This field cannot be empty.")}
             </span>
           ) : null}
         </div>
@@ -156,7 +156,7 @@ export default function FeedComposerFooter(props) {
                 role="listbox"
                 ref={opinionTypeListRef}
                 className={sharedStyles.composerOpinionTypeList}
-                aria-label={t("composer.opinionFormat", {}, "Formato de opinión")}
+                aria-label={t("composer.opinionFormat", {}, "Opinion format")}
                 style={opinionTypeListStyle ?? undefined}
               >
                 {opinionTypeOptions.map((opt) => (
@@ -186,8 +186,8 @@ export default function FeedComposerFooter(props) {
           type="button"
           className={styles.composerAddPage}
           onClick={onAddPage}
-          title={t("composer.addPageTitle", {}, "Añade una nueva página a esta noticia")}
-          aria-label={t("composer.addPage", {}, "Añadir página")}
+          title={t("composer.addPageTitle", {}, "Add a new page to this post")}
+          aria-label={t("composer.addPage", {}, "Add page")}
           aria-disabled={!canAddPage}
           disabled={!canAddPage}
         >
@@ -199,7 +199,7 @@ export default function FeedComposerFooter(props) {
           disabled={!canPublish || isPublishing}
           aria-disabled={!canPublish || isPublishing}
         >
-          {isPublishing ? t("composer.publishing", {}, "Publicando...") : t("composer.publish", {}, "Publicar")}
+          {isPublishing ? t("composer.publishing", {}, "Publishing...") : t("composer.publish", {}, "Publish")}
         </button>
       </div>
     </div>

@@ -203,7 +203,7 @@ function BaseFeedItemCard({
       if (page.media) {
         const normalizedPageMainMedia = normalizeMediaItem(page.media, {
           idFallback: `${pageIdentifier}-media-main`,
-          defaultAlt: page.mediaAlt ?? "Contenido relacionado con la publicación",
+          defaultAlt: page.mediaAlt ?? "Content related to the post",
         });
 
         if (normalizedPageMainMedia) {
@@ -221,7 +221,7 @@ function BaseFeedItemCard({
       (page.attachments?.media ?? []).forEach((pageMedia) => {
         const normalizedPageMedia = normalizeMediaItem(pageMedia, {
           idFallback: `${pageIdentifier}-attachment-${localIndex}`,
-          defaultAlt: page.mediaAlt ?? "Contenido relacionado con la publicación",
+          defaultAlt: page.mediaAlt ?? "Content related to the post",
         });
 
         if (!normalizedPageMedia) return;

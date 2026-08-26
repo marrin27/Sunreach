@@ -39,7 +39,7 @@ export default function FeedComposerHeaderBar({ state, derived, actions, refs, d
           aria-pressed={composerMode === "noticia"}
         >
           <i className="fa-regular fa-newspaper" aria-hidden="true"></i>
-          <span>{t("tabs.news", {}, "Noticia")}</span>
+          <span>{t("tabs.news", {}, "News")}</span>
         </button>
         <button
           type="button"
@@ -52,7 +52,7 @@ export default function FeedComposerHeaderBar({ state, derived, actions, refs, d
           aria-pressed={composerMode === "opinion"}
         >
           <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
-          <span>{t("tabs.opinions", {}, "Opinión")}</span>
+          <span>{t("tabs.opinions", {}, "Opinion")}</span>
         </button>
       </div>
       {hasAvailableForums ? (
@@ -75,7 +75,7 @@ export default function FeedComposerHeaderBar({ state, derived, actions, refs, d
               role="listbox"
               ref={forumListRef}
               className={`${sharedStyles.composerOpinionTypeList} ${styles.composerForumList}`.trim()}
-              aria-label={t("composer.audience", {}, "A quién va dirigido")}
+              aria-label={t("composer.audience", {}, "Audience")}
               style={forumListStyle ?? undefined}
             >
               {!isForumAudienceLocked ? (
@@ -91,7 +91,7 @@ export default function FeedComposerHeaderBar({ state, derived, actions, refs, d
                   <span className={styles.composerForumOptionMedia} aria-hidden="true">
                     <i className="fa-solid fa-globe"></i>
                   </span>
-                  <span className={styles.composerForumOptionText}>{t("composer.allAudiences", {}, "Todas")}</span>
+                  <span className={styles.composerForumOptionText}>{t("composer.allAudiences", {}, "All")}</span>
                 </button>
               ) : null}
               {availableForums.map((forum) => (

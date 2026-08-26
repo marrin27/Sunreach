@@ -92,13 +92,13 @@ export function buildFallbackUser(normalizedHandle, fallbackUser = {}) {
       "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80",
     coverAlt:
       fallbackUser.coverAlt ||
-      "Fotografía abstracta utilizada como cabecera del perfil.",
+      "Abstract photograph used as profile header.",
     bio:
       fallbackUser.bio ||
-      "Este usuario no existe",
-    location: fallbackUser.location || "Ubicación no especificada",
+      "This user does not exist",
+    location: fallbackUser.location || "Location not specified",
     website: fallbackUser.website || null,
-    joined: fallbackUser.joined || "Sin fecha de incorporación visible",
+    joined: fallbackUser.joined || "No visible join date",
     stats: {
       following: fallbackUser.stats?.following ?? 0,
       followers: fallbackUser.stats?.followers ?? 0,

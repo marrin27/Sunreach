@@ -41,7 +41,7 @@ export default function FeedDetailPagesList({
             ref={isPageActive ? setActiveItemRef : null}
           >
             {renderMiniHeader(page, {
-              pageLabel: resolvedShowPageLabel ? `Página ${index + 2}` : null,
+              pageLabel: resolvedShowPageLabel ? `Page ${index + 2}` : null,
               showActions: false,
               entryIndex: index,
               hideTimestampDivider: true,

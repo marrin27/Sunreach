@@ -139,7 +139,7 @@
   align-self: flex-start;
 }
 
-/* En AddNewsToList este H1 es el "title" del header, así que lo igualamos a ResultsTitle */
+/* In AddNewsToList this H1 is the header "title", so we match it to ResultsTitle */
 .sectionTitle {
   font-size: 1.1rem;
   font-weight:700;

@@ -2,18 +2,18 @@
  * Public barrel for the `user` repository.
  *
  * Purpose:
- * - Proveer la frontera de acceso a los datos de usuarios usados en toda la
- *   aplicación (resolución por handle, hidración visual, normalización).
- * - Este módulo centraliza las utilidades canónicas de usuario.
+ * - Provide the access boundary for user data used throughout the
+ *   application (handle resolution, visual hydration, normalization).
+ * - This module centralizes canonical user utilities.
  *
  * Public exports (examples):
  * - `CURRENT_USER_HANDLE`, `CURRENT_USER`
  * - `getAllUsers()`, `getUserByHandle(handle)`, `findUserById(id)`
- * - `hydrateUserEntry(entry)`, normalizers y límites (`userLimits`)
+ * - `hydrateUserEntry(entry)`, normalizers and limits (`userLimits`)
  *
  * Import rule:
- * - Importar desde `@/repositories/user` (barrel público). No importar
- *   desde `@/repositories/user/selectors` ni otros sub-módulos.
+ * - Import from `@/repositories/user` (public barrel). Do not import
+ *   from `@/repositories/user/selectors` or other sub-modules.
  */
 
 export { MOCK_CURRENT_USER_HANDLE, getCurrentUser } from "./currentUser";

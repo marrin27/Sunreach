@@ -20,11 +20,11 @@
   height: 100%;
   max-width: 840px;
   width: 100%;
-  /*
-   * Exponemos la misma referencia al offset superior y fijamos la altura mínima
-   * de la cabecera principal para reutilizar ambos valores al alinear las
-   * cabeceras anidadas durante el scroll.
-   */
+   /*
+    * We expose the same top offset reference and set the minimum height
+    * of the main header to reuse both values when aligning nested
+    * headers during scroll.
+    */
   --sticky-header-offset: 0px;
   --detail-header-height: 80px;
   --detail-header-safe-area: var(--detail-header-height, 112px);
@@ -45,10 +45,10 @@
   overflow: visible;
 }
 
-/* Cabecera fija que replica el estilo del detalle de Home con botón de regreso. */
+/* Fixed header replicating the Home detail style with back button. */
 .detailHeader {
   position: sticky;
-  /* Mantiene visible el título de la tendencia mientras se recorre el detalle. */
+  /* Keeps the trend title visible while scrolling through the detail. */
   top: var(--sticky-header-offset, 0px);
   z-index: 8;
   display: flex;
@@ -56,9 +56,9 @@
   gap: 16px;
   padding: 16px 24px 0px;
   /*
-   * Reservamos una altura mínima conocida para que el cálculo de desplazamiento
-   * de la cabecera de conversación sea estable aunque el título ocupe dos
-   * líneas.
+   * We reserve a known minimum height so the scroll offset calculation
+   * for the conversation header is stable even if the title takes two
+   * lines.
    */
   border-bottom: 1px solid var(--border-color);
   background-color: var(--color-surface-translucent);
@@ -116,11 +116,11 @@
   padding: 0px 0 32px;
 }
 
-/* Encabezado de la sección de conversación con las pestañas alineadas a la derecha. */
+/* Conversation section header with tabs aligned to the right. */
 .newsHeader {
   /*
-   * La cabecera de la conversación se apoya justo debajo del encabezado
-   * principal cuando ambos permanecen fijos durante el scroll.
+   * The conversation header sits just below the main header
+   * when both remain fixed during scroll.
    */
   top: calc(
     var(--sticky-header-offset, 0px) + var(--detail-header-safe-area, 112px)

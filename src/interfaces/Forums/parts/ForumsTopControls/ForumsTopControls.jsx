@@ -28,7 +28,7 @@ export default function ForumsTopControls({
   return (
     <div className={styles.stickyRegion}>
       <form className={styles.searchRow} onSubmit={handleSearchSubmit}>
-        <button type="button" className={styles.filterButton} aria-label={t("forums.openFilters", {}, "Abrir filtros de forums")}>
+        <button type="button" className={styles.filterButton} aria-label={t("forums.openFilters", {}, "Open forum filters")}>
           <i className="fa-solid fa-sliders" aria-hidden="true"></i>
         </button>
         <label className={styles.search}>
@@ -36,8 +36,8 @@ export default function ForumsTopControls({
           <div className={styles.searchField}>
             <input
               type="search"
-              placeholder={t("forums.searchForums", {}, "Buscar forums")}
-              aria-label={t("forums.searchForums", {}, "Buscar forums")}
+              placeholder={t("forums.searchForums", {}, "Search forums")}
+              aria-label={t("forums.searchForums", {}, "Search forums")}
               value={searchValue}
               maxLength={searchMaxLength}
               onChange={(event) => setSearchValue(event.target.value)}
@@ -48,14 +48,14 @@ export default function ForumsTopControls({
         <button
           type="button"
           className={styles.createForumButton}
-          aria-label={t("forums.createForum", {}, "Crear forum")}
+          aria-label={t("forums.createForum", {}, "Create forum")}
           onClick={handleOpenCreateForumModal}
         >
           <i className="fa-solid fa-plus" aria-hidden="true"></i>
         </button>
       </form>
 
-      <div className={styles.tablist} role="tablist" aria-label={t("forums.sections", {}, "Secciones de forums")}>
+      <div className={styles.tablist} role="tablist" aria-label={t("forums.sections", {}, "Forum sections")}>
         {forumsMainTabs.map((tab) => {
           const isActive = tab.id === activeTab;
           const tabLabel = t(tab.labelKey, {}, tab.fallbackLabel ?? tab.label ?? tab.id);
@@ -78,7 +78,7 @@ export default function ForumsTopControls({
         <SecondaryTopicFilterBar
           items={forumsTopicFilters}
           activeId={activeTopicFilter}
-          ariaLabel={t("forums.suggestedTopics", {}, "Temáticas sugeridas")}
+          ariaLabel={t("forums.suggestedTopics", {}, "Suggested topics")}
           onSelect={onSelectTopicFilter}
         />
       ) : null}

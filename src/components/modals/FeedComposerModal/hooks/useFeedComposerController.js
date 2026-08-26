@@ -531,8 +531,8 @@ export function useFeedComposerController({
   const canAddPage = shouldRequireAttachments ? !contentIsEmpty && !attachmentsAreEmpty : !contentIsEmpty;
   const hasPages = composerDraft.pages.length > 0;
   const topicButtonTitle = activeEntry.topicValue
-    ? t("composer.editTopicOptional", {}, "Editar temática (opcional)")
-    : t("composer.addTopicOptional", {}, "Añadir temática (opcional)");
+    ? t("composer.editTopicOptional", {}, "Edit topic (optional)")
+    : t("composer.addTopicOptional", {}, "Add topic (optional)");
   const composerEntries = [
     { entry: composerDraft, pageIndex: null },
     ...composerDraft.pages.map((page, index) => ({

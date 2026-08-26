@@ -182,11 +182,11 @@ export function UserListsProvider({ children }) {
             handle: currentUser.handle,
             isCurrentUser: true,
           }
-        : { displayName: "Tú", handle: "@tu_cuenta", isCurrentUser: true };
+        : { displayName: "You", handle: "@your_account", isCurrentUser: true };
 
       const nextList = normalizeList({
         id: nextId,
-        name: baseValues.name?.trim() || "Nueva lista",
+        name: baseValues.name?.trim() || "New list",
         description: baseValues.description?.trim() || "",
         visibility: baseValues.visibility || "public",
         createdBy: creator,

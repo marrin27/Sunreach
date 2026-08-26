@@ -6,8 +6,8 @@
   background: var(--color-text-primary);
   --video-radius: 16px;
 
-  /* Para vídeo + scroll + backdrop-filter, contain:paint suele provocar jitter */
-  contain: layout style; /* opcional y más “seguro” que paint */
+  /* For video + scroll + backdrop-filter, contain:paint usually causes jitter */
+  contain: layout style; /* optional and safer than paint */
 }
 
 .inlineVariant {

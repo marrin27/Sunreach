@@ -53,8 +53,8 @@
   align-items: center;
   justify-content: center;
 
-  /* Tamaño ajustado sin desbordar el toast */
-  padding: 4px 10px; /* vertical suave, horizontal discreto */
+  /* Adjusted size without overflowing the toast */
+  padding: 4px 10px; /* smooth vertical, discreet horizontal */
 
   font-size: 1rem;
   font-weight: 600;
