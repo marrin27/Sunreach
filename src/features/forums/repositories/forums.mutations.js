@@ -321,11 +321,11 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
     bannerUrl:
       bannerUrl ??
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: `Banner del forum ${title}`,
+    bannerAlt: `Banner for the forum ${title}`,
     createdBy: creatorUser,
     memberCount: 1,
     discussionCount: 0,
-    tabs: ["para-ti", "nacional"],
+    tabs: ["for-you", "national"],
     rules: normalizedRules,
     members: [
       {

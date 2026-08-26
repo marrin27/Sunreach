@@ -5,7 +5,7 @@ import { I18nProvider } from "@/i18n/I18nContext";
 import FeedComposerModal from "../FeedComposerModal";
 
 const currentUser = {
-  displayName: "Redacción 24/7",
+  displayName: "Newsroom 24/7",
   handle: "@tu_redaccion",
   initials: "TU",
 };
@@ -38,7 +38,7 @@ function switchToPollMode() {
 }
 
 describe("FeedComposerModal polls", () => {
-  it("activa encuesta, edita opciones, añade y elimina opción", () => {
+  it("activates poll, edits options, adds and removes option", () => {
     renderComposer();
 
     switchToPollMode();
@@ -57,15 +57,15 @@ describe("FeedComposerModal polls", () => {
     expect(screen.getByPlaceholderText(/Option 1/i)).toHaveValue("No");
   });
 
-  it("no permite publicar encuesta inválida al enviar el formulario", () => {
+  it("does not allow publishing invalid poll on form submit", () => {
     const { container, onPublish } = renderComposer();
 
     fireEvent.change(screen.getByPlaceholderText(/What's happening/i), {
-      target: { value: "Pregunta para la comunidad" },
+      target: { value: "Question for the community" },
     });
     switchToPollMode();
     fireEvent.change(screen.getByPlaceholderText(/Option 1/i), {
-      target: { value: "Única opción" },
+      target: { value: "Only option" },
     });
     fireEvent.submit(container.querySelector("form"));
 
@@ -75,18 +75,18 @@ describe("FeedComposerModal polls", () => {
     ).toBeInTheDocument();
   });
 
-  it("publica payload con poll correcto", async () => {
+  it("publishes payload with correct poll", async () => {
     const { onClose, onPublish } = renderComposer();
 
     fireEvent.change(screen.getByPlaceholderText(/What's happening/i), {
-      target: { value: "¿Qué formato prefieres?" },
+      target: { value: "What format do you prefer?" },
     });
     switchToPollMode();
     fireEvent.change(screen.getByPlaceholderText(/Option 1/i), {
       target: { value: "Audio" },
     });
     fireEvent.change(screen.getByPlaceholderText(/Option 2/i), {
-      target: { value: "Texto" },
+      target: { value: "Text" },
     });
     fireEvent.click(screen.getByLabelText(/Multiple choice/i));
     fireEvent.change(screen.getByLabelText(/Duration/i), {
@@ -101,23 +101,23 @@ describe("FeedComposerModal polls", () => {
           opinion: {
             type: "poll",
             poll: {
-              options: ["Audio", "Texto"],
+              options: ["Audio", "Text"],
               allowsMultiple: true,
               endsAt: expect.any(String),
             },
           },
-          text: "¿Qué formato prefieres?",
+          text: "What format do you prefer?",
         })
       );
     });
     expect(onClose).toHaveBeenCalledWith({ published: true });
   });
 
-  it("al desactivar encuesta publica opinion sin poll", async () => {
+  it("when deactivating poll publishes opinion without poll", async () => {
     const { onPublish } = renderComposer();
 
     fireEvent.change(screen.getByPlaceholderText(/What's happening/i), {
-      target: { value: "Opinión sin encuesta" },
+      target: { value: "Opinion without poll" },
     });
     switchToPollMode();
     fireEvent.change(screen.getByPlaceholderText(/Option 1/i), {

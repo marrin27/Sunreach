@@ -18,7 +18,7 @@ export const FORUMS_MAIN_TABS = [
  * fields are kept explicit.
  */
 export const FORUMS_TOPIC_FILTERS = [
-  { id: "para-ti", labelKey: "forums.topicFilters.forYou", fallbackLabel: "For you", sourceTab: "for-you" },
+  { id: "for-you", labelKey: "forums.topicFilters.forYou", fallbackLabel: "For you", sourceTab: "for-you" },
   { id: "tecnologia", labelKey: "forums.topicFilters.technology", fallbackLabel: "Technology", sourceTab: "technology" },
   { id: "economia", labelKey: "forums.topicFilters.economy", fallbackLabel: "Economy", sourceTab: "economy" },
   { id: "ciencia", labelKey: "forums.topicFilters.science", fallbackLabel: "Science", sourceTab: "science" },

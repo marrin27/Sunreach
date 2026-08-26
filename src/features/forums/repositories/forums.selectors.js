@@ -24,7 +24,7 @@ function normalizeForumRouteToken(value) {
  *
  * Falls back to every forum when the tab does not define an explicit order.
  *
- * @param {string} tabId - Forum tab identifier such as `para-ti` or `nacional`.
+ * @param {string} tabId - Forum tab identifier such as `for-you` or `national`.
  * @returns {Array<Object>} Hydrated forum records for the requested tab.
  */
 export const getForumsForTab = (tabId) => {

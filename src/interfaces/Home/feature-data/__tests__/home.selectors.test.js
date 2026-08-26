@@ -5,12 +5,12 @@ import {
 } from "../home.selectors";
 
 describe("home.selectors", () => {
-  it("buildSubscriptions maneja news sin handle", () => {
+  it("buildSubscriptions handles news without handle", () => {
     const followingUserIndex = buildFollowingUserIndex([]);
     const newsCollection = [
       {
         id: "news-1",
-        displayName: "Canal Central",
+        displayName: "Central Channel",
         newsedAt: "2026-01-15T10:00:00.000Z",
       },
     ];
@@ -23,20 +23,20 @@ describe("home.selectors", () => {
 
     expect(subscriptions).toHaveLength(1);
     expect(subscriptions[0]).toMatchObject({
-      id: "Canal Central",
-      displayName: "Canal Central",
+      id: "Central Channel",
+      displayName: "Central Channel",
       handle: null,
-      initials: "CA",
+      initials: "CC",
       hasUnseenContent: false,
     });
   });
 
-  it("buildSubscriptions elimina duplicados por handle y displayName", () => {
+  it("buildSubscriptions removes duplicates by handle and displayName", () => {
     const followingUsers = [
       {
         id: "profile-1",
-        displayName: "Agencia Uno",
-        handle: "@agenciauno",
+        displayName: "Agency One",
+        handle: "@agencyone",
         hasUnseenContent: true,
       },
     ];
@@ -45,21 +45,21 @@ describe("home.selectors", () => {
     const newsCollection = [
       {
         id: "news-1",
-        displayName: "Agencia Uno",
-        handle: "@agenciauno",
+        displayName: "Agency One",
+        handle: "@agencyone",
       },
       {
         id: "news-2",
-        displayName: "Agencia Uno",
-        handle: "@agenciauno",
+        displayName: "Agency One",
+        handle: "@agencyone",
       },
       {
         id: "news-3",
-        displayName: "Editorial Local",
+        displayName: "Local Editorial",
       },
       {
         id: "news-4",
-        displayName: "Editorial Local",
+        displayName: "Local Editorial",
       },
     ];
 
@@ -71,24 +71,24 @@ describe("home.selectors", () => {
 
     expect(subscriptions).toHaveLength(2);
     expect(subscriptions[0]).toMatchObject({
-      id: "@agenciauno",
+      id: "@agencyone",
       hasUnseenContent: true,
     });
     expect(subscriptions[1]).toMatchObject({
-      id: "Editorial Local",
+      id: "Local Editorial",
       handle: null,
     });
   });
 
-  it("filterTimelineNews respeta suscripción activa y sin filtro", () => {
+  it("filterTimelineNews respects active subscription and no filter", () => {
     const news = [
-      { id: "news-1", displayName: "Agencia Uno", handle: "@agenciauno" },
-      { id: "news-2", displayName: "Editorial Local" },
-      { id: "news-3", displayName: "Agencia Uno", handle: "@agenciauno" },
+      { id: "news-1", displayName: "Agency One", handle: "@agencyone" },
+      { id: "news-2", displayName: "Local Editorial" },
+      { id: "news-3", displayName: "Agency One", handle: "@agencyone" },
     ];
 
     expect(filterTimelineNews(news, null)).toEqual(news);
-    expect(filterTimelineNews(news, "@agenciauno")).toEqual([
+    expect(filterTimelineNews(news, "@agencyone")).toEqual([
       news[0],
       news[2],
     ]);

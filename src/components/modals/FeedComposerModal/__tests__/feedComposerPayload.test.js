@@ -9,7 +9,7 @@ import { createComposerDraft, createComposerEntry } from "../state/feedComposerD
 function buildDraft(overrides = {}) {
   return {
     ...createComposerDraft(),
-    contentValue: "  Texto principal  ",
+    contentValue: "  Main text  ",
     mediaItems: [],
     linkItems: [],
     topicValue: "",
@@ -19,18 +19,18 @@ function buildDraft(overrides = {}) {
 }
 
 describe("feedComposerPayload", () => {
-  it("construye payload con texto simple", () => {
+  it("builds payload with simple text", () => {
     const payload = buildFeedComposerPayload({
       composerDraft: buildDraft(),
-      composerMode: "noticia",
+      composerMode: "news",
       opinionType: "default",
     });
 
     expect(payload).toEqual({
-      mode: "noticia",
+      mode: "news",
       opinion: null,
       topic: null,
-      text: "Texto principal",
+      text: "Main text",
       media: [],
       links: [],
       forumVisibility: null,
@@ -38,31 +38,31 @@ describe("feedComposerPayload", () => {
     });
   });
 
-  it("construye payload con enlace y forumVisibility", () => {
+  it("builds payload with link and forumVisibility", () => {
     const payload = buildFeedComposerPayload({
       composerDraft: buildDraft({
-        linkItems: [{ id: "link-1", url: "https://noticias.local/contexto" }],
+        linkItems: [{ id: "link-1", url: "https://news.local/context" }],
       }),
-      composerMode: "noticia",
+      composerMode: "news",
       selectedForumIds: ["forum-1"],
     });
 
-    expect(payload.links).toEqual(["https://noticias.local/contexto"]);
+    expect(payload.links).toEqual(["https://news.local/context"]);
     expect(payload.forumVisibility).toEqual({
       forumIds: ["forum-1"],
       onlyInForum: true,
     });
   });
 
-  it("construye payload con media y paginas", () => {
+  it("builds payload with media and pages", () => {
     const payload = buildFeedComposerPayload({
       composerDraft: buildDraft({
         mediaItems: [
           {
             id: "media-1",
-            name: "foto.jpg",
+            name: "photo.jpg",
             type: "image",
-            previewUrl: "blob:foto",
+            previewUrl: "blob:photo",
             aspectRatio: "1 / 1",
             objectFit: "cover",
             crop: { rect: { x: 0, y: 0, width: 1, height: 1 }, zoom: 1 },
@@ -71,22 +71,22 @@ describe("feedComposerPayload", () => {
         pages: [
           {
             ...createComposerEntry(),
-            contentValue: " Página extra ",
-            topicValue: "  contexto  ",
-            linkItems: [{ id: "link-page", url: "https://noticias.local/page" }],
+            contentValue: " Extra page ",
+            topicValue: "  context  ",
+            linkItems: [{ id: "link-page", url: "https://news.local/page" }],
           },
         ],
       }),
-      composerMode: "noticia",
+      composerMode: "news",
       timestampFactory: () => 123,
     });
 
     expect(payload.media).toEqual([
       {
         id: "media-1",
-        name: "foto.jpg",
+        name: "photo.jpg",
         type: "image",
-        previewUrl: "blob:foto",
+        previewUrl: "blob:photo",
         aspectRatio: "1 / 1",
         objectFit: "cover",
         crop: { rect: { x: 0, y: 0, width: 1, height: 1 }, zoom: 1 },
@@ -95,17 +95,17 @@ describe("feedComposerPayload", () => {
     expect(payload.pages).toEqual([
       {
         id: "draft-page-modal-0-123",
-        topic: "contexto",
-        text: "Página extra",
+        topic: "context",
+        text: "Extra page",
         media: [],
-        links: ["https://noticias.local/page"],
+        links: ["https://news.local/page"],
       },
     ]);
   });
 
-  it("construye payload con poll o poll null segun opinionType", () => {
+  it("builds payload with poll or poll null based on opinionType", () => {
     const pollPayload = {
-      options: ["Audio", "Texto"],
+      options: ["Audio", "Text"],
       allowsMultiple: true,
       endsAt: "2026-01-01T00:00:00.000Z",
     };
@@ -126,7 +126,7 @@ describe("feedComposerPayload", () => {
     expect(defaultOpinion.opinion).toEqual({ type: "default", poll: null });
   });
 
-  it("detecta entradas invalidas y marca errores de publicacion", () => {
+  it("detects invalid entries and marks publication errors", () => {
     const invalidDraft = buildDraft({
       contentValue: "",
       mediaItems: [],
@@ -134,7 +134,7 @@ describe("feedComposerPayload", () => {
       pages: [
         {
           ...createComposerEntry(),
-          contentValue: "Página sin adjunto",
+          contentValue: "Page without attachment",
           mediaItems: [],
           linkItems: [],
         },

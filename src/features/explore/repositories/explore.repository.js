@@ -89,7 +89,7 @@ export function listCommunityVoices() {
  */
 export function getExploreParaTiTopTrends(limit = 3) {
   const paraTiEntries =
-    exploreTimelinesSource["para-ti"]?.entries ?? [];
+    exploreTimelinesSource["for-you"]?.entries ?? [];
 
   return paraTiEntries.slice(0, limit).map((trend) => ({
     id: trend.id,

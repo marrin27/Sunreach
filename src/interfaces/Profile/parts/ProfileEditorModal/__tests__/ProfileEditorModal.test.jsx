@@ -29,16 +29,16 @@ jest.mock("@/components/modals/MediaCropModal", () => ({
 
 const baseProfile = {
   id: "profile-1",
-  displayName: "Redacción 24/7",
+  displayName: "Newsroom 24/7",
   handle: "@tu_redaccion",
-  bio: "Bio original",
+  bio: "Original bio",
   location: "Madrid",
-  website: "https://noticias.local",
-  email: "hola@noticias.local",
+  website: "https://news.local",
+  email: "hello@news.local",
   avatarUrl: "https://cdn/avatar.jpg",
   coverImage: "https://cdn/cover.jpg",
-  highlights: ["Premio local"],
-  tags: ["Tecnología"],
+  highlights: ["Local award"],
+  tags: ["Technology"],
 };
 
 function renderModal(props = {}) {
@@ -72,48 +72,48 @@ describe("ProfileEditorModal", () => {
     global.FileReader = MockFileReader;
   });
 
-  it("renderiza valores iniciales", () => {
+  it("renders initial values", () => {
     renderModal();
 
-    expect(screen.getByLabelText("Name")).toHaveValue("Redacción 24/7");
-    expect(screen.getByLabelText("Bio")).toHaveValue("Bio original");
+    expect(screen.getByLabelText("Name")).toHaveValue("Newsroom 24/7");
+    expect(screen.getByLabelText("Bio")).toHaveValue("Original bio");
     expect(screen.getByLabelText("Location")).toHaveValue("Madrid");
-    expect(screen.getByLabelText("Website")).toHaveValue("https://noticias.local");
-    expect(screen.getByLabelText("Email")).toHaveValue("hola@noticias.local");
-    expect(screen.getByDisplayValue("Premio local")).toBeInTheDocument();
-    expect(screen.getByText("Tecnología")).toBeInTheDocument();
+    expect(screen.getByLabelText("Website")).toHaveValue("https://news.local");
+    expect(screen.getByLabelText("Email")).toHaveValue("hello@news.local");
+    expect(screen.getByDisplayValue("Local award")).toBeInTheDocument();
+    expect(screen.getByText("Technology")).toBeInTheDocument();
   });
 
-  it("permite editar campos y guarda datos saneados", () => {
+  it("allows editing fields and saves sanitized data", () => {
     const { onRequestClose, onSave } = renderModal();
 
     fireEvent.change(screen.getByLabelText("Name"), {
-      target: { value: "Redacción actualizada" },
+      target: { value: "Updated newsroom" },
     });
     fireEvent.change(screen.getByLabelText("Bio"), {
-      target: { value: "Nueva bio" },
+      target: { value: "New bio" },
     });
-    fireEvent.change(screen.getByDisplayValue("Premio local"), {
-      target: { value: "  Premio actualizado  " },
+    fireEvent.change(screen.getByDisplayValue("Local award"), {
+      target: { value: "  Updated award  " },
     });
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(onSave).toHaveBeenCalledWith(
       expect.objectContaining({
-        displayName: "Redacción actualizada",
-        bio: "Nueva bio",
-        highlights: ["Premio actualizado"],
-        tags: ["Tecnología"],
+        displayName: "Updated newsroom",
+        bio: "New bio",
+        highlights: ["Updated award"],
+        tags: ["Technology"],
       })
     );
     expect(onRequestClose).toHaveBeenCalledTimes(1);
   });
 
-  it("cancelar cierra sin guardar", () => {
+  it("cancel closes without saving", () => {
     const { onRequestClose, onSave } = renderModal();
 
     fireEvent.change(screen.getByLabelText("Name"), {
-      target: { value: "Cambio descartado" },
+      target: { value: "Discarded change" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
 
@@ -121,7 +121,7 @@ describe("ProfileEditorModal", () => {
     expect(onRequestClose).toHaveBeenCalledTimes(1);
   });
 
-  it("conserva flujo de avatar con crop antes de guardar", () => {
+  it("preserves avatar flow with crop before saving", () => {
     const { container, onSave } = renderModal();
     const fileInputs = container.querySelectorAll('input[type="file"]');
     const avatarInput = fileInputs[1];

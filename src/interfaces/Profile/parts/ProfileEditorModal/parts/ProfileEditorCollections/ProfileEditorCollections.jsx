@@ -55,12 +55,12 @@ export default function ProfileEditorCollections({
                   onChange={(event) =>
                     collections.handleHighlightChange(index, event.target.value)
                   }
-                  placeholder={t("profile.recognitionPlaceholder", {}, "Reconocimiento obtenido")}
+                  placeholder={t("profile.recognitionPlaceholder", {}, "Recognition obtained")}
                 />
                 <EditorEditableActions>
                   <EditorRemoveButton
                     onClick={() => collections.handleRemoveHighlight(index)}
-                    label={t("profile.removeRecognition", {}, "Eliminar reconocimiento")}
+                     label={t("profile.removeRecognition", {}, "Remove recognition")}
                   />
                 </EditorEditableActions>
               </EditorEditableItem>
@@ -105,7 +105,7 @@ export default function ProfileEditorCollections({
                     onEditRequest={() => collections.handleStartEditingCoverTag(index)}
                     placeholder={t("profile.coveragePlaceholder", {}, "Coverage...")}
                     maxLength={TAG_CHIP_LIMITS.maxLength}
-                    confirmLabel={t("buttons.save", {}, "Guardar")}
+                     confirmLabel={t("buttons.save", {}, "Save")}
                     cancelLabel={t("buttons.cancel", {}, "Cancel")}
                     removeAriaLabel={t(
                       "profile.removeCoverageAria",

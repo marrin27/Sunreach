@@ -76,7 +76,7 @@ export default function useForumsHydration({
     hydratedTabRef.current = routeIdentity;
     setActiveTab(nextTab);
     setActiveForumId(resolvedInitialActiveForumId ?? null);
-    setActiveTopicFilter(resolvedInitialActiveTopicFilter ?? "para-ti");
+    setActiveTopicFilter(resolvedInitialActiveTopicFilter ?? "for-you");
 
     onHydrationDebug?.("hydrateTab:applied", {
       routeIdentity,

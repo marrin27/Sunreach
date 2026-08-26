@@ -45,7 +45,7 @@ export function ExploreViewRouteView({
       pageKey="explore"
       providerKey={() => pathname}
       scope={{
-        routeKey: `explore:${resolvedTab ?? "para-ti"}`,
+        routeKey: `explore:${resolvedTab ?? "for-you"}`,
         initialActiveTab: resolvedTab,
       }}
       getPageProps={() => ({

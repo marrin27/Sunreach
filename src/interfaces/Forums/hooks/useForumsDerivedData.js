@@ -43,7 +43,7 @@ export default function useForumsDerivedData({
 
   const suggestedForums = useMemo(() => {
     const selectedTopic = FORUMS_TOPIC_FILTERS.find((topic) => topic.id === activeTopicFilter);
-    return getForumsForTab(selectedTopic?.sourceTab ?? "para-ti");
+    return getForumsForTab(selectedTopic?.sourceTab ?? "for-you");
   }, [activeTopicFilter]);
 
   const forumsForSearch = activeTab === "home" || activeTab === "my-forums" ? forumsHomeForums : suggestedForums;

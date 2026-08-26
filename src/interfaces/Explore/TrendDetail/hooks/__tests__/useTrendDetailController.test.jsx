@@ -39,7 +39,7 @@ function buildWrapper({ openFeedDetail = null, onInteractionReady = null } = {})
 }
 
 describe("useTrendDetailController", () => {
-  it("apertura externa usa openFeedDetail routed", () => {
+  it("external opening uses openFeedDetail routed", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     let interactionApi = null;
     const wrapper = buildWrapper({
@@ -49,7 +49,7 @@ describe("useTrendDetailController", () => {
       },
     });
     const { result } = renderHook(
-      () => useTrendDetailController({ trendId: "para-ti-1", onCloseTrend: jest.fn() }),
+      () => useTrendDetailController({ trendId: "for-you-1", onCloseTrend: jest.fn() }),
       { wrapper }
     );
     const news = result.current.trendNews[0];
@@ -69,11 +69,11 @@ describe("useTrendDetailController", () => {
     expect(result.current.selectedNews).toBeNull();
   });
 
-  it("card-click interno sigue usando TrendDetailFeedAdapter con originPath de tendencia", () => {
+  it("internal card-click continues using TrendDetailFeedAdapter with trend originPath", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const wrapper = buildWrapper({ openFeedDetail });
     const { result } = renderHook(
-      () => useTrendDetailController({ trendId: "para-ti-1", onCloseTrend: jest.fn() }),
+      () => useTrendDetailController({ trendId: "for-you-1", onCloseTrend: jest.fn() }),
       { wrapper }
     );
     const news = result.current.trendNews[0];
@@ -85,15 +85,15 @@ describe("useTrendDetailController", () => {
     expect(openFeedDetail).toHaveBeenCalledWith({
       entityType: "news",
       entity: news,
-      options: { originPath: "/explore/trend/para-ti-1" },
+      options: { originPath: "/explore/trend/for-you-1" },
     });
   });
 
-  it("media-click interno conserva originPath y mediaId", () => {
+  it("internal media-click preserves originPath and mediaId", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const wrapper = buildWrapper({ openFeedDetail });
     const { result } = renderHook(
-      () => useTrendDetailController({ trendId: "para-ti-1", onCloseTrend: jest.fn() }),
+      () => useTrendDetailController({ trendId: "for-you-1", onCloseTrend: jest.fn() }),
       { wrapper }
     );
     const news = result.current.trendNews[0];
@@ -111,7 +111,7 @@ describe("useTrendDetailController", () => {
       options: {
         mediaId: "trend-media-1",
         mediaType: "video",
-        originPath: "/explore/trend/para-ti-1",
+        originPath: "/explore/trend/for-you-1",
       },
     });
   });

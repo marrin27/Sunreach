@@ -13,7 +13,7 @@ const baseNews = {
   initials: "AP",
   avatarUrl: "",
   newsedAt: "2026-01-20T10:00:00.000Z",
-  text: "News de prueba para contrato de estilos",
+  text: "Test news for style contract",
   media: null,
   attachments: {
     media: [],
@@ -31,7 +31,7 @@ const baseNews = {
 const baseOpinion = {
   id: "opinion-contract-1",
   newsedAt: "2026-01-20T10:00:00.000Z",
-  context: "Opinión de prueba para validar header y card",
+  context: "Test opinion to validate header and card",
   status: "active",
   participantCount: 12,
   format: "default",
@@ -52,8 +52,8 @@ const baseOpinion = {
     allowMultiple: false,
     endsAt: null,
     options: [
-      { id: "opt-1", label: "Primera opción", votes: 5 },
-      { id: "opt-2", label: "Segunda opción", votes: 3 },
+      { id: "opt-1", label: "First option", votes: 5 },
+      { id: "opt-2", label: "Second option", votes: 3 },
     ],
   },
 };
@@ -74,7 +74,7 @@ const newsWithMedia = {
     id: "media-contract-1",
     url: "https://cdn.example.com/news-contract-media.jpg",
     type: "image",
-    alt: "Imagen de contrato",
+    alt: "Contract image",
   },
   attachments: {
     media: [],
@@ -83,7 +83,7 @@ const newsWithMedia = {
 };
 
 describe("Feed styles contract", () => {
-  test("news usa clases new-only de card y header", () => {
+  test("news uses new-only classes of card and header", () => {
     const { container } = renderWithProviders(<NewsCard news={baseNews} />);
 
     const article = container.querySelector("article");
@@ -96,11 +96,11 @@ describe("Feed styles contract", () => {
   });
 
 
-  test("news renderiza nota de comunidad sin errores de reputación", () => {
+  test("news renders community note without reputation errors", () => {
     const newsWithCommunityNote = {
       ...baseNews,
       id: "news-contract-community",
-      reputationStatus: "dudosa",
+      reputationStatus: "dubious",
       comments: [
         {
           id: "community-c1",
@@ -108,7 +108,7 @@ describe("Feed styles contract", () => {
           handle: "@martaruiz",
           initials: "MR",
           avatarUrl: "",
-          text: "Hay contexto adicional validado por lectores.",
+          text: "There is additional context validated by readers.",
           newsedAt: "2026-01-20T11:00:00.000Z",
           likes: 10,
           dislikes: 1,
@@ -116,7 +116,7 @@ describe("Feed styles contract", () => {
           replies: [],
           attachments: {
             media: [],
-            links: ["https://example.com/contexto"],
+            links: ["https://example.com/context"],
           },
         },
       ],
@@ -127,7 +127,7 @@ describe("Feed styles contract", () => {
     expect(getByText("Readers added context")).toBeTruthy();
   });
 
-  test("opinion usa clases new-only de card y header", () => {
+  test("opinion uses new-only classes of card and header", () => {
     const { container } = renderWithProviders(<OpinionCard opinion={baseOpinion} />);
 
     const article = container.querySelector("article");
@@ -139,7 +139,7 @@ describe("Feed styles contract", () => {
     expect(container.querySelector(".headerSecondaryRow")).toBeTruthy();
   });
 
-  test("feedBehaviorContract gobierna card-click", () => {
+  test("feedBehaviorContract governs card-click", () => {
     const onOpenDetail = jest.fn();
     const { container } = renderWithProviders(
       <NewsCard
@@ -157,7 +157,7 @@ describe("Feed styles contract", () => {
     expect(onOpenDetail).toHaveBeenCalledWith(baseNews, {});
   });
 
-  test("feedBehaviorContract gobierna media-click", () => {
+  test("feedBehaviorContract governs media-click", () => {
     const onOpenDetail = jest.fn();
     const onOpenMedia = jest.fn();
     const { getByRole } = renderWithProviders(

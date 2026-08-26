@@ -6,7 +6,7 @@ import {
 } from "../searchResults.selectors";
 
 describe("SearchResults.selectors", () => {
-  it("devuelve dataset por tab para top, recent y people", () => {
+  it("returns dataset by tab for top, recent and people", () => {
     const people = [
       { id: "person-1", newsedAt: "2025-01-01T10:00:00.000Z" },
       { id: "person-2", newsedAt: "2025-01-01T11:00:00.000Z" },
@@ -33,7 +33,7 @@ describe("SearchResults.selectors", () => {
     expect(dataset.people.news).toEqual([]);
   });
 
-  it("limita el dataset activo por tab según maxNews", () => {
+  it("limits active dataset by tab according to maxNews", () => {
     const dataset = {
       top: {
         people: [{ id: "person-1" }],
@@ -52,7 +52,7 @@ describe("SearchResults.selectors", () => {
     expect(resultSet.news.map((news) => news.id)).toEqual(["news-1", "news-2"]);
   });
 
-  it("calcula contadores por tab", () => {
+  it("calculates counters by tab", () => {
     const dataset = {
       top: { people: [{ id: "p-1" }], news: [{ id: "news-1" }, { id: "news-2" }] },
       recent: { people: [], news: [{ id: "news-3" }] },
@@ -68,7 +68,7 @@ describe("SearchResults.selectors", () => {
     });
   });
 
-  it("resuelve secciones activas y estado vacío", () => {
+  it("resolves active sections and empty state", () => {
     const peopleOnlySections = getSearchActiveSections({
       activeTab: "people",
       resultSet: { people: [{ id: "p-1" }], news: [] },

@@ -5,7 +5,7 @@ import { I18nProvider } from "@/i18n/I18nContext";
 import FeedComposerModal from "../FeedComposerModal";
 
 const currentUser = {
-  displayName: "Redacción 24/7",
+  displayName: "Newsroom 24/7",
   handle: "@tu_redaccion",
   initials: "TU",
 };
@@ -42,7 +42,7 @@ function renderComposer(props = {}) {
 
 function addRequiredLinkAndText() {
   fireEvent.change(screen.getByPlaceholderText(/What's happening/i), {
-    target: { value: "Texto con destino seleccionado" },
+    target: { value: "Text with selected destination" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Add link" }));
   fireEvent.change(screen.getByPlaceholderText("Paste link here..."), {
@@ -52,7 +52,7 @@ function addRequiredLinkAndText() {
 }
 
 describe("FeedComposerModal dropdowns", () => {
-  it("abre y cierra el dropdown de formato de opinión con Escape", () => {
+  it("opens and closes opinion format dropdown with Escape", () => {
     renderComposer();
 
     fireEvent.click(screen.getByRole("button", { name: /Opin/i }));
@@ -65,7 +65,7 @@ describe("FeedComposerModal dropdowns", () => {
     expect(screen.queryByRole("option", { name: /Poll/i })).not.toBeInTheDocument();
   });
 
-  it("selecciona formato de opinión y conserva selección al publicar", async () => {
+  it("selects opinion format and preserves selection on publish", async () => {
     const { onPublish } = renderComposer();
 
     addRequiredLinkAndText();
@@ -87,7 +87,7 @@ describe("FeedComposerModal dropdowns", () => {
     });
   });
 
-  it("selecciona audiencia de forum y conserva selección al publicar", async () => {
+  it("selects forum audience and preserves selection on publish", async () => {
     const { onPublish } = renderComposer();
 
     addRequiredLinkAndText();

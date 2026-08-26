@@ -30,8 +30,8 @@ export const FORUM_NEWS_GROUP_SIZE = 2;
  */
 export const FORUM_ROLE = {
   ADMIN: "admin",
-  MODERATOR: "moderador",
-  MEMBER: "miembro",
+  MODERATOR: "moderator",
+  MEMBER: "member",
 };
 
 /**
@@ -54,7 +54,7 @@ export const FORUMS_BASE = [
     createdBy: "@tu_redaccion",
     memberCount: 2840,
     discussionCount: 68,
-    tabs: ["para-ti", "nacional", "sociedad"],
+    tabs: ["for-you", "national", "society"],
     members: [
       { handle: "@tu_redaccion", role: FORUM_ROLE.ADMIN },
       { handle: "@BilbaoVigilante", role: FORUM_ROLE.MODERATOR },
@@ -68,11 +68,11 @@ export const FORUMS_BASE = [
       "Shared tracking of prices, responsible consumption and changes in energy rates affecting daily life.",
     bannerUrl:
       "https://images.unsplash.com/photo-1518459031867-a89b944bffe4?auto=format&fit=crop&w=1400&q=80",
-    bannerAlt: "Persona revisando gráficos económicos en una tableta.",
+    bannerAlt: "Person reviewing economic graphs on a tablet.",
     createdBy: "@agenciaglobal",
     memberCount: 1920,
     discussionCount: 42,
-    tabs: ["para-ti", "nacional"],
+    tabs: ["for-you", "national"],
     members: [
       { handle: "@agenciaglobal", role: FORUM_ROLE.ADMIN },
       { handle: "@RadioCosta", role: FORUM_ROLE.MODERATOR },
@@ -90,7 +90,7 @@ export const FORUMS_BASE = [
     createdBy: "@RadioCosta",
     memberCount: 3210,
     discussionCount: 75,
-    tabs: ["para-ti", "sociedad", "internacional"],
+    tabs: ["for-you", "society", "international"],
     members: [
       { handle: "@RadioCosta", role: FORUM_ROLE.ADMIN },
       { handle: "@tu_redaccion", role: FORUM_ROLE.MODERATOR },
@@ -108,7 +108,7 @@ export const FORUMS_BASE = [
     createdBy: "@SevillaMueve",
     memberCount: 1675,
     discussionCount: 39,
-    tabs: ["nacional", "sociedad"],
+    tabs: ["national", "society"],
     members: [
       { handle: "@SevillaMueve", role: FORUM_ROLE.ADMIN },
       { handle: "@BilbaoVigilante", role: FORUM_ROLE.MODERATOR },
@@ -126,7 +126,7 @@ export const FORUMS_BASE = [
     createdBy: "@agenciaglobal",
     memberCount: 2450,
     discussionCount: 58,
-    tabs: ["internacional"],
+    tabs: ["international"],
     members: [
       { handle: "@agenciaglobal", role: FORUM_ROLE.ADMIN },
       { handle: "@tu_redaccion", role: FORUM_ROLE.MODERATOR },
@@ -144,7 +144,7 @@ export const FORUMS_BASE = [
     createdBy: "@BilbaoVigilante",
     memberCount: 980,
     discussionCount: 21,
-    tabs: ["sociedad", "nacional"],
+    tabs: ["society", "national"],
     members: [
       { handle: "@BilbaoVigilante", role: FORUM_ROLE.ADMIN },
       { handle: "@SevillaMueve", role: FORUM_ROLE.MODERATOR },
@@ -162,7 +162,7 @@ export const FORUMS_BASE = [
     createdBy: "@RadioCosta",
     memberCount: 1265,
     discussionCount: 34,
-    tabs: ["cultura"],
+    tabs: ["culture"],
     members: [
       { handle: "@RadioCosta", role: FORUM_ROLE.ADMIN },
       { handle: "@agenciaglobal", role: FORUM_ROLE.MODERATOR },
@@ -180,7 +180,7 @@ export const FORUMS_BASE = [
     createdBy: "@tu_redaccion",
     memberCount: 1540,
     discussionCount: 29,
-    tabs: ["deportes"],
+    tabs: ["sports"],
     members: [
       { handle: "@tu_redaccion", role: FORUM_ROLE.ADMIN },
       { handle: "@SevillaMueve", role: FORUM_ROLE.MODERATOR },
@@ -198,7 +198,7 @@ export const FORUMS_BASE = [
     createdBy: "@agenciaglobal",
     memberCount: 2110,
     discussionCount: 51,
-    tabs: ["para-ti", "nacional"],
+    tabs: ["for-you", "national"],
     members: [
       { handle: "@agenciaglobal", role: FORUM_ROLE.ADMIN },
       { handle: "@RadioCosta", role: FORUM_ROLE.MODERATOR },
@@ -216,7 +216,7 @@ export const FORUMS_BASE = [
     createdBy: "@BilbaoVigilante",
     memberCount: 1435,
     discussionCount: 26,
-    tabs: ["sociedad", "nacional"],
+    tabs: ["society", "national"],
     members: [
       { handle: "@BilbaoVigilante", role: FORUM_ROLE.ADMIN },
       { handle: "@SevillaMueve", role: FORUM_ROLE.MODERATOR },
@@ -234,7 +234,7 @@ export const FORUMS_BASE = [
     createdBy: "@RadioCosta",
     memberCount: 1750,
     discussionCount: 33,
-    tabs: ["sociedad"],
+    tabs: ["society"],
     members: [
       { handle: "@RadioCosta", role: FORUM_ROLE.ADMIN },
       { handle: "@agenciaglobal", role: FORUM_ROLE.MODERATOR },
@@ -252,7 +252,7 @@ export const FORUMS_BASE = [
     createdBy: "@tu_redaccion",
     memberCount: 1180,
     discussionCount: 19,
-    tabs: ["cultura", "sociedad"],
+    tabs: ["culture", "society"],
     members: [
       { handle: "@tu_redaccion", role: FORUM_ROLE.ADMIN },
       { handle: "@agenciaglobal", role: FORUM_ROLE.MODERATOR },
@@ -270,7 +270,7 @@ export const FORUMS_BASE = [
     createdBy: "@agenciaglobal",
     memberCount: 2380,
     discussionCount: 47,
-    tabs: ["deportes", "internacional"],
+    tabs: ["sports", "international"],
     members: [
       { handle: "@agenciaglobal", role: FORUM_ROLE.ADMIN },
       { handle: "@tu_redaccion", role: FORUM_ROLE.MODERATOR },
@@ -288,7 +288,7 @@ export const FORUMS_BASE = [
  * @type {Object<string, Array<string>>}
  */
 export const FORUMS_BY_TAB = {
-  "para-ti": [
+  "for-you": [
     "alertas-urbanas-en-tiempo-real",
     "economia-cotidiana-y-consumo",
     "clima-extremo-y-emergencias",
@@ -296,8 +296,8 @@ export const FORUMS_BY_TAB = {
     "innovacion-local",
     "deporte-comunitario",
   ],
-  internacional: ["escala-internacional", "clima-extremo-y-emergencias", "deportes-de-elite"],
-  nacional: [
+  international: ["escala-internacional", "clima-extremo-y-emergencias", "deportes-de-elite"],
+  national: [
     "alertas-urbanas-en-tiempo-real",
     "economia-cotidiana-y-consumo",
     "movilidad-urbana-y-transporte",
@@ -305,7 +305,7 @@ export const FORUMS_BY_TAB = {
     "vivienda-y-ciudad",
     "investigacion-publica",
   ],
-  sociedad: [
+  society: [
     "alertas-urbanas-en-tiempo-real",
     "clima-extremo-y-emergencias",
     "movilidad-urbana-y-transporte",
@@ -314,8 +314,8 @@ export const FORUMS_BY_TAB = {
     "salud-publica-y-bienestar",
     "innovacion-local",
   ],
-  cultura: ["cultura-local-y-agendas", "innovacion-local"],
-  deportes: ["deporte-comunitario", "deportes-de-elite"],
+  culture: ["cultura-local-y-agendas", "innovacion-local"],
+  sports: ["deporte-comunitario", "deportes-de-elite"],
 };
 
 /**

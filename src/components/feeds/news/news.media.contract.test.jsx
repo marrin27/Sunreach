@@ -14,7 +14,7 @@ const baseNews = {
   initials: "AP",
   avatarUrl: "",
   newsedAt: "2026-01-20T10:00:00.000Z",
-  text: "News de prueba para contrato de media",
+  text: "Test news for media contract",
   media: null,
   attachments: {
     media: [],
@@ -38,24 +38,24 @@ const renderWithProviders = (ui) =>
     </I18nProvider>
   );
 
-describe("Contrato de normalización de media", () => {
+describe("Media normalization contract", () => {
   test.each([
     {
-      label: "media con url",
+      label: "media with url",
       media: { url: "https://cdn.example.com/url-image.jpg", type: "image" },
       expectedUrl: "https://cdn.example.com/url-image.jpg",
     },
     {
-      label: "media con previewUrl",
+      label: "media with previewUrl",
       media: { previewUrl: "https://cdn.example.com/preview-image.jpg", type: "image" },
       expectedUrl: "https://cdn.example.com/preview-image.jpg",
     },
     {
-      label: "media con src",
+      label: "media with src",
       media: { src: "https://cdn.example.com/src-image.jpg", type: "image" },
       expectedUrl: "https://cdn.example.com/src-image.jpg",
     },
-  ])("$label mantiene la misma salida en card y detail", ({ media, expectedUrl }) => {
+  ])("$label maintains same output in card and detail", ({ media, expectedUrl }) => {
     const news = {
       ...baseNews,
       media,
@@ -76,7 +76,7 @@ describe("Contrato de normalización de media", () => {
     expect(detailItems[0]?.type).toBe(feedItem.media[0]?.type);
   });
 
-  test("mezcla news.media + attachments.media mantiene orden y salida consistente", () => {
+  test("mix news.media + attachments.media maintains order and consistent output", () => {
     const news = {
       ...baseNews,
       media: { previewUrl: "https://cdn.example.com/main-preview.jpg", type: "image" },

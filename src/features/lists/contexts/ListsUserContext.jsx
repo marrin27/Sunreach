@@ -37,7 +37,7 @@ function generateListId(name) {
     .replace(/^-+|-+$/g, "");
 
   const timestamp = Date.now();
-  return baseId ? `${baseId}-${timestamp}` : `lista-${timestamp}`;
+  return baseId ? `${baseId}-${timestamp}` : `list-${timestamp}`;
 }
 
 /**
@@ -175,7 +175,7 @@ export function UserListsProvider({ children }) {
   const createList = useCallback(
     (values, initialNews = null) => {
       const baseValues = values ?? {};
-      const nextId = generateListId(baseValues.name || "lista");
+      const nextId = generateListId(baseValues.name || "list");
       const creator = currentUser
         ? {
             displayName: currentUser.displayName,

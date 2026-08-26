@@ -27,27 +27,27 @@ const baseClassNames = {
 const renderWithI18n = (ui) => render(<I18nProvider>{ui}</I18nProvider>);
 
 describe("ExploreSearchBar contract", () => {
-  test("renderiza el input con el valor recibido", () => {
+  test("renders input with received value", () => {
     renderWithI18n(
       <ExploreSearchBar
-        value="economía"
+        value="economy"
         classNames={baseClassNames}
-        filterAriaLabel="Abrir filtros"
+        filterAriaLabel="Open filters"
       />
     );
 
-    expect(screen.getByRole("searchbox")).toHaveValue("economía");
+    expect(screen.getByRole("searchbox")).toHaveValue("economy");
   });
 
-  test("ejecuta submit al enviar el formulario", () => {
+  test("executes submit on form submit", () => {
     const handleSubmit = jest.fn((event) => event.preventDefault());
 
     renderWithI18n(
       <ExploreSearchBar
-        value="clima"
+        value="weather"
         onSubmit={handleSubmit}
         classNames={baseClassNames}
-        filterAriaLabel="Abrir filtros"
+        filterAriaLabel="Open filters"
       />
     );
 
@@ -55,7 +55,7 @@ describe("ExploreSearchBar contract", () => {
     expect(handleSubmit).toHaveBeenCalledTimes(1);
   });
 
-  test("permite navegación por sugerencias con teclado", () => {
+  test("allows keyboard navigation through suggestions", () => {
     const handleKeyDown = jest.fn();
 
     renderWithI18n(
@@ -70,18 +70,18 @@ describe("ExploreSearchBar contract", () => {
             type: "profile",
             name: "Ana Ruiz",
             handle: "@ana",
-            role: "Reportera",
+            role: "Reporter",
           },
           {
             id: "topic-1",
             type: "topic",
             icon: "fa-hashtag",
-            displayLabel: "Elecciones",
+            displayLabel: "Elections",
           },
         ]}
         highlightedSuggestionIndex={1}
         classNames={baseClassNames}
-        filterAriaLabel="Abrir filtros"
+        filterAriaLabel="Open filters"
       />
     );
 

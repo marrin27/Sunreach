@@ -9,7 +9,7 @@ import {
 import { createAddNewsToListFeedBehaviorContract } from "../AddNewsToListFeedAdapter";
 
 describe("AddNewsToListFeedAdapter", () => {
-  it("card-click previsualiza la noticia de forma explÃ­cita", () => {
+  it("card-click previews the news explicitly", () => {
     const onPreviewNews = jest.fn();
     const news = { id: "candidate-news-1" };
     const contract = createAddNewsToListFeedBehaviorContract({
@@ -22,7 +22,7 @@ describe("AddNewsToListFeedAdapter", () => {
     expect(onPreviewNews).toHaveBeenCalledWith(news, {});
   });
 
-  it("media-click abre media routed y conserva returnTo de lista", () => {
+  it("media-click opens media routed and preserves list returnTo", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const onPreviewNews = jest.fn();
     const news = { id: "candidate-news-1" };
