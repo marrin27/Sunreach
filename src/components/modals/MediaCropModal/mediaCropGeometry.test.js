@@ -5,7 +5,7 @@ import {
 } from "./mediaCropGeometry";
 
 describe("mediaCropGeometry", () => {
-  it("calcula el frame centrado para una proporcion concreta", () => {
+  it("calculates the centered frame for a specific proportion", () => {
     expect(computeFramePx(400, 300, 1)).toEqual({
       x: 50,
       y: 0,
@@ -14,14 +14,14 @@ describe("mediaCropGeometry", () => {
     });
   });
 
-  it("calcula el tamano base de imagen con contain", () => {
+  it("calculates the base image size with contain", () => {
     expect(computeBaseContainSize(400, 300, 1600, 900)).toEqual({
       baseW: 400,
       baseH: 225,
     });
   });
 
-  it("construye el crop final en pixeles naturales", () => {
+  it("builds the final crop in natural pixels", () => {
     const confirmation = buildCropConfirmation({
       aspectId: "square",
       aspectRatio: 1,

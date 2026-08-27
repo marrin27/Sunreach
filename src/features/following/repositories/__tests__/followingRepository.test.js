@@ -1,6 +1,6 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { normalizeUserShape } from "@/contracts/normalizers";
-import { CANONICAL_USERS } from "@/dataSource/canonicalFollows";
+import { CANONICAL_USERS } from "@/dataSource/canonicalUsers";
 import {
   getFollowingSuggestions,
   getFollowingUsers,
@@ -89,7 +89,7 @@ describe("followingRepository", () => {
     const bilbaoUser = CANONICAL_USERS.find((user) => user.handle === "BilbaoVigilante");
 
     expect(bilbaoUser).toBeDefined();
-    expect(bilbaoUser.initials).toBe("AB");
+    expect(bilbaoUser.initials).toBe("AC");
   });
 
   it("hydrates canonical profile text for user-backed surfaces", () => {
@@ -122,8 +122,8 @@ describe("followingRepository", () => {
     const firstSuggestion = suggestions[0];
 
     expect(firstSuggestion).toBeDefined();
-    expect(firstSuggestion.summary).toBeTruthy();
-    expect(firstSuggestion.reason).toBeTruthy();
+    expect(firstSuggestion.displayName).toBeTruthy();
+    expect(firstSuggestion.handle).toBeTruthy();
   });
 
   it("keeps suggestions local because there is no backend endpoint yet", async () => {

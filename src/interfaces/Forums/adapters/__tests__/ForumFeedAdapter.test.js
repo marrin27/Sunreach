@@ -2,7 +2,7 @@ import { expectOpenFeedDetailCall } from "../../../../test-utils/feeds/feedAdapt
 import { createForumFeedBehaviorContract } from "../ForumFeedAdapter";
 
 describe("ForumFeedAdapter", () => {
-  it("card abre detalle scoped con routeContext de forum", () => {
+  it("card opens scoped detail with forum routeContext", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const routeContext = { forum: "forum-tech", scopeType: "forum" };
     const contract = createForumFeedBehaviorContract({
@@ -22,7 +22,7 @@ describe("ForumFeedAdapter", () => {
     });
   });
 
-  it("media abre ruta/media viewer scoped con mediaId", () => {
+  it("media opens scoped route/media viewer with mediaId", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const routeContext = { forum: "forum-tech", scopeType: "forum" };
     const contract = createForumFeedBehaviorContract({

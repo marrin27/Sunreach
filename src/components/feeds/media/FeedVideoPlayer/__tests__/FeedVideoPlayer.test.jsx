@@ -83,7 +83,7 @@ describe("FeedVideoPlayer", () => {
     jest.restoreAllMocks();
   });
 
-  it("renderiza el video con source, poster y controles", () => {
+  it("renders the video with source, poster and controls", () => {
     const onVideoElement = jest.fn();
 
     renderPlayer({ onVideoElement });
@@ -95,49 +95,49 @@ describe("FeedVideoPlayer", () => {
     expect(onVideoElement).toHaveBeenCalledWith(video);
   });
 
-  it("play/pause actualiza controles y notifica estado", async () => {
+  it("play/pause updates controls and notifies state", async () => {
     const onPlayStateChange = jest.fn();
     renderPlayer({ onPlayStateChange });
 
-    fireEvent.click(screen.getByRole("button", { name: "Reproducir video" }));
+    fireEvent.click(screen.getByRole("button", { name: "Play video" }));
 
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalled();
-    expect(await screen.findByRole("button", { name: "Pausar video" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Pause video" })).toBeInTheDocument();
 
     fireEvent.play(getVideo());
     expect(onPlayStateChange).toHaveBeenCalledWith(true);
 
-    fireEvent.click(screen.getByRole("button", { name: "Pausar video" }));
+    fireEvent.click(screen.getByRole("button", { name: "Pause video" }));
 
     expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
-    expect(await screen.findByRole("button", { name: "Reproducir video" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Play video" })).toBeInTheDocument();
 
     fireEvent.pause(getVideo());
     expect(onPlayStateChange).toHaveBeenCalledWith(false);
   });
 
-  it("mute/unmute conserva volumen y estado del video", async () => {
+  it("mute/unmute keps volume and video status", async () => {
     renderPlayer();
     const video = getVideo();
 
-    fireEvent.click(screen.getByRole("button", { name: "Silenciar video" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mute video" }));
 
     await waitFor(() => {
       expect(video.muted).toBe(true);
     });
-    expect(screen.getByRole("button", { name: "Activar sonido" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Enable sound" })).toBeInTheDocument();
     expect(screen.getByText("0%")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Activar sonido" }));
+    fireEvent.click(screen.getByRole("button", { name: "Enable sound" }));
 
     await waitFor(() => {
       expect(video.muted).toBe(false);
     });
-    expect(screen.getByRole("button", { name: "Silenciar video" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Mute video" })).toBeInTheDocument();
     expect(screen.getByText("72%")).toBeInTheDocument();
   });
 
-  it("muestra progreso formateado y permite seek con callback externo", async () => {
+  it("shows formatted progress and allows seek with external callback", async () => {
     const onTimeSync = jest.fn();
     renderPlayer({ onTimeSync });
     const video = getVideo();
@@ -157,7 +157,7 @@ describe("FeedVideoPlayer", () => {
     expect(screen.getByText("0:40")).toBeInTheDocument();
   });
 
-  it("aplica shouldPlay y limpia observers al desmontar", async () => {
+  it("applies shouldPlay and cleans observers on unmount", async () => {
     const { rerender, unmount } = renderPlayer({ shouldPlay: false });
 
     rerender(

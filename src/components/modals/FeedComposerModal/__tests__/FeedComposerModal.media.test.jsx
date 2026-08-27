@@ -64,7 +64,7 @@ describe("FeedComposerModal media", () => {
     jest.restoreAllMocks();
   });
 
-  it("adjunta media y publica el payload con el archivo", async () => {
+  it("attaches media and publishes the payload with the file", async () => {
     const { container, onClose, onPublish } = renderComposer();
     const fileInput = container.querySelector('input[type="file"]');
 
@@ -73,11 +73,11 @@ describe("FeedComposerModal media", () => {
     });
     fireEvent.change(fileInput, {
       target: {
-        files: [new File(["imagen"], "foto.png", { type: "image/png" })],
+        files: [new File(["imagen"], "photo.png", { type: "image/png" })],
       },
     });
 
-    await screen.findByAltText("foto.png");
+    await screen.findByAltText("photo.png");
     fireEvent.click(screen.getByRole("button", { name: /publish/i }));
 
     await waitFor(() => {
@@ -86,7 +86,7 @@ describe("FeedComposerModal media", () => {
           text: "Noticia con imagen",
           media: [
             expect.objectContaining({
-              name: "foto.png",
+              name: "photo.png",
               type: "image",
               previewUrl: "blob:composer-media",
               aspectRatio: "1 / 1",
@@ -99,20 +99,20 @@ describe("FeedComposerModal media", () => {
     expect(onClose).toHaveBeenCalledWith({ published: true });
   });
 
-  it("elimina media adjunta y limpia su object URL", async () => {
+  it("removes attached media and cleans its object URL", async () => {
     const { container } = renderComposer();
     const fileInput = container.querySelector('input[type="file"]');
 
     fireEvent.change(fileInput, {
       target: {
-        files: [new File(["imagen"], "foto.png", { type: "image/png" })],
+        files: [new File(["imagen"], "photo.png", { type: "image/png" })],
       },
     });
 
-    await screen.findByAltText("foto.png");
+    await screen.findByAltText("photo.png");
     fireEvent.click(screen.getByLabelText(/remove file/i));
 
-    expect(screen.queryByAltText("foto.png")).not.toBeInTheDocument();
+    expect(screen.queryByAltText("photo.png")).not.toBeInTheDocument();
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:composer-media");
   });
 });

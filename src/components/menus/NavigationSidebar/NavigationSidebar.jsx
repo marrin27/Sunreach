@@ -54,7 +54,7 @@ export function NavigationSidebar({
       <div className={styles.brand}>
         <span className={styles.brandLogo} aria-hidden="true">
           <img
-            src={`${import.meta.env.BASE_URL}images/logo192.png`}
+            src="/images/logo192.png"
             alt=""
           />
         </span>

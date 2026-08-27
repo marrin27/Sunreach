@@ -49,7 +49,7 @@ describe("useHomeInteractions", () => {
     jest.restoreAllMocks();
   });
 
-  it("integracion: apertura externa cae en openFeedDetail routed sin registro local", () => {
+  it("integration: external opening falls into routed openFeedDetail without local registration", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     let interactionApi = null;
 
@@ -75,7 +75,7 @@ describe("useHomeInteractions", () => {
     });
   });
 
-  it("no pisa el detail abierto cuando cambia initialSelectedNewsId sin cambiar entidad de ruta", () => {
+  it("does not override the open detail when initialSelectedNewsId changes without changing route entity", () => {
     mockLocation = { pathname: "/u/radardeportivo/news/news-1", search: "" };
 
     const { result, rerender } = renderHook(
@@ -102,7 +102,7 @@ describe("useHomeInteractions", () => {
     expect(result.current.selectedNews?.id).toBe("news-1");
   });
 
-  it("restaura el scroll al cerrar detail solo cuando vuelve al origen capturado", () => {
+  it("restores scroll when closing detail only when returning to the captured origin", () => {
     const scrollContainerRef = { current: { scrollTop: 0 } };
     const latestScrollTopRef = { current: 320 };
 
@@ -134,7 +134,7 @@ describe("useHomeInteractions", () => {
     expect(scrollContainerRef.current.scrollTop).toBe(320);
   });
 
-  it("no usa navegacion directa a rutas feed en el logic local", () => {
+  it("does not use direct navigation to feed routes in local logic", () => {
     const fs = require("fs");
     const path = require("path");
     const source = fs.readFileSync(path.resolve(__dirname, "../useHomeInteractions.js"), "utf8");
@@ -142,7 +142,7 @@ describe("useHomeInteractions", () => {
     expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
   });
 
-  it("usa contrato de feed sin registros externos de interaccion", () => {
+  it("uses feed contract without external interaction registrations", () => {
     const fs = require("fs");
     const path = require("path");
     const source = fs.readFileSync(path.resolve(__dirname, "../useHomeInteractions.js"), "utf8");

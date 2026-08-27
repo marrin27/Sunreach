@@ -17,11 +17,8 @@ describe("httpClient", () => {
   });
 
   it("defaults to mock mode and the local API URL", () => {
-    delete process.env.NEXT_PUBLIC_API_MODE;
-    delete process.env.REACT_APP_API_MODE;
-    delete process.env.API_MODE;
-    delete process.env.NEXT_PUBLIC_API_URL;
-    delete process.env.REACT_APP_API_URL;
+    delete process.env.VITE_API_MODE;
+    delete process.env.VITE_API_URL;
 
     expect(getApiMode()).toBe("mock");
     expect(isMockApiMode()).toBe(true);
@@ -29,8 +26,8 @@ describe("httpClient", () => {
   });
 
   it("uses public API configuration when provided", () => {
-    process.env.NEXT_PUBLIC_API_MODE = "real";
-    process.env.NEXT_PUBLIC_API_URL = "https://api.example.test/v1";
+    process.env.VITE_API_MODE = "real";
+    process.env.VITE_API_URL = "https://api.example.test/v1";
 
     expect(getApiMode()).toBe("real");
     expect(isMockApiMode()).toBe(false);
@@ -38,7 +35,7 @@ describe("httpClient", () => {
   });
 
   it("sends JSON requests with bearer auth and parses JSON responses", async () => {
-    process.env.NEXT_PUBLIC_API_URL = "https://api.example.test/v1";
+    process.env.VITE_API_URL = "https://api.example.test/v1";
     persistClientAuthSession({ accessToken: "token-123" });
     global.fetch.mockResolvedValue({
       ok: true,
@@ -48,14 +45,14 @@ describe("httpClient", () => {
       json: async () => ({ ok: true }),
     });
 
-    const data = await httpClient.post("/news", { text: "Hola" });
+    const data = await httpClient.post("/news", { text: "Hello" });
 
     expect(data).toEqual({ ok: true });
     expect(global.fetch).toHaveBeenCalledWith(
       "https://api.example.test/v1/news",
       expect.objectContaining({
         method: "POST",
-        body: JSON.stringify({ text: "Hola" }),
+        body: JSON.stringify({ text: "Hello" }),
       })
     );
 
@@ -65,7 +62,7 @@ describe("httpClient", () => {
   });
 
   it("can skip bearer auth for public endpoints", async () => {
-    process.env.NEXT_PUBLIC_API_URL = "https://api.example.test/v1";
+    process.env.VITE_API_URL = "https://api.example.test/v1";
     persistClientAuthSession({ accessToken: "token-123" });
     global.fetch.mockResolvedValue({
       ok: true,
@@ -82,7 +79,7 @@ describe("httpClient", () => {
   });
 
   it("refreshes the access token and retries an authenticated request on 401", async () => {
-    process.env.NEXT_PUBLIC_API_URL = "https://api.example.test/v1";
+    process.env.VITE_API_URL = "https://api.example.test/v1";
     persistClientAuthSession({ accessToken: "expired-token", refreshToken: "refresh-token" });
     global.fetch
       .mockResolvedValueOnce({
@@ -121,7 +118,8 @@ describe("httpClient", () => {
     expect(data).toEqual({ ok: true });
     expect(global.fetch).toHaveBeenCalledTimes(3);
     expect(global.fetch.mock.calls[1][0]).toBe("https://api.example.test/v1/auth/refresh");
-    expect(global.fetch.mock.calls[1][1].body).toBe(JSON.stringify({ refreshToken: "refresh-token" }));
+    expect(global.fetch.mock.calls[1][1].body).toBeUndefined();
+    expect(global.fetch.mock.calls[1][1].credentials).toBe("include");
     expect(global.fetch.mock.calls[2][1].headers.get("Authorization")).toBe("Bearer new-token");
     expect(localStorage.getItem("token")).toBeNull();
     expect(localStorage.getItem("app_refresh_token")).toBeNull();

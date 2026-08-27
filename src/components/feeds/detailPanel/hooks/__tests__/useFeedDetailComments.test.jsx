@@ -55,7 +55,7 @@ function setupHook(overrides = {}) {
 }
 
 describe("useFeedDetailComments", () => {
-  test("mergea replies remotos y locales en preparedComments", () => {
+  test("merges remote and local replies in preparedComments", () => {
     const localReply = {
       id: "r-local",
       displayName: "Nora",
@@ -79,7 +79,7 @@ describe("useFeedDetailComments", () => {
     expect(result.current.selectedReplies.map((reply) => reply.id)).toEqual(["r1", "r-local"]);
   });
 
-  test("cambia el orden cuando se activa top", () => {
+  test("changes order when top is activated", () => {
     const { result } = setupHook();
 
     expect(result.current.preparedComments.map((comment) => comment.id)).toEqual(["c2", "c1"]);
@@ -91,7 +91,7 @@ describe("useFeedDetailComments", () => {
     expect(result.current.preparedComments.map((comment) => comment.id)).toEqual(["c1", "c2"]);
   });
 
-  test("toggle like/dislike de comment y reply sin mutar estado previo", () => {
+  test("toggle like/dislike for comment and reply without mutating previous state", () => {
     const { result } = setupHook();
 
     const initialCommentReactions = result.current.commentReactions;

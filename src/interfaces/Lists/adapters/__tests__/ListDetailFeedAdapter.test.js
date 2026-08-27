@@ -10,7 +10,7 @@ import {  expectFeedProfileInteraction,
 import { createListDetailFeedBehaviorContract } from "../ListDetailFeedAdapter";
 
 describe("ListDetailFeedAdapter", () => {
-  it("card-click abre detalle con returnTo de lista", () => {
+  it("card-click opens detail with list returnTo", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "list-news-1", handle: "@radardeportivo" };
     const contract = createListDetailFeedBehaviorContract({
@@ -32,7 +32,7 @@ describe("ListDetailFeedAdapter", () => {
     );
   });
 
-  it("media-click resuelve OPEN_MEDIA y conserva mediaId", () => {
+  it("media-click resolves OPEN_MEDIA and preserves mediaId", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "list-news-1" };
     const media = { id: "list-media-1", type: "video" };
@@ -61,7 +61,7 @@ describe("ListDetailFeedAdapter", () => {
     });
   });
 
-  it("profile-click abre perfil si el contrato lo declara", () => {
+  it("profile-click opens profile if the contract declares it", () => {
     const onOpenProfile = jest.fn();
     const contract = {
       ...createListDetailFeedBehaviorContract({ originPath: "/lists/lista-1" }),

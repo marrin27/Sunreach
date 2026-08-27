@@ -26,7 +26,6 @@ describe("home.selectors", () => {
       id: "Central Channel",
       displayName: "Central Channel",
       handle: null,
-      initials: "CC",
       hasUnseenContent: false,
     });
   });

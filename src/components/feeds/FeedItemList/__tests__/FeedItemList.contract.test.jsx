@@ -5,8 +5,8 @@ import FeedItemList from "../FeedItemList";
 
 const mockNewsCard = jest.fn(() => null);
 
-jest.mock("../news/NewsCard", () => (props) => mockNewsCard(props));
-jest.mock("../opinion/card/OpinionCard", () => (props) => mockNewsCard(props));
+jest.mock("../../news/NewsCard", () => (props) => mockNewsCard(props));
+jest.mock("../../opinion/card/OpinionCard", () => (props) => mockNewsCard(props));
 
 const renderWithI18n = (ui) => render(<I18nProvider>{ui}</I18nProvider>);
 
@@ -15,7 +15,7 @@ describe("FeedItemList contract boundary", () => {
     mockNewsCard.mockClear();
   });
 
-  it("entrega feedBehaviorContract como superficie semantica unica", () => {
+  it("delivers feedBehaviorContract as unique semantic surface", () => {
     const contract = { mode: "routed", entityType: "news", onOpenDetail: jest.fn() };
 
     renderWithI18n(
@@ -34,7 +34,7 @@ describe("FeedItemList contract boundary", () => {
     expect(mockNewsCard.mock.calls[0][0]).not.toHaveProperty("onSelect");
   });
 
-  it("mantiene props visuales y acciones internas explicitas", () => {
+  it("keeps visual props and explicit internal actions", () => {
     const onEditNews = jest.fn();
     const onOpenProfile = jest.fn();
 

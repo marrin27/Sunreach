@@ -82,7 +82,7 @@ describe("Feed semantics are stable across routed views", () => {
     ).toBe(FEED_INTERACTION_RESULT.openProfile);
   });
 
-  it.each(routedContracts)("%s: link-click no abre detalle", (_name, buildContract) => {
+  it.each(routedContracts)("%s: link-click does not open detail", (_name, buildContract) => {
     expect(
       resolveFeedInteraction({
         action: FEED_INTERACTION_ACTION.link,
@@ -94,7 +94,7 @@ describe("Feed semantics are stable across routed views", () => {
 });
 
 describe("AddNewsToList feed semantics", () => {
-  it("card-click usa preview local declarado", () => {
+  it("card-click uses declared local preview", () => {
     const onPreviewNews = jest.fn();
     const contract = createAddNewsToListFeedBehaviorContract({ onPreviewNews });
 
@@ -109,7 +109,7 @@ describe("AddNewsToList feed semantics", () => {
     expect(onPreviewNews).toHaveBeenCalledWith(entity, {});
   });
 
-  it("media-click resuelve media y puede caer a preview local controlado", () => {
+  it("media-click resolves media and may fall to controlled local preview", () => {
     const onPreviewNews = jest.fn();
     const contract = createAddNewsToListFeedBehaviorContract({ onPreviewNews });
 

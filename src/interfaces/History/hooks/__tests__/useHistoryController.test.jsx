@@ -45,7 +45,7 @@ function buildWrapper({
 }
 
 describe("useHistoryController", () => {
-  it("abre feeds de historial mediante openFeedDetail global", () => {
+  it("opens history feeds through global openFeedDetail", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const onNavigatePath = jest.fn();
     const wrapper = buildWrapper({ openFeedDetail });
@@ -64,7 +64,7 @@ describe("useHistoryController", () => {
     expect(onNavigatePath).not.toHaveBeenCalled();
   });
 
-  it("usa detalle local solo como fallback si no hay openFeedDetail global", () => {
+  it("uses local detail only as fallback if there is no global openFeedDetail", () => {
     const onNavigatePath = jest.fn();
     const wrapper = buildWrapper();
     const { result } = renderHook(() => useHistoryController({ onNavigatePath }), { wrapper });
@@ -77,7 +77,7 @@ describe("useHistoryController", () => {
     expect(onNavigatePath).not.toHaveBeenCalled();
   });
 
-  it("cierra detalle local y vuelve a la URL de listado de historial", () => {
+  it("closes local detail and returns to the history listing URL", () => {
     const onNavigatePath = jest.fn();
     const wrapper = buildWrapper({ openFeedDetail: jest.fn() });
     const { result } = renderHook(() => useHistoryController({ onNavigatePath }), { wrapper });
@@ -94,19 +94,19 @@ describe("useHistoryController", () => {
     expect(onNavigatePath).toHaveBeenLastCalledWith(buildHistoryTabPath("news"));
   });
 
-  it("hidrata detalle local desde initialSelectedNewsId valido sin depender de openFeedDetail global", () => {
+  it("hydrates local detail from valid initialSelectedNewsId without depending on global openFeedDetail", () => {
     const validWrapper = buildWrapper({
       viewStateScope: {
-        routeKey: "/history/tabs/news?newsId=historial-news-1",
+        routeKey: "/history/tabs/news",
         initialActiveTab: "news",
-        initialSelectedNewsId: "historial-news-1",
+        initialSelectedNewsId: HISTORY_NEWS[0].id,
       },
     });
     const { result: validResult } = renderHook(() => useHistoryController(), { wrapper: validWrapper });
-    expect(validResult.current.selectedNews?.id).toBe("historial-news-1");
+    expect(validResult.current.selectedNews?.id).toBe(HISTORY_NEWS[0].id);
   });
 
-  it("apertura externa usa openFeedDetail routed", () => {
+  it("external opening uses routed openFeedDetail", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     let interactionApi = null;
     const wrapper = buildWrapper({

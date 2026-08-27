@@ -1,5 +1,5 @@
 import http, { isMockApiMode } from "@/api/httpClient";
-import { fetchProfilePageByUserId } from "../profile.api";
+import { fetchProfilePage } from "../profile.api";
 
 jest.mock("@/api/httpClient", () => ({
   __esModule: true,
@@ -9,7 +9,7 @@ jest.mock("@/api/httpClient", () => ({
   isMockApiMode: jest.fn(),
 }));
 
-describe("fetchProfilePageByUserId", () => {
+describe("fetchProfilePage", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     isMockApiMode.mockReturnValue(false);
@@ -35,7 +35,7 @@ describe("fetchProfilePageByUserId", () => {
           entityId: "news-1",
           newsedAt: "2026-05-22T10:00:00.000Z",
           entity: {
-            text: "Noticia reciente",
+            text: "Recent news",
           },
           author: {
             _id: "user-1",
@@ -49,20 +49,20 @@ describe("fetchProfilePageByUserId", () => {
       recentNewsLimit: 10,
     });
 
-    const profile = await fetchProfilePageByUserId("user-1");
+    const profile = await fetchProfilePage("user-1");
 
     expect(http.get).toHaveBeenCalledWith("/users/user-1");
     expect(profile).toMatchObject({
       id: "user-1",
-      handle: "@BilbaoVigilante",
+      handle: "BilbaoVigilante",
       hasMoreNews: true,
       recentNewsLimit: 10,
       timeline: [
         expect.objectContaining({
           id: "news-1",
-          text: "Noticia reciente",
+          text: "Recent news",
           authorId: "user-1",
-          handle: "@BilbaoVigilante",
+          handle: "BilbaoVigilante",
         }),
       ],
     });
@@ -73,7 +73,7 @@ describe("fetchProfilePageByUserId", () => {
       recentNews: [],
     });
 
-    await expect(fetchProfilePageByUserId("user-1")).rejects.toThrow(
+    await expect(fetchProfilePage("user-1")).rejects.toThrow(
       "La respuesta de user profile no es valida"
     );
   });

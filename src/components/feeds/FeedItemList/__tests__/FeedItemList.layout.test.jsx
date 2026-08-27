@@ -3,12 +3,12 @@ import { render, screen } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import FeedItemList from "../FeedItemList";
 
-jest.mock("../news/NewsCard", () => ({
+jest.mock("../../news/NewsCard", () => ({
   __esModule: true,
   default: ({ news }) => <article data-testid="news-card">{news.id}</article>,
 }));
 
-jest.mock("../opinion/card/OpinionCard", () => ({
+jest.mock("../../opinion/card/OpinionCard", () => ({
   __esModule: true,
   default: ({ opinion }) => <article data-testid="opinion-card">{opinion.id}</article>,
 }));
@@ -16,7 +16,7 @@ jest.mock("../opinion/card/OpinionCard", () => ({
 describe("FeedItemList layout", () => {
   const renderWithI18n = (ui) => render(<I18nProvider>{ui}</I18nProvider>);
 
-  test("renderiza un contenedor vertical para los items", () => {
+  test("renders a vertical container for items", () => {
     const items = [{ id: "p1" }, { id: "p2" }];
     const { container } = renderWithI18n(<FeedItemList type="news" items={items} />);
 
@@ -24,7 +24,7 @@ describe("FeedItemList layout", () => {
     expect(screen.getAllByTestId("news-card")).toHaveLength(2);
   });
 
-  test("muestra loading con clase de estado", () => {
+  test("shows loading with state class", () => {
     const { container } = renderWithI18n(
       <FeedItemList type="news" items={[]} isLoading loadingMessage="Cargando noticias..." />
     );

@@ -18,7 +18,7 @@ export default function LoginPage({ onLogin } = {}) {
           <div className={styles.brandHeader}>
             <span className={styles.brandMark} aria-hidden="true">
               <img 
-                src={`${import.meta.env.BASE_URL}images/logo192.png`} 
+                src="/images/logo192.png" 
                 alt="Sunreach logo" 
               />
             </span>

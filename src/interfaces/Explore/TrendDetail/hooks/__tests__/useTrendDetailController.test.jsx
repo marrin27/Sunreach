@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { act, renderHook } from "@testing-library/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
 
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { FeedInteractionProvider, useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
@@ -39,7 +39,7 @@ function buildWrapper({ openFeedDetail = null, onInteractionReady = null } = {})
 }
 
 describe("useTrendDetailController", () => {
-  it("external opening uses openFeedDetail routed", () => {
+  it("external opening uses openFeedDetail routed", async () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     let interactionApi = null;
     const wrapper = buildWrapper({
@@ -49,9 +49,14 @@ describe("useTrendDetailController", () => {
       },
     });
     const { result } = renderHook(
-      () => useTrendDetailController({ trendId: "for-you-1", onCloseTrend: jest.fn() }),
+      () => useTrendDetailController({ trendId: "para-ti-1", onCloseTrend: jest.fn() }),
       { wrapper }
     );
+
+    await waitFor(() => {
+      expect(result.current.trendNews.length).toBeGreaterThan(0);
+    });
+
     const news = result.current.trendNews[0];
 
     act(() => {
@@ -69,13 +74,18 @@ describe("useTrendDetailController", () => {
     expect(result.current.selectedNews).toBeNull();
   });
 
-  it("internal card-click continues using TrendDetailFeedAdapter with trend originPath", () => {
+  it("internal card-click continues using TrendDetailFeedAdapter with trend originPath", async () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const wrapper = buildWrapper({ openFeedDetail });
     const { result } = renderHook(
-      () => useTrendDetailController({ trendId: "for-you-1", onCloseTrend: jest.fn() }),
+      () => useTrendDetailController({ trendId: "para-ti-1", onCloseTrend: jest.fn() }),
       { wrapper }
     );
+
+    await waitFor(() => {
+      expect(result.current.trendNews.length).toBeGreaterThan(0);
+    });
+
     const news = result.current.trendNews[0];
 
     act(() => {
@@ -85,17 +95,22 @@ describe("useTrendDetailController", () => {
     expect(openFeedDetail).toHaveBeenCalledWith({
       entityType: "news",
       entity: news,
-      options: { originPath: "/explore/trend/for-you-1" },
+      options: { originPath: "/explore/trend/para-ti-1" },
     });
   });
 
-  it("internal media-click preserves originPath and mediaId", () => {
+  it("internal media-click preserves originPath and mediaId", async () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const wrapper = buildWrapper({ openFeedDetail });
     const { result } = renderHook(
-      () => useTrendDetailController({ trendId: "for-you-1", onCloseTrend: jest.fn() }),
+      () => useTrendDetailController({ trendId: "para-ti-1", onCloseTrend: jest.fn() }),
       { wrapper }
     );
+
+    await waitFor(() => {
+      expect(result.current.trendNews.length).toBeGreaterThan(0);
+    });
+
     const news = result.current.trendNews[0];
 
     act(() => {
@@ -111,7 +126,7 @@ describe("useTrendDetailController", () => {
       options: {
         mediaId: "trend-media-1",
         mediaType: "video",
-        originPath: "/explore/trend/for-you-1",
+        originPath: "/explore/trend/para-ti-1",
       },
     });
   });

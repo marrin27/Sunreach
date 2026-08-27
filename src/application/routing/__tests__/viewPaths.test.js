@@ -28,7 +28,7 @@ describe("FeedRouteService and viewPaths", () => {
         entityId: "news-1",
         routeContext: {
           handle: "@tu_redaccion",
-          forum: "Alertas urbanas en tiempo real",
+          forum: "alertas-urbanas-en-tiempo-real",
         },
       })
     ).toBe("/u/tu_redaccion/news/news-1");
@@ -38,7 +38,7 @@ describe("FeedRouteService and viewPaths", () => {
         entityType: "opinion",
         entityId: "op-1",
         routeContext: {
-          forum: "Alertas urbanas en tiempo real",
+          forum: "alertas-urbanas-en-tiempo-real",
         },
       })
     ).toBe("/f/alertas+urbanas+en+tiempo+real/opinion/op-1");
@@ -51,7 +51,7 @@ describe("FeedRouteService and viewPaths", () => {
         entityId: "news-99",
         routeContext: {
           handle: "@tu_redaccion",
-          forum: "Alertas urbanas en tiempo real",
+          forum: "alertas-urbanas-en-tiempo-real",
           scopeType: "forum",
         },
       })
@@ -73,11 +73,11 @@ describe("FeedRouteService and viewPaths", () => {
   });
 
   it("serializes search routes with centralized spacing separators", () => {
-    expect(buildSearchResultsPath("alerta urbana urgente")).toBe(
-      "/explore/search?q=alerta+urbana+urgente"
+    expect(buildSearchResultsPath("urgent urban alert")).toBe(
+      "/explore/search?q=urgent+urban+alert"
     );
-    expect(buildForumsSearchPath("debate abierto", { queryParams: { tab: "para ti" } })).toBe(
-      "/forums/search?q=debate+abierto&tab=para%20ti"
+    expect(buildForumsSearchPath("open debate", { queryParams: { tab: "for you" } })).toBe(
+      "/forums/search?q=open+debate&tab=for%20you"
     );
   });
 
@@ -106,8 +106,8 @@ describe("FeedRouteService and viewPaths", () => {
   });
 
   it("builds parameterized view routes with canonical fallbacks", () => {
-    expect(buildForumPath("forum-tech")).toBe("/forums/forum-tech");
-    expect(buildForumPath("forum-tech", "news")).toBe("/forums/forum-tech/tabs/news");
+    expect(buildForumPath("forum-tech")).toBe("/f/forum-tech");
+    expect(buildForumPath("forum-tech", "news")).toBe("/f/forum-tech/tabs/news");
     expect(buildForumPath()).toBe("/forums");
     expect(buildListPath("lista-1")).toBe("/lists/lista-1");
     expect(buildListPath()).toBe("/lists");

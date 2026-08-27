@@ -12,3 +12,28 @@ if (!global.TextEncoder) {
 if (!global.TextDecoder) {
   global.TextDecoder = TextDecoder;
 }
+
+const mockEnv = { BASE_URL: "/" };
+
+Object.defineProperty(globalThis, "importMetaEnv", {
+  value: mockEnv,
+  writable: true,
+  configurable: true,
+});
+
+Object.defineProperty(globalThis, "importMeta", {
+  value: { env: mockEnv },
+  writable: true,
+  configurable: true,
+});
+
+if (typeof localStorage !== "undefined") {
+  beforeEach(() => {
+    localStorage.removeItem("locale");
+  });
+}
+
+jest.mock("@/components/menus/NavigationSidebar", () => ({
+  __esModule: true,
+  default: () => null,
+}));

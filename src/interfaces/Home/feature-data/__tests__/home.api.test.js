@@ -1,18 +1,32 @@
-import http, { isMockApiMode } from "@/api/httpClient";
-import { adaptFeedItemToNews, listNews } from "../home.api";
-
-jest.mock("@/api/httpClient", () => ({
-  __esModule: true,
-  default: {
-    get: jest.fn(),
-  },
-  isMockApiMode: jest.fn(),
-}));
-
 describe("home feed api", () => {
+  let http;
+  let isMockApiMode;
+  let listNews;
+  let adaptFeedItemToNews;
+
   beforeEach(() => {
+    jest.resetModules();
+    jest.doMock("@/api/httpClient", () => ({
+      __esModule: true,
+      default: {
+        get: jest.fn(),
+      },
+      isMockApiMode: jest.fn(() => false),
+    }));
+
+    const httpClient = require("@/api/httpClient");
+    http = httpClient.default;
+    isMockApiMode = httpClient.isMockApiMode;
+
+    const homeApi = require("../home.api");
+    listNews = homeApi.listNews;
+    adaptFeedItemToNews = homeApi.adaptFeedItemToNews;
+  });
+
+  afterEach(() => {
     jest.clearAllMocks();
-    isMockApiMode.mockReturnValue(false);
+    jest.dontMock("@/api/httpClient");
+    jest.dontMock("../home.api");
   });
 
   it("loads Home news from the backend feeds endpoint", async () => {
@@ -24,7 +38,7 @@ describe("home feed api", () => {
           publicId: "A7x92LpQ",
           publishedAt: "2026-05-20T10:00:00.000Z",
           entity: {
-            text: "Aviso ciudadano",
+            text: "Citizen notice",
             stats: {
               likes: 3,
               comments: 2,
@@ -65,11 +79,10 @@ describe("home feed api", () => {
         entityId: "news-1",
         publicId: "A7x92LpQ",
         displayName: "Alerta Ciudadana Bilbao",
-        handle: "@BilbaoVigilante",
-        initials: "AB",
+        handle: "BilbaoVigilante",
         avatarUrl: "avatar.jpg",
         isVerified: true,
-        text: "Aviso ciudadano",
+        text: "Citizen notice",
         newsedAt: "2026-05-20T10:00:00.000Z",
         publishedAt: "2026-05-20T10:00:00.000Z",
         stats: expect.objectContaining({
@@ -94,10 +107,10 @@ describe("home feed api", () => {
       publicId: "K29mLp8",
       publishedAt: "2026-05-20T11:00:00.000Z",
       entity: {
-        text: "Publicado en forum",
+        text: "Published in forum",
       },
       author: {
-        displayName: "Cuenta local",
+        displayName: "Local account",
         handle: "@CuentaLocal",
       },
       forum: {
@@ -105,7 +118,7 @@ describe("home feed api", () => {
         title: "Foro Bilbao",
         routeSlug: "forum-bilbao",
         bannerUrl: "banner.jpg",
-        bannerAlt: "Vista de Bilbao",
+        bannerAlt: "View of Bilbao",
       },
     });
 
@@ -114,7 +127,7 @@ describe("home feed api", () => {
       entityId: "news-2",
       publicId: "K29mLp8",
       newsedAt: "2026-05-20T11:00:00.000Z",
-      text: "Publicado en forum",
+      text: "Published in forum",
       forum: {
         id: "forum-1",
         title: "Foro Bilbao",

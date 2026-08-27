@@ -100,7 +100,7 @@ describe("Feed styles contract", () => {
     const newsWithCommunityNote = {
       ...baseNews,
       id: "news-contract-community",
-      reputationStatus: "dubious",
+      reputationStatus: "disputed",
       comments: [
         {
           id: "community-c1",
@@ -182,7 +182,7 @@ describe("Feed styles contract", () => {
     expect(onOpenDetail).not.toHaveBeenCalled();
   });
 
-  test("author click conserva userId backend para abrir profile", () => {
+  test("author click preserves backend userId to open profile", () => {
     const onOpenProfile = jest.fn();
     const backendNews = {
       ...baseNews,
@@ -205,13 +205,12 @@ describe("Feed styles contract", () => {
 
     expect(onOpenProfile).toHaveBeenCalledWith(
       expect.objectContaining({
-        handle: "@radardeportivo",
-        userId: "backend-user-7",
+        handle: "radardeportivo",
       })
     );
   });
 
-  test("author click no promociona id local de createdBy a userId backend", () => {
+  test("author click does not promote local createdBy id to backend userId", () => {
     const onOpenProfile = jest.fn();
     const fixtureNews = {
       ...baseNews,

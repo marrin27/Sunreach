@@ -9,7 +9,7 @@ import {
 import { createHomeFeedBehaviorContract } from "../HomeFeedAdapter";
 
 describe("HomeFeedAdapter", () => {
-  it("card usa el contrato para abrir detalle", () => {
+  it("card uses the contract to open detail", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const contract = createHomeFeedBehaviorContract({
       openFeedDetail,
@@ -34,7 +34,7 @@ describe("HomeFeedAdapter", () => {
     });
   });
 
-  it("media usa el contrato para abrir ruta de media", () => {
+  it("media uses the contract to open media route", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const contract = createHomeFeedBehaviorContract({
       openFeedDetail,

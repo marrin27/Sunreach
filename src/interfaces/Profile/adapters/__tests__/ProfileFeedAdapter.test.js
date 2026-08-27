@@ -13,7 +13,7 @@ import { createProfileFeedBehaviorContract } from "../ProfileFeedAdapter";
 const routeContext = { handle: "radardeportivo", scopeType: "handle" };
 
 describe("ProfileFeedAdapter", () => {
-  it("news card-click resuelve detalle scoped de perfil con returnTo de Profile", () => {
+  it("news card-click resolves scoped profile detail with Profile returnTo", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "profile-news-1", handle: "@radardeportivo" };
     const contract = createProfileFeedBehaviorContract({
@@ -42,7 +42,7 @@ describe("ProfileFeedAdapter", () => {
     ).toBe("/u/radardeportivo/news/profile-news-1");
   });
 
-  it("opinion card-click resuelve detalle scoped de perfil", () => {
+  it("opinion card-click resolves scoped profile detail", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const opinion = { id: "profile-opinion-1", createdBy: { handle: "@radardeportivo" } };
     const contract = createProfileFeedBehaviorContract({
@@ -71,7 +71,7 @@ describe("ProfileFeedAdapter", () => {
     ).toBe("/u/radardeportivo/opinion/profile-opinion-1");
   });
 
-  it("media-click resuelve OPEN_MEDIA y conserva mediaId", () => {
+  it("media-click resolves OPEN_MEDIA and preserves mediaId", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "profile-news-1" };
     const media = { id: "profile-media-1", type: "photo" };
@@ -101,7 +101,7 @@ describe("ProfileFeedAdapter", () => {
     });
   });
 
-  it("profile-click abre perfil desde el contrato", () => {
+  it("profile-click opens profile from the contract", () => {
     const onOpenProfile = jest.fn();
     const contract = {
       ...createProfileFeedBehaviorContract({ entityType: "news" }),

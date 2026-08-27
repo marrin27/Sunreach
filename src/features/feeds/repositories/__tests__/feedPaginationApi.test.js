@@ -72,7 +72,7 @@ describe("feed pagination api", () => {
       items: [
         {
           _id: "comment-1",
-          text: "comment paginado",
+          text: "paginated comment",
           likes: 2,
           createdAt: "2026-05-31T08:00:00.000Z",
         },
@@ -102,7 +102,7 @@ describe("feed pagination api", () => {
         expect.objectContaining({
           id: "comment-1",
           newsedAt: "2026-05-31T08:00:00.000Z",
-          text: "comment paginado",
+          text: "paginated comment",
           likes: 2,
         }),
       ],

@@ -42,18 +42,18 @@ describe("loginRequest", () => {
     expect(http.post).toHaveBeenCalledWith("/auth/login", {
       identifier: " @BilbaoVigilante ",
       password: "stringst",
+      remember: true,
     }, {
       auth: false,
     });
     expect(result).toMatchObject({
       token: "token-123",
-      refreshToken: "refresh-123",
+      accessToken: "token-123",
       tokenType: "bearer",
       expiresIn: 3600,
-      refreshExpiresIn: 2592000,
       user: {
         id: "user-1",
-        handle: "@BilbaoVigilante",
+        handle: "BilbaoVigilante",
       },
     });
   });

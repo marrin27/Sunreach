@@ -2,7 +2,7 @@ import { expectOpenFeedDetailCall } from "../../../../test-utils/feeds/feedAdapt
 import { createHistoryFeedBehaviorContract } from "../HistoryFeedAdapter";
 
 describe("HistoryFeedAdapter", () => {
-  it("card delega en openFeedDetail global sin construir rutas manuales", () => {
+  it("card delegates to global openFeedDetail without building manual routes", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const rememberHistoryState = jest.fn();
     const onFallbackDetail = jest.fn();
@@ -25,7 +25,7 @@ describe("HistoryFeedAdapter", () => {
     expect(onFallbackDetail).not.toHaveBeenCalled();
   });
 
-  it("media conserva mediaId/mediaType al delegar en openDetail", () => {
+  it("media preserves mediaId/mediaType when delegating to openDetail", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const contract = createHistoryFeedBehaviorContract({ openFeedDetail });
     const news = { id: "historial-news-1" };
@@ -43,7 +43,7 @@ describe("HistoryFeedAdapter", () => {
     });
   });
 
-  it("usa fallback local solo si no existe apertura routed", () => {
+  it("uses local fallback only if there is no routed opening", () => {
     const onFallbackDetail = jest.fn();
     const contract = createHistoryFeedBehaviorContract({ onFallbackDetail });
     const news = { id: "historial-news-1" };

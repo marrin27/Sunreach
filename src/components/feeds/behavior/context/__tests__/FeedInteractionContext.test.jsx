@@ -14,7 +14,7 @@ function InteractionBridge({ onReady }) {
 }
 
 describe("FeedInteractionContext", () => {
-  it("abre detalle de news mediante openFeedDetail cuando no hay handler especifico", () => {
+  it("opens news detail through openFeedDetail when there is no specific handler", () => {
     const openFeedDetail = jest.fn();
     let interactionApi = null;
 
@@ -37,7 +37,7 @@ describe("FeedInteractionContext", () => {
     });
   });
 
-  it("abre detalle de opinion mediante openFeedDetail cuando no hay handler especifico", () => {
+  it("opens opinion detail through openFeedDetail when there is no specific handler", () => {
     const openFeedDetail = jest.fn();
     let interactionApi = null;
 
@@ -60,7 +60,7 @@ describe("FeedInteractionContext", () => {
     });
   });
 
-  it("mantiene handlers especificos si el provider los recibe explicitamente", () => {
+  it("keeps specific handlers if the provider receives them explicitly", () => {
     const openFeedDetail = jest.fn();
     const openNewsDetail = jest.fn();
     let interactionApi = null;
@@ -81,7 +81,7 @@ describe("FeedInteractionContext", () => {
     expect(openFeedDetail).not.toHaveBeenCalled();
   });
 
-  it("abre media mediante openFeedMedia y usa openFeedDetail como fallback", () => {
+  it("opens media through openFeedMedia and uses openFeedDetail as fallback", () => {
     const openFeedMedia = jest.fn();
     const openFeedDetail = jest.fn();
     let interactionApi = null;

@@ -6,7 +6,7 @@ import { useForumDetailController } from "../useForumDetailController";
 const wrapper = ({ children }) => <I18nProvider>{children}</I18nProvider>;
 
 describe("useForumDetailController", () => {
-  it("mantiene detalle de news abierto en el tab news", async () => {
+  it("keeps news detail open in the news tab", async () => {
     const onCloseNewsDetail = jest.fn();
 
     const { result } = renderHook(
@@ -27,7 +27,7 @@ describe("useForumDetailController", () => {
     expect(onCloseNewsDetail).not.toHaveBeenCalled();
   });
 
-  it("cierra detalle de news cuando el usuario cambia a otro tab", () => {
+  it("closes news detail when the user changes to another tab", () => {
     const onCloseNewsDetail = jest.fn();
 
     const { result } = renderHook(

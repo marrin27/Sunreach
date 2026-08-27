@@ -9,7 +9,7 @@ const media = { id: "media-1", type: "photo", url: "https://example.com/image.jp
 const profile = { handle: "@ana" };
 
 describe("FeedInteractionRouter", () => {
-  it("media-click siempre resuelve OPEN_MEDIA", () => {
+  it("media-click always resolves OPEN_MEDIA", () => {
     expect(
       resolveFeedInteraction({
         action: FEED_INTERACTION_ACTION.media,
@@ -21,7 +21,7 @@ describe("FeedInteractionRouter", () => {
     ).toBe(FEED_INTERACTION_RESULT.openMedia);
   });
 
-  it("card-click resuelve OPEN_DETAIL", () => {
+  it("card-click resolves OPEN_DETAIL", () => {
     expect(
       resolveFeedInteraction({
         action: FEED_INTERACTION_ACTION.card,
@@ -31,7 +31,7 @@ describe("FeedInteractionRouter", () => {
     ).toBe(FEED_INTERACTION_RESULT.openDetail);
   });
 
-  it("profile-click resuelve OPEN_PROFILE", () => {
+  it("profile-click resolves OPEN_PROFILE", () => {
     expect(
       resolveFeedInteraction({
         action: FEED_INTERACTION_ACTION.profile,
@@ -42,7 +42,7 @@ describe("FeedInteractionRouter", () => {
     ).toBe(FEED_INTERACTION_RESULT.openProfile);
   });
 
-  it("link-click no abre detalle", () => {
+  it("link-click does not open detail", () => {
     expect(
       resolveFeedInteraction({
         action: FEED_INTERACTION_ACTION.link,
@@ -53,7 +53,7 @@ describe("FeedInteractionRouter", () => {
     ).toBe(FEED_INTERACTION_RESULT.noop);
   });
 
-  it("media-click no cae en OPEN_DETAIL aunque exista onOpenDetail", () => {
+  it("media-click does not fall into OPEN_DETAIL even if onOpenDetail exists", () => {
     expect(
       resolveFeedInteraction({
         action: FEED_INTERACTION_ACTION.media,
@@ -64,7 +64,7 @@ describe("FeedInteractionRouter", () => {
     ).toBe(FEED_INTERACTION_RESULT.openMedia);
   });
 
-  it("si falta onOpenMedia usa un fallback definido por OPEN_MEDIA", () => {
+  it("if onOpenMedia is missing it uses a fallback defined by OPEN_MEDIA", () => {
     const result = resolveFeedInteraction({
       action: FEED_INTERACTION_ACTION.media,
       entity,

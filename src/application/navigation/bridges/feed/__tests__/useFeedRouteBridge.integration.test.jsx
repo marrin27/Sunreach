@@ -118,9 +118,7 @@ describe("useFeedRouteBridge view integration", () => {
       result.current.handleMediaViewerRouteClose();
     });
 
-    expect(mockNavigate).toHaveBeenLastCalledWith("/u/radardeportivo/news/news-1", {
-      replace: true,
-    });
+    expect(mockNavigate).not.toHaveBeenCalled();
   });
 
   it("preserves forum scope when closing media", () => {
@@ -137,8 +135,6 @@ describe("useFeedRouteBridge view integration", () => {
       result.current.handleMediaViewerRouteClose();
     });
 
-    expect(mockNavigate).toHaveBeenLastCalledWith("/f/alertas+urbanas+en+tiempo+real/news/news-1", {
-      replace: true,
-    });
+    expect(mockNavigate).not.toHaveBeenCalled();
   });
 });

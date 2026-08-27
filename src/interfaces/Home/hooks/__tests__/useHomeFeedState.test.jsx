@@ -9,7 +9,7 @@ jest.mock("../../feature-data/home.api", () => ({
   listNews: jest.fn(),
 }));
 
-jest.mock("@/features/following/repositories/followingRepository", () => ({
+jest.mock("@/features/following/repositories/following.repository", () => ({
   __esModule: true,
   listFollowingUsers: jest.fn(),
 }));
@@ -87,7 +87,7 @@ describe("useHomeFeedState", () => {
         authorId: "followed-user",
         displayName: "Fuente Seguida",
         handle: "@FuenteSeguida",
-        text: "Noticia de una fuente seguida",
+        text: "News from a followed source",
         newsedAt: "2026-05-20T10:00:00.000Z",
         comments: [],
       },

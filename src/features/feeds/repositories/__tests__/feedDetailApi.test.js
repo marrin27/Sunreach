@@ -34,7 +34,7 @@ describe("feed detail api", () => {
         publicId: "A7x92LpQ",
         publishedAt: "2026-05-31T07:41:16.147Z",
         entity: {
-          text: "Detalle de feed",
+          text: "Feed detail",
           stats: {
             comments: 4,
             reposts: 2,
@@ -91,7 +91,7 @@ describe("feed detail api", () => {
         },
         newsedAt: "2026-05-31T07:41:16.147Z",
         publishedAt: "2026-05-31T07:41:16.147Z",
-        text: "Detalle de feed",
+        text: "Feed detail",
         stats: expect.objectContaining({
           replies: 4,
           retweets: 2,
@@ -121,7 +121,7 @@ describe("feed detail api", () => {
           status: "published",
           opinionData: {
             format: "poll",
-            context: "Contexto de opinion",
+            context: "Opinion context",
             poll: { options: [] },
             participantCount: 12,
           },
@@ -134,7 +134,7 @@ describe("feed detail api", () => {
       entityType: "opinion",
       entity: {
         id: "B82kLm9",
-        context: "Contexto de opinion",
+        context: "Opinion context",
         format: "poll",
         status: "active",
         participantCount: 12,

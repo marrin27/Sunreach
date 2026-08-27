@@ -2,7 +2,7 @@ import { expectOpenFeedDetailCall } from "../../../../../test-utils/feeds/feedAd
 import { createTrendDetailFeedBehaviorContract } from "../trendDetailFeedAdapter";
 
 describe("trendDetailFeedAdapter", () => {
-  it("card-click abre detalle con origen de tendencia", () => {
+  it("card-click opens detail with trend origin", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "trend-news-1" };
     const contract = createTrendDetailFeedBehaviorContract({
@@ -22,7 +22,7 @@ describe("trendDetailFeedAdapter", () => {
     });
   });
 
-  it("media-click abre media conservando origen de tendencia", () => {
+  it("media-click opens media preserving trend origin", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "trend-news-1" };
     const contract = createTrendDetailFeedBehaviorContract({

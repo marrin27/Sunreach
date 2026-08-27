@@ -1,7 +1,7 @@
 import { resolveForumRouteContext } from "../forumRouteContext";
 
 describe("forumRouteContext", () => {
-  it("prioriza el forum activo para conservar el scope de ForumDetail", () => {
+  it("prioritizes the active forum to preserve the ForumDetail scope", () => {
     expect(
       resolveForumRouteContext({
         activeForum: { id: "forum-activo", routeId: "forum-activo-route" },
@@ -13,7 +13,7 @@ describe("forumRouteContext", () => {
     });
   });
 
-  it("resuelve el scope desde la entidad cuando no hay forum activo", () => {
+  it("resolves the scope from the entity when there is no active forum", () => {
     expect(
       resolveForumRouteContext({
         entity: { id: "news-1", forumId: "alertas-urbanas-en-tiempo-real" },
@@ -24,7 +24,7 @@ describe("forumRouteContext", () => {
     });
   });
 
-  it("devuelve null si no puede resolver forum", () => {
+  it("returns null if it cannot resolve forum", () => {
     expect(resolveForumRouteContext({ entity: { id: "news-1" } })).toBeNull();
   });
 });

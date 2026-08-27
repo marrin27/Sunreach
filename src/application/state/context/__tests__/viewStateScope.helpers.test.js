@@ -18,8 +18,8 @@ describe("resolveViewStateScopeInitials", () => {
     );
 
     expect(result).toEqual({
-      initialActiveTab: "mis-forums",
-      initialActiveForumId: "alertas",
+      initialActiveTab: "my-forums",
+      initialActiveForumId: "alerts",
       initialSelectedNewsId: null,
     });
   });

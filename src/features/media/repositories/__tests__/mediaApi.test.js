@@ -20,7 +20,7 @@ describe("mediaApi", () => {
     global.fetch = jest.fn();
   });
 
-  it("sube un archivo como multipart/form-data al endpoint de media", async () => {
+  it("uploads a file as multipart/form-data to the media endpoint", async () => {
     const file = new File(["video"], "clip.mp4", { type: "video/mp4" });
     http.post.mockResolvedValueOnce({ id: "media-1", url: "http://localhost:8000/simulated-media/videos/2026/05/media-1.mp4" });
 
@@ -32,7 +32,7 @@ describe("mediaApi", () => {
     expect(result.id).toBe("media-1");
   });
 
-  it("consulta media por id", async () => {
+  it("queries media by id", async () => {
     http.get.mockResolvedValueOnce({ id: "media-1" });
 
     await expect(getMedia("media-1")).resolves.toEqual({ id: "media-1" });
@@ -40,7 +40,7 @@ describe("mediaApi", () => {
     expect(http.get).toHaveBeenCalledWith("/media/media-1");
   });
 
-  it("borra media por id", async () => {
+  it("deletes media by id", async () => {
     http.delete.mockResolvedValueOnce(null);
 
     await expect(deleteMedia("media-1")).resolves.toBeNull();

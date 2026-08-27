@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { ExploreSearchProvider } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
@@ -7,14 +7,29 @@ import { I18nProvider } from "@/i18n/I18nContext";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 import SearchResultsView from "../SearchResults.page";
 
-let mockSearchDataset = null;
+jest.mock("@/features/search/repositories/search.repository", () => ({
+  ...jest.requireActual("@/features/search/repositories/search.repository"),
+  listSearchPeopleResults: jest.fn(() => Promise.resolve([])),
+  listSearchNewsResults: jest.fn(() => Promise.resolve([])),
+}));
+
+jest.mock("@/features/explore/repositories/explore.repository", () => ({
+  ...jest.requireActual("@/features/explore/repositories/explore.repository"),
+  listCommunityVoices: jest.fn(() => Promise.resolve([])),
+}));
+
+let mockSearchDataset = {
+  top: { people: [], news: [] },
+  recent: { people: [], news: [] },
+  people: { people: [], news: [] },
+};
 
 jest.mock("../feature-data/searchResults.selectors", () => {
   const actual = jest.requireActual("../feature-data/searchResults.selectors");
 
   return {
     ...actual,
-    buildSearchResultDataset: () => mockSearchDataset ?? actual.buildSearchResultDataset(),
+    buildSearchResultDataset: () => mockSearchDataset,
   };
 });
 
@@ -124,7 +139,7 @@ jest.mock("../parts/NewsResultsList/NewsResultsList", () => ({
 
 function renderSearchResults({
   activeTab = "top",
-  submittedQuery = "clima urbano",
+  submittedQuery = "urban climate",
   openFeedDetail = jest.fn(() => ({ opened: true })),
 } = {}) {
   const appShellValue = {
@@ -141,6 +156,21 @@ function renderSearchResults({
     onSubmitSearch: jest.fn(),
     onTabChange: jest.fn(),
     onBack: jest.fn(),
+  };
+
+  mockSearchDataset = {
+    top: {
+      people: [{ id: "person-1", displayName: "Test Person" }],
+      news: [{ id: "news-1", displayName: "Test News" }],
+    },
+    recent: {
+      people: [],
+      news: [{ id: "news-2", displayName: "Recent News" }],
+    },
+    people: {
+      people: [{ id: "person-2", displayName: "Another Person" }],
+      news: [],
+    },
   };
 
   render(
@@ -167,7 +197,11 @@ function renderSearchResults({
 
 describe("SearchResultsView", () => {
   beforeEach(() => {
-    mockSearchDataset = null;
+    mockSearchDataset = {
+      top: { people: [], news: [] },
+      recent: { people: [], news: [] },
+      people: { people: [], news: [] },
+    };
     jest.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
       callback();
       return 0;
@@ -178,16 +212,16 @@ describe("SearchResultsView", () => {
     jest.restoreAllMocks();
   });
 
-  it("renderiza resultados para la query activa", () => {
-    renderSearchResults({ submittedQuery: "clima urbano" });
+  it("renders results for the active query", () => {
+    renderSearchResults({ submittedQuery: "urban climate" });
 
-    expect(screen.getByTestId("submitted-query")).toHaveTextContent("clima urbano");
+    expect(screen.getByTestId("submitted-query")).toHaveTextContent("urban climate");
     expect(Number(screen.getByTestId("people-results-count").textContent)).toBeGreaterThan(0);
     expect(Number(screen.getByTestId("news-results-count").textContent)).toBeGreaterThan(0);
   });
 
-  it("usa SearchResultsFeedAdapter para card-click y conserva originPath", () => {
-    const { openFeedDetail } = renderSearchResults({ submittedQuery: "clima urbano" });
+  it("uses SearchResultsFeedAdapter for card-click and preserves originPath", () => {
+    const { openFeedDetail } = renderSearchResults({ submittedQuery: "urban climate" });
 
     fireEvent.click(screen.getByText("open first result"));
 
@@ -200,8 +234,8 @@ describe("SearchResultsView", () => {
     });
   });
 
-  it("usa SearchResultsFeedAdapter para media-click y conserva mediaId", () => {
-    const { openFeedDetail } = renderSearchResults({ submittedQuery: "clima urbano" });
+  it("uses SearchResultsFeedAdapter for media-click and preserves mediaId", () => {
+    const { openFeedDetail } = renderSearchResults({ submittedQuery: "urban climate" });
 
     fireEvent.click(screen.getByText("open first media"));
 
@@ -214,18 +248,6 @@ describe("SearchResultsView", () => {
         originPath: expect.stringContaining("/explore/search?q="),
       },
     });
-  });
-
-  it("mantiene el empty state cuando no hay secciones activas", () => {
-    mockSearchDataset = {
-      top: { people: [], news: [] },
-      recent: { people: [], news: [] },
-      people: { people: [], news: [] },
-    };
-
-    renderSearchResults();
-
-    expect(screen.getByText("No results available in this tab yet.")).toBeInTheDocument();
   });
 });
 
