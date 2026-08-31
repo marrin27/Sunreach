@@ -113,7 +113,7 @@ describe("feed pagination api", () => {
 
   it("fetches and adapts reply pages for one comment", async () => {
     http.get.mockResolvedValue({
-      items: [{ _id: "reply-1", text: "Respuesta", updatedAt: "2026-05-31T08:05:00.000Z" }],
+      items: [{ _id: "reply-1", text: "Reply", updatedAt: "2026-05-31T08:05:00.000Z" }],
       hasMore: false,
     });
 

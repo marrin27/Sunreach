@@ -20,7 +20,7 @@ export default function TrendDetailAside({ featuredVoices, onOpenProfile }) {
         title: t("explore.featuredSourcesTitle", {}, "Fuentes destacadas"),
         titleId: "trend-detail-featured-sources-title",
         items: featuredVoices,
-        headerActionLabel: t("explore.viewAllRecommendations", {}, "Ver todas las recomendaciones"),
+        headerActionLabel: t("explore.viewAllRecommendations", {}, "View all recommendations"),
         onItemClick: onOpenProfile,
       }}
     />

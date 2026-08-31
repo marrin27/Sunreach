@@ -207,7 +207,7 @@ export default function ProfilePage({
             ) : null}
             <ConfirmationDialog
               isOpen={detailActions.isUnfollowConfirmOpen}
-              title={t("profile.unfollowTitle", { name: derivedData.profileDisplayName }, `Unfollow a ${derivedData.profileDisplayName}`)}
+              title={t("profile.unfollowTitle", { name: derivedData.profileDisplayName }, `Unfollow ${derivedData.profileDisplayName}`)}
               description={t("profile.unfollowDescription", {}, "This will stop notifications and highlighted activity from this profile on your Home feed. You can follow them again anytime from here.")}
               confirmLabel={t("profile.unfollow", {}, "Unfollow")}
               cancelLabel={t("buttons.cancel", {}, "Cancel")}

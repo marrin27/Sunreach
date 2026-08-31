@@ -39,8 +39,8 @@ export default function EntityEditorModal({
   }
 
   const hasCloseConfirmation = Boolean(closeConfirmTitle && closeConfirmDescription);
-  const resolvedSaveLabel = saveLabel || t("buttons.saveChanges", {}, "Guardar cambios");
-  const resolvedCloseConfirmLabel = closeConfirmLabel || t("buttons.close", {}, "Cerrar");
+  const resolvedSaveLabel = saveLabel || t("buttons.saveChanges", {}, "Save changes");
+  const resolvedCloseConfirmLabel = closeConfirmLabel || t("buttons.close", {}, "Close");
   const resolvedCloseCancelLabel = closeCancelLabel || t("buttons.cancel", {}, "Cancel");
   const fallbackPrimaryAction = onSave
     ? {
@@ -80,7 +80,7 @@ export default function EntityEditorModal({
             <IconButton
               className={modalStyles.modalCloseButton}
               icon="fa-solid fa-xmark"
-              label={t("buttons.closeEditor", {}, "Cerrar editor")}
+              label={t("buttons.closeEditor", {}, "Close editor")}
               onClick={handleRequestClose}
             />
           </header>

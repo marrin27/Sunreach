@@ -11,8 +11,7 @@ import { formatAbsoluteTime, formatRelativeTime } from "@/utils/date";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { getReputationState } from "../../../news/reputationState";
 import { resolveNewsedAt } from "@/contracts/dateContract";
-import ReputationBadge from "../../../shared/ReputationBadge/ReputationBadge";
-import { getNewsReputationSeverity } from "@/features/feeds/entities/news/reputationStatus";
+import NewsReputationBadge from "../../../news/NewsReputationBadge";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";
 import styles from "./FeedDetailMiniSection.module.css";
 
@@ -80,7 +79,7 @@ function FeedDetailMiniMediaGrid({
             type="button"
             className={`${styles.miniMediaButton} ${styles.miniMediaSingle}`.trim()}
             onClick={() => onMediaSelect?.(item)}
-            aria-label={t("media.openImageLabel", {}, "Abrir imagen ampliada")}
+            aria-label={t("media.openImageLabel", {}, "Open enlarged image")}
           >
             <img
               src={item.url}
@@ -190,11 +189,7 @@ export default function FeedDetailMiniSection({
   // primary news item owns the status displayed in detail.
   const defaultSecondaryMeta = secondaryMeta ?? (
     <>
-      <ReputationBadge
-        severity={getNewsReputationSeverity(detailReputationState?.status)}
-        label={detailReputationState?.label}
-        icon={detailReputationState?.icon}
-      />
+      {detailReputationState ? <NewsReputationBadge news={news} t={t} state={detailReputationState} /> : null}
       {pageLabel ? <span className={styles.miniPageCount}>{pageLabel}</span> : null}
       {!pageLabel && totalPages > 1 ? <span className={styles.miniPageCount}>{t("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}</span> : null}
     </>
@@ -207,7 +202,7 @@ export default function FeedDetailMiniSection({
           classes={MINI_NEWS_HEADER_CLASSES}
           onOpenProfile={onOpenProfile}
           profile={resolvedUser ?? news}
-          profileAriaLabel={t("aria.openProfileAria", { name: displayName || handle || "la cuenta" }, `Abrir perfil de ${displayName || handle || "la cuenta"}`)}
+          profileAriaLabel={t("aria.openProfileAria", { name: displayName || handle || "the account" }, `Open profile of ${displayName || handle || "the account"}`)}
           displayName={displayName}
           handle={handle}
           timeLabel={timestampLabel}

@@ -26,10 +26,10 @@ describe("FeedItemList layout", () => {
 
   test("shows loading with state class", () => {
     const { container } = renderWithI18n(
-      <FeedItemList type="news" items={[]} isLoading loadingMessage="Cargando noticias..." />
+      <FeedItemList type="news" items={[]} isLoading loadingMessage="Loading news..." />
     );
 
     expect(container.firstChild).toHaveClass("statusMessage");
-    expect(screen.getByText("Cargando noticias...")).toBeInTheDocument();
+    expect(screen.getByText("Loading news...")).toBeInTheDocument();
   });
 });

@@ -44,12 +44,12 @@ export default function ForumsAside({
           </section>
         ) : null
       }
-      trend={{ title: t("forums.trendsTitle", {}, "Tendencias"), items: topExploreTrends }}
+      trend={{ title: t("forums.trendsTitle", {}, "Trends"), items: topExploreTrends }}
       sources={{
         title: t("forums.featuredSourcesTitle", {}, "Fuentes destacadas"),
         titleId: "forums-featured-sources-title",
         items: featuredSources,
-        headerActionLabel: t("common.viewAllRecommendations", {}, "Ver todas las recomendaciones"),
+        headerActionLabel: t("common.viewAllRecommendations", {}, "View all recommendations"),
         onItemClick: onOpenProfile,
       }}
     />

@@ -16,7 +16,7 @@ import styles from "./HistoryPeoplePanel.module.css";
 export default function HistoryPeoplePanel({ people, onOpenProfile }) {
   const { t } = useI18n();
   if (!people.length) {
-    return <p className={styles.emptyState}>{t("history.emptyPeopleRecent", {}, "Sin seguimientos recientes de personas.")}</p>;
+    return <p className={styles.emptyState}>{t("history.emptyPeopleRecent", {}, "No recent people follows.")}</p>;
   }
 
   return (
@@ -28,7 +28,7 @@ export default function HistoryPeoplePanel({ people, onOpenProfile }) {
               type="button"
               className={styles.personProfileButton}
               onClick={() => onOpenProfile(person)}
-              aria-label={t("aside.openProfileAria", { name: person.displayName }, `Abrir perfil de ${person.displayName}`)}
+              aria-label={t("aside.openProfileAria", { name: person.displayName }, `Open profile of ${person.displayName}`)}
             >
               <span className={styles.personAvatar} aria-hidden="true">
                 {person.initials}
@@ -40,7 +40,7 @@ export default function HistoryPeoplePanel({ people, onOpenProfile }) {
               </div>
             </button>
             <button type="button" className={styles.followButton}>
-              {t("following.follow", {}, "Seguir")}
+              {t("following.follow", {}, "Follow")}
             </button>
           </article>
         </li>

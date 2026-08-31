@@ -58,8 +58,8 @@ export default function FeedComposerMediaGrid({
               type="button"
               className={styles.composerCropAttachment}
               onClick={() => onCrop?.(item)}
-              aria-label={t("composer.selectCropLabel", {}, "Seleccionar recorte")}
-              title={t("composer.selectCropLabel", {}, "Seleccionar recorte")}
+              aria-label={t("composer.selectCropLabel", {}, "Select crop")}
+              title={t("composer.selectCropLabel", {}, "Select crop")}
             >
               <i className="fa-solid fa-crop" aria-hidden="true"></i>
             </button>

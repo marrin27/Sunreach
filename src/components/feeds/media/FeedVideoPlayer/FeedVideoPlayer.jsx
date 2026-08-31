@@ -495,7 +495,7 @@ export default function FeedVideoPlayer({
   const hasEnded = duration > 0 && currentTime >= duration - 0.05;
   const isCollapseButton = isViewer;
   const { t } = useI18n();
-  const expandLabel = isCollapseButton ? t("aria.collapseViewer", {}, "Cerrar visor") : t("aria.expandVideo", {}, "Ampliar video");
+  const expandLabel = isCollapseButton ? t("aria.collapseViewer", {}, "Close viewer") : t("aria.expandVideo", {}, "Expand video");
   const expandIcon = isCollapseButton
     ? "fa-down-left-and-up-right-to-center"
     : "fa-up-right-and-down-left-from-center";
@@ -545,7 +545,7 @@ export default function FeedVideoPlayer({
               type="button"
               className={styles.videoOverlayButton}
               onClick={handleExpand}
-              aria-label={t("media.openVideoLabel", {}, "Abrir video")}
+              aria-label={t("media.openVideoLabel", {}, "Open video")}
             >
               {labelContent}
             </button>

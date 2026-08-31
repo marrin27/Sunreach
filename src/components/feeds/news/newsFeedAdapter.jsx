@@ -1,8 +1,7 @@
 import { formatNewsRelativeTimeLabel } from "@/utils/date";
-import { getReputationState } from "./reputationState";
 import NewsDetailPanel from "./NewsDetailPanel";
-import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
-import { getNewsReputationSeverity } from "@/features/feeds/entities/news/reputationStatus";import TagChip from "../../uiUtils/TagChip";
+import NewsReputationBadge from "./NewsReputationBadge";
+import TagChip from "../../uiUtils/TagChip";
 import styles from "../feedCard/FeedItemCard.module.css";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
@@ -94,7 +93,6 @@ export function createNewsCardConfig(t) {
   },
     buildHeader: ({ item, feedItem }) => {
     const relativeTimeLabel = formatNewsRelativeTimeLabel(feedItem.newsedAt);
-    const reputationState = getReputationState(item, { t });
     const totalPages = Array.isArray(item?.pages) ? item.pages.length + 1 : 1;
 
     return {
@@ -105,11 +103,7 @@ export function createNewsCardConfig(t) {
       renderPrimaryExtra: () => (item?.tone ? <TagChip label={item.tone} variant="static" /> : null),
       renderSecondary: () => (
         <>
-          <ReputationBadge
-            severity={getNewsReputationSeverity(reputationState?.status)}
-            label={reputationState?.label}
-            icon={reputationState?.icon}
-          />          
+          <NewsReputationBadge news={item} t={t} />
           {totalPages > 1 ? <span className={styles.secondaryMetaText}>{tx("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}</span> : null}
         </>
       ),
@@ -133,7 +127,7 @@ export function createNewsCardConfig(t) {
     getPanelProps: () => ({
       entityType: "news",
       title: tx("feed.newsTitle", {}, "Noticia"),
-      backButtonAriaLabel: tx("aria.backButton", {}, "Volver a la vista anterior"),
+      backButtonAriaLabel: tx("aria.backButton", {}, "Back to previous view"),
     contentComponentProps: {
       showActions: true,
     },

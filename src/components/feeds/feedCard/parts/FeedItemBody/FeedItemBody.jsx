@@ -81,7 +81,7 @@ export default function FeedItemBody({
         mediaItems={normalizedMediaItems}
         onMediaSelect={handleMediaClick}
         classes={styles.mediaClasses}
-        imageAriaLabel={t('media.openImageLabel', {}, 'Abrir imagen ampliada')}
+        imageAriaLabel={t('media.openImageLabel', {}, 'Open enlarged image')}
         getItemKey={(mediaItem, index) => mediaItem.id ?? `${feedItem.id}-media-${index}`}
         renderVideo={(mediaItem, index) => {
           const mediaId = mediaItem.id ?? mediaItem.url;

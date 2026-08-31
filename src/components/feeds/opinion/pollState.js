@@ -224,8 +224,8 @@ export const buildPollInfoLabel = ({
     allowMultiple === undefined
       ? ""
       : allowMultiple
-        ? t("feed.multipleAnswer", {}, "Respuesta multiple")
-        : t("feed.singleAnswer", {}, "Respuesta unica");
+        ? t("feed.multipleAnswer", {}, "Multiple choice")
+        : t("feed.singleAnswer", {}, "Single choice");
   const parts = [votesLabel];
   if (responseLabel) {
     parts.push(responseLabel);

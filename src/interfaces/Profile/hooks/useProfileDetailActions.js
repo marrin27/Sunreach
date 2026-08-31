@@ -62,8 +62,8 @@ export default function useProfileDetailActions({
         type,
         mediaUrl,
         alt: isAvatar
-          ? `Avatar de ${profile.displayName}`
-          : profile.coverAlt ?? "Imagen de cabecera del perfil",
+          ? `Avatar of ${profile.displayName}`
+          : profile.coverAlt ?? "Profile header image",
       });
     },
     [openProfileMediaViewerModal, profile]

@@ -5,25 +5,35 @@
  */
 const reputation = {
   status: {
-    veraz: {
+    verified: {
       label: "Vérifiée",
       description:
-        "Cette news a été confirmée par l'algorithme de vérification et dispose de preuves cohérentes.",
+        "Cette actualité a été vérifiée par l'algorithme et dispose de preuves cohérentes.",
     },
-    "no-verificada": {
-      label: "Non vérifiée",
+    pending: {
+      label: "Vérification en attente",
       description:
-        "Cette news n'a pas encore été vérifiée par l'algorithme. Sa fiabilité est en attente de révision.",
+        "Cette actualité est en cours de vérification par l'algorithme. Sa fiabilité est en attente de confirmation.",
     },
-    dudosa: {
+    disputed: {
       label: "Douteuse",
       description:
-        "Cette news manque de preuves solides ou les preuves disponibles sont de faible qualité.",
+        "Cette actualité manque de preuves solides ou les preuves disponibles sont de faible qualité.",
     },
-    falsa: {
+    false: {
       label: "Fausse",
       description:
-        "Cette news a été démentie par l'algorithme après détection de données trompeuses ou de sophismes.",
+        "Cette actualité a été démentie par l'algorithme après détection de données trompeuses ou de sophismes.",
+    },
+    unavailable: {
+      label: "Indisponible",
+      description:
+        "Impossible de charger le résultat de vérification de cette actualité. Veuillez réessayer plus tard.",
+    },
+    "disguised-as-opinion": {
+      label: "Présentée à tort comme une opinion",
+      description:
+        "Cette actualité se présente comme une information objective mais fonctionne comme un contenu d'opinion, empruntant la crédibilité journalistique sans révéler son angle subjectif.",
     },
   },
 };

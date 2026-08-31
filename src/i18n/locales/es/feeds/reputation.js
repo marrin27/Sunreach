@@ -5,25 +5,35 @@
  */
 const reputation = {
   status: {
-    veraz: {
-      label: "Veraz",
+    verified: {
+      label: "Verificada",
       description:
-        "Esta noticia ha sido confirmada por el algoritmo de verificación y cuenta con evidencia consistente.",
+        "Esta noticia ha sido verificada por el algoritmo y cuenta con evidencia consistente.",
     },
-    "no-verificada": {
-      label: "No verificada",
+    pending: {
+      label: "Verificación pendiente",
       description:
-        "Esta noticia aún no ha sido verificada por el algoritmo. Su confiabilidad está pendiente de revisión.",
+        "Esta noticia está siendo verificada por el algoritmo. Su fiabilidad está pendiente de confirmación.",
     },
-    dudosa: {
+    disputed: {
       label: "Dudosa",
       description:
         "Esta noticia carece de pruebas sólidas o las evidencias disponibles son de baja calidad.",
     },
-    falsa: {
+    false: {
       label: "Falsa",
       description:
         "Esta noticia ha sido desmentida por el algoritmo al detectar datos engañosos o falacias.",
+    },
+    unavailable: {
+      label: "No disponible",
+      description:
+        "No se pudo cargar el resultado de verificación de esta noticia. Inténtalo de nuevo más tarde.",
+    },
+    "disguised-as-opinion": {
+      label: "Presentada engañosamente como opinión",
+      description:
+        "Esta noticia se presenta como información objetiva, pero funciona como contenido de opinión, aprovechando la credibilidad periodística sin revelar su enfoque subjetivo.",
     },
   },
 };

@@ -82,7 +82,7 @@ const resolvedNews = useMemo(
   const resolvedTitle = panelProps.title ?? title ?? t("explore.newsTitle", {}, "Noticia");
   const resolvedBackButtonAriaLabel = panelProps.backButtonAriaLabel
     ?? backButtonAriaLabel
-    ?? t("aria.backButton", {}, "Volver a la vista anterior");
+    ?? t("aria.backButton", {}, "Back to previous view");
   const resolvedAllowDiscussion = panelProps.allowDiscussion ?? allowDiscussion;
   const resolvedShowReputation = panelProps.showReputation ?? showReputation;
   const resolvedHideConversation = panelProps.hideConversation ?? hideConversation;
@@ -338,7 +338,7 @@ const resolvedNews = useMemo(
   }
 
   const handleNavigate = (label) => {
-    if (label === t("nav.items.profile", {}, "Perfil")) {
+    if (label === t("nav.items.profile", {}, "Profile")) {
       const currentUser = getCurrentUser();
       if (currentUser) {
         resolvedOpenProfile?.(currentUser);

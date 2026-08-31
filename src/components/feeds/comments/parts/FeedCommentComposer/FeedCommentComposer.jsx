@@ -56,7 +56,7 @@ export default function FeedCommentComposer({
           {CURRENT_USER_AVATAR_URL ? (
               <img
                 src={CURRENT_USER_AVATAR_URL}
-                alt={t("profile.avatarAlt", { name: t("nav.items.profile", {}, "perfil") }, "Avatar de {{name}}")}
+                alt={t("profile.avatarAlt", { name: t("nav.items.profile", {}, "profile") }, "Avatar of {{name}}")}
                 className={styles.inlineReplyComposerAvatarImage}
               />
           ) : (

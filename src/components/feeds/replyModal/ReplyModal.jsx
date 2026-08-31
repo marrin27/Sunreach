@@ -142,7 +142,7 @@ export default function ReplyModal({
           <IconButton
             className={styles.replyModalClose}
             icon="fa-solid fa-xmark"
-            label={t("buttons.close", {}, "Cerrar")}
+            label={t("buttons.close", {}, "Close")}
             onClick={onClose}
           />
         </header>
@@ -155,10 +155,10 @@ export default function ReplyModal({
                 event.stopPropagation();
                 resolvedOpenProfile?.(resolvedUser ?? news);
               }}
-              aria-label={`Abrir perfil de ${newsAuthor}`}
+              aria-label={`Open profile of ${newsAuthor}`}
             >
               {newsAvatar ? (
-                <img src={newsAvatar} alt={`Avatar de ${newsAuthor}`} className={styles.replyPreviewAvatarImage} />
+                <img src={newsAvatar} alt={`Avatar of ${newsAuthor}`} className={styles.replyPreviewAvatarImage} />
               ) : (
                 <span>{newsAuthor?.[0]}</span>
               )}
@@ -184,7 +184,7 @@ export default function ReplyModal({
                 {CURRENT_USER_AVATAR_URL ? (
                   <img
                     src={CURRENT_USER_AVATAR_URL}
-                    alt={t("profile.avatarAlt", { name: t("nav.items.profile", {}, "perfil") }, "Avatar de {{name}}")}
+                    alt={t("profile.avatarAlt", { name: t("nav.items.profile", {}, "profile") }, "Avatar of {{name}}")}
                     className={styles.replyComposerAvatarImage}
                   />
                 ) : (
@@ -298,7 +298,7 @@ placeholder={
                         <div className={styles.replyComposerStanceRow}>
                           <select
                             className={styles.replyComposerStanceSelect}
-                            aria-label={t("feed.selectStanceLabel", {}, "Seleccionar postura")}
+                            aria-label={t("feed.selectStanceLabel", {}, "Select stance")}
                             value={
                               isOtherStanceSelected
                                 ? otherStanceOption.id
@@ -330,7 +330,7 @@ placeholder={
                                   type="button"
                                   className={styles.replyComposerStanceOtherClear}
                                   onClick={() => setStanceDraft("")}
-                                  aria-label={t("feed.clearStanceLabel", {}, "Borrar postura")}
+                                  aria-label={t("feed.clearStanceLabel", {}, "Clear stance")}
                                 >
                                   <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                                 </button>

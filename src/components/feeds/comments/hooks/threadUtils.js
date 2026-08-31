@@ -75,7 +75,7 @@ export function buildAvatarPlaceholder(handle, initials) {
   const baseHandle =
     typeof handle === "string" && handle.trim()
       ? handle.replace(/^@/, "").trim().toLowerCase()
-      : "perfil";
+      : "profile";
   const safeInitials = initials ? initials.slice(0, 2).toUpperCase() : "";
   return `https://avatar.vercel.sh/${encodeURIComponent(baseHandle)}.svg?text=${encodeURIComponent(
     safeInitials

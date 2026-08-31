@@ -273,7 +273,7 @@ export default function MediaCropModal({
             <IconButton
               className={styles.modalClose}
               icon="fa-solid fa-xmark"
-              label={t("buttons.close", {}, "Cerrar")}
+              label={t("buttons.close", {}, "Close")}
               onClick={handleRequestClose}
             />
           </header>
@@ -378,9 +378,9 @@ export default function MediaCropModal({
         isOpen={isCloseConfirmOpen}
         title={t("media.discardChangesLabel", {}, "Discard adjustments")}
         description={t("modals.loseChangesConfirm", {}, "If you close now, crop changes will be lost. Do you want to continue?")}
-        confirmLabel={t("buttons.close", {}, "Cerrar")}
+        confirmLabel={t("buttons.close", {}, "Close")}
         cancelLabel={t("buttons.cancel", {}, "Cancel")}
-        closeLabel={t("buttons.close", {}, "Cerrar")}
+        closeLabel={t("buttons.close", {}, "Close")}
         onCancel={handleCancelClose}
         onConfirm={handleConfirmClose}
         onClose={handleCancelClose}

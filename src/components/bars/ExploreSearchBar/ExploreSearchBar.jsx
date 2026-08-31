@@ -62,7 +62,7 @@ export default function ExploreSearchBar({
         <IconButton
           className={classNames.backButton}
           icon="fa-solid fa-arrow-left"
-          label={t("aria.backButton", {}, "Volver a la vista anterior")}
+          label={t("aria.backButton", {}, "Back to previous view")}
           onClick={onClose}
         />
       ) : null}
@@ -95,8 +95,8 @@ export default function ExploreSearchBar({
 
           <input
             type="search"
-            placeholder={t("ui.search.placeholderNews", {}, "Buscar noticias")}
-            aria-label={t("ui.search.labelNews", {}, "Buscar noticias")}
+            placeholder={t("ui.search.placeholderNews", {}, "Search news")}
+            aria-label={t("ui.search.labelNews", {}, "Search news")}
             value={value}
             maxLength={maxLength}
             onChange={(event) => onValueChange?.(event.target.value)}

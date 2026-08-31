@@ -35,7 +35,7 @@ export default function FeedComposerModalShell({ ariaLabel, title, onClose, chil
             <IconButton
               className={sharedStyles.modalClose}
               icon="fa-solid fa-xmark"
-              label={t("buttons.close", {}, "Cerrar")}
+              label={t("buttons.close", {}, "Close")}
               onClick={onClose}
             />
           </header>

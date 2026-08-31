@@ -52,7 +52,7 @@ export function ForumDetailMembersPanel({ forumId, sections, onOpenProfile, getM
                       buttonAriaLabel={t(
                         "forums.memberOptions",
                         { name: member.profile?.displayName ?? member.handle },
-                        "Opciones de {{name}}"
+                        "Options for {{name}}"
                       )}
                       items={getMemberMenuItems(member)}
                     />

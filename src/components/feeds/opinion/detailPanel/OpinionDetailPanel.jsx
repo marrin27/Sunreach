@@ -136,7 +136,7 @@ export default function OpinionDetailPanel({
           <div className={styles.commentComposerStanceRow}>
             <select
               className={styles.commentComposerStanceSelect}
-              aria-label={t("feed.selectStanceLabel", {}, "Seleccionar postura")}
+              aria-label={t("feed.selectStanceLabel", {}, "Select stance")}
               value={
                 isOtherStanceSelected
                   ? otherStanceOption.id
@@ -168,7 +168,7 @@ export default function OpinionDetailPanel({
                     type="button"
                     className={styles.commentComposerStanceOtherClear}
                     onClick={() => setStanceDraft("")}
-                    aria-label={t("feed.clearStanceLabel", {}, "Borrar postura")}
+                    aria-label={t("feed.clearStanceLabel", {}, "Clear stance")}
                   >
                     <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                   </button>

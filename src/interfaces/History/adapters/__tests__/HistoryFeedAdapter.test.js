@@ -11,7 +11,7 @@ describe("HistoryFeedAdapter", () => {
       rememberHistoryState,
       onFallbackDetail,
     });
-    const news = { id: "historial-news-1" };
+    const news = { id: "history-news-1" };
 
     const result = contract.onOpenDetail(news, { conversationMode: "contribution" });
 
@@ -28,16 +28,16 @@ describe("HistoryFeedAdapter", () => {
   it("media preserves mediaId/mediaType when delegating to openDetail", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const contract = createHistoryFeedBehaviorContract({ openFeedDetail });
-    const news = { id: "historial-news-1" };
+    const news = { id: "history-news-1" };
 
-    const result = contract.onOpenMedia(news, { id: "historial-media-1", type: "video" });
+    const result = contract.onOpenMedia(news, { id: "history-media-1", type: "video" });
 
     expect(result).toBe(true);
     expectOpenFeedDetailCall(openFeedDetail, {
       entityType: "news",
       entity: news,
       options: {
-        mediaId: "historial-media-1",
+        mediaId: "history-media-1",
         mediaType: "video",
       },
     });
@@ -46,7 +46,7 @@ describe("HistoryFeedAdapter", () => {
   it("uses local fallback only if there is no routed opening", () => {
     const onFallbackDetail = jest.fn();
     const contract = createHistoryFeedBehaviorContract({ onFallbackDetail });
-    const news = { id: "historial-news-1" };
+    const news = { id: "history-news-1" };
 
     expect(contract.onOpenDetail(news)).toBe(false);
     expect(onFallbackDetail).toHaveBeenCalledWith(news, {});

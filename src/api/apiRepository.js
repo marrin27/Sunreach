@@ -28,7 +28,7 @@ export async function resolveApiOrMock({
 
   const data = await http.get(path);
   if (validate && !validate(data)) {
-    throw new Error("La respuesta de la API no es valida");
+    throw new Error("Invalid API response");
   }
 
   return data;
@@ -65,7 +65,7 @@ export async function mutateApiOrMock({
 
   const data = await http.post(path, payload);
   if (validate && !validate(data)) {
-    throw new Error("La respuesta de la API no es valida");
+    throw new Error("Invalid API response");
   }
 
   return data;

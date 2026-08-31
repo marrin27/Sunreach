@@ -113,7 +113,7 @@ export default function ListDetail({ list }) {
             <p key={`${safeList.id}-paragraph-${index}`}>{paragraph}</p>
           ))
         ) : (
-          <p className={styles.detailBodyFallback}>{t("lists.noDescription", {}, "Esta lista todav\u00eda no tiene descripci\u00f3n.")}</p>
+          <p className={styles.detailBodyFallback}>{t("lists.noDescription", {}, "This list doesn't have a description yet.")}</p>
         )}
       </div>
 

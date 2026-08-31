@@ -41,7 +41,7 @@ export default function PeopleResultsList({ people, onOpenProfile }) {
                   );
                   onOpenProfile?.(resolvedUser ?? fallbackProfile);
                 }}
-                aria-label={t("aside.openProfileAria", { name: person.name }, `Abrir perfil de ${person.name}`)}
+                aria-label={t("aside.openProfileAria", { name: person.name }, `Open profile of ${person.name}`)}
               >
                 <span className={styles.personAvatar} aria-hidden="true">
                   {getInitials(person.name)}
@@ -53,7 +53,7 @@ export default function PeopleResultsList({ people, onOpenProfile }) {
                 </div>
               </button>
               <button type="button" className={styles.followButton}>
-                {t("following.follow", {}, "Seguir")}
+                {t("following.follow", {}, "Follow")}
               </button>
             </article>
           </li>

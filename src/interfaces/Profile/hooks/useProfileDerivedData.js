@@ -105,7 +105,7 @@ export default function useProfileDerivedData({
   const isOwnProfile = authenticatedUserId && resolvedUserId
     ? authenticatedUserId === resolvedUserId
     : Boolean(authenticatedHandle && authenticatedHandle === normalizedHandle);
-  const profileDisplayName = profile?.displayName ?? "este perfil";
+  const profileDisplayName = profile?.displayName ?? "This profile";
   const profileInitialFollowing = profile?.isFollowing ?? false;
   const profileNotificationsEnabled = profile?.notificationsEnabled ?? false;
   const profileTags = Array.isArray(profile?.tags) ? profile.tags : [];
@@ -114,7 +114,7 @@ export default function useProfileDerivedData({
   const profileMenuItems = useMemo(
     () =>
       buildSecondaryMenuItems({
-        contentLabel: "perfil",
+        contentLabel: "profile",
         authorLabel: profileDisplayName,
         onClose: () => {},
       }).map((item) => ({

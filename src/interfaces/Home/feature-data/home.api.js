@@ -52,7 +52,7 @@ export async function listNews(options = {}) {
     })
   );
   if (!Array.isArray(data?.items)) {
-    throw new Error("La respuesta de feeds no es valida");
+    throw new Error("Invalid feeds response");
   }
 
   return data.items.map(adaptFeedItemToNews);

@@ -201,7 +201,7 @@ describe("Feed styles contract", () => {
       <NewsCard news={backendNews} onOpenProfile={onOpenProfile} />
     );
 
-    fireEvent.click(getAllByRole("button", { name: /abrir perfil/i })[0]);
+    fireEvent.click(getAllByRole("button", { name: /open profile/i })[0]);
 
     expect(onOpenProfile).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -228,7 +228,7 @@ describe("Feed styles contract", () => {
       <NewsCard news={fixtureNews} onOpenProfile={onOpenProfile} />
     );
 
-    fireEvent.click(getAllByRole("button", { name: /abrir perfil/i })[0]);
+    fireEvent.click(getAllByRole("button", { name: /open profile/i })[0]);
 
     expect(onOpenProfile).toHaveBeenCalledWith(
       expect.not.objectContaining({
@@ -241,11 +241,11 @@ describe("Feed styles contract", () => {
     const newsWithoutPrefix = {
       ...baseNews,
       id: "news-handle-missing-prefix",
-      displayName: "Mi Perfil",
-      handle: "micuenta",
+      displayName: "My Profile",
+      handle: "myaccount",
       createdBy: {
-        displayName: "Mi Perfil",
-        handle: "micuenta",
+        displayName: "My Profile",
+        handle: "myaccount",
         initials: "MP",
         avatarUrl: "",
       },
@@ -253,6 +253,6 @@ describe("Feed styles contract", () => {
 
     const { getByText } = renderWithProviders(<NewsCard news={newsWithoutPrefix} />);
 
-    expect(getByText("@micuenta")).toBeTruthy();
+    expect(getByText("@myaccount")).toBeTruthy();
   });
 });

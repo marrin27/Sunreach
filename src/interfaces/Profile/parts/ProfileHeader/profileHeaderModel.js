@@ -3,6 +3,9 @@ import { formatNumber } from "@/utils/numbers";
 /**
  * Spanish month names accepted by legacy `joined` profile strings.
  *
+ * IMPORTANT: These keys must remain in Spanish because they parse existing
+ * stored data that uses Spanish month names. Do not translate.
+ *
  * @type {Object<string, number>}
  */
 const JOINED_MONTH_INDEX = {
@@ -34,8 +37,7 @@ const JOINED_MONTH_INDEX = {
 function formatJoinedLabel(joined, t) {
   const text = String(joined ?? "").trim();
   if (!text) return "";
-  const match = text.match(/(?:Joined in)\s+([a-záéíóúñ]+)\s+" "\s+(\d{4})/i);
-  if (!match) return text;
+  const match = text.match(/(?:Joined in)\s+([a-záéíóúñ]+)\s+(\d{4})/i);  if (!match) return text;
   const month = match[1].toLowerCase();
   const year = Number(match[2]);
   const monthIndex = JOINED_MONTH_INDEX[month];

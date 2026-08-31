@@ -123,7 +123,7 @@ describe("feedReactionsApi", () => {
         publicId: "news-1",
         value: 1,
       })
-    ).rejects.toThrow("No se pudo resolver la ruta publica del feed.");
+    ).rejects.toThrow("Could not resolve public feed route.");
     await expect(
       voteFeedItem({
         scope: "u",

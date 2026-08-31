@@ -6,6 +6,24 @@
   font-weight: 600;
 }
 
+/* Interactive variant: a button that opens the reputation detail dialog.
+   Reset native button chrome so it matches the static span exactly. Severity
+   color rules below (attribute selectors) outrank this element+class rule. */
+button.statusLabel {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.statusLabel:focus-visible {
+  outline: 2px solid var(--color-focus, currentColor);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 .statusIcon {
   font-size: 0.8rem;
 }

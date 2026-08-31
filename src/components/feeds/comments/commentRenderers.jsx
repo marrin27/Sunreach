@@ -97,14 +97,14 @@ export function renderCommentMeta(comment, resolvedOpenProfile, t) {
           event.stopPropagation();
           resolvedOpenProfile?.(commentUser ?? comment);
         }}
-        aria-label={t("aside.openProfileAria", { name: profileName }, `Abrir perfil de ${profileName}`)}
+        aria-label={t("aside.openProfileAria", { name: profileName }, `Open profile of ${profileName}`)}
       >
         <span className={styles.commentDisplayName}>{commentUser?.displayName ?? comment.displayName}</span>
       </button>
       {comment.isVerified ? (
         <i
           className={`fa-solid fa-circle-check ${styles.commentVerifiedIcon}`}
-          aria-label={t("comments.verifiedAccount", {}, "Cuenta verificada")}
+          aria-label={t("comments.verifiedAccount", {}, "Verified account")}
         ></i>
       ) : null}
       <button
@@ -114,7 +114,7 @@ export function renderCommentMeta(comment, resolvedOpenProfile, t) {
           event.stopPropagation();
           resolvedOpenProfile?.(commentUser ?? comment);
         }}
-        aria-label={t("aside.openProfileAria", { name: profileName }, `Abrir perfil de ${profileName}`)}
+        aria-label={t("aside.openProfileAria", { name: profileName }, `Open profile of ${profileName}`)}
       >
         <span className={styles.commentHandle}>{resolvedHandle}</span>
       </button>

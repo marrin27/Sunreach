@@ -3,7 +3,7 @@ import { toNewsTimestamp } from "@/contracts/dateContract";
 
 export const SEARCH_RESULT_TABS = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },
-  { id: "recent", label: translateStatic("tabs.recent", {}, "Recientes") },
+  { id: "recent", label: translateStatic("tabs.recent", {}, "Recent") },
   { id: "people", label: translateStatic("tabs.people", {}, "Personas") },
 ];
 

@@ -31,8 +31,8 @@ describe("FeedRouteService cross-view route parity", () => {
     expect(
       FeedRouteService.buildDetailPath({
         entityType: "news",
-        entityId: "historial-news-1",
-        entity: { id: "historial-news-1", handle: "@Metropolitana24h" },
+        entityId: "history-news-1",
+        entity: { id: "history-news-1", handle: "@Metropolitana24h" },
       })
     ).toBeNull();
   });

@@ -32,7 +32,7 @@ export default function FeedItemSecondaryMenu({
   const [isAuthorMuted, setIsAuthorMuted] = useState(false);
   const { showFeedback } = useFeedback();
   const contentLabel = type === "opinion" ? "opinion" : "news";
-  const authorLabel = item?.displayName ?? item?.handle ?? "usuario";
+  const authorLabel = item?.displayName ?? item?.handle ?? "user";
 
   const menuItems = useMemo(() => {
     const customItems = [

@@ -26,7 +26,7 @@ function normalizeSectionPath(section) {
       return buildAuthenticatedProfileNavigationPath(authenticatedUser);
     }
     // Navigate to generic profile route; the Profile page will show
-    // "perfil no disponible" fallback if user data is still loading
+    // "profile unavailable" fallback if user data is still loading
     return getPathForSection(normalized);
   }
   return getPathForSection(normalized);

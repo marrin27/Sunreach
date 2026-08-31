@@ -5,7 +5,7 @@ const DEFAULT_OPINION_POSITIONS = [
 ];
 
 const DEFAULT_OPINION_CONCLUSIONS = [
-  { id: "align-sources", label: "Alinear las fuentes antes de publicar." },
+  { id: "align-sources", label: "Align sources before posting." },
   { id: "define-responsibles", label: "Definir responsables por turno para validar incidencias." },
 ];
 

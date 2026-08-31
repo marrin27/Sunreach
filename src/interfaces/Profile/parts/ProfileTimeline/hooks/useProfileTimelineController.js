@@ -217,7 +217,7 @@ export default function useProfileTimelineController({
           message: t(
             "lists.feedback.removedSaved",
             { name: getListDisplayName(list, t) },
-            `Lista "${getListDisplayName(list, t)}" quitada de guardadas`
+            `List "${getListDisplayName(list, t)}" removed from saved`
           ),
         });
         return;
@@ -228,7 +228,7 @@ export default function useProfileTimelineController({
         message: t(
           "lists.feedback.saved",
           { name: getListDisplayName(list, t) },
-          `Lista "${getListDisplayName(list, t)}" guardada`
+          `List "${getListDisplayName(list, t)}" saved`
         ),
       });
     },

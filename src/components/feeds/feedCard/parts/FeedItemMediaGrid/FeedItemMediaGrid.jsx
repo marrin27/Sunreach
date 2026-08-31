@@ -26,7 +26,7 @@ export default function FeedItemMediaGrid({
   getItemKey,
 }) {
   const { t } = useI18n();
-  const finalImageAriaLabel = imageAriaLabel ?? t("media.openImageLabel", {}, "Abrir imagen ampliada");
+  const finalImageAriaLabel = imageAriaLabel ?? t("media.openImageLabel", {}, "Open enlarged image");
   
   const visibleItems = mediaItems.slice(0, 4);
 

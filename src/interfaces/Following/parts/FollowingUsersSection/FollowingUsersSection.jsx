@@ -169,7 +169,7 @@ export default function FollowingUsersSection({
                     }
                   >
                     <span className={styles.profileFollowLabelDefault} aria-hidden="true">
-                      {profile.isFollowing ? t("following.following", {}, "Following") : t("following.follow", {}, "Seguir")}
+                      {profile.isFollowing ? t("following.following", {}, "Following") : t("following.follow", {}, "Follow")}
                     </span>
                     {profile.isFollowing ? (
                       <span className={styles.profileFollowLabelHover} aria-hidden="true">
@@ -179,7 +179,7 @@ export default function FollowingUsersSection({
                     <VisuallyHidden>
                       {profile.isFollowing
                         ? t("following.unfollowAria", { name: profile.displayName }, `Unfollow a ${profile.displayName}`)
-                        : t("following.followAria", { name: profile.displayName }, `Seguir a ${profile.displayName}`)}
+                        : t("following.followAria", { name: profile.displayName }, `Follow ${profile.displayName}`)}
                     </VisuallyHidden>
                   </button>
                 </div>

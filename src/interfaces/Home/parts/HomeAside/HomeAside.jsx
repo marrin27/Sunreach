@@ -29,7 +29,7 @@ export default function HomeAside({
     <StandardAside
       search={{ onSubmit: onAsideSearchSubmit }}
       trend={{
-        title: t("home.neighborhoodTrendsTitle", {}, "Tendencias del vecindario"),
+        title: t("home.neighborhoodTrendsTitle", {}, "Neighborhood trends"),
         titleId: "home-trends-title",
         items: topExploreTrends,
         onAction: onOpenExplore,
@@ -38,7 +38,7 @@ export default function HomeAside({
         title: t("home.featuredSourcesTitle", {}, "Fuentes destacadas"),
         titleId: "home-featured-sources-title",
         items: featuredSources,
-        headerActionLabel: t("home.viewAllSources", {}, "Ver todas"),
+        headerActionLabel: t("home.viewAllSources", {}, "View all"),
         onHeaderAction: onOpenSubscriptionsPanel,
         onItemClick: onOpenProfile,
       }}

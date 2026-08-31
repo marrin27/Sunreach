@@ -21,7 +21,7 @@ export default function ExploreAside({ communityVoices, onAsideSearchSubmit, onO
         title: t("explore.featuredSourcesTitle", {}, "Fuentes destacadas"),
         titleId: "explore-featured-sources-title",
         items: mapCommunityVoicesToSources(communityVoices),
-        headerActionLabel: t("explore.viewAllRecommendations", {}, "Ver todas las recomendaciones"),
+        headerActionLabel: t("explore.viewAllRecommendations", {}, "View all recommendations"),
         onItemClick: onOpenProfile,
       }}
     />

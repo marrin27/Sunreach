@@ -70,7 +70,7 @@ export default function FeedCommentThread({
                       event.stopPropagation();
                       onOpenProfile?.(replyUser ?? reply);
                     }}
-                    aria-label={`Abrir perfil de ${replyUser?.displayName ?? reply.displayName ?? reply.handle ?? "la cuenta"}`}
+                    aria-label={`Open profile of ${replyUser?.displayName ?? reply.displayName ?? reply.handle ?? "the account"}`}
                   >
                     {renderAvatar({
                       avatarUrl: replyUser?.avatarUrl ?? reply.avatarUrl,

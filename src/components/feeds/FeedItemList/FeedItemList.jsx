@@ -18,8 +18,8 @@ export default function FeedItemList({
   canModerateForumContent = false,
 }) {
   const { t } = useI18n();
-  const resolvedLoadingMessage = loadingMessage || t("messages.loadingContent", {}, "Cargando contenido...");
-  const resolvedEmptyMessage = emptyMessage || t("messages.noContent", {}, "No hay contenido disponible.");
+  const resolvedLoadingMessage = loadingMessage || t("messages.loadingContent", {}, "Loading content...");
+  const resolvedEmptyMessage = emptyMessage || t("messages.noContent", {}, "No content available.");
 
   if (isLoading) {
     return <div className={styles.statusMessage}>{resolvedLoadingMessage}</div>;

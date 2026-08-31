@@ -20,7 +20,7 @@ export default function SearchResultsAside({ featuredSources, onItemClick }) {
         title: t("explore.featuredSourcesTitle", {}, "Fuentes destacadas"),
         titleId: "explore-search-featured-sources-title",
         items: featuredSources,
-        headerActionLabel: t("common.viewAllRecommendations", {}, "Ver todas las recomendaciones"),
+        headerActionLabel: t("common.viewAllRecommendations", {}, "View all recommendations"),
         onItemClick,
       }}
     />

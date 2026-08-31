@@ -8,7 +8,7 @@ export const SEARCH_SUGGESTION_QUICK_ACTIONS = [
   {
     id: "current-query",
     icon: "fa-magnifying-glass",
-    labelTemplate: 'Buscar "{query}"',
+    labelTemplate: 'Search for "{query}"',
     queryTemplate: "{query}",
   },
   {

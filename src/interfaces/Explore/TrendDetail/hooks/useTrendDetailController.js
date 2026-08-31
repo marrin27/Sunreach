@@ -36,7 +36,7 @@ import { createTrendDetailFeedBehaviorContract } from "../adapters/trendDetailFe
 
 export const TREND_DETAIL_CONVERSATION_TABS = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },
-  { id: "recent", label: translateStatic("tabs.recent", {}, "Recientes") },
+  { id: "recent", label: translateStatic("tabs.recent", {}, "Recent") },
 ];
 
 /**

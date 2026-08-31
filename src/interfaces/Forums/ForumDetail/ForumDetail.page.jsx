@@ -117,7 +117,7 @@ export default function ForumDetailView({
         title={selectedCommunicationItem.title}
         countLabel={t("forums.communicationCount", { count: formatNumber(selectedCommunicationItem.opinionCount) }, "{{count}} comunicaciones")}
         ariaLabel={t("forums.groupedCommunications", { title: selectedCommunicationItem.title }, "Comunicaciones agrupadas: {{title}}")}
-        backLabel={t("forums.backToCommunications", {}, "Volver a comunicaciones")}
+        backLabel={t("forums.backToCommunications", {}, "Back to communications")}
         onBack={() => setSelectedCommunicationItemId(null)}
       >
         <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>

@@ -35,7 +35,7 @@ export default function FeedDetailCommentComposer({
           {currentUserAvatarUrl ? (
             <img
               src={currentUserAvatarUrl}
-              alt={t("profile.avatarAlt", { name: t("nav.items.profile", {}, "perfil") }, "Avatar de {{name}}")}
+              alt={t("profile.avatarAlt", { name: t("nav.items.profile", {}, "profile") }, "Avatar of {{name}}")}
               className={styles.commentComposerAvatarImage}
             />
           ) : (

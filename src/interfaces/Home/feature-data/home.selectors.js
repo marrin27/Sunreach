@@ -101,7 +101,7 @@ export function buildSubscriptions(
 
     map.set(key, {
       id: key,
-      displayName: entry.displayName ?? entry.handle ?? "Cuenta",
+      displayName: entry.displayName ?? entry.handle ?? "Account",
       handle: entry.handle ?? null,
       hasUnseenContent: datasetUser?.hasUnseenContent ?? false,
     });

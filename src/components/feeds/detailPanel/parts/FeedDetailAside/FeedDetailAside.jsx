@@ -19,7 +19,7 @@ export default function FeedDetailAside({ searchClassName, onAsideSearchSubmit, 
     <StandardAside
       search={{ onSubmit: onAsideSearchSubmit, className: searchClassName }}
       trend={{
-        title: t("feed.trendsTitle", {}, "Tendencias"),
+        title: t("feed.trendsTitle", {}, "Trends"),
         titleId: "feed-detail-trends-title",
         items: buildFeedDetailAsideTrends(),
         onAction: () => onNavigate(t("nav.items.explore", {}, "Explorar")),
@@ -28,9 +28,9 @@ export default function FeedDetailAside({ searchClassName, onAsideSearchSubmit, 
         title: t("feed.featuredSourcesTitle", {}, "Fuentes destacadas"),
         titleId: "feed-detail-featured-sources-title",
         items: buildFeedDetailFeaturedSources(),
-        headerActionLabel: t("search.people", {}, "Ver perfiles"),
+        headerActionLabel: t("search.people", {}, "View profiles"),
         headerActionIcon: "fa-solid fa-user-group",
-        onHeaderAction: () => onNavigate(t("nav.items.following", {}, "Siguiendo")),
+        onHeaderAction: () => onNavigate(t("nav.items.following", {}, "Following")),
         onItemClick: onOpenProfile,
       }}
     />

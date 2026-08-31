@@ -98,7 +98,7 @@ describe("home feed api", () => {
   it("rejects malformed real feed responses instead of falling back to mocks", async () => {
     http.get.mockResolvedValue({ results: [] });
 
-    await expect(listNews()).rejects.toThrow("La respuesta de feeds no es valida");
+    await expect(listNews()).rejects.toThrow("Invalid feeds response");
   });
 
   it("adapts forum metadata without treating it as authoritative business logic", () => {
@@ -111,11 +111,11 @@ describe("home feed api", () => {
       },
       author: {
         displayName: "Local account",
-        handle: "@CuentaLocal",
+        handle: "@localaccount",
       },
       forum: {
         _id: "forum-1",
-        title: "Foro Bilbao",
+        title: "Bilbao Forum",
         routeSlug: "forum-bilbao",
         bannerUrl: "banner.jpg",
         bannerAlt: "View of Bilbao",
@@ -130,7 +130,7 @@ describe("home feed api", () => {
       text: "Published in forum",
       forum: {
         id: "forum-1",
-        title: "Foro Bilbao",
+        title: "Bilbao Forum",
         routeSlug: "forum-bilbao",
       },
     });

@@ -469,7 +469,7 @@ function BaseFeedItemCard({
           classes={styles.headerClasses}
           onOpenProfile={handleOpenProfile}
           profile={item.createdBy ?? item}
-          profileAriaLabel={`Abrir perfil de ${header.displayName ?? ""}`.trim()}
+          profileAriaLabel={`Open profile of ${header.displayName ?? ""}`.trim()}
           displayName={header.displayName}
           handle={header.handle}
           timeLabel={header.timeLabel}

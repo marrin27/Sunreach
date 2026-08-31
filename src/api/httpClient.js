@@ -221,7 +221,7 @@ async function refreshClientAuthSession(timeout) {
 
   if (!payload?.accessToken) {
     clearClientAuthSession();
-    throw new HttpRequestError("La respuesta de refresh no es valida", {
+    throw new HttpRequestError("Invalid refresh response", {
       status: 401,
       payload,
       response,

@@ -16,6 +16,9 @@ export default defineConfig(({ mode }) => {
       __VITE_ENV__: JSON.stringify(clientEnv),
     },
     server: {
+      headers: {
+        "Content-Security-Policy": `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: https: ${env.VITE_MEDIA_ORIGIN}; media-src 'self' ${env.VITE_MEDIA_ORIGIN}; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; script-src 'self'; connect-src 'self' https:; object-src 'none'; upgrade-insecure-requests`,
+      },
       proxy: {
         "/api": {
           target: env.VITE_API_PROXY_TARGET,

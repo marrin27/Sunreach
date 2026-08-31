@@ -29,13 +29,13 @@ export default function FollowingAside({
     <StandardAside
       search={{ onSubmit: onAsideSearchSubmit }}
       trend={{
-        title: t("following.relatedTrendsTitle", {}, "Tendencias relacionadas"),
+        title: t("following.relatedTrendsTitle", {}, "Related trends"),
         titleId: "following-trends-title",
         items: topExploreTrends,
         onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
       }}
       sources={{
-        title: t("following.suggestionsTitle", {}, "Sugerencias para seguir"),
+        title: t("following.suggestionsTitle", {}, "Suggestions to follow"),
         titleId: "following-suggestions-title",
         items: suggestedSources,
         headerActionLabel: t("following.exploreSources", {}, "Explore sources"),

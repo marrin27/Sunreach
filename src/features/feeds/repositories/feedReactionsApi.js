@@ -73,7 +73,7 @@ function resolveRouteParams({
     String(explicitRouteParams.publicId ?? resolvedFromEntity?.publicId ?? "").trim();
 
   if (!resolvedScope || !resolvedOwnerSlug || !resolvedFeedType || !resolvedPublicId) {
-    throw new Error("No se pudo resolver la ruta publica del feed.");
+    throw new Error("Could not resolve public feed route.");
   }
 
   return {

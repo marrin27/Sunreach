@@ -152,7 +152,7 @@ export function validatePassword(password) {
 }
 
 /**
- * Normaliza la respuesta del API de registro.
+ * Normalize the registration API response.
  *
  * @param {Object} [payload={}] Backend SignUpResponse payload.
  * @returns {{accessToken: string, token: string, refreshToken: string, tokenType: string, expiresIn: number, refreshExpiresIn: number, user: Object}}

@@ -57,7 +57,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
               controller.detailActions.setLocalSelectedAddNewsNews(null);
               controller.detailActions.setLocalAddNewsConversationMode("comments");
             }}
-            backButtonAriaLabel="Volver a los resultados"
+            backButtonAriaLabel="Back to results"
             onEditNews={controller.listDetailContextValue.onEditNews}
             visibilityRootRef={controller.refs.scrollContainerRef}
             initialConversationMode={controller.detailActions.addNewsState.addNewsConversationMode}

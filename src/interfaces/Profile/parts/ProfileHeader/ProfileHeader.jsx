@@ -78,7 +78,7 @@ export default function ProfileHeader({
           type="button"
           className={styles.coverPreviewButton}
           onClick={onOpenCover}
-          aria-label={t("aria.openBannerFullscreen", {}, "Ver banner en grande")}
+          aria-label={t("aria.openBannerFullscreen", {}, "View banner in large")}
         >
           <img
             className={styles.coverImage}
@@ -98,7 +98,7 @@ export default function ProfileHeader({
                 type="button"
                 className={styles.avatarPreviewButton}
                 onClick={onOpenAvatar}
-                aria-label={t("aria.openAvatarProfile", { name: profile.displayName }, `Ver avatar de ${profile.displayName}`)}
+                aria-label={t("aria.openAvatarProfile", { name: profile.displayName }, `View avatar of ${profile.displayName}`)}
               >
                 <img
                   className={styles.avatarImage}
@@ -138,8 +138,8 @@ export default function ProfileHeader({
                 primaryActive={isFollowing}
                 primaryAriaLabel={
                   isFollowing
-                    ? t("profile.unfollowAria", { name: profileDisplayName }, `Unfollow a ${profileDisplayName}`)
-                    : t("profile.followAria", { name: profileDisplayName }, `Seguir a ${profileDisplayName}`)
+                    ? t("profile.unfollowAria", { name: profileDisplayName }, `Unfollow ${profileDisplayName}`)
+                     : t("profile.followAria", { name: profileDisplayName }, `Follow ${profileDisplayName}`)
                 }
               />
             )}

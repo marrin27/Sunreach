@@ -6,7 +6,7 @@ import { isObjectPayload } from "@/api/apiRepository";
 
 function mapUserDetailPayload(payload) {
   if (!isObjectPayload(payload) || !isObjectPayload(payload.user)) {
-    throw new Error("La respuesta de user profile no es valida");
+    throw new Error("Invalid user profile response");
   }
 
   return normalizeUserShape({

@@ -47,7 +47,7 @@ function adaptParentComment(comment = {}) {
 function adaptFeedDetailResponse(data = {}, routeParams = {}) {
   const item = data?.item;
   if (!item || typeof item !== "object") {
-    throw new Error("La respuesta de detalle de feed no es valida");
+    throw new Error("Invalid feed detail response");
   }
 
   const entityType = item.entityType ?? "news";

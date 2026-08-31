@@ -28,7 +28,7 @@ export default function ProfileHeaderBar({ title, handle, showBackButton, onBack
         <IconButton
           className={styles.backButton}
           icon="fa-solid fa-arrow-left"
-          label={t("profile.back", {}, "Volver a la vista anterior")}
+          label={t("profile.back", {}, "Back to previous view")}
           onClick={onBack}
         />
       ) : null}
@@ -41,7 +41,7 @@ export default function ProfileHeaderBar({ title, handle, showBackButton, onBack
         <IconButton
           className={styles.headerSearchButton}
           icon="fa-solid fa-magnifying-glass"
-          label={t("profile.searchInProfile", {}, "Buscar en el perfil")}
+          label={t("profile.searchInProfile", {}, "Search in profile")}
           onClick={onHeaderSearch}
         />
       ) : null}

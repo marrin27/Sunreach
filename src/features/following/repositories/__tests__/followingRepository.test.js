@@ -66,7 +66,7 @@ describe("followingRepository", () => {
     http.get.mockResolvedValue({ results: [] });
 
     await expect(listFollowingUsers()).rejects.toThrow(
-      "La respuesta de usuarios seguidos no es valida"
+      "Invalid followed users response"
     );
   });
 

@@ -5,25 +5,35 @@
  */
 const reputation = {
   status: {
-    veraz: {
+    verified: {
       label: "Verified",
       description:
-        "This news has been confirmed by the verification algorithm and has consistent evidence.",
+        "This news story has been verified by the algorithm and is supported by consistent evidence.",
     },
-    "no-verificada": {
-      label: "Unverified",
+    pending: {
+      label: "Pending verification",
       description:
-        "This news has not yet been verified by the algorithm. Its reliability is pending review.",
+        "This news story is currently being verified by the algorithm. Its reliability is pending confirmation.",
     },
-    dudosa: {
-      label: "Questionable",
+    disputed: {
+      label: "Disputed",
       description:
-        "This news lacks solid evidence or the available evidence is low quality.",
+        "This news story lacks solid proof or the available evidence is of low quality.",
     },
-    falsa: {
+    false: {
       label: "False",
       description:
-        "This news has been debunked by the algorithm after detecting misleading data or fallacies.",
+        "This news story has been debunked by the algorithm after detecting misleading data or fallacies.",
+    },
+    unavailable: {
+      label: "Unavailable",
+      description:
+        "Failed to load the verification result for this news story. Please try again later.",
+    },
+    "disguised-as-opinion": {
+      label: "Misrepresented as opinion",
+      description:
+        "This story presents itself as objective reporting but functions as opinion content, borrowing news-level credibility without disclosing its subjective framing.",
     },
   },
 };

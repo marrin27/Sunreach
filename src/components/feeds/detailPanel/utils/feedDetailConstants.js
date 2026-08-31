@@ -8,7 +8,7 @@
  */
 export const COMMENT_ORDER_TABS = [
   { id: "top", labelKey: "tabs.top", fallbackLabel: "Top" },
-  { id: "recientes", labelKey: "tabs.recent", fallbackLabel: "Recientes" },
+  { id: "recientes", labelKey: "tabs.recent", fallbackLabel: "Recent" },
 ];
 
 /**

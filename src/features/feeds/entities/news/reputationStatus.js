@@ -1,4 +1,4 @@
-import { REPUTATION_SEVERITY } from "../../entities/reputationSeverity";
+import { REPUTATION_SEVERITY } from "../reputationSeverity";
 
 /**
  * Canonical news reputation statuses.
@@ -77,4 +77,16 @@ export const NEWS_REPUTATION_SEVERITY_BY_STATUS = Object.freeze({
 
 export function getNewsReputationSeverity(status) {
   return NEWS_REPUTATION_SEVERITY_BY_STATUS[status] ?? REPUTATION_SEVERITY.NEUTRAL;
+}
+
+/**
+ * TODO: replace this bridge once score thresholds ("baremos") are designed.
+ * For now, status is still read directly from stored data (legacy path)
+ * because no scoring algorithm exists yet to produce a score to derive from.
+ * When it does: this function's signature is where score-to-status mapping
+ * belongs, and NEWS_REPUTATION_STATUS.status should stop being stored data
+ * entirely - the score becomes the only field written by the algorithm.
+ */
+export function resolveNewsReputationStatusFromScore(score, thresholds) {
+  throw new Error("Score thresholds not yet defined — see reputationStatus.js TODO");
 }

@@ -74,7 +74,7 @@ export function buildOpinionAfterNews({
       <div className={styles.amaSection}>
         <section className={styles.opinionSection}>
           <div className={styles.opinionSectionHeader}>
-            <h2 className={styles.opinionSectionTitle}>{t("feed.ama.questionsAndAnswers", {}, "Preguntas y respuestas")}</h2>
+            <h2 className={styles.opinionSectionTitle}>{t("feed.ama.questionsAndAnswers", {}, "Questions and answers")}</h2>
           </div>
           <ul className={styles.amaList}>
             {amaQuestions.map((question) => (

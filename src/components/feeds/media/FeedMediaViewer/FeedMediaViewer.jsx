@@ -333,7 +333,7 @@ export function FeedMediaViewer({
         type="button"
         className={[styles.closeButton, styles.overlayButtonWithBackground].join(" ")}
         onClick={handleClose}
-        aria-label={t("aria.closeViewer", {}, "Cerrar visor")}
+        aria-label={t("aria.closeViewer", {}, "Close viewer")}
       >
         <i className="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
@@ -350,8 +350,8 @@ export function FeedMediaViewer({
             .filter(Boolean)
             .join(" ")}
           onClick={handleToggleComments}
-          aria-label={resolvedShowComments ? t("aria.hideComments", {}, "Ocultar comments") : t("aria.showComments", {}, "Mostrar comments")}
-          title={resolvedShowComments ? t("aria.hideComments", {}, "Ocultar comments") : t("buttons.next", {}, "Siguiente")}
+          aria-label={resolvedShowComments ? t("aria.hideComments", {}, "Hide comments") : t("aria.showComments", {}, "Show comments")}
+          title={resolvedShowComments ? t("aria.hideComments", {}, "Hide comments") : t("buttons.next", {}, "Next")}
         >
           <i
             className={`fa-solid ${resolvedShowComments ? "fa-chevron-right" : "fa-chevron-left"}`}

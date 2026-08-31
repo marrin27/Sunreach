@@ -3,6 +3,7 @@
     "_id": "01c78b40fbfeae0893bbc4db",
     "publicId": "0k2XbHXb",
     "type": "news",
+    "reputation": { "status": "verified", "updatedAt": "2024-10-18T12:00:00.000Z", "score": 100 },
     "authorId": "db411837b64fd1cd36e9623f",
     "container": {
       "type": "user",
@@ -96,6 +97,7 @@
     "_id": "81e30d89d3745215da2f4caa",
     "publicId": "j2cFXrvA",
     "type": "news",
+    "reputation": { "status": "disputed", "updatedAt": "2024-10-18T12:00:00.000Z", "score": 50 },
     "authorId": "cbf35ddc569a6e107efbab5e",
     "container": {
       "type": "user",
@@ -148,6 +150,7 @@
     "_id": "4250ba085ad5fb8fe6167e7f",
     "publicId": "nzgnIalL",
     "type": "news",
+    "reputation": { "status": "false", "updatedAt": "2024-10-18T12:00:00.000Z", "score": 15 },
     "authorId": "011a2bf548675c624fdfce38",
     "container": {
       "type": "user",

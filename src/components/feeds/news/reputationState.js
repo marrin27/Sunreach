@@ -57,8 +57,14 @@ const DEFAULT_STATUS = DEFAULT_NEWS_REPUTATION_STATUS;
  * @param {object} [options]
  * @param {number} [options.now=Date.now()] Clock value used for relative time.
  * @param {Function|null} [options.t=null] Optional i18n translator.
- * @returns {object} Reputation status, icon, label, description, and update
- * label.
+ * @returns {object} Reputation status, icon, label, description, update label,
+ * and an optional `score` (0-120).
+ *
+ * `score` is surfaced as a pass-through from `news.reputation.score`; it is NOT
+ * rendered here. The feed UI keeps showing only the discrete `ReputationBadge`
+ * (color-first label) in cards/lists, never the raw number directly — the number
+ * is revealed only via `NewsReputationBadge`'s dialog on user interaction (see
+ * that file). The field is omitted unless a finite, in-range number exists.
  */
 export function getReputationState(news, { now = Date.now(), t = null } = {}) {
   if (!news) {
@@ -66,6 +72,7 @@ export function getReputationState(news, { now = Date.now(), t = null } = {}) {
       status: DEFAULT_STATUS,
       ...STATUS_CONFIG[DEFAULT_STATUS],
       updatedLabel: "",
+      score: null,
     };
   }
 
@@ -81,6 +88,11 @@ export function getReputationState(news, { now = Date.now(), t = null } = {}) {
     news.reputationUpdatedAt ||
     news.trustUpdatedAt ||
     null;
+  const rawScore = typeof reputation === "object" ? reputation?.score : null;
+  const score =
+    typeof rawScore === "number" && Number.isFinite(rawScore)
+      ? Math.min(120, Math.max(0, rawScore))
+      : null;
   const updatedLabel =
     !isCompletedReputationStatus(status) || !updatedAt
       ? ""
@@ -94,5 +106,6 @@ export function getReputationState(news, { now = Date.now(), t = null } = {}) {
       ? t(`reputation.status.${status}.description`, {}, STATUS_CONFIG[status].description)
       : STATUS_CONFIG[status].description,
     updatedLabel,
+    ...(score !== null ? { score } : {}),
   };
 }

@@ -116,15 +116,15 @@ describe("FeedRouteService and viewPaths", () => {
   });
 
   it("buildHistoryNewsDetailPath syncs local history detail through query params", () => {
-    expect(buildHistoryNewsDetailPath("historial-news-1")).toBe(
-      "/history/tabs/news?newsId=historial-news-1"
+    expect(buildHistoryNewsDetailPath("history-news-1")).toBe(
+      "/history/tabs/news?newsId=history-news-1"
     );
     expect(
-      buildHistoryNewsDetailPath("historial-news-2", {
+      buildHistoryNewsDetailPath("history-news-2", {
         tabId: "news",
         conversation: "contribution",
       })
-    ).toBe("/history/tabs/news?newsId=historial-news-2&conversation=contribution");
+    ).toBe("/history/tabs/news?newsId=history-news-2&conversation=contribution");
   });
 
 });

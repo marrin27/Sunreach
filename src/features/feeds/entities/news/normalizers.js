@@ -24,11 +24,20 @@ const DAY_MS = 24 * HOUR_MS;
  * @param {Object} news - Raw or normalized news item.
  * @param {number} [index=0] - Item position used for fallback status.
  * @param {string|Date} [referenceTime=NEWS_REFERENCE_DATE] - Reference time for fallback update dates.
- * @returns {Object} Reputation metadata with `status` and `updatedAt`.
+ * @returns {Object} Reputation metadata with `status`, `updatedAt`, and an
+ * optional `score` (0-120) when the source already carries one.
+ *
+ * `score` is a pass-through only: this function never computes or invents a
+ * score (the scoring algorithm and its thresholds do not exist yet). When the
+ * source already provides `news.reputation.score` it is carried forward after
+ * clamping to the 0-120 range; otherwise the field is omitted so the legacy
+ * status-only path is untouched. This keeps `news.reputation` able to hold a
+ * future `score` without breaking existing readers, which only ever look at
+ * `status`/`updatedAt`.
  */
 export function buildNewsReputation(news, index = 0, referenceTime = NEWS_REFERENCE_DATE) {
   if (!news) {
-    return { status: DEFAULT_NEWS_REPUTATION_STATUS, updatedAt: null };
+    return { status: DEFAULT_NEWS_REPUTATION_STATUS, updatedAt: null, score: null };
   }
 
   const rawStatus =
@@ -43,9 +52,16 @@ export function buildNewsReputation(news, index = 0, referenceTime = NEWS_REFERE
         news.reputationUpdatedAt ??
         new Date(new Date(referenceTime).getTime() - (6 + index * 3) * HOUR_MS).toISOString();
 
+  const rawScore = news.reputation?.score;
+  const score =
+    typeof rawScore === "number" && Number.isFinite(rawScore)
+      ? Math.min(120, Math.max(0, rawScore))
+      : null;
+
   return {
     status,
     updatedAt,
+    ...(score !== null ? { score } : {}),
   };
 }
 

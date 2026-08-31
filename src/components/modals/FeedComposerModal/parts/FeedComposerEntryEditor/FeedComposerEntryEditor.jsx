@@ -119,7 +119,7 @@ export default function FeedComposerEntryEditor({ state, derived, actions, refs,
         onRemove={handleRemoveTopic}
         onEditRequest={handleStartTopicEditing}
         placeholder={t("composer.topicPlaceholder", {}, "Write the topic...")}
-        confirmLabel={t("buttons.save", {}, "Guardar")}
+        confirmLabel={t("buttons.save", {}, "Save")}
         cancelLabel={t("buttons.cancel", {}, "Cancel")}
         removeAriaLabel={t("composer.removeTopic", {}, "Remove topic")}
         chipAriaLabel={t("composer.editTopicAria", {}, "Click to edit the topic")}

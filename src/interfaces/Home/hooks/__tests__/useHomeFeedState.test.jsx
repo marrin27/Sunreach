@@ -94,9 +94,9 @@ describe("useHomeFeedState", () => {
       {
         id: "news-unfollowed",
         authorId: "unfollowed-user",
-        displayName: "Fuente No Seguida",
-        handle: "@FuenteNoSeguida",
-        text: "Noticia de una fuente no seguida",
+        displayName: "Unfollowed Source",
+        handle: "@unfollowedSource",
+        text: "News from an unfollowed source",
         newsedAt: "2026-05-20T10:00:00.000Z",
         comments: [],
       },

@@ -37,7 +37,7 @@ export async function listFollowingUsers() {
 
   const payload = await http.get("/users");
   if (!Array.isArray(payload?.items)) {
-    throw new Error("La respuesta de usuarios seguidos no es valida");
+    throw new Error("Invalid followed users response");
   }
 
   return payload.items.map(normalizeUserShape);

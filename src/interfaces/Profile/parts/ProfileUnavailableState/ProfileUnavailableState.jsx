@@ -75,7 +75,7 @@ export default function ProfileUnavailableState({
           </h2>
           <p className={styles.stateDescription}>
             {isPermanentlyNotFound
-              ? t("profile.notFoundDescription", {}, "Puede que el enlace sea incorrecto o que la cuenta ya no exista. Maybe the link was incorrect or the account no longer exists.")
+              ? t("profile.notFoundDescription", {}, "The link may be incorrect, or the account may no longer exist.")
               : t("profile.loadErrorDescription", {}, "There was a problem connecting to the server. You can try again.")}
           </p>
           {hasRecoverableError ? (

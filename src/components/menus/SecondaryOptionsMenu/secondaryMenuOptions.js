@@ -13,7 +13,7 @@
  */
 export function buildSecondaryMenuItems({
   contentLabel = "contenido",
-  authorLabel = "usuario",
+  authorLabel = "user",
   onClose,
 } = {}) {
   const safeClose = typeof onClose === "function" ? onClose : () => {};

@@ -388,15 +388,15 @@ function FeedCommentsContent({
                     className={styles.threadNoticeBarInFlow}
                     text={
                       <>
-                        {t("feed.viewingRepliesFrom", {}, "Viendo respuestas de")}{" "}
+                        {t("feed.viewingRepliesFrom", {}, "Viewing replies from")}{" "}
                         <strong>{threadNotice?.displayName ?? ""}</strong>.
                       </>
                     }
-                    actionLabel={t('feed.closeThread', {}, 'Cerrar hilo')}
+                    actionLabel={t('feed.closeThread', {}, 'Close thread')}
                     actionAriaLabel={
                       threadNotice?.displayName
-                        ? t('feed.closeThreadUser', { name: threadNotice.displayName }, `Cerrar hilo de respuestas de ${threadNotice.displayName}`)
-                        : t('feed.closeThread', {}, 'Cerrar hilo')
+                        ? t('feed.closeThreadUser', { name: threadNotice.displayName }, `Close reply thread from ${threadNotice.displayName}`)
+                        : t('feed.closeThread', {}, 'Close thread')
                     }
                     onAction={(event) => {
                       event.stopPropagation();

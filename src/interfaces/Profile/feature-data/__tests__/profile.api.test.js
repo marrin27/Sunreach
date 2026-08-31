@@ -74,7 +74,7 @@ describe("fetchProfilePage", () => {
     });
 
     await expect(fetchProfilePage("user-1")).rejects.toThrow(
-      "La respuesta de user profile no es valida"
+      "Invalid user profile response"
     );
   });
 });

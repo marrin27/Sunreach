@@ -41,7 +41,7 @@ const TagChip = ({
   ]
     .filter(Boolean)
     .join(" ");
-  const resolvedRemoveAriaLabel = removeAriaLabel || t("buttons.removeItem", {}, "Eliminar elemento");
+  const resolvedRemoveAriaLabel = removeAriaLabel || t("buttons.removeItem", {}, "Remove item");
 
   // Keep the compact editor keyboard contract aligned with the profile/list
   // editing flows that use this chip.
@@ -61,7 +61,7 @@ const TagChip = ({
   if (isEditing) {
     const confirmDisabled = !draftValue.trim();
     const resolvedCancelLabel = cancelLabel || t("buttons.cancel", {}, "Cancel");
-    const resolvedConfirmLabel = confirmLabel || t("buttons.save", {}, "Guardar");
+    const resolvedConfirmLabel = confirmLabel || t("buttons.save", {}, "Save");
     return (
       <div className={combinedClassName}>
         <input
