@@ -35,6 +35,11 @@ const reputation = {
       description:
         "Cette actualité se présente comme une information objective mais fonctionne comme un contenu d'opinion, empruntant la crédibilité journalistique sans révéler son angle subjectif.",
     },
+    developing: {
+      label: "En développement",
+      description:
+        "Cette actualité décrit quelque chose qui ne s'est pas encore produit. Les preuves disponibles sont solides, mais elle ne peut pas être pleinement vérifiée tant que l'événement décrit ne s'est pas réellement produit.",
+    },
   },
 };
 

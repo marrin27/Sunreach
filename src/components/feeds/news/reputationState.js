@@ -42,6 +42,11 @@ import {
     icon: "fa-solid fa-triangle-exclamation",
     description: "This story presents itself as objective reporting but functions as opinion content, borrowing news-level credibility without disclosing its subjective framing.",
   },
+  [NEWS_REPUTATION_STATUS.DEVELOPING]: {
+    label: "Developing",
+    icon: "fa-solid fa-arrows-rotate",
+    description: "This story describes something that has not happened yet. The available evidence is strong, but it cannot be fully verified until the reported event actually occurs.",
+  },
  };
 
 const DEFAULT_STATUS = DEFAULT_NEWS_REPUTATION_STATUS;

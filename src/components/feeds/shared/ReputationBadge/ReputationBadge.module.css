@@ -32,3 +32,4 @@ button.statusLabel:focus-visible {
 .statusLabel[data-severity="neutral"] { color: var(--color-text-muted); }
 .statusLabel[data-severity="warning"] { color: var(--color-warning); }
 .statusLabel[data-severity="danger"] { color: var(--color-danger); }
+.statusLabel[data-severity="info"] { color: var(--color-info); }

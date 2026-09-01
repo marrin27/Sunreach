@@ -35,6 +35,11 @@ const reputation = {
       description:
         "This story presents itself as objective reporting but functions as opinion content, borrowing news-level credibility without disclosing its subjective framing.",
     },
+    developing: {
+      label: "Developing",
+      description:
+        "This story describes something that has not happened yet. The available evidence is strong, but it cannot be fully verified until the reported event actually occurs.",
+    },
   },
 };
 

@@ -1,4 +1,19 @@
 {
-  "$schema": "https://app.kilo.ai/config.json",
-  "snapshot": false
+  "$schema": "https://kilo.ai",
+  "permission": {
+    "edit": {
+      "src/**": "allow",
+      "*": "ask"
+    },
+    "bash": {
+      "npx *": "allow",
+      "node *": "allow",
+      "npm *": "allow",
+      "echo *": "allow",
+      "cat *": "allow",
+      "touch *": "allow",
+      "mkdir *": "allow",
+      "*": "ask"
+    }
+  }
 }

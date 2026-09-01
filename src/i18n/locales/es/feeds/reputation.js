@@ -35,6 +35,11 @@ const reputation = {
       description:
         "Esta noticia se presenta como información objetiva, pero funciona como contenido de opinión, aprovechando la credibilidad periodística sin revelar su enfoque subjetivo.",
     },
+    developing: {
+      label: "En desarrollo",
+      description:
+        "Esta noticia describe algo que aún no ha ocurrido. La evidencia disponible es sólida, pero no puede verificarse por completo hasta que el hecho descrito ocurra de verdad.",
+    },
   },
 };
 
