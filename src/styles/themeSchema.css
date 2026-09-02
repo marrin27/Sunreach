@@ -38,6 +38,7 @@
   --color-input-bg: #f8fafc;
   --color-danger: #d92d20;
   --color-warning: #d97706;
+  --color-info: #7c3aed;
   --color-success: #16a34a;
   --color-success-strong: #047857;
   --color-primary-soft: rgba(var(--color-brand-primary-rgb), 0.08);

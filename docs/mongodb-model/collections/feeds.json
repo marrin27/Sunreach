@@ -185,7 +185,13 @@
       "tone": "Contexto",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 49,
+      "status": "disputed",
+      "updatedAt": "2026-09-02T03:08:45.134056+00:00",
+      "isProspective": true
+    }
   },
   {
     "_id": "45c86fc602c28ccbf04ceda7",
@@ -225,7 +231,12 @@
       "tone": "Tiempo real",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 41,
+      "status": "disputed",
+      "updatedAt": "2026-08-31T02:08:45.134056+00:00"
+    }
   },
   {
     "_id": "59e4c518ce4ebbc39864c89d",
@@ -259,7 +270,12 @@
       "tone": "Tecnología",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 111,
+      "status": "verified",
+      "updatedAt": "2026-08-30T14:08:45.134056+00:00"
+    }
   },
   {
     "_id": "2defa3de3b85c9cb7cb07284",
@@ -299,7 +315,12 @@
       "tone": "Cultura",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": null,
+      "status": "pending",
+      "updatedAt": "2026-09-01T06:08:45.134056+00:00"
+    }
   },
   {
     "_id": "8e66f0257c0a12d4d672043c",
@@ -317,7 +338,7 @@
         {
           "_id": "61120c267735bc75d497d94a",
           "type": "video",
-          "url": "http://localhost:8000/simulated-media/videos/2026/05/8c754f9bbacbe2163953d25b6b5c72a2.mp4"
+          "url": "http://localhost:8000/simulated-media/videos/2026/05/demo.mp4"
         },
         {
           "_id": "953e8e8ac4e30d33bb2d8806",
@@ -345,7 +366,12 @@
       "tone": "Cobertura",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": null,
+      "status": "pending",
+      "updatedAt": "2026-08-30T18:08:45.134056+00:00"
+    }
   },
   {
     "_id": "70befaa8439de53f3e284862",
@@ -385,7 +411,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 34,
+      "status": "false",
+      "updatedAt": "2026-09-01T00:08:45.134056+00:00"
+    }
   },
   {
     "_id": "a602c3bc0a9e08519be6883d",
@@ -419,7 +450,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 42,
+      "status": "disputed",
+      "updatedAt": "2026-09-02T12:08:45.134056+00:00"
+    }
   },
   {
     "_id": "2dbd795518d5c6405cd4cdd4",
@@ -453,7 +489,13 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 101,
+      "status": "developing",
+      "updatedAt": "2026-09-01T15:08:45.134056+00:00",
+      "isProspective": true
+    }
   },
   {
     "_id": "4691b06a22142363dc89a9be",
@@ -487,7 +529,13 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 37,
+      "status": "disputed",
+      "updatedAt": "2026-09-02T08:08:45.134056+00:00",
+      "isProspective": true
+    }
   },
   {
     "_id": "7edb0f3d1036ffe29728bf73",
@@ -561,7 +609,13 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 65,
+      "status": "disputed",
+      "updatedAt": "2026-09-01T22:08:45.134056+00:00",
+      "isProspective": true
+    }
   },
   {
     "_id": "118112b13488e48e13587e08",
@@ -595,7 +649,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": null,
+      "status": "pending",
+      "updatedAt": "2026-09-01T00:08:45.134056+00:00"
+    }
   },
   {
     "_id": "c2ca8e028eb1748e512e74f4",
@@ -635,7 +694,13 @@
       "tone": "Última hora",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 92,
+      "status": "developing",
+      "updatedAt": "2026-09-01T09:08:45.134056+00:00",
+      "isProspective": true
+    }
   },
   {
     "_id": "b55e6339a12c37b72ff13f57",
@@ -669,7 +734,13 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 80,
+      "status": "developing",
+      "updatedAt": "2026-08-31T22:08:45.134056+00:00",
+      "isProspective": true
+    }
   },
   {
     "_id": "6a02efb53e98dab3396acac2",
@@ -709,7 +780,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 72,
+      "status": "disputed",
+      "updatedAt": "2026-09-01T20:08:45.134056+00:00"
+    }
   },
   {
     "_id": "7454316ead9144dda5dba1ad",
@@ -811,7 +887,13 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 16,
+      "status": "disputed",
+      "updatedAt": "2026-08-30T19:08:45.134056+00:00",
+      "isProspective": true
+    }
   },
   {
     "_id": "6d209cac46ea0622930ba136",
@@ -851,7 +933,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": null,
+      "status": "pending",
+      "updatedAt": "2026-09-01T13:08:45.134056+00:00"
+    }
   },
   {
     "_id": "d155d2b449616f93534dbcee",
@@ -919,7 +1006,13 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 87,
+      "status": "developing",
+      "updatedAt": "2026-09-01T09:08:45.134056+00:00",
+      "isProspective": true
+    }
   },
   {
     "_id": "125f942f91e68b4923035b8e",
@@ -953,7 +1046,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 55,
+      "status": "disputed",
+      "updatedAt": "2026-08-31T17:08:45.134056+00:00"
+    }
   },
   {
     "_id": "2bb04fcae6d949e6080f8a74",
@@ -987,7 +1085,13 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 80,
+      "status": "disguised-as-opinion",
+      "updatedAt": "2026-09-02T08:08:45.134056+00:00",
+      "isDisguisedAsOpinion": true
+    }
   },
   {
     "_id": "bc94e5a706f982ed78bcc69c",
@@ -1055,7 +1159,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 96,
+      "status": "verified",
+      "updatedAt": "2026-09-02T10:08:45.134056+00:00"
+    }
   },
   {
     "_id": "44b811e49c67af842c385ef4",
@@ -1089,7 +1198,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 89,
+      "status": "verified",
+      "updatedAt": "2026-09-01T19:08:45.134056+00:00"
+    }
   },
   {
     "_id": "108eb34f35d9d882f916f3c0",
@@ -1129,7 +1243,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 78,
+      "status": "disputed",
+      "updatedAt": "2026-08-31T01:08:45.134056+00:00"
+    }
   },
   {
     "_id": "b6be99d419123745837b7890",
@@ -1163,7 +1282,13 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 51,
+      "status": "disguised-as-opinion",
+      "updatedAt": "2026-09-01T16:08:45.134056+00:00",
+      "isDisguisedAsOpinion": true
+    }
   },
   {
     "_id": "282ed4b74d3b21b88f8adaf4",
@@ -1197,7 +1322,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 9,
+      "status": "false",
+      "updatedAt": "2026-09-02T02:08:45.134056+00:00"
+    }
   },
   {
     "_id": "01beafd08dc2a9ce2d9ca1e1",
@@ -1231,7 +1361,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 1,
+      "status": "false",
+      "updatedAt": "2026-09-01T10:08:45.134056+00:00"
+    }
   },
   {
     "_id": "6df4ac644fcd310d4cf56abd",
@@ -1271,7 +1406,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 89,
+      "status": "verified",
+      "updatedAt": "2026-09-01T00:08:45.134056+00:00"
+    }
   },
   {
     "_id": "68fab59c4b8a446cdfa35286",
@@ -1339,7 +1479,13 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 59,
+      "status": "disputed",
+      "updatedAt": "2026-09-01T01:08:45.134056+00:00",
+      "isProspective": true
+    }
   },
   {
     "_id": "2c4105ecbd71e36a808c7d6d",
@@ -1373,7 +1519,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 23,
+      "status": "false",
+      "updatedAt": "2026-08-31T12:08:45.134056+00:00"
+    }
   },
   {
     "_id": "52877857e3ae98f328326b69",
@@ -1407,7 +1558,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 96,
+      "status": "verified",
+      "updatedAt": "2026-09-01T17:08:45.134056+00:00"
+    }
   },
   {
     "_id": "dab83c52fe1c02b969c003d6",
@@ -1447,7 +1603,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 11,
+      "status": "false",
+      "updatedAt": "2026-08-30T15:08:45.134056+00:00"
+    }
   },
   {
     "_id": "d1786f46a698d172dee54c3d",
@@ -1481,7 +1642,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 35,
+      "status": "disputed",
+      "updatedAt": "2026-09-02T08:08:45.134056+00:00"
+    }
   },
   {
     "_id": "3250b9e637a53d2103432d18",
@@ -1583,7 +1749,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 112,
+      "status": "verified",
+      "updatedAt": "2026-08-31T23:08:45.134056+00:00"
+    }
   },
   {
     "_id": "822469d778cc03e1050352de",
@@ -1651,7 +1822,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 82,
+      "status": "verified",
+      "updatedAt": "2026-09-01T15:08:45.134056+00:00"
+    }
   },
   {
     "_id": "10f649609a5b05b1ff020d5a",
@@ -1685,7 +1861,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": null,
+      "status": "pending",
+      "updatedAt": "2026-09-01T04:08:45.134056+00:00"
+    }
   },
   {
     "_id": "8d81a1b7dab34f0c6c6782ab",
@@ -1753,7 +1934,12 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": null,
+      "status": "pending",
+      "updatedAt": "2026-09-02T12:08:45.134056+00:00"
+    }
   },
   {
     "_id": "d255c0faab06333e8f2bb82a",
@@ -1787,7 +1973,13 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 85,
+      "status": "developing",
+      "updatedAt": "2026-08-31T20:08:45.134056+00:00",
+      "isProspective": true
+    }
   },
   {
     "_id": "5baabb118cbc39e1dffbab03",
@@ -1855,7 +2047,13 @@
       "tone": "",
       "pages": []
     },
-    "opinionData": null
+    "opinionData": null,
+    "reputation": {
+      "score": 48,
+      "status": "disguised-as-opinion",
+      "updatedAt": "2026-09-02T08:08:45.134056+00:00",
+      "isDisguisedAsOpinion": true
+    }
   },
   {
     "_id": "88136ea13d1a97928fee728b",
@@ -1968,7 +2166,7 @@
         },
         {
           "type": "video",
-          "url": "http://localhost:8000/simulated-media/videos/2026/05/8c754f9bbacbe2163953d25b6b5c72a2.mp4",
+          "url": "http://localhost:8000/simulated-media/videos/2026/05/demo.mp4",
           "poster": "http://localhost:8000/simulated-media/images/2026/05/d313884df46fab81d7752ec9b3de4333.jpg"
         }
       ]
@@ -2709,7 +2907,7 @@
         },
         {
           "type": "video",
-          "url": "http://localhost:8000/simulated-media/videos/2026/05/8c754f9bbacbe2163953d25b6b5c72a2.mp4",
+          "url": "http://localhost:8000/simulated-media/videos/2026/05/demo.mp4",
           "poster": "http://localhost:8000/simulated-media/images/2026/05/0169b1cf63e859ee814107b44735b42a.jpg"
         }
       ]
