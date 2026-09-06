@@ -2,6 +2,7 @@ import styles from "./History.module.css";
 import { useMemo } from "react";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "@/components/feeds";
+import EmptyState from "@/components/feedback/EmptyState";
 import HistoryAside from "./parts/HistoryAside/HistoryAside";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
@@ -95,7 +96,10 @@ export default function HistoryPage({ onNavigatePath } = {}) {
               ) : null}
               {activeTab === "direct" ? (
                 <section id="history-panel-directo" aria-label={t("history.directsHistoryLabel", {}, "Live history")} role="tabpanel" tabIndex={0}>
-                  <p className={styles.emptyState}>{t("history.emptyDirect", {}, "Live streams will be available soon in this section.")}</p>
+                  <EmptyState
+                    icon="fa-solid fa-tower-broadcast"
+                    title={t("history.emptyDirect", {}, "Live streams will be available soon in this section.")}
+                  />
                 </section>
               ) : null}
             </div>

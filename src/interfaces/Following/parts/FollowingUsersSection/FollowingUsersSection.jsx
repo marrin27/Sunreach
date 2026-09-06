@@ -1,4 +1,5 @@
 import AvatarPresenceIndicator, { VisuallyHidden } from "@/components/uiUtils/AvatarPresenceIndicator";
+import EmptyState from "@/components/feedback/EmptyState";
 import styles from "./FollowingUsersSection.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 import { formatDisplayHandle } from "@/utils/text";
@@ -14,27 +15,18 @@ function EmptyFollowingState({ onDiscoverPeople }) {
   const { t } = useI18n();
 
   return (
-    <div className={styles.emptyState}>
-      <span className={styles.emptyIcon} aria-hidden="true">
-        <i className="fa-solid fa-user-group"></i>
-      </span>
-      <h2 className={styles.emptyTitle}>
-        {t("following.emptyTitle", {}, "You are not following anyone")}
-      </h2>
-      <p className={styles.emptyDescription}>
-        {t(
-          "following.emptyDescription",
-          {},
-          "Follow users to see their updates here and enable alerts when they post."
-        )}
-      </p>
-      {onDiscoverPeople ? (
-        <button type="button" className={styles.emptyCta} onClick={onDiscoverPeople}>
-          <i className="fa-solid fa-compass" aria-hidden="true"></i>
-          {t("following.discoverPeople", {}, "Discover users. ")}
-        </button>
-      ) : null}
-    </div>
+    <EmptyState
+      icon="fa-solid fa-user-group"
+      iconLabel={t("following.emptyIconAria", {}, "Following")}
+      title={t("following.emptyTitle", {}, "You are not following anyone")}
+      description={t(
+        "following.emptyDescription",
+        {},
+        "Follow users to see their updates here and enable alerts when they post."
+      )}
+      actionLabel={t("following.discoverPeople", {}, "Discover users. ")}
+      onAction={onDiscoverPeople}
+    />
   );
 }
 

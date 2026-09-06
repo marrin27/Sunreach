@@ -1,5 +1,6 @@
 import { useI18n } from "@/i18n/I18nContext";
 import { formatDisplayHandle } from "@/utils/text";
+import EmptyState from "@/components/feedback/EmptyState";
 import styles from "./HistoryPeoplePanel.module.css";
 
 /**
@@ -16,7 +17,12 @@ import styles from "./HistoryPeoplePanel.module.css";
 export default function HistoryPeoplePanel({ people, onOpenProfile }) {
   const { t } = useI18n();
   if (!people.length) {
-    return <p className={styles.emptyState}>{t("history.emptyPeopleRecent", {}, "No recent people follows.")}</p>;
+    return (
+      <EmptyState
+        icon="fa-solid fa-user-group"
+        title={t("history.emptyPeopleRecent", {}, "No recent people follows.")}
+      />
+    );
   }
 
   return (

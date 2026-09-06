@@ -33,3 +33,16 @@ button.statusLabel:focus-visible {
 .statusLabel[data-severity="warning"] { color: var(--color-warning); }
 .statusLabel[data-severity="danger"] { color: var(--color-danger); }
 .statusLabel[data-severity="info"] { color: var(--color-info); }
+
+/* "developing" resolves to severity=info but is wired through a dedicated
+   data-status selector so the brand purple is owned by the status itself and
+   is independent of the generic --color-info token. The :global() ancestor
+   guard keeps the dark-theme rule valid under CSS Modules (bare attribute
+   selectors would otherwise be scoped and fail to match <html>). */
+.statusLabel[data-severity="info"][data-status="developing"] {
+  color: #7c3aed;
+}
+
+:global([data-theme="dark"]) .statusLabel[data-severity="info"][data-status="developing"] {
+  color: #a78bfa;
+}

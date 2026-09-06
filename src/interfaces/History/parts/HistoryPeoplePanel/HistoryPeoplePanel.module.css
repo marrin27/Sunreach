@@ -11,16 +11,6 @@
   margin: 0;
 }
 
-.emptyState {
-  margin: 0;
-  padding: 20px;
-  border-radius: 18px;
-  border: 1px dashed var(--color-border-soft);
-  text-align: center;
-  color: var(--muted-text);
-  background-color: var(--color-primary-soft);
-}
-
 .personCard {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

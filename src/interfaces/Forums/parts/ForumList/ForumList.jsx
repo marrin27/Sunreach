@@ -1,6 +1,7 @@
 import TagChip from "@/components/uiUtils/TagChip";
 import { formatNumber } from "@/utils/numbers";
 import { useI18n } from "@/i18n/I18nContext";
+import EmptyState from "@/components/feedback/EmptyState";
 
 import styles from "./ForumList.module.css";
 
@@ -32,20 +33,12 @@ export default function ForumList({
 
   if (!forums.length) {
     return (
-      <div className={styles.emptyState}>
-        <span className={styles.emptyIcon} aria-hidden="true">
-          <i className="fa-solid fa-people-group"></i>
-        </span>
-        <p className={styles.emptyText}>
-          {emptyMessage ?? t("forums.emptyGeneric", {}, "No forums to show yet.")}
-        </p>
-        {emptyActionLabel && onEmptyAction ? (
-          <button type="button" className={styles.emptyCta} onClick={onEmptyAction}>
-            <i className="fa-solid fa-compass" aria-hidden="true"></i>
-            {emptyActionLabel}
-          </button>
-        ) : null}
-      </div>
+      <EmptyState
+        icon="fa-solid fa-people-group"
+        title={emptyMessage ?? t("forums.emptyGeneric", {}, "No forums to show yet.")}
+        actionLabel={emptyActionLabel}
+        onAction={onEmptyAction}
+      />
     );
   }
 

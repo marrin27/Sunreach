@@ -1,6 +1,7 @@
 import styles from "./NotificationsList.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 import { formatDisplayHandle } from "@/utils/text";
+import EmptyState from "@/components/feedback/EmptyState";
 
 /**
  * Renders one notification row.
@@ -135,9 +136,10 @@ export default function NotificationsList({
             ))}
           </ul>
         ) : (
-          <p className={styles.emptyState}>
-            {t("notifications.emptyByCategory", {}, "No notifications in this category yet.")}
-          </p>
+          <EmptyState
+            icon="fa-solid fa-bell"
+            title={t("notifications.emptyByCategory", {}, "No notifications in this category yet.")}
+          />
         )}
       </section>
     </div>

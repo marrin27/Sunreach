@@ -8,6 +8,7 @@ import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
 import ExploreSearchBar from "@/components/bars/ExploreSearchBar";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useI18n } from "@/i18n/I18nContext";
+import EmptyState from "@/components/feedback/EmptyState";
 import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
 import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
 import PeopleResultsList from "./parts/PeopleResultsList/PeopleResultsList";
@@ -126,9 +127,10 @@ export default function SearchResultsView() {
               ) : null}
 
               {activeSections.isEmpty ? (
-                <p className={styles.emptyState}>
-                  {t("search.noResults", {}, "No results available in this tab yet.")}
-                </p>
+                <EmptyState
+                  icon="fa-solid fa-magnifying-glass"
+                  title={t("search.noResults", {}, "No results available in this tab yet.")}
+                />
               ) : null}
             </div>
           </>

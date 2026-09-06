@@ -1,5 +1,6 @@
 import NewsCard from "../news/NewsCard";
 import OpinionCard from "../opinion/card/OpinionCard";
+import EmptyState from "@/components/feedback/EmptyState";
 import styles from "./FeedItemList.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
@@ -10,6 +11,9 @@ export default function FeedItemList({
   error = "",
   loadingMessage = "",
   emptyMessage = "",
+  emptyIcon,
+  emptyActionLabel,
+  onEmptyAction,
   feedBehaviorContract = null,
   className = "",
   onEditNews,
@@ -30,7 +34,15 @@ export default function FeedItemList({
   }
 
   if (!Array.isArray(items) || items.length === 0) {
-    return <div className={styles.statusMessage}>{resolvedEmptyMessage}</div>;
+    const hasCta = Boolean(emptyActionLabel) && typeof onEmptyAction === "function";
+    return (
+      <EmptyState
+        icon={emptyIcon}
+        title={resolvedEmptyMessage}
+        actionLabel={hasCta ? emptyActionLabel : undefined}
+        onAction={hasCta ? onEmptyAction : undefined}
+      />
+    );
   }
 
   const CardComponent = type === "opinion" ? OpinionCard : NewsCard;

@@ -1,4 +1,5 @@
 import ListsOverviewItem from "../ListsOverviewItem/ListsOverviewItem";
+import EmptyState from "@/components/feedback/EmptyState";
 import styles from "./ListsOverview.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
@@ -32,20 +33,12 @@ export default function ListsOverview({
 
   if (!lists.length) {
     return (
-      <div className={styles.emptyState}>
-        <span className={styles.emptyIcon} aria-hidden="true">
-          <i className="fa-solid fa-folder-open"></i>
-        </span>
-        <p className={styles.emptyText}>
-          {emptyMessage ?? t("lists.emptyGeneric", {}, "No lists to show.")}
-        </p>
-        {emptyActionLabel && onEmptyAction ? (
-          <button type="button" className={styles.emptyCta} onClick={onEmptyAction}>
-            <i className="fa-solid fa-plus" aria-hidden="true"></i>
-            {emptyActionLabel}
-          </button>
-        ) : null}
-      </div>
+      <EmptyState
+        icon="fa-solid fa-folder-open"
+        title={emptyMessage ?? t("lists.emptyGeneric", {}, "No lists to show.")}
+        actionLabel={emptyActionLabel}
+        onAction={onEmptyAction}
+      />
     );
   }
 

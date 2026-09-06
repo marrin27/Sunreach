@@ -8,4 +8,5 @@ export const REPUTATION_SEVERITY = Object.freeze({
   NEUTRAL: "neutral",
   WARNING: "warning",
   DANGER: "danger",
+  INFO: "info",
 });

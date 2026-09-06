@@ -41,16 +41,6 @@
   padding: 0;
 }
 
-.emptyState {
-  margin: 0;
-  padding: 20px;
-  border-radius: 18px;
-  border: 1px dashed var(--color-border-soft);
-  text-align: center;
-  color: var(--muted-text);
-  background-color: var(--color-primary-soft);
-}
-
 .asideRail {
   --three-column-aside-gap: 4px;
 }

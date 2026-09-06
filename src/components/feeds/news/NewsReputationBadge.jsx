@@ -30,6 +30,7 @@ export default function NewsReputationBadge({ news, t = null, state: precomputed
     <>
       <ReputationBadge
         severity={getNewsReputationSeverity(state.status)}
+        status={state.status}
         label={state.label}
         icon={state.icon}
         score={hasScore ? state.score : undefined}

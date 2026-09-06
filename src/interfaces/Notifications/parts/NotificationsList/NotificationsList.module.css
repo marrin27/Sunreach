@@ -139,13 +139,3 @@
   margin: 0;
   color: var(--muted-text);
 }
-
-.emptyState {
-  margin: 16px 24px 0;
-  padding: 20px;
-  border-radius: 18px;
-  border: 1px dashed var(--color-border-soft);
-  text-align: center;
-  color: var(--muted-text);
-  background-color: var(--color-primary-soft);
-}

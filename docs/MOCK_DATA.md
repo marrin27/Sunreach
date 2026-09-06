@@ -30,20 +30,6 @@ Fields such as `passwordHash`, `emailNormalized`, `handleNormalized`, and `isAct
 
 Strip them at the `dataSource/` derivation point.
 
-### Removed fields
-
-`avatarColor` does not exist in the backend model and must never be derived, defaulted, or read from an entity anywhere in the UI.
-
-The only acceptable avatar color is the fixed corporate blue:
-
-```css
-var(--color-brand-primary)
-```
-
-It must be applied purely via CSS default — never inline and never per entity.
-
----
-
 ## The `.mock.js` convention
 
 Any file whose sole purpose is mock data or mock-only resolution logic ends in `.mock.js`.
