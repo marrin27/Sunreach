@@ -26,9 +26,7 @@
 }
 
 .miniHeaderContainer {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
+    composes: compactHeader from "@/styles/NewsOpinionHeaderBody.module.css";
     min-width: 0;
     flex: 1;
 }
@@ -74,7 +72,7 @@
     align-self: flex-start;
 }
 
-.miniTopRow,.miniBottomRow { 
+.miniBottomRow { 
     display:flex; 
     flex-wrap:wrap; 
     gap:6px; 
@@ -82,8 +80,7 @@
 }
 
 .miniTopRow {
-    align-items: baseline;
-    font-size: .9rem;
+    composes: compactMetaPrimary from "@/styles/NewsOpinionHeaderBody.module.css";
 }
 
 .miniAuthorButton {
@@ -108,30 +105,14 @@
     color: var(--muted-text); 
 }
 
-
 .miniSecondaryMetaRow{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:0;
+    composes: compactMetaSecondary from "@/styles/NewsOpinionHeaderBody.module.css";
+    gap: 10px;
     min-width:0;
-    font-size:.82rem;
-    color:var(--muted-text)
-}
-
-.miniSecondaryMetaRow > * + * {
-    margin-left: 8px;
-}
-
-.miniSecondaryMetaRow > * + *::before {
-    content: "·";
-    margin-right: 8px;
-    color: var(--muted-text);
-    font-weight: 500;
 }
 
 .miniDisplayName { 
-    font-weight:700; 
+    composes: compactDisplayName from "@/styles/NewsOpinionHeaderBody.module.css";
 }
 
 .miniHandle { 

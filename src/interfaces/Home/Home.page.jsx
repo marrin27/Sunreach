@@ -210,6 +210,11 @@ export default function HomePage({
                        ? t("home.noRecentNews", {}, "No recent news from this subscription.")
                        : t("home.noNewsAvailable", {}, "No news available yet.")
                   }
+                  emptyDescription={t("home.emptyDescription", {}, "Follow sources or explore trending topics to start seeing news here.")}
+                  emptyIcon="fa-regular fa-newspaper"
+                  emptyIconLabel={t("home.emptyIconAria", {}, "News")}
+                  emptyActionLabel={t("home.exploreNews", {}, "Explore news")}
+                  onEmptyAction={() => onNavigateSection?.("Explore")}
                   feedBehaviorContract={{
                     ...homeFeedBehaviorContract,
                     onOpenProfile: handleProfileOpen,
@@ -230,6 +235,11 @@ export default function HomePage({
                   onOpenProfile: handleProfileOpen,
                 }}
                 emptyMessage={t("home.emptyForumNews", {}, "No news in your forums yet.")}
+                emptyDescription={t("home.emptyDescription", {}, "Follow sources or explore trending topics to start seeing news here.")}
+                emptyIcon="fa-regular fa-newspaper"
+                emptyIconLabel={t("home.emptyIconAria", {}, "News")}
+                emptyActionLabel={t("forums.discoverForums", {}, "Discover forums")}
+                onEmptyAction={() => onNavigateSection?.("Forums")}
               />
             )}
           </div>

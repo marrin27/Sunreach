@@ -11,7 +11,9 @@ export default function FeedItemList({
   error = "",
   loadingMessage = "",
   emptyMessage = "",
+  emptyDescription = "",
   emptyIcon,
+  emptyIconLabel,
   emptyActionLabel,
   onEmptyAction,
   feedBehaviorContract = null,
@@ -38,7 +40,9 @@ export default function FeedItemList({
     return (
       <EmptyState
         icon={emptyIcon}
+        iconLabel={emptyIconLabel}
         title={resolvedEmptyMessage}
+        description={emptyDescription}
         actionLabel={hasCta ? emptyActionLabel : undefined}
         onAction={hasCta ? onEmptyAction : undefined}
       />

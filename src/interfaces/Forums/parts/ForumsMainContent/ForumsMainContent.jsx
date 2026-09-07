@@ -100,6 +100,12 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
           homeFeedNews={detailSelection.homeFeedNews}
           setActiveForumFeedId={filters.setActiveForumFeedId}
           onOpenProfile={navigation.handleOpenProfile}
+          emptyMessage={t("forums.emptyHomeNews", {}, "No news yet in your forums.")}
+          emptyDescription={t("forums.emptyDescription", {}, "Browse suggested forums to find communities you'd like to join.")}
+          emptyIcon="fa-regular fa-newspaper"
+          emptyIconLabel={t("forums.emptyIconAria", {}, "Forums")}
+          emptyActionLabel={t("forums.discoverForums", {}, "Discover forums")}
+          onEmptyAction={() => filters.handleSelectTab("suggested")}
         />
       ) : filters.activeTab === "my-forums" ? (
         <ForumList
@@ -109,6 +115,9 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
           handleOpenProfile={navigation.handleOpenProfile}
           emptyMessage={t("forums.emptyMyForums", {}, "You haven't joined any forums yet.")}
+          emptyDescription={t("forums.emptyDescription", {}, "Browse suggested forums to find communities you'd like to join.")}
+          emptyIcon="fa-solid fa-people-group"
+          emptyIconLabel={t("forums.emptyIconAria", {}, "Forums")}
           emptyActionLabel={t("forums.discoverForums", {}, "Discover forums")}
           onEmptyAction={() => filters.handleSelectTab("suggested")}
         />
@@ -119,6 +128,9 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
           handleOpenProfile={navigation.handleOpenProfile}
           emptyMessage={t("forums.emptySuggested", {}, "No suggested forums for this topic yet.")}
+          emptyDescription={t("forums.emptyDescription", {}, "Browse suggested forums to find communities you'd like to join.")}
+          emptyIcon="fa-solid fa-people-group"
+          emptyIconLabel={t("forums.emptyIconAria", {}, "Forums")}
         />
       )}
     </div>

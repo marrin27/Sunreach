@@ -17,6 +17,8 @@ const forums = {
   emptyGeneric: "Aucun forum à afficher pour l'instant.",
   emptySearch: "Aucun résultat trouvé pour \"{{query}}\".",
   emptyMyForums: "Vous n'avez encore rejoint aucun forum.",
+  emptyDescription: "Parcourez les forums suggérés pour trouver des communautés qui pourraient vous intéresser.",
+  emptyIconAria: "Forums",
   discoverForums: "Découvrir des forums",
   emptySuggested: "Aucun forum suggéré pour ce sujet pour l'instant.",
   emptyNameError: "Le nom du forum ne peut pas être vide.",

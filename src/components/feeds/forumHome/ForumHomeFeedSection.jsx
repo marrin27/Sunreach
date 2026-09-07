@@ -22,6 +22,11 @@ export default function ForumHomeFeedSection({
   handleSelectForumsTab,
   homeFeedNews,
   emptyMessage,
+  emptyDescription,
+  emptyIcon,
+  emptyIconLabel,
+  emptyActionLabel,
+  onEmptyAction,
   onOpenProfile,
   feedBehaviorContract,
 }) {
@@ -60,7 +65,12 @@ export default function ForumHomeFeedSection({
         items={homeFeedNews}
         isLoading={false}
         error={null}
-        emptyMessage={emptyMessage ?? t("forums.emptyHomeNews")}
+        emptyMessage={emptyMessage}
+        emptyDescription={emptyDescription}
+        emptyIcon={emptyIcon}
+        emptyIconLabel={emptyIconLabel}
+        emptyActionLabel={emptyActionLabel}
+        onEmptyAction={onEmptyAction}
         onOpenProfile={onOpenProfile}
         feedBehaviorContract={feedBehaviorContract}
       />

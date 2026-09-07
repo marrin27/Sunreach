@@ -17,6 +17,8 @@ const forums = {
   emptyGeneric: "No forums to show yet.",
   emptySearch: "No results found for \"{{query}}\".",
   emptyMyForums: "You haven't joined any forums yet.",
+  emptyDescription: "Browse suggested forums to find communities you'd like to join.",
+  emptyIconAria: "Forums",
   discoverForums: "Discover forums",
   emptySuggested: "No suggested forums for this topic yet.",
   emptyNameError: "Forum name cannot be empty.",

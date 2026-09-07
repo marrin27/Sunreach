@@ -11,6 +11,8 @@ const lists = {
   openFullList: "Ouvrir la liste complète",
   noSavedPosts: "Aucun message enregistré pour l'instant",
   emptyGeneric: "Aucune liste à afficher.",
+  emptyDescription: "Créez ou enregistrez des listes pour organiser vos news et suivre les sujets qui vous intéressent.",
+  emptyIconAria: "Listes",
   emptySearch: "Aucune liste trouvée pour \"{{query}}\".",
   emptyOverview: "Vous n'avez encore créé aucune liste.",
   createFirst: "Créer une liste",

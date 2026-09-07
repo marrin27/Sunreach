@@ -18,6 +18,9 @@ const notifications = {
   sourcesTitle: "Sources keeping you updated",
   manageLists: "Manage lists",
   emptyByCategory: "No notifications in this category yet.",
+  emptyDescription: "Turn on notifications for the sources you follow to stay updated.",
+  emptyIconAria: "Notifications",
+  exploreTopics: "Explore topics",
   backToNotifications: "Back to notifications",
   events: {
     subscriptions: "New post",

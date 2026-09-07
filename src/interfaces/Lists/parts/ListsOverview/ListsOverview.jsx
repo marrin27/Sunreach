@@ -35,7 +35,9 @@ export default function ListsOverview({
     return (
       <EmptyState
         icon="fa-solid fa-folder-open"
+        iconLabel={t("lists.emptyIconAria", {}, "Lists")}
         title={emptyMessage ?? t("lists.emptyGeneric", {}, "No lists to show.")}
+        description={t("lists.emptyDescription", {}, "Create or save lists to organize your news and keep track of topics you care about.")}
         actionLabel={emptyActionLabel}
         onAction={onEmptyAction}
       />

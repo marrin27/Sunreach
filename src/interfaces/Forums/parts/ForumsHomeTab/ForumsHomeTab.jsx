@@ -1,5 +1,4 @@
 import ForumHomeFeedSection from "@/components/feeds/forumHome/ForumHomeFeedSection";
-import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders the Forums home feed tab.
@@ -19,8 +18,13 @@ export default function ForumsHomeTab({
   homeFeedNews,
   setActiveForumFeedId,
   onOpenProfile,
+  emptyMessage,
+  emptyDescription,
+  emptyIcon,
+  emptyIconLabel,
+  emptyActionLabel,
+  onEmptyAction,
 }) {
-  const { t } = useI18n();
   return (
     <ForumHomeFeedSection
       activeForumFeed={activeForumFeed}
@@ -30,7 +34,12 @@ export default function ForumsHomeTab({
       setActiveForumFeedId={setActiveForumFeedId}
       handleSelectForumsTab={handleSelectTab}
       homeFeedNews={homeFeedNews}
-      emptyMessage={t("forums.emptyHomeNews")}
+      emptyMessage={emptyMessage}
+      emptyDescription={emptyDescription}
+      emptyIcon={emptyIcon}
+      emptyIconLabel={emptyIconLabel}
+      emptyActionLabel={emptyActionLabel}
+      onEmptyAction={onEmptyAction}
       onOpenProfile={onOpenProfile}
     />
   );

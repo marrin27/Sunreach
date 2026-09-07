@@ -5,6 +5,7 @@ import TagChip from "../../uiUtils/TagChip";
 import styles from "../feedCard/FeedItemCard.module.css";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
+import { getReputationState } from "./reputationState";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 
 /**
@@ -93,7 +94,10 @@ export function createNewsCardConfig(t) {
   },
     buildHeader: ({ item, feedItem }) => {
     const relativeTimeLabel = formatNewsRelativeTimeLabel(feedItem.newsedAt);
-    const totalPages = Array.isArray(item?.pages) ? item.pages.length + 1 : 1;
+    // pageCount = number of EXTRA pages (never includes the main page, see feed_mapper.py)
+    // the total displayed count always adds 1 for the main page.
+    const totalPages = typeof item?.pageCount === "number" ? item.pageCount + 1 : 1;
+    const reputationState = getReputationState(item, { t });
 
     return {
       displayName: feedItem.author?.displayName,
@@ -103,7 +107,8 @@ export function createNewsCardConfig(t) {
       renderPrimaryExtra: () => (item?.tone ? <TagChip label={item.tone} variant="static" /> : null),
       renderSecondary: () => (
         <>
-          <NewsReputationBadge news={item} t={t} />
+          <NewsReputationBadge news={item} t={t} state={reputationState} />
+          {reputationState.updatedLabel ? <span className={styles.secondaryMetaText}>{reputationState.updatedLabel}</span> : null}
           {totalPages > 1 ? <span className={styles.secondaryMetaText}>{tx("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}</span> : null}
         </>
       ),

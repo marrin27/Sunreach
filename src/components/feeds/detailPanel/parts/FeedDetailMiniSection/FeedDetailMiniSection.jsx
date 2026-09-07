@@ -190,6 +190,7 @@ export default function FeedDetailMiniSection({
   const defaultSecondaryMeta = secondaryMeta ?? (
     <>
       {detailReputationState ? <NewsReputationBadge news={news} t={t} state={detailReputationState} /> : null}
+      {detailReputationState?.updatedLabel ? <span className={styles.miniPageCount}>{detailReputationState.updatedLabel}</span> : null}
       {pageLabel ? <span className={styles.miniPageCount}>{pageLabel}</span> : null}
       {!pageLabel && totalPages > 1 ? <span className={styles.miniPageCount}>{t("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}</span> : null}
     </>

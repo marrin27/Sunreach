@@ -4,6 +4,13 @@
  * @type {Record<string, unknown>}
  */
 const reputation = {
+  dialog: {
+    title: "News reputation",
+    score: "Reputation score: {{score}} / 120",
+    updatedAt: "Last verified {{updatedLabel}}",
+    consequences:
+      "A higher score means the algorithm currently treats this story as more reliable. The exact practical effects of a low or high score — for example, on how prominently this story is shown to other users — are not yet finalized by the product team.",
+  },
   status: {
     verified: {
       label: "Verified",

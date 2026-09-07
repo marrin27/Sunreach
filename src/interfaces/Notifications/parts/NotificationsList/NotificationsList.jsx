@@ -111,6 +111,8 @@ export default function NotificationsList({
   onOpenNotification,
   onOpenProfile,
   onNotificationKeyDown,
+  emptyActionLabel,
+  onEmptyAction,
 }) {
   const { t } = useI18n();
   return (
@@ -138,7 +140,11 @@ export default function NotificationsList({
         ) : (
           <EmptyState
             icon="fa-solid fa-bell"
+            iconLabel={t("notifications.emptyIconAria", {}, "Notifications")}
             title={t("notifications.emptyByCategory", {}, "No notifications in this category yet.")}
+            description={t("notifications.emptyDescription", {}, "Turn on notifications for the sources you follow to stay updated.")}
+            actionLabel={emptyActionLabel}
+            onAction={onEmptyAction}
           />
         )}
       </section>

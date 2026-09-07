@@ -35,7 +35,9 @@ export default function ForumList({
     return (
       <EmptyState
         icon="fa-solid fa-people-group"
+        iconLabel={t("forums.emptyIconAria", {}, "Forums")}
         title={emptyMessage ?? t("forums.emptyGeneric", {}, "No forums to show yet.")}
+        description={t("forums.emptyDescription", {}, "Browse suggested forums to find communities you'd like to join.")}
         actionLabel={emptyActionLabel}
         onAction={onEmptyAction}
       />

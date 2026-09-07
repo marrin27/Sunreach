@@ -11,6 +11,8 @@ const lists = {
   openFullList: "Abrir lista completa",
   noSavedPosts: "Aún no hay publicaciones guardadas",
   emptyGeneric: "No hay listas que mostrar.",
+  emptyDescription: "Crea o guarda listas para organizar tus noticias y llevar un seguimiento de los temas que te interesan.",
+  emptyIconAria: "Listas",
   emptySearch: "No se encontraron listas para \"{{query}}\".",
   emptyOverview: "Aún no has creado ninguna lista.",
   createFirst: "Crear una lista",

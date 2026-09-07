@@ -84,6 +84,11 @@ export default function HistoryPage({ onNavigatePath } = {}) {
                     type={FEED_ITEM_TYPE.news}
                     items={activeNews}
                     emptyMessage={t("history.emptyNews", {}, "You haven't saved any posts here yet.")}
+                    emptyDescription={t("history.emptyDescriptionNews", {}, "Save posts while reading to build your personal news history.")}
+                    emptyIcon="fa-regular fa-newspaper"
+                    emptyIconLabel={t("history.emptyIconAria", {}, "History")}
+                    emptyActionLabel={t("home.exploreNews", {}, "Explore news")}
+                    onEmptyAction={() => handleNavigate?.("Explore")}
                     feedBehaviorContract={{ ...historyFeedBehaviorContract, onOpenProfile: handleOpenProfile }}
                     onEditNews={handleEditNews}
                   />
@@ -91,14 +96,23 @@ export default function HistoryPage({ onNavigatePath } = {}) {
               ) : null}
               {activeTab === "people" ? (
                 <section id="history-panel-personas" aria-label={t("history.followedUsersLabel", {}, "Recently followed profiles")} role="tabpanel" tabIndex={0}>
-                  <HistoryPeoplePanel people={activePeople} onOpenProfile={handleOpenProfile} />
+                  <HistoryPeoplePanel
+                    people={activePeople}
+                    onOpenProfile={handleOpenProfile}
+                    emptyActionLabel={t("history.explorePeople", {}, "Explore people")}
+                    onEmptyAction={() => handleNavigate?.("Explore")}
+                  />
                 </section>
               ) : null}
               {activeTab === "direct" ? (
                 <section id="history-panel-directo" aria-label={t("history.directsHistoryLabel", {}, "Live history")} role="tabpanel" tabIndex={0}>
                   <EmptyState
                     icon="fa-solid fa-tower-broadcast"
+                    iconLabel={t("history.emptyIconAria", {}, "History")}
                     title={t("history.emptyDirect", {}, "Live streams will be available soon in this section.")}
+                    description={t("history.emptyDescriptionDirect", {}, "Follow live creators to catch their streams here.")}
+                    actionLabel={t("history.exploreLive", {}, "Explore live")}
+                    onAction={() => handleNavigate?.("Explore")}
                   />
                 </section>
               ) : null}

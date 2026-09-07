@@ -129,7 +129,11 @@ export default function SearchResultsView() {
               {activeSections.isEmpty ? (
                 <EmptyState
                   icon="fa-solid fa-magnifying-glass"
+                  iconLabel={t("search.emptyIconAria", {}, "Search")}
                   title={t("search.noResults", {}, "No results available in this tab yet.")}
+                  description={t("search.emptyDescription", {}, "Try different keywords or explore trending topics to find what you're looking for.")}
+                  actionLabel={t("search.exploreTrending", {}, "Explore trending")}
+                  onAction={() => sidebarActions.onNavigate?.("Explore")}
                 />
               ) : null}
             </div>

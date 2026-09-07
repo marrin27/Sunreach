@@ -17,6 +17,8 @@ const home = {
   noRecentNews: "Aucune news récente de cet abonnement.",
   noNewsAvailable: "Aucune news disponible pour l'instant.",
   emptyForumNews: "Il n'y a pas encore de news dans vos forums.",
+  emptyDescription: "Suivez des sources ou explorez les tendances pour commencer à voir des news ici.",
+  exploreNews: "Explorer les news",
 };
 
 export default home;

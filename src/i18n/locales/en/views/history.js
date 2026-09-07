@@ -19,6 +19,12 @@ const history = {
   emptyNews: "You have not saved posts here yet.",
   emptyDirect: "Live streams will be available in this section soon.",
   emptyPeopleRecent: "No recent people follows.",
+  emptyDescriptionNews: "Save posts while reading to build your personal news history.",
+  emptyDescriptionPeople: "Follow profiles to see who you've connected with recently.",
+  emptyDescriptionDirect: "Follow live creators to catch their streams here.",
+  emptyIconAria: "History",
+  explorePeople: "Explore people",
+  exploreLive: "Explore live",
   followedTrendsTitle: "Trends you follow",
   sourcesTitle: "Sources keeping you updated",
 };

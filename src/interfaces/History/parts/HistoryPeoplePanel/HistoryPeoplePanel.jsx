@@ -14,13 +14,17 @@ import styles from "./HistoryPeoplePanel.module.css";
  * @param {Function} props.onOpenProfile - Profile navigation callback.
  * @returns {import("react").ReactElement} People history panel.
  */
-export default function HistoryPeoplePanel({ people, onOpenProfile }) {
+export default function HistoryPeoplePanel({ people, onOpenProfile, emptyActionLabel, onEmptyAction }) {
   const { t } = useI18n();
   if (!people.length) {
     return (
       <EmptyState
         icon="fa-solid fa-user-group"
+        iconLabel={t("history.emptyIconAria", {}, "History")}
         title={t("history.emptyPeopleRecent", {}, "No recent people follows.")}
+        description={t("history.emptyDescriptionPeople", {}, "Follow profiles to see who you've connected with recently.")}
+        actionLabel={emptyActionLabel}
+        onAction={onEmptyAction}
       />
     );
   }

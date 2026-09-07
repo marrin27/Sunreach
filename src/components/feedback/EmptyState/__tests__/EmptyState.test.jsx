@@ -15,7 +15,7 @@ describe("EmptyState", () => {
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
-  test("renders icon, description and a clickable CTA when all props are provided", () => {
+  test("renders the complete grammar (icon, iconLabel, title, description, CTA) when all props are provided", () => {
     const onAction = jest.fn();
     render(
       <EmptyState
@@ -32,6 +32,7 @@ describe("EmptyState", () => {
     expect(iconWrapper.querySelector("i")).toHaveClass("fa-solid", "fa-user-group");
     expect(iconWrapper).not.toHaveAttribute("aria-hidden");
 
+    expect(screen.getByRole("heading", { level: 2, name: "You are not following anyone" })).toBeInTheDocument();
     expect(screen.getByText("Follow users to see their updates here.")).toBeInTheDocument();
 
     const cta = screen.getByRole("button", { name: "Discover users" });
@@ -65,5 +66,24 @@ describe("EmptyState", () => {
     const css = fs.readFileSync(path.resolve(__dirname, "../EmptyState.module.css"), "utf8");
     expect(css).toMatch(/@media\s*\(max-width:\s*768px\)/);
     expect(css).toMatch(/padding:\s*48px\s+20px/);
+  });
+
+  test("renders the description paragraph with the correct class", () => {
+    const { container } = render(
+      <EmptyState
+        icon="fa-solid fa-bell"
+        title="No notifications"
+        description="You have no notifications yet."
+      />
+    );
+
+    const description = container.querySelector(".description");
+    expect(description).toHaveTextContent("You have no notifications yet.");
+  });
+
+  test("does not render description element when description prop is omitted", () => {
+    const { container } = render(<EmptyState title="No description" />);
+
+    expect(container.querySelector(".description")).not.toBeInTheDocument();
   });
 });

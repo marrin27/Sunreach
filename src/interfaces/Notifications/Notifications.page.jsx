@@ -75,6 +75,8 @@ export default function NotificationsPage() {
                 onOpenNotification={detailActions.handleOpenNotification}
                 onOpenProfile={navigation.handleOpenProfile}
                 onNotificationKeyDown={detailActions.handleNotificationKeyDown}
+                emptyActionLabel={t("notifications.exploreTopics", {}, "Explore topics")}
+                onEmptyAction={() => navigation.handleNavigate?.("Explore")}
               />
             </>
           )}
