@@ -13,7 +13,7 @@ import { getReputationState } from "../../../news/reputationState";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 import NewsReputationBadge from "../../../news/NewsReputationBadge";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";
-import styles from "./FeedDetailMiniSection.module.css";
+import styles from "./FeedDetailSection.module.css";
 
 const MINI_NEWS_HEADER_CLASSES = {
   container: styles.miniHeaderContainer,
@@ -127,7 +127,7 @@ function FeedDetailMiniMediaGrid({
                 type="button"
                 className={styles.miniMediaButton}
                 onClick={() => onMediaSelect?.(item)}
-aria-label={t("media.openImageLabel", {}, "Open enlarged image")}
+                aria-label={t("media.openImageLabel", {}, "Open enlarged image")}
               >
                 <img
                   src={item.url}
@@ -152,7 +152,7 @@ aria-label={t("media.openImageLabel", {}, "Open enlarged image")}
  * @param {Object} props
  * @returns {JSX.Element|null}
  */
-export default function FeedDetailMiniSection({
+export default function FeedDetailSection({
   news,
   pageLabel,
   entryIndex = 0,

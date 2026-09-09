@@ -62,9 +62,8 @@
 
 .miniIdentity { 
     composes: meta from "../../../shared/FeedItemSurface.module.css";
+    composes: compactContent from "@/styles/NewsOpinionHeaderBody.module.css";
     min-width:0; 
-    display:flex; 
-    flex-direction:column; 
 }
 
 .miniMenuWrapper {

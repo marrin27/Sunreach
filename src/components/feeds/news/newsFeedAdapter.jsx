@@ -70,6 +70,7 @@ export function createNewsCardConfig(t) {
     body: styles.body,
     bodyText: styles.bodyText,
     actionsRow: styles.actionsRow,
+    pageCountText: styles.secondaryMetaText,
     headerClasses: {
       container: styles.headerContainer,
       avatarButton: styles.avatarButton,
@@ -94,9 +95,6 @@ export function createNewsCardConfig(t) {
   },
     buildHeader: ({ item, feedItem }) => {
     const relativeTimeLabel = formatNewsRelativeTimeLabel(feedItem.newsedAt);
-    // pageCount = number of EXTRA pages (never includes the main page, see feed_mapper.py)
-    // the total displayed count always adds 1 for the main page.
-    const totalPages = typeof item?.pageCount === "number" ? item.pageCount + 1 : 1;
     const reputationState = getReputationState(item, { t });
 
     return {
@@ -109,9 +107,8 @@ export function createNewsCardConfig(t) {
         <>
           <NewsReputationBadge news={item} t={t} state={reputationState} />
           {reputationState.updatedLabel ? <span className={styles.secondaryMetaText}>{reputationState.updatedLabel}</span> : null}
-          {totalPages > 1 ? <span className={styles.secondaryMetaText}>{tx("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}</span> : null}
         </>
-      ),
+      )
     };
   },
   renderAvatar: ({ feedItem }) => {

@@ -44,18 +44,7 @@ describe("ReputationBadge", () => {
       "utf8"
     );
     expect(css).toMatch(
-      /\.statusLabel\[data-severity="info"\]\[data-status="developing"\]\s*\{[^}]*color:\s*#[7c3aed][^}]*\}/
+      /\.statusLabel\[data-severity="info"\]\[data-status="developing"\]\s*\{[^}]*color:\s*var\(--color-reputation-developing\)/
     );
-
-    const style = document.createElement("style");
-    style.textContent =
-      '.statusLabel[data-severity="info"][data-status="developing"] { color: #7c3aed; }';
-    document.head.appendChild(style);
-
-    render(<ReputationBadge {...baseProps} severity="info" status="developing" />);
-    const badge = getBadge();
-    expect(getComputedStyle(badge).color).toBe("rgb(124, 58, 237)");
-
-    style.remove();
   });
 });

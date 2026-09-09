@@ -1,6 +1,6 @@
 import FeedDetailBody from "../FeedDetailBody/FeedDetailBody";
 import FeedDetailConversationHeader from "../FeedDetailConversationHeader/FeedDetailConversationHeader";
-import FeedDetailMiniSection from "../FeedDetailMiniSection/FeedDetailMiniSection";
+import FeedDetailSection from "../FeedDetailSection/FeedDetailSection";
 import FeedDetailCommentComposer from "../FeedDetailCommentComposer/FeedDetailCommentComposer";
 import FeedDetailPrimaryNewsBlock from "../FeedDetailPrimaryNewsBlock/FeedDetailPrimaryNewsBlock";
 import FeedDetailPagesList from "../FeedDetailPagesList/FeedDetailPagesList";
@@ -63,7 +63,7 @@ export default function FeedDetailContentComposer({
   onOpenContributionSection,
 }) {
   const renderMiniHeader = (targetNews, options = {}) => (
-    <FeedDetailMiniSection
+    <FeedDetailSection
       news={targetNews ?? currentNews ?? resolvedNews}
       pageLabel={options.pageLabel ?? null}
       showActions={options.showActions ?? mergedContentComponentProps?.showActions}

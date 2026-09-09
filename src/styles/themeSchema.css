@@ -41,6 +41,7 @@
   --color-info: #7c3aed;
   --color-success: #16a34a;
   --color-success-strong: #047857;
+  --color-reputation-developing: #7c3aed;
   --color-primary-soft: rgba(var(--color-brand-primary-rgb), 0.08);
   --color-primary-ring: rgba(var(--color-brand-primary-rgb), 0.15);
 
@@ -136,6 +137,7 @@
   --color-info: #a78bfa;
   --color-success: #22c55e;
   --color-success-strong: #34d399;
+  --color-reputation-developing: #a78bfa;
   --color-white: #1e293b;
   --color-static-white: #ffffff;
   --color-black: #f8fafc;

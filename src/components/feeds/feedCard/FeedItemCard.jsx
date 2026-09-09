@@ -21,6 +21,7 @@ import {
   resolveFeedInteraction,
 } from "../behavior/FeedInteractionRouter";
 import { createFeedBehaviorContract } from "../behavior/FeedBehaviorContract";
+import { useI18n } from "@/i18n/I18nContext";
 
 
 
@@ -164,8 +165,9 @@ function BaseFeedItemCard({
   const styles = config.styles;
   const itemType = config.type ?? "news";
   const reactionPostId = feedItem?.id ?? item?.id ?? item?._id;
+  const { t } = useI18n();
 
-  validateFeedStylesContract(styles, itemType);
+  validateFeedStylesContract(styles, itemType)
   const mediaItems = useMemo(
     () => (Array.isArray(feedItem.media) ? feedItem.media : []),
     [feedItem.media]
@@ -447,6 +449,22 @@ function BaseFeedItemCard({
   const bodyText = config.getBodyText?.({ item, feedItem }) ?? feedItem.text;
   const detailPanelProps = config.buildDetailPanelProps?.(item) ?? {};
 
+  // pageCount is a generic feed concept, shared by news and opinion (see
+  // feed_mapper.py _prepare_feed_pages) — computed and rendered once here
+  // instead of duplicated per type adapter. pageCount = extra pages only;
+  // the main page always adds 1 to the displayed total.
+  const totalPages = typeof item?.pageCount === "number" ? item.pageCount + 1 : 1;
+  const renderSecondaryWithPageCount = () => (
+    <>
+      {header.renderSecondary?.()}
+      {styles.pageCountText ? (
+        <span className={styles.pageCountText}>
+          {t("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}
+        </span>
+      ) : null}
+    </>
+  );
+
   return (
     <article
       className={cardClassName}
@@ -476,7 +494,7 @@ function BaseFeedItemCard({
           showTime={header.showTime ?? true}
           clickableAuthor
           renderAvatar={() => config.renderAvatar?.({ item, feedItem })}
-          renderSecondary={header.renderSecondary}
+          renderSecondary={renderSecondaryWithPageCount}
           renderPrimaryExtra={header.renderPrimaryExtra}
         />
       </header>

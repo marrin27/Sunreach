@@ -150,6 +150,13 @@ export function applyFeedEntityMediaContract(entity) {
 
   const [primary = null, ...attachments] = [...rootMedia, ...attachmentMedia];
 
+  // Pages are a generic feed concept shared by news and opinion (see
+  // feed_mapper.py), but the raw document nests them under
+  // newsData.pages / opinionData.pages rather than at entity root. Flatten
+  // once here, at the shared boundary, instead of each adapter/hook
+  // re-deriving it independently.
+  const rawPages = entity.pages ?? entity.newsData?.pages ?? entity.opinionData?.pages ?? [];
+
   return {
     ...entity,
     media: primary,
@@ -157,8 +164,8 @@ export function applyFeedEntityMediaContract(entity) {
       ...(entity.attachments ?? {}),
       media: attachments,
     },
-    pages: Array.isArray(entity.pages)
-      ? entity.pages.map((page) => applyFeedEntityMediaContract(page))
-      : entity.pages,
+    pages: Array.isArray(rawPages)
+      ? rawPages.map((page) => applyFeedEntityMediaContract(page))
+      : rawPages,
   };
 }

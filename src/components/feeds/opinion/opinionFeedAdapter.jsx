@@ -103,6 +103,7 @@ export function useOpinionCardConfig(opinion) {
         body: feedCardStyles.body,
         bodyText: feedCardStyles.bodyText,
         actionsRow: feedCardStyles.actionsRow,
+        pageCountText: styles.metaDetail,
         headerClasses: {
           container: feedCardStyles.headerContainer,
           avatarButton: feedCardStyles.avatarButton,
