@@ -30,7 +30,7 @@ import useDetailSelection from "@/hooks/useDetailSelection";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useI18n } from "@/i18n/I18nContext";
-import { translateStatic } from "@/i18n/translateStatic";
+import { translateStatic } from "@/i18n/translation";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { createTrendDetailFeedBehaviorContract } from "../adapters/trendDetailFeedAdapter";
 

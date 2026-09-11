@@ -21,7 +21,8 @@ const lists = {
     unknownAuthor: "Autor desconocido",
     visibilityPublic: "Pública",
     visibilityPrivate: "Privada",
-    newsCount: "{{count}} noticias",
+    newsCount_one: "{{count}} noticia",
+    newsCount_other: "{{count}} noticias",
   },
   errors: {
     titleRequired: "El titulo no se puede dejar vacio.",

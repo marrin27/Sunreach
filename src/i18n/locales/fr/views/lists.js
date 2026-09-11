@@ -21,7 +21,8 @@ const lists = {
     unknownAuthor: "Auteur inconnu",
     visibilityPublic: "Public",
     visibilityPrivate: "Privé",
-    newsCount: "{{count}} news",
+    newsCount_one: "{{count}} news",
+    newsCount_other: "{{count}} news",
   },
   errors: {
     titleRequired: "Le titre ne peut pas être vide.",

@@ -11,6 +11,7 @@ import {
 import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
 import feedCardStyles from "../feedCard/FeedItemCard.module.css";
+import { avatarClasses, headerClasses } from "../feedCard/feedStyleContract";
 import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
 import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
 import { getOpinionIntegrityState } from "./opinionIntegrityState";
@@ -104,22 +105,13 @@ export function useOpinionCardConfig(opinion) {
         bodyText: feedCardStyles.bodyText,
         actionsRow: feedCardStyles.actionsRow,
         pageCountText: styles.metaDetail,
-        headerClasses: {
-          container: feedCardStyles.headerContainer,
-          avatarButton: feedCardStyles.avatarButton,
-          metaWrapper: feedCardStyles.headerMetaWrapper,
-          primaryRow: feedCardStyles.headerPrimaryRow,
-          authorButton: feedCardStyles.authorButton,
-          displayName: feedCardStyles.displayName,
-          handle: feedCardStyles.handle,
-          time: feedCardStyles.time,
-          secondaryRow: feedCardStyles.headerSecondaryRow,
-          forumRoleBadge: feedCardStyles.forumRoleBadge,
-        },
+        headerClasses,
+        avatarClasses,
         mediaClasses: {
           container: feedCardStyles.media,
           containerGrid: feedCardStyles.mediaGridContainer,
           singleMedia: `${feedCardStyles.mediaButton} ${feedCardStyles.singleMedia}`.trim(),
+          singleMediaButton: `${feedCardStyles.mediaButton} ${feedCardStyles.singleMedia}`.trim(),
           mediaGrid: feedCardStyles.mediaGrid,
           mediaGridItem: feedCardStyles.mediaGridItem,
           mediaGridButton: `${feedCardStyles.mediaButton} ${feedCardStyles.mediaGridButton}`.trim(),
@@ -152,9 +144,7 @@ export function useOpinionCardConfig(opinion) {
           avatarUrl: feedItem.author?.avatarUrl,
           displayName: feedItem.author?.displayName,
           handle: feedItem.author?.handle,
-          avatarClassName: feedCardStyles.avatar,
-          avatarImageClassName: feedCardStyles.avatarImage,
-          avatarInitialsClassName: feedCardStyles.avatarInitials,
+          ...avatarClasses,
         }),
 
       mapToActionsItem: (mappedOpinion) => mappedOpinion,

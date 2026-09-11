@@ -49,7 +49,6 @@ export default function NewsReputationBadge({ news, t = null, state: precomputed
           label={state.label}
           score={state.score}
           description={state.description}
-          updatedlabel={state.updatedLabel}
           onClose={() => setIsDialogOpen(false)}
           t={t}
         />

@@ -1,4 +1,4 @@
-import { translateStatic } from "@/i18n/translateStatic";
+import { translateStatic } from "@/i18n/translation";
 
 export const FEED_COMPOSER_MODAL_TITLE = "composer.createNewsTitle";
 export const FEED_COMPOSER_MODAL_ARIA_LABEL = "composer.addNewsAriaLabel";

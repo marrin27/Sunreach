@@ -22,6 +22,8 @@ export default function FeedDetailContentComposer({
   mergedContentComponentProps,
   resolvedShowReputation,
   resolvedShowPageLabel,
+  headerClasses,
+  avatarClasses,
   resolvedAllowDiscussion,
   resolvedHideConversation,
   resolvedCommentComposerExtras,
@@ -65,6 +67,8 @@ export default function FeedDetailContentComposer({
   const renderMiniHeader = (targetNews, options = {}) => (
     <FeedDetailSection
       news={targetNews ?? currentNews ?? resolvedNews}
+      headerClasses={headerClasses}
+      avatarClasses={avatarClasses}
       pageLabel={options.pageLabel ?? null}
       showActions={options.showActions ?? mergedContentComponentProps?.showActions}
       entryIndex={options.entryIndex ?? 0}

@@ -1,4 +1,5 @@
 import styles from "./FeedDetailPrimaryNewsBlock.module.css";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders the primary news block inside the detail panel.
@@ -18,6 +19,7 @@ export default function FeedDetailPrimaryNewsBlock({
   resolvedShowPageLabel,
   mergedContentComponentProps,
 }) {
+  const { t } = useI18n();
   return (
     <div
       className={[
@@ -29,7 +31,7 @@ export default function FeedDetailPrimaryNewsBlock({
       ref={isActiveNews ? setActiveItemRef : null}
     >
       {renderMiniHeader(currentNews ?? resolvedNews, {
-        pageLabel: resolvedShowPageLabel ? "Page 1" : null,
+        pageLabel: resolvedShowPageLabel ? t("feed.pageNumber", { number: 1 }, "Page {{number}}") : null,
         showActions: mergedContentComponentProps?.showActions,
       })}
     </div>

@@ -59,11 +59,9 @@ export function buildProfileHeaderData(profile, t) {
   const followersCount = stats.followers ?? 0;
   const forumMembershipsCount = formatNumber(stats.forumMemberships ?? 0);
   const forumMembershipsLabel = t(
-    stats.forumMemberships === 1
-      ? "profile.stats.forumsMembershipSingular"
-      : "profile.stats.forumsMembershipPlural",
+    "profile.stats.forumsMembership",
     { count: forumMembershipsCount },
-    "en {{count}} forums"
+    "{{count}} forums"
   );
   const [forumMembershipsLabelPrefix = "", forumMembershipsLabelSuffix = ""] =
     forumMembershipsLabel.split(forumMembershipsCount);

@@ -1,5 +1,5 @@
 import { ROUTE_PATHS } from "@/application/routing/paths";
-import { translateStatic } from "@/i18n/translateStatic";
+import { translateStatic } from "@/i18n/translation";
 
 /**
  * Builds a pathname matcher for a route prefix.

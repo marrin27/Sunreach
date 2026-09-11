@@ -3,6 +3,7 @@ import NewsDetailPanel from "./NewsDetailPanel";
 import NewsReputationBadge from "./NewsReputationBadge";
 import TagChip from "../../uiUtils/TagChip";
 import styles from "../feedCard/FeedItemCard.module.css";
+import { avatarClasses, headerClasses } from "../feedCard/feedStyleContract";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
 import { getReputationState } from "./reputationState";
@@ -64,35 +65,26 @@ export function createNewsCardConfig(t) {
   return {
     type: "news",
     styles: {
-    card: styles.card,
-    cardInteractive: styles.cardInteractive,
-    menuWrapper: styles.menuWrapper,
-    body: styles.body,
-    bodyText: styles.bodyText,
-    actionsRow: styles.actionsRow,
-    pageCountText: styles.secondaryMetaText,
-    headerClasses: {
-      container: styles.headerContainer,
-      avatarButton: styles.avatarButton,
-      metaWrapper: styles.headerMetaWrapper,
-      primaryRow: styles.headerPrimaryRow,
-      secondaryRow: styles.headerSecondaryRow,
-      displayName: styles.displayName,
-      handle: styles.handle,
-      time: styles.time,
-      authorButton: styles.authorButton,
-      forumRoleBadge: styles.forumRoleBadge,
+      card: styles.card,
+      cardInteractive: styles.cardInteractive,
+      menuWrapper: styles.menuWrapper,
+      body: styles.body,
+      bodyText: styles.bodyText,
+      actionsRow: styles.actionsRow,
+      pageCountText: styles.secondaryMetaText,
+      headerClasses,
+      avatarClasses,
+      mediaClasses: {
+        container: styles.media,
+        containerGrid: styles.mediaGridContainer,
+        singleMedia: `${styles.mediaButton} ${styles.singleMedia}`.trim(),
+        singleMediaButton: `${styles.mediaButton} ${styles.singleMedia}`.trim(),
+        mediaGrid: styles.mediaGrid,
+        mediaGridItem: styles.mediaGridItem,
+        mediaGridButton: `${styles.mediaButton} ${styles.mediaGridButton}`.trim(),
+        mediaGridCountClass: (count) => styles[`mediaGridCount${count}`],
+      },
     },
-    mediaClasses: {
-      container: styles.media,
-      containerGrid: styles.mediaGridContainer,
-      singleMedia: `${styles.mediaButton} ${styles.singleMedia}`.trim(),
-      mediaGrid: styles.mediaGrid,
-      mediaGridItem: styles.mediaGridItem,
-      mediaGridButton: `${styles.mediaButton} ${styles.mediaGridButton}`.trim(),
-      mediaGridCountClass: (count) => styles[`mediaGridCount${count}`],
-    },
-  },
     buildHeader: ({ item, feedItem }) => {
     const relativeTimeLabel = formatNewsRelativeTimeLabel(feedItem.newsedAt);
     const reputationState = getReputationState(item, { t });
@@ -104,11 +96,11 @@ export function createNewsCardConfig(t) {
       timeLabel: relativeTimeLabel,
       renderPrimaryExtra: () => (item?.tone ? <TagChip label={item.tone} variant="static" /> : null),
       renderSecondary: () => (
-        <>
+        <span className={styles.reputationGroup}>
           <NewsReputationBadge news={item} t={t} state={reputationState} />
           {reputationState.updatedLabel ? <span className={styles.secondaryMetaText}>{reputationState.updatedLabel}</span> : null}
-        </>
-      )
+        </span>
+      ),
     };
   },
   renderAvatar: ({ feedItem }) => {
@@ -116,9 +108,7 @@ export function createNewsCardConfig(t) {
       avatarUrl: feedItem.author?.avatarUrl,
       displayName: feedItem.author?.displayName,
       handle: feedItem.author?.handle,
-      avatarClassName: styles.avatar,
-      avatarImageClassName: styles.avatarImage,
-      avatarInitialsClassName: styles.avatarInitials,
+      ...avatarClasses,
     });
   },
 

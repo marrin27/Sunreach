@@ -1,4 +1,5 @@
 import styles from "./FeedDetailPagesList.module.css";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders additional pages for multi-page news inside the detail panel.
@@ -17,6 +18,7 @@ export default function FeedDetailPagesList({
   renderMiniHeader,
   resolvedShowPageLabel,
 }) {
+  const { t } = useI18n();
   if (!newsPages.length) {
     return null;
   }
@@ -41,7 +43,7 @@ export default function FeedDetailPagesList({
             ref={isPageActive ? setActiveItemRef : null}
           >
             {renderMiniHeader(page, {
-              pageLabel: resolvedShowPageLabel ? `Page ${index + 2}` : null,
+              pageLabel: resolvedShowPageLabel ? t("feed.pageNumber", { number: index + 2 }, "Page {{number}}") : null,
               showActions: false,
               entryIndex: index,
               hideTimestampDivider: true,

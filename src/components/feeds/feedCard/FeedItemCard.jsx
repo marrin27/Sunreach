@@ -25,6 +25,12 @@ import { useI18n } from "@/i18n/I18nContext";
 
 
 
+const REQUIRED_AVATAR_CLASS_KEYS = [
+  "avatarClassName",
+  "avatarImageClassName",
+  "avatarInitialsClassName",
+];
+
 const REQUIRED_HEADER_CLASS_KEYS = [
   "container",
   "avatarButton",
@@ -71,6 +77,12 @@ function validateFeedStylesContract(styles, itemType) {
   REQUIRED_HEADER_CLASS_KEYS.forEach((key) => {
     if (!styles?.headerClasses?.[key]) {
       missingKeys.push(`styles.headerClasses.${key}`);
+    }
+  });
+
+  REQUIRED_AVATAR_CLASS_KEYS.forEach((key) => {
+    if (!styles?.avatarClasses?.[key]) {
+      missingKeys.push(`styles.avatarClasses.${key}`);
     }
   });
 

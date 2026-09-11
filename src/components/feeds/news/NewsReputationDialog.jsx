@@ -17,8 +17,6 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {string} [props.label] Current reputation status label (dialog title).
  * @param {number} [props.score] Reputation score (0-120).
  * @param {string} [props.description] Status description from `STATUS_CONFIG`.
- * @param {string} [props.updatedLabel] Relative time label for the last
- * verification update (empty for statuses that never complete, e.g. pending).
  * @param {Function} props.onClose Close callback..
  * @param {Function|null} [props.t=null] Optional i18n translator.
  * @returns {JSX.Element|null}
@@ -28,7 +26,6 @@ export default function NewsReputationDialog({
   label,
   score,
   description,
-  updatedLabel,
   onClose,
   t = null,
 }) {
@@ -41,10 +38,6 @@ export default function NewsReputationDialog({
       ? tx("reputation.dialog.score", { score }, `Reputation score: ${score} / 120`)
       : null;
 
-  const updatedLine = updatedLabel
-    ? tx("reputation.dialog.updatedAt", { updatedLabel }, `Last verified ${updatedLabel}`)
-    : null;
-
   // Generic effects note. The concrete ranking/visibility impact of a low or
   // high score is NOT finalized by the product team yet — keep this wording
   // neutral and do not invent specific percentages or penalties.
@@ -54,7 +47,7 @@ export default function NewsReputationDialog({
     "A higher score means the algorithm currently treats this story as more reliable. The exact practical effects of a low or high score — for example, on how prominently this story is shown to other users — are not yet finalized by the product team."
   );
 
-  const parts = [scoreLine, updatedLine, description, consequences].filter(Boolean);
+  const parts = [scoreLine, description, consequences].filter(Boolean);
   const dialogDescription = parts.join("\n\n");
 
   return (

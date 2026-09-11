@@ -1,4 +1,4 @@
-import { translateStatic } from "@/i18n/translateStatic";
+import { translateStatic } from "@/i18n/translation";
 import { toNewsTimestamp } from "@/contracts/dateContract";
 
 export const SEARCH_RESULT_TABS = [

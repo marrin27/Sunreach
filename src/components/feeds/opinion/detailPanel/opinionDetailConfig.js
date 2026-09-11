@@ -1,3 +1,5 @@
+import { avatarClasses, headerClasses } from "../../feedCard/feedStyleContract";
+
 /**
  * Builds the detail-panel adapter config used by opinion detail views.
  *
@@ -31,6 +33,7 @@ export default function buildOpinionDetailConfig({
   contentComponentProps,
 }) {
   return {
+    styles: { headerClasses, avatarClasses },
     mapItemToNews: (item) => item,
     getPanelProps: () => ({
       entityType: "opinion",

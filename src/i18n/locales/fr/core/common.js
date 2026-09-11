@@ -5,7 +5,8 @@
  */
 const common = {
   moreOptions: "Plus d'options",
-  newsCount: "{{count}} news",
+  newsCount_one: "{{count}} news",
+  newsCount_other: "{{count}} news",
   video: "Vidéo",
   of: "de {{name}}",
   other: "Autre",

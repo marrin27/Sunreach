@@ -5,6 +5,7 @@ import {
   i18nResources,
   SUPPORTED_LOCALES,
 } from "./resources";
+import { interpolate, resolveTranslationValue } from "./translation";
 
 /**
  * I18nContext provides internationalization and localization utilities.
@@ -20,16 +21,6 @@ import {
  * const greeting = t('messages.greeting', { name: 'John' });
  */
 const I18nContext = createContext(null);
-
-function getNestedValue(target, key) {
-  return String(key)
-    .split(".")
-    .reduce((current, chunk) => (current && chunk in current ? current[chunk] : undefined), target);
-}
-
-function interpolate(message, params = {}) {
-  return String(message).replace(/\{\{\s*(\w+)\s*\}\}/g, (_, key) => params[key] ?? "");
-}
 
 function readPersistedLocale() {
   if (typeof window === "undefined") {
@@ -67,8 +58,8 @@ export function I18nProvider({ children }) {
 
   const t = useCallback(
     (key, params = {}, fallback = "") => {
-      const fromLocale = getNestedValue(i18nResources[locale], key);
-      const fromDefault = getNestedValue(i18nResources[DEFAULT_LOCALE], key);
+      const fromLocale = resolveTranslationValue(i18nResources[locale], key, params);
+      const fromDefault = resolveTranslationValue(i18nResources[DEFAULT_LOCALE], key, params);
       const resolved = fromLocale ?? fromDefault ?? fallback ?? key;
       return interpolate(resolved, params);
     },

@@ -1,6 +1,6 @@
 import FeedItemActions from "../../../actions/FeedItemActionsBar";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
-import FeedVideoPlayer from "../../../media/FeedVideoPlayer";
+import FeedItemMediaGrid from "../../../feedCard/parts/FeedItemMediaGrid/FeedItemMediaGrid";
 import FeedItemLinkPreviews from "../../../feedCard/parts/FeedItemLinkPreviews/FeedItemLinkPreviews";
 import { useI18n } from "@/i18n/I18nContext";
 
@@ -15,139 +15,22 @@ import NewsReputationBadge from "../../../news/NewsReputationBadge";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote";
 import styles from "./FeedDetailSection.module.css";
 
-const MINI_NEWS_HEADER_CLASSES = {
-  container: styles.miniHeaderContainer,
-  avatarButton: styles.miniAvatarButton,
-  metaWrapper: styles.miniIdentity,
-  primaryRow: styles.miniTopRow,
-  secondaryRow: styles.miniSecondaryMetaRow,
-  authorButton: styles.miniAuthorButton,
-  displayName: styles.miniDisplayName,
-  handle: styles.miniHandle,
-  time: styles.miniTime,
+const DETAIL_MEDIA_CLASSES = {
+  container: styles.miniMedia,
+  singleMedia: styles.miniMediaSingle,
+  singleMediaButton: `${styles.miniMediaButton} ${styles.miniMediaSingle}`.trim(),
+  mediaGrid: styles.miniMediaGrid,
+  mediaGridItem: styles.miniMediaItem,
+  mediaGridButton: styles.miniMediaButton,
+  mediaGridCountClass: (count) => styles[`miniMediaGridCount${count}`],
 };
-
-/**
- * Renders inline media for the compact news block inside detail panels.
- *
- * Video playback state is passed in from the parent so inline media and the
- * expanded viewer can preserve playback position across transitions.
- *
- * @param {Object} props
- * @returns {JSX.Element|null}
- */
-function FeedDetailMiniMediaGrid({
-  mediaItems,
-  isCompact,
-  onMediaSelect,
-  mediaPlaybackState,
-  onMediaPlaybackStateChange,
-}) {
-  const { t } = useI18n();
-  
-  if (!mediaItems?.length) return null;
-
-  if (mediaItems.length === 1) {
-    const item = mediaItems[0];
-    return (
-      <div
-        className={styles.miniMedia}
-        style={item.aspectRatio ? { "--media-aspect-ratio": item.aspectRatio } : undefined}
-      >
-        {item.type === "video" ? (
-          <div className={styles.miniMediaSingle}>
-            <FeedVideoPlayer
-              source={item.url}
-              poster={item.poster}
-              alt={item.alt || "Post video"}
-              objectFit={item.objectFit}
-              onExpand={() => onMediaSelect?.(item)}
-              variant="inline"
-              controlsVariant={isCompact ? "label" : "full"}
-              initialTime={(mediaPlaybackState?.[item.id ?? item.url] || { time: 0 }).time}
-              shouldPlay={
-                mediaPlaybackState && (item.id ?? item.url) in mediaPlaybackState
-                  ? (mediaPlaybackState[item.id ?? item.url] || { isPlaying: false }).isPlaying
-                  : undefined
-              }
-              onTimeSync={(time) => onMediaPlaybackStateChange?.(item.id ?? item.url, { time })}
-              onPlayStateChange={(isPlaying) => onMediaPlaybackStateChange?.(item.id ?? item.url, { isPlaying })}
-            />
-          </div>
-        ) : (
-          <button
-            type="button"
-            className={`${styles.miniMediaButton} ${styles.miniMediaSingle}`.trim()}
-            onClick={() => onMediaSelect?.(item)}
-            aria-label={t("media.openImageLabel", {}, "Open enlarged image")}
-          >
-            <img
-              src={item.url}
-              alt={item.alt || "Post visual content"}
-              style={item.objectFit ? { objectFit: item.objectFit } : undefined}
-            />
-          </button>
-        )}
-      </div>
-    );
-  }
-
-  const mediaGridClassName = [
-    styles.miniMediaGrid,
-    styles[`miniMediaGridCount${Math.min(mediaItems.length, 4)}`],
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  return (
-    <div className={styles.miniMedia}>
-      <div className={mediaGridClassName}>
-        {mediaItems.slice(0, 4).map((item) => (
-          <div key={item.id ?? item.url} className={styles.miniMediaItem}>
-            {item.type === "video" ? (
-              <FeedVideoPlayer
-                source={item.url}
-                poster={item.poster}
-                alt={item.alt || "Post video"}
-                objectFit={item.objectFit}
-                onExpand={() => onMediaSelect?.(item)}
-                variant="inline"
-                controlsVariant={isCompact ? "label" : "full"}
-                initialTime={(mediaPlaybackState?.[item.id ?? item.url] || { time: 0 }).time}
-                shouldPlay={
-                  mediaPlaybackState && (item.id ?? item.url) in mediaPlaybackState
-                    ? (mediaPlaybackState[item.id ?? item.url] || { isPlaying: false }).isPlaying
-                    : undefined
-                }
-                onTimeSync={(time) => onMediaPlaybackStateChange?.(item.id ?? item.url, { time })}
-                onPlayStateChange={(isPlaying) => onMediaPlaybackStateChange?.(item.id ?? item.url, { isPlaying })}
-              />
-            ) : (
-              <button
-                type="button"
-                className={styles.miniMediaButton}
-                onClick={() => onMediaSelect?.(item)}
-                aria-label={t("media.openImageLabel", {}, "Open enlarged image")}
-              >
-                <img
-                  src={item.url}
-                  alt={item.alt || "Post visual content"}
-                  style={item.objectFit ? { objectFit: item.objectFit } : undefined}
-                />
-              </button>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /**
  * Renders a compact news/page row inside the feed detail panel.
  *
  * This section reuses feed-card actions, reputation, community notes, link
  * previews, and profile resolution while adapting layout for the detail view.
+ * `headerClasses`/`avatarClasses` are required from the caller's per-type
+ * adapter config and must be the same contract used by the card renderer.
  *
  * @param {Object} props
  * @returns {JSX.Element|null}
@@ -169,11 +52,13 @@ export default function FeedDetailSection({
   handleOpenReplyModal,
   onOpenContributionSection,
   showMenu = true,
+  headerClasses,
+  avatarClasses,
 }) {
   const { t } = useI18n();
   if (!news) return null;
 
-  const displayName = news.displayName ?? news.author?.displayName ?? news.createdBy?.displayName ?? "";  
+  const displayName = news.displayName ?? news.author?.displayName ?? news.createdBy?.displayName ?? "";
   const handle = news.handle ?? news.author?.handle ?? news.createdBy?.handle ?? "";
   const avatarUrl = news.avatarUrl ?? news.avatar ?? news.author?.avatarUrl ?? news.author?.avatar ?? news.createdBy?.avatarUrl ?? news.createdBy?.avatar ?? "";
   const resolvedUser = getUserByHandle(handle, news);
@@ -182,15 +67,21 @@ export default function FeedDetailSection({
   const absoluteTimestampLabel = newsedAt ? formatAbsoluteTime(newsedAt) : "";
   const mediaItems = buildInlineMediaItems(news, entryIndex);
   const links = Array.isArray(news?.attachments?.links) ? news.attachments.links : [];
-  const totalPages = Array.isArray(news.pages) ? news.pages.length + 1 : 0;
+  // pageCount = number of EXTRA pages (never includes the main one, see
+  // feed_mapper.py) — the displayed total always adds 1 for the main page.
+  const totalPages = typeof news.pageCount === "number" ? news.pageCount + 1 : 0;
   const secondaryMeta = mergedContentComponentProps?.secondaryMeta ?? null;
   const detailReputationState = showReputation && !news?.isPage ? getReputationState(news, { t }) : null;
   // Page rows should not recalculate reputation independently; only the
   // primary news item owns the status displayed in detail.
   const defaultSecondaryMeta = secondaryMeta ?? (
     <>
-      {detailReputationState ? <NewsReputationBadge news={news} t={t} state={detailReputationState} /> : null}
-      {detailReputationState?.updatedLabel ? <span className={styles.miniPageCount}>{detailReputationState.updatedLabel}</span> : null}
+      {detailReputationState ? (
+        <span className={styles.miniReputationGroup}>
+          <NewsReputationBadge news={news} t={t} state={detailReputationState} />
+          {detailReputationState.updatedLabel ? <span className={styles.miniPageCount}>{detailReputationState.updatedLabel}</span> : null}
+        </span>
+      ) : null}
       {pageLabel ? <span className={styles.miniPageCount}>{pageLabel}</span> : null}
       {!pageLabel && totalPages > 1 ? <span className={styles.miniPageCount}>{t("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}</span> : null}
     </>
@@ -200,7 +91,7 @@ export default function FeedDetailSection({
     <section className={styles.miniBlock} aria-label={t("feed.newsContentAria", {}, "Contenido de la noticia")}>
       <div className={styles.miniHeaderRow}>
         <FeedItemHeader
-          classes={MINI_NEWS_HEADER_CLASSES}
+          classes={headerClasses}
           onOpenProfile={onOpenProfile}
           profile={resolvedUser ?? news}
           profileAriaLabel={t("aria.openProfileAria", { name: displayName || handle || "the account" }, `Open profile of ${displayName || handle || "the account"}`)}
@@ -214,9 +105,7 @@ export default function FeedDetailSection({
               avatarUrl,
               displayName,
               handle,
-              avatarClassName: styles.miniAvatarWrapper,
-              avatarImageClassName: styles.miniAvatarImage,
-              avatarInitialsClassName: styles.miniAvatarFallback,
+              ...avatarClasses,
             })
           }
           renderSecondary={defaultSecondaryMeta ? () => defaultSecondaryMeta : undefined}
@@ -231,12 +120,13 @@ export default function FeedDetailSection({
 
       {news.text ? <p className={styles.miniText}>{news.text}</p> : null}
       {mediaItems.length ? (
-        <FeedDetailMiniMediaGrid
+        <FeedItemMediaGrid
           mediaItems={mediaItems}
-          isCompact={isCompact}
-          onMediaSelect={onMediaSelect}
+          classes={DETAIL_MEDIA_CLASSES}
+          onMediaSelect={(event, index) => onMediaSelect?.(mediaItems[index])}
           mediaPlaybackState={mediaPlaybackState}
           onMediaPlaybackStateChange={onMediaPlaybackStateChange}
+          controlsVariant={isCompact ? "label" : "full"}
         />
       ) : null}
       {links.length ? (

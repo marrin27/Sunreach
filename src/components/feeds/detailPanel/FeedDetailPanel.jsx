@@ -32,7 +32,8 @@ import { applyFeedEntityMediaContract } from "../shared/media/normalizeMediaItem
  * @param {string} [props.title=""] Header title fallback.
  * @param {Function} [props.onBack] Back action for embedded/detail routes.
  * @param {Object} props.item Feed item to render.
- * @param {Object} [props.config] Feed card/detail adapter config.
+ * @param {Object} [props.config] Feed card/detail adapter config. Its `styles`
+ * must provide the required shared `headerClasses` and `avatarClasses`.
  * @param {Function} [props.onCreateComment] Comment creation callback.
  * @param {Function} [props.onNewsUpdate] News mutation callback.
  * @param {Function} [props.onEditNews] News edit callback.
@@ -253,6 +254,8 @@ const resolvedNews = useMemo(
             mergedContentComponentProps={mergedContentComponentProps}
             resolvedShowReputation={resolvedShowReputation}
             resolvedShowPageLabel={resolvedShowPageLabel}
+            headerClasses={resolvedConfig.styles.headerClasses}
+            avatarClasses={resolvedConfig.styles.avatarClasses}
             resolvedAllowDiscussion={resolvedAllowDiscussion}
             resolvedHideConversation={resolvedHideConversation}
             resolvedCommentComposerExtras={resolvedCommentComposerExtras}

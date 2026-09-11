@@ -255,6 +255,12 @@
   font-weight: 500;
 }
 
+.reputationGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .media {
   position: relative;
   width: 100%;
