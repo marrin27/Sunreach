@@ -1,0 +1,10 @@
+.contentEmpty {
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.contentEmptyText {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}

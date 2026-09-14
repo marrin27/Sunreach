@@ -1,4 +1,4 @@
-import { getReputationState } from "../news/reputationState";
+import { getReputationState } from "../../news/reputationState";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./FeedCommunityNote.module.css";
 import { NEWS_REPUTATION_STATUS } from "@/features/feeds/entities/news/reputationStatus";
@@ -102,7 +102,7 @@ function normalizeCommunityMediaItems(highlightedContribution) {
 /**
  * Renders the highlighted community contribution for questionable news.
  *
- * The note appears only when reputation is negative and a discussion comment
+ * The note appears only when reputation is negative and a contribution comment
  * with text exists. This keeps neutral/verified news visually clean while still
  * surfacing reader context for disputed items.
  *

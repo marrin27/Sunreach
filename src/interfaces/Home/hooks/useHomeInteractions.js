@@ -54,7 +54,7 @@ export default function useHomeInteractions({
     selectedId: selectedNewsId,
     setSelectedId: setSelectedNewsId,
     detailConversationMode,
-    openDiscussion,
+    openContribution,
     closeDetail,
     } = useDetailSelection({ initialSelectedId });
 
@@ -138,15 +138,15 @@ export default function useHomeInteractions({
     setSelectedNewsId,
   ]);
 
-  const handleOpenDiscussionShortcut = useCallback(
+  const handleOpenContributionShortcut = useCallback(
     (news) => {
       const newsId = news?.id ?? null;
       rememberHomeState();
       if (newsId) {
-        openDiscussion(newsId);
+        openContribution(newsId);
       }
     },
-    [openDiscussion, rememberHomeState]
+    [openContribution, rememberHomeState]
   );
 
   const handleCloseNewsDetail = useCallback(() => {
@@ -227,11 +227,11 @@ export default function useHomeInteractions({
         rememberHomeState,
         captureDetailReturnSnapshot,
         setSelectedNewsId,
-        openDiscussion,
+        openContribution,
       }),
     [
       captureDetailReturnSnapshot,
-      openDiscussion,
+      openContribution,
       openFeedDetail,
       rememberHomeState,
       setSelectedNewsId,
@@ -246,7 +246,7 @@ export default function useHomeInteractions({
     feedItemType: FEED_ITEM_TYPE.news,
     homeFeedBehaviorContract,
     createNewsComment,
-    handleOpenDiscussionShortcut,
+    handleOpenContributionShortcut,
     handleCloseNewsDetail,
     handleDetailNewsUpdate,
   };

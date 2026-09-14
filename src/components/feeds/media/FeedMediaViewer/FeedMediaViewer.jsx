@@ -2,10 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import FeedVideoPlayer from "../FeedVideoPlayer";
 import styles from "./FeedMediaViewer.module.css";
 import {
-  NewsProfileProvider,
-  useNewsProfileAction,
-} from "@/components/feeds/profileActions/NewsProfileContext";
-import { OpinionProfileProvider } from "@/components/feeds/profileActions/OpinionProfileContext";
+  FeedProfileProvider,
+  useFeedProfileAction,
+} from "@/components/feeds/shared/context/FeedProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
@@ -82,7 +81,7 @@ export function FeedMediaViewer({
   );
   const currentItem = totalMedia ? validMedia[currentIndex] : null;
   const overlayRef = useRef(null);
-  const contextOpenProfile = useNewsProfileAction();
+const contextOpenProfile = useFeedProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const videoElementRef = useRef(null);
   const [activeMediaState, setActiveMediaState] = useState(null);
@@ -398,26 +397,24 @@ export function FeedMediaViewer({
             className={styles.commentsColumn}
             aria-label={t("media.detailCommentsAria", {}, "Post detail and comments")}
           >
-            <NewsProfileProvider onOpenProfile={handleOpenProfile}>
-              <OpinionProfileProvider onOpenProfile={handleOpenProfile}>
-                <DetailPanel
-                  {...resolvedDetailProps}
-                  className={styles.commentsPanel}
-                  hideHeader
-                  useminiHeader
-                  variant="compact"
-                  onMediaSelect={handleSelectMedia}
-                  activeMediaState={activeMediaState}
-                  contentComponentProps={{
-                    showMedia: false,
-                    showActions: true,
-                    contentActionsLayout: "horizontal",
-                  }}
-                  disableInlineMediaViewer
-                  disableRouteShell
-                />
-              </OpinionProfileProvider>
-            </NewsProfileProvider>
+            <FeedProfileProvider onOpenProfile={handleOpenProfile}>
+              <DetailPanel
+                {...resolvedDetailProps}
+                className={styles.commentsPanel}
+                hideHeader
+                useminiHeader
+                variant="compact"
+                onMediaSelect={handleSelectMedia}
+                activeMediaState={activeMediaState}
+                contentComponentProps={{
+                  showMedia: false,
+                  showActions: true,
+                  contentActionsLayout: "horizontal",
+                }}
+                disableInlineMediaViewer
+                disableRouteShell
+              />
+            </FeedProfileProvider>
           </aside>
         )}
       </div>

@@ -12,7 +12,7 @@ import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { getReputationState } from "../../../news/reputationState";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 import NewsReputationBadge from "../../../news/NewsReputationBadge";
-import FeedCommunityNote from "../../../shared/FeedCommunityNote";
+import FeedCommunityNote from "../../../shared/FeedCommunityNote/FeedCommunityNote";
 import styles from "./FeedDetailSection.module.css";
 
 const DETAIL_MEDIA_CLASSES = {
@@ -47,7 +47,7 @@ export default function FeedDetailSection({
   mediaPlaybackState,
   onMediaPlaybackStateChange,
   isCompact,
-  discussionShortcutProps,
+  contributionShortcutProps,
   mergedContentComponentProps,
   handleOpenReplyModal,
   onOpenContributionSection,
@@ -155,7 +155,7 @@ export default function FeedDetailSection({
             layout={mergedContentComponentProps?.contentActionsLayout ?? "horizontal"}
             replyActive={false}
             showSave={true}
-            {...discussionShortcutProps}
+            {...contributionShortcutProps}
           />
         </div>
       ) : null}

@@ -24,6 +24,7 @@ const buttons = {
   closeEditor: "Fermer l'éditeur",
   create: "Créer",
   retry: "Réessayer",
+  undo: "Annuler",
   done: "Terminé",
 };
 

@@ -48,10 +48,13 @@ export function resolveMediaSelection({ entityType, entity, mediaId }) {
   if (!mediaId) return { mediaItems: [], activeIndex: -1 };
 
   const mediaItems = buildEntityMediaItems(entityType, entity);
-  const activeIndex = mediaItems.findIndex((mediaItem) => String(mediaItem.id) === String(mediaId));
+  const isNumericIndex = typeof mediaId === "number" || /^\d+$/.test(String(mediaId));
+  const activeIndex = isNumericIndex
+    ? Number(mediaId) - 1
+    : mediaItems.findIndex((mediaItem) => String(mediaItem.id) === String(mediaId));
 
   return {
     mediaItems,
-    activeIndex,
+    activeIndex: activeIndex >= 0 && activeIndex < mediaItems.length ? activeIndex : -1,
   };
 }

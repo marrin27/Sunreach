@@ -153,7 +153,7 @@ export default function useHomeController({
     handleOpenSubscriptionsPanel: navigation.handleOpenSubscriptionsPanel,
     handleOpenExplore: navigation.handleOpenExplore,
     handleOpenFeaturedSourceProfile: navigation.handleOpenFeaturedSourceProfile,
-    handleOpenDiscussionShortcut: interactions.handleOpenDiscussionShortcut,
+    handleOpenContributionShortcut: interactions.handleOpenContributionShortcut,
     handleAsideSearchSubmit: navigation.handleAsideSearchSubmit,
     handleCloseModal,
     publishComposer: composer.publishComposer,

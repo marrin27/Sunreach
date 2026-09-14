@@ -6,7 +6,7 @@ import { resolveFeedMediaOptions } from "@/components/feeds/behavior/feedBehavio
  *
  * Home remembers its current state before opening detail, attempts routed feed
  * navigation first, and falls back to local detail state for legacy embedded
- * flows. Discussion opens are preserved through `conversationMode` options.
+ * flows. Contribution opens are preserved through `conversationMode` options.
  *
  * @param {Object} config - Home feed adapter dependencies.
  * @param {string} [config.entityType="news"] - Feed entity type.
@@ -14,7 +14,7 @@ import { resolveFeedMediaOptions } from "@/components/feeds/behavior/feedBehavio
  * @param {Function} config.rememberHomeState - Home state persistence callback.
  * @param {Function} config.captureDetailReturnSnapshot - Return snapshot callback.
  * @param {Function} config.setSelectedNewsId - Local detail selection setter.
- * @param {Function} config.openDiscussion - Local discussion opener.
+   * @param {Function} config.openContribution - Local contribution opener.
  * @returns {Object} Feed behavior contract for Home feed items.
  */
 export function createHomeFeedBehaviorContract({
@@ -23,7 +23,7 @@ export function createHomeFeedBehaviorContract({
   rememberHomeState,
   captureDetailReturnSnapshot,
   setSelectedNewsId,
-  openDiscussion,
+  openContribution,
 } = {}) {
   const openDetail = (entity, options = {}) => {
     if (!entity?.id) return null;
@@ -42,7 +42,7 @@ export function createHomeFeedBehaviorContract({
 
     setSelectedNewsId?.(entity.id);
     if (options?.conversationMode === "contribution") {
-      openDiscussion?.(entity.id);
+      openContribution?.(entity.id);
     }
     return null;
   };

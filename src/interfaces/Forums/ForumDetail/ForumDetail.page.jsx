@@ -5,8 +5,7 @@ import { reportForumContent } from "@/features/forums/repositories";
 import { formatNumber } from "@/utils/numbers";
 import { useForumProfileAction } from "../contexts/ForumProfileContext";
 import { useForumDetailContext } from "../contexts/ForumDetailContext";
-import { OpinionProfileProvider } from "@/components/feeds/profileActions/OpinionProfileContext";
-import {
+import { FeedProfileProvider } from "@/components/feeds/shared/context/FeedProfileContext";import {
   ForumDetailCommunicationList,
   ForumDetailHeader,
   ForumDetailInfoPanel,
@@ -97,13 +96,12 @@ export default function ForumDetailView({
     // Opinion detail takes over the forum main column but keeps profile opening
     // scoped to ForumProfileContext.
     return (
-      <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
-        <OpinionDetailPanel
+      <FeedProfileProvider onOpenProfile={resolvedOpenProfile}>        <OpinionDetailPanel
           opinion={selectedOpinion}
           onBack={onCloseOpinionDetail}
           visibilityRootRef={visibilityRootRef}
         />
-      </OpinionProfileProvider>
+      </FeedProfileProvider>
     );
   }
 
@@ -120,8 +118,7 @@ export default function ForumDetailView({
         backLabel={t("forums.backToCommunications", {}, "Back to communications")}
         onBack={() => setSelectedCommunicationItemId(null)}
       >
-        <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
-          <FeedItemList
+        <FeedProfileProvider onOpenProfile={resolvedOpenProfile}>          <FeedItemList
             type={FEED_ITEM_TYPE.opinion}
             items={selectedCommunicationItem.opinions}
             feedBehaviorContract={{
@@ -133,7 +130,7 @@ export default function ForumDetailView({
             }
             canModerateForumContent={canModerateForum}
           />
-        </OpinionProfileProvider>
+        </FeedProfileProvider>
       </ForumDetailItemPanel>
     );
   }
@@ -171,8 +168,7 @@ export default function ForumDetailView({
         {activeTab === "opinions" ? (
           // Forum opinion groups flatten into the generic feed renderer; forum
           // moderation/report actions are added through feed props.
-          <OpinionProfileProvider onOpenProfile={resolvedOpenProfile}>
-            <FeedItemList
+          <FeedProfileProvider onOpenProfile={resolvedOpenProfile}>            <FeedItemList
               type={FEED_ITEM_TYPE.opinion}
               items={opinionItems.flatMap((item) => item.opinions ?? [])}
               feedBehaviorContract={{
@@ -184,7 +180,7 @@ export default function ForumDetailView({
               }
               canModerateForumContent={canModerateForum}
             />
-          </OpinionProfileProvider>
+          </FeedProfileProvider>
         ) : activeTab === "news" ? (
           // News uses the same feed adapter route context as opinions, but report
           // payloads use the forum-specific content type expected by the mock repo.

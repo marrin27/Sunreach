@@ -9,8 +9,7 @@ import ExploreSearchBar from "@/components/bars/ExploreSearchBar";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useI18n } from "@/i18n/I18nContext";
 import EmptyState from "@/components/feedback/EmptyState";
-import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
-import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
+import { FeedProfileProvider } from "@/components/feeds/shared/context/FeedProfileContext";import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
 import PeopleResultsList from "./parts/PeopleResultsList/PeopleResultsList";
 import NewsResultsList from "./parts/NewsResultsList/NewsResultsList";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
@@ -149,7 +148,7 @@ export default function SearchResultsView() {
 
   return (
     <SidebarActionsProvider value={sidebarActions}>
-      <NewsProfileProvider onOpenProfile={people.handleProfileOpen}>
+      <FeedProfileProvider onOpenProfile={people.handleProfileOpen}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={searchResultsMain}
@@ -161,7 +160,7 @@ export default function SearchResultsView() {
           contentClassName={exploreSharedStyles.contentArea}
           asideClassName={exploreSharedStyles.rightRail}
         />
-      </NewsProfileProvider>
+      </FeedProfileProvider>
     </SidebarActionsProvider>
   );
 }

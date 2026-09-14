@@ -2,8 +2,7 @@ import { useMemo } from "react";
 
 import styles from "./OpinionDetailPanel.module.css";
 import FeedDetailPanel from "../../detailPanel/FeedDetailPanel";
-import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
-import { useOpinionProfileAction } from "@/components/feeds/profileActions/OpinionProfileContext";
+import { FeedProfileProvider, useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { buildInitials } from "./opinionDetailFormatters";
 import buildOpinionDetailConfig from "./opinionDetailConfig";
@@ -42,7 +41,7 @@ export default function OpinionDetailPanel({
 }) {
   const { t } = useI18n();
   const safeOpinion = opinion ?? {};
-  const contextOpenProfile = useOpinionProfileAction();
+const contextOpenProfile = useFeedProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
 
   const createdByUser = safeOpinion.createdBy ?? {};
@@ -304,7 +303,7 @@ export default function OpinionDetailPanel({
   });
 
   return (
-    <NewsProfileProvider onOpenProfile={resolvedOpenProfile}>
+    <FeedProfileProvider onOpenProfile={resolvedOpenProfile}>
       <FeedDetailPanel
       className={panelClassName}
       onBack={onBack}
@@ -318,6 +317,6 @@ export default function OpinionDetailPanel({
       activeMediaState={activeMediaState}
       disableRouteShell={disableRouteShell}
       />
-    </NewsProfileProvider>
+    </FeedProfileProvider>
   );
 }

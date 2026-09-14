@@ -137,7 +137,7 @@ function buildRepostStateFromResponse(previous, value) {
 
 /**
  * Renders feed item counters, local reaction toggles, save-to-list controls, and
- * optional edit/discussion shortcuts.
+ * optional edit/contribution shortcuts.
  *
  * The component intentionally keeps like/dislike/renew state local for the mock
  * feed interaction model, while list mutations go through `ListsUserContext` so
@@ -148,7 +148,7 @@ function buildRepostStateFromResponse(previous, value) {
  * @param {Object} props.stats - Display stats for replies, renews, likes, dislikes, and views.
  * @param {Function} [props.onReply] - Opens the reply or comment UI.
  * @param {boolean} [props.showSave=true] - Whether to show the save-to-list control.
- * @param {boolean} [props.showDiscussionShortcut=false] - Whether to show the contribution shortcut.
+ * @param {boolean} [props.showContributionShortcut=false] - Whether to show the contribution shortcut.
  * @param {Function} [props.onOpenContribution] - Opens the contribution composer.
  * @param {boolean} [props.showEditShortcut=false] - Whether to show the edit shortcut.
  * @param {Function} [props.onEditNews] - Opens the edit flow for the current item.
@@ -166,7 +166,7 @@ export default function FeedItemActionsBar({
   stats,
   onReply,
   showSave = true,
-  showDiscussionShortcut = false,
+  showContributionShortcut = false,
   onOpenContribution,
   showEditShortcut = false,
   onEditNews,
@@ -340,15 +340,15 @@ export default function FeedItemActionsBar({
     if (isAlreadySaved) {
       removeNewsFromList(feedItem.id, listId);
       showFeedback({
-        message: `Removed de "${listName}"`,
-        actionLabel: "Undo",
+        message: t("lists.feedback.removedSaved", { name: listName }, `List "${listName}" removed from saved`),
+        actionLabel: t("buttons.undo", {}, "Undo"),
         onAction: () => addNewsToList(feedItem, listId),
       });
     } else {
       addNewsToList(feedItem, listId);
       showFeedback({
-        message: `Saved in "${listName}"`,
-        actionLabel: "Undo",
+        message: t("lists.feedback.saved", { name: listName }, `List "${listName}" saved`),
+        actionLabel: t("buttons.undo", {}, "Undo"),
         onAction: () => removeNewsFromList(feedItem.id, listId),
       });
     }
@@ -368,7 +368,7 @@ export default function FeedItemActionsBar({
 
     const createdList = createList(listDraft, feedItem);
     showFeedback({
-      message: `List "${createdList?.name ?? listDraft.name}" created`,
+      message: t("lists.feedback.created", { name: createdList?.name ?? listDraft.name }, `List "${createdList?.name ?? listDraft.name}" created`),
     });
     setIsCreateModalOpen(false);
   };
@@ -378,24 +378,24 @@ export default function FeedItemActionsBar({
   };
 
   const rowClassName = [
-    styles.newsActionsRow,
-    layout === "vertical" ? styles.newsActionsRowVertical : "",
-    isCompact ? styles.newsActionsRowCompact : "",
+    styles.actionsRow,
+    layout === "vertical" ? styles.actionsRowVertical : "",
+    isCompact ? styles.actionsRowCompact : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   const actionsClassName = [
-    styles.newsActions,
-    layout === "vertical" ? styles.newsActionsVertical : "",
-    isCompact ? styles.newsActionsCompact : "",
+    styles.actions,
+    layout === "vertical" ? styles.actionsVertical : "",
+    isCompact ? styles.actionsCompact : "",
   ]
     .filter(Boolean)
     .join(" ");
   const shouldShowEditShortcut =
     showEditShortcut && typeof onEditNews === "function";
-  const shouldShowDiscussionShortcut =
-    showDiscussionShortcut && !shouldShowEditShortcut;
+  const shouldShowContributionShortcut =
+    showContributionShortcut && !shouldShowEditShortcut;
   const editLabelKey =
     String(feedItem?.type ?? "").toLowerCase() === "opinion"
       ? "feed.editOpinionLabel"
@@ -437,9 +437,9 @@ export default function FeedItemActionsBar({
             <li key={key}>
               <button
                 type="button"
-                className={`${styles.newsActionButton} ${
-                  isActive ? styles.newsActionButtonActive : ""
-                } ${isCompact ? styles.newsActionButtonCompact : ""}`.trim()}
+                className={`${styles.actionButton} ${
+                  isActive ? styles.actionButtonActive : ""
+                } ${isCompact ? styles.actionButtonCompact : ""}`.trim()}
                 aria-label={`${label} (${formatCount(count)})`}
                 title={label}
                 onClick={handleClick}
@@ -449,8 +449,8 @@ export default function FeedItemActionsBar({
                 aria-haspopup={isReplyAction ? "dialog" : undefined}
                 data-action={key}
               >
-                <i className={`${iconClass} ${styles.newsActionIcon}`} aria-hidden="true"></i>
-                <span className={styles.newsActionCount}>{formatCount(count)}</span>
+                <i className={`${iconClass} ${styles.actionIcon}`} aria-hidden="true"></i>
+                <span className={styles.actionCount}>{formatCount(count)}</span>
               </button>
             </li>
           );
@@ -466,7 +466,7 @@ export default function FeedItemActionsBar({
           {shouldShowEditShortcut ? (
             <button
               type="button"
-              className={`${styles.newsActionButton} ${styles.discussionShortcutButton}`.trim()}
+              className={`${styles.actionButton} ${styles.secondaryShortcutButton}`.trim()}
               aria-label={t(editLabelKey, {}, editLabelFallback)}
               title={t(editLabelKey, {}, editLabelFallback)}
               onClick={(event) => {
@@ -477,10 +477,10 @@ export default function FeedItemActionsBar({
               <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>
             </button>
           ) : null}
-          {shouldShowDiscussionShortcut ? (
+          {shouldShowContributionShortcut ? (
             <button
               type="button"
-              className={`${styles.newsActionButton} ${styles.discussionShortcutButton}`.trim()}
+              className={`${styles.actionButton} ${styles.secondaryShortcutButton}`.trim()}
               aria-label={t("feed.addContributionLabel", {}, "Add contribution")}
               title={t("feed.addContributionLabel", {}, "Add contribution")}
               onClick={(event) => {
@@ -493,8 +493,8 @@ export default function FeedItemActionsBar({
           ) : null}
           <button
             type="button"
-            className={`${styles.newsActionButton} ${styles.saveButton} ${
-              isSaved ? styles.newsActionButtonActive : ""
+            className={`${styles.actionButton} ${styles.saveButton} ${
+              isSaved ? styles.actionButtonActive : ""
             }`.trim()}
             aria-label={t("lists.savePostLabel", {}, "Save to lists")}
             aria-haspopup="true"

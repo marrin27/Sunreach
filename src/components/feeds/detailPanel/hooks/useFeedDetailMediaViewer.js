@@ -155,8 +155,12 @@ export function useFeedDetailMediaViewer({
     const viewerMediaItems = buildDetailAggregatedViewerMediaItems(viewerSourceNews);
     if (!viewerMediaItems.length) return;
 
-    const matchedIndex = viewerMediaItems.findIndex((item) => item.id === effectiveRouteMediaId);
-    if (matchedIndex < 0) return;
+    const matchedIndex = Number.isFinite(effectiveRouteMediaId)
+        ? Number(effectiveRouteMediaId) - 1
+        : /^\d+$/.test(String(effectiveRouteMediaId))
+          ? Number(effectiveRouteMediaId) - 1
+          : viewerMediaItems.findIndex((item) => String(item.id) === String(effectiveRouteMediaId));
+    if (matchedIndex < 0 || matchedIndex >= viewerMediaItems.length) return;
 
     setInlineViewerState((previous) => {
       const hasSameItems =

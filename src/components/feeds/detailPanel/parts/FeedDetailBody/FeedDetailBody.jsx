@@ -27,7 +27,7 @@ export default function FeedDetailBody({
   threadNotice,
   onDismissThreadNotice,
   onThreadNoticeVisuals,
-  isDiscussionMode,
+  isContributionMode,
   conversationMode,
 }) {
   const { t } = useI18n();
@@ -35,7 +35,7 @@ export default function FeedDetailBody({
 
   useEffect(() => {
     if (conversationMode !== "contribution") return;
-    // Discussion mode is often opened from a shortcut near the news actions;
+    // contribution mode is often opened from a shortcut near the news actions;
     // bring the contribution area into view without resetting the whole panel.
     contributionsSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [conversationMode]);
@@ -63,7 +63,7 @@ export default function FeedDetailBody({
             ) : (
               <div className={styles.commentsEmpty}>
                 <p className={styles.commentsEmptyText}>
-{isDiscussionMode
+{isContributionMode
                      ? t('feed.noContributionsYet', {}, 'No contributions yet.')
                      : t('feed.noCommentsYet', {}, 'No comments yet.')}
                 </p>

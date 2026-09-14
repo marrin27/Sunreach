@@ -4,7 +4,7 @@ import IconButton from "../../uiUtils/IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "@/utils/date";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
-import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
+import { useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 
@@ -14,7 +14,7 @@ const CURRENT_USER_AVATAR_URL = "";
 /**
  * Renders the modal composer used for replies and evidence-backed contributions.
  *
- * The modal supports a plain comment mode and a discussion/contribution mode.
+ * The modal supports a plain comment mode and a contribution mode.
  * Opinion detail can also pass stance options, but submission remains delegated
  * to the caller so feed domains can build their own payloads.
  *
@@ -31,7 +31,7 @@ export default function ReplyModal({
   onOpenProfile,
   onSubmit,
   news,
-  allowDiscussion = true,
+  allowContribution = true,
   showComposerAttachments = false,
   stanceOptions = [],
   stanceValue = null,
@@ -41,18 +41,18 @@ export default function ReplyModal({
   const { t } = useI18n();
   const [mode, setMode] = useState("comments");
   const [text, setText] = useState("");
-  const [discussionIntent, setDiscussionIntent] = useState("aclarar");
+  const [contributionIntent, setContributionIntent] = useState("aclarar");
   const [isAddingLink, setIsAddingLink] = useState(false);
   const [isComposerFocused, setIsComposerFocused] = useState(false);
   const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
   const [stanceDraft, setStanceDraft] = useState("");
-  const contextOpenProfile = useNewsProfileAction();
+const contextOpenProfile = useFeedProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const textareaRef = useRef(null);
-  const discussionIntentOptions = useMemo(
+  const contributionIntentOptions = useMemo(
     () => [
-      { id: "aclarar", label: t("feed.discussionIntentClarify", {}, "Aclarar"), icon: "fa-regular fa-lightbulb" },
-      { id: "refutar", label: t("feed.discussionIntentRefute", {}, "Refutar"), icon: "fa-regular fa-shield-halved" },
+      { id: "aclarar", label: t("feed.contributionIntentClarify", {}, "Aclarar"), icon: "fa-regular fa-lightbulb" },
+      { id: "refutar", label: t("feed.contributionIntentRefute", {}, "Refutar"), icon: "fa-regular fa-shield-halved" },
     ],
     [t]
   );
@@ -74,9 +74,9 @@ export default function ReplyModal({
       // Reinitialize transient draft state on every open. Persistent reply
       // state belongs to the caller, not to this modal instance.
       setText("");
-      setMode(allowDiscussion && initialMode === "contribution" ? "contribution" : "comments");
+      setMode(allowContribution && initialMode === "contribution" ? "contribution" : "comments");
       setIsAddingLink(false);
-      setDiscussionIntent("aclarar");
+      setContributionIntent("aclarar");
       setIsComposerFocused(false);
       setIsOtherStanceSelected(stanceValue === otherStanceOption.id);
       setStanceDraft("");
@@ -87,13 +87,13 @@ export default function ReplyModal({
         }
       }, 50);
     }
-  }, [allowDiscussion, initialMode, isOpen, otherStanceOption.id, stanceValue]);
+  }, [allowContribution, initialMode, isOpen, otherStanceOption.id, stanceValue]);
 
   useEffect(() => {
-    if (!allowDiscussion && mode !== "comments") {
+    if (!allowContribution && mode !== "comments") {
       setMode("comments");
     }
-  }, [allowDiscussion, mode]);
+  }, [allowContribution, mode]);
 
   useEffect(() => {
     const handleEscape = (event) => {
@@ -114,7 +114,7 @@ export default function ReplyModal({
   const newsedAt = resolveNewsedAt(news);
   const newsTime = news?.relativeTime ?? (newsedAt ? formatRelativeTime(newsedAt) : "");
   const composerClassName = `${styles.replyComposer} ${isComposerFocused ? styles.replyComposerFocused : ""}`.trim();
-  const isDiscussionMode = allowDiscussion && mode === "contribution";
+  const isContributionMode = allowContribution && mode === "contribution";
   const hasStanceOptions = stanceSelectOptions.length > 0;
   const sanitizeStanceDraft = (value) =>
     value.replace(/[^\p{L}\p{N}\s]/gu, "").slice(0, 30);
@@ -192,7 +192,7 @@ export default function ReplyModal({
                 )}
               </div>
               <div className={styles.replyComposerFields}>
-                {allowDiscussion ? (
+                {allowContribution ? (
                   <div className={styles.replyComposerModes}>
                     <button
                       type="button"
@@ -219,8 +219,8 @@ export default function ReplyModal({
                     ref={textareaRef}
                     className={styles.replyComposerTextarea}
 placeholder={
-                        isDiscussionMode
-                          ? t("feed.discussionContributionPlaceholder", {}, "Write a public contribution")
+                        isContributionMode
+                          ? t("feed.contributionPlaceholder", {}, "Write a public contribution")
                           : t("feed.publicCommentPlaceholder", {}, "Write a public comment…")
                       }
                     value={text}
@@ -237,9 +237,9 @@ placeholder={
             </div>
             <div className={styles.replyComposerFooter}>
               <div className={styles.replyComposerActions}>
-                {isDiscussionMode ? (
-                  <div className={styles.discussionToolbar}>
-                    <div className={styles.discussionToolbarActions}>
+                {isContributionMode ? (
+                  <div className={styles.contributionToolbar}>
+                    <div className={styles.contributionToolbarActions}>
                       <label className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}>
                         <input className={styles.hiddenInput} type="file" accept="image/*,video/*" multiple />
                         <i className="fa-regular fa-image" aria-hidden="true"></i>
@@ -254,20 +254,20 @@ placeholder={
                         <i className="fa-solid fa-link" aria-hidden="true"></i>
                         <span className="sr-only">{t("composer.addLink", {}, "Add link")}</span>
                       </button>
-                      <div className={styles.discussionToggleGroup}>
-                        {discussionIntentOptions.map((option) => {
-                          const isActive = option.id === discussionIntent;
+                      <div className={styles.contributionToggleGroup}>
+                        {contributionIntentOptions.map((option) => {
+                          const isActive = option.id === contributionIntent;
                           return (
                             <button
                               key={option.id}
                               type="button"
-                              className={`${styles.discussionSwitchButton} ${
-                                isActive ? styles.discussionSwitchButtonActive : ""
+                              className={`${styles.contributionSwitchButton} ${
+                                isActive ? styles.contributionSwitchButtonActive : ""
                               }`.trim()}
-                              onClick={() => setDiscussionIntent(option.id)}
+                              onClick={() => setContributionIntent(option.id)}
                             >
                               <i className={option.icon} aria-hidden="true"></i>
-                              <span className={styles.discussionSwitchLabel}>{option.label}</span>
+                              <span className={styles.contributionSwitchLabel}>{option.label}</span>
                             </button>
                           );
                         })}
@@ -275,8 +275,8 @@ placeholder={
                     </div>
                   </div>
                 ) : showComposerAttachments ? (
-                  <div className={styles.discussionToolbar}>
-                    <div className={styles.discussionToolbarActions}>
+                  <div className={styles.contributionToolbar}>
+                    <div className={styles.contributionToolbarActions}>
                       <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
                         <input
                           className={styles.hiddenInput}
@@ -352,7 +352,7 @@ placeholder={
                     onClose?.();
                   }}
                 >
-                  {isDiscussionMode
+                  {isContributionMode
                     ? t("feed.contributeAction", {}, "contribute")
                     : t("composer.publish", {}, "Publish")}
                 </button>

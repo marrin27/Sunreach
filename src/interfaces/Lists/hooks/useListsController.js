@@ -60,7 +60,7 @@ export default function useListsController({ onNavigatePath } = {}) {
     setSelectedId: setSelectedNewsId,
     detailConversationMode,
     openDetail,
-    openDiscussion,
+    openContribution,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
 
@@ -124,7 +124,7 @@ export default function useListsController({ onNavigatePath } = {}) {
     editingList,
     isCreatingList,
     openDetail,
-    openDiscussion,
+    openContribution,
     onNavigatePath,
     removeList,
     rememberSnapshot,

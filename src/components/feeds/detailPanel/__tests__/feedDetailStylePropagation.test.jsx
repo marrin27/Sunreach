@@ -29,7 +29,7 @@ jest.mock("../parts/FeedDetailSection/FeedDetailSection", () => ({
   default: (props) => mockFeedDetailSection(props),
 }));
 
-jest.mock("../parts/FeedDetailPrimaryNewsBlock/FeedDetailPrimaryNewsBlock", () => ({
+jest.mock("../parts/FeedDetailContentBlock/FeedDetailContentBlock", () => ({
   __esModule: true,
   default: ({ renderMiniHeader }) => renderMiniHeader({ id: "opinion-detail-contract" }, {}),
 }));
@@ -58,11 +58,11 @@ jest.mock("../hooks/useFeedDetailController", () => ({
   useFeedDetailController: () => ({
     state: {
       currentNews: { id: "opinion-detail-contract" },
-      discussionIntent: null,
-      discussionAttachments: [],
-      discussionError: null,
-      isAddingDiscussionLink: false,
-      discussionLinkDraft: null,
+      contributionIntent: null,
+      contributionAttachments: [],
+      contributionError: null,
+      isAddingContributionLink: false,
+      contributionLinkDraft: null,
       threadNotice: null,
       isThreadNoticeDocked: false,
       inlineViewerState: { isOpen: false, mediaItems: [], activeIndex: 0, item: null, showComments: false },
@@ -86,21 +86,21 @@ jest.mock("../hooks/useFeedDetailController", () => ({
       handleCloseReplyModal: jest.fn(),
       handleReplySubmit: jest.fn(),
       setInlineCommentValue: jest.fn(),
-      setDiscussionIntent: jest.fn(),
-      handleDiscussionFilesSelected: jest.fn(),
-      handleDiscussionLinkToggle: jest.fn(),
-      handleDiscussionMediaRemove: jest.fn(),
-      handleDiscussionLinkRemove: jest.fn(),
-      setDiscussionLinkDraft: jest.fn(),
-      handleDiscussionLinkConfirm: jest.fn(),
+      setContributionIntent: jest.fn(),
+      handleContributionFilesSelected: jest.fn(),
+      handleContributionLinkToggle: jest.fn(),
+      handleContributionMediaRemove: jest.fn(),
+      handleContributionLinkRemove: jest.fn(),
+      setContributionLinkDraft: jest.fn(),
+      handleContributionLinkConfirm: jest.fn(),
     },
     derived: {
-      discussionShortcutProps: {},
-      discussionIntentOptions: [],
+      contributionShortcutProps: {},
+      contributionIntentOptions: [],
       preparedComments: [],
       newsPages: [],
       buildDetailInlineMediaItems: () => [],
-      isDiscussionMode: false,
+      isContributionMode: false,
       currentUserAvatarUrl: "",
       currentUserInitials: "",
       composerPlaceholder: "",
@@ -178,7 +178,7 @@ jest.mock("../parts/FeedDetailFooter/FeedDetailFooter", () => ({
   default: () => null,
 }));
 
-jest.mock("../parts/FeedDetailDiscussionToolbar/FeedDetailDiscussionToolbar", () => ({
+jest.mock("../parts/FeedDetailContributionToolbar/FeedDetailContributionToolbar", () => ({
   __esModule: true,
   default: () => null,
 }));
@@ -233,7 +233,7 @@ const composerProps = {
   resolvedShowPageLabel: false,
   headerClasses,
   avatarClasses,
-  resolvedAllowDiscussion: false,
+  resolvedAllowContribution: false,
   resolvedHideConversation: true,
   resolvedCommentComposerExtras: null,
   resolvedRenderAfterNews: null,
@@ -244,7 +244,7 @@ const composerProps = {
   threadNotice: null,
   onDismissThreadNotice: jest.fn(),
   onThreadNoticeVisuals: jest.fn(),
-  isDiscussionMode: false,
+  isContributionMode: false,
   conversationMode: "comments",
   commentOrder: "recientes",
   newsPages: [],
@@ -256,7 +256,7 @@ const composerProps = {
   buildInlineMediaItems: () => [],
   mediaPlaybackState: {},
   onMediaPlaybackStateChange: jest.fn(),
-  discussionShortcutProps: {},
+  contributionShortcutProps: {},
   handleOpenReplyModal: jest.fn(),
   currentUserAvatarUrl: "",
   currentUserInitials: "",
@@ -265,7 +265,7 @@ const composerProps = {
   setInlineCommentValue: jest.fn(),
   composerPlaceholder: "",
   composerAriaLabel: "",
-  renderDiscussionToolbar: () => null,
+  renderContributionToolbar: () => null,
   isComposerSubmitDisabled: false,
   handleInlineCommentSubmit: jest.fn(),
   composerSubmitLabel: "",
@@ -291,7 +291,7 @@ describe("opinion detail style propagation", () => {
           hideConversation
           disableInlineMediaViewer
           showReputation={false}
-          allowDiscussion={false}
+          allowContribution={false}
           showPageLabel={false}
         />
       </I18nProvider>

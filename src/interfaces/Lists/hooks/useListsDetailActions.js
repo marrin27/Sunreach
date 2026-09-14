@@ -24,7 +24,7 @@ import { buildListPath } from "@/application/routing/viewPaths";
  * @param {object|null} params.editingList List being edited, if any.
  * @param {boolean} params.isCreatingList Whether the editor is in create mode.
  * @param {Function} params.openDetail Opens a news detail by id.
- * @param {Function} params.openDiscussion Opens a news discussion view.
+   * @param {Function} params.openContribution Opens a news contribution view.
  * @param {(path: string) => void} [params.onNavigatePath] Lists route
  * navigation callback.
  * @param {Function} params.removeList Removes a user list by id.
@@ -56,7 +56,7 @@ export default function useListsDetailActions({
   editingList,
   isCreatingList,
   openDetail,
-  openDiscussion,
+  openContribution,
   onNavigatePath,
   removeList,
   rememberSnapshot,
@@ -225,6 +225,6 @@ export default function useListsDetailActions({
       closeBulkDeleteConfirm,
       confirmBulkDelete,
     },
-    openDiscussion,
+  openContribution,
   };
 }

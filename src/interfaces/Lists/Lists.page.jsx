@@ -4,7 +4,7 @@ import { NewsDetailPanel } from "@/components/feeds";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import ListDetail from "./ListDetail";
 import AddNewsToListView from "./AddNewsToList";
-import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
+import { FeedProfileProvider } from "@/components/feeds/shared/context/FeedProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { ListDetailProvider } from "./contexts/ListDetailContext";
@@ -177,8 +177,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
         onLogout: controller.navigation.handleLogout,
       }}
     >
-      <NewsProfileProvider onOpenProfile={controller.navigation.handleOpenProfile}>
-        <AppThreeColumnScreen
+      <FeedProfileProvider onOpenProfile={controller.navigation.handleOpenProfile}>        <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={listsMain}
           aside={listsAside}
@@ -209,7 +208,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
           closeBulkDeleteConfirm={controller.detailActions.confirms.closeBulkDeleteConfirm}
           confirmBulkDelete={controller.detailActions.confirms.confirmBulkDelete}
         />
-      </NewsProfileProvider>
+      </FeedProfileProvider>
     </SidebarActionsProvider>
   );
 }

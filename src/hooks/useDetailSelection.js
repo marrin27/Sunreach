@@ -36,7 +36,7 @@ export function useDetailSelection({
     setDetailConversationMode(nextMode);
   }, [shouldUseRouteDetail]);
 
-  const openDiscussion = useCallback((id) => {
+  const openContribution = useCallback((id) => {
     if (shouldUseRouteDetail) {
       return;
     }
@@ -55,7 +55,7 @@ export function useDetailSelection({
     detailConversationMode,
     setDetailConversationMode,
     openDetail,
-    openDiscussion,
+    openContribution,
     closeDetail,
   };
 }

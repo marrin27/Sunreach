@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useI18n } from "@/i18n/I18nContext";
-import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
+import { useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
 import { FeedThreadProvider, useFeedThread } from "@/components/feeds/comments/context/FeedThreadContext";
 import ContextNoticeBar from "../../bars/ContextNoticeBar";
 import FeedCommentComposer from "./parts/FeedCommentComposer/FeedCommentComposer";
@@ -90,7 +90,7 @@ function FeedCommentsContent({
   const onReplyDislike = onReplyDislikeProp ?? threadContext?.onReplyDislike;
   const renderReactionButtons = renderReactionButtonsProp ?? threadContext?.renderReactionButtons;
 
-  const contextOpenProfile = useNewsProfileAction();
+const contextOpenProfile = useFeedProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
 
   const {

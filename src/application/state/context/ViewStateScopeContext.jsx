@@ -7,7 +7,7 @@ import { createContext, useContext } from "react";
  * - Active tab state
  * - Selected detail items (news, comments, etc.)
  * - Scroll position
- * - Conversation mode (comments vs discussion)
+ * - Conversation mode (comments vs contribution)
  * - Route-specific parameters and handlers
  * 
  * @example

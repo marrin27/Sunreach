@@ -1,32 +1,32 @@
-.discussionToolbar {
+.contributionToolbar {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.discussionToolbarActions {
+.contributionToolbarActions {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
 }
 
-.discussionToggleGroup {
+.contributionToggleGroup {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   flex-wrap: wrap;
 }
 
-.discussionSwitchButton {
+.contributionSwitchButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 6px 14px;
   height: 34px;
   border-radius: 10px;
-  border: 1px solid var(--color-control-track);
+  border: 1px solid var(--color-control_track);
   background: var(--color-surface-muted);
   color: var(--color-text-primary);
   gap: var(--space-2);
@@ -34,18 +34,18 @@
   cursor: pointer;
 }
 
-.discussionSwitchButtonActive {
+.contributionSwitchButtonActive {
   background: var(--color-brand-primary);
   color: var(--color-text-inverse);
   border-color: var(--color-brand-primary-strong);
 }
 
-.discussionSwitchLabel {
+.contributionSwitchLabel {
   font-size: var(--font-size-sm);
   font-weight: 600;
 }
 
-.discussionSwitchLabelSrOnly {
+.contributionSwitchLabelSrOnly {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -61,7 +61,7 @@
   height: 34px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border-soft);
-  background-color: var(--color-primary-soft);
+  background-color: var(--color-primary_soft);
   color: var(--color-text-muted);
   cursor: pointer;
 }
@@ -70,20 +70,20 @@
   color: var(--color-brand-primary);
 }
 
-.discussionFields {
+.contributionFields {
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding-top: 6px;
 }
 
-.discussionMediaGrid {
+.contributionMediaGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 10px;
 }
 
-.discussionMediaItem {
+.contributionMediaItem {
   position: relative;
   border-radius: 14px;
   overflow: hidden;
@@ -91,14 +91,14 @@
   min-height: 120px;
 }
 
-.discussionMedia {
+.contributionMedia {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.discussionRemoveAttachment {
+.contributionRemoveAttachment {
   position: absolute;
   top: 6px;
   right: 6px;
@@ -111,7 +111,7 @@
   cursor: pointer;
 }
 
-.discussionLinkList {
+.contributionLinkList {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -120,7 +120,7 @@
   gap: var(--space-2);
 }
 
-.discussionLinkItem {
+.contributionLinkItem {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
@@ -131,16 +131,16 @@
   border: 1px solid var(--color-border-default);
 }
 
-.discussionLinkIcon {
+.contributionLinkIcon {
   color: var(--color-brand-primary);
 }
 
-.discussionLinkText {
+.contributionLinkText {
   color: var(--color-text-primary);
   word-break: break-word;
 }
 
-.discussionRemoveLink {
+.contributionRemoveLink {
   border: none;
   background: none;
   color: var(--muted-text);
@@ -149,14 +149,14 @@
   cursor: pointer;
 }
 
-.discussionLinkInputRow {
+.contributionLinkInputRow {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 10px;
   align-items: center;
 }
 
-.discussionLinkInputRow input {
+.contributionLinkInputRow input {
   width: 100%;
   border: 1px solid var(--border-color);
   border-radius: 10px;
@@ -164,14 +164,14 @@
   background: var(--color-surface-muted);
 }
 
-.discussionLinkActions {
+.contributionLinkActions {
   display: flex;
   align-items: center;
   gap: var(--space-2);
 }
 
-.discussionLinkCancel,
-.discussionLinkConfirm {
+.contributionLinkCancel,
+.contributionLinkConfirm {
   padding: 8px 14px;
   border-radius: 12px;
   border: 1px solid transparent;
@@ -180,17 +180,17 @@
   cursor: pointer;
 }
 
-.discussionLinkConfirm {
+.contributionLinkConfirm {
   background: var(--color-brand-primary);
   color: var(--color-text-inverse);
   border-color: var(--color-brand-primary);
 }
 
-.discussionLinkConfirm:disabled {
+.contributionLinkConfirm:disabled {
   cursor: not-allowed;
 }
 
-.discussionError {
+.contributionError {
   margin: 0;
   color: var(--color-danger);
   font-weight: 700;

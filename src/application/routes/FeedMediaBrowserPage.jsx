@@ -100,7 +100,11 @@ export default function FeedMediaBrowserPage({
     if (!mediaItems.length) return;
     const activeMedia = mediaItems[activeIndex] ?? null;
     if (!activeMedia?.id) return;
-    if (String(activeMedia.id) === String(currentRouteMediaId ?? "")) {
+    const isNumericRoute = /^\d+$/.test(String(currentRouteMediaId ?? ""));
+    const routeMatches = isNumericRoute
+        ? activeIndex === Number(currentRouteMediaId) - 1
+        : String(activeMedia.id) === String(currentRouteMediaId ?? "");
+    if (routeMatches) {
       return;
     }
     navigateToMediaPath(activeMedia);

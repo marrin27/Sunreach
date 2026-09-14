@@ -6,8 +6,7 @@ import EmptyState from "@/components/feedback/EmptyState";
 import HistoryAside from "./parts/HistoryAside/HistoryAside";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
-import { useI18n } from "@/i18n/I18nContext";
+import { FeedProfileProvider } from "@/components/feeds/shared/context/FeedProfileContext";import { useI18n } from "@/i18n/I18nContext";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import useHistoryController from "./hooks/useHistoryController";
 import { HISTORY_TABS } from "./feature-data/history.tabs";
@@ -140,7 +139,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
         onLogout: handleLogout,
       }}
     >
-      <NewsProfileProvider onOpenProfile={handleOpenProfile}>
+      <FeedProfileProvider onOpenProfile={handleOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={historyMain}
@@ -152,7 +151,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
           contentClassName={styles.contentArea}
           asideClassName={styles.asideRail}
         />
-      </NewsProfileProvider>
+      </FeedProfileProvider>
     </SidebarActionsProvider>
   );
 }

@@ -13,6 +13,7 @@ import styles from "./card/OpinionCard.module.css";
 import feedCardStyles from "../feedCard/FeedItemCard.module.css";
 import { avatarClasses, headerClasses } from "../feedCard/feedStyleContract";
 import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
+import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
 import { getOpinionIntegrityState } from "./opinionIntegrityState";
 import { getOpinionIntegritySeverity } from "@/features/feeds/entities/opinion/opinionIntegrityStatus";import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
@@ -37,7 +38,13 @@ export function buildOpinionFeedItem(opinion = {}) {
     },
     newsedAt: resolveNewsedAt(opinion),
     text: opinion.context,
-    media: Array.isArray(opinion.media) ? opinion.media.filter(Boolean) : [],
+    media: normalizeMediaCollection(opinion.media ?? [], {
+      idFactory: (_, index) =>
+        index === 0
+          ? `${opinion.id ?? "opinion"}-media-main`
+          : `${opinion.id ?? "opinion"}-media-${index}`,
+      defaultAlt: "Contenido adjunto",
+    }),
     links: Array.isArray(opinion.links) ? opinion.links.filter(Boolean) : [],
     poll: opinion.poll ?? null,
     metaBadges: [],

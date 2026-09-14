@@ -5,7 +5,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
 import FeedItemMediaGrid from "../FeedItemMediaGrid/FeedItemMediaGrid";
 import FeedItemLinkPreviews from "../FeedItemLinkPreviews/FeedItemLinkPreviews";
-import FeedCommunityNote from "../../../shared/FeedCommunityNote";
+import FeedCommunityNote from "../../../shared/FeedCommunityNote/FeedCommunityNote";
 import { getReputationState } from "../../../news/reputationState";
 
 /**
@@ -29,7 +29,7 @@ import { getReputationState } from "../../../news/reputationState";
  * @param {boolean} props.isInteractive Whether card actions can open detail.
  * @param {Function} props.handlePrimarySelect Primary detail open callback.
  * @param {Function} props.handleMediaClick Media click callback.
- * @param {Function} props.handleDiscussionShortcut Reply/discussion shortcut
+ * @param {Function} props.handleContributionShortcut Contribution shortcut handler
  * callback.
  * @param {object} props.mediaPlaybackState Persisted playback state by media
  * id.
@@ -53,7 +53,7 @@ export default function FeedItemBody({
   mappedItem,
   isInteractive,
   handleMediaClick,
-  handleDiscussionShortcut,
+  handleContributionShortcut,
   mediaPlaybackState,
   onMediaPlaybackStateChange,
   onOpenCommunityContribution,
@@ -107,9 +107,9 @@ export default function FeedItemBody({
           item={mappedItem}
           actionItems={buildFeedItemActions("news")}
           stats={mappedItem.stats}
-          onReply={isInteractive ? () => handleDiscussionShortcut("comments") : undefined}
-          showDiscussionShortcut={isInteractive}
-          onOpenContribution={isInteractive ? () => handleDiscussionShortcut("contribution") : undefined}
+          onReply={isInteractive ? () => handleContributionShortcut("comments") : undefined}
+          showContributionShortcut={isInteractive}
+          onOpenContribution={isInteractive ? () => handleContributionShortcut("contribution") : undefined}
           showEditShortcut={isInteractive && isCurrentUserItem}
           onEditNews={isInteractive ? onEditNews : undefined}
           onVoteFeedItem={onVoteFeedItem}

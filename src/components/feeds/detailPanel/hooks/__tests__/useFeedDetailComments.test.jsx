@@ -44,7 +44,7 @@ function setupHook(overrides = {}) {
     useFeedDetailComments({
       currentNews: newsFixture,
       localReplies: {},
-      resolvedAllowDiscussion: true,
+      resolvedAllowContribution: true,
       conversationMode: "comments",
       initialSelectedCommentId: null,
       onReplySelect: jest.fn(),

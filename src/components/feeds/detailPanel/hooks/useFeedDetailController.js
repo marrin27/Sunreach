@@ -17,10 +17,10 @@ const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
 /**
- * Orchestrates feed detail state, comments, composer, media viewer, and routing.
+ * Owns feed detail state, comments, composer, media viewer, and routing.
  *
  * This controller keeps the detail panel render component focused on layout by
- * owning local drafts, discussion validation, comment/reply state, inline media
+ * owning local drafts, contribution validation, comment/reply state, inline media
  * viewer state, route-synchronized media selection, and scroll persistence.
  *
  * @param {Object} config - Detail controller config.
@@ -43,7 +43,7 @@ export function useFeedDetailController({
   visibilityRootRef,
 }) {
   const {
-    resolvedAllowDiscussion,
+    resolvedAllowContribution,
     initialConversationMode,
     initialSelectedCommentId,
     autoFocusComposer,
@@ -77,34 +77,34 @@ export function useFeedDetailController({
     inlineCommentValue,
     isSubmittingInlineComment,
     conversationMode,
-    discussionIntent,
-    discussionAttachments,
-    discussionError,
-    isAddingDiscussionLink,
-    discussionLinkDraft,
+    contributionIntent,
+    contributionAttachments,
+    contributionError,
+    isAddingContributionLink,
+    contributionLinkDraft,
     setInlineCommentValue,
-    setDiscussionIntent,
-    setDiscussionLinkDraft,
-    isDiscussionMode,
-    hasDiscussionEvidence,
+    setContributionIntent,
+    setContributionLinkDraft,
+    isContributionMode,
+    hasContributionEvidence,
     composerPlaceholder,
     composerAriaLabel,
     composerSubmitLabel,
     isComposerSubmitDisabled,
-    localizedDiscussionIntentOptions,
+    localizedContributionIntentOptions,
     handleConversationModeToggle,
     handleOpenContributionSection,
-    handleDiscussionLinkToggle,
-    handleDiscussionLinkConfirm,
-    handleDiscussionMediaRemove,
-    handleDiscussionLinkRemove,
+    handleContributionLinkToggle,
+    handleContributionLinkConfirm,
+    handleContributionMediaRemove,
+    handleContributionLinkRemove,
     handleInlineCommentSubmit,
-    handleDiscussionFilesSelected,
+    handleContributionFilesSelected,
     resetForNews: resetComposerForNews,
   } = useFeedDetailComposer({
     currentNews,
     setCurrentNews,
-    resolvedAllowDiscussion,
+    resolvedAllowContribution,
     initialConversationMode,
     onCreateComment,
     onNewsUpdate,
@@ -115,7 +115,7 @@ export function useFeedDetailController({
   const commentDetails = useFeedDetailComments({
     currentNews,
     localReplies,
-    resolvedAllowDiscussion,
+    resolvedAllowContribution,
     conversationMode,
     initialSelectedCommentId,
     onReplySelect: handleReplyTargetSelectFromThread,
@@ -402,10 +402,10 @@ export function useFeedDetailController({
     scrollRef,
   });
 
-  const discussionShortcutProps = shouldShowEditShortcut
+  const contributionShortcutProps = shouldShowEditShortcut
     ? { showEditShortcut: true, onEditNews }
-    : resolvedAllowDiscussion
-      ? { showDiscussionShortcut: true, onOpenContribution: handleOpenReplyModal }
+    : resolvedAllowContribution
+      ? { showContributionShortcut: true, onOpenContribution: handleOpenReplyModal }
       : {};
 
   return {
@@ -416,11 +416,11 @@ export function useFeedDetailController({
       conversationMode,
       commentOrder: commentDetails.commentOrder,
       selectedCommentId: commentDetails.selectedCommentId,
-      discussionIntent,
-      discussionAttachments,
-      discussionError,
-      isAddingDiscussionLink,
-      discussionLinkDraft,
+      contributionIntent,
+      contributionAttachments,
+      contributionError,
+      isAddingContributionLink,
+      contributionLinkDraft,
       commentReactions: commentDetails.commentReactions,
       replyReactions: commentDetails.replyReactions,
       isComposerInView,
@@ -434,8 +434,8 @@ export function useFeedDetailController({
     },
     actions: {
       setInlineCommentValue,
-      setDiscussionIntent,
-      setDiscussionLinkDraft,
+      setContributionIntent,
+      setContributionLinkDraft,
       setInlineViewerState,
       setActiveItemRef,
       handleBackClick,
@@ -448,11 +448,11 @@ export function useFeedDetailController({
       handleCommentOrderChange: commentDetails.handleCommentOrderChange,
       handleCommentSelect: commentDetails.handleCommentSelect,
       handleReplyTargetSelect,
-      handleDiscussionFilesSelected,
-      handleDiscussionLinkToggle,
-      handleDiscussionLinkConfirm,
-      handleDiscussionMediaRemove,
-      handleDiscussionLinkRemove,
+      handleContributionFilesSelected,
+      handleContributionLinkToggle,
+      handleContributionLinkConfirm,
+      handleContributionMediaRemove,
+      handleContributionLinkRemove,
       handleInlineCommentSubmit,
       toggleCommentReaction: commentDetails.toggleCommentReaction,
       toggleReplyReaction: commentDetails.toggleReplyReaction,
@@ -464,11 +464,11 @@ export function useFeedDetailController({
       updateInlineViewerMediaPlaybackState,
     },
     derived: {
-      discussionIntentOptions: localizedDiscussionIntentOptions,
+      contributionIntentOptions: localizedContributionIntentOptions,
       currentUserAvatarUrl: CURRENT_USER_AVATAR_URL,
       currentUserInitials: CURRENT_USER_INITIALS,
-      isDiscussionMode,
-      hasDiscussionEvidence,
+      isContributionMode,
+      hasContributionEvidence,
       composerPlaceholder,
       composerAriaLabel,
       composerSubmitLabel,
@@ -480,7 +480,7 @@ export function useFeedDetailController({
       parentCommentsPagination,
       repliesPaginationByCommentId,
       newsPages,
-      discussionShortcutProps,
+      contributionShortcutProps,
       buildDetailInlineMediaItems,
     },
     refs: {

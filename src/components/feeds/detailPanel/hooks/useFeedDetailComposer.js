@@ -1,29 +1,30 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/i18n/I18nContext";
-import { DISCUSSION_INTENT_OPTIONS } from "../utils/feedDetailConstants";
+import { CONTRIBUTION_INTENT_OPTIONS } from "../utils/feedDetailConstants";
 import { getMediaValidationMessage, validateMediaFile } from "@/utils/mediaValidation";
+import { useContributionIntent } from "@/components/feeds/comments/hooks/useContributionIntent";
 import { uploadMediaFile } from "@/features/media/repositories";
 
 /**
- * Owns the inline comment composer and discussion-contribution state for a
- * feed detail panel: the comment draft, discussion mode toggle, discussion
- * evidence (attachments/links), and submitting a new comment or discussion.
+ * Owns the inline comment composer and contribution state for a
+ * feed detail panel: the comment draft, contribution mode toggle, contribution
+ * evidence (attachments/links), and submitting a new comment or contribution.
  *
  * @param {Object} config - Composer config.
  * @param {Object|null} config.currentNews - Current (possibly locally updated) feed entity.
  * @param {Function} config.setCurrentNews - Setter for the parent's currentNews state.
- * @param {boolean} config.resolvedAllowDiscussion - Whether discussion mode is allowed for this entity.
+ * @param {boolean} config.resolvedAllowContribution - Whether contribution mode is allowed for this entity.
  * @param {string} config.initialConversationMode - Initial conversation mode ("contribution" or "comments").
  * @param {Function} [config.onCreateComment] - Optional async comment creation handler.
- * @param {Function} [config.onNewsUpdate] - Called when a local comment updates the entity.
+ * @param {Function} config.onNewsUpdate - Called when a local comment updates the entity.
  * @param {Function} config.showFeedback - Feedback/toast handler for upload/validation errors.
- * @param {React.RefObject<HTMLElement>} config.scrollContainerRef - Scroll container scrolled to top when opening a discussion.
+ * @param {React.RefObject<HTMLElement>} config.scrollContainerRef - Scroll container scrolled to top when opening a contribution.
  * @returns {Object} Composer state, derived labels, and its handlers.
  */
 export function useFeedDetailComposer({
   currentNews,
   setCurrentNews,
-  resolvedAllowDiscussion,
+  resolvedAllowContribution,
   initialConversationMode,
   onCreateComment,
   onNewsUpdate,
@@ -35,69 +36,69 @@ export function useFeedDetailComposer({
   const [inlineCommentValue, setInlineCommentValue] = useState("");
   const [isSubmittingInlineComment, setIsSubmittingInlineComment] = useState(false);
   const [conversationMode, setConversationMode] = useState(initialConversationMode);
-  const [discussionIntent, setDiscussionIntent] = useState("aclarar");
-  const [discussionAttachments, setDiscussionAttachments] = useState({ media: [], links: [] });
-  const [discussionError, setDiscussionError] = useState(false);
-  const [isAddingDiscussionLink, setIsAddingDiscussionLink] = useState(false);
-  const [discussionLinkDraft, setDiscussionLinkDraft] = useState("");
+  const { contributionIntent, setContributionIntent } = useContributionIntent();
+  const [contributionAttachments, setContributionAttachments] = useState({ media: [], links: [] });
+  const [contributionError, setContributionError] = useState(false);
+  const [isAddingContributionLink, setIsAddingContributionLink] = useState(false);
+  const [contributionLinkDraft, setContributionLinkDraft] = useState("");
 
-  const isDiscussionMode = resolvedAllowDiscussion && conversationMode === "contribution";
+  const isContributionMode = resolvedAllowContribution && conversationMode === "contribution";
 
   useEffect(() => {
-    if (!resolvedAllowDiscussion && conversationMode !== "comments") {
+    if (!resolvedAllowContribution && conversationMode !== "comments") {
       setConversationMode("comments");
     }
-  }, [resolvedAllowDiscussion, conversationMode]);
+  }, [resolvedAllowContribution, conversationMode]);
 
   useEffect(() => {
     if (conversationMode !== "contribution") {
-      setDiscussionError(false);
+      setContributionError(false);
       return;
     }
     const hasEvidence =
-      (Array.isArray(discussionAttachments?.media) && discussionAttachments.media.length > 0) ||
-      (Array.isArray(discussionAttachments?.links) && discussionAttachments.links.length > 0);
-    if (hasEvidence && discussionError) setDiscussionError(false);
-  }, [conversationMode, discussionAttachments, discussionError]);
+      (Array.isArray(contributionAttachments?.media) && contributionAttachments.media.length > 0) ||
+      (Array.isArray(contributionAttachments?.links) && contributionAttachments.links.length > 0);
+    if (hasEvidence && contributionError) setContributionError(false);
+  }, [conversationMode, contributionAttachments, contributionError]);
 
   const handleConversationModeToggle = useCallback(() => {
-    if (!resolvedAllowDiscussion) return;
+    if (!resolvedAllowContribution) return;
     setConversationMode((previous) => (previous === "contribution" ? "comments" : "contribution"));
-    setDiscussionError(false);
-  }, [resolvedAllowDiscussion]);
+    setContributionError(false);
+  }, [resolvedAllowContribution]);
 
   const handleOpenContributionSection = useCallback(() => {
-    if (!resolvedAllowDiscussion) return;
+    if (!resolvedAllowContribution) return;
     setConversationMode("contribution");
-    setDiscussionError(false);
+    setContributionError(false);
     requestAnimationFrame(() => {
       if (!scrollContainerRef.current) return;
       scrollContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
     });
-  }, [resolvedAllowDiscussion, scrollContainerRef]);
+  }, [resolvedAllowContribution, scrollContainerRef]);
 
-  const handleDiscussionLinkToggle = useCallback(() => {
-    setIsAddingDiscussionLink((previous) => !previous);
+  const handleContributionLinkToggle = useCallback(() => {
+    setIsAddingContributionLink((previous) => !previous);
   }, []);
 
-  const handleDiscussionLinkConfirm = useCallback(() => {
-    const value = discussionLinkDraft.trim();
+  const handleContributionLinkConfirm = useCallback(() => {
+    const value = contributionLinkDraft.trim();
     if (!value) return;
-    setDiscussionAttachments((previous) => ({ ...previous, links: [...(previous.links ?? []), value] }));
-    setDiscussionLinkDraft("");
-    setIsAddingDiscussionLink(false);
-    setDiscussionError(false);
-  }, [discussionLinkDraft]);
+    setContributionAttachments((previous) => ({ ...previous, links: [...(previous.links ?? []), value] }));
+    setContributionLinkDraft("");
+    setIsAddingContributionLink(false);
+    setContributionError(false);
+  }, [contributionLinkDraft]);
 
-  const handleDiscussionMediaRemove = useCallback((mediaId) => {
-    setDiscussionAttachments((previous) => ({
+  const handleContributionMediaRemove = useCallback((mediaId) => {
+    setContributionAttachments((previous) => ({
       ...previous,
       media: (previous.media ?? []).filter((item) => item.id !== mediaId),
     }));
   }, []);
 
-  const handleDiscussionLinkRemove = useCallback((index) => {
-    setDiscussionAttachments((previous) => ({
+  const handleContributionLinkRemove = useCallback((index) => {
+    setContributionAttachments((previous) => ({
       ...previous,
       links: (previous.links ?? []).filter((_, linkIndex) => linkIndex !== index),
     }));
@@ -110,17 +111,17 @@ export function useFeedDetailComposer({
     const trimmedValue = (inlineCommentValue ?? "").trim();
     if (!targetNewsId || !trimmedValue) return;
 
-    const nextMode = resolvedAllowDiscussion ? conversationMode : "comments";
-    const isDiscussion = resolvedAllowDiscussion && nextMode === "contribution";
-    const attachmentPayload = discussionAttachments;
-    const intentPayload = discussionIntent;
+    const nextMode = resolvedAllowContribution ? conversationMode : "comments";
+    const isContribution = resolvedAllowContribution && nextMode === "contribution";
+    const attachmentPayload = contributionAttachments;
+    const intentPayload = contributionIntent;
     const hasEvidence =
-      !isDiscussion ||
+      !isContribution ||
       (Array.isArray(attachmentPayload?.media) && attachmentPayload.media.length > 0) ||
       (Array.isArray(attachmentPayload?.links) && attachmentPayload.links.length > 0);
 
-    if (isDiscussion && (!hasEvidence || !intentPayload)) {
-      setDiscussionError(true);
+    if (isContribution && (!hasEvidence || !intentPayload)) {
+      setContributionError(true);
       return;
     }
 
@@ -131,8 +132,8 @@ export function useFeedDetailComposer({
         newComment = await onCreateComment(targetNewsId, {
           text: trimmedValue,
           mode: nextMode,
-          intent: isDiscussion ? intentPayload : undefined,
-          attachments: isDiscussion ? attachmentPayload : undefined,
+          intent: isContribution ? intentPayload : undefined,
+          attachments: isContribution ? attachmentPayload : undefined,
         });
       }
       if (!newComment) {
@@ -142,8 +143,8 @@ export function useFeedDetailComposer({
           text: trimmedValue,
           newsedAt: nowIso,
           mode: nextMode,
-          intent: isDiscussion ? intentPayload : undefined,
-          attachments: isDiscussion ? attachmentPayload : undefined,
+          intent: isContribution ? intentPayload : undefined,
+          attachments: isContribution ? attachmentPayload : undefined,
           replies: [],
         };
       }
@@ -157,18 +158,18 @@ export function useFeedDetailComposer({
       setCurrentNews(updatedNews);
       onNewsUpdate?.(updatedNews);
       setInlineCommentValue("");
-      setDiscussionAttachments({ media: [], links: [] });
-      setDiscussionError(false);
-      setDiscussionIntent("aclarar");
+      setContributionAttachments({ media: [], links: [] });
+      setContributionError(false);
+      setContributionIntent("aclarar");
     } finally {
       setIsSubmittingInlineComment(false);
     }
-  }, [conversationMode, currentNews, discussionAttachments, discussionIntent, inlineCommentValue, onCreateComment, onNewsUpdate, resolvedAllowDiscussion, setCurrentNews]);
+  }, [conversationMode, currentNews, contributionAttachments, contributionIntent, inlineCommentValue, onCreateComment, onNewsUpdate, resolvedAllowContribution, setCurrentNews, setContributionIntent]);
 
-  const handleDiscussionFilesSelected = useCallback(async (event) => {
+  const handleContributionFilesSelected = useCallback(async (event) => {
     const files = Array.from(event?.target?.files ?? []);
     if (!files.length) return;
-    const remainingSlots = Math.max(4 - (discussionAttachments.media?.length ?? 0), 0);
+    const remainingSlots = Math.max(4 - (contributionAttachments.media?.length ?? 0), 0);
     if (remainingSlots <= 0) return;
 
     const validationResults = await Promise.all(
@@ -202,52 +203,52 @@ export function useFeedDetailComposer({
       const previewUrl = result.media?.url ?? URL.createObjectURL(result.file);
       const isVideo = result.file.type?.startsWith("video");
       return {
-        id: result.media?.id ?? `discussion-media-${Date.now()}-${index}`,
+        id: result.media?.id ?? `contribution-media-${Date.now()}-${index}`,
         mediaId: result.media?.id ?? null,
         url: previewUrl,
         previewUrl,
         type: isVideo ? "video" : "image",
         name: result.file.name,
         metadata: result.media ?? null,
-        aspectRatio: result.aspectRatio ?? null,
-        objectFit: result.objectFit ?? null,
+        aspectRatio: result.media?.aspectRatio ?? null,
+        objectFit: result.media?.objectFit ?? null,
       };
     });
 
-    setDiscussionAttachments((previous) => ({
+    setContributionAttachments((previous) => ({
       ...previous,
       media: [...(previous.media ?? []), ...selectedItems],
     }));
-    setDiscussionError(false);
+    setContributionError(false);
     if (event?.target) event.target.value = "";
-  }, [discussionAttachments.media?.length, showFeedback]);
+  }, [contributionAttachments.media?.length, showFeedback]);
 
-  const hasDiscussionEvidence = useMemo(() => {
-    if (!isDiscussionMode) return true;
+  const hasContributionEvidence = useMemo(() => {
+    if (!isContributionMode) return true;
     return (
-      (Array.isArray(discussionAttachments?.media) && discussionAttachments.media.length > 0) ||
-      (Array.isArray(discussionAttachments?.links) && discussionAttachments.links.length > 0)
+      (Array.isArray(contributionAttachments?.media) && contributionAttachments.media.length > 0) ||
+      (Array.isArray(contributionAttachments?.links) && contributionAttachments.links.length > 0)
     );
-  }, [discussionAttachments, isDiscussionMode]);
+  }, [contributionAttachments, isContributionMode]);
 
-  const composerPlaceholder = isDiscussionMode
-    ? t("feed.discussionContributionPlaceholder", {}, "Write a public contribution")
+  const composerPlaceholder = isContributionMode
+    ? t("feed.contributionPlaceholder", {}, "Write a public contribution")
     : t("feed.publicCommentPlaceholder", {}, "Write a public comment…");
-  const composerAriaLabel = isDiscussionMode
-    ? t("feed.discussionComposerAria", {}, "Add a discussion with evidence")
+  const composerAriaLabel = isContributionMode
+    ? t("feed.contributionComposerAria", {}, "Add a contribution with evidence")
     : t("feed.publicCommentPlaceholder", {}, "Write a public comment");
-  const composerSubmitLabel = isDiscussionMode
+  const composerSubmitLabel = isContributionMode
     ? t("feed.contributeAction", {}, "contribute")
     : isSubmittingInlineComment
     ? t("feed.commenting", {}, "commenting...")
     : t("feed.commentAction", {}, "comment");
 
   const isComposerSubmitDisabled =
-    isSubmittingInlineComment || !inlineCommentValue.trim() || (isDiscussionMode && !hasDiscussionEvidence);
+    isSubmittingInlineComment || !inlineCommentValue.trim() || (isContributionMode && !hasContributionEvidence);
 
-  const localizedDiscussionIntentOptions = useMemo(
+  const localizedContributionIntentOptions = useMemo(
     () =>
-      DISCUSSION_INTENT_OPTIONS.map((option) => ({
+      CONTRIBUTION_INTENT_OPTIONS.map((option) => ({
         ...option,
         label: t(option.labelKey, {}, option.fallbackLabel ?? option.id),
       })),
@@ -259,41 +260,41 @@ export function useFeedDetailComposer({
     setInlineCommentValue("");
     setConversationMode(nextMode);
     setIsSubmittingInlineComment(false);
-    setDiscussionIntent("aclarar");
-    setDiscussionAttachments({ media: [], links: [] });
-    setDiscussionError(false);
-    setIsAddingDiscussionLink(false);
-    setDiscussionLinkDraft("");
+    setContributionIntent("aclarar");
+    setContributionAttachments({ media: [], links: [] });
+    setContributionError(false);
+    setIsAddingContributionLink(false);
+    setContributionLinkDraft("");
     return nextMode;
-  }, [initialConversationMode]);
+  }, [initialConversationMode, setContributionIntent]);
 
   return {
     inlineCommentValue,
     isSubmittingInlineComment,
     conversationMode,
-    discussionIntent,
-    discussionAttachments,
-    discussionError,
-    isAddingDiscussionLink,
-    discussionLinkDraft,
+    contributionIntent,
+    contributionAttachments,
+    contributionError,
+    isAddingContributionLink,
+    contributionLinkDraft,
     setInlineCommentValue,
-    setDiscussionIntent,
-    setDiscussionLinkDraft,
-    isDiscussionMode,
-    hasDiscussionEvidence,
+    setContributionIntent,
+    setContributionLinkDraft,
+    isContributionMode,
+    hasContributionEvidence,
     composerPlaceholder,
     composerAriaLabel,
     composerSubmitLabel,
     isComposerSubmitDisabled,
-    localizedDiscussionIntentOptions,
+    localizedContributionIntentOptions,
     handleConversationModeToggle,
     handleOpenContributionSection,
-    handleDiscussionLinkToggle,
-    handleDiscussionLinkConfirm,
-    handleDiscussionMediaRemove,
-    handleDiscussionLinkRemove,
+    handleContributionLinkToggle,
+    handleContributionLinkConfirm,
+    handleContributionMediaRemove,
+    handleContributionLinkRemove,
     handleInlineCommentSubmit,
-    handleDiscussionFilesSelected,
+    handleContributionFilesSelected,
     resetForNews,
   };
 }

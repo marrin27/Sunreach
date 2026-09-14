@@ -5,7 +5,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * Renders the inline composer used by feed detail conversations.
  *
  * The component is intentionally presentation-only: validation, payload
- * building, discussion attachments, and submit semantics remain in the detail
+ * building, contribution attachments, and submit semantics remain in the detail
  * controller.
  *
  * @param {Object} props
@@ -19,9 +19,9 @@ export default function FeedDetailCommentComposer({
   setInlineCommentValue,
   composerPlaceholder,
   composerAriaLabel,
-  resolvedAllowDiscussion,
-  isDiscussionMode,
-  renderDiscussionToolbar,
+  resolvedAllowContribution,
+  isContributionMode,
+  renderContributionToolbar,
   resolvedCommentComposerExtras,
   isComposerSubmitDisabled,
   handleInlineCommentSubmit,
@@ -65,7 +65,7 @@ export default function FeedDetailCommentComposer({
       </div>
       <div className={styles.commentComposerFooter}>
         <div className={styles.commentComposerActions}>
-          {resolvedAllowDiscussion && isDiscussionMode ? renderDiscussionToolbar() : null}
+          {resolvedAllowContribution && isContributionMode ? renderContributionToolbar() : null}
           {resolvedCommentComposerExtras
             ? typeof resolvedCommentComposerExtras === "function"
               ? resolvedCommentComposerExtras()

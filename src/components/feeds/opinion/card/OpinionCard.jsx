@@ -1,5 +1,4 @@
-import { useOpinionProfileAction } from "@/components/feeds/profileActions/OpinionProfileContext";
-import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
+import { FeedProfileProvider, useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
 import { buildOpinionFeedItem, useOpinionCardConfig } from "../opinionFeedAdapter";
 import FeedItemCard from "../../feedCard/FeedItemCard";
 
@@ -16,7 +15,7 @@ import FeedItemCard from "../../feedCard/FeedItemCard";
  * @returns {import("react").ReactElement|null} Opinion feed card.
  */
 export default function OpinionCard({ opinion, onOpenProfile, ...props }) {
-  const contextOpenProfile = useOpinionProfileAction();
+  const contextOpenProfile = useFeedProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const feedItem = buildOpinionFeedItem(opinion);
   const config = useOpinionCardConfig(opinion);
@@ -26,7 +25,7 @@ export default function OpinionCard({ opinion, onOpenProfile, ...props }) {
   }
 
   return (
-    <NewsProfileProvider onOpenProfile={resolvedOpenProfile}>
+    <FeedProfileProvider onOpenProfile={resolvedOpenProfile}>
       <FeedItemCard
         item={opinion}
         feedItem={feedItem}
@@ -34,6 +33,6 @@ export default function OpinionCard({ opinion, onOpenProfile, ...props }) {
         onOpenProfile={resolvedOpenProfile}
         {...props}
       />
-    </NewsProfileProvider>
+    </FeedProfileProvider>
   );
 }

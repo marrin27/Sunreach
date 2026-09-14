@@ -15,7 +15,7 @@ export default function FeedDetailFooter({
   onCloseReplyModal,
   onReplySubmit,
   news,
-  allowDiscussion,
+  allowContribution,
   replyModalProps,
 }) {
   if (hideConversation) {
@@ -28,7 +28,7 @@ export default function FeedDetailFooter({
       onClose={onCloseReplyModal}
       onSubmit={onReplySubmit}
       news={news}
-      allowDiscussion={allowDiscussion}
+      allowContribution={allowContribution}
       {...(replyModalProps ?? {})}
     />
   );

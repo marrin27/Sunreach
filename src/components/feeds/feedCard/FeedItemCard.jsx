@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
-import { useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
+import { useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
 import {
   deleteFeedItemVote,
   repostFeedItem,
@@ -258,7 +258,7 @@ function BaseFeedItemCard({
   }, [item?.id, item?.pages, itemType, normalizedMediaItems]);
 
   const { openFeedDetail, openFeedMedia, openNewsDetail, openOpinionDetail } = useFeedInteraction();
-  const contextOpenProfile = useNewsProfileAction();
+const contextOpenProfile = useFeedProfileAction();
   const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems, item?.id);
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
   const [replyModalInitialMode, setReplyModalInitialMode] = useState("comments");
@@ -523,7 +523,7 @@ function BaseFeedItemCard({
         isInteractive={isInteractive}
         handlePrimarySelect={handlePrimarySelect}
         handleMediaClick={handleMediaClick}
-        handleDiscussionShortcut={handleOpenReplyModal}
+        handleContributionShortcut={handleOpenReplyModal}
         mediaPlaybackState={mediaViewer.mediaPlaybackState}
         onMediaPlaybackStateChange={handleMediaPlaybackStateChange}
         onOpenCommunityContribution={handleOpenCommunityContribution}
@@ -557,7 +557,7 @@ function BaseFeedItemCard({
         onClose={handleCloseReplyModal}
         onSubmit={handleCloseReplyModal}
         news={mappedItem}
-        allowDiscussion
+        allowContribution
         initialMode={replyModalInitialMode}
         onOpenProfile={handleOpenProfile}
       />

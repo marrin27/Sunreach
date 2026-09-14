@@ -3,8 +3,7 @@ import styles from "./Profile.module.css";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import { FeedMediaViewer } from "@/components/feeds";
 import ConfirmationDialog from "@/components/uiUtils/ConfirmationDialog";
-import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
-import { OpinionProfileProvider } from "@/components/feeds/profileActions/OpinionProfileContext";
+import { FeedProfileProvider } from "@/components/feeds/shared/context/FeedProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { getUserByHandle } from "@/features/user/repositories";
 import { ProfileAside, ProfileHeader, ProfileTimeline, ProfileUnavailableState } from "./parts";
@@ -176,9 +175,8 @@ export default function ProfilePage({
         onLogout: navigation.onLogout,
       }}
     >
-      <NewsProfileProvider onOpenProfile={navigation.handleProfileOpen}>
-        <OpinionProfileProvider onOpenProfile={navigation.handleProfileOpen}>
-          <AppThreeColumnScreen
+      <FeedProfileProvider onOpenProfile={navigation.handleProfileOpen}>
+        <AppThreeColumnScreen
             sidebar={<NavigationSidebar />}
             main={profileMain}
             aside={profileAside}
@@ -221,8 +219,7 @@ export default function ProfilePage({
               closeLabel={t("buttons.close", {}, "Close")}
               onClose={detailActions.handlers.handleCloseReputationDialog}
             />
-        </OpinionProfileProvider>
-      </NewsProfileProvider>
+      </FeedProfileProvider>
     </SidebarActionsProvider>
   );
 }

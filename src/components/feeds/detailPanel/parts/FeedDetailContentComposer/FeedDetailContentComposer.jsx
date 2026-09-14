@@ -2,7 +2,7 @@ import FeedDetailBody from "../FeedDetailBody/FeedDetailBody";
 import FeedDetailConversationHeader from "../FeedDetailConversationHeader/FeedDetailConversationHeader";
 import FeedDetailSection from "../FeedDetailSection/FeedDetailSection";
 import FeedDetailCommentComposer from "../FeedDetailCommentComposer/FeedDetailCommentComposer";
-import FeedDetailPrimaryNewsBlock from "../FeedDetailPrimaryNewsBlock/FeedDetailPrimaryNewsBlock";
+import FeedDetailContentBlock from "../FeedDetailContentBlock/FeedDetailContentBlock";
 import FeedDetailPagesList from "../FeedDetailPagesList/FeedDetailPagesList";
 
 /**
@@ -24,7 +24,7 @@ export default function FeedDetailContentComposer({
   resolvedShowPageLabel,
   headerClasses,
   avatarClasses,
-  resolvedAllowDiscussion,
+  resolvedAllowContribution,
   resolvedHideConversation,
   resolvedCommentComposerExtras,
   resolvedRenderAfterNews,
@@ -35,7 +35,7 @@ export default function FeedDetailContentComposer({
   threadNotice,
   onDismissThreadNotice,
   onThreadNoticeVisuals,
-  isDiscussionMode,
+  isContributionMode,
   conversationMode,
   commentOrder,
   newsPages,
@@ -47,7 +47,7 @@ export default function FeedDetailContentComposer({
   buildInlineMediaItems,
   mediaPlaybackState,
   onMediaPlaybackStateChange,
-  discussionShortcutProps,
+  contributionShortcutProps,
   handleOpenReplyModal,
   currentUserAvatarUrl,
   currentUserInitials,
@@ -56,7 +56,7 @@ export default function FeedDetailContentComposer({
   setInlineCommentValue,
   composerPlaceholder,
   composerAriaLabel,
-  renderDiscussionToolbar,
+  renderContributionToolbar,
   isComposerSubmitDisabled,
   handleInlineCommentSubmit,
   composerSubmitLabel,
@@ -80,7 +80,7 @@ export default function FeedDetailContentComposer({
       mediaPlaybackState={mediaPlaybackState}
       onMediaPlaybackStateChange={onMediaPlaybackStateChange}
       isCompact={isCompact}
-      discussionShortcutProps={discussionShortcutProps}
+      contributionShortcutProps={contributionShortcutProps}
       mergedContentComponentProps={mergedContentComponentProps}
       handleOpenReplyModal={handleOpenReplyModal}
       onOpenContributionSection={onOpenContributionSection}
@@ -89,7 +89,7 @@ export default function FeedDetailContentComposer({
   );
 
   const newsBlock = (
-    <FeedDetailPrimaryNewsBlock
+    <FeedDetailContentBlock
       isActiveNews={isActiveNews}
       setActiveItemRef={setActiveItemRef}
       renderMiniHeader={renderMiniHeader}
@@ -113,8 +113,8 @@ export default function FeedDetailContentComposer({
 
   const conversationHeader = (
     <FeedDetailConversationHeader
-      allowDiscussion={resolvedAllowDiscussion}
-      isDiscussionMode={isDiscussionMode}
+      allowContribution={resolvedAllowContribution}
+      isContributionMode={isContributionMode}
       commentOrder={commentOrder}
       onConversationModeToggle={onConversationModeToggle}
       onCommentOrderChange={onCommentOrderChange}
@@ -130,9 +130,9 @@ export default function FeedDetailContentComposer({
       setInlineCommentValue={setInlineCommentValue}
       composerPlaceholder={composerPlaceholder}
       composerAriaLabel={composerAriaLabel}
-      resolvedAllowDiscussion={resolvedAllowDiscussion}
-      isDiscussionMode={isDiscussionMode}
-      renderDiscussionToolbar={renderDiscussionToolbar}
+      resolvedAllowContribution={resolvedAllowContribution}
+      isContributionMode={isContributionMode}
+      renderContributionToolbar={renderContributionToolbar}
       resolvedCommentComposerExtras={resolvedCommentComposerExtras}
       isComposerSubmitDisabled={isComposerSubmitDisabled}
       handleInlineCommentSubmit={handleInlineCommentSubmit}
@@ -162,7 +162,7 @@ export default function FeedDetailContentComposer({
       threadNotice={threadNotice}
       onDismissThreadNotice={onDismissThreadNotice}
       onThreadNoticeVisuals={onThreadNoticeVisuals}
-      isDiscussionMode={isDiscussionMode}
+      isContributionMode={isContributionMode}
       conversationMode={conversationMode}
     />
   );

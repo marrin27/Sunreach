@@ -24,6 +24,7 @@ const buttons = {
   closeEditor: "Cerrar editor",
   create: "Crear",
   retry: "Reintentar",
+  undo: "Deshacer",
   done: "Hecho",
 };
 

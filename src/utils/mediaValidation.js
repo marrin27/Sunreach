@@ -1,7 +1,7 @@
 import { translateStatic } from "@/i18n/translation";
 
 /**
- * Media validation rules used by composers and discussion attachments.
+ * Media validation rules used by composers and contribution attachments.
  * @type {Object}
  */
 const MEDIA_SPECS = {

@@ -6,15 +6,15 @@ import styles from "./FeedDetailConversationHeader.module.css";
 /**
  * Renders conversation mode and sorting controls for feed detail.
  *
- * The header supports comment-only detail views and discussion-enabled views
+ * The header supports comment-only detail views and contribution-enabled views
  * while keeping tab localization close to the UI that presents the controls.
  *
  * @param {Object} props
  * @returns {JSX.Element}
  */
 export default function FeedDetailConversationHeader({
-  allowDiscussion,
-  isDiscussionMode,
+  allowContribution,
+  isContributionMode,
   commentOrder,
   onConversationModeToggle,
   onCommentOrderChange,
@@ -27,22 +27,22 @@ export default function FeedDetailConversationHeader({
   return (
     <div className={styles.commentsHeader}>
       <div className={styles.commentTitleGroup}>
-        {allowDiscussion ? (
+        {allowContribution ? (
           <button
             type="button"
             className={`${styles.commentModeToggle} ${
-              isDiscussionMode ? styles.commentModeToggleActive : ""
+              isContributionMode ? styles.commentModeToggleActive : ""
             }`.trim()}
             onClick={onConversationModeToggle}
           >
             <i
               className={`fa-solid ${
-                isDiscussionMode ? "fa-pen-nib" : "fa-comments"
+                isContributionMode ? "fa-pen-nib" : "fa-comments"
               } ${styles.commentModeToggleIcon}`}
               aria-hidden="true"
             ></i>
             <span className={styles.commentModeLabel}>
-              {isDiscussionMode
+              {isContributionMode
                 ? t("feed.contributions", {}, "Aportaciones")
                 : t("comments.sectionLabel", {}, "comments")}
             </span>

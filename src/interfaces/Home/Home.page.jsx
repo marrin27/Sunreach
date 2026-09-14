@@ -8,7 +8,7 @@ import ContextNoticeBar from "@/components/bars/ContextNoticeBar";
 import { TabsNav } from "@/components/menus/TabsNav";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
-import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
+import { FeedProfileProvider } from "@/components/feeds/shared/context/FeedProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import HomeAside from "./parts/HomeAside/HomeAside";import { useI18n } from "@/i18n/I18nContext";
@@ -267,7 +267,7 @@ export default function HomePage({
         onLogout: handleLogout,
       }}
     >
-      <NewsProfileProvider onOpenProfile={handleProfileOpen}>
+      <FeedProfileProvider onOpenProfile={handleProfileOpen}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={homeMain}
@@ -279,7 +279,7 @@ export default function HomePage({
           contentClassName={styles.contentArea}
           asideClassName={styles.asideRail}
         />
-      </NewsProfileProvider>
+      </FeedProfileProvider>
     </SidebarActionsProvider>
   ) : null;
 

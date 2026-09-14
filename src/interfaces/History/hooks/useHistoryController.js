@@ -366,7 +366,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     [handleFallbackSelectNews, openFeedDetail, rememberHistoryState]
   );
 
-  const handleOpenDiscussionShortcut = (news) => {
+  const handleOpenContributionShortcut = (news) => {
     if (!news) {
       return;
     }
@@ -419,7 +419,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     handleEditNews,
     handleLogout,
     handleNavigate,
-    handleOpenDiscussionShortcut,
+    handleOpenContributionShortcut,
     handleSelectNews: historyFeedBehaviorContract.onOpenDetail,
     handleOpenProfile,
     handleTabChange,

@@ -131,7 +131,7 @@ describe("feed header style contract", () => {
     expect(panelProps).toMatchObject({
       entityType: "opinion",
       title: "Opinion detail",
-      allowDiscussion: true,
+      allowContribution: true,
       showReputation: false,
       hideConversation: false,
       showPageLabel: false,

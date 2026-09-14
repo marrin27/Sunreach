@@ -157,7 +157,7 @@ describe("shared media grid caller propagation", () => {
         mappedItem={{ id: "news-1", stats: {} }}
         isInteractive
         handleMediaClick={handleMediaClick}
-        handleDiscussionShortcut={jest.fn()}
+        handleContributionShortcut={jest.fn()}
         mediaPlaybackState={mediaPlaybackState}
         onMediaPlaybackStateChange={onMediaPlaybackStateChange}
         onOpenCommunityContribution={jest.fn()}
@@ -212,7 +212,7 @@ describe("shared media grid caller propagation", () => {
         mediaPlaybackState={mediaPlaybackState}
         onMediaPlaybackStateChange={onMediaPlaybackStateChange}
         isCompact
-        discussionShortcutProps={{}}
+        contributionShortcutProps={{}}
         mergedContentComponentProps={{}}
         handleOpenReplyModal={jest.fn()}
         onOpenContributionSection={jest.fn()}

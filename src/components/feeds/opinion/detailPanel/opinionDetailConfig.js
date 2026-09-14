@@ -5,7 +5,7 @@ import { avatarClasses, headerClasses } from "../../feedCard/feedStyleContract";
  *
  * Opinions reuse the news detail panel shell, but disable or replace several
  * sections depending on whether the opinion is a poll, AMA, debate, or
- * stance-based discussion.
+ * stance-based contribution.
  *
  * @param {object} params
  * @param {string} params.panelTitle Detail panel title.
@@ -39,7 +39,7 @@ export default function buildOpinionDetailConfig({
       entityType: "opinion",
       title: panelTitle,
       backButtonAriaLabel: "Back to forum",
-      allowDiscussion: !shouldUseStanceMode && !isPoll && !isAma,
+      allowContribution: !shouldUseStanceMode && !isPoll && !isAma,
       showReputation: false,
       hideConversation: isAma,
       showPageLabel: false,

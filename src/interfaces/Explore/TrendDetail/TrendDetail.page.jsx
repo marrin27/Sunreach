@@ -5,8 +5,7 @@ import { TabsNav } from "@/components/menus/TabsNav";
 import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "@/components/feeds";
 import IconButton from "@/components/uiUtils/IconButton";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { NewsProfileProvider } from "@/components/feeds/profileActions/NewsProfileContext";
-import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
+import { FeedProfileProvider } from "@/components/feeds/shared/context/FeedProfileContext";import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
 import useTrendDetailController, { TREND_DETAIL_CONVERSATION_TABS } from "./hooks/useTrendDetailController";
 
@@ -161,7 +160,7 @@ export default function TrendDetailPage({
         onLogout: handleLogout,
       }}
     >
-      <NewsProfileProvider onOpenProfile={handleProfileOpen}>
+      <FeedProfileProvider onOpenProfile={handleProfileOpen}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={trendDetailMain}
@@ -173,7 +172,7 @@ export default function TrendDetailPage({
           contentClassName={styles.contentArea}
           asideClassName={styles.rightRail}
         />
-      </NewsProfileProvider>
+      </FeedProfileProvider>
     </SidebarActionsProvider>
   );
 }

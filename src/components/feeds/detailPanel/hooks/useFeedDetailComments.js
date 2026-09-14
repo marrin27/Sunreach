@@ -47,7 +47,7 @@ const buildReplyCollections = (comments = [], localReplies = {}) => {
  * @param {Object} config - Comment controller config.
  * @param {Object|null} config.currentNews - Active news/opinion-like entity.
  * @param {Object<string, Array<Object>>} config.localReplies - Session-local replies by comment id.
- * @param {boolean} config.resolvedAllowDiscussion - Whether discussion mode is enabled.
+ * @param {boolean} config.resolvedAllowContribution - Whether contribution mode is enabled.
  * @param {string} config.conversationMode - Current conversation mode.
  * @param {string|null} [config.initialSelectedCommentId=null] - Initial selected comment id.
  * @param {Function} config.onReplySelect - Reply target selection handler.
@@ -57,7 +57,7 @@ const buildReplyCollections = (comments = [], localReplies = {}) => {
 export function useFeedDetailComments({
   currentNews,
   localReplies,
-  resolvedAllowDiscussion,
+  resolvedAllowContribution,
   conversationMode,
   initialSelectedCommentId = null,
   onReplySelect,
@@ -144,10 +144,10 @@ export function useFeedDetailComments({
   const allComments = useMemo(() => currentNews?.comments ?? [], [currentNews]);
 
   const filteredComments = useMemo(() => {
-    if (!resolvedAllowDiscussion) return allComments;
+    if (!resolvedAllowContribution) return allComments;
     if (conversationMode === "contribution") return allComments.filter((comment) => comment.mode === "contribution");
     return allComments.filter((comment) => comment.mode !== "contribution");
-  }, [allComments, conversationMode, resolvedAllowDiscussion]);
+  }, [allComments, conversationMode, resolvedAllowContribution]);
 
   const replyCollections = useMemo(
     () => buildReplyCollections(currentNews?.comments ?? [], localReplies),

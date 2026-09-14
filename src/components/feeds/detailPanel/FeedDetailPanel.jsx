@@ -5,9 +5,9 @@ import FeedDetailHeader from "./parts/FeedDetailHeader/FeedDetailHeader";
 import FeedDetailMeta from "./parts/FeedDetailMeta/FeedDetailMeta";
 import FeedDetailContentComposer from "./parts/FeedDetailContentComposer/FeedDetailContentComposer";
 import FeedDetailFooter from "./parts/FeedDetailFooter/FeedDetailFooter";
-import FeedDetailDiscussionToolbar from "./parts/FeedDetailDiscussionToolbar/FeedDetailDiscussionToolbar";
+import FeedDetailContributionToolbar from "./parts/FeedDetailContributionToolbar/FeedDetailContributionToolbar";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
-import { NewsProfileProvider, useNewsProfileAction } from "@/components/feeds/profileActions/NewsProfileContext";
+import { useFeedProfileAction, FeedProfileProvider, } from "@/components/feeds/shared/context/FeedProfileContext";
 import { FeedThreadProvider } from "@/components/feeds/comments/context/FeedThreadContext";
 import { createNewsCardConfig } from "../news/newsFeedAdapter";
 import { useFeedDetailController } from "./hooks/useFeedDetailController";
@@ -63,7 +63,7 @@ export function FeedDetailPanel({
   commentComposerExtras = null,
   replyModalProps = null,
   hideHeader = false,
-  allowDiscussion = true,
+  allowContribution = true,
   showReputation = true,
   hideConversation = false,
   showPageLabel = true,
@@ -84,7 +84,7 @@ const resolvedNews = useMemo(
   const resolvedBackButtonAriaLabel = panelProps.backButtonAriaLabel
     ?? backButtonAriaLabel
     ?? t("aria.backButton", {}, "Back to previous view");
-  const resolvedAllowDiscussion = panelProps.allowDiscussion ?? allowDiscussion;
+  const resolvedAllowContribution = panelProps.allowContribution ?? allowContribution;
   const resolvedShowReputation = panelProps.showReputation ?? showReputation;
   const resolvedHideConversation = panelProps.hideConversation ?? hideConversation;
   const resolvedShowPageLabel = panelProps.showPageLabel ?? showPageLabel;
@@ -108,7 +108,7 @@ const resolvedNews = useMemo(
   const controller = useFeedDetailController({
     resolvedNews,
     panelProps: {
-      resolvedAllowDiscussion,
+      resolvedAllowContribution,
       initialConversationMode,
       initialSelectedCommentId,
       autoFocusComposer,
@@ -125,7 +125,7 @@ const resolvedNews = useMemo(
   });
 
   const { state, actions, derived, refs } = controller;
-  const contextOpenProfile = useNewsProfileAction();
+const contextOpenProfile = useFeedProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const asideRef = useRef(null);
   const scrollContainerRef = useRef(null);
@@ -142,30 +142,30 @@ const resolvedNews = useMemo(
     ...resolvedContentComponentProps,
     contentActionsProps: {
       ...resolvedContentComponentProps?.contentActionsProps,
-      ...derived.discussionShortcutProps,
+      ...derived.contributionShortcutProps,
     },
     showActions: resolvedContentComponentProps?.showActions ?? true,
     showReputation: resolvedContentComponentProps?.showReputation ?? resolvedShowReputation,
-    allowDiscussion: resolvedContentComponentProps?.allowDiscussion ?? resolvedAllowDiscussion,
+    allowContribution: resolvedContentComponentProps?.allowContribution ?? resolvedAllowContribution,
   };
 
   const shouldRenderContent = Boolean(state.currentNews);
 
-  const renderDiscussionToolbar = () => (
-    <FeedDetailDiscussionToolbar
-      discussionIntent={state.discussionIntent}
-      discussionAttachments={state.discussionAttachments}
-      discussionError={state.discussionError}
-      isAddingDiscussionLink={state.isAddingDiscussionLink}
-      discussionLinkDraft={state.discussionLinkDraft}
-      discussionIntentOptions={derived.discussionIntentOptions}
-      onIntentChange={actions.setDiscussionIntent}
-      onFileSelect={actions.handleDiscussionFilesSelected}
-      onToggleLinkInput={actions.handleDiscussionLinkToggle}
-      onRemoveMedia={actions.handleDiscussionMediaRemove}
-      onRemoveLink={actions.handleDiscussionLinkRemove}
-      onLinkDraftChange={actions.setDiscussionLinkDraft}
-      onConfirmLink={actions.handleDiscussionLinkConfirm}
+  const renderContributionToolbar = () => (
+    <FeedDetailContributionToolbar
+      contributionIntent={state.contributionIntent}
+      contributionAttachments={state.contributionAttachments}
+      contributionError={state.contributionError}
+      isAddingContributionLink={state.isAddingContributionLink}
+      contributionLinkDraft={state.contributionLinkDraft}
+      contributionIntentOptions={derived.contributionIntentOptions}
+      onIntentChange={actions.setContributionIntent}
+      onFileSelect={actions.handleContributionFilesSelected}
+      onToggleLinkInput={actions.handleContributionLinkToggle}
+      onRemoveMedia={actions.handleContributionMediaRemove}
+      onRemoveLink={actions.handleContributionLinkRemove}
+      onLinkDraftChange={actions.setContributionLinkDraft}
+      onConfirmLink={actions.handleContributionLinkConfirm}
     />
   );
 
@@ -226,7 +226,7 @@ const resolvedNews = useMemo(
   if (!shouldRenderContent) return null;
 
   const detailPanelContent = (
-    <NewsProfileProvider onOpenProfile={resolvedOpenProfile}>
+    <FeedProfileProvider onOpenProfile={resolvedOpenProfile}>
       <FeedThreadProvider value={FeedThreadContextValue}>
         <div ref={refs.containerRef} className={`${containerClassName}`.trim()}>
           {!hideHeader ? (
@@ -256,7 +256,7 @@ const resolvedNews = useMemo(
             resolvedShowPageLabel={resolvedShowPageLabel}
             headerClasses={resolvedConfig.styles.headerClasses}
             avatarClasses={resolvedConfig.styles.avatarClasses}
-            resolvedAllowDiscussion={resolvedAllowDiscussion}
+            resolvedAllowContribution={resolvedAllowContribution}
             resolvedHideConversation={resolvedHideConversation}
             resolvedCommentComposerExtras={resolvedCommentComposerExtras}
             resolvedRenderAfterNews={resolvedRenderAfterNews}
@@ -267,7 +267,7 @@ const resolvedNews = useMemo(
             threadNotice={state.threadNotice}
             onDismissThreadNotice={actions.handleThreadNoticeDismiss}
             onThreadNoticeVisuals={refs.handleThreadNoticeVisuals}
-            isDiscussionMode={derived.isDiscussionMode}
+            isContributionMode={derived.isContributionMode}
             conversationMode={state.conversationMode}
             commentOrder={state.commentOrder}
             newsPages={derived.newsPages}
@@ -279,7 +279,7 @@ const resolvedNews = useMemo(
             buildInlineMediaItems={derived.buildDetailInlineMediaItems}
             mediaPlaybackState={state.mediaPlaybackState}
             onMediaPlaybackStateChange={actions.updateInlineViewerMediaPlaybackState}
-            discussionShortcutProps={derived.discussionShortcutProps}
+            contributionShortcutProps={derived.contributionShortcutProps}
             handleOpenReplyModal={actions.handleOpenReplyModal}
             currentUserAvatarUrl={derived.currentUserAvatarUrl}
             currentUserInitials={derived.currentUserInitials}
@@ -288,7 +288,7 @@ const resolvedNews = useMemo(
             setInlineCommentValue={actions.setInlineCommentValue}
             composerPlaceholder={derived.composerPlaceholder}
             composerAriaLabel={derived.composerAriaLabel}
-            renderDiscussionToolbar={renderDiscussionToolbar}
+            renderContributionToolbar={renderContributionToolbar}
             isComposerSubmitDisabled={derived.isComposerSubmitDisabled}
             handleInlineCommentSubmit={actions.handleInlineCommentSubmit}
             composerSubmitLabel={derived.composerSubmitLabel}
@@ -302,7 +302,7 @@ const resolvedNews = useMemo(
             onCloseReplyModal={actions.handleCloseReplyModal}
             onReplySubmit={actions.handleReplySubmit}
             news={state.currentNews}
-            allowDiscussion={resolvedAllowDiscussion}
+            allowContribution={resolvedAllowContribution}
             replyModalProps={resolvedReplyModalProps}
           />
           {!disableInlineMediaViewer && state.inlineViewerState.isOpen && state.inlineViewerState.mediaItems.length ? (
@@ -333,7 +333,7 @@ const resolvedNews = useMemo(
           ) : null}
         </div>
       </FeedThreadProvider>
-    </NewsProfileProvider>
+    </FeedProfileProvider>
   );
 
   if (disableRouteShell) {
@@ -374,7 +374,7 @@ const resolvedNews = useMemo(
         onLogout,
       }}
     >
-      <NewsProfileProvider onOpenProfile={onOpenProfileFromShell ?? resolvedOpenProfile}>
+            <FeedProfileProvider onOpenProfile={onOpenProfileFromShell ?? resolvedOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main= {detailPanelMain}
@@ -386,7 +386,7 @@ const resolvedNews = useMemo(
           contentClassName={styles.routeContentArea}
           asideClassName={styles.routeAside}
         />
-      </NewsProfileProvider>
+      </FeedProfileProvider>
     </SidebarActionsProvider>
   );
 }
