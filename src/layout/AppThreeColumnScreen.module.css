@@ -36,6 +36,7 @@
 .contentRegion {
   height: calc(100vh - (var(--page-padding-y) * 2));
   min-height: 0;
+  min-width: 0;
   overflow-y: auto;
   scrollbar-gutter: stable both-edges;
   padding-right: 4px;
@@ -58,6 +59,7 @@
 
 .threeColumnLayout {
   display: grid;
+  min-width: 0;
   grid-template-columns: minmax(0, 860px) minmax(300px, 380px);
   gap: var(--three-column-gap, 16px);
   align-items: stretch;
@@ -71,6 +73,7 @@
   margin-top: 0;
   padding-top: 0;
   min-height: calc(100vh - (var(--layout-offset, 8px) * 2));
+  align-self: start;
 }
 
 .threeColumnAside {

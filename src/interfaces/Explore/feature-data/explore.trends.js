@@ -1,3 +1,5 @@
+import { formatNumber } from "@/utils/numbers";
+
 const DEFAULT_SINCE_LABELS_KEYS = [
   "time.ago.eightHours",
   "time.ago.sixHours",
@@ -8,6 +10,59 @@ const DEFAULT_SINCE_LABELS_KEYS = [
   "time.ago.fortyFiveMinutes",
   "time.ago.thirtyMinutes",
 ];
+
+const LOCALE_MAP = { es: "es-ES", en: "en-US", fr: "fr-FR" };
+const ACTIVITY_UNIT_KEYS = {
+  mentions: "mentions",
+  menciones: "mentions",
+  updates: "updates",
+  actualizaciones: "updates",
+};
+
+export function formatTrendActivityLabel({ count, unit = "mentions", locale, t }) {
+  if (count === null || count === undefined || count === "") return "";
+  const numericCount = typeof count === "number" ? count : Number(count);
+  if (!Number.isFinite(numericCount)) return "";
+
+  const localizedLocale = LOCALE_MAP[locale] ?? locale ?? "es-ES";
+  const value = formatNumber(numericCount, { locale: localizedLocale });
+  const unitKey = ACTIVITY_UNIT_KEYS[String(unit).toLowerCase()] ?? "mentions";
+
+  return t(
+    `trends.activity_${numericCount === 1 ? "one" : "other"}`,
+    {
+      count: numericCount,
+      value,
+      unit: t(
+        `trends.units.${unitKey}_${numericCount === 1 ? "one" : "other"}`,
+        {},
+        unitKey
+      ),
+    },
+    `${value} ${unit}`
+  );
+}
+
+const TREND_AGE_HOURS = {
+  "time.ago.eightHours": 8,
+  "time.ago.sixHours": 6,
+  "time.ago.fiveHours": 5,
+  "time.ago.threeHours": 3,
+  "time.ago.twoHours": 2,
+  "time.ago.oneHour": 1,
+  "time.ago.fortyFiveMinutes": 0.75,
+  "time.ago.thirtyMinutes": 0.5,
+};
+
+export function resolveTrendUpdatedAt(trend, position = 0, now = Date.now()) {
+  if (trend?.updatedAt || trend?.lastUpdatedAt) {
+    return trend.updatedAt ?? trend.lastUpdatedAt;
+  }
+
+  const sinceLabelKey = getTrendSinceLabelKey(trend, position);
+  const ageHours = TREND_AGE_HOURS[sinceLabelKey] ?? 1;
+  return new Date(now - ageHours * 60 * 60 * 1000).toISOString();
+}
 
 /**
  * Resolves a trend age label key, falling back to deterministic defaults.

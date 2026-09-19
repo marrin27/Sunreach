@@ -7,13 +7,6 @@ const canonicalTrendsByTab = trendsCollection.reduce((acc, trend) => {
   return acc;
 }, new Map());
 
-function formatMentionsLabel(trend) {
-  if (trend.activityLabel) return trend.activityLabel;
-  if (typeof trend.mentionsCount !== "number") return "";
-  const displayValue = (trend.mentionsCount / 1000).toLocaleString("es-ES", { maximumFractionDigits: 1 });
-  return `${displayValue} mil ${trend.mentionsUnit ?? "menciones"}`;
-}
-
 export function adaptCanonicalTrendToMockTrend(trend = {}) {
   return {
     id: trend._id,
@@ -21,8 +14,9 @@ export function adaptCanonicalTrendToMockTrend(trend = {}) {
     description: trend.description,
     media: trend.media ?? undefined,
     mediaAlt: trend.mediaAlt ?? undefined,
-    activity: formatMentionsLabel(trend),
+    activity: trend.activityLabel ?? null,
     mentionsCount: trend.mentionsCount,
+    mentionsUnit: trend.mentionsUnit ?? "mentions",
     voices: trend.voices ?? [],
   };
 }

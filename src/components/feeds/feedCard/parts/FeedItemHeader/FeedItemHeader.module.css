@@ -3,21 +3,7 @@
 }
 
 .secondaryRow {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0;
-}
-
-.secondaryRow > * + * {
-  margin-left: 8px;
-}
-
-.secondaryRow > * + *::before {
-  content: "·";
-  margin-right: 8px;
-  color: var(--muted-text);
-  font-weight: 500;
+  composes: row from "../../../shared/FeedSecondaryMeta.module.css";
 }
 
 .authorButton:hover .displayName,

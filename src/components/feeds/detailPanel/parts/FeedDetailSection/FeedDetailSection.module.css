@@ -16,41 +16,8 @@
     align-self: flex-start;
 }
 
-.miniBottomRow { 
-    display:flex; 
-    flex-wrap:wrap; 
-    gap:6px; 
-    min-width:0; 
-}
-
-.miniBottomRow { 
-    gap:8px; 
-    font-size:.85rem; 
-    color: var(--muted-text); 
-}
-
 .miniText { 
     composes: text from "../../../shared/FeedItemSurface.module.css";
-}
-
-.miniPageCount{
-    font-weight:500;
-    color:var(--muted-text)
-}
-
-.miniReputationGroup {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-}.miniPageCount{
-    font-weight:500;
-    color:var(--muted-text)
-}
-
-.miniReputationGroup {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
 }
 
 .miniActionsRow{

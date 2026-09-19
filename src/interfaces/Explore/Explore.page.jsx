@@ -10,7 +10,7 @@ import {
   listCommunityVoices,
   listExploreTimelines,
 } from "@/features/explore/repositories/explore.repository";
-import { getTrendSinceLabelKey } from "./feature-data/explore.trends";
+import { formatTrendActivityLabel, getTrendSinceLabelKey } from "./feature-data/explore.trends";
 import { EXPLORE_TABS } from "./feature-data/explore.tabs";
 import { getInitials } from "@/utils/text";
 import ExploreSearchBar from "@/components/bars/ExploreSearchBar";
@@ -26,6 +26,7 @@ import { useViewStateScope } from "@/application/state/context/ViewStateScopeCon
 import { useI18n } from "@/i18n/I18nContext";
 import useExploreController from "./hooks/useExploreController";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
+import EmptyState from "@/components/feedback/EmptyState";
 
 /**
  * ExplorePage component.
@@ -40,7 +41,7 @@ import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 export default function ExplorePage({
   onOpenTrend,
 }) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const viewStateScope = useViewStateScope();
   const resolvedInitialActiveTab =
     viewStateScope?.initialActiveTab ?? "for-you";
@@ -105,6 +106,7 @@ export default function ExplorePage({
 
   const [communityVoices, setCommunityVoices] = useState(INITIAL_COMMUNITY_VOICES);
   const [exploreTimelines, setExploreTimelines] = useState(INITIAL_EXPLORE_TIMELINES);
+  const [visibleTrendCount, setVisibleTrendCount] = useState(EXPLORE_LIMITS.trendItemsMax);
 
   useEffect(() => {
     let isActive = true;
@@ -132,6 +134,10 @@ export default function ExplorePage({
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
+  useEffect(() => {
+    setVisibleTrendCount(EXPLORE_LIMITS.trendItemsMax);
+  }, [activeTab]);
+
   const activeTimeline = useMemo(
     () => exploreTimelines[activeTab] ?? exploreTimelines["for-you"],
     [activeTab,exploreTimelines]
@@ -144,11 +150,10 @@ export default function ExplorePage({
     [t]
   );
 
-  const entriesToDisplay = useMemo(() => {
+  const availableEntries = useMemo(() => {
     const baseEntries = activeTimeline?.entries ?? [];
-    const cappedEntries = baseEntries.slice(0, EXPLORE_LIMITS.trendItemsMax);
-    if (cappedEntries.length > 0) {
-      return cappedEntries;
+    if (baseEntries.length > 0) {
+      return baseEntries;
     }
 
     if (activeTab !== "for-you") {
@@ -169,9 +174,15 @@ export default function ExplorePage({
           originalTrendId: topEntry.id,
         };
       })
-      .filter(Boolean)
-      .slice(0, EXPLORE_LIMITS.trendItemsMax);
+      .filter(Boolean);
   }, [activeTab, activeTimeline, exploreTimelines]);
+
+  const entriesToDisplay = useMemo(
+    () => availableEntries.slice(0, visibleTrendCount),
+    [availableEntries, visibleTrendCount]
+  );
+
+  const hasMoreEntries = visibleTrendCount < availableEntries.length;
 
   const decoratedTimelineEntries = useMemo(
     () => {
@@ -186,8 +197,14 @@ export default function ExplorePage({
         if (shouldIncludeSinceLabel && firstSeenLabel) {
           activityLabelParts.push(firstSeenLabel);
         }
-        if (trend.activity) {
-          activityLabelParts.push(trend.activity);
+        const trendActivityLabel = formatTrendActivityLabel({
+          count: trend.mentionsCount,
+          unit: trend.mentionsUnit,
+          locale,
+          t,
+        });
+        if (trendActivityLabel) {
+          activityLabelParts.push(trendActivityLabel);
         }
         const activityLabel = activityLabelParts.join(" · ");
 
@@ -289,7 +306,18 @@ export default function ExplorePage({
         <div className={styles.timeline}>
           <div className={styles.mainColumn}>
             <section className={styles.trendSection} aria-label={t("explore.trendsSectionLabel", {}, "Featured topics")}>
-              <ul className={styles.trendList}>
+              {availableEntries.length === 0 ? (
+                <EmptyState
+                  icon="fa-solid fa-compass"
+                  iconLabel={t("explore.emptyIconAria", {}, "Explore")}
+                  title={t("explore.emptyTitle", {}, "No topics to show yet.")}
+                  description={t("explore.emptyDescription", {}, "Try another Explore section or search for a topic.")}
+                  actionLabel={t("explore.emptyAction", {}, "View for you")}
+                  onAction={() => handleSelectTab("for-you")}
+                  className={styles.emptyState}
+                />
+              ) : (
+                <ul className={styles.trendList}>
                           {decoratedTimelineEntries.map((trend) => {
                             const voiceUsers = trend.voiceUsers;
                             const hasVoiceUsers = voiceUsers.length > 0;
@@ -374,10 +402,17 @@ export default function ExplorePage({
                               </li>
                             );
                           })}
-              </ul>
-              <button type="button" className={styles.showMore}>
-                {t("explore.showMore", {}, "Show more")}
-              </button>
+                </ul>
+              )}
+              {hasMoreEntries ? (
+                <button
+                  type="button"
+                  className={styles.showMore}
+                  onClick={() => setVisibleTrendCount((count) => count + EXPLORE_LIMITS.trendItemsMax)}
+                >
+                  {t("explore.showMore", {}, "Show more")}
+                </button>
+              ) : null}
             </section>
           </div>
         </div>

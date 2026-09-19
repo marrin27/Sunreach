@@ -18,11 +18,12 @@ describe("adaptCanonicalTrendToMockTrend", () => {
     expect(result.voices).toEqual(["user1", "user2"]);
   });
 
-  it("formats mentions label from count", () => {
+  it("keeps mention counts as numeric data", () => {
     const trend = { _id: "t1", mentionsCount: 2500, mentionsUnit: "menciones" };
     const result = adaptCanonicalTrendToMockTrend(trend);
-    expect(result.activity).toContain("2,5");
-    expect(result.activity).toContain("mil");
+    expect(result.mentionsCount).toBe(2500);
+    expect(result.mentionsUnit).toBe("menciones");
+    expect(result.activity).toBeNull();
   });
 
   it("uses activityLabel when provided", () => {
@@ -31,9 +32,9 @@ describe("adaptCanonicalTrendToMockTrend", () => {
     expect(result.activity).toBe("Trending now");
   });
 
-  it("returns empty activity when no count or label", () => {
+  it("does not invent activity text when no label is provided", () => {
     const result = adaptCanonicalTrendToMockTrend({ _id: "t1" });
-    expect(result.activity).toBe("");
+    expect(result.activity).toBeNull();
   });
 
   it("returns defaults for empty input", () => {

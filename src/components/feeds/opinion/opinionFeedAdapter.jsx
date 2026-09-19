@@ -11,7 +11,7 @@ import {
 import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
 import feedCardStyles from "../feedCard/FeedItemCard.module.css";
-import { avatarClasses, headerClasses } from "../feedCard/feedStyleContract";
+import { avatarClasses, headerClasses, secondaryMetaClasses } from "../feedCard/feedStyleContract";
 import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
@@ -111,7 +111,7 @@ export function useOpinionCardConfig(opinion) {
         body: feedCardStyles.body,
         bodyText: feedCardStyles.bodyText,
         actionsRow: feedCardStyles.actionsRow,
-        pageCountText: styles.metaDetail,
+        pageCountText: secondaryMetaClasses.pages,
         headerClasses,
         avatarClasses,
         mediaClasses: {
@@ -131,7 +131,7 @@ export function useOpinionCardConfig(opinion) {
         forumRole: opinion?.authorForumRole ?? null,
         timeLabel: formatNewsRelativeTimeLabel(feedItem.newsedAt),
         renderSecondary: () => (
-          <>
+          <span className={secondaryMetaClasses.statusGroup}>
             <span className={`${styles.metaBadge} ${opinion?.status === "active" ? styles.statusActive : styles.statusInactive}`.trim()}>
               {status.label}
             </span>
@@ -142,7 +142,7 @@ export function useOpinionCardConfig(opinion) {
               label={integrityState.label}
               icon={integrityState.icon}
             />
-          </>
+          </span>
         ),
       }),
       

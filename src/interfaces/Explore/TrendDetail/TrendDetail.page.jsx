@@ -26,6 +26,7 @@ export default function TrendDetailPage({
   const {
     activeConversationTab,
     activityLabel,
+    lastUpdatedLabel,
     asideRef,
     contentRegionRef,
     detailConversationMode,
@@ -79,7 +80,11 @@ export default function TrendDetailPage({
                             {resolvedTrend ? resolvedTrend.topic : t("explore.trendNotFoundTitle", {}, "Trend not found")}
                           </h1>
                           {resolvedTrend ? (
-                            <p className={styles.detailMeta}>{activityLabel}</p>
+                            <div className={styles.detailMeta}>
+                              <span>{lastUpdatedLabel}</span>
+                              {activityLabel ? <span className={styles.detailMetaSeparator} aria-hidden="true">·</span> : null}
+                              {activityLabel ? <span>{activityLabel}</span> : null}
+                            </div>
                           ) : null}
                         </div>
                       </header>

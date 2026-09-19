@@ -11,6 +11,7 @@
   --three-column-main-gap: 12px;
   --three-column-aside-gap: 20px;
   min-height: 0;
+  min-width: 0;
 }
 
 .listsMain,
@@ -19,6 +20,7 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-width: 0;
 }
 
 .listsColumn,

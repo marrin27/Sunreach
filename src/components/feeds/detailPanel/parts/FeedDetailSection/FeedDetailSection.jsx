@@ -13,6 +13,7 @@ import { getReputationState } from "../../../news/reputationState";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 import NewsReputationBadge from "../../../news/NewsReputationBadge";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote/FeedCommunityNote";
+import { secondaryMetaClasses } from "../../../feedCard/feedStyleContract";
 import styles from "./FeedDetailSection.module.css";
 
 const DETAIL_MEDIA_CLASSES = {
@@ -77,13 +78,13 @@ export default function FeedDetailSection({
   const defaultSecondaryMeta = secondaryMeta ?? (
     <>
       {detailReputationState ? (
-        <span className={styles.miniReputationGroup}>
+        <span className={secondaryMetaClasses.statusGroup}>
           <NewsReputationBadge news={news} t={t} state={detailReputationState} />
-          {detailReputationState.updatedLabel ? <span className={styles.miniPageCount}>{detailReputationState.updatedLabel}</span> : null}
+          {detailReputationState.updatedLabel ? <span className={secondaryMetaClasses.updated}>{detailReputationState.updatedLabel}</span> : null}
         </span>
       ) : null}
-      {pageLabel ? <span className={styles.miniPageCount}>{pageLabel}</span> : null}
-      {!pageLabel && totalPages > 1 ? <span className={styles.miniPageCount}>{t("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}</span> : null}
+      {pageLabel ? <span className={secondaryMetaClasses.pages}>{pageLabel}</span> : null}
+      {!pageLabel && totalPages > 1 ? <span className={secondaryMetaClasses.pages}>{t("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}</span> : null}
     </>
   );
 

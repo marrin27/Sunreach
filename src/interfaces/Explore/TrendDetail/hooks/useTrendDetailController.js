@@ -16,7 +16,9 @@ import {
 import {
   buildTrendDetailNarrative,
   findTrendById,
+  formatTrendActivityLabel,
   getTrendSinceLabelKey,
+  resolveTrendUpdatedAt,
 } from "../../feature-data/explore.trends";
 import { getInitials } from "@/utils/text";
 import { buildTrendNews } from "../feature-data/trendDetail.news";
@@ -33,6 +35,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import { translateStatic } from "@/i18n/translation";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { createTrendDetailFeedBehaviorContract } from "../adapters/trendDetailFeedAdapter";
+import { formatRelativeTime } from "@/utils/date";
 
 export const TREND_DETAIL_CONVERSATION_TABS = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },
@@ -62,7 +65,7 @@ export default function useTrendDetailController({
   initialScrollTop = 0,
   onRememberState,
 }) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const {
     onNavigateSection,
     onLogout,
@@ -155,8 +158,19 @@ export default function useTrendDetailController({
 
   const sinceLabelKey = getTrendSinceLabelKey(trendContext?.trend, trendContext?.index ?? 0);
   const sinceLabel = t(sinceLabelKey, {}, "");
-  const activityLabelParts = [sinceLabel, trendContext?.trend.activity].filter(Boolean);
-  const activityLabel = activityLabelParts.join(" · ");
+  const updatedAt = resolveTrendUpdatedAt(trendContext?.trend, trendContext?.index ?? 0);
+  const updatedRelativeLabel = formatRelativeTime(updatedAt);
+  const lastUpdatedLabel = t(
+    "trends.lastUpdated",
+    { time: updatedRelativeLabel },
+    `Last updated ${updatedRelativeLabel}`
+  );
+  const activityLabel = formatTrendActivityLabel({
+    count: trendContext?.trend.mentionsCount,
+    unit: trendContext?.trend.mentionsUnit,
+    locale,
+    t,
+  });
   const detailNarrative = buildTrendDetailNarrative(resolvedTrend);
 
   useEffect(() => {
@@ -299,6 +313,7 @@ export default function useTrendDetailController({
   return {
     activeConversationTab,
     activityLabel,
+    lastUpdatedLabel,
     asideRef,
     contentRegionRef,
     detailConversationMode,

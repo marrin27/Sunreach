@@ -413,6 +413,7 @@
 }
 
 .metaRowSecondary {
+  composes: row from "../../shared/FeedSecondaryMeta.module.css";
   display: flex;
   align-items: center;
   gap: 10px;

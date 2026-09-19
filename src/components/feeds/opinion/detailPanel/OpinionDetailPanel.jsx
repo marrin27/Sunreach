@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 
 import styles from "./OpinionDetailPanel.module.css";
+import secondaryMetaStyles from "../../shared/FeedSecondaryMeta.module.css";
 import FeedDetailPanel from "../../detailPanel/FeedDetailPanel";
 import { FeedProfileProvider, useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
@@ -230,26 +231,28 @@ const contextOpenProfile = useFeedProfileAction();
   const integrityState = getOpinionIntegrityState(safeOpinion, { t });
   const statusRow = (
     <div className={styles.metaRowSecondary}>
-      <span
-        className={`${styles.metaBadge} ${
-          safeOpinion.status === "active"
-            ? styles.pollStatusActive
-            : styles.pollStatusInactive
-        }`.trim()}
-      >
-        {opinionStatus.label}
+      <span className={secondaryMetaStyles.statusGroup}>
+        <span
+          className={`${styles.metaBadge} ${
+            safeOpinion.status === "active"
+              ? styles.pollStatusActive
+              : styles.pollStatusInactive
+          }`.trim()}
+        >
+          {opinionStatus.label}
+        </span>
+        {specialFormatMetaLabel ? (
+          <span className={styles.metaDetail}>{specialFormatMetaLabel}</span>
+        ) : null}
+        {statusDetailLabel ? (
+          <span className={styles.metaDetail}>{statusDetailLabel}</span>
+        ) : null}
+        <ReputationBadge
+          severity={getOpinionIntegritySeverity(integrityState.status)}
+          label={integrityState.label}
+          icon={integrityState.icon}
+        />
       </span>
-      {specialFormatMetaLabel ? (
-        <span className={styles.metaDetail}>{specialFormatMetaLabel}</span>
-      ) : null}
-      {statusDetailLabel ? (
-        <span className={styles.metaDetail}>{statusDetailLabel}</span>
-      ) : null}
-      <ReputationBadge
-        severity={getOpinionIntegritySeverity(integrityState.status)}
-        label={integrityState.label}
-        icon={integrityState.icon}
-      />
     </div>
   );
 

@@ -5,7 +5,7 @@
  * feeds, profiles, lists, and sidebars.
  */
 
-const NUMBER_FORMATTER = new Intl.NumberFormat("es-ES");
+const DEFAULT_LOCALE = "es-ES";
 
 /**
  * Compact unit thresholds used by `formatNumber`.
@@ -24,21 +24,22 @@ const COMPACT_UNITS = [
  * @param {number|string} value - Numeric value to format.
  * @returns {string} Compact localized number label.
  */
-export function formatNumber(value) {
+export function formatNumber(value, { locale = DEFAULT_LOCALE } = {}) {
   const numericValue = typeof value === "number" ? value : Number(value);
+  const formatter = new Intl.NumberFormat(locale || DEFAULT_LOCALE);
 
   if (!Number.isFinite(numericValue)) {
-    return NUMBER_FORMATTER.format(0);
+    return formatter.format(0);
   }
 
   const absValue = Math.abs(numericValue);
   if (absValue < 1000) {
-    return NUMBER_FORMATTER.format(Math.round(numericValue));
+    return formatter.format(Math.round(numericValue));
   }
 
   let unitIndex = COMPACT_UNITS.findIndex((entry) => absValue >= entry.value);
   if (unitIndex < 0) {
-    return NUMBER_FORMATTER.format(Math.round(numericValue));
+    return formatter.format(Math.round(numericValue));
   }
 
   let unit = COMPACT_UNITS[unitIndex];
@@ -51,7 +52,7 @@ export function formatNumber(value) {
   }
 
   const fractionDigits = Math.abs(scaledValue) < 10 ? 1 : 0;
-  const compactFormatter = new Intl.NumberFormat("es-ES", {
+  const compactFormatter = new Intl.NumberFormat(locale || DEFAULT_LOCALE, {
     minimumFractionDigits: 0,
     maximumFractionDigits: fractionDigits,
   });
