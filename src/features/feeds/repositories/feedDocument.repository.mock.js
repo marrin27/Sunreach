@@ -1,5 +1,5 @@
-import feedsCollection from "../../../../docs/mongodb-model/collections/feeds.json";
-import forumsCollection from "../../../../docs/mongodb-model/collections/forums.json";
+import feedsCollection from "@collections/feeds.json";
+import forumsCollection from "@collections/forums.json";
 import { normalizeNewsShape, normalizeNewsStats } from "@/contracts/normalizers";
 import { canonicalUsersById, canonicalUsersByHandle, getUserIdentity } from "@/dataSource/canonicalUsers";
 import { computeFeedStatsFields } from "@/dataSource/feedStatsFields";

@@ -1,4 +1,4 @@
-import notificationsCollection from "@docs/mongodb-model/collections/notifications.json";
+import notificationsCollection from "@collections/notifications.json";
 
 export function listCanonicalNotifications() {
   return notificationsCollection.map((notification) => ({

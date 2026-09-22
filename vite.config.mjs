@@ -116,7 +116,7 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "src"),
-        "@docs": path.resolve(__dirname, "docs"),
+        "@collections": path.resolve(__dirname, "collections"),
       },
     },
     build: {

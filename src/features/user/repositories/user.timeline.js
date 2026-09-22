@@ -25,7 +25,7 @@ const TIMELINE_HANDLES = [
  *
  * Content, stats, media, and comments (with nested replies) all come from
  * `feeds.json` / `feed_comments.json` via `listCanonicalNews`. Nothing here
- * is hand-authored — a handle with no feeds in the docs collection gets an
+ * is hand-authored — a handle with no feeds in the canonical collection gets an
  * empty timeline, not invented posts.
  *
  * @param {string} handle - User handle.

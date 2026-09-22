@@ -2,17 +2,17 @@ import { listCanonicalLists } from "../canonicalLists";
 import { normalizeListShape, normalizeNewsShape, normalizeUserShape } from "@/contracts";
 import { USER_DATASET } from "@/features/user/repositories/user.mock";
 import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "@/features/feeds/repositories/feedDocument.repository.mock";
-import commentsCollection from "../../../docs/mongodb-model/collections/feed_comments.json";
-import reactionsCollection from "../../../docs/mongodb-model/collections/feed_interactions.json";
-import reportsCollection from "../../../docs/mongodb-model/collections/reports.json";
-import listItemsCollection from "../../../docs/mongodb-model/collections/listItems.json";
-import notificationsCollection from "../../../docs/mongodb-model/collections/notifications.json";
-import usersCollection from "../../../docs/mongodb-model/collections/users.json";
-import forumsCollection from "../../../docs/mongodb-model/collections/forums.json";
-import listsCollection from "../../../docs/mongodb-model/collections/lists.json";
-import forumMembershipsCollection from "../../../docs/mongodb-model/collections/forumMemberships.json";
-import followsCollection from "../../../docs/mongodb-model/collections/follows.json";
-import userSettingsCollection from "../../../docs/mongodb-model/collections/userSettings.json";
+import commentsCollection from "@collections/feed_comments.json";
+import reactionsCollection from "@collections/feed_interactions.json";
+import reportsCollection from "@collections/reports.json";
+import listItemsCollection from "@collections/list_feeds.json";
+import notificationsCollection from "@collections/notifications.json";
+import usersCollection from "@collections/users.json";
+import forumsCollection from "@collections/forums.json";
+import listsCollection from "@collections/user_lists.json";
+import forumMembershipsCollection from "@collections/forum_memberships.json";
+import followsCollection from "@collections/follows.json";
+import userSettingsCollection from "@collections/user_settings.json";
 
 const FORBIDDEN_LEGACY_FIELDS = new Set(["time", "minutesAgo", "postedAt", "newsedAt", "retweets", "replies", "forumOnly", "scope", "author"]);
 const FORBIDDEN_DEPENDENT_COLLECTION_FIELDS = new Set([

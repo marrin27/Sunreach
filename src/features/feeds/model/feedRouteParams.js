@@ -1,5 +1,5 @@
-import usersCollection from "../../../../docs/mongodb-model/collections/users.json";
-import forumsCollection from "../../../../docs/mongodb-model/collections/forums.json";
+import usersCollection from "@collections/users.json";
+import forumsCollection from "@collections/forums.json";
 
 const FEED_TYPES = new Set(["news", "opinion"]);
 const ROUTE_SCOPES = new Set(["u", "f"]);

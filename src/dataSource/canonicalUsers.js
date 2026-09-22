@@ -1,4 +1,4 @@
-import usersCollection from "@docs/mongodb-model/collections/users.json";
+import usersCollection from "@collections/users.json";
 import { getInitials } from "@/utils/text";
 
 const BACKEND_ONLY_USER_FIELDS = new Set([

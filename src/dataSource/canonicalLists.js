@@ -1,5 +1,5 @@
-import listsCollection from "@docs/mongodb-model/collections/lists.json";
-import listItemsCollection from "@docs/mongodb-model/collections/listItems.json";
+import listsCollection from "@collections/lists.json";
+import listItemsCollection from "@collections/listItems.json";
 import { canonicalUsersById } from "./canonicalUsers";
 import { canonicalFeedsById, adaptCanonicalFeedToMockNews } from "./canonicalFeeds";
 import { toArray } from "./collectionUtils";

@@ -1,4 +1,4 @@
-import followsCollection from "@docs/mongodb-model/collections/follows.json";
+import followsCollection from "@collections/follows.json";
 import { canonicalUsersById, canonicalUsersByHandle, normalizeCanonicalHandle } from "./canonicalUsers";
 
 export function listCanonicalFollowingForHandle(handle) {

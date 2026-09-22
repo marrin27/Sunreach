@@ -12,7 +12,7 @@ const FEATURED_SOURCE_HANDLES = ["@monitorciudad", "@agendacultural", "@datapubl
  *
  * Identity and bio always come straight from the canonical user repository —
  * no hand-authored copy, no fallback text. If a bio is empty, it stays
- * empty; that's a signal the docs collection needs it filled in, not
+ * empty; that's a signal the canonical collection needs it filled in, not
  * something to paper over here.
  *
  * @type {Array<Object>}

@@ -2,6 +2,8 @@
 
 This document defines the authoritative rules for mock data in this project.
 
+For collection schemas, relationships, import instructions, and collection editing rules, see [Collections Data Guide](../collections/DATA_GUIDE.md).
+
 Read it before adding, modifying, or referencing any mock data file.
 
 The mock/real split described here is **provisional**. It exists to let the frontend run standalone while backend endpoints come online domain by domain, and it is designed to be deleted in full — env vars, `isMockApiMode()`, every `.mock.js` file — once the backend covers 100% of the app.
@@ -13,12 +15,12 @@ Every rule below exists to make that eventual purge mechanical instead of an arc
 ## Layers
 
 ```text
-docs/mongodb-model/collections/   ← canonical seed data (JSON), shared with the backend
-src/dataSource/                   ← bridge from docs/ JSON into JS entities the frontend can use
+collections/                      ← canonical seed data (JSON), shared with the backend
+src/dataSource/                   ← bridge from collections/ JSON into JS entities the frontend can use
 src/features/<domain>/repositories/ ← domain access layer (the only place *.mock.js may be imported)
 ```
 
-`src/dataSource/` (`canonicalUsers.js`, `canonicalFeeds.js`, `canonicalFollows.js`, `canonicalLists.js`, `canonicalNotifications.js`, `canonicalTrends.js`, plus `collectionUtils.js` / `feedStatsFields.js`) derives JS entities from `docs/mongodb-model/collections/*.json`.
+`src/dataSource/` (`canonicalUsers.js`, `canonicalFeeds.js`, `canonicalFollows.js`, `canonicalLists.js`, `canonicalNotifications.js`, `canonicalTrends.js`, plus `collectionUtils.js` / `feedStatsFields.js`) derives JS entities from `collections/*.json`.
 
 It is entirely mock/dev infrastructure from the frontend's perspective — nothing here should ever be read from the browser once the backend serves this same data over HTTP.
 
@@ -181,7 +183,7 @@ Read `.env` directly.
 Check:
 
 ```text
-docs/mongodb-model/collections/
+collections/
 ```
 
 first.
@@ -311,7 +313,7 @@ and let the build identify anything that was missed.
 Delete:
 
 ```text
-docs/mongodb-model/collections/
+collections/
 ```
 
 and:
@@ -338,7 +340,7 @@ The intended complete migration therefore follows this order:
 5. Repeat until every domain is backed by the API
 6. Run find src -name "*.mock.js" -delete
 7. Remove mock-related environment configuration
-8. Delete docs/mongodb-model/collections/
+8. Delete collections/
 9. Delete src/dataSource/
 10. Remove isMockApiMode() and remaining mock infrastructure
 ```

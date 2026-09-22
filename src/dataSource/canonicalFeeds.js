@@ -1,5 +1,5 @@
-import feedsCollection from "@docs/mongodb-model/collections/feeds.json";
-import commentsCollection from "@docs/mongodb-model/collections/feed_comments.json";
+import feedsCollection from "@collections/feeds.json";
+import commentsCollection from "@collections/feed_comments.json";
 import { getUserIdentity } from "./canonicalUsers";
 import { computeFeedStatsFields } from "./feedStatsFields";
 import { toArray } from "./collectionUtils";

@@ -1,0 +1,213 @@
+// generate-users.js
+// Generates plausible user/account records for app_noticias / Sunreach,
+// matching the exact schema observed in the sample JSON.
+//
+// Design goals for this version:
+// - All content in English.
+// - The vast majority of accounts are "rich" (populated profiles).
+// - Within the rich accounts, fields are varied independently (not just
+//   rich-vs-empty) so the dataset exercises many different shapes:
+//   verified vs not, huge vs tiny stats, avatar-only, cover-only, both,
+//   neither, missing website, missing joined date, empty highlights/tags
+//   despite being otherwise rich, inactive accounts, long vs short bios,
+//   extreme follower counts, etc.
+//
+// Usage:
+//   node generate-users.js [count] > output.json
+//   node generate-users.js 60 > users.json
+
+const { fakerEN: F } = require('@faker-js/faker');
+
+const N = parseInt(process.argv[2] || '30', 10);
+
+// Same placeholder hash style as the real seed dataset.
+const PLACEHOLDER_HASH =
+  '$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ';
+
+const TOPICS = [
+  'Urban mobility', 'Climate alerts', 'Community networks', 'Open data',
+  'Accessibility', 'Coastal volunteering', 'Maritime alerts', 'Fact-checking',
+  'Global coverage', 'Collaborative networks', 'Street culture', 'Emergency response',
+  'Public health', 'Energy', 'Public transit', 'Neighborhood safety',
+  'Local journalism', 'Citizen science', 'Housing', 'Wildlife & nature',
+];
+
+const CITIES_NEIGHBORHOODS = [
+  ['London', 'Hackney'], ['New York', 'Brooklyn'], ['Chicago', 'Wicker Park'],
+  ['Toronto', 'Kensington Market'], ['Dublin', 'Temple Bar'], ['Sydney', 'Newtown'],
+  ['Manchester', 'Northern Quarter'], ['Austin', 'East Side'], ['Seattle', 'Capitol Hill'],
+  ['Berlin', 'Kreuzberg'], ['Vancouver', 'Mount Pleasant'], ['Amsterdam', 'De Pijp'],
+  ['Melbourne', 'Fitzroy'], ['Boston', 'Jamaica Plain'], ['Denver', 'RiNo'],
+];
+
+const ACCOUNT_PREFIXES = [
+  'Alert', 'Radio', 'Daily', 'Monitor', 'Frontline', 'Network', 'Forum',
+  'Climate', 'Hub', 'Data', 'Culture', 'Mobility', 'Relief', 'Community',
+  'Watch', 'Live', 'Signal', 'Grid',
+];
+
+const BIO_POOL = [
+  'Neighborhood network coordinating safety, weather and mobility reports across the city.',
+  'Collaborative, real-time journalism covering summits, urban alerts and live fact-checks.',
+  'Community-run station linking coastal neighborhoods through weather and cultural alerts.',
+  'Citizen team cross-referencing transit, bike and pedestrian data to flag incidents early.',
+  'Neighborhood collective coordinating block-level alerts and tracking public services.',
+  'Independent outlet covering local politics, housing and everyday city life.',
+  'Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.',
+  'Open-data collective visualizing energy, transit and air-quality trends for the region.',
+  'Grassroots climate watch tracking flooding, heatwaves and storm response across boroughs.',
+  'Cultural collective spotlighting independent music, art and pop-up events citywide.',
+];
+
+const HIGHLIGHT_POOL = [
+  'Cross-agency alert system integrated with city transit',
+  'Volunteer emergency channel with a 6-minute average response',
+  'Interactive map of community climate shelters',
+  'Citizen reporter network spanning a dozen districts',
+  'Weekly open community assemblies',
+  'Award-winning accessible transit dashboard',
+  'Verified breaking alerts in under 8 minutes',
+  'Open-data energy consumption dashboard',
+  'Flagship investigative series on housing costs',
+  'Live coverage desk for regional emergencies',
+];
+
+function randomHexId(len) {
+  let s = '';
+  const chars = '0123456789abcdef';
+  for (let i = 0; i < len; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+
+function randomImageUrl() {
+  const year = 2026;
+  const month = String(F.number.int({ min: 1, max: 12 })).padStart(2, '0');
+  return `http://localhost:8000/simulated-media/images/${year}/${month}/${randomHexId(32)}.jpg`;
+}
+
+function joinedDate() {
+  const months = [
+    'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+    'September', 'October', 'November', 'December',
+  ];
+  const year = F.number.int({ min: 2013, max: 2024 });
+  const month = F.helpers.arrayElement(months);
+  return F.datatype.boolean(0.1)
+    ? `Joined ${month} ${year}`
+    : `Member since ${month} ${year}`;
+}
+
+function makeHandle() {
+  const base = F.helpers.arrayElement(ACCOUNT_PREFIXES) + F.word.noun({ length: { min: 4, max: 9 } });
+  return base.replace(/[^a-zA-Z0-9]/g, '');
+}
+
+function makeDisplayName(handle, rich) {
+  if (!rich) return handle;
+  return F.helpers.arrayElement([
+    `${handle} Network`,
+    `${handle} Live`,
+    `${handle} Collective`,
+    `${handle} Community`,
+    handle,
+  ]);
+}
+
+function makeUser() {
+  const handle = makeHandle();
+  const handleNormalized = handle.toLowerCase();
+
+  // 85% of accounts are "rich" profiles; 15% stay minimal, mirroring a
+  // realistic long tail of barely-used accounts while keeping most of the
+  // dataset useful for UI/feature testing.
+  const rich = F.datatype.boolean(0.85);
+
+  // Independent variation flags, so rich accounts don't all look the same —
+  // this is what maximizes test-case coverage.
+  const hasAvatar = rich && F.datatype.boolean(0.75);
+  const hasCover = rich && F.datatype.boolean(0.7);
+  const hasBio = rich && F.datatype.boolean(0.9);
+  const hasWebsite = rich && F.datatype.boolean(0.65);
+  const hasJoined = rich && F.datatype.boolean(0.9);
+  const hasLocation = rich && F.datatype.boolean(0.85);
+  const highlightsCount = rich ? F.number.int({ min: 0, max: 4 }) : 0;
+  const tagsCount = rich ? F.number.int({ min: 0, max: 4 }) : 0;
+  const verified = rich && F.datatype.boolean(0.18);
+  const isActive = F.datatype.boolean(0.95);
+
+  // Stats range spans from just-getting-started to well-established, even
+  // among rich accounts, to test formatting/edge cases (0, small, huge).
+  const statsTier = rich
+    ? F.helpers.arrayElement(['starter', 'growing', 'established', 'major'])
+    : 'none';
+  const statsByTier = {
+    none: { following: 0, followers: 0, news: 0, highlights: 0 },
+    starter: {
+      following: F.number.int({ min: 0, max: 40 }),
+      followers: F.number.int({ min: 0, max: 300 }),
+      news: F.number.int({ min: 0, max: 50 }),
+      highlights: F.number.int({ min: 0, max: 4 }),
+    },
+    growing: {
+      following: F.number.int({ min: 40, max: 250 }),
+      followers: F.number.int({ min: 300, max: 15000 }),
+      news: F.number.int({ min: 50, max: 800 }),
+      highlights: F.number.int({ min: 4, max: 15 }),
+    },
+    established: {
+      following: F.number.int({ min: 100, max: 500 }),
+      followers: F.number.int({ min: 15000, max: 80000 }),
+      news: F.number.int({ min: 500, max: 2500 }),
+      highlights: F.number.int({ min: 10, max: 35 }),
+    },
+    major: {
+      following: F.number.int({ min: 200, max: 1000 }),
+      followers: F.number.int({ min: 80000, max: 300000 }),
+      news: F.number.int({ min: 1500, max: 6000 }),
+      highlights: F.number.int({ min: 25, max: 80 }),
+    },
+  };
+
+  const record = {
+    _id: randomHexId(24),
+    displayName: makeDisplayName(handle, rich),
+    handle: `@${handle}`,
+    avatarUrl: hasAvatar ? randomImageUrl() : null,
+    isVerified: verified,
+    coverImage: hasCover ? randomImageUrl() : null,
+    coverAlt: hasCover
+      ? F.helpers.arrayElement([
+          'Panoramic city skyline under a cloudy sky.',
+          'Newsroom with monitors showing live charts and maps.',
+          'Community assembly inside a neighborhood center.',
+          'Concert stage lit up at dusk in an urban setting.',
+          'Radio studio with microphones facing a city-view window.',
+          'Flooded street with volunteers directing traffic.',
+        ])
+      : '',
+    bio: hasBio ? F.helpers.arrayElement(BIO_POOL) : '',
+    location: hasLocation
+      ? CITIES_NEIGHBORHOODS.map(([c, b]) => `${c} · ${b}`)[
+          F.number.int({ min: 0, max: CITIES_NEIGHBORHOODS.length - 1 })
+        ]
+      : '',
+    website: hasWebsite
+      ? `${handleNormalized}.${F.helpers.arrayElement(['org', 'coop', 'media', 'com', 'net', 'io'])}`
+      : null,
+    joined: hasJoined ? joinedDate() : '',
+    stats: statsByTier[statsTier],
+    reputation: rich ? F.number.int({ min: 0, max: 120 }) : 0,
+    highlights: F.helpers.arrayElements(HIGHLIGHT_POOL, highlightsCount),
+    tags: F.helpers.arrayElements(TOPICS, tagsCount),
+    handleNormalized,
+    email: `${handleNormalized}@news-social.local`,
+    emailNormalized: `${handleNormalized}@news-social.local`,
+    passwordHash: PLACEHOLDER_HASH,
+    isActive,
+  };
+
+  return record;
+}
+
+const users = Array.from({ length: N }, makeUser);
+process.stdout.write(JSON.stringify(users, null, 2));

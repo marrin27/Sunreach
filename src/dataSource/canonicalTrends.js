@@ -1,4 +1,4 @@
-import trendsCollection from "@docs/mongodb-model/collections/trends.json";
+import trendsCollection from "@collections/trends.json";
 
 const canonicalTrendsByTab = trendsCollection.reduce((acc, trend) => {
   const list = acc.get(trend.tabId) ?? [];

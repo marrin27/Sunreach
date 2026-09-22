@@ -16,7 +16,7 @@ export {
 export const NOTIFICATION_NEWS_SEED_DATE = "2024-10-18T10:15:00.000Z";
 
 /**
- * Notification templates derived from docs/mongodb-model/collections.
+ * Notification templates derived from the root collections directory.
  *
  * @type {Array<Object>}
  */

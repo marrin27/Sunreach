@@ -1,7 +1,7 @@
 import { getUserByHandle } from "../../user/repositories/selectors";
 import { MAX_FORUM_RULES } from "./forums.constants";
 import { buildForumRouteId, buildForumRules, hydrateForumMember, nowIso } from "./forums.helpers";
-import rawForums from "@docs/mongodb-model/collections/forums.json";
+import rawForums from "@collections/forums.json";
 
 /**
  * Canonical forum identity fields keyed by routeSlug, derived from docs/.
