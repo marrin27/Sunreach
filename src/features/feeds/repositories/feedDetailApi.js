@@ -114,4 +114,8 @@ export async function fetchFeedRouteDetail(routeParams = {}) {
   return adaptFeedDetailResponse(data, routeParams);
 }
 
+export const adaptPostDetailResponse = adaptFeedDetailResponse;
+export const buildPostDetailPath = buildFeedDetailPath;
+export const fetchPostRouteDetail = fetchFeedRouteDetail;
+
 export { adaptFeedDetailResponse, buildFeedDetailPath };

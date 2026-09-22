@@ -5,3 +5,10 @@
  */
 
 export * from "./feed.schema";
+export {
+	getFeedOwnerSlug as getPostOwnerSlug,
+	getFeedRouteParts as getPostRouteParts,
+	getFeedRouteScope as getPostRouteScope,
+	normalizeFeedType as normalizePostType,
+	normalizeRouteScope as normalizePostRouteScope,
+} from "./feedRouteParams";

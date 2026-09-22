@@ -17,6 +17,9 @@ export const FEED_INTERACTION_RESULT = {
   noop: "NOOP",
 };
 
+export const POST_INTERACTION_ACTION = FEED_INTERACTION_ACTION;
+export const POST_INTERACTION_RESULT = FEED_INTERACTION_RESULT;
+
 /**
  * Checks whether a media object has enough identity to be routed or previewed.
  *
@@ -135,3 +138,5 @@ export function resolveFeedInteraction({
     contract: behaviorContract,
   };
 }
+
+export const resolvePostInteraction = resolveFeedInteraction;

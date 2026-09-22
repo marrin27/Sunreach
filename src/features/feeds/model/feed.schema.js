@@ -1,7 +1,7 @@
 /**
- * Feed entity schema definitions.
+ * Post entity schema definitions.
  *
- * This module documents the public feed shape used by the Feeds feature.
+ * This module documents the public post shape used by the Feeds feature.
  * It is intentionally lightweight and intended for discovery via JSDoc.
  */
 
@@ -31,7 +31,7 @@
  */
 
 /**
- * @typedef {Object} FeedEntity
+ * @typedef {Object} PostEntity
  * @property {string} id
  * @property {string} publicId
  * @property {string} type
@@ -48,4 +48,10 @@
  * @property {FeedAttachment} attachments
  * @property {string|null} media
  * @property {FeedForumInfo|null} forum
+ */
+
+/**
+ * Legacy name retained while individual feed entities migrate to PostEntity.
+ *
+ * @typedef {PostEntity} FeedEntity
  */

@@ -53,3 +53,7 @@ export function createFeedInteractionCapabilities(capabilities = {}) {
     canOpenMedia: Boolean(capabilities?.canOpenMedia),
     canOpenProfile: Boolean(capabilities?.canOpenProfile), };
 }
+
+export const POST_BEHAVIOR_MODE = FEED_BEHAVIOR_MODE;
+export const createPostBehaviorContract = createFeedBehaviorContract;
+export const createPostInteractionCapabilities = createFeedInteractionCapabilities;

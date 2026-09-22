@@ -89,7 +89,7 @@ export default function FeedDetailSection({
   );
 
   return (
-    <section className={styles.miniBlock} aria-label={t("feed.newsContentAria", {}, "Contenido de la noticia")}>
+    <section className={styles.miniBlock} aria-label={t("post.newsContentAria", {}, "Contenido de la noticia")}>
       <div className={styles.miniHeaderRow}>
         <FeedItemHeader
           classes={headerClasses}

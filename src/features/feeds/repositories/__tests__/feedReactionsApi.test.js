@@ -15,7 +15,7 @@ jest.mock("@/api/httpClient", () => ({
   isMockApiMode: jest.fn(),
 }));
 
-describe("feedReactionsApi", () => {
+describe("post reactions api compatibility", () => {
   beforeEach(() => {
     httpClient.delete.mockReset();
     httpClient.post.mockReset();

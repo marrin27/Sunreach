@@ -167,3 +167,8 @@ export async function repostFeedItem(options = {}) {
 
   return normalizeFeedReactionResponse(payload);
 }
+
+export const deletePostVote = deleteFeedItemVote;
+export const normalizePostReactionResponse = normalizeFeedReactionResponse;
+export const repostPost = repostFeedItem;
+export const votePost = voteFeedItem;

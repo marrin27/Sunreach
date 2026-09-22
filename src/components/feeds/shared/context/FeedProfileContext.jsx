@@ -26,4 +26,7 @@ const {
 
 export { FeedProfileProvider, useFeedProfileAction };
 
+export const PostProfileProvider = FeedProfileProvider;
+export const usePostProfileAction = useFeedProfileAction;
+
 export default FeedProfileContext;

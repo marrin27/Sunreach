@@ -16,7 +16,7 @@ jest.mock("../FeedEntityBrowserPage", () => (props) => (
 
 jest.mock("@/interfaces/NotFound", () => () => <div data-testid="not-found" />);
 
-describe("FeedEntityRoute", () => {
+describe("FeedEntityRoute post-entity compatibility", () => {
   beforeEach(() => {
     fetchFeedRouteDetail.mockReset();
   });

@@ -88,3 +88,5 @@ export function adaptFeedEnvelopeItemToNews(item = {}) {
     forum: normalizeFeedForum(item.forum ?? entity.forum),
   });
 }
+
+export const adaptPostEnvelopeItemToNews = adaptFeedEnvelopeItemToNews;

@@ -133,12 +133,12 @@ const contextOpenProfile = useFeedProfileAction();
       className={styles.modalBackdrop}
       role="dialog"
       aria-modal="true"
-      aria-label={t("feed.replyModalLabel", {}, "Reply to post")}
+      aria-label={t("post.replyModalLabel", {}, "Reply to post")}
       onClick={(event) => event.stopPropagation()}
     >
       <div className={styles.replyModalSurface} onClick={(event) => event.stopPropagation()}>
         <header className={styles.replyModalHeader}>
-          <h2 className={styles.replyModalTitle}>{t("feed.actions.reply", {}, "Reply")}</h2>
+          <h2 className={styles.replyModalTitle}>{t("post.actions.reply", {}, "Reply")}</h2>
           <IconButton
             className={styles.replyModalClose}
             icon="fa-solid fa-xmark"
@@ -147,7 +147,7 @@ const contextOpenProfile = useFeedProfileAction();
           />
         </header>
         <div className={styles.replyModalBody}>
-          <article className={styles.replyPreview} aria-label={t("feed.originalPostLabel", {}, "Original post")}>
+          <article className={styles.replyPreview} aria-label={t("post.originalPostLabel", {}, "Original post")}>
             <button
               type="button"
               className={`${styles.replyPreviewAvatar} ${styles.replyPreviewAvatarButton}`.trim()}
@@ -178,7 +178,7 @@ const contextOpenProfile = useFeedProfileAction();
             </div>
           </article>
 
-          <section className={composerClassName} aria-label={t("feed.replyComposerLabel", {}, "Reply composer")}>
+          <section className={composerClassName} aria-label={t("post.replyComposerLabel", {}, "Reply composer")}>
             <div className={styles.replyComposerBody}>
               <div className={styles.replyComposerAvatar} aria-hidden="true">
                 {CURRENT_USER_AVATAR_URL ? (

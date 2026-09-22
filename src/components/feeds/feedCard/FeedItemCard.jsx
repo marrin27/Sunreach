@@ -3,9 +3,9 @@ import { useMemo, useState } from "react";
 import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
 import { useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
 import {
-  deleteFeedItemVote,
-  repostFeedItem,
-  voteFeedItem,
+  deletePostVote,
+  repostPost,
+  votePost,
 } from "@/features/feeds/repositories";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
@@ -16,11 +16,11 @@ import ReplyModal from "../replyModal/ReplyModal";
 import { useFeedItemMediaViewer } from "./hooks/useFeedItemMediaViewer";
 import { normalizeMediaCollection, normalizeMediaItem } from "../shared/media/normalizeMediaItem";
 import {
-  FEED_INTERACTION_ACTION,
-  FEED_INTERACTION_RESULT,
-  resolveFeedInteraction,
+  POST_INTERACTION_ACTION,
+  POST_INTERACTION_RESULT,
+  resolvePostInteraction,
 } from "../behavior/FeedInteractionRouter";
-import { createFeedBehaviorContract } from "../behavior/FeedBehaviorContract";
+import { createPostBehaviorContract } from "../behavior/FeedBehaviorContract";
 import { useI18n } from "@/i18n/I18nContext";
 
 
@@ -44,18 +44,18 @@ const REQUIRED_HEADER_CLASS_KEYS = [
 ];
 
 /**
- * Validates the CSS class contract required by the generic feed card.
+ * Validates the CSS class contract required by the generic post card.
  *
- * Adapter configs own the visual classes for each feed entity type. In
+ * Adapter configs own the visual classes for each post type. In
  * development this guard reports incomplete configs without throwing during
  * render, which keeps concurrent rendering recoverable while still surfacing the
  * contract issue.
  *
  * @param {object} styles Adapter style contract.
- * @param {string} itemType Feed item type being rendered.
+ * @param {string} itemType Post type being rendered.
  * @returns {void}
  */
-function validateFeedStylesContract(styles, itemType) {
+function validatePostStylesContract(styles, itemType) {
   if (process.env.NODE_ENV === "production") {
     return;
   }
@@ -92,7 +92,7 @@ function validateFeedStylesContract(styles, itemType) {
     // to correct the adapter contract during development.
     // eslint-disable-next-line no-console
     console.error(
-      `Invalid feed styles contract for type ${itemType}. Missing: ${missingKeys.join(", ")}`
+      `Invalid post styles contract for type ${itemType}. Missing: ${missingKeys.join(", ")}`
     );
     return;
   }
@@ -103,15 +103,15 @@ const ITEM_TYPE = {
   opinion: "opinion",
 };
 /**
- * Public guard for rendering a generic feed card.
+ * Public guard for rendering a generic post card.
  *
  * The wrapper prevents partially hydrated data from reaching the hook-heavy
  * implementation below, keeping hook order stable while allowing callers to
  * skip incomplete feed entities.
  *
  * @param {object} props
- * @param {object|null} props.item Domain feed entity.
- * @param {object|null} props.feedItem Normalized feed-card entity.
+ * @param {object|null} props.item Domain post entity.
+ * @param {object|null} props.feedItem Normalized post-card entity.
  * @param {object|null} props.config Adapter config for the entity type.
  * @param {Function} props.onOpenProfile Profile open callback.
  * @param {Function} props.onReportToForum Forum report callback.
@@ -119,9 +119,9 @@ const ITEM_TYPE = {
  * actions should be shown.
  * @param {string} [props.className=""] Extra class name for the card root.
  * @param {Function} props.onEditNews Edit callback.
- * @param {object|null} [props.feedBehaviorContract=null] Optional behavior
- * contract overriding default feed interactions.
- * @returns {import("react").ReactElement|null} Feed card or null.
+ * @param {object|null} [props.feedBehaviorContract=null] Compatibility behavior
+ * contract overriding default post interactions.
+ * @returns {import("react").ReactElement|null} Post card or null.
  */
 export default function FeedItemCard({
   item,
@@ -139,7 +139,7 @@ export default function FeedItemCard({
   }
 
   return (
-    <BaseFeedItemCard
+    <BasePostCard
       item={item}
       feedItem={feedItem}
       config={config}
@@ -154,16 +154,16 @@ export default function FeedItemCard({
 }
 
 /**
- * Implements the normalized feed card behavior once required data is present.
+ * Implements the normalized post card behavior once required data is present.
  *
- * This component wires adapter config, feed interaction contracts, media route
+ * This component wires adapter config, post interaction contracts, media route
  * behavior, inline media fallback, profile resolution, reply modal state, and
  * card accessibility into one renderer shared by news and opinions.
  *
  * @param {object} props Normalized feed card props.
  * @returns {import("react").ReactElement} Feed card article.
  */
-function BaseFeedItemCard({
+function BasePostCard({
   item,
   feedItem,
   config,
@@ -179,7 +179,7 @@ function BaseFeedItemCard({
   const reactionPostId = feedItem?.id ?? item?.id ?? item?._id;
   const { t } = useI18n();
 
-  validateFeedStylesContract(styles, itemType)
+  validatePostStylesContract(styles, itemType)
   const mediaItems = useMemo(
     () => (Array.isArray(feedItem.media) ? feedItem.media : []),
     [feedItem.media]
@@ -270,7 +270,7 @@ const contextOpenProfile = useFeedProfileAction();
   const isInteractive = hasContractDetailHandler || typeof handlePrimarySelect === "function";
   const behaviorContract = useMemo(
     () =>
-      createFeedBehaviorContract({
+      createPostBehaviorContract({
         ...feedBehaviorContract,
         entityType: feedBehaviorContract?.entityType ?? itemType,
         onOpenDetail:
@@ -314,14 +314,14 @@ const contextOpenProfile = useFeedProfileAction();
     .join(" ");
 
   const executeDetailOpen = (context = {}) => {
-    const interaction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.card,
+    const interaction = resolvePostInteraction({
+      action: POST_INTERACTION_ACTION.card,
       entity: item,
       contract: behaviorContract,
       capabilities: { canOpenDetail: isInteractive },
     });
 
-    if (interaction.type !== FEED_INTERACTION_RESULT.openDetail) {
+    if (interaction.type !== POST_INTERACTION_RESULT.openDetail) {
       return;
     }
 
@@ -367,8 +367,8 @@ const contextOpenProfile = useFeedProfileAction();
           ...(sourceUserId ? { userId: sourceUserId } : {}),
         }
       : profileSource;
-    const interaction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.profile,
+    const interaction = resolvePostInteraction({
+      action: POST_INTERACTION_ACTION.profile,
       entity: item,
       profile: profileForNavigation,
       contract: behaviorContract,
@@ -377,7 +377,7 @@ const contextOpenProfile = useFeedProfileAction();
       },
     });
 
-    if (interaction.type !== FEED_INTERACTION_RESULT.openProfile) {
+    if (interaction.type !== POST_INTERACTION_RESULT.openProfile) {
       return;
     }
 
@@ -394,8 +394,8 @@ const contextOpenProfile = useFeedProfileAction();
 
     const selectedMediaItem = aggregatedViewerMediaItems[index] ?? normalizedMediaItems[index] ?? null;
     const canOpenMediaRoute = typeof openFeedDetail === "function";
-    const mediaInteraction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.media,
+    const mediaInteraction = resolvePostInteraction({
+      action: POST_INTERACTION_ACTION.media,
       entity: item,
       media: selectedMediaItem,
       contract: behaviorContract,
@@ -403,7 +403,7 @@ const contextOpenProfile = useFeedProfileAction();
     });
 
     if (
-      mediaInteraction.type === FEED_INTERACTION_RESULT.openMedia &&
+      mediaInteraction.type === POST_INTERACTION_RESULT.openMedia &&
       typeof mediaInteraction.contract.onOpenMedia === "function"
     ) {
       const mediaType = selectedMediaItem?.type === "video" ? "video" : "photo";
@@ -435,7 +435,7 @@ const contextOpenProfile = useFeedProfileAction();
   };
 
   const handleVoteFeedItem = ({ value }) =>
-    voteFeedItem({
+    votePost({
       entity: item,
       entityType: itemType,
       postId: reactionPostId,
@@ -443,14 +443,14 @@ const contextOpenProfile = useFeedProfileAction();
     });
 
   const handleDeleteFeedItemVote = () =>
-    deleteFeedItemVote({
+    deletePostVote({
       entity: item,
       entityType: itemType,
       postId: reactionPostId,
     });
 
   const handleRepostFeedItem = () =>
-    repostFeedItem({
+    repostPost({
       entity: item,
       entityType: itemType,
       postId: reactionPostId,

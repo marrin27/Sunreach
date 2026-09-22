@@ -128,6 +128,11 @@ export async function fetchFeedCommentRepliesPage(routeParams = {}, commentId, o
   return normalizePaginatedResponse(data, adaptComment);
 }
 
+export const buildPostCommentsPath = buildFeedCommentsPath;
+export const buildPostCommentRepliesPath = buildCommentRepliesPath;
+export const fetchPostParentCommentsPage = fetchFeedParentCommentsPage;
+export const fetchPostCommentRepliesPage = fetchFeedCommentRepliesPage;
+
 export {
   adaptComment as adaptPaginatedComment,
   appendCursorParams,

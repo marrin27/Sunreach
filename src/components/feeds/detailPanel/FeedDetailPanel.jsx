@@ -172,8 +172,8 @@ const contextOpenProfile = useFeedProfileAction();
   const renderReactionButtons = ({ reaction, onLike, onDislike }) => (
     <>
       <FeedCommentActionButton
-        label={t("feed.actions.like", {}, "Me gusta")}
-        title={t("feed.actions.like", {}, "Me gusta")}
+        label={t("post.actions.like", {}, "Me gusta")}
+        title={t("post.actions.like", {}, "Me gusta")}
         icon="fa-regular fa-thumbs-up"
         activeIcon="fa-solid fa-thumbs-up"
         count={reaction?.likes ?? 0}
@@ -181,8 +181,8 @@ const contextOpenProfile = useFeedProfileAction();
         onClick={onLike}
       />
       <FeedCommentActionButton
-        label={t("feed.actions.dislike", {}, "No me gusta")}
-        title={t("feed.actions.dislike", {}, "No me gusta")}
+        label={t("post.actions.dislike", {}, "No me gusta")}
+        title={t("post.actions.dislike", {}, "No me gusta")}
         icon="fa-regular fa-thumbs-down"
         activeIcon="fa-solid fa-thumbs-down"
         count={reaction?.dislikes ?? 0}
@@ -352,7 +352,7 @@ const contextOpenProfile = useFeedProfileAction();
   };
 
   const detailPanelMain = (
-            <section className={styles.routeMainPanel} aria-label={t("feed.detailSectionLabel", {}, "Post detail")}>
+            <section className={styles.routeMainPanel} aria-label={t("post.detailSectionLabel", {}, "Post detail")}>
               {detailPanelContent}
             </section>
           )

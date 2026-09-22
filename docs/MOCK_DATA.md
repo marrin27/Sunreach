@@ -22,6 +22,10 @@ src/features/<domain>/repositories/ ← domain access layer (the only place *.mo
 
 `src/dataSource/` (`canonicalUsers.js`, `canonicalFeeds.js`, `canonicalFollows.js`, `canonicalLists.js`, `canonicalNotifications.js`, `canonicalTrends.js`, plus `collectionUtils.js` / `feedStatsFields.js`) derives JS entities from `collections/*.json`.
 
+The canonical `feeds` collection stores individual post entities. In frontend
+domain language, each `news` or `opinion` document is a **post**; `feed` remains
+the compatibility and timeline vocabulary for ordered collections.
+
 It is entirely mock/dev infrastructure from the frontend's perspective — nothing here should ever be read from the browser once the backend serves this same data over HTTP.
 
 The whole directory is designed to be deleted as one unit; that is why it lives in its own top-level folder instead of being scattered per domain.

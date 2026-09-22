@@ -87,7 +87,7 @@ export default function FeedCommentComposer({
                 disabled={!value.trim()}
                 onClick={() => onSubmit?.(target)}
               >
-                {t("feed.actions.reply", {}, "Responder")}
+                {t("post.actions.reply", {}, "Responder")}
               </button>
             </div>
           </div>

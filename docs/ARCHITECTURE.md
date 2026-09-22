@@ -10,6 +10,19 @@ PROJECT_NAME is transitioning from local mock repositories to real backend
 endpoints. Some flows already call the backend and other flows still use local
 data while their endpoints do not exist.
 
+### Post and feed vocabulary
+
+The frontend uses two related but different concepts:
+
+- **Post:** one published `news` or `opinion` entity, including its comments,
+  reactions, media, and nested pages.
+- **Feed:** an ordered collection or timeline of posts, such as Home,
+  Following, History, or a forum stream.
+
+The current backend and mock contracts retain legacy names such as `/feeds`,
+`feedId`, and `feedRouteParams`. Those names are compatibility contracts and do
+not change the frontend distinction above.
+
 The architecture must make each transition explicit: a real endpoint replaces
 the equivalent frontend simulation at its data boundary, while temporary mock
 responsibilities stay documented in `docs/BACKEND_TODO.md`.

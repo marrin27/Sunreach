@@ -74,6 +74,13 @@ Examples include:
 
 # Accessibility Features
 
+## Post and Feed Semantics
+
+Individual news and opinion content is referred to as a **post** in component
+labels and accessible names. A **feed** is the ordered timeline that contains
+those posts. Keep post detail, reply, reaction, media, and composer labels
+post-specific; keep feed density and timeline controls feed-specific.
+
 ## Accessibility Preferences
 
 Users can customize their experience through the Accessibility section in Settings.

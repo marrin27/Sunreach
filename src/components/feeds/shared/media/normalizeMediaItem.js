@@ -169,3 +169,7 @@ export function applyFeedEntityMediaContract(entity) {
       : rawPages,
   };
 }
+
+export const applyPostEntityMediaContract = applyFeedEntityMediaContract;
+export const normalizePostMediaItem = normalizeMediaItem;
+export const normalizePostMediaCollection = normalizeMediaCollection;

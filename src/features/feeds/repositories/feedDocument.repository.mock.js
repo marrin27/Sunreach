@@ -162,4 +162,10 @@ export function listFeedDocuments() {
   return feedsCollection;
 }
 
+export const adaptPostDocumentToUiEntity = adaptFeedDocumentToUiEntity;
+export const findPostByIdOrPublicId = findFeedByIdOrPublicId;
+export const findPostByRoute = findFeedByRoute;
+export const listPostDocuments = listFeedDocuments;
+export const resolvePostRouteEntity = resolveFeedRouteEntity;
+
 export { getFeedRouteParts, normalizeFeedType, normalizeRouteScope };

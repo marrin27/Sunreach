@@ -1,7 +1,7 @@
 
 import { createContext, useCallback, useContext, useMemo } from "react";
 
-const FeedInteractionContext = createContext({
+export const FeedInteractionContext = createContext({
   openFeedDetail: null,
   openFeedMedia: null,
   closeFeedSelection: null,
@@ -121,6 +121,10 @@ export function FeedInteractionProvider({
 export function useFeedInteraction() {
   return useContext(FeedInteractionContext);
 }
+
+export const PostInteractionContext = FeedInteractionContext;
+export const PostInteractionProvider = FeedInteractionProvider;
+export const usePostInteraction = useFeedInteraction;
 
 export default FeedInteractionContext;
 

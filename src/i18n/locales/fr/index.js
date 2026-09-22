@@ -51,6 +51,8 @@ const fr = {
   history,
   notifications,
   feed,
+  post: feed,
+  timeline: feed,
   search,
   forum,
   forums,

@@ -9,7 +9,7 @@ jest.mock("@/api/httpClient", () => ({
   isMockApiMode: jest.fn(),
 }));
 
-describe("feed detail api", () => {
+describe("post detail api compatibility", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     isMockApiMode.mockReturnValue(false);

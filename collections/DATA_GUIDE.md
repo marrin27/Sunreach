@@ -73,11 +73,16 @@ Do not introduce a second identity scheme in a collection. Update the canonical 
 
 `feeds.json` combines news and opinion documents. The `type` field is either `news` or `opinion`.
 
+In frontend terminology, each document in this collection is an individual
+post. The collection and relationship names remain `feeds` and `feedId` for
+backend seed/import compatibility; they must not be bulk-renamed as part of the
+frontend vocabulary migration.
+
 - News feeds use global visibility and contain `newsData`.
 - Opinion feeds use `followers` or `forum` visibility and contain `opinionData`.
 - A user-owned opinion uses `container.type: "user"`.
 - A forum-owned opinion uses `container.type: "forum"`.
-- Nested pages inherit the parent feed identity and engagement; they are not independent feeds.
+- Nested pages inherit the parent post identity and engagement; they are not independent posts.
 - Public URLs are built from the container, feed type, and `publicId`.
 
 ## Reactions

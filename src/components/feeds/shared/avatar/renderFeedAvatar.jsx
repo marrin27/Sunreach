@@ -64,3 +64,6 @@ export function getFeedAuthorInitials(displayName, handle) {
   const base = (displayName || handle || "").replace(/^@/, "").trim();
   return getInitials(base) || "??";
  }
+
+export const renderPostAvatar = renderFeedAvatar;
+export const getPostAuthorInitials = getFeedAuthorInitials;

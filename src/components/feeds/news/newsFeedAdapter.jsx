@@ -118,7 +118,7 @@ export function createNewsCardConfig(t) {
   mapItemToNews: (item) => item,
     getPanelProps: () => ({
       entityType: "news",
-      title: tx("feed.newsTitle", {}, "Noticia"),
+      title: tx("post.newsTitle", {}, "Noticia"),
       backButtonAriaLabel: tx("aria.backButton", {}, "Back to previous view"),
     contentComponentProps: {
       showActions: true,

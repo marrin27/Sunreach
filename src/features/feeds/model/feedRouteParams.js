@@ -89,3 +89,9 @@ export function getFeedRouteParts(feed = {}) {
 
   return { scope, ownerSlug, feedType, publicId };
 }
+
+export const getPostOwnerSlug = getFeedOwnerSlug;
+export const getPostRouteScope = getFeedRouteScope;
+export const getPostRouteParts = getFeedRouteParts;
+export const normalizePostType = normalizeFeedType;
+export const normalizePostRouteScope = normalizeRouteScope;

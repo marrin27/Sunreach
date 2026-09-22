@@ -1,17 +1,17 @@
 /**
- * Shared feed action definitions used by news and opinion cards.
+ * Shared post action definitions used by news and opinion cards.
  * @type {Array<Object>}
  */
 const COMMON_ACTIONS = [
-  { key: "replies", labelKey: "feed.actions.reply", icon: "fa-regular fa-comment-dots", activeIcon: "fa-solid fa-comment-dots", interactive: true },
-  { key: "retweets", labelKey: "feed.actions.renews", icon: "fa-regular fa-share-from-square", activeIcon: "fa-solid fa-share-from-square", interactive: true },
-  { key: "likes", labelKey: "feed.actions.like", icon: "fa-regular fa-thumbs-up", activeIcon: "fa-solid fa-thumbs-up", interactive: true },
-  { key: "dislikes", labelKey: "feed.actions.dislike", icon: "fa-regular fa-thumbs-down", activeIcon: "fa-solid fa-thumbs-down", interactive: true },
-  { key: "views", labelKey: "feed.actions.views", icon: "fa-solid fa-chart-simple", activeIcon: "fa-solid fa-chart-simple", interactive: false },
+  { key: "replies", labelKey: "post.actions.reply", icon: "fa-regular fa-comment-dots", activeIcon: "fa-solid fa-comment-dots", interactive: true },
+  { key: "retweets", labelKey: "post.actions.renews", icon: "fa-regular fa-share-from-square", activeIcon: "fa-solid fa-share-from-square", interactive: true },
+  { key: "likes", labelKey: "post.actions.like", icon: "fa-regular fa-thumbs-up", activeIcon: "fa-solid fa-thumbs-up", interactive: true },
+  { key: "dislikes", labelKey: "post.actions.dislike", icon: "fa-regular fa-thumbs-down", activeIcon: "fa-solid fa-thumbs-down", interactive: true },
+  { key: "views", labelKey: "post.actions.views", icon: "fa-solid fa-chart-simple", activeIcon: "fa-solid fa-chart-simple", interactive: false },
 ];
 
 /**
- * Returns common feed action definitions.
+ * Returns common post action definitions.
  *
  * @returns {Array<Object>} Shared feed action config.
  */
@@ -38,12 +38,14 @@ export function opinionExtraActions() {
 }
 
 /**
- * Builds the complete action list for a feed item type.
+ * Builds the complete action list for a post type.
  *
- * @param {string} [type="news"] - Feed item type.
- * @returns {Array<Object>} Action definitions for the feed item.
+ * @param {string} [type="news"] - Post type.
+ * @returns {Array<Object>} Action definitions for the post.
  */
 export function buildFeedItemActions(type = "news") {
   const extras = type === "opinion" ? opinionExtraActions() : newsExtraActions();
   return [...commonActions(), ...extras];
 }
+
+export const buildPostActions = buildFeedItemActions;
