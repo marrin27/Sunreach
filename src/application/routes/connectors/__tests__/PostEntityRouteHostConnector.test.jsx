@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react";
-import FeedEntityRouteHost from "../FeedEntityRouteHostConnector";
+import PostEntityRouteHost from "../PostEntityRouteHostConnector";
 
 const mockUseParams = jest.fn();
 const mockUseSearchParams = jest.fn();
@@ -9,32 +9,33 @@ jest.mock("@/application/routing/clientNavigation", () => ({
   useClientSearchParams: () => mockUseSearchParams(),
 }));
 
-jest.mock("@/application/routes/FeedEntityRoute", () => (props) => (
+jest.mock("@/application/routes/PostEntityRoute", () => (props) => (
   <div data-testid="entity-route" data-props={JSON.stringify(props)} />
 ));
 jest.mock("@/application/routes/FeedMediaRoute", () => (props) => (
   <div data-testid="media-route" data-props={JSON.stringify(props)} />
 ));
 
-describe("FeedEntityRouteHostConnector", () => {
+describe("PostEntityRouteHostConnector", () => {
   beforeEach(() => {
     mockUseParams.mockReturnValue({ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" });
-    mockUseSearchParams.mockReturnValue(new URLSearchParams("returnTo=%2Fhome"));  });
+    mockUseSearchParams.mockReturnValue(new URLSearchParams("returnTo=%2Fhome"));
+  });
 
-  it("renders FeedEntityRoute when media=false", () => {
-    const { getByTestId } = render(<FeedEntityRouteHost scope="u" media={false} />);
+  it("renders PostEntityRoute when media=false", () => {
+    const { getByTestId } = render(<PostEntityRouteHost scope="u" media={false} />);
 
     expect(getByTestId("entity-route")).toBeInTheDocument();
   });
 
   it("renders FeedMediaRoute when media=true", () => {
-    const { getByTestId } = render(<FeedEntityRouteHost scope="u" media />);
+    const { getByTestId } = render(<PostEntityRouteHost scope="u" media />);
 
     expect(getByTestId("media-route")).toBeInTheDocument();
   });
 
   it("passes scope, params, and searchParams to the selected route", () => {
-    const { getByTestId } = render(<FeedEntityRouteHost scope="f" media={false} />);
+    const { getByTestId } = render(<PostEntityRouteHost scope="f" media={false} />);
 
     const passedProps = JSON.parse(getByTestId("entity-route").dataset.props);
     expect(passedProps.scope).toBe("f");

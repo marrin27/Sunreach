@@ -2,8 +2,8 @@ import { formatNewsRelativeTimeLabel } from "@/utils/date";
 import NewsDetailPanel from "./NewsDetailPanel";
 import NewsReputationBadge from "./NewsReputationBadge";
 import TagChip from "../../uiUtils/TagChip";
-import styles from "../feedCard/FeedItemCard.module.css";
-import { avatarClasses, headerClasses, secondaryMetaClasses } from "../feedCard/feedStyleContract";
+import styles from "../feedCard/PostCard.module.css";
+import { avatarClasses, headerClasses, secondaryMetaClasses } from "../feedCard/postStyleContract";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
 import { getReputationState } from "./reputationState";
@@ -54,7 +54,7 @@ export function buildNewsFeedItem(news = {}) {
  * Builds the configuration object used by the generic feed card for news.
  *
  * The config supplies styles, header rendering, avatar rendering, detail panel
- * integration, and action mappings while keeping `FeedItemCard` independent
+ * integration, and action mappings while keeping `PostCard` independent
  * from news-specific presentation details.
  *
  * @param {Function} t Translation function.

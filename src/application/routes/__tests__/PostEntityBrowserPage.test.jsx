@@ -1,5 +1,5 @@
 import { fireEvent, render } from "@testing-library/react";
-import FeedEntityBrowserPage from "../FeedEntityBrowserPage";
+import PostEntityBrowserPage from "../PostEntityBrowserPage";
 import { buildProfileNavigationPath } from "@/application/navigation/bridges/profile/profileNavigation";
 
 const mockNavigate = jest.fn();
@@ -16,7 +16,7 @@ jest.mock("@/application/navigation/bridges/profile/profileNavigation", () => ({
 }));
 
 jest.mock("@/components/feeds", () => ({
-  FeedDetailPanel: (props) => (
+  PostDetailPanel: (props) => (
     <div data-testid="feed-detail-panel">
       <button onClick={props.onBack}>back</button>
       <button onClick={() => props.onOpenProfile({ handle: "@autora" })}>open-profile</button>
@@ -29,23 +29,23 @@ jest.mock("@/components/feeds", () => ({
   ),
 }));
 
-describe("FeedEntityBrowserPage", () => {
+describe("PostEntityBrowserPage", () => {
   beforeEach(() => {
     mockNavigate.mockClear();
     buildProfileNavigationPath.mockReset();
   });
 
-  it("renders FeedDetailPanel for news entities", () => {
-    expect(render(<FeedEntityBrowserPage entityType="news" entity={{ id: "news-1" }} />).getByTestId("feed-detail-panel")).toBeInTheDocument();
+  it("renders PostDetailPanel for news entities", () => {
+    expect(render(<PostEntityBrowserPage entityType="news" entity={{ id: "news-1" }} />).getByTestId("feed-detail-panel")).toBeInTheDocument();
   });
 
   it("renders OpinionDetailPanel for opinion entities", () => {
-    expect(render(<FeedEntityBrowserPage entityType="opinion" entity={{ id: "op-1" }} />).getByTestId("opinion-detail-panel")).toBeInTheDocument();
+    expect(render(<PostEntityBrowserPage entityType="opinion" entity={{ id: "op-1" }} />).getByTestId("opinion-detail-panel")).toBeInTheDocument();
   });
 
   it("navigates to fallbackBackPath (replace) when closing the detail", () => {
     const { getByText } = render(
-      <FeedEntityBrowserPage entityType="news" entity={{ id: "news-1" }} fallbackBackPath="/history/tabs/news" />
+      <PostEntityBrowserPage entityType="news" entity={{ id: "news-1" }} fallbackBackPath="/history/tabs/news" />
     );
 
     fireEvent.click(getByText("back"));
@@ -54,7 +54,7 @@ describe("FeedEntityBrowserPage", () => {
   });
 
   it("uses HOME_PATH when there is no fallbackBackPath", () => {
-    const { getByText } = render(<FeedEntityBrowserPage entityType="news" entity={{ id: "news-1" }} />);
+    const { getByText } = render(<PostEntityBrowserPage entityType="news" entity={{ id: "news-1" }} />);
 
     fireEvent.click(getByText("back"));
 
@@ -64,7 +64,7 @@ describe("FeedEntityBrowserPage", () => {
   it("navigates to the resolved profile path when opening a profile from the detail", () => {
     buildProfileNavigationPath.mockReturnValue("/u/autora");
 
-    const { getByText } = render(<FeedEntityBrowserPage entityType="news" entity={{ id: "news-1" }} />);
+    const { getByText } = render(<PostEntityBrowserPage entityType="news" entity={{ id: "news-1" }} />);
 
     fireEvent.click(getByText("open-profile"));
 

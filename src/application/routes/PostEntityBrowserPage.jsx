@@ -1,12 +1,12 @@
 import { useCallback } from "react";
 import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
-import { FeedDetailPanel, OpinionDetailPanel } from "@/components/feeds";
+import { PostDetailPanel, OpinionDetailPanel } from "@/components/feeds";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { buildProfileNavigationPath } from "@/application/navigation/bridges/profile/profileNavigation";
 import { HOME_PATH } from "@/application/routing/paths";
 
 /**
- * FeedEntityBrowserPage component.
+ * PostEntityBrowserPage component.
  *
  * Renders a standalone route host for feed entity detail pages.
  * Supports opinion detail and generic feed detail panels, plus profile navigation.
@@ -17,7 +17,7 @@ import { HOME_PATH } from "@/application/routing/paths";
  * @param {string|null} [props.fallbackBackPath=null] - Fallback path when closing the detail.
  * @returns {import("react").ReactElement} The feed entity route page.
  */
-export default function FeedEntityBrowserPage({ entityType, entity, fallbackBackPath = null }) {
+export default function PostEntityBrowserPage({ entityType, entity, fallbackBackPath = null }) {
   const navigate = useClientNavigate();
   const location = useClientLocation();
   const pathname = location.pathname ?? "";
@@ -45,7 +45,7 @@ export default function FeedEntityBrowserPage({ entityType, entity, fallbackBack
       {entityType === "opinion" ? (
         <OpinionDetailPanel opinion={entity} onBack={handleBack} onOpenProfile={handleOpenProfile} disableRouteShell={false} />
       ) : (
-        <FeedDetailPanel
+        <PostDetailPanel
           item={entity}
           onBack={handleBack}
           onOpenProfile={handleOpenProfile}

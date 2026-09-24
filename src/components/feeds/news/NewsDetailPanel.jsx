@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 import { createNewsCardConfig } from "./newsFeedAdapter";
-import FeedDetailPanel from "../detailPanel/FeedDetailPanel";
+import PostDetailPanel from "../detailPanel/PostDetailPanel";
 
 /**
  * News-specific adapter for the shared feed detail panel.
@@ -17,5 +17,5 @@ import FeedDetailPanel from "../detailPanel/FeedDetailPanel";
 export default function NewsDetailPanel({ news, disableRouteShell = true, ...props }) {
   const { t } = useI18n();
   const newsConfig = useMemo(() => createNewsCardConfig(t), [t]);
-  return <FeedDetailPanel item={news} config={newsConfig} disableRouteShell={disableRouteShell} {...props} />;
+  return <PostDetailPanel item={news} config={newsConfig} disableRouteShell={disableRouteShell} {...props} />;
 }

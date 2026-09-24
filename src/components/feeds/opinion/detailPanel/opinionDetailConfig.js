@@ -1,4 +1,4 @@
-import { avatarClasses, headerClasses } from "../../feedCard/feedStyleContract";
+import { avatarClasses, headerClasses } from "../../feedCard/postStyleContract";
 
 /**
  * Builds the detail-panel adapter config used by opinion detail views.

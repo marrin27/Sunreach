@@ -5,7 +5,7 @@ import { getFeedAuthorInitials } from "@/components/feeds/shared/avatar/renderFe
 const FEATURED_SOURCE_HANDLES = ["@BilbaoVigilante", "@SevillaMueve", "@RadioCosta"];
 
 /**
- * Returns the standard trend items used in the FeedDetailPanel aside.
+ * Returns the standard trend items used in the PostDetailPanel aside.
  *
  * @returns {Array<Object>} Explore trend items.
  */
@@ -14,7 +14,7 @@ export function buildFeedDetailAsideTrends() {
 }
 
 /**
- * Resolves the featured source profiles shown in the FeedDetailPanel aside.
+ * Resolves the featured source profiles shown in the PostDetailPanel aside.
  *
  * @returns {Array<Object>} Featured source projections.
  */

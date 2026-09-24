@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import styles from "./OpinionDetailPanel.module.css";
 import secondaryMetaStyles from "../../shared/FeedSecondaryMeta.module.css";
-import FeedDetailPanel from "../../detailPanel/FeedDetailPanel";
+import PostDetailPanel from "../../detailPanel/PostDetailPanel";
 import { FeedProfileProvider, useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { buildInitials } from "./opinionDetailFormatters";
@@ -18,7 +18,7 @@ import { resolveNewsedAt } from "@/contracts/dateContract";
  *
  * Opinion detail adds poll/debate/AMA state, stance controls, special-format
  * metadata, and after-news sections while still delegating the base detail
- * layout, comments, reply modal, and media viewer to `FeedDetailPanel`.
+ * layout, comments, reply modal, and media viewer to `PostDetailPanel`.
  *
  * @param {Object} props
  * @param {Object|null} props.opinion Opinion entity to render.
@@ -307,7 +307,7 @@ const contextOpenProfile = useFeedProfileAction();
 
   return (
     <FeedProfileProvider onOpenProfile={resolvedOpenProfile}>
-      <FeedDetailPanel
+      <PostDetailPanel
       className={panelClassName}
       onBack={onBack}
       item={mappedNews}

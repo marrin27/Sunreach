@@ -3,7 +3,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import { buildFeedDetailAsideTrends, buildFeedDetailFeaturedSources } from "./feedDetailAsideModel";
 
 /**
- * Aside for FeedDetailPanel's standalone route shell.
+ * Aside for PostDetailPanel's standalone route shell.
  *
  * @param {Object} props
  * @param {string} [props.searchClassName] - Extra class for the search block.

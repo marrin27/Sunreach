@@ -1,13 +1,13 @@
 import { render } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
-import FeedDetailPanel from "../FeedDetailPanel";
+import PostDetailPanel from "../PostDetailPanel";
 import FeedDetailContentComposer from "../parts/FeedDetailContentComposer/FeedDetailContentComposer";
 import { buildOpinionFeedItem } from "@/components/feeds/opinion/opinionFeedAdapter";
 import buildOpinionDetailConfig from "@/components/feeds/opinion/detailPanel/opinionDetailConfig";
 import {
   avatarClasses,
   headerClasses,
-} from "@/components/feeds/feedCard/feedStyleContract";
+} from "@/components/feeds/feedCard/postStyleContract";
 
 const mockFeedDetailContentComposer = jest.fn(() => null);
 const mockFeedDetailSection = jest.fn(() => null);
@@ -280,10 +280,10 @@ describe("opinion detail style propagation", () => {
     mockFeedDetailSection.mockClear();
   });
 
-  it("passes the shared classes from FeedDetailPanel to FeedDetailContentComposer", () => {
+  it("passes the shared classes from PostDetailPanel to FeedDetailContentComposer", () => {
     render(
       <I18nProvider>
-        <FeedDetailPanel
+        <PostDetailPanel
           item={opinion}
           config={opinionConfig}
           disableRouteShell

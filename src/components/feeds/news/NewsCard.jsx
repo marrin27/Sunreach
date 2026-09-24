@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 import { buildNewsFeedItem, createNewsCardConfig } from "./newsFeedAdapter";
-import FeedItemCard from "../feedCard/FeedItemCard";
+import PostCard from "../feedCard/PostCard";
 
 /**
  * Adapts a canonical news entity into the generic feed card renderer.
@@ -19,7 +19,7 @@ export default function NewsCard({ news, ...props }) {
   const mappedNews = buildNewsFeedItem(news);
 
   return (
-    <FeedItemCard
+    <PostCard
       item={news}
       feedItem={mappedNews}
       config={newsConfig}

@@ -1,8 +1,6 @@
 export { default as FeedItemList } from "./FeedItemList";
-export { default as FeedItemCard, FEED_ITEM_TYPE } from "./feedCard/FeedItemCard";
-export { default as PostCard } from "./feedCard/FeedItemCard";
-export { default as FeedDetailPanel } from "./detailPanel/FeedDetailPanel";
-export { default as PostDetailPanel } from "./detailPanel/FeedDetailPanel";
+export { default as PostCard, FEED_ITEM_TYPE } from "./feedCard/PostCard";
+export { default as PostDetailPanel } from "./detailPanel/PostDetailPanel";
 export { default as NewsCard } from "./news/NewsCard";
 export { default as NewsDetailPanel } from "./news/NewsDetailPanel";
 export { default as OpinionCard } from "./opinion/card/OpinionCard";

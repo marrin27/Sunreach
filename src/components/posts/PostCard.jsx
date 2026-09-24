@@ -8,19 +8,19 @@ import {
   votePost,
 } from "@/features/feeds/repositories";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
-import { FeedMediaViewer } from "../media/FeedMediaViewer";
-import FeedItemHeader from "./parts/FeedItemHeader/FeedItemHeader";
-import FeedItemBody from "./parts/FeedItemBody/FeedItemBody";
-import FeedItemSecondaryMenu from "./parts/FeedItemSecondaryMenu/FeedItemSecondaryMenu";
-import ReplyModal from "../replyModal/ReplyModal";
-import { useFeedItemMediaViewer } from "./hooks/useFeedItemMediaViewer";
-import { normalizeMediaCollection, normalizeMediaItem } from "../shared/media/normalizeMediaItem";
+import { FeedMediaViewer } from "@/components/feeds/media/FeedMediaViewer";
+import FeedItemHeader from "@/components/feeds/feedCard/parts/FeedItemHeader/FeedItemHeader";
+import FeedItemBody from "@/components/feeds/feedCard/parts/FeedItemBody/FeedItemBody";
+import FeedItemSecondaryMenu from "@/components/feeds/feedCard/parts/FeedItemSecondaryMenu/FeedItemSecondaryMenu";
+import ReplyModal from "@/components/feeds/replyModal/ReplyModal";
+import { useFeedItemMediaViewer } from "@/components/feeds/feedCard/hooks/useFeedItemMediaViewer";
+import { normalizeMediaCollection, normalizeMediaItem } from "@/components/feeds/shared/media/normalizeMediaItem";
 import {
   POST_INTERACTION_ACTION,
   POST_INTERACTION_RESULT,
   resolvePostInteraction,
-} from "../behavior/FeedInteractionRouter";
-import { createPostBehaviorContract } from "../behavior/FeedBehaviorContract";
+} from "@/components/feeds/behavior/FeedInteractionRouter";
+import { createPostBehaviorContract } from "@/components/feeds/behavior/FeedBehaviorContract";
 import { useI18n } from "@/i18n/I18nContext";
 
 
@@ -123,7 +123,7 @@ const ITEM_TYPE = {
  * contract overriding default post interactions.
  * @returns {import("react").ReactElement|null} Post card or null.
  */
-export default function FeedItemCard({
+export default function PostCard({
   item,
   feedItem,
   config,

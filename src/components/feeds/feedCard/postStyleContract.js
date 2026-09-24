@@ -1,4 +1,4 @@
-import styles from "./FeedItemCard.module.css";
+import styles from "./PostCard.module.css";
 import secondaryMetaStyles from "../shared/FeedSecondaryMeta.module.css";
 
 export const headerClasses = {
@@ -27,9 +27,9 @@ export const secondaryMetaClasses = {
   pages: secondaryMetaStyles.pages,
 };
 
-export const feedStyleContract = {
+export const postStyleContract = {
   headerClasses,
   avatarClasses,
 };
 
-export default feedStyleContract;
+export default postStyleContract;

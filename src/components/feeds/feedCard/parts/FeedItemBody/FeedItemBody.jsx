@@ -13,7 +13,7 @@ import { getReputationState } from "../../../news/reputationState";
  *
  * The body owns the card-level media preview, link preview fallback, community
  * note entry point, and action bar wiring. It receives behavior callbacks from
- * `FeedItemCard` so body controls can stop propagation without knowing the
+ * `PostCard` so body controls can stop propagation without knowing the
  * route implementation.
  *
  * @param {object} props

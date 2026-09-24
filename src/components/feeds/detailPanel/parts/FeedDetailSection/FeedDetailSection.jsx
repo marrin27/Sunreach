@@ -13,7 +13,7 @@ import { getReputationState } from "../../../news/reputationState";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 import NewsReputationBadge from "../../../news/NewsReputationBadge";
 import FeedCommunityNote from "../../../shared/FeedCommunityNote/FeedCommunityNote";
-import { secondaryMetaClasses } from "../../../feedCard/feedStyleContract";
+import { secondaryMetaClasses } from "../../../feedCard/postStyleContract";
 import styles from "./FeedDetailSection.module.css";
 
 const DETAIL_MEDIA_CLASSES = {

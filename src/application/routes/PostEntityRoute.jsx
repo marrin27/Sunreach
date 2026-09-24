@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useClientSearchParams } from "@/application/routing/clientNavigation";
-import FeedEntityBrowserPage from "./FeedEntityBrowserPage";
+import PostEntityBrowserPage from "./PostEntityBrowserPage";
 import { resolveDetailBackPathFromSearchParams } from "@/application/navigation/bridges/feed/feedNavigationPaths";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { fetchFeedRouteDetail } from "@/features/feeds/repositories";
@@ -12,7 +12,7 @@ import NotFoundPage from "@/interfaces/NotFound";
  * It owns the `/u|f/{ownerSlug}/{news|opinion}/{publicId}` contract so route
  * files stay thin and validation is identical for user and forum containers.
  */
-export default function FeedEntityRoute({ scope, params }) {
+export default function PostEntityRoute({ scope, params }) {
   const searchParams = useClientSearchParams();
   const [resolved, setResolved] = useState(null);
   const [status, setStatus] = useState("loading");
@@ -55,7 +55,7 @@ export default function FeedEntityRoute({ scope, params }) {
   }
 
   return (
-    <FeedEntityBrowserPage
+    <PostEntityBrowserPage
       entityType={resolved.entityType}
       entity={resolved.entity}
       fallbackBackPath={fallbackBackPath}

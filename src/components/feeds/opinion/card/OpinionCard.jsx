@@ -1,6 +1,6 @@
 import { FeedProfileProvider, useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
 import { buildOpinionFeedItem, useOpinionCardConfig } from "../opinionFeedAdapter";
-import FeedItemCard from "../../feedCard/FeedItemCard";
+import PostCard from "../../feedCard/PostCard";
 
 /**
  * Renders an opinion through the shared feed card renderer.
@@ -26,7 +26,7 @@ export default function OpinionCard({ opinion, onOpenProfile, ...props }) {
 
   return (
     <FeedProfileProvider onOpenProfile={resolvedOpenProfile}>
-      <FeedItemCard
+      <PostCard
         item={opinion}
         feedItem={feedItem}
         config={config}

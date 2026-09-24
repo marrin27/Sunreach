@@ -11,9 +11,9 @@ import {
 import buildOpinionDetailConfig from "@/components/feeds/opinion/detailPanel/opinionDetailConfig";
 import {
   avatarClasses,
-  feedStyleContract,
+  postStyleContract,
   headerClasses,
-} from "@/components/feeds/feedCard/feedStyleContract";
+} from "@/components/feeds/feedCard/postStyleContract";
 
 const translate = (_key, _vars, fallback) => fallback ?? "translated";
 
@@ -54,7 +54,7 @@ const opinion = {
 
 describe("feed header style contract", () => {
   it("exports the shared header and avatar class groups", () => {
-    expect(feedStyleContract).toEqual({ headerClasses, avatarClasses });
+    expect(postStyleContract).toEqual({ headerClasses, avatarClasses });
     expect(Object.keys(avatarClasses)).toEqual([
       "avatarClassName",
       "avatarImageClassName",

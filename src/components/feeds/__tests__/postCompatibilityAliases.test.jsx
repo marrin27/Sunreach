@@ -3,8 +3,6 @@ jest.mock("@/dataSource/canonicalLists", () => ({
 }));
 
 import {
-  FeedDetailPanel,
-  FeedItemCard,
   FeedMediaViewer,
   FeedVideoPlayer,
   PostCard,
@@ -17,8 +15,6 @@ import {
 
 describe("post component compatibility aliases", () => {
   it("preserves the existing feed component implementations", () => {
-    expect(PostCard).toBe(FeedItemCard);
-    expect(PostDetailPanel).toBe(FeedDetailPanel);
     expect(PostMediaViewer).toBe(FeedMediaViewer);
     expect(PostVideoPlayer).toBe(FeedVideoPlayer);
     expect(buildPostActions).toBe(buildFeedItemActions);

@@ -47,7 +47,7 @@ const SignUpViewRouteStandalone = lazy(() =>
 );
 const ForumsRoute = lazy(() => import("@/application/routes/connectors/ForumsRouteConnector"));
 const ScopedProfileRoute = lazy(() => import("@/application/routes/connectors/ScopedProfileRouteConnector"));
-const FeedEntityRouteHost = lazy(() => import("@/application/routes/connectors/FeedEntityRouteHostConnector"));
+const PostEntityRouteHost = lazy(() => import("@/application/routes/connectors/PostEntityRouteHostConnector"));
 const NotFoundPage = lazy(() => import("@/interfaces/NotFound"));
 
 function useCurrentRoute() {
@@ -235,10 +235,10 @@ export default function AppRouter() {
         <Route path="/lists/:listId" element={<ListsRoute />} />
         <Route path="/settings" element={<SettingsRoute />} />
         <Route path="/settings/:section" element={<SettingsRoute />} />
-        <Route path="/u/:ownerSlug/:feedType/:publicId" element={<FeedEntityRouteHost scope="u" />} />
-        <Route path="/u/:ownerSlug/:feedType/:publicId/:mediaType/:mediaId" element={<FeedEntityRouteHost scope="u" media />} />
-        <Route path="/f/:ownerSlug/:feedType/:publicId" element={<FeedEntityRouteHost scope="f" />} />
-        <Route path="/f/:ownerSlug/:feedType/:publicId/:mediaType/:mediaId" element={<FeedEntityRouteHost scope="f" media />} />
+        <Route path="/u/:ownerSlug/:feedType/:publicId" element={<PostEntityRouteHost scope="u" />} />
+        <Route path="/u/:ownerSlug/:feedType/:publicId/:mediaType/:mediaId" element={<PostEntityRouteHost scope="u" media />} />
+        <Route path="/f/:ownerSlug/:feedType/:publicId" element={<PostEntityRouteHost scope="f" />} />
+        <Route path="/f/:ownerSlug/:feedType/:publicId/:mediaType/:mediaId" element={<PostEntityRouteHost scope="f" media />} />
         <Route path="/u/:handle/tabs/:tab" element={<ScopedProfileRoute withTab />} />
         <Route path="/u/:handle" element={<ScopedProfileRoute />} />
         <Route path="*" element={<HostedRoute><NotFoundPage /></HostedRoute>} />

@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react";
-import FeedEntityRoute from "../FeedEntityRoute";
+import PostEntityRoute from "../PostEntityRoute";
 import { fetchFeedRouteDetail } from "@/features/feeds/repositories";
 
 jest.mock("@/features/feeds/repositories", () => ({
@@ -10,13 +10,13 @@ jest.mock("@/application/routing/clientNavigation", () => ({
   useClientSearchParams: () => new URLSearchParams(),
 }));
 
-jest.mock("../FeedEntityBrowserPage", () => (props) => (
+jest.mock("../PostEntityBrowserPage", () => (props) => (
   <div data-testid="entity-page" data-entity-type={props.entityType} />
 ));
 
 jest.mock("@/interfaces/NotFound", () => () => <div data-testid="not-found" />);
 
-describe("FeedEntityRoute post-entity compatibility", () => {
+describe("PostEntityRoute compatibility", () => {
   beforeEach(() => {
     fetchFeedRouteDetail.mockReset();
   });
@@ -25,17 +25,17 @@ describe("FeedEntityRoute post-entity compatibility", () => {
     fetchFeedRouteDetail.mockReturnValue(new Promise(() => {}));
 
     const { container } = render(
-      <FeedEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />
+      <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />
     );
 
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("renders FeedEntityBrowserPage when the entity resolves", async () => {
+  it("renders PostEntityBrowserPage when the entity resolves", async () => {
     fetchFeedRouteDetail.mockResolvedValue({ entityType: "news", entity: { id: "news-1" } });
 
     const { findByTestId } = render(
-      <FeedEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />
+      <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />
     );
 
     expect((await findByTestId("entity-page")).dataset.entityType).toBe("news");
@@ -45,7 +45,7 @@ describe("FeedEntityRoute post-entity compatibility", () => {
     fetchFeedRouteDetail.mockResolvedValue(null);
 
     const { findByTestId } = render(
-      <FeedEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "x" }} />
+      <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "x" }} />
     );
 
     expect(await findByTestId("not-found")).toBeInTheDocument();
@@ -55,7 +55,7 @@ describe("FeedEntityRoute post-entity compatibility", () => {
     fetchFeedRouteDetail.mockRejectedValue(new Error("network error"));
 
     const { findByTestId } = render(
-      <FeedEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />
+      <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />
     );
 
     expect(await findByTestId("not-found")).toBeInTheDocument();

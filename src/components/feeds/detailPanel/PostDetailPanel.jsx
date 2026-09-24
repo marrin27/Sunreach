@@ -1,5 +1,5 @@
 import { useMemo, useRef } from "react";
-import styles from "./FeedDetailPanel.module.css";
+import styles from "./PostDetailPanel.module.css";
 import FeedCommentActionButton from "../comments/parts/FeedCommentActionButton/FeedCommentActionButton";
 import FeedDetailHeader from "./parts/FeedDetailHeader/FeedDetailHeader";
 import FeedDetailMeta from "./parts/FeedDetailMeta/FeedDetailMeta";
@@ -40,7 +40,7 @@ import { applyFeedEntityMediaContract } from "../shared/media/normalizeMediaItem
  * @param {Function} [props.onOpenProfile] Profile open override.
  * @returns {JSX.Element|null}
  */
-export function FeedDetailPanel({
+export function PostDetailPanel({
   className = "",
   title = "",
   backButtonAriaLabel = "",
@@ -391,4 +391,4 @@ const contextOpenProfile = useFeedProfileAction();
   );
 }
 
-export default FeedDetailPanel;
+export default PostDetailPanel;

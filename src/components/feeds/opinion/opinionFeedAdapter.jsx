@@ -10,8 +10,8 @@ import {
 } from "./pollState";
 import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
-import feedCardStyles from "../feedCard/FeedItemCard.module.css";
-import { avatarClasses, headerClasses, secondaryMetaClasses } from "../feedCard/feedStyleContract";
+import feedCardStyles from "../feedCard/PostCard.module.css";
+import { avatarClasses, headerClasses, secondaryMetaClasses } from "../feedCard/postStyleContract";
 import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
@@ -58,7 +58,7 @@ export function buildOpinionFeedItem(opinion = {}) {
  *
  * The hook subscribes to poll state and folds opinion-specific status, format,
  * poll rendering, avatar rendering, and detail-panel integration into the
- * adapter contract consumed by `FeedItemCard`.
+ * adapter contract consumed by `PostCard`.
  *
  * @param {object} opinion Domain opinion entity.
  * @returns {object} Feed card configuration for opinion entities.

@@ -6,9 +6,9 @@ import { createProfileOpenContext } from "./createProfileOpenContext";
  *
  * Previously split into NewsProfileContext/OpinionProfileContext, but no real
  * caller ever gave News and Opinion different handlers: every actual usage
- * (Profile.page.jsx, ForumDetail.page.jsx, FeedDetailPanel.jsx,
+ * (Profile.page.jsx, ForumDetail.page.jsx, PostDetailPanel.jsx,
  * FeedMediaViewer.jsx) wraps both with the identical callback. Meanwhile
- * FeedItemCard.jsx — the single generic renderer for both types — only ever
+ * PostCard.jsx — the single generic renderer for both types — only ever
  * read the News context, regardless of the item's actual type. Splitting the
  * context bought nothing and created a real footgun: wrapping only one of
  * the two silently broke profile opening depending on which internal
