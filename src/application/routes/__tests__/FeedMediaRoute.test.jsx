@@ -1,12 +1,12 @@
 import { render } from "@testing-library/react";
 import FeedMediaRoute from "../FeedMediaRoute";
-import { resolveFeedRouteEntity } from "@/features/feeds/repositories";
+import { resolveFeedRouteEntity } from "@/features/posts/repositories";
 
-jest.mock("@/features/feeds/repositories", () => ({
+jest.mock("@/features/posts/repositories", () => ({
   resolveFeedRouteEntity: jest.fn(),
 }));
 
-jest.mock("@/application/navigation/bridges/feed/feedMediaRouteUtils", () => ({
+jest.mock("@/application/navigation/bridges/post/feedMediaRouteUtils", () => ({
   resolveMediaSelection: jest.fn(),
 }));
 
@@ -16,7 +16,7 @@ jest.mock("../FeedMediaBrowserPage", () => (props) => (
 
 jest.mock("@/interfaces/NotFound", () => () => <div data-testid="not-found" />);
 
-const { resolveMediaSelection } = jest.requireMock("@/application/navigation/bridges/feed/feedMediaRouteUtils");
+const { resolveMediaSelection } = jest.requireMock("@/application/navigation/bridges/post/feedMediaRouteUtils");
 
 describe("FeedMediaRoute", () => {
   beforeEach(() => {

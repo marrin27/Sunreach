@@ -10,15 +10,15 @@ import { sanitizeNonMediaReturnPath } from "./nonMediaReturnPath";
 
 
 /**
- * Synchronizes feed detail selection with browser routes and media viewer routes.
+ * Synchronizes post detail selection with browser routes and media viewer routes.
  *
  * The hook owns the route-side behavior for opening media, preserving the
  * non-media return route, and restoring scroll after closing media. UI state
- * changes still flow through the feed interaction contract passed by callers.
+ * changes still flow through the post interaction contract passed by callers.
  *
  * @param {Object} config - Route bridge config.
- * @param {string|number} config.selectedNewsId - Active feed entity id.
- * @param {string} [config.selectedEntityType="news"] - Active feed entity type.
+ * @param {string|number} config.selectedNewsId - Active post entity id.
+ * @param {string} [config.selectedEntityType="news"] - Active post entity type.
  * @param {Object|null} [config.routeContext=null] - Explicit handle/forum route context.
  * @param {React.RefObject<HTMLElement>} config.scrollContainerRef - Scroll container to restore.
  * @param {React.MutableRefObject<number>} config.latestScrollTopRef - Latest known scroll position.

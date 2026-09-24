@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo } from "react";
 
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
-import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useI18n } from "@/i18n/I18nContext";
 import useDetailSelection from "@/hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "@/features/lists/repositories/lists.repository";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
-import { getOpinionsByUserHandle } from "@/features/feeds/entities/opinion";
+import { getOpinionsByUserHandle } from "@/features/posts/entities/opinion";
 import { getListDisplayName } from "@/features/lists/model/listFormatting";
 import { createProfileFeedBehaviorContract } from "../../../adapters/ProfileFeedAdapter";
 import { buildProfileTabPath } from "@/application/routing/viewPaths";
@@ -15,7 +15,7 @@ import { buildProfileTabPath } from "@/application/routing/viewPaths";
 /**
  * Controls Profile timeline tabs, embedded detail fallback, and list actions.
  *
- * Profile timelines can open routed feed detail when the app shell supports it,
+ * Profile timelines can open routed post detail when the app shell supports it,
  * or fall back to local embedded detail state. The hook also derives profile
  * opinions and lists using the canonical repositories.
  *
@@ -25,7 +25,7 @@ import { buildProfileTabPath } from "@/application/routing/viewPaths";
  * @param {Function} options.onTabChange - Parent tab change callback.
  * @param {Function} options.onRememberState - Parent state persistence callback.
  * @param {Function} options.onDetailVisibilityChange - Reports embedded detail visibility.
- * @returns {Object} Timeline data, feed contracts, selected detail state, and handlers.
+ * @returns {Object} Timeline data, post contracts, selected detail state, and handlers.
  */
 export default function useProfileTimelineController({
   profile,
@@ -105,8 +105,8 @@ export default function useProfileTimelineController({
         return null;
       }
 
-      // Feed detail routes need a scope context so profile-owned entities close
-      // back into `/@handle/...` instead of the generic feed route.
+      // Post detail routes need a scope context so profile-owned entities close
+      // back into `/@handle/...` instead of the generic post route.
       return {
         handle: String(handleValue).replace(/^@+/, ""),
         scopeType: "handle",
@@ -146,7 +146,7 @@ export default function useProfileTimelineController({
         openFeedDetail,
         resolveRouteContext: buildProfileRouteContext,
         originPath: buildProfileTabPath(profile?.handle, activeTab),
-        // Fallback is only used when routed feed detail is unavailable, keeping
+        // Fallback is only used when routed post detail is unavailable, keeping
         // the same comment/conversation options in local state.
         onFallbackDetail: (news, options = {}) => openDetail(news.id, options),
         afterOpen: (news) => onRememberState?.({ selectedNewsId: news.id, selectedOpinionId: null }),

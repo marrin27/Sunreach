@@ -2,7 +2,7 @@ import {
   DEFAULT_OPINION_INTEGRITY_STATUS,
   OPINION_INTEGRITY_STATUS,
   isValidOpinionIntegrityStatus,
-} from "@/features/feeds/entities/opinion/opinionIntegrityStatus";
+} from "@/features/posts/entities/opinion/opinionIntegrityStatus";
 
 const STATUS_CONFIG = {
   [OPINION_INTEGRITY_STATUS.NORMAL]: {

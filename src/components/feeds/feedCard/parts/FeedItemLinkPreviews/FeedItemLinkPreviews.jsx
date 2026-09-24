@@ -3,7 +3,7 @@ import { getLinkPreviewData } from "../../../shared/linkPreviews/linkPreviewData
 import styles from "../../../shared/linkPreviews/LinkPreviewCard.module.css";
 
 /**
- * Renders normalized link preview cards for a feed item.
+ * Renders normalized link preview cards for a post item.
  *
  * Link metadata and presentation are fully owned here — cards, detail panels,
  * and compact rows share the exact same markup and styles for a URL instead
@@ -11,7 +11,7 @@ import styles from "../../../shared/linkPreviews/LinkPreviewCard.module.css";
  * sync with the source styles.
  *
  * @param {Object} props
- * @param {Array<string|Object>} [props.links=[]] Raw links from feed attachments.
+ * @param {Array<string|Object>} [props.links=[]] Raw links from post attachments.
  * @param {Function} [props.onLinkClick] Optional click handler used to stop row navigation.
  * @param {number} [props.maxItems=1] Maximum number of preview cards to render.
  * @returns {JSX.Element|null}

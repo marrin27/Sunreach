@@ -1,5 +1,5 @@
 /**
- * Builds secondary menu items for feed content.
+ * Builds secondary menu items for post content.
  *
  * Labels are represented with i18n keys and params so renderers can localize the
  * visible text. Unknown actions currently close the menu through the provided

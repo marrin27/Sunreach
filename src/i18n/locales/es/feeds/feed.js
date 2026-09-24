@@ -1,9 +1,9 @@
 /**
- * Spanish locale namespace for `feed`.
+ * Spanish locale namespace for `post`.
  *
  * @type {Record<string, unknown>}
  */
-const feed = {
+const post = {
   actions: {
     reply: "Responder",
     renews: "Renovar",
@@ -81,4 +81,4 @@ const feed = {
   detailSectionLabel: "Detalle de publicación",
 };
 
-export default feed;
+export default post;

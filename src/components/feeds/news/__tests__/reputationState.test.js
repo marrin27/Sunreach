@@ -1,5 +1,5 @@
 import { getReputationState } from "../reputationState";
-import { NEWS_REPUTATION_STATUS } from "@/features/feeds/entities/news/reputationStatus";
+import { NEWS_REPUTATION_STATUS } from "@/features/posts/entities/news/reputationStatus";
 
 jest.mock("@/utils/date", () => ({
   formatRelativeTime: jest.fn((_date, _opts) => "hace 2h"),

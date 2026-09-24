@@ -1,7 +1,7 @@
 import ReplyModal from "../../../replyModal/ReplyModal";
 
 /**
- * Hosts the reply modal for feed detail conversations.
+ * Hosts the reply modal for post detail conversations.
  *
  * The footer returns nothing for read-only/detail variants that hide
  * conversation UI, keeping modal ownership tied to the conversation surface.

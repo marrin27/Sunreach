@@ -1,7 +1,7 @@
 /**
- * Shared feed navigation contract.
+ * Shared post navigation contract.
  *
- * This module is the bridge between UI feed adapters and route-level detail
+ * This module is the bridge between UI post adapters and route-level detail
  * pages. It captures the opener's view memory before navigation, normalizes
  * legacy origin payloads, and gives every close action one return-path contract.
  */
@@ -14,7 +14,7 @@ import {
   sanitizeRouteSegment,
 } from "@/application/navigation/originViewPaths";
 import FeedRouteService from "./feedRouteService";
-import { resolveFeedEntity } from "@/features/feeds/repositories/feedEntity.repository";
+import { resolveFeedEntity } from "@/features/posts/repositories/feedEntity.repository";
 import { HOME_PATH } from "@/application/routing/paths";
 
 /**
@@ -38,10 +38,10 @@ function asObject(value) {
 }
 
 /**
- * Extracts a feed selection from legacy detail-origin fields.
+ * Extracts a post selection from legacy detail-origin fields.
  *
  * @param {Object} [source={}] - Detail origin-like source.
- * @returns {Object|null} Feed selection for news/opinion ids, or null.
+ * @returns {Object|null} Post selection for news/opinion ids, or null.
  */
 function readSelectionFromDetailOrigin(source = {}) {
   const input = asObject(source);
@@ -60,9 +60,9 @@ function readSelectionFromDetailOrigin(source = {}) {
 }
 
 /**
- * Builds the state payload used to persist selected feed entity data.
+ * Builds the state payload used to persist selected post entity data.
  *
- * @param {Object|null} selection - Feed selection candidate.
+ * @param {Object|null} selection - Post selection candidate.
  * @returns {Object} Page-memory selection payload.
  */
 function buildSelectionStatePayload(selection) {
@@ -83,7 +83,7 @@ function buildSelectionStatePayload(selection) {
 /**
  * Builds legacy detail-origin id fields from normalized selection state.
  *
- * @param {Object|null} selection - Feed selection candidate.
+ * @param {Object|null} selection - Post selection candidate.
  * @returns {Object} `{ newsId }`, `{ opinionId }`, or empty object.
  */
 function buildDetailOriginEntityFields(selection) {
@@ -102,10 +102,10 @@ function buildDetailOriginEntityFields(selection) {
 }
 
 /**
- * Resolves the feed entity id from the supported entity shapes.
+ * Resolves the post entity id from the supported entity shapes.
  *
- * @param {string} entityType - Feed entity type.
- * @param {Object} entity - Feed entity candidate.
+ * @param {string} entityType - Post entity type.
+ * @param {Object} entity - Post entity candidate.
  * @returns {string} Sanitized entity id or empty string.
  */
 function resolveFeedEntityId(entityType, entity) {
@@ -116,9 +116,9 @@ function resolveFeedEntityId(entityType, entity) {
 }
 
 /**
- * Builds forum route context from a feed entity when it carries forum metadata.
+ * Builds forum route context from a post entity when it carries forum metadata.
  *
- * @param {Object} [entity={}] - Feed entity candidate.
+ * @param {Object} [entity={}] - Post entity candidate.
  * @returns {Object|null} Forum route context or null.
  */
 function resolveForumRouteContextFromEntity(entity = {}) {
@@ -141,14 +141,14 @@ function resolveForumRouteContextFromEntity(entity = {}) {
 }
 
 /**
- * Resolves the route context used when opening a feed entity from routed views.
+ * Resolves the route context used when opening a post entity from routed views.
  *
  * Explicit options win. Forums infer forum scope from the entity so detail
  * routes stay in forum URLs instead of falling back to author scope.
  *
  * @param {Object} config - Routed open config.
  * @param {string} config.originViewKey - View key that opened the entity.
- * @param {Object} config.entity - Requested feed entity.
+ * @param {Object} config.entity - Requested post entity.
  * @param {Object} config.options - Open options.
  * @returns {Object|null} Route context override or null.
  */
@@ -181,10 +181,10 @@ function resolveBrowserCurrentPath() {
 }
 
 /**
- * Normalizes the origin metadata attached to feed detail navigation.
+ * Normalizes the origin metadata attached to post detail navigation.
  *
  * The origin stores enough information to restore the previous view and selected
- * feed entity without requiring detail routes to know the opening interface.
+ * post entity without requiring detail routes to know the opening interface.
  *
  * @param {Object|null} detailOrigin - Existing origin metadata.
  * @param {Object} [options={}] - Override values from the current navigation.
@@ -249,7 +249,7 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
 }
 
 /**
- * Resolves the route that should be opened when closing feed detail.
+ * Resolves the route that should be opened when closing post detail.
  *
  * Origin paths win. If absent, the path is reconstructed from the stored owner
  * view key and snapshot, falling back to the provided fallback route.
@@ -287,7 +287,7 @@ export function resolveFeedReturnPath(detailOrigin, fallbackPath = HOME_PATH) {
 }
 
 /**
- * Creates a no-op feed navigation contract for missing navigation dependencies.
+ * Creates a no-op post navigation contract for missing navigation dependencies.
  *
  * @returns {Object} Disabled navigation handlers.
  */
@@ -304,10 +304,10 @@ function createDisabledFeedNavigationResult() {
 }
 
 /**
- * Creates the feed navigation contract shared by list views and detail routes.
+ * Creates the post navigation contract shared by list views and detail routes.
  *
  * The contract captures origin state before opening a detail route, resolves the
- * canonical feed entity, builds scoped paths, and restores the previous view
+ * canonical post entity, builds scoped paths, and restores the previous view
  * when the user closes detail or media.
  *
  * @param {Object} config - Contract dependencies.
@@ -317,7 +317,7 @@ function createDisabledFeedNavigationResult() {
  * @param {Function} config.getViewState - Reads stored view state by key.
  * @param {Function} config.rememberViewState - Persists view state by key.
  * @param {Function} config.navigateToPath - Navigation function used by the app shell.
- * @returns {Object} Feed detail/media open and close handlers.
+ * @returns {Object} Post detail/media open and close handlers.
  */
 export function createFeedNavigationContract({
   activeSection,

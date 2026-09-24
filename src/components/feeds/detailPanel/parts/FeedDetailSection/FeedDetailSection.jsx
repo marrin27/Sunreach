@@ -26,9 +26,9 @@ const DETAIL_MEDIA_CLASSES = {
   mediaGridCountClass: (count) => styles[`miniMediaGridCount${count}`],
 };
 /**
- * Renders a compact news/page row inside the feed detail panel.
+ * Renders a compact news/page row inside the post detail panel.
  *
- * This section reuses feed-card actions, reputation, community notes, link
+ * This section reuses post-card actions, reputation, community notes, link
  * previews, and profile resolution while adapting layout for the detail view.
  * `headerClasses`/`avatarClasses` are required from the caller's per-type
  * adapter config and must be the same contract used by the card renderer.
@@ -84,7 +84,7 @@ export default function FeedDetailSection({
         </span>
       ) : null}
       {pageLabel ? <span className={secondaryMetaClasses.pages}>{pageLabel}</span> : null}
-      {!pageLabel && totalPages > 1 ? <span className={secondaryMetaClasses.pages}>{t("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}</span> : null}
+      {!pageLabel && totalPages > 1 ? <span className={secondaryMetaClasses.pages}>{t("post.pagesCount", { count: totalPages }, `${totalPages} pages`)}</span> : null}
     </>
   );
 

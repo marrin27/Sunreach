@@ -8,7 +8,7 @@ function resolveEntityType(entityType) {
   const normalizedEntityType = String(entityType ?? "").trim().toLowerCase();
 
   if (!SUPPORTED_ENTITY_TYPES.has(normalizedEntityType)) {
-    throw new Error(`Tipo de feed no soportado: ${entityType}`);
+    throw new Error(`Tipo de post no soportado: ${entityType}`);
   }
 
   return normalizedEntityType;
@@ -18,7 +18,7 @@ function resolvePostId(postId) {
   const normalizedPostId = String(postId ?? "").trim();
 
   if (!normalizedPostId) {
-    throw new Error("El identificador del feed es obligatorio.");
+    throw new Error("El identificador del post es obligatorio.");
   }
 
   return normalizedPostId;
@@ -28,7 +28,7 @@ function resolveOwnerSlug(ownerSlug) {
   const normalizedOwnerSlug = String(ownerSlug ?? "").trim();
 
   if (!normalizedOwnerSlug) {
-    throw new Error("El propietario del feed es obligatorio.");
+    throw new Error("El propietario del post es obligatorio.");
   }
 
   return normalizedOwnerSlug;
@@ -73,7 +73,7 @@ function resolveRouteParams({
     String(explicitRouteParams.publicId ?? resolvedFromEntity?.publicId ?? "").trim();
 
   if (!resolvedScope || !resolvedOwnerSlug || !resolvedFeedType || !resolvedPublicId) {
-    throw new Error("Could not resolve public feed route.");
+    throw new Error("Could not resolve public post route.");
   }
 
   return {
@@ -85,7 +85,7 @@ function resolveRouteParams({
 }
 
 function buildFeedReactionPath(routeParams, action) {
-  return `/feeds/${encodeURIComponent(routeParams.scope)}/${encodeURIComponent(routeParams.ownerSlug)}/${encodeURIComponent(routeParams.feedType)}/${encodeURIComponent(routeParams.publicId)}/${action}`;
+  return `/posts/${encodeURIComponent(routeParams.scope)}/${encodeURIComponent(routeParams.ownerSlug)}/${encodeURIComponent(routeParams.feedType)}/${encodeURIComponent(routeParams.publicId)}/${action}`;
 }
 
 function resolveVoteValue(value) {

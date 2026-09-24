@@ -5,11 +5,11 @@ import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumHomeFeedSection.module.css";
 
 /**
- * Renders the forum-filtered feed section used on the Home surface.
+ * Renders the forum-filtered post section used on the Home surface.
  *
- * The section owns only filter UI and notice rendering; feed item behavior
+ * The section owns only filter UI and notice rendering; post item behavior
  * still comes from the injected behavior contract so forum Home rows open
- * through the same routing rules as other feeds.
+ * through the same routing rules as other posts.
  *
  * @param {Object} props
  * @returns {JSX.Element}

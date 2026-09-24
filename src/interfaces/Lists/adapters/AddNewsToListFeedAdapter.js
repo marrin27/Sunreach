@@ -1,15 +1,15 @@
-import openFeedDetailIfAvailable from "@/application/navigation/bridges/feed/openFeedDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/feeds/behavior/feedBehaviorAdapterUtils";
+import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openFeedDetailIfAvailable";
+import { resolveFeedMediaOptions } from "@/components/posts/behavior/feedBehaviorAdapterUtils";
 
 /**
  * Creates the Add-to-list news behavior contract.
  *
  * The primary action previews news inside the add-to-list flow. Media opens can
- * still use routed feed detail so image/video inspection behaves consistently
+ * still use routed post detail so image/video inspection behaves consistently
  * with the rest of the app.
  *
  * @param {Object} config - Add-to-list adapter dependencies.
- * @param {Function} config.openFeedDetail - Routed feed detail opener.
+ * @param {Function} config.openFeedDetail - Routed post detail opener.
  * @param {string} config.originPath - Add-to-list origin path.
  * @param {Function} config.onPreviewNews - Embedded preview handler.
  * @returns {Object} Embedded behavior contract for selectable news.

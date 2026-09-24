@@ -1,4 +1,4 @@
-import { getCanonicalNewsEntities } from "@/features/feeds/repositories/feedEntity.repository";
+import { getCanonicalNewsEntities } from "@/features/posts/repositories/feedEntity.repository";
 
 /**
  * Builds a deterministic numeric seed from a trend identifier.
@@ -21,10 +21,10 @@ function hashTrendSeed(value = "") {
 /**
  * Selects canonical news rows for a trend detail page.
  *
- * Trend detail projects existing feed entities instead of inventing trend-only
+ * Trend detail projects existing post entities instead of inventing trend-only
  * news. The first row can inherit the trend media so the visual lead matches
  * the selected trend while author, stats, comments, and ids remain backed by
- * the shared feed repository.
+ * the shared post repository.
  *
  * @param {Object|null|undefined} trend Trend descriptor from Explore data.
  * @returns {Array<Object>} Canonical news projections for the trend.
@@ -42,7 +42,7 @@ export function buildTrendNews(trend) {
   const selectionSize = 3;
   const seed = hashTrendSeed(trend?.id ?? trend?.topic ?? "trend");
 
-  // Rotate through the canonical feed with a deterministic seed so each trend
+  // Rotate through the canonical post with a deterministic seed so each trend
   // gets a stable but distinct slice without maintaining duplicate mock data.
   return Array.from({ length: Math.min(selectionSize, canonicalNews.length) }, (_, position) => {
     const index = (seed + position) % canonicalNews.length;

@@ -422,7 +422,7 @@ export const SETTINGS_DRILLDOWN = {
         ],
       },
       {
-        id: "translate-feed-text",
+        id: "translate-post-text",
         labelKey: "settings.items.translateFeedText",
         type: "toggle",
         defaultValue: true,
@@ -521,7 +521,7 @@ export const SETTINGS_DRILLDOWN = {
         defaultValue: "general",
         options: [
           { id: "general", labelKey: "settings.options.general" },
-          { id: "feed", labelKey: "settings.options.feed" },
+          { id: "post", labelKey: "settings.options.post" },
           { id: "media", labelKey: "settings.options.media" },
           { id: "forums", labelKey: "settings.options.forums" },
           { id: "account", labelKey: "settings.options.account" },

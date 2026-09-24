@@ -7,7 +7,7 @@ import {
 } from "./normalizers";
 
 /**
- * Hydrates one opinion into the canonical opinion feed shape.
+ * Hydrates one opinion into the canonical opinion post shape.
  *
  * Opinion formats share a base record but differ in positions, conclusions, AMA
  * questions, poll comments, and synthetic engagement stats.

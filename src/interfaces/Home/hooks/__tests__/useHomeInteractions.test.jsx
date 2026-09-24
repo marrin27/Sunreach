@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { act, render, renderHook } from "@testing-library/react";
 
-import { FeedInteractionProvider, useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { FeedInteractionProvider, useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
 import useHomeInteractions from "../useHomeInteractions";
 
 const mockNavigate = jest.fn();
@@ -134,7 +134,7 @@ describe("useHomeInteractions", () => {
     expect(scrollContainerRef.current.scrollTop).toBe(320);
   });
 
-  it("does not use direct navigation to feed routes in local logic", () => {
+  it("does not use direct navigation to post routes in local logic", () => {
     const fs = require("fs");
     const path = require("path");
     const source = fs.readFileSync(path.resolve(__dirname, "../useHomeInteractions.js"), "utf8");
@@ -142,7 +142,7 @@ describe("useHomeInteractions", () => {
     expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
   });
 
-  it("uses feed contract without external interaction registrations", () => {
+  it("uses post contract without external interaction registrations", () => {
     const fs = require("fs");
     const path = require("path");
     const source = fs.readFileSync(path.resolve(__dirname, "../useHomeInteractions.js"), "utf8");

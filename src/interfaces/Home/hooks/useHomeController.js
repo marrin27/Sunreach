@@ -12,12 +12,12 @@ import { buildHomeSourcesFromFeed, HOME_SOURCES } from "../feature-data";
 /**
  * Coordinates the Home interface.
  *
- * This hook composes feed loading, feed-detail interactions, composer state,
+ * This hook composes post loading, post-detail interactions, composer state,
  * route memory, sidebar actions, and tab routing into the controller contract
  * consumed by `Home.page.jsx`.
  *
  * @param {object} [params]
- * @returns {object} Home page state, refs, feed data, composer state, and
+ * @returns {object} Home page state, refs, post data, composer state, and
  * action handlers.
  */
 export default function useHomeController({

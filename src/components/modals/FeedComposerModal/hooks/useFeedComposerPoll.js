@@ -21,7 +21,7 @@ function normalizePollDurationDays(value) {
 }
 
 /**
- * Manages poll-specific state for the feed composer.
+ * Manages poll-specific state for the post composer.
  *
  * Poll state is kept outside the generic draft because it only applies when the
  * opinion subtype is `poll` and has different validation rules from normal news

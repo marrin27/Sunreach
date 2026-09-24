@@ -66,7 +66,7 @@ export default function useNotificationsController() {
       return null;
     }
 
-    // Normalize route-provided selection values before passing them into feed
+    // Normalize route-provided selection values before passing them into post
     // detail contracts; route params can arrive as non-string primitives.
     return {
       type: String(routeFeedSelection.type),

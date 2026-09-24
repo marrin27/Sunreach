@@ -1,11 +1,11 @@
 import { resolveMediaSelection } from "../feedMediaRouteUtils";
 
-jest.mock("@/components/feeds/detailPanel/utils/inlineMediaViewer", () => ({
+jest.mock("@/components/posts/detailPanel/utils/inlineMediaViewer", () => ({
   buildAggregatedViewerMediaItems: (entity) =>
     (entity?.media ?? []).map((item, index) => ({ ...item, origin: "news", localIndex: index })),
 }));
 
-jest.mock("@/components/feeds/shared/media/normalizeMediaItem", () => ({
+jest.mock("@/components/posts/shared/media/normalizeMediaItem", () => ({
   normalizeMediaCollection: (media) => media ?? [],
 }));
 

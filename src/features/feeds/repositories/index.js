@@ -1,8 +1,8 @@
 /**
- * Public barrel for Feeds repositories.
+ * Public barrel for Posts repositories.
  *
  * Exports core data access and route resolution helpers used across the app.
- * Keep consumers importing from `@/features/feeds/repositories`.
+ * Keep consumers importing from `@/features/posts/repositories`.
  */
 
 export * from "./feedDocument.repository.mock";

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { useMediaPlayback } from "@/components/feeds/media/context/MediaPlaybackContext";
-import useFeedRouteBridge from "@/application/navigation/bridges/feed/useFeedRouteBridge";
+import { useMediaPlayback } from "@/components/posts/media/context/MediaPlaybackContext";
+import useFeedRouteBridge from "@/application/navigation/bridges/post/useFeedRouteBridge";
 import {
   buildAggregatedViewerMediaItems,
   buildInlineMediaItems,
@@ -8,7 +8,7 @@ import {
 } from "../utils/inlineMediaViewer";
 
 /**
- * Owns the inline media viewer state for a feed detail panel: opening/closing
+ * Owns the inline media viewer state for a post detail panel: opening/closing
  * the viewer, moving between media items, keeping it in sync with the
  * route-driven media id, and persisting per-media playback state.
  *
@@ -17,9 +17,9 @@ import {
  * a direct link, or browser back/forward).
  *
  * @param {Object} config - Media viewer config.
- * @param {Object|null} config.currentNews - Current (possibly locally updated) feed entity.
- * @param {Object|null} config.resolvedNews - Original resolved feed entity, used as a fallback.
- * @param {string} [config.entityType="news"] - Feed entity type ("news" or "opinion").
+ * @param {Object|null} config.currentNews - Current (possibly locally updated) post entity.
+ * @param {Object|null} config.resolvedNews - Original resolved post entity, used as a fallback.
+ * @param {string} [config.entityType="news"] - Post entity type ("news" or "opinion").
  * @param {boolean} [config.disableInlineMediaViewer=false] - Disables the inline viewer entirely.
  * @param {Function} [config.onMediaSelect] - Optional external handler that takes over media selection.
  * @param {React.RefObject<HTMLElement>} config.scrollContainerRef - Scroll container used by the route bridge.

@@ -6,7 +6,7 @@ import EmptyState from "@/components/feedback/EmptyState";
 /**
  * Renders one notification row.
  *
- * Forum notifications are displayed as informational rows here because feed
+ * Forum notifications are displayed as informational rows here because post
  * detail only supports backend-backed news targets. Other notification types
  * behave as keyboard-accessible buttons into the detail flow.
  *

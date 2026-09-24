@@ -27,7 +27,7 @@ export default function FeedDetailMeta({
     <ContextNoticeBar
       ref={threadNoticeBarRef}
       className={styles.threadNoticeBar}
-      data-feed-detail-thread-notice="true"
+      data-post-detail-thread-notice="true"
       data-interactive="false"
       style={{
         "--thread-notice-progress": 0,
@@ -35,15 +35,15 @@ export default function FeedDetailMeta({
       }}
       text={
         <>
-          {t("feed.viewingRepliesFrom", {}, "Viewing replies from")}{" "}
+          {t("post.viewingRepliesFrom", {}, "Viewing replies from")}{" "}
           <strong>{threadNotice.displayName ?? ""}</strong>.
         </>
       }
-      actionLabel={t('feed.closeThread', {}, 'Close thread')}
+      actionLabel={t('post.closeThread', {}, 'Close thread')}
       actionAriaLabel={
         threadNotice.displayName
-          ? t('feed.closeThreadUser', { name: threadNotice.displayName }, `Close reply thread from ${threadNotice.displayName}`)
-          : t('feed.closeThread', {}, 'Close thread')
+          ? t('post.closeThreadUser', { name: threadNotice.displayName }, `Close reply thread from ${threadNotice.displayName}`)
+          : t('post.closeThread', {}, 'Close thread')
       }
       onAction={onDismiss}
     />

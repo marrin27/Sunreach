@@ -13,7 +13,7 @@ const COMMON_ACTIONS = [
 /**
  * Returns common post action definitions.
  *
- * @returns {Array<Object>} Shared feed action config.
+ * @returns {Array<Object>} Shared post action config.
  */
 export function commonActions() {
   return COMMON_ACTIONS;

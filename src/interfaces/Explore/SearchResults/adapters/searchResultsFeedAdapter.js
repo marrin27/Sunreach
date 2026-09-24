@@ -1,18 +1,18 @@
-import openFeedDetailIfAvailable from "@/application/navigation/bridges/feed/openFeedDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/feeds/behavior/feedBehaviorAdapterUtils";
+import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openFeedDetailIfAvailable";
+import { resolveFeedMediaOptions } from "@/components/posts/behavior/feedBehaviorAdapterUtils";
 
 /**
- * Creates the Search results feed behavior contract.
+ * Creates the Search results post behavior contract.
  *
  * Search results remember the current result state and pass an origin path so
- * feed detail closes back to the current search route.
+ * post detail closes back to the current search route.
  *
  * @param {Object} config - Search results adapter dependencies.
- * @param {Function} config.openFeedDetail - Routed feed detail opener.
+ * @param {Function} config.openFeedDetail - Routed post detail opener.
  * @param {string} config.originPath - Search route origin path.
  * @param {Function} config.rememberSearchState - Search state persistence callback.
  * @param {Function} config.onFallbackDetail - Embedded fallback detail handler.
- * @returns {Object} Feed behavior contract for search news results.
+ * @returns {Object} Post behavior contract for search news results.
  */
 export function createSearchResultsFeedBehaviorContract({
   openFeedDetail,

@@ -10,7 +10,7 @@ jest.mock("../../comments/FeedComments", () => {
     ...actual,
     default: (props) => {
       return (
-        <div data-testid="feed-comments" data-comments={JSON.stringify(props.comments)} />
+        <div data-testid="post-comments" data-comments={JSON.stringify(props.comments)} />
       );
     },
   };
@@ -57,7 +57,7 @@ describe("ContributionList", () => {
         conversationMode="contribution"
       />
     );
-    const feedComments = getByTestId("feed-comments");
+    const feedComments = getByTestId("post-comments");
     const renderedComments = JSON.parse(feedComments.getAttribute("data-comments"));
     expect(renderedComments).toHaveLength(2);
     expect(renderedComments.every((c) => c.mode === "contribution")).toBe(true);
@@ -85,7 +85,7 @@ describe("ContributionList", () => {
         onThreadNoticeVisuals={jest.fn()}
       />
     );
-    const feedComments = getByTestId("feed-comments");
+    const feedComments = getByTestId("post-comments");
     expect(feedComments.getAttribute("data-comments")).not.toBeNull();
   });
 

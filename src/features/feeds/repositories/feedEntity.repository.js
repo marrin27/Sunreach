@@ -1,12 +1,12 @@
 /**
- * Cross-domain feed entity resolver.
+ * Cross-domain post entity resolver.
  *
- * Feed detail routes can be opened from Home, History, Lists, Notifications,
+ * Post detail routes can be opened from Home, History, Lists, Notifications,
  * User timelines, or Forums. This repository centralizes lookup order so
  * route code does not import every domain dataset directly.
  */
-import { buildMockNews } from "@/features/feeds/entities/news/selectors";
-import { getOpinionById } from "@/features/feeds/entities/opinion/selectors";
+import { buildMockNews } from "@/features/posts/entities/news/selectors";
+import { getOpinionById } from "@/features/posts/entities/opinion/selectors";
 import { getListsOverview } from "@/features/lists/repositories/lists.repository";
 import { getNotificationNews } from "@/features/notifications/repositories/notification.repository";
 import { getHistoryNews } from "@/features/history/repositories/history.repository";
@@ -21,16 +21,16 @@ import { getAllUsers } from "@/features/user/repositories/selectors";
 import {
   findFeedByIdOrPublicId,
   adaptFeedDocumentToUiEntity,
-} from "@/features/feeds/repositories/feedDocument.repository.mock";
+} from "@/features/posts/repositories/feedDocument.repository.mock";
 
 /**
- * Resolves the canonical forum id from a feed route scope context.
+ * Resolves the canonical forum id from a post route scope context.
  *
  * Forum routes may carry a full forum object, route id, scope segment, or plain
  * forum id depending on which view opened the detail. All variants are resolved
  * through the forum repository to avoid scope drift.
  *
- * @param {Object|null} [scopeContext=null] - Route or feed scope context.
+ * @param {Object|null} [scopeContext=null] - Route or post scope context.
  * @returns {string|null} Canonical forum id, or null outside forum scope.
  */
 function resolveScopeForumId(scopeContext = null) {
@@ -177,7 +177,7 @@ function findForumOpinionGroupById(opinionId, options = {}) {
 }
 
 /**
- * Resolves a feed entity by type and id across all supported domains.
+ * Resolves a post entity by type and id across all supported domains.
  *
  * Forum-scoped news is checked before generic news so `forumOnly` entries keep
  * their forum route context. Opinion lookup supports both global opinions and
@@ -186,7 +186,7 @@ function findForumOpinionGroupById(opinionId, options = {}) {
  * @param {string} type - Entity type, currently `news` or `opinion`.
  * @param {string|number} id - Entity id to resolve.
  * @param {Object} [options={}] - Optional route/scope context for scoped lookups.
- * @returns {Object|null} Resolved feed entity, or null for unknown types/ids.
+ * @returns {Object|null} Resolved post entity, or null for unknown types/ids.
  */
 export function resolveFeedEntity(type, id, options = {}) {
   if (!type || !id) return null;

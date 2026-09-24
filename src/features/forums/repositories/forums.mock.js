@@ -19,7 +19,7 @@ const DOCS_FORUMS_BY_SLUG = new Map(
 export const FORUM_MEMBER_LIMIT = 20;
 
 /**
- * Number of feed entities grouped into one Forum detail list item.
+ * Number of post entities grouped into one Forum detail list item.
  * @type {number}
  */
 export const FORUM_NEWS_GROUP_SIZE = 2;

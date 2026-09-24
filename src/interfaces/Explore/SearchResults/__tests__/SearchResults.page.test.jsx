@@ -2,7 +2,7 @@ import { render, screen, fireEvent, waitFor, act } from "@testing-library/react"
 
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { ExploreSearchProvider } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
-import { FeedInteractionProvider } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { FeedInteractionProvider } from "@/components/posts/behavior/context/FeedInteractionContext";
 import { I18nProvider } from "@/i18n/I18nContext";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 import SearchResultsView from "../SearchResults.page";
@@ -78,7 +78,7 @@ jest.mock("@/components/bars/ExploreSearchBar", () => ({
   },
 }));
 
-jest.mock("@/components/feeds", () => ({
+jest.mock("@/components/posts", () => ({
   NewsDetailPanel: function MockNewsDetailPanel({ news, onBack }) {
     return (
       <article>

@@ -4,7 +4,7 @@ import {
   DEFAULT_NEWS_REPUTATION_STATUS,
   isCompletedReputationStatus,
   isValidReputationStatus,
-} from "@/features/feeds/entities/news/reputationStatus";
+} from "@/features/posts/entities/news/reputationStatus";
 
  const STATUS_CONFIG = {
   [NEWS_REPUTATION_STATUS.VERIFIED]: {
@@ -54,7 +54,7 @@ const DEFAULT_STATUS = DEFAULT_NEWS_REPUTATION_STATUS;
 /**
  * Resolves the user-facing reputation state for a news item.
  *
- * The feed accepts a few legacy reputation shapes, but this helper normalizes
+ * The post accepts a few legacy reputation shapes, but this helper normalizes
  * them to one UI contract with localized label/description and an optional
  * relative update time.
  *
@@ -66,7 +66,7 @@ const DEFAULT_STATUS = DEFAULT_NEWS_REPUTATION_STATUS;
  * and an optional `score` (0-120).
  *
  * `score` is surfaced as a pass-through from `news.reputation.score`; it is NOT
- * rendered here. The feed UI keeps showing only the discrete `ReputationBadge`
+ * rendered here. The post UI keeps showing only the discrete `ReputationBadge`
  * (color-first label) in cards/lists, never the raw number directly — the number
  * is revealed only via `NewsReputationBadge`'s dialog on user interaction (see
  * that file). The field is omitted unless a finite, in-range number exists.

@@ -1,10 +1,10 @@
-import feedsCollection from "@collections/feeds.json";
+import feedsCollection from "@collections/posts.json";
 import commentsCollection from "@collections/feed_comments.json";
 import { getUserIdentity } from "./canonicalUsers";
 import { computeFeedStatsFields } from "./feedStatsFields";
 import { toArray } from "./collectionUtils";
 
-export const canonicalFeedsById = new Map(feedsCollection.map((feed) => [feed._id, feed]));
+export const canonicalFeedsById = new Map(feedsCollection.map((post) => [post._id, post]));
 export const canonicalCommentsById = new Map(
   commentsCollection.map((comment) => [comment._id, comment])
 );
@@ -37,37 +37,37 @@ export function getCanonicalFeedById(feedId) {
   return canonicalFeedsById.get(feedId) ?? null;
 }
 
-export function adaptCanonicalFeedToMockNews(feed = {}) {
+export function adaptCanonicalFeedToMockNews(post = {}) {
   const rootComments = commentsCollection
-    .filter((comment) => comment.feedId === feed._id && comment.parentComment === null)
+    .filter((comment) => comment.feedId === post._id && comment.parentComment === null)
     .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
   const attachments = {
-    links: toArray(feed.attachments?.links),
-    media: toArray(feed.attachments?.media),
+    links: toArray(post.attachments?.links),
+    media: toArray(post.attachments?.media),
   };
 
   return {
-    ...feed,
-    id: feed.publicId ?? feed._id ?? "",
-    publicId: feed.publicId,
-    type: feed.type,
-    ...getUserIdentity(feed.authorId),
-    authorId: feed.authorId ?? "",
-    newsedAt: feed.publishedAt ?? feed.createdAt ?? null,
-    publishedAt: feed.publishedAt ?? feed.createdAt ?? null,
-    tone: feed.newsData?.tone ?? "",
-    text: feed.text ?? "",
+    ...post,
+    id: post.publicId ?? post._id ?? "",
+    publicId: post.publicId,
+    type: post.type,
+    ...getUserIdentity(post.authorId),
+    authorId: post.authorId ?? "",
+    newsedAt: post.publishedAt ?? post.createdAt ?? null,
+    publishedAt: post.publishedAt ?? post.createdAt ?? null,
+    tone: post.newsData?.tone ?? "",
+    text: post.text ?? "",
     media: attachments.media[0]?.url ?? null,
     attachments,
-    stats: computeFeedStatsFields(feed.stats),
+    stats: computeFeedStatsFields(post.stats),
     comments: rootComments.map(adaptCanonicalCommentToMockComment),
   };
 }
 
 export function listCanonicalNews({ limit, authorId } = {}) {
   const news = feedsCollection
-    .filter((feed) => feed.type === "news")
-    .filter((feed) => !authorId || feed.authorId === authorId)
+    .filter((post) => post.type === "news")
+    .filter((post) => !authorId || post.authorId === authorId)
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
     .map(adaptCanonicalFeedToMockNews);
 

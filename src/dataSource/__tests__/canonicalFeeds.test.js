@@ -61,11 +61,11 @@ describe("getCanonicalCommentById", () => {
 });
 
 describe("getCanonicalFeedById", () => {
-  it("returns null for unknown feed", () => {
+  it("returns null for unknown post", () => {
     expect(getCanonicalFeedById("unknown")).toBeNull();
   });
 
-  it("returns feed for known id", () => {
+  it("returns post for known id", () => {
     const firstFeedId = canonicalFeedsById.keys().next().value;
     if (firstFeedId) {
       const result = getCanonicalFeedById(firstFeedId);
@@ -76,8 +76,8 @@ describe("getCanonicalFeedById", () => {
 });
 
 describe("adaptCanonicalFeedToMockNews", () => {
-  it("adapts a feed to mock news format", () => {
-    const feed = {
+  it("adapts a post to mock news format", () => {
+    const post = {
       _id: "f1",
       publicId: "news-1",
       type: "news",
@@ -86,7 +86,7 @@ describe("adaptCanonicalFeedToMockNews", () => {
       publishedAt: "2026-05-20T10:00:00.000Z",
       stats: { likes: 10, views: 100 },
     };
-    const result = adaptCanonicalFeedToMockNews(feed);
+    const result = adaptCanonicalFeedToMockNews(post);
     expect(result.id).toBe("news-1");
     expect(result.type).toBe("news");
     expect(result.text).toBe("News text");
@@ -96,8 +96,8 @@ describe("adaptCanonicalFeedToMockNews", () => {
   });
 
   it("falls back to _id when publicId is absent", () => {
-    const feed = { _id: "f1" };
-    const result = adaptCanonicalFeedToMockNews(feed);
+    const post = { _id: "f1" };
+    const result = adaptCanonicalFeedToMockNews(post);
     expect(result.id).toBe("f1");
   });
 

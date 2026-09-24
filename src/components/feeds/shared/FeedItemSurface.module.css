@@ -1,18 +1,18 @@
 .surface {
-  --feed-item-header-body-gap: 10px;
-  --feed-item-header-avatar-gap: 12px;
-  --feed-item-meta-gap: 2px;
-  --feed-item-text-margin: 0;
+  --post-item-header-body-gap: 10px;
+  --post-item-header-avatar-gap: 12px;
+  --post-item-meta-gap: 2px;
+  --post-item-text-margin: 0;
 }
 
 .header {
-  gap: var(--feed-item-header-avatar-gap);
+  gap: var(--post-item-header-avatar-gap);
 }
 
 .meta {
-  gap: var(--feed-item-meta-gap);
+  gap: var(--post-item-meta-gap);
 }
 
 .text {
-  margin: var(--feed-item-text-margin);
+  margin: var(--post-item-text-margin);
 }

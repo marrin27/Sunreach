@@ -1,18 +1,18 @@
-import openFeedDetailIfAvailable from "@/application/navigation/bridges/feed/openFeedDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/feeds/behavior/feedBehaviorAdapterUtils";
+import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openFeedDetailIfAvailable";
+import { resolveFeedMediaOptions } from "@/components/posts/behavior/feedBehaviorAdapterUtils";
 
 /**
- * Creates the History feed behavior contract.
+ * Creates the History post behavior contract.
  *
- * History persists its current state before opening routed feed detail. If route
+ * History persists its current state before opening routed post detail. If route
  * navigation is unavailable, callers can render an embedded fallback detail.
  *
- * @param {Object} config - History feed adapter dependencies.
- * @param {string} [config.entityType="news"] - Feed entity type.
- * @param {Function} config.openFeedDetail - Routed feed detail opener.
+ * @param {Object} config - History post adapter dependencies.
+ * @param {string} [config.entityType="news"] - Post entity type.
+ * @param {Function} config.openFeedDetail - Routed post detail opener.
  * @param {Function} config.rememberHistoryState - History state persistence callback.
  * @param {Function} config.onFallbackDetail - Embedded fallback detail handler.
- * @returns {Object} Feed behavior contract for History feed items.
+ * @returns {Object} Post behavior contract for History post items.
  */
 export function createHistoryFeedBehaviorContract({
   entityType = "news",

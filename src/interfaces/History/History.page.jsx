@@ -1,12 +1,12 @@
 import styles from "./History.module.css";
 import { useMemo } from "react";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
-import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "@/components/feeds";
+import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "@/components/posts";
 import EmptyState from "@/components/feedback/EmptyState";
 import HistoryAside from "./parts/HistoryAside/HistoryAside";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { FeedProfileProvider } from "@/components/feeds/shared/context/FeedProfileContext";import { useI18n } from "@/i18n/I18nContext";
+import { FeedProfileProvider } from "@/components/posts/shared/context/FeedProfileContext";import { useI18n } from "@/i18n/I18nContext";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import useHistoryController from "./hooks/useHistoryController";
 import { HISTORY_TABS } from "./feature-data/history.tabs";
@@ -17,7 +17,7 @@ import HistoryPeoplePanel from "./parts/HistoryPeoplePanel/HistoryPeoplePanel";
  * History interface.
  *
  * Renders recent news/profile activity in the shared three-column shell and can
- * swap the main list for an embedded `NewsDetailPanel` when route state or feed
+ * swap the main list for an embedded `NewsDetailPanel` when route state or post
  * actions select a news item.
  *
  * @param {Object} [props={}] - Page props.

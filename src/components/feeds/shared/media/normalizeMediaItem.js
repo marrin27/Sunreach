@@ -63,7 +63,7 @@ export function resolveMediaUrl(candidate) {
 }
 
 /**
- * Normalizes one media candidate into the shared feed media contract.
+ * Normalizes one media candidate into the shared post media contract.
  *
  * @param {string|Object} candidate - Raw media candidate.
  * @param {Object} [options={}] - Normalization options.
@@ -119,7 +119,7 @@ export function normalizeMediaCollection(input, options = {}) {
 }
 
 /**
- * Applies the shared feed-detail media contract to a news-shaped entity.
+ * Applies the shared post-detail media contract to a news-shaped entity.
  *
  * `buildInlineMediaItems` (the shared detail-panel media reader) expects
  * `entity.media` to be a single primary item and `entity.attachments.media`
@@ -150,7 +150,7 @@ export function applyFeedEntityMediaContract(entity) {
 
   const [primary = null, ...attachments] = [...rootMedia, ...attachmentMedia];
 
-  // Pages are a generic feed concept shared by news and opinion (see
+  // Pages are a generic post concept shared by news and opinion (see
   // feed_mapper.py), but the raw document nests them under
   // newsData.pages / opinionData.pages rather than at entity root. Flatten
   // once here, at the shared boundary, instead of each adapter/hook

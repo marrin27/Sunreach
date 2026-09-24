@@ -1,7 +1,7 @@
 import { translateStatic } from "@/i18n/translation";
 
 /**
- * Canonical Home feed tab ids.
+ * Canonical Home post tab ids.
  * @type {Object<string, string>}
  */
 export const HOME_FEED_TAB_IDS = {
@@ -10,7 +10,7 @@ export const HOME_FEED_TAB_IDS = {
 };
 
 /**
- * Home feed tabs shown by the Home interface.
+ * Home post tabs shown by the Home interface.
  * @type {Array<Object>}
  */
 export const HOME_FEED_TABS = [
@@ -19,10 +19,10 @@ export const HOME_FEED_TABS = [
 ];
 
 /**
- * Normalizes Home feed tab route params.
+ * Normalizes Home post tab route params.
  *
  * @param {string} tabId - Route tab id.
- * @returns {string} Canonical Home feed tab id.
+ * @returns {string} Canonical Home post tab id.
  */
 export function normalizeHomeFeedTab(tabId) {
   if (!tabId) {

@@ -1,12 +1,12 @@
 /**
- * @file Route adapter for History and its embedded feed-detail state.
+ * @file Route adapter for History and its embedded post-detail state.
  */
 import HistoryPage from "@/interfaces/History";
 import ScopedViewRoute from "@/application/state/ScopedViewRoute";
 import { HISTORY_PATH } from "@/application/routing/paths";
 
 /**
- * Extracts feed-detail state encoded in the History route query.
+ * Extracts post-detail state encoded in the History route query.
  *
  * History can deep-link directly into a news detail or comment thread. The route
  * adapter keeps that query parsing out of the interface so `HistoryPage` only

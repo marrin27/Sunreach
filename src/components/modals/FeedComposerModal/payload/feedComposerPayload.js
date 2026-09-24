@@ -147,7 +147,7 @@ export function buildComposerPagePayload(page = {}, index, { timestampFactory = 
 }
 
 /**
- * Builds the final payload sent by the feed composer submit flow.
+ * Builds the final payload sent by the post composer submit flow.
  *
  * The payload keeps news, opinion, forum visibility, attachments, links, and
  * pages in a single object so callers do not need to know how draft state is

@@ -1,21 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useClientLocation } from "@/application/routing/clientNavigation";
 
-import { FEED_ITEM_TYPE } from "@/components/feeds";
+import { FEED_ITEM_TYPE } from "@/components/posts";
 import useDetailSelection from "@/hooks/useDetailSelection";
-import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
-} from "@/application/navigation/bridges/feed/feedRouteScrollPolicy";
+} from "@/application/navigation/bridges/post/feedRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
-import FeedRouteService from "@/application/navigation/bridges/feed/feedRouteService";
+import FeedRouteService from "@/application/navigation/bridges/post/feedRouteService";
 import { createHomeFeedBehaviorContract } from "../adapters/HomeFeedAdapter";
 
 /**
- * Coordinates Home feed-detail selection and route-aware media/detail behavior.
+ * Coordinates Home post-detail selection and route-aware media/detail behavior.
  *
- * The hook bridges Home timeline state with the feed route service, preserving a
+ * The hook bridges Home timeline state with the post route service, preserving a
  * return snapshot before detail navigation so closing detail views can restore
  * scroll position when the route still matches the captured origin.
  *
@@ -23,7 +23,7 @@ import { createHomeFeedBehaviorContract } from "../adapters/HomeFeedAdapter";
  * @param {string|null} params.initialSelectedNewsId Initial selected news id.
  * @param {string|null} params.initialSelectedOpinionId Initial selected opinion
  * id.
- * @param {Array<object>} params.news Current Home feed entities.
+ * @param {Array<object>} params.news Current Home post entities.
  * @param {Function} params.rememberHomeState Home snapshot callback.
  * @param {{ current: number }} params.latestScrollTopRef Latest scroll ref.
  * @param {import("react").RefObject<HTMLElement>} params.scrollContainerRef
@@ -80,7 +80,7 @@ export default function useHomeInteractions({
       null;
 
     // Route identity is coarser than the full URL on purpose. Media subroutes for
-    // the same entity should not reset the selected feed item or overwrite origin
+    // the same entity should not reset the selected post item or overwrite origin
     // state while the detail panel is still representing that entity.
     const routeEntityId =
       detailRoute?.type === "news" ||

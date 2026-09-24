@@ -5,7 +5,7 @@ const ListDetailContext = createContext(null);
 /**
  * Provides the list detail integration contract to detail parts.
  *
- * The detail shell coordinates feed detail navigation, add/remove actions, and
+ * The detail shell coordinates post detail navigation, add/remove actions, and
  * selected news state. Context keeps those cross-cutting actions available to
  * nested parts without introducing long prop chains through layout wrappers.
  *

@@ -3,17 +3,17 @@ import { I18nProvider } from "@/i18n/I18nContext";
 import {
   buildNewsFeedItem,
   createNewsCardConfig,
-} from "@/components/feeds/news/newsFeedAdapter";
+} from "@/components/posts/news/newsFeedAdapter";
 import {
   buildOpinionFeedItem,
   useOpinionCardConfig,
-} from "@/components/feeds/opinion/opinionFeedAdapter";
-import buildOpinionDetailConfig from "@/components/feeds/opinion/detailPanel/opinionDetailConfig";
+} from "@/components/posts/opinion/opinionFeedAdapter";
+import buildOpinionDetailConfig from "@/components/posts/opinion/detailPanel/opinionDetailConfig";
 import {
   avatarClasses,
   postStyleContract,
   headerClasses,
-} from "@/components/feeds/feedCard/postStyleContract";
+} from "@/components/posts/feedCard/postStyleContract";
 
 const translate = (_key, _vars, fallback) => fallback ?? "translated";
 
@@ -52,7 +52,7 @@ const opinion = {
   },
 };
 
-describe("feed header style contract", () => {
+describe("post header style contract", () => {
   it("exports the shared header and avatar class groups", () => {
     expect(postStyleContract).toEqual({ headerClasses, avatarClasses });
     expect(Object.keys(avatarClasses)).toEqual([

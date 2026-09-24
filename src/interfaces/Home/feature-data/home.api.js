@@ -1,7 +1,7 @@
 import http, { isMockApiMode } from "@/api/httpClient";
-import { buildMockNews } from "@/features/feeds/entities/news";
-import { adaptFeedEnvelopeItemToNews } from "@/features/feeds/repositories/feedEnvelopeAdapter";
-import { buildFeedListPath } from "@/features/feeds/repositories/feedPaginationApi";
+import { buildMockNews } from "@/features/posts/entities/news";
+import { adaptFeedEnvelopeItemToNews } from "@/features/posts/repositories/feedEnvelopeAdapter";
+import { buildFeedListPath } from "@/features/posts/repositories/feedPaginationApi";
 import { getCurrentUser } from "./home.data";
 import { HOME_LIMITS } from "./home.limits";
 
@@ -9,12 +9,12 @@ const HOME_FEED_SOURCE = "users";
 const HOME_FEED_TYPES = ["news"];
 
 /**
- * Adapts a backend feed envelope item to the current Home news contract.
+ * Adapts a backend post envelope item to the current Home news contract.
  *
  * Backend owns entity data and author identity. Frontend only maps transport
- * fields (`entityId`, `_id`) into the UI shape expected by existing feed cards.
+ * fields (`entityId`, `_id`) into the UI shape expected by existing post cards.
  *
- * @param {Object} item Feed item returned by `GET /api/v1/feeds`.
+ * @param {Object} item Post item returned by `GET /api/v1/posts`.
  * @returns {Object} Normalized news entity.
  */
 export function adaptFeedItemToNews(item = {}) {
@@ -33,10 +33,10 @@ export async function fetchStatus() {
 /**
  * Lists Home news.
  *
- * Mock mode uses canonical mock news. Real mode calls the backend feed endpoint
+ * Mock mode uses canonical mock news. Real mode calls the backend post endpoint
  * and surfaces backend/contract failures to the Home loading state.
  *
- * @returns {Promise<Array<Object>>} News entities for the Home feed.
+ * @returns {Promise<Array<Object>>} News entities for the Home post.
  */
 export async function listNews(options = {}) {
   if (isMockApiMode()) {
@@ -52,7 +52,7 @@ export async function listNews(options = {}) {
     })
   );
   if (!Array.isArray(data?.items)) {
-    throw new Error("Invalid feeds response");
+    throw new Error("Invalid posts response");
   }
 
   return data.items.map(adaptFeedItemToNews);
@@ -70,13 +70,13 @@ export async function listNews(options = {}) {
  */
 export async function createNews(payload) {
   if (!isMockApiMode()) {
-    throw new Error("La creacion de feeds no esta conectada a un endpoint backend vigente.");
+    throw new Error("La creacion de posts no esta conectada a un endpoint backend vigente.");
   }
 
   const currentUser = getCurrentUser();
   const newsedAt = new Date().toISOString();
   // Keep mock-created records aligned with the repository contract so they can
-  // be rendered by any feed surface without adapter-specific branches.
+  // be rendered by any post surface without adapter-specific branches.
   const mockNews = {
     id: `mock-news-${Date.now()}`,
     displayName: currentUser.displayName,

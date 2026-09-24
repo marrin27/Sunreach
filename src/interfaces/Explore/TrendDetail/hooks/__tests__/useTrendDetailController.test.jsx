@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { FeedInteractionProvider, useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { FeedInteractionProvider, useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
 import { I18nProvider } from "@/i18n/I18nContext";
 import useTrendDetailController from "../useTrendDetailController";
 

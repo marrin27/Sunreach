@@ -44,7 +44,7 @@ export const canonicalUsersByHandle = new Map(
 );
 
 /**
- * Resolves display identity fields for a user id. Exported because feeds,
+ * Resolves display identity fields for a user id. Exported because posts,
  * comments, and notifications all reference authors/actors by id and need
  * to resolve the same identity shape without duplicating this logic.
  *

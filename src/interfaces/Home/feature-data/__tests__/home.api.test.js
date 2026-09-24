@@ -1,4 +1,4 @@
-describe("home feed api", () => {
+describe("home post api", () => {
   let http;
   let isMockApiMode;
   let listNews;
@@ -29,7 +29,7 @@ describe("home feed api", () => {
     jest.dontMock("../home.api");
   });
 
-  it("loads Home news from the backend feeds endpoint", async () => {
+  it("loads Home news from the backend posts endpoint", async () => {
     http.get.mockResolvedValue({
       items: [
         {
@@ -67,7 +67,7 @@ describe("home feed api", () => {
 
     expect(http.get).toHaveBeenCalledTimes(1);
     const [path] = http.get.mock.calls[0];
-    expect(path.startsWith("/feeds?")).toBe(true);
+    expect(path.startsWith("/posts?")).toBe(true);
 
     const params = new URLSearchParams(path.slice(path.indexOf("?")));
     expect(params.get("source")).toBe("users");
@@ -95,10 +95,10 @@ describe("home feed api", () => {
     ]);
   });
 
-  it("rejects malformed real feed responses instead of falling back to mocks", async () => {
+  it("rejects malformed real post responses instead of falling back to mocks", async () => {
     http.get.mockResolvedValue({ results: [] });
 
-    await expect(listNews()).rejects.toThrow("Invalid feeds response");
+    await expect(listNews()).rejects.toThrow("Invalid posts response");
   });
 
   it("adapts forum metadata without treating it as authoritative business logic", () => {

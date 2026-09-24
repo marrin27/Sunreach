@@ -22,7 +22,7 @@ function sanitizeSegment(value) {
 }
 
 /**
- * Normalizes a path value for storage in feed selection state.
+ * Normalizes a path value for storage in post selection state.
  *
  * @param {*} value - Path candidate.
  * @param {string} [fallback=HOME_PATH] - Fallback path for invalid values.
@@ -36,7 +36,7 @@ function normalizePath(value, fallback = HOME_PATH) {
 }
 
 /**
- * Normalizes feed selection state shared between list views and detail routes.
+ * Normalizes post selection state shared between list views and detail routes.
  *
  * Selection state is intentionally compact and serializable so it can be stored
  * in page memory, passed through navigation state, and compared reliably.
@@ -74,18 +74,18 @@ export function normalizeFeedSelection(selection, overrides = {}) {
 }
 
 /**
- * Creates a normalized feed selection from explicit fields.
+ * Creates a normalized post selection from explicit fields.
  *
  * @param {Object} config - Selection fields.
- * @param {string} config.type - Feed entity type.
- * @param {string|number} config.id - Feed entity id.
+ * @param {string} config.type - Post entity type.
+ * @param {string|number} config.id - Post entity id.
  * @param {string} [config.origin] - Origin section or view key.
  * @param {string} [config.ownerSection] - Owning application section.
  * @param {string} [config.ownerViewKey] - Owning view state key.
  * @param {string} [config.originPath] - Path to return to when closing detail.
  * @param {Object} [config.snapshot] - View state snapshot captured before opening.
  * @param {string|number} [config.mediaId] - Optional active media id.
- * @returns {Object|null} Normalized feed selection.
+ * @returns {Object|null} Normalized post selection.
  */
 export function createFeedSelection({
   type,
@@ -110,7 +110,7 @@ export function createFeedSelection({
 }
 
 /**
- * Checks whether two selections point to the same feed entity.
+ * Checks whether two selections point to the same post entity.
  *
  * @param {Object|null} a - First selection candidate.
  * @param {Object|null} b - Second selection candidate.

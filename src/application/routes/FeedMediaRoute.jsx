@@ -1,7 +1,7 @@
 import FeedMediaBrowserPage from "./FeedMediaBrowserPage";
-import { resolveFeedRouteEntity } from "@/features/feeds/repositories";
-import { resolveMediaSelection } from "@/application/navigation/bridges/feed/feedMediaRouteUtils";
-import { sanitizeNonMediaReturnPath } from "@/application/navigation/bridges/feed/nonMediaReturnPath";
+import { resolveFeedRouteEntity } from "@/features/posts/repositories";
+import { resolveMediaSelection } from "@/application/navigation/bridges/post/feedMediaRouteUtils";
+import { sanitizeNonMediaReturnPath } from "@/application/navigation/bridges/post/nonMediaReturnPath";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import NotFoundPage from "@/interfaces/NotFound";
 

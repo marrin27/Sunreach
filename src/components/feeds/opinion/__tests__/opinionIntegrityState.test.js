@@ -2,7 +2,7 @@ import { getOpinionIntegrityState } from "../opinionIntegrityState";
 import {
   OPINION_INTEGRITY_STATUS,
   DEFAULT_OPINION_INTEGRITY_STATUS,
-} from "@/features/feeds/entities/opinion/opinionIntegrityStatus";
+} from "@/features/posts/entities/opinion/opinionIntegrityStatus";
 
 describe("getOpinionIntegrityState", () => {
   it("returns default state for null opinion", () => {

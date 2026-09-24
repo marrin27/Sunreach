@@ -1,8 +1,8 @@
 /**
- * Maps raw feed/document stats into the shared stats field names.
- * Shared by every feed adapter so the mapping only lives in one place.
+ * Maps raw post/document stats into the shared stats field names.
+ * Shared by every post adapter so the mapping only lives in one place.
  *
- * @param {Object} [stats={}] - Raw stats object from a feed document.
+ * @param {Object} [stats={}] - Raw stats object from a post document.
  * @returns {Object} Stats fields using the shared field names.
  */
 export function computeFeedStatsFields(stats = {}) {

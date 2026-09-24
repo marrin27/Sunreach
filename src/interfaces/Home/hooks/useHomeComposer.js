@@ -12,7 +12,7 @@ import { createNews, getCurrentUser, publishHomeComposerDraft } from "../feature
  *
  * Publishing delegates to the Home feature-data pipeline and forum repository
  * publishers, then appends newly created news to the Home timeline when the
- * publish result belongs in the main feed.
+ * publish result belongs in the main post.
  *
  * @param {object} params
  * @param {boolean} params.shouldOpenComposer Whether an external route intent

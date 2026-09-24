@@ -16,7 +16,7 @@ function buildFeedDetailPath({ scope, ownerSlug, feedType, publicId } = {}) {
     return null;
   }
 
-  return `/feeds/${encodeURIComponent(safeScope)}/${encodeURIComponent(safeOwnerSlug)}/${encodeURIComponent(safeFeedType)}/${encodeURIComponent(safePublicId)}`;
+  return `/posts/${encodeURIComponent(safeScope)}/${encodeURIComponent(safeOwnerSlug)}/${encodeURIComponent(safeFeedType)}/${encodeURIComponent(safePublicId)}`;
 }
 
 function adaptParentComment(comment = {}) {
@@ -47,7 +47,7 @@ function adaptParentComment(comment = {}) {
 function adaptFeedDetailResponse(data = {}, routeParams = {}) {
   const item = data?.item;
   if (!item || typeof item !== "object") {
-    throw new Error("Invalid feed detail response");
+    throw new Error("Invalid post detail response");
   }
 
   const entityType = item.entityType ?? "news";
@@ -89,7 +89,7 @@ function adaptFeedDetailResponse(data = {}, routeParams = {}) {
 }
 
 /**
- * Resolves a canonical feed detail route through the backend when available.
+ * Resolves a canonical post detail route through the backend when available.
  *
  * Mock mode keeps using the local Mongo-like fixtures. Real mode calls the
  * public route resolver endpoint and only adapts DTO fields to the UI contract.

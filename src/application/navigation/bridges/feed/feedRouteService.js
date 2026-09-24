@@ -1,16 +1,16 @@
 /**
- * Feed detail route service.
+ * Post detail route service.
  *
  * This module owns the URL contract for news/opinion detail and media routes.
- * Feed adapters call into it instead of composing paths locally, which keeps
- * user-owned and forum-owned feed URLs consistent.
+ * Post adapters call into it instead of composing paths locally, which keeps
+ * user-owned and forum-owned post URLs consistent.
  */
 import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/routing/query";
 import { buildRouteTextToken } from "@/application/routing/textTokens";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { normalizeForumScope } from "@/application/navigation/scopes";
 import { hasUserHandle } from "@/features/user/repositories/selectors";
-import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "@/features/feeds/model/feedRouteParams";
+import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "@/features/posts/model/feedRouteParams";
 
 /**
  * Normalizes media route type values to the supported route tokens.
@@ -111,13 +111,13 @@ function buildCanonicalScopedMediaPath(base = {}, entityType, entityId, mediaId,
  * Converts a raw value into a route-safe segment.
  *
  * The shared text-token helper owns escaping and slash removal. This wrapper
- * keeps feed-route specific semantics, especially the optional `@` handle prefix.
+ * keeps post-route specific semantics, especially the optional `@` handle prefix.
  *
  * @param {*} value - Raw segment value.
  * @returns {string|null} Route-safe segment or null when empty.
  */
 function collapseToRouteSegment(value) {
-  // Feed routes reuse the shared token contract and only add scope-specific
+  // Post routes reuse the shared token contract and only add scope-specific
   // handling around it; changing these options changes generated URLs.
   const normalizedValue = buildRouteTextToken(value, {
     lowercase: false,
@@ -164,9 +164,9 @@ function normalizeHandleSegment(value) {
 }
 
 /**
- * Resolves forum scope data from the supported feed entity shapes.
+ * Resolves forum scope data from the supported post entity shapes.
  *
- * @param {Object} [entity={}] - Feed entity that may include forum metadata.
+ * @param {Object} [entity={}] - Post entity that may include forum metadata.
  * @returns {string|null} Forum id, route id, or title candidate.
  */
 function resolveEntityForum(entity = {}) {
@@ -184,7 +184,7 @@ function resolveEntityForum(entity = {}) {
 /**
  * Resolves a canonical profile handle from an entity when it exists.
  *
- * @param {Object} [entity={}] - Feed entity with author identity fields.
+ * @param {Object} [entity={}] - Post entity with author identity fields.
  * @returns {string|null} Existing profile handle or null.
  */
 function resolveEntityHandle(entity = {}) {
@@ -198,7 +198,7 @@ function resolveEntityHandle(entity = {}) {
  * Forum-only entities keep this handle as metadata even when routing must use
  * forum scope instead of author scope.
  *
- * @param {Object} [entity={}] - Feed entity with author identity fields.
+ * @param {Object} [entity={}] - Post entity with author identity fields.
  * @returns {string|null} Raw handle candidate.
  */
 function resolveRawEntityHandle(entity = {}) {
@@ -222,14 +222,14 @@ function normalizeExplicitScope(routeContext = null) {
 }
 
 /**
- * Derives the route scope for a feed entity.
+ * Derives the route scope for a post entity.
  *
  * Explicit route context wins. Forum-only news always uses forum scope before
  * author handle scope, preserving the forum URL contract for forum-exclusive
  * publications.
  *
  * @param {Object} config - Scope derivation config.
- * @param {string} config.entityType - Feed entity type.
+ * @param {string} config.entityType - Post entity type.
  * @param {Object|null} [config.entity=null] - Entity used to infer scope.
  * @param {Object|null} [config.routeContext=null] - Explicit scope override.
  * @returns {Object|null} Scope with handle/forum and `scopeType`, or null.
@@ -277,22 +277,22 @@ export function deriveScope({ entityType, entity = null, routeContext = null } =
 }
 
 /**
- * Builds a scoped detail path for supported feed entity types.
+ * Builds a scoped detail path for supported post entity types.
  *
  * @param {Object} [base={}] - Scope object.
- * @param {string} entityType - Feed entity type.
- * @param {string|number} entityId - Feed entity id.
+ * @param {string} entityType - Post entity type.
+ * @param {string|number} entityId - Post entity id.
  * @returns {string|null} Scoped detail path or null.
  */
 /**
- * Builds the canonical detail route for a feed entity.
+ * Builds the canonical detail route for a post entity.
  *
  * New navigation only emits unified `/u|f/{ownerSlug}/{news|opinion}/{publicId}`
- * paths. Older feed detail URL shapes are not generated or parsed here.
+ * paths. Older post detail URL shapes are not generated or parsed here.
  *
  * @param {Object} config - Detail path config.
- * @param {string} config.entityType - Feed entity type.
- * @param {string|number} config.entityId - Feed entity id.
+ * @param {string} config.entityType - Post entity type.
+ * @param {string|number} config.entityId - Post entity id.
  * @param {Object|null} [config.routeContext=null] - Explicit route context.
  * @param {Object|null} [config.entity=null] - Entity used to infer scope.
  * @returns {string|null} Detail route path or null.
@@ -319,24 +319,24 @@ export function buildDetailPath({ entityType, entityId, routeContext = null, ent
 }
 
 /**
- * Builds a scoped media route for supported feed entity types.
+ * Builds a scoped media route for supported post entity types.
  *
  * @param {Object} [base={}] - Scope object.
- * @param {string} entityType - Feed entity type.
- * @param {string|number} entityId - Feed entity id.
+ * @param {string} entityType - Post entity type.
+ * @param {string|number} entityId - Post entity id.
  * @param {string|number} mediaId - Media id to open.
  * @param {string} [mediaType="photo"] - Media route type.
  * @returns {string|null} Scoped media path or null.
  */
 /**
- * Builds the canonical media route for a feed entity.
+ * Builds the canonical media route for a post entity.
  *
  * When `basePath` is provided, the media path is appended from that detail route
  * so existing scope is preserved exactly.
  *
  * @param {Object} config - Media path config.
- * @param {string} config.entityType - Feed entity type.
- * @param {string|number} config.entityId - Feed entity id.
+ * @param {string} config.entityType - Post entity type.
+ * @param {string|number} config.entityId - Post entity id.
  * @param {string|number} config.mediaId - Media id to open.
  * @param {string} [config.mediaType="photo"] - Media route type.
  * @param {Object|null} [config.routeContext=null] - Explicit route context.
@@ -403,7 +403,7 @@ export function buildMediaPathFromDetailPath(basePath, mediaId, mediaType = "pho
  * and media routes.
  *
  * @param {string} [pathname=""] - Pathname with optional query string.
- * @returns {Object|null} Parsed route type and params, or null when not a feed detail path.
+ * @returns {Object|null} Parsed route type and params, or null when not a post detail path.
  */
 export function parseDetailPath(pathname = "") {
   const [path, query = ""] = String(pathname).split("?");
@@ -435,7 +435,7 @@ export function parseDetailPath(pathname = "") {
 }
 
 /**
- * Parses a feed media route.
+ * Parses a post media route.
  *
  * @param {string} [pathname=""] - Pathname with optional query string.
  * @returns {Object|null} Parsed route when media id exists, otherwise null.
@@ -458,7 +458,7 @@ export function appendReturnTo(targetPath, returnTo) {
 }
 
 /**
- * Resolves a safe return route for feed navigation.
+ * Resolves a safe return route for post navigation.
  *
  * @param {string} candidatePath - Return path candidate.
  * @param {string} [fallbackPath="/home"] - Fallback route.
@@ -469,7 +469,7 @@ export function resolveReturnTo(candidatePath, fallbackPath = "/home") {
 }
 
 /**
- * Service object for feed detail, media, scope, and return-route operations.
+ * Service object for post detail, media, scope, and return-route operations.
  */
 export const FeedRouteService = {
   appendReturnTo,

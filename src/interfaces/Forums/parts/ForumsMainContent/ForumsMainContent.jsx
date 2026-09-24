@@ -1,4 +1,4 @@
-import { NewsDetailPanel } from "@/components/feeds";
+import { NewsDetailPanel } from "@/components/posts";
 import ContextNoticeBar from "@/components/bars/ContextNoticeBar";
 import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
 import { ForumDetailProvider } from "../../contexts/ForumDetailContext";
@@ -12,7 +12,7 @@ import { useI18n } from "@/i18n/I18nContext";
 /**
  * Chooses the active Forums main-column surface.
  *
- * Priority is detail forum, then home-feed news detail, then overview/search
+ * Priority is detail forum, then home-post news detail, then overview/search
  * tabs. This keeps surface switching in one place while the controller owns the
  * state behind each branch.
  *
@@ -29,7 +29,7 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
   const { t } = useI18n();
   if (detailSelection.activeForum) {
     // Forum detail reads actions through context to avoid threading moderation,
-    // feed contracts, and route handlers through every detail part.
+    // post contracts, and route handlers through every detail part.
     return (
       <ForumDetailProvider value={detailSelection.forumDetailContextValue}>
         <ForumDetailView forum={detailSelection.activeForum} />
@@ -38,8 +38,8 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
   }
 
   if (detailSelection.selectedHomeNews) {
-    // Home feed detail remains embedded in Forums so the user returns to the
-    // selected forum feed without losing filter state.
+    // Home post detail remains embedded in Forums so the user returns to the
+    // selected forum post without losing filter state.
     return (
       <NewsDetailPanel
         news={detailSelection.selectedHomeNews}

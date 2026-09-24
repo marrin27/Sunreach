@@ -7,7 +7,7 @@ import {
 } from "../feedRouteParams";
 
 describe("normalizeFeedType", () => {
-  it("returns valid feed types", () => {
+  it("returns valid post types", () => {
     expect(normalizeFeedType("news")).toBe("news");
     expect(normalizeFeedType("opinion")).toBe("opinion");
   });
@@ -47,20 +47,20 @@ describe("normalizeRouteScope", () => {
 
 describe("getFeedOwnerSlug", () => {
   it("returns user handle for user container", () => {
-    const feed = { container: { type: "user", id: "1b4bac296ff0cde34888e6a6" } };
-    const result = getFeedOwnerSlug(feed);
+    const post = { container: { type: "user", id: "1b4bac296ff0cde34888e6a6" } };
+    const result = getFeedOwnerSlug(post);
     expect(result).toBeTruthy();
   });
 
   it("returns forum slug for forum container", () => {
-    const feed = { container: { type: "forum", id: "a7ce46a8cc3d6430e6ce526c" } };
-    const result = getFeedOwnerSlug(feed);
+    const post = { container: { type: "forum", id: "a7ce46a8cc3d6430e6ce526c" } };
+    const result = getFeedOwnerSlug(post);
     expect(result).toBeTruthy();
   });
 
   it("returns null for unknown container type", () => {
-    const feed = { container: { type: "unknown" } };
-    expect(getFeedOwnerSlug(feed)).toBeNull();
+    const post = { container: { type: "unknown" } };
+    expect(getFeedOwnerSlug(post)).toBeNull();
   });
 });
 
@@ -79,17 +79,17 @@ describe("getFeedRouteScope", () => {
 });
 
 describe("getFeedRouteParts", () => {
-  it("returns null for incomplete feed", () => {
+  it("returns null for incomplete post", () => {
     expect(getFeedRouteParts({})).toBeNull();
   });
 
-  it("returns route parts for valid feed", () => {
-    const feed = {
+  it("returns route parts for valid post", () => {
+    const post = {
       container: { type: "user", id: "1b4bac296ff0cde34888e6a6" },
       type: "news",
       publicId: "news-1",
     };
-    const result = getFeedRouteParts(feed);
+    const result = getFeedRouteParts(post);
     if (result) {
       expect(result.scope).toBe("u");
       expect(result.feedType).toBe("news");

@@ -3,7 +3,7 @@ import { normalizeNewsShape } from "@/contracts/normalizers";
 import { hydrateUserEntry } from "../../../user/repositories/selectors";
 
 /**
- * Hydrates one news record into the canonical feed shape.
+ * Hydrates one news record into the canonical post shape.
  *
  * This combines global news normalization, profile identity hydration,
  * route ids, comments, and optional page entries. Reputation is resolved

@@ -3,7 +3,7 @@ import { useBootstrapSession } from "@/application/auth/useBootstrapSession";
 import AppBootSplash from "@/application/AppBootSplash";
 import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
 import { UserListsProvider } from "@/features/lists/contexts";
-import { MediaPlaybackProvider } from "@/components/feeds/media/context/MediaPlaybackContext";
+import { MediaPlaybackProvider } from "@/components/posts/media/context/MediaPlaybackContext";
 import { I18nProvider } from "@/i18n/I18nContext";
 import { PageMemoryProvider } from "@/application/state/pageMemoryStore";
 import FeedbackToastRenderer from "@/components/feedback/FeedbackToastRenderer";

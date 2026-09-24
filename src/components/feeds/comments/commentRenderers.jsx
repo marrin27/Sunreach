@@ -3,7 +3,7 @@ import { formatMention, resolveUserForEntry, combineClassNames } from "./hooks/t
 import styles from "./FeedComments.module.css";
 
 /**
- * Renders comment media using the compact grid rules shared by feed comments.
+ * Renders comment media using the compact grid rules shared by post comments.
  *
  * @param {Array<Object>} [mediaItems=[]] - Normalized image/video attachments.
  * @returns {import("react").ReactNode} Media grid or null when there is no media.

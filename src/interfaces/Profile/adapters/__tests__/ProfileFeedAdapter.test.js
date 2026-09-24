@@ -2,12 +2,12 @@ import {
   FEED_INTERACTION_ACTION,
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
-} from "@/components/feeds/behavior/FeedInteractionRouter";
-import FeedRouteService from "@/application/navigation/bridges/feed/feedRouteService";
+} from "@/components/posts/behavior/FeedInteractionRouter";
+import FeedRouteService from "@/application/navigation/bridges/post/feedRouteService";
 import {
   expectFeedProfileInteraction,
   expectOpenFeedDetailCall,
-} from "@/test-utils/feeds/feedAdapterContractTestUtils";
+} from "@/test-utils/posts/feedAdapterContractTestUtils";
 import { createProfileFeedBehaviorContract } from "../ProfileFeedAdapter";
 
 const routeContext = { handle: "radardeportivo", scopeType: "handle" };

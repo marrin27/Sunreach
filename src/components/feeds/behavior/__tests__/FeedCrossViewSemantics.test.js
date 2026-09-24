@@ -49,7 +49,7 @@ const routedContracts = [
   ],
 ];
 
-describe("Feed semantics are stable across routed views", () => {
+describe("Post semantics are stable across routed views", () => {
   it.each(routedContracts)("%s: card-click => OPEN_DETAIL", (_name, buildContract) => {
     expect(
       resolveFeedInteraction({
@@ -93,7 +93,7 @@ describe("Feed semantics are stable across routed views", () => {
   });
 });
 
-describe("AddNewsToList feed semantics", () => {
+describe("AddNewsToList post semantics", () => {
   it("card-click uses declared local preview", () => {
     const onPreviewNews = jest.fn();
     const contract = createAddNewsToListFeedBehaviorContract({ onPreviewNews });

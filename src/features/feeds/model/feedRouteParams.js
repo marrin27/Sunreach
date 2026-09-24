@@ -17,21 +17,21 @@ export function normalizeRouteScope(value) {
   return ROUTE_SCOPES.has(scope) ? scope : null;
 }
 
-export function getFeedOwnerSlug(feed = {}) {
-  if (feed.container?.type === "user") {
-    return usersById.get(feed.container.id)?.handleNormalized ?? null;
+export function getFeedOwnerSlug(post = {}) {
+  if (post.container?.type === "user") {
+    return usersById.get(post.container.id)?.handleNormalized ?? null;
   }
 
-  if (feed.container?.type === "forum") {
-    return forumsById.get(feed.container.id)?.routeSlug ?? null;
+  if (post.container?.type === "forum") {
+    return forumsById.get(post.container.id)?.routeSlug ?? null;
   }
 
   return null;
 }
 
-export function getFeedRouteScope(feed = {}) {
-  if (feed.container?.type === "user") return "u";
-  if (feed.container?.type === "forum") return "f";
+export function getFeedRouteScope(post = {}) {
+  if (post.container?.type === "user") return "u";
+  if (post.container?.type === "forum") return "f";
   return null;
 }
 
@@ -40,14 +40,14 @@ function normalizeUserOwnerSlug(value) {
   return slug || null;
 }
 
-function resolveBackendEnvelopeRouteParts(feed = {}) {
-  const publicId = String(feed.publicId ?? "").trim();
-  const feedType = normalizeFeedType(feed.type ?? feed.entityType);
+function resolveBackendEnvelopeRouteParts(post = {}) {
+  const publicId = String(post.publicId ?? "").trim();
+  const feedType = normalizeFeedType(post.type ?? post.entityType);
   if (!publicId || !feedType) {
     return null;
   }
 
-  const forumSlug = String(feed.forum?.routeSlug ?? feed.forum?.routeId ?? "").trim();
+  const forumSlug = String(post.forum?.routeSlug ?? post.forum?.routeId ?? "").trim();
   if (forumSlug) {
     return {
       scope: "f",
@@ -58,11 +58,11 @@ function resolveBackendEnvelopeRouteParts(feed = {}) {
   }
 
   const ownerSlug = normalizeUserOwnerSlug(
-    feed.createdBy?.handleNormalized ??
-      feed.createdBy?.handle ??
-      feed.author?.handleNormalized ??
-      feed.author?.handle ??
-      feed.handle
+    post.createdBy?.handleNormalized ??
+      post.createdBy?.handle ??
+      post.author?.handleNormalized ??
+      post.author?.handle ??
+      post.handle
   );
 
   if (!ownerSlug) {
@@ -77,14 +77,14 @@ function resolveBackendEnvelopeRouteParts(feed = {}) {
   };
 }
 
-export function getFeedRouteParts(feed = {}) {
-  const scope = getFeedRouteScope(feed);
-  const ownerSlug = getFeedOwnerSlug(feed);
-  const feedType = normalizeFeedType(feed.type);
-  const publicId = String(feed.publicId ?? "").trim();
+export function getFeedRouteParts(post = {}) {
+  const scope = getFeedRouteScope(post);
+  const ownerSlug = getFeedOwnerSlug(post);
+  const feedType = normalizeFeedType(post.type);
+  const publicId = String(post.publicId ?? "").trim();
 
   if (!scope || !ownerSlug || !feedType || !publicId) {
-    return resolveBackendEnvelopeRouteParts(feed);
+    return resolveBackendEnvelopeRouteParts(post);
   }
 
   return { scope, ownerSlug, feedType, publicId };

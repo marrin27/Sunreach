@@ -13,7 +13,7 @@ import FeedComposerModalShell from "./parts/FeedComposerModalShell/FeedComposerM
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
- * Renders the complete feed composer modal.
+ * Renders the complete post composer modal.
  *
  * This component is the UI boundary for the composer controller: it resolves
  * edit/create titles, provides controller state to nested parts, and hosts the
@@ -27,7 +27,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {Function} props.onClose Close callback.
  * @param {Function} props.onPublish Publish callback receiving the composer
  * payload.
- * @param {object|null} props.presetFeed Existing feed entity when editing.
+ * @param {object|null} props.presetFeed Existing post entity when editing.
  * @param {object} props.currentUser Current user data used for the avatar.
  * @param {object|null} [props.forumContext=null] Optional forum publishing
  * constraints.

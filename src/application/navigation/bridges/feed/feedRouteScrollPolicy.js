@@ -11,9 +11,9 @@ function normalizePath(path = "") {
 }
 
 /**
- * Builds a stable entity key from a feed route path.
+ * Builds a stable entity key from a post route path.
  *
- * @param {string} path - Feed detail or media route path.
+ * @param {string} path - Post detail or media route path.
  * @returns {string} Entity key such as `news:123`, or a pathname fallback.
  */
 export function getFeedRouteEntityId(path) {
@@ -30,16 +30,16 @@ export function getFeedRouteEntityId(path) {
 }
 
 /**
- * Determines whether scroll should be restored after closing feed media.
+ * Determines whether scroll should be restored after closing post media.
  *
  * Scroll restoration is allowed only when returning to the captured origin path
- * from the same feed entity, with an optional caller-provided guard.
+ * from the same post entity, with an optional caller-provided guard.
  *
  * @param {Object} config - Scroll policy config.
  * @param {string} config.fromPath - Current path before restoration.
  * @param {string} config.toPath - Target path after closing media.
  * @param {string} config.expectedOriginPath - Captured origin path.
- * @param {string|number} config.expectedNewsId - Expected feed entity id.
+ * @param {string|number} config.expectedNewsId - Expected post entity id.
  * @param {Function} config.shouldRestoreScroll - Optional restoration guard.
  * @returns {boolean} True when scroll restoration is allowed.
  */

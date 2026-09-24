@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 /**
- * Manages floating dropdown state and positioning for the feed composer.
+ * Manages floating dropdown state and positioning for the post composer.
  *
  * Dropdown menus are positioned from their trigger rects and recalculated on
  * scroll/resize while open because the modal can contain its own scrolling

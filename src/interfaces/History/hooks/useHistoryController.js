@@ -1,5 +1,5 @@
 /**
- * @file Controller for History route hydration, snapshots, and feed-detail flows.
+ * @file Controller for History route hydration, snapshots, and post-detail flows.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -9,7 +9,7 @@ import { getUserByHandle } from "@/features/user/repositories";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useRememberState from "@/hooks/useRememberState";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
-import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import {
@@ -48,8 +48,8 @@ const normalizeHistoryTab = (tabId) => {
 /**
  * Main controller hook for the History interface.
  *
- * Manages tab hydration, scroll restoration, feed-detail selection, cross-view
- * navigation snapshots, profile opening, and adapter-backed feed behavior.
+ * Manages tab hydration, scroll restoration, post-detail selection, cross-view
+ * navigation snapshots, profile opening, and adapter-backed post behavior.
  *
  * @param {Object} [config={}] - Controller options.
  * @param {Function} [config.onNavigatePath] - Route navigation handler.
@@ -197,7 +197,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     }
 
     // Deep-linked detail can only open entities present in the History mock
-    // repository. Unknown ids are ignored instead of inventing feed content.
+    // repository. Unknown ids are ignored instead of inventing post content.
     const nextSelectedNewsId =
       resolvedInitialSelectedNewsId && newsById.has(resolvedInitialSelectedNewsId)
         ? resolvedInitialSelectedNewsId
@@ -348,7 +348,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
       return;
     }
 
-    // Fallback detail keeps History usable in shells where routed feed detail is
+    // Fallback detail keeps History usable in shells where routed post detail is
     // unavailable, while preserving the same conversation/comment options.
     setSelectedNewsId(news.id);
     setSelectedCommentId(options.initialSelectedCommentId ?? options.commentId ?? null);

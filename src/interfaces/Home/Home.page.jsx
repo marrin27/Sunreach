@@ -1,6 +1,6 @@
 import styles from "./Home.module.css";
-import { FeedItemList, NewsDetailPanel } from "@/components/feeds";
-import ForumHomeFeedSection from "@/components/feeds/forumHome/ForumHomeFeedSection";
+import { FeedItemList, NewsDetailPanel } from "@/components/posts";
+import ForumHomeFeedSection from "@/components/posts/forumHome/ForumHomeFeedSection";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import FeedComposerModal from "@/components/modals/FeedComposerModal";
 import EntityFilterBar from "@/components/bars/EntityFilterBar/EntityFilterBar";
@@ -8,7 +8,7 @@ import ContextNoticeBar from "@/components/bars/ContextNoticeBar";
 import { TabsNav } from "@/components/menus/TabsNav";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
-import { FeedProfileProvider } from "@/components/feeds/shared/context/FeedProfileContext";
+import { FeedProfileProvider } from "@/components/posts/shared/context/FeedProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import HomeAside from "./parts/HomeAside/HomeAside";import { useI18n } from "@/i18n/I18nContext";
@@ -21,7 +21,7 @@ import { useHomeController } from "./hooks";
 /**
  * HomePage component.
  *
- * Renders the main home interface with feed tabs, news list, detail panel, and aside components.
+ * Renders the main home interface with post tabs, news list, detail panel, and aside components.
  * Supports composer modal for creating news, scroll restoration, and initial selection of items.
  *
  * @param {Object} props - Component props.
@@ -131,7 +131,7 @@ export default function HomePage({
   const currentUser = getCurrentUser();
 
   const homeMain = (
-    <section className={styles.feed} aria-label={t("home.feedSectionLabel", {}, "Most recent news")}>
+    <section className={styles.post} aria-label={t("home.feedSectionLabel", {}, "Most recent news")}>
       {selectedFeedEntity ? (
         <NewsDetailPanel
           className={styles.feedDetail}
@@ -152,7 +152,7 @@ export default function HomePage({
               type="button"
               className={styles.composerLauncher}
               onClick={handleOpenModal}
-              aria-label={t("composer.openLabel", {}, "Open feed Composer")}
+              aria-label={t("composer.openLabel", {}, "Open post Composer")}
             >
             {currentUser?.avatarUrl ? (
                 <img
@@ -174,7 +174,7 @@ export default function HomePage({
               variant="menu-panel"
               activeTab={activeFeedTab}
               onTabChange={handleSelectFeedTab}
-              ariaLabel={t("home.feedTabsAria", {}, "Feed type in home")}
+              ariaLabel={t("home.feedTabsAria", {}, "Post type in home")}
             />
             {activeFeedTab === "following" ? (
               <>
@@ -195,7 +195,7 @@ export default function HomePage({
                       </>
                     }
                     actionLabel={t("home.removeFilterLabel", {}, "Remove filter")}
-                    actionAriaLabel={t("home.removeFilterAria", {}, "Remove feed filter ")}
+                    actionAriaLabel={t("home.removeFilterAria", {}, "Remove post filter ")}
                     onAction={() => handleToggleSubscription(activeSubscription.id)}
                   />
                 ) : null}

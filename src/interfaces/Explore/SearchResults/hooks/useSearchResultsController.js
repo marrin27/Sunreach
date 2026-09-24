@@ -19,7 +19,7 @@ import {
 } from "@/features/search/repositories/search.repository";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useExploreSearchContext } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
-import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import useDetailSelection from "@/hooks/useDetailSelection";
@@ -43,10 +43,10 @@ import { createSearchResultsFeedBehaviorContract } from "../adapters/searchResul
  * Coordinates the Explore search-results page.
  *
  * The controller combines search context, page memory, scroll restoration,
- * result selectors, profile navigation, feed-detail routing, and aside data so
+ * result selectors, profile navigation, post-detail routing, and aside data so
  * the page can stay mostly declarative.
  *
- * @returns {object} Grouped refs, search handlers, result data, feed handlers,
+ * @returns {object} Grouped refs, search handlers, result data, post handlers,
  * sidebar actions, people actions, and aside data.
  */
 export default function useSearchResultsController() {
@@ -284,7 +284,7 @@ export default function useSearchResultsController() {
       selectedNews,
       detailConversationMode,
     },
-    feed: {
+    post: {
       feedBehaviorContract,
       handleCloseNewsDetail,
       handleEditNews,

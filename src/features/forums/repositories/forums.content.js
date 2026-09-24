@@ -1,6 +1,6 @@
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { getUserByHandle } from "../../user/repositories/selectors";
-import { getOpinionsByForumId } from "../../feeds/entities/opinion/selectors";
+import { getOpinionsByForumId } from "../../posts/entities/opinion/selectors";
 import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "@/api/apiRepository";
 import {
   annotateOpinionWithRole,
@@ -20,14 +20,14 @@ import {
 import { getForumById, getForumRoleForHandle } from "./forums.selectors";
 
 /**
- * Builds the canonical forum metadata attached to forum-scoped feed entities.
+ * Builds the canonical forum metadata attached to forum-scoped post entities.
  *
- * Feed routing depends on the compact `forum` object as well as top-level
+ * Post routing depends on the compact `forum` object as well as top-level
  * forum ids, so this helper keeps both shapes synchronized.
  *
  * @param {Object|null} [forum=null] - Hydrated forum record, when available.
  * @param {string|null} [fallbackForumId=null] - Id used when the forum cannot be resolved.
- * @returns {Object} Forum metadata fields consumed by feed routing and cards.
+ * @returns {Object} Forum metadata fields consumed by post routing and cards.
  */
 function buildForumScopeMetadata(forum = null, fallbackForumId = null) {
   const resolvedForumId = forum?.id ?? fallbackForumId ?? null;
@@ -46,9 +46,9 @@ function buildForumScopeMetadata(forum = null, fallbackForumId = null) {
 }
 
 /**
- * Adds forum scope metadata to a feed entity without changing missing values.
+ * Adds forum scope metadata to a post entity without changing missing values.
  *
- * @param {Object|null} entity - Feed entity to decorate.
+ * @param {Object|null} entity - Post entity to decorate.
  * @param {Object|null} [forum=null] - Hydrated forum record, when available.
  * @param {string|null} [fallbackForumId=null] - Id used when the forum cannot be resolved.
  * @returns {Object|null} Decorated entity, or the original empty value.
@@ -86,7 +86,7 @@ export const publishForumDraftPublication = ({ forumId, news, forumOnly = false 
  *
  * @param {Object} config - Opinion config.
  * @param {string} config.forumId - Forum that owns the opinion.
- * @param {Object} config.opinion - Opinion-like item following the feed contract.
+ * @param {Object} config.opinion - Opinion-like item following the post contract.
  * @param {boolean} [config.forumOnly=false] - Whether routing must prefer forum scope.
  * @returns {Object|null} Stored draft opinion, or null when required data is missing.
  */
@@ -204,7 +204,7 @@ export const listForumPublications = (forumId) =>
   });
 
 /**
- * Groups forum publications into compact feed items.
+ * Groups forum publications into compact post items.
  *
  * The Forums detail view renders grouped news blocks, while detail routing still
  * opens the individual news records nested inside each group.
@@ -247,7 +247,7 @@ const buildForumNewsItems = (forumId, publications = []) => {
 };
 
 /**
- * Groups forum opinions or communications into compact feed items.
+ * Groups forum opinions or communications into compact post items.
  *
  * This mirrors news grouping so opinion tabs and official communications share
  * the same list shape expected by Forum detail panels.
@@ -341,7 +341,7 @@ export const listForumOpinionItems = (forumId) =>
 /**
  * Publishes an official forum communication from an admin or moderator.
  *
- * Communications use the opinion-like feed shape because they are displayed in
+ * Communications use the opinion-like post shape because they are displayed in
  * the same Forum detail panel lane, but they are always `forumOnly` entities.
  *
  * @param {Object} config - Communication config.

@@ -68,7 +68,7 @@ export default function FeedVideoControls({
 
   return (
     <div
-      data-testid="feed-video-controls"
+      data-testid="post-video-controls"
       className={className}
       onClick={(event) => event.stopPropagation()}
       style={controlsWidth ? { "--control-bar-width": `${controlsWidth}px` } : undefined}

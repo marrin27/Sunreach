@@ -1,4 +1,4 @@
-import { FEED_ITEM_TYPE, FeedItemList } from "@/components/feeds";
+import { FEED_ITEM_TYPE, FeedItemList } from "@/components/posts";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ListDetailNews.module.css";
 
@@ -14,7 +14,7 @@ import styles from "./ListDetailNews.module.css";
  * @param {Array<Object>} props.news - Sorted news entries.
  * @param {string} props.sortMode - Current sort id.
  * @param {Function} props.onSortChange - Sort change callback.
- * @param {Object} props.feedBehaviorContract - Feed behavior adapter contract.
+ * @param {Object} props.feedBehaviorContract - Post behavior adapter contract.
  * @param {Function} props.onEditNews - Edit callback.
  * @returns {import("react").ReactElement} List detail news section.
  */

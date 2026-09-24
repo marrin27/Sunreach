@@ -9,7 +9,7 @@ import FeedCommunityNote from "../../../shared/FeedCommunityNote/FeedCommunityNo
 import { getReputationState } from "../../../news/reputationState";
 
 /**
- * Renders the shared feed-card body for news-like entities.
+ * Renders the shared post-card body for news-like entities.
  *
  * The body owns the card-level media preview, link preview fallback, community
  * note entry point, and action bar wiring. It receives behavior callbacks from
@@ -17,8 +17,8 @@ import { getReputationState } from "../../../news/reputationState";
  * route implementation.
  *
  * @param {object} props
- * @param {object} props.item Domain feed entity.
- * @param {object} props.feedItem Normalized feed-card entity.
+ * @param {object} props.item Domain post entity.
+ * @param {object} props.feedItem Normalized post-card entity.
  * @param {string} props.bodyText Text content to render.
  * @param {Array<object>} props.links Link preview data.
  * @param {Array<object>} props.normalizedMediaItems Media items for the card
@@ -40,7 +40,7 @@ import { getReputationState } from "../../../news/reputationState";
  * @param {Function} props.onVoteFeedItem Vote mutation callback.
  * @param {Function} props.onDeleteFeedItemVote Vote deletion callback.
  * @param {Function} props.onRepostFeedItem Repost mutation callback.
- * @returns {import("react").ReactElement} Feed-card body.
+ * @returns {import("react").ReactElement} Post-card body.
  */
 export default function FeedItemBody({
   item,

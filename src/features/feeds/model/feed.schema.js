@@ -1,7 +1,7 @@
 /**
  * Post entity schema definitions.
  *
- * This module documents the public post shape used by the Feeds feature.
+ * This module documents the public post shape used by the Posts feature.
  * It is intentionally lightweight and intended for discovery via JSDoc.
  */
 
@@ -51,7 +51,7 @@
  */
 
 /**
- * Legacy name retained while individual feed entities migrate to PostEntity.
+ * Legacy name retained while individual post entities migrate to PostEntity.
  *
  * @typedef {PostEntity} FeedEntity
  */

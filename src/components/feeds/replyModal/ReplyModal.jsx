@@ -4,7 +4,7 @@ import IconButton from "../../uiUtils/IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "@/utils/date";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
-import { useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
+import { useFeedProfileAction } from "@/components/posts/shared/context/FeedProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 
@@ -16,7 +16,7 @@ const CURRENT_USER_AVATAR_URL = "";
  *
  * The modal supports a plain comment mode and a contribution mode.
  * Opinion detail can also pass stance options, but submission remains delegated
- * to the caller so feed domains can build their own payloads.
+ * to the caller so post domains can build their own payloads.
  *
  * @param {Object} props
  * @param {boolean} props.isOpen Whether the modal is visible.
@@ -51,8 +51,8 @@ const contextOpenProfile = useFeedProfileAction();
   const textareaRef = useRef(null);
   const contributionIntentOptions = useMemo(
     () => [
-      { id: "aclarar", label: t("feed.contributionIntentClarify", {}, "Aclarar"), icon: "fa-regular fa-lightbulb" },
-      { id: "refutar", label: t("feed.contributionIntentRefute", {}, "Refutar"), icon: "fa-regular fa-shield-halved" },
+      { id: "aclarar", label: t("post.contributionIntentClarify", {}, "Aclarar"), icon: "fa-regular fa-lightbulb" },
+      { id: "refutar", label: t("post.contributionIntentRefute", {}, "Refutar"), icon: "fa-regular fa-shield-halved" },
     ],
     [t]
   );
@@ -201,7 +201,7 @@ const contextOpenProfile = useFeedProfileAction();
                       aria-pressed={mode === "comments"}
                     >
                       <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
-                      <span>{t("feed.replyTypeComment", {}, "comment")}</span>
+                      <span>{t("post.replyTypeComment", {}, "comment")}</span>
                     </button>
                     <button
                       type="button"
@@ -210,7 +210,7 @@ const contextOpenProfile = useFeedProfileAction();
                       aria-pressed={mode === "contribution"}
                     >
                       <i className="fa-solid fa-pen-nib" aria-hidden="true"></i>
-                      <span>{t("feed.replyTypeContribution", {}, "Contribution")}</span>
+                      <span>{t("post.replyTypeContribution", {}, "Contribution")}</span>
                     </button>
                   </div>
                 ) : null}
@@ -220,8 +220,8 @@ const contextOpenProfile = useFeedProfileAction();
                     className={styles.replyComposerTextarea}
 placeholder={
                         isContributionMode
-                          ? t("feed.contributionPlaceholder", {}, "Write a public contribution")
-                          : t("feed.publicCommentPlaceholder", {}, "Write a public comment…")
+                          ? t("post.contributionPlaceholder", {}, "Write a public contribution")
+                          : t("post.publicCommentPlaceholder", {}, "Write a public comment…")
                       }
                     value={text}
                     onChange={(event) => {
@@ -298,7 +298,7 @@ placeholder={
                         <div className={styles.replyComposerStanceRow}>
                           <select
                             className={styles.replyComposerStanceSelect}
-                            aria-label={t("feed.selectStanceLabel", {}, "Select stance")}
+                            aria-label={t("post.selectStanceLabel", {}, "Select stance")}
                             value={
                               isOtherStanceSelected
                                 ? otherStanceOption.id
@@ -322,7 +322,7 @@ placeholder={
                                   const sanitized = sanitizeStanceDraft(event.target.value);
                                   setStanceDraft(sanitized);
                                 }}
-                                placeholder={t("feed.pollOptions.other", {}, "Otra")}
+                                placeholder={t("post.pollOptions.other", {}, "Otra")}
                                 maxLength={30}
                               />
                               {stanceDraft ? (
@@ -330,7 +330,7 @@ placeholder={
                                   type="button"
                                   className={styles.replyComposerStanceOtherClear}
                                   onClick={() => setStanceDraft("")}
-                                  aria-label={t("feed.clearStanceLabel", {}, "Clear stance")}
+                                  aria-label={t("post.clearStanceLabel", {}, "Clear stance")}
                                 >
                                   <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                                 </button>
@@ -353,7 +353,7 @@ placeholder={
                   }}
                 >
                   {isContributionMode
-                    ? t("feed.contributeAction", {}, "contribute")
+                    ? t("post.contributeAction", {}, "contribute")
                     : t("composer.publish", {}, "Publish")}
                 </button>
               </div>

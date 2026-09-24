@@ -4,7 +4,7 @@ import {
   FeedItemList,
   OpinionDetailPanel,
   NewsDetailPanel,
-} from "@/components/feeds";
+} from "@/components/posts";
 import { getLinkLabel } from "@/features/lists/model/linkLabels";
 import timelineStyles from "./ProfileTimeline.module.css";
 import useProfileTimelineController from "./hooks/useProfileTimelineController";
@@ -13,9 +13,9 @@ import { getListDisplayName } from "@/features/lists/model/listFormatting";
 import { formatDisplayHandle } from "@/utils/text";
 
 /**
- * Renders Profile timeline tabs and embedded feed/list content.
+ * Renders Profile timeline tabs and embedded post/list content.
  *
- * The timeline supports routed feed detail through behavior contracts and falls
+ * The timeline supports routed post detail through behavior contracts and falls
  * back to embedded detail panels when routing is unavailable.
  *
  * @param {Object} props - Timeline props.
@@ -160,7 +160,7 @@ export default function ProfileTimeline({
   };
 
   if (selectedNews && activeTab === "news") {
-    // Embedded fallback detail is only visible when routed feed detail did not
+    // Embedded fallback detail is only visible when routed post detail did not
     // take over. It follows the same NewsDetailPanel contract as other views.
     return (
       <NewsDetailPanel

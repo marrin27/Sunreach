@@ -1,7 +1,7 @@
 import exploreSharedStyles from "../shared/ExploreShared.module.css";
 import styles from "./SearchResults.module.css";
 import { SEARCH_RESULT_TABS } from "./feature-data/searchResults.selectors";
-import { NewsDetailPanel } from "@/components/feeds";
+import { NewsDetailPanel } from "@/components/posts";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import SearchResultsAside from "./parts/SearchResultsAside/SearchResultsAside";
 import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
@@ -9,7 +9,7 @@ import ExploreSearchBar from "@/components/bars/ExploreSearchBar";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useI18n } from "@/i18n/I18nContext";
 import EmptyState from "@/components/feedback/EmptyState";
-import { FeedProfileProvider } from "@/components/feeds/shared/context/FeedProfileContext";import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
+import { FeedProfileProvider } from "@/components/posts/shared/context/FeedProfileContext";import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
 import PeopleResultsList from "./parts/PeopleResultsList/PeopleResultsList";
 import NewsResultsList from "./parts/NewsResultsList/NewsResultsList";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
@@ -18,7 +18,7 @@ import useSearchResultsController from "./hooks/useSearchResultsController";
 /**
  * Renders search results inside Explore.
  *
- * State orchestration, navigation, and feed behavior live in
+ * State orchestration, navigation, and post behavior live in
  * `useSearchResultsController`.
  */
 export default function SearchResultsView() {
@@ -27,7 +27,7 @@ export default function SearchResultsView() {
     refs,
     search,
     results,
-    feed,
+    post,
     sidebarActions,
     people,
     aside,
@@ -52,7 +52,7 @@ export default function SearchResultsView() {
     feedBehaviorContract,
     handleCloseNewsDetail,
     handleEditNews,
-  } = feed;
+  } = post;
 
   const resultsScrollClassName = [styles.resultsScrollArea];
   if (selectedNews) {

@@ -27,7 +27,7 @@ export default function ProfileAside({ profile, onAsideSearchSubmit, onOpenProfi
     <StandardAside
       search={{ onSubmit: onAsideSearchSubmit }}
       trend={{
-        title: t("feed.trendsTitle", {}, "Trends"),
+        title: t("post.trendsTitle", {}, "Trends"),
         titleId: "profile-trends-title",
         items: trendItems,
         onAction: () => onNavigate?.("Explore"),

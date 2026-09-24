@@ -4,9 +4,9 @@ import { getForumsByMemberHandle } from "./forums.selectors";
 import { getForumPublications } from "./forums.content";
 import { getInitials } from "@/utils/text";
 /**
- * Adds relative time labels to a forum feed comment and its direct replies.
+ * Adds relative time labels to a forum post comment and its direct replies.
  *
- * Home feed consumers still expect the legacy `time` display field, while the
+ * Home post consumers still expect the legacy `time` display field, while the
  * canonical data source stores dates under the `newsedAt` contract.
  *
  * @param {Object} comment - Comment record following the global comment model.
@@ -23,7 +23,7 @@ export const decorateForumComment = (comment, nowRef) => ({
 });
 
 /**
- * Adds home-feed display fields to a forum news item.
+ * Adds home-post display fields to a forum news item.
  *
  * @param {Object} news - Forum-scoped news record.
  * @param {number|Date} nowRef - Reference time used for deterministic formatting.
@@ -36,16 +36,16 @@ export const decorateForumNewsForFeed = (news, nowRef) => ({
 });
 
 /**
- * Builds the Forums slice shown in the Home feed.
+ * Builds the Forums slice shown in the Home post.
  *
  * Returns the current user's joined forums, the optional active forum filter,
- * forum selector items, and a deduplicated newest-first news feed.
+ * forum selector items, and a deduplicated newest-first news post.
  *
- * @param {Object} config - Home feed build config.
+ * @param {Object} config - Home post build config.
  * @param {string} config.currentUserHandle - Current user handle.
  * @param {string|null} [config.activeForumFeedId=null] - Optional forum id filter.
  * @param {number|Date} [config.nowRef=Date.now()] - Reference time for relative labels.
- * @returns {Object} Home feed data for Forums:
+ * @returns {Object} Home post data for Forums:
  *   - forumsHomeForums: joined forums
  *   - activeForumFeed: active forum record or null
  *   - feedForumItems: compact selector records

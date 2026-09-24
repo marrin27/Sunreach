@@ -10,7 +10,7 @@ const following = {
   hasNewPosts: "{{name}} has new posts",
   disableAlerts: "Disable {{name}} alerts",
   enableAlerts: "Enable {{name}} alerts",
-  feedTabsAria: "Feed type at home",
+  feedTabsAria: "Post type at home",
   viewAllSources: "View all",
   unfollowAria: "Unfollow {{name}}",
   followAria: "Follow {{name}}",

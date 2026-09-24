@@ -81,7 +81,7 @@ export function formatAbsoluteTime(value) {
 }
 
 /**
- * Formats a date as a compact relative feed timestamp.
+ * Formats a date as a compact relative post timestamp.
  *
  * @param {*} value - Date-like value.
  * @param {Object} [options={}] - Formatting options.

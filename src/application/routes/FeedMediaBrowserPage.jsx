@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
-import { FeedMediaViewer } from "@/components/feeds/media/FeedMediaViewer";
-import NewsDetailPanel from "@/components/feeds/news/NewsDetailPanel";
-import OpinionDetailPanel from "@/components/feeds/opinion/detailPanel/OpinionDetailPanel";
-import FeedRouteService from "@/application/navigation/bridges/feed/feedRouteService";
+import { FeedMediaViewer } from "@/components/posts/media/FeedMediaViewer";
+import NewsDetailPanel from "@/components/posts/news/NewsDetailPanel";
+import OpinionDetailPanel from "@/components/posts/opinion/detailPanel/OpinionDetailPanel";
+import FeedRouteService from "@/application/navigation/bridges/post/feedRouteService";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { buildProfileNavigationPath } from "@/application/navigation/bridges/profile/profileNavigation";
 import { HOME_PATH } from "@/application/routing/paths";
@@ -11,17 +11,17 @@ import { HOME_PATH } from "@/application/routing/paths";
 /**
  * FeedMediaBrowserPage component.
  *
- * Renders the media viewer route for a feed entity, handling navigation,
+ * Renders the media viewer route for a post entity, handling navigation,
  * active media index, profile opening, and safe closing paths.
  *
  * @param {Object} props - Component props.
  * @param {string} [props.entityType="news"] - Entity type, usually "news" or "opinion".
- * @param {Object} props.entity - Feed entity data.
+ * @param {Object} props.entity - Post entity data.
  * @param {Array<Object>} props.mediaItems - Media items to display.
  * @param {number} props.initialActiveIndex - Initial media item index.
  * @param {string} [props.returnPath] - Return path after closing media.
  * @param {string} [props.search=""] - Search query string to preserve.
- * @returns {import("react").ReactElement} The feed media route page.
+ * @returns {import("react").ReactElement} The post media route page.
  */
 export default function FeedMediaBrowserPage({
   entityType = "news",

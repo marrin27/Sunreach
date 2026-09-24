@@ -20,7 +20,7 @@ import {
  *
  * @param {object} params
  * @param {number} params.initialScrollTop Initial scroll position.
- * @param {string|null} params.selectedNewsId Selected feed entity id.
+ * @param {string|null} params.selectedNewsId Selected post entity id.
  * @param {Function} params.onRememberState Page memory callback.
  * @param {Function} params.onOpenProfile App-level profile navigation.
  * @param {Function} params.onNavigateSection App-level section navigation.

@@ -2,7 +2,7 @@ import styles from "./FeedDetailCommentComposer.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
- * Renders the inline composer used by feed detail conversations.
+ * Renders the inline composer used by post detail conversations.
  *
  * The component is intentionally presentation-only: validation, payload
  * building, contribution attachments, and submit semantics remain in the detail

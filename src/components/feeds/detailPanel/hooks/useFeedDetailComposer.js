@@ -2,16 +2,16 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 import { CONTRIBUTION_INTENT_OPTIONS } from "../utils/feedDetailConstants";
 import { getMediaValidationMessage, validateMediaFile } from "@/utils/mediaValidation";
-import { useContributionIntent } from "@/components/feeds/comments/hooks/useContributionIntent";
+import { useContributionIntent } from "@/components/posts/comments/hooks/useContributionIntent";
 import { uploadMediaFile } from "@/features/media/repositories";
 
 /**
  * Owns the inline comment composer and contribution state for a
- * feed detail panel: the comment draft, contribution mode toggle, contribution
+ * post detail panel: the comment draft, contribution mode toggle, contribution
  * evidence (attachments/links), and submitting a new comment or contribution.
  *
  * @param {Object} config - Composer config.
- * @param {Object|null} config.currentNews - Current (possibly locally updated) feed entity.
+ * @param {Object|null} config.currentNews - Current (possibly locally updated) post entity.
  * @param {Function} config.setCurrentNews - Setter for the parent's currentNews state.
  * @param {boolean} config.resolvedAllowContribution - Whether contribution mode is allowed for this entity.
  * @param {string} config.initialConversationMode - Initial conversation mode ("contribution" or "comments").
@@ -232,16 +232,16 @@ export function useFeedDetailComposer({
   }, [contributionAttachments, isContributionMode]);
 
   const composerPlaceholder = isContributionMode
-    ? t("feed.contributionPlaceholder", {}, "Write a public contribution")
-    : t("feed.publicCommentPlaceholder", {}, "Write a public comment…");
+    ? t("post.contributionPlaceholder", {}, "Write a public contribution")
+    : t("post.publicCommentPlaceholder", {}, "Write a public comment…");
   const composerAriaLabel = isContributionMode
-    ? t("feed.contributionComposerAria", {}, "Add a contribution with evidence")
-    : t("feed.publicCommentPlaceholder", {}, "Write a public comment");
+    ? t("post.contributionComposerAria", {}, "Add a contribution with evidence")
+    : t("post.publicCommentPlaceholder", {}, "Write a public comment");
   const composerSubmitLabel = isContributionMode
-    ? t("feed.contributeAction", {}, "contribute")
+    ? t("post.contributeAction", {}, "contribute")
     : isSubmittingInlineComment
-    ? t("feed.commenting", {}, "commenting...")
-    : t("feed.commentAction", {}, "comment");
+    ? t("post.commenting", {}, "commenting...")
+    : t("post.commentAction", {}, "comment");
 
   const isComposerSubmitDisabled =
     isSubmittingInlineComment || !inlineCommentValue.trim() || (isContributionMode && !hasContributionEvidence);

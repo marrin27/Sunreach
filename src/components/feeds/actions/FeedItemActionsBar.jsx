@@ -10,7 +10,7 @@ import { formatNumber } from "@/utils/numbers";
 import { commonActions } from "./actionsFactory";
 
 /**
- * Base action contract used by generic feed items.
+ * Base action contract used by generic post items.
  *
  * `interactive` separates counters such as views from actions that can mutate
  * local interaction state or open UI.
@@ -136,15 +136,15 @@ function buildRepostStateFromResponse(previous, value) {
 }
 
 /**
- * Renders feed item counters, local reaction toggles, save-to-list controls, and
+ * Renders post item counters, local reaction toggles, save-to-list controls, and
  * optional edit/contribution shortcuts.
  *
  * The component intentionally keeps like/dislike/renew state local for the mock
- * feed interaction model, while list mutations go through `ListsUserContext` so
+ * post interaction model, while list mutations go through `ListsUserContext` so
  * saved state remains shared across views.
  *
  * @param {Object} props - Action bar props.
- * @param {Object} props.item - Feed item being acted on.
+ * @param {Object} props.item - Post item being acted on.
  * @param {Object} props.stats - Display stats for replies, renews, likes, dislikes, and views.
  * @param {Function} [props.onReply] - Opens the reply or comment UI.
  * @param {boolean} [props.showSave=true] - Whether to show the save-to-list control.
@@ -159,7 +159,7 @@ function buildRepostStateFromResponse(previous, value) {
  * @param {"horizontal"|"vertical"} [props.layout="horizontal"] - Action layout mode.
  * @param {"default"|"compact"} [props.variant="default"] - Visual density variant.
  * @param {Array<Object>} [props.actionItems] - Optional action contract override.
- * @returns {import("react").ReactElement} Feed action bar.
+ * @returns {import("react").ReactElement} Post action bar.
  */
 export default function FeedItemActionsBar({
   item,
@@ -317,10 +317,10 @@ export default function FeedItemActionsBar({
     } catch (error) {
       setInteractions(previousInteractions);
       showFeedback({
-        message: t("feed.actions.error", {}, "The action could not be completed."),
+        message: t("post.actions.error", {}, "The action could not be completed."),
       });
       // eslint-disable-next-line no-console
-      console.warn("Feed interaction failed", error);
+      console.warn("Post interaction failed", error);
     } finally {
       setPendingInteractionKey(null);
     }
@@ -398,8 +398,8 @@ export default function FeedItemActionsBar({
     showContributionShortcut && !shouldShowEditShortcut;
   const editLabelKey =
     String(feedItem?.type ?? "").toLowerCase() === "opinion"
-      ? "feed.editOpinionLabel"
-      : "feed.editPostLabel";
+      ? "post.editOpinionLabel"
+      : "post.editPostLabel";
   const editLabelFallback =
     String(feedItem?.type ?? "").toLowerCase() === "opinion"
       ? "Edit opinion"
@@ -481,8 +481,8 @@ export default function FeedItemActionsBar({
             <button
               type="button"
               className={`${styles.actionButton} ${styles.secondaryShortcutButton}`.trim()}
-              aria-label={t("feed.addContributionLabel", {}, "Add contribution")}
-              title={t("feed.addContributionLabel", {}, "Add contribution")}
+              aria-label={t("post.addContributionLabel", {}, "Add contribution")}
+              title={t("post.addContributionLabel", {}, "Add contribution")}
               onClick={(event) => {
                 event.stopPropagation();
                 onOpenContribution?.();

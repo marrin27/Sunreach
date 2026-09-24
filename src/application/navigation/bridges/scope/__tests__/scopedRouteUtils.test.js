@@ -23,7 +23,7 @@ describe("scopedRouteUtils", () => {
     });
   });
 
-  it("keeps the detail fallback inside the feed's scoped tree for forums", () => {
+  it("keeps the detail fallback inside the post's scoped tree for forums", () => {
     expect(
       buildScopedDetailBackPath(
         { scopeType: "forum", scopeSegment: "forum-tech" },

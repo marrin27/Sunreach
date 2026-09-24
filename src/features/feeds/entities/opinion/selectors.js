@@ -7,13 +7,13 @@ function normalizeForumToken(value) {
 }
 
 /**
- * Retrieves every opinion from the unified feed mock collection.
+ * Retrieves every opinion from the unified post mock collection.
  *
- * @returns {Array<Object>} Opinion UI entities adapted from feed documents.
+ * @returns {Array<Object>} Opinion UI entities adapted from post documents.
  */
 function buildMockOpinions() {
   return listFeedDocuments()
-    .filter((feed) => feed.type === "opinion")
+    .filter((post) => post.type === "opinion")
     .map(adaptFeedDocumentToUiEntity);
 }
 

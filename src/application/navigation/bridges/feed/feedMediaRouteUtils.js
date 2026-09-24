@@ -1,5 +1,5 @@
-import { buildAggregatedViewerMediaItems } from "@/components/feeds/detailPanel/utils/inlineMediaViewer";
-import { normalizeMediaCollection } from "@/components/feeds/shared/media/normalizeMediaItem";
+import { buildAggregatedViewerMediaItems } from "@/components/posts/detailPanel/utils/inlineMediaViewer";
+import { normalizeMediaCollection } from "@/components/posts/shared/media/normalizeMediaItem";
 
 /**
  * Builds viewer media items for opinion media arrays.
@@ -19,10 +19,10 @@ function buildOpinionMediaItems(opinion) {
 }
 
 /**
- * Builds viewer media items for a feed entity.
+ * Builds viewer media items for a post entity.
  *
- * @param {string} entityType - Feed entity type.
- * @param {Object} entity - Feed entity.
+ * @param {string} entityType - Post entity type.
+ * @param {Object} entity - Post entity.
  * @returns {Array<Object>} Normalized media viewer items.
  */
 export function buildEntityMediaItems(entityType, entity) {
@@ -39,8 +39,8 @@ export function buildEntityMediaItems(entityType, entity) {
  * Resolves the active media selection from entity media.
  *
  * @param {Object} config - Media selection config.
- * @param {string} config.entityType - Feed entity type.
- * @param {Object} config.entity - Feed entity.
+ * @param {string} config.entityType - Post entity type.
+ * @param {Object} config.entity - Post entity.
  * @param {string|number} config.mediaId - Media id to select.
  * @returns {Object} Media items and active index.
  */

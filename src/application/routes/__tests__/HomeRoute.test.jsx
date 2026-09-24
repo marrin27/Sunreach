@@ -45,7 +45,7 @@ jest.mock("@/layout/AppThreeColumnScreen", () => ({
   default: ({ main }) => <>{main}</>,
 }));
 
-jest.mock("@/components/feeds", () => ({
+jest.mock("@/components/posts", () => ({
   FEED_ITEM_TYPE: {
     news: "news",
   },
@@ -53,7 +53,7 @@ jest.mock("@/components/feeds", () => ({
   NewsDetailPanel: () => null,
 }));
 
-jest.mock("@/components/feeds/forumHome/ForumHomeFeedSection", () => () => null);
+jest.mock("@/components/posts/forumHome/ForumHomeFeedSection", () => () => null);
 jest.mock("@/components/aside/AsideSearch", () => () => null);
 jest.mock("@/components/aside/FeaturedSourcesPanel", () => () => null);
 jest.mock("@/components/aside/TrendPanel", () => ({
@@ -75,7 +75,7 @@ describe("HomeViewRouteStandalone", () => {
     listNews.mockResolvedValue([]);
   });
 
-  it("mounts Home and requests the users feed", async () => {
+  it("mounts Home and requests the users post", async () => {
     render(<HomeViewRouteStandalone pathname={HOME_PATH} />);
 
     await waitFor(() => {

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import styles from "./Profile.module.css";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
-import { FeedMediaViewer } from "@/components/feeds";
+import { FeedMediaViewer } from "@/components/posts";
 import ConfirmationDialog from "@/components/uiUtils/ConfirmationDialog";
-import { FeedProfileProvider } from "@/components/feeds/shared/context/FeedProfileContext";
+import { FeedProfileProvider } from "@/components/posts/shared/context/FeedProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { getUserByHandle } from "@/features/user/repositories";
 import { ProfileAside, ProfileHeader, ProfileTimeline, ProfileUnavailableState } from "./parts";
@@ -206,7 +206,7 @@ export default function ProfilePage({
             <ConfirmationDialog
               isOpen={detailActions.isUnfollowConfirmOpen}
               title={t("profile.unfollowTitle", { name: derivedData.profileDisplayName }, `Unfollow ${derivedData.profileDisplayName}`)}
-              description={t("profile.unfollowDescription", {}, "This will stop notifications and highlighted activity from this profile on your Home feed. You can follow them again anytime from here.")}
+              description={t("profile.unfollowDescription", {}, "This will stop notifications and highlighted activity from this profile on your Home post. You can follow them again anytime from here.")}
               confirmLabel={t("profile.unfollow", {}, "Unfollow")}
               cancelLabel={t("buttons.cancel", {}, "Cancel")}
               onCancel={detailActions.handlers.handleCancelUnfollow}

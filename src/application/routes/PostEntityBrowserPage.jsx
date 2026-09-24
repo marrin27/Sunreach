@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
-import { PostDetailPanel, OpinionDetailPanel } from "@/components/feeds";
+import { PostDetailPanel, OpinionDetailPanel } from "@/components/posts";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { buildProfileNavigationPath } from "@/application/navigation/bridges/profile/profileNavigation";
 import { HOME_PATH } from "@/application/routing/paths";
@@ -8,14 +8,14 @@ import { HOME_PATH } from "@/application/routing/paths";
 /**
  * PostEntityBrowserPage component.
  *
- * Renders a standalone route host for feed entity detail pages.
- * Supports opinion detail and generic feed detail panels, plus profile navigation.
+ * Renders a standalone route host for post entity detail pages.
+ * Supports opinion detail and generic post detail panels, plus profile navigation.
  *
  * @param {Object} props - Component props.
  * @param {string} props.entityType - Entity type to render, such as "news" or "opinion".
- * @param {Object} props.entity - Feed entity data.
+ * @param {Object} props.entity - Post entity data.
  * @param {string|null} [props.fallbackBackPath=null] - Fallback path when closing the detail.
- * @returns {import("react").ReactElement} The feed entity route page.
+ * @returns {import("react").ReactElement} The post entity route page.
  */
 export default function PostEntityBrowserPage({ entityType, entity, fallbackBackPath = null }) {
   const navigate = useClientNavigate();

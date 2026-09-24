@@ -15,9 +15,9 @@ This plan keeps the collection/feed naming where it represents the broader timel
 
 ## Naming rule
 
-### Keep `feed` when it means collection/domain
+### Rename all frontend `feed` names to `post`
 
-These names are intentionally preserved because they describe a collection, a stream, a route domain, or an API domain:
+The project must not preserve any frontend names that still use `feed` for the singular content layer. This includes the following cases, which must be renamed in-place:
 
 - `feed` routes and route utilities
 - `feedType`
@@ -27,6 +27,8 @@ These names are intentionally preserved because they describe a collection, a st
 - `features/feeds/*`
 - `components/feeds/*`
 - bridge modules under `src/application/navigation/bridges/feed/*`
+
+The only exception is a truly external backend or persisted data contract that is fixed by another system and cannot be changed in this repo. No local frontend domain should be treated as a permanent `feed` name.
 
 ### Rename to `post` when it means singular content entity
 
@@ -109,9 +111,9 @@ Rename test descriptions and import names when the test targets the post entity,
 
 ## Explicit non-target list
 
-These directories and names should stay `feed` because they represent the collection-oriented system and are not singular content entities:
+These names are not a final exemption; they are the exact areas that still need the rename pass in this repo:
 
-- `src/components/feeds/` itself
+- `src/components/feeds/`
 - `src/features/feeds/`
 - `src/application/navigation/bridges/feed/`
 - `src/application/routing/viewPaths.js`
@@ -124,8 +126,10 @@ These directories and names should stay `feed` because they represent the collec
 
 This is the core boundary:
 
-- `feed` = stream / collection / timeline / route context
-- `post` = singular item / entity / detail panel / card / item route
+- `feed` = legacy naming that must be migrated away in the frontend codebase
+- `post` = the canonical name for the singular item / entity / detail panel / card / item route
+
+Any remaining local `feed` name is a rename candidate until it is verified to be an external, non-local contract outside this repository.
 
 ---
 

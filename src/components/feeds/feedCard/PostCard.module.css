@@ -173,7 +173,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--feed-item-header-body-gap);
+  gap: var(--post-item-header-body-gap);
   padding: 26px 18px 10px;
   border-bottom: 1px solid var(--border-color);
   background-color: var(--color-surface-base);

@@ -1,5 +1,5 @@
 /**
- * Supported feed behavior modes.
+ * Supported post behavior modes.
  * @type {Object<string, string>}
  */
 export const FEED_BEHAVIOR_MODE = {
@@ -18,9 +18,9 @@ function isFunction(value) {
 }
 
 /**
- * Normalizes a feed behavior contract.
+ * Normalizes a post behavior contract.
  *
- * Feed item components should use this semantic surface for card, media,
+ * Post item components should use this semantic surface for card, media,
  * profile, and action clicks instead of receiving view-specific callbacks.
  *
  * @param {Object} [contract={}] - Partial behavior contract.
@@ -42,7 +42,7 @@ export function createFeedBehaviorContract(contract = {}) {
 }
 
 /**
- * Normalizes feed interaction capability flags.
+ * Normalizes post interaction capability flags.
  *
  * @param {Object} [capabilities={}] - Partial capability flags.
  * @returns {Object} Boolean capability flags.

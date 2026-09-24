@@ -5,15 +5,15 @@ import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
- * Builds and renders the secondary options menu for one feed card.
+ * Builds and renders the secondary options menu for one post card.
  *
  * This component owns temporary menu toggles such as mute/hide/subscribe and
  * appends forum-specific reporting or moderation actions when the caller allows
  * them.
  *
  * @param {object} props
- * @param {"news"|"opinion"} [props.type="news"] Feed entity type.
- * @param {object} props.item Author or feed item used for labels/actions.
+ * @param {"news"|"opinion"} [props.type="news"] Post entity type.
+ * @param {object} props.item Author or post item used for labels/actions.
  * @param {Function} props.onReportToForum Optional forum report callback.
  * @param {boolean} [props.canModerateForumContent=false] Whether moderation
  * actions are enabled.

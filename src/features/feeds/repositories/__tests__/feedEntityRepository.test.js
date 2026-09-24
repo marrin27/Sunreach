@@ -26,7 +26,7 @@ describe("feedEntityRepository", () => {
   });
 
   it("resolves an opinion by id from global opinions", () => {
-    const opinionFeed = listFeedDocuments().find((feed) => feed.type === "opinion");
+    const opinionFeed = listFeedDocuments().find((post) => post.type === "opinion");
     const existingOpinion = getOpinionById(opinionFeed.publicId);
     expect(existingOpinion).not.toBeNull();
 
@@ -36,7 +36,7 @@ describe("feedEntityRepository", () => {
 
   it("resolves a unified forum opinion by public id", () => {
     const opinionFeed = listFeedDocuments().find(
-      (feed) => feed.type === "opinion" && feed.container?.type === "forum"
+      (post) => post.type === "opinion" && post.container?.type === "forum"
     );
     expect(opinionFeed).toBeTruthy();
 

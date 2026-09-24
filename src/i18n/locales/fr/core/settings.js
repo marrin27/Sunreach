@@ -246,7 +246,7 @@ const settings = {
     localized: "Localisé",
     normal: "Normal",
     urgent: "Urgent",
-    feed: "Fil",
+    post: "Fil",
     media: "Média",
     forums: "Forums",
   },

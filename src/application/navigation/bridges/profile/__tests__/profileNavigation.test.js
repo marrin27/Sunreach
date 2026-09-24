@@ -13,7 +13,7 @@ describe("buildProfileNavigationPath", () => {
     expect(path).toBe("/u/radardeportivo?returnTo=%2Fhistory%2Ftabs%2Fnews");
   });
 
-  it("keeps userId so backend feed profiles load their endpoint", () => {
+  it("keeps userId so backend post profiles load their endpoint", () => {
     const path = buildProfileNavigationPath(
       { handle: "@metropolitana24h", authorId: "user-backend-24" },
       { currentPath: "/history/tabs/news" }

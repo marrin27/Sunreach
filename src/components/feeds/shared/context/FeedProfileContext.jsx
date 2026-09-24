@@ -1,8 +1,8 @@
 import { createProfileOpenContext } from "./createProfileOpenContext";
 
 /**
- * FeedProfileContext manages the "open author profile" action across feed
- * surfaces — news, opinion, and anything else that renders a feed item.
+ * FeedProfileContext manages the "open author profile" action across post
+ * surfaces — news, opinion, and anything else that renders a post item.
  *
  * Previously split into NewsProfileContext/OpinionProfileContext, but no real
  * caller ever gave News and Opinion different handlers: every actual usage

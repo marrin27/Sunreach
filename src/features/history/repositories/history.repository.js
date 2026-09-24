@@ -40,7 +40,7 @@ function hydrateHistoryComment(comment) {
 }
 
 /**
- * Hydrates a history news item into the global feed shape.
+ * Hydrates a history news item into the global post shape.
  *
  * @param {Object} news - Raw history news item.
  * @returns {Object} News item with canonical user data and hydrated comments.

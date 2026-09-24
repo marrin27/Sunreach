@@ -5,14 +5,14 @@
  * for all major views and navigation scenarios. Each builder function returns a
  * properly formatted pathname that can be used by the client router.
  * 
- * Base routes are defined in paths.js. Feed entity routes are managed by
+ * Base routes are defined in paths.js. Post entity routes are managed by
  * FeedRouteService. This module combines these pieces into complete navigation paths.
  * 
  * All functions handle null/undefined values gracefully and return sensible defaults.
  * Query parameters are encoded using buildRouteQueryString.
  * 
  * @example
- * // Navigate to home feed with specific tab
+ * // Navigate to home post with specific tab
  * const path = buildHomeFeedPath('trending');
  * router.push(path);
  * 
@@ -65,9 +65,9 @@ export function buildProfilePath(handle) {
 }
 
 /**
- * Builds the route path for home feed with optional tab selection.
- * @param {string} [feedTabId] - Feed tab identifier (e.g., 'following', 'trending')
- * @returns {string} Route path to home feed or specific tab
+ * Builds the route path for home post with optional tab selection.
+ * @param {string} [feedTabId] - Post tab identifier (e.g., 'following', 'trending')
+ * @returns {string} Route path to home post or specific tab
  */
 export function buildHomeFeedPath(feedTabId) {
   const normalizedFeedTab = normalizeHomeFeedTab(feedTabId);

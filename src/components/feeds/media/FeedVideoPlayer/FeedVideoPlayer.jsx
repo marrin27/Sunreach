@@ -4,7 +4,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import FeedVideoControls from "../FeedVideoControls";
 
 /**
- * Renders the feed video player used by inline cards and the media viewer.
+ * Renders the post video player used by inline cards and the media viewer.
  *
  * The player owns autoplay-on-visibility, viewer sizing, persisted playback
  * synchronization, custom controls, and the compact label mode used by dense
@@ -522,7 +522,7 @@ export default function FeedVideoPlayer({
       onClick={handleMouseActivity}
       onTouchStart={handleMouseActivity}
     >
-      <div className={styles.viewport} ref={viewportRef} style={viewportStyle} data-testid="feed-video-viewport">
+      <div className={styles.viewport} ref={viewportRef} style={viewportStyle} data-testid="post-video-viewport">
         <video
           ref={videoRef}
           className={videoClassNames}

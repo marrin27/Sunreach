@@ -1,4 +1,4 @@
-import FeedRouteService from "@/application/navigation/bridges/feed/feedRouteService";
+import FeedRouteService from "@/application/navigation/bridges/post/feedRouteService";
 import {
   EXPLORE_PATH,
   FORUMS_PATH,
@@ -68,7 +68,7 @@ describe("FeedRouteService and viewPaths", () => {
     ).toBe("/u/tu_redaccion/news/news-1/video/media-1");
 
     expect(
-      FeedRouteService.buildMediaPathFromDetailPath("/invalid/feed-path", "media-2", "photo")
+      FeedRouteService.buildMediaPathFromDetailPath("/invalid/post-path", "media-2", "photo")
     ).toBeNull();
   });
 

@@ -1,7 +1,7 @@
 import { listCanonicalLists } from "../canonicalLists";
 import { normalizeListShape, normalizeNewsShape, normalizeUserShape } from "@/contracts";
 import { USER_DATASET } from "@/features/user/repositories/user.mock";
-import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "@/features/feeds/repositories/feedDocument.repository.mock";
+import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "@/features/posts/repositories/feedDocument.repository.mock";
 import commentsCollection from "@collections/feed_comments.json";
 import reactionsCollection from "@collections/feed_interactions.json";
 import reportsCollection from "@collections/reports.json";
@@ -219,9 +219,9 @@ function expectFeedPageContract(page, path) {
 }
 
 describe("schema governance contract", () => {
-  test("rejects legacy news/opinions fields in the canonical feeds collection", () => {
+  test("rejects legacy news/opinions fields in the canonical posts collection", () => {
     const canonicalSources = {
-      feeds: listFeedDocuments(),
+      posts: listFeedDocuments(),
     };
 
     const violations = Object.entries(canonicalSources).flatMap(([sourceName, sourceValue]) =>
@@ -231,60 +231,60 @@ describe("schema governance contract", () => {
     expect(violations).toEqual([]);
   });
 
-  test("validates canonical feeds contract", () => {
-    listFeedDocuments().forEach((feed, feedIndex) => {
-      const path = `feeds[${feedIndex}]`;
-      expectStringField(feed, "_id", path);
-      expectStringField(feed, "publicId", path);
-      expect(["news", "opinion"]).toContain(feed.type);
-      expectStringField(feed, "authorId", path);
-      expect(isObject(feed.container)).toBe(true);
-      expect(["user", "forum"]).toContain(feed.container.type);
-      expectStringField(feed.container, "id", `${path}.container`);
-      expectStringField(feed, "text", path);
-      expect(isObject(feed.attachments)).toBe(true);
-      expect(Array.isArray(feed.attachments.links)).toBe(true);
-      expect(Array.isArray(feed.attachments.media)).toBe(true);
-      expect(isObject(feed.stats)).toBe(true);
+  test("validates canonical posts contract", () => {
+    listFeedDocuments().forEach((post, feedIndex) => {
+      const path = `posts[${feedIndex}]`;
+      expectStringField(post, "_id", path);
+      expectStringField(post, "publicId", path);
+      expect(["news", "opinion"]).toContain(post.type);
+      expectStringField(post, "authorId", path);
+      expect(isObject(post.container)).toBe(true);
+      expect(["user", "forum"]).toContain(post.container.type);
+      expectStringField(post.container, "id", `${path}.container`);
+      expectStringField(post, "text", path);
+      expect(isObject(post.attachments)).toBe(true);
+      expect(Array.isArray(post.attachments.links)).toBe(true);
+      expect(Array.isArray(post.attachments.media)).toBe(true);
+      expect(isObject(post.stats)).toBe(true);
       ["likes", "dislikes", "comments", "reposts", "views"].forEach((statKey) => {
-        expectNumberField(feed.stats, statKey, `${path}.stats`);
+        expectNumberField(post.stats, statKey, `${path}.stats`);
       });
-      expect(isObject(feed.visibility)).toBe(true);
-      expect(["published", "draft", "archived", "deleted"]).toContain(feed.status);
-      expectStringField(feed, "createdAt", path);
-      expectStringField(feed, "updatedAt", path);
-      expectStringField(feed, "publishedAt", path);
+      expect(isObject(post.visibility)).toBe(true);
+      expect(["published", "draft", "archived", "deleted"]).toContain(post.status);
+      expectStringField(post, "createdAt", path);
+      expectStringField(post, "updatedAt", path);
+      expectStringField(post, "publishedAt", path);
 
       
-      if (feed.type === "news") {
-        expect(feed.visibility.scope).toBe("global");
-        expect(isObject(feed.newsData)).toBe(true);
-        expect(Array.isArray(feed.newsData.pages)).toBe(true);
-        feed.newsData.pages.forEach((page, pageIndex) => {
+      if (post.type === "news") {
+        expect(post.visibility.scope).toBe("global");
+        expect(isObject(post.newsData)).toBe(true);
+        expect(Array.isArray(post.newsData.pages)).toBe(true);
+        post.newsData.pages.forEach((page, pageIndex) => {
           expectFeedPageContract(page, `${path}.newsData.pages[${pageIndex}]`);
         });
-        expect(feed.opinionData).toBeNull();
+        expect(post.opinionData).toBeNull();
       } else {
-        expect(["followers", "forum"]).toContain(feed.visibility.scope);
-        expect(feed.newsData).toBeNull();
-        expect(isObject(feed.opinionData)).toBe(true);
-        if (Array.isArray(feed.opinionData.pages)) {
-          feed.opinionData.pages.forEach((page, pageIndex) => {
+        expect(["followers", "forum"]).toContain(post.visibility.scope);
+        expect(post.newsData).toBeNull();
+        expect(isObject(post.opinionData)).toBe(true);
+        if (Array.isArray(post.opinionData.pages)) {
+          post.opinionData.pages.forEach((page, pageIndex) => {
             expectFeedPageContract(page, `${path}.opinionData.pages[${pageIndex}]`);
           });
         }
-        if (feed.visibility.scope === "followers") {
-          expect(feed.container.type).toBe("user");
+        if (post.visibility.scope === "followers") {
+          expect(post.container.type).toBe("user");
         }
-        if (feed.visibility.scope === "forum") {
-          expect(feed.container.type).toBe("forum");
+        if (post.visibility.scope === "forum") {
+          expect(post.container.type).toBe("forum");
         }
       }
     });
   });
 
-  test("validates dependent collection relationships against feeds", () => {
-    const feedIds = new Set(listFeedDocuments().map((feed) => feed._id));
+  test("validates dependent collection relationships against posts", () => {
+    const feedIds = new Set(listFeedDocuments().map((post) => post._id));
     const userIds = new Set(usersCollection.map((user) => user._id));
     const forumIds = new Set(forumsCollection.map((forum) => forum._id));
     const listIds = new Set(listsCollection.map((list) => list._id));
@@ -382,7 +382,7 @@ describe("schema governance contract", () => {
 
   test("validates simulated media and profiles contract", () => {
     const mediaBackedCollections = {
-      feeds: listFeedDocuments(),
+      posts: listFeedDocuments(),
       comments: commentsCollection,
       forums: forumsCollection,
       users: usersCollection,
@@ -415,10 +415,10 @@ describe("schema governance contract", () => {
   });
 
   test("validates normalized news and comments contract", () => {
-    const newsFeed = listFeedDocuments().filter((feed) => feed.type === "news");
+    const newsFeed = listFeedDocuments().filter((post) => post.type === "news");
     expect(newsFeed.length).toBeGreaterThan(0);
-    newsFeed.forEach((feed, newsIndex) => {
-      const normalized = normalizeNewsShape(adaptFeedDocumentToUiEntity(feed));
+    newsFeed.forEach((post, newsIndex) => {
+      const normalized = normalizeNewsShape(adaptFeedDocumentToUiEntity(post));
       expectNewsContract(normalized, `news[${newsIndex}]`);
     });
   });

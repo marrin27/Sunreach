@@ -64,8 +64,8 @@ export default function FeedDetailBody({
               <div className={styles.commentsEmpty}>
                 <p className={styles.commentsEmptyText}>
 {isContributionMode
-                     ? t('feed.noContributionsYet', {}, 'No contributions yet.')
-                     : t('feed.noCommentsYet', {}, 'No comments yet.')}
+                     ? t('post.noContributionsYet', {}, 'No contributions yet.')
+                     : t('post.noCommentsYet', {}, 'No comments yet.')}
                 </p>
               </div>
             )}

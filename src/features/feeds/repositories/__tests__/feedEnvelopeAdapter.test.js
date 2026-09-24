@@ -1,7 +1,7 @@
 import { adaptFeedEnvelopeItemToNews } from "../feedEnvelopeAdapter";
 
 describe("adaptFeedEnvelopeItemToNews", () => {
-  it("adapts a basic feed item", () => {
+  it("adapts a basic post item", () => {
     const item = {
       entity: {
         _id: "e1",

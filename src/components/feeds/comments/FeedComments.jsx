@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useI18n } from "@/i18n/I18nContext";
-import { useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
-import { FeedThreadProvider, useFeedThread } from "@/components/feeds/comments/context/FeedThreadContext";
+import { useFeedProfileAction } from "@/components/posts/shared/context/FeedProfileContext";
+import { FeedThreadProvider, useFeedThread } from "@/components/posts/comments/context/FeedThreadContext";
 import ContextNoticeBar from "../../bars/ContextNoticeBar";
 import FeedCommentComposer from "./parts/FeedCommentComposer/FeedCommentComposer";
 import FeedCommentThread from "./parts/FeedCommentThread/FeedCommentThread";
@@ -22,13 +22,13 @@ import styles from "./FeedComments.module.css";
 /**
  * Renders the comment list and owns the DOM behavior around active reply threads.
  *
- * This component bridges three sources of state: direct props from feed cards,
+ * This component bridges three sources of state: direct props from post cards,
  * optional `FeedThreadContext` values from detail panels, and local transient
  * state from `useFeedComments`. It also reports thread notice visibility to
  * the parent detail panel without forcing scroll progress through React state.
  *
  * @param {Object} props - Comment list props.
- * @param {Array<Object>} [props.comments=[]] - Comment entities attached to the feed item.
+ * @param {Array<Object>} [props.comments=[]] - Comment entities attached to the post item.
  * @param {string|null} [props.selectedCommentId] - Controlled selected comment id.
  * @param {Object|null} [props.selectedComment] - Controlled selected comment snapshot.
  * @param {Array<Object>} [props.selectedReplies=[]] - Controlled replies for the selected comment.
@@ -388,15 +388,15 @@ const contextOpenProfile = useFeedProfileAction();
                     className={styles.threadNoticeBarInFlow}
                     text={
                       <>
-                        {t("feed.viewingRepliesFrom", {}, "Viewing replies from")}{" "}
+                        {t("post.viewingRepliesFrom", {}, "Viewing replies from")}{" "}
                         <strong>{threadNotice?.displayName ?? ""}</strong>.
                       </>
                     }
-                    actionLabel={t('feed.closeThread', {}, 'Close thread')}
+                    actionLabel={t('post.closeThread', {}, 'Close thread')}
                     actionAriaLabel={
                       threadNotice?.displayName
-                        ? t('feed.closeThreadUser', { name: threadNotice.displayName }, `Close reply thread from ${threadNotice.displayName}`)
-                        : t('feed.closeThread', {}, 'Close thread')
+                        ? t('post.closeThreadUser', { name: threadNotice.displayName }, `Close reply thread from ${threadNotice.displayName}`)
+                        : t('post.closeThread', {}, 'Close thread')
                     }
                     onAction={(event) => {
                       event.stopPropagation();
@@ -439,7 +439,7 @@ const contextOpenProfile = useFeedProfileAction();
 /**
  * Public comment list wrapper.
  *
- * Feed cards can render with plain props, while detail panels can opt into a
+ * Post cards can render with plain props, while detail panels can opt into a
  * local `FeedThreadProvider` so deeply nested comment controls read the same
  * selected-thread contract without prop drilling.
  *

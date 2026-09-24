@@ -29,7 +29,7 @@ import useProfileNavigation from "@/hooks/useProfileNavigation";
 import useRememberState from "@/hooks/useRememberState";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useDetailSelection from "@/hooks/useDetailSelection";
-import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { translateStatic } from "@/i18n/translation";
@@ -46,7 +46,7 @@ export const TREND_DETAIL_CONVERSATION_TABS = [
  * Coordinates the routed Explore trend detail view.
  *
  * The controller owns route rehydration, detail selection, scroll persistence,
- * feed behavior, profile navigation, and composer handoff. UI parts receive a
+ * post behavior, profile navigation, and composer handoff. UI parts receive a
  * narrow model so they do not need to know whether detail state came from a
  * direct URL, remembered state, or in-page interaction.
  *
@@ -261,7 +261,7 @@ export default function useTrendDetailController({
         openFeedDetail,
         originPath: ROUTE_PATHS.trend(trendId),
         rememberTrendState,
-        // Feed detail opens through the shared route contract, but the trend
+        // Post detail opens through the shared route contract, but the trend
         // page still owns inline composer visibility around that transition.
         beforeOpen: () => setInlineComposerVisible(true),
         onFallbackDetail: (news, options = {}) => openDetail(news.id, options),

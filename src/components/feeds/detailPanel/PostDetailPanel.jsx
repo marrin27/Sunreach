@@ -7,8 +7,8 @@ import FeedDetailContentComposer from "./parts/FeedDetailContentComposer/FeedDet
 import FeedDetailFooter from "./parts/FeedDetailFooter/FeedDetailFooter";
 import FeedDetailContributionToolbar from "./parts/FeedDetailContributionToolbar/FeedDetailContributionToolbar";
 import { FeedMediaViewer } from "../media/FeedMediaViewer";
-import { useFeedProfileAction, FeedProfileProvider, } from "@/components/feeds/shared/context/FeedProfileContext";
-import { FeedThreadProvider } from "@/components/feeds/comments/context/FeedThreadContext";
+import { useFeedProfileAction, FeedProfileProvider, } from "@/components/posts/shared/context/FeedProfileContext";
+import { FeedThreadProvider } from "@/components/posts/comments/context/FeedThreadContext";
 import { createNewsCardConfig } from "../news/newsFeedAdapter";
 import { useFeedDetailController } from "./hooks/useFeedDetailController";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
@@ -21,7 +21,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import { applyFeedEntityMediaContract } from "../shared/media/normalizeMediaItem";
 
 /**
- * Renders the shared feed detail experience for news-like entities.
+ * Renders the shared post detail experience for news-like entities.
  *
  * The panel centralizes detail-controller state, conversation context, inline
  * media viewer state, and route-shell composition. Feature screens customize
@@ -31,8 +31,8 @@ import { applyFeedEntityMediaContract } from "../shared/media/normalizeMediaItem
  * @param {string} [props.className=""] Extra class name for embedded rendering.
  * @param {string} [props.title=""] Header title fallback.
  * @param {Function} [props.onBack] Back action for embedded/detail routes.
- * @param {Object} props.item Feed item to render.
- * @param {Object} [props.config] Feed card/detail adapter config. Its `styles`
+ * @param {Object} props.item Post item to render.
+ * @param {Object} [props.config] Post card/detail adapter config. Its `styles`
  * must provide the required shared `headerClasses` and `avatarClasses`.
  * @param {Function} [props.onCreateComment] Comment creation callback.
  * @param {Function} [props.onNewsUpdate] News mutation callback.

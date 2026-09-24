@@ -1,26 +1,26 @@
 import { useMemo, useState } from "react";
 
-import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
-import { useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
+import { useFeedProfileAction } from "@/components/posts/shared/context/FeedProfileContext";
 import {
   deletePostVote,
   repostPost,
   votePost,
-} from "@/features/feeds/repositories";
+} from "@/features/posts/repositories";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
-import { FeedMediaViewer } from "@/components/feeds/media/FeedMediaViewer";
-import FeedItemHeader from "@/components/feeds/feedCard/parts/FeedItemHeader/FeedItemHeader";
-import FeedItemBody from "@/components/feeds/feedCard/parts/FeedItemBody/FeedItemBody";
-import FeedItemSecondaryMenu from "@/components/feeds/feedCard/parts/FeedItemSecondaryMenu/FeedItemSecondaryMenu";
-import ReplyModal from "@/components/feeds/replyModal/ReplyModal";
-import { useFeedItemMediaViewer } from "@/components/feeds/feedCard/hooks/useFeedItemMediaViewer";
-import { normalizeMediaCollection, normalizeMediaItem } from "@/components/feeds/shared/media/normalizeMediaItem";
+import { FeedMediaViewer } from "@/components/posts/media/FeedMediaViewer";
+import FeedItemHeader from "@/components/posts/feedCard/parts/FeedItemHeader/FeedItemHeader";
+import FeedItemBody from "@/components/posts/feedCard/parts/FeedItemBody/FeedItemBody";
+import FeedItemSecondaryMenu from "@/components/posts/feedCard/parts/FeedItemSecondaryMenu/FeedItemSecondaryMenu";
+import ReplyModal from "@/components/posts/replyModal/ReplyModal";
+import { useFeedItemMediaViewer } from "@/components/posts/feedCard/hooks/useFeedItemMediaViewer";
+import { normalizeMediaCollection, normalizeMediaItem } from "@/components/posts/shared/media/normalizeMediaItem";
 import {
   POST_INTERACTION_ACTION,
   POST_INTERACTION_RESULT,
   resolvePostInteraction,
-} from "@/components/feeds/behavior/FeedInteractionRouter";
-import { createPostBehaviorContract } from "@/components/feeds/behavior/FeedBehaviorContract";
+} from "@/components/posts/behavior/FeedInteractionRouter";
+import { createPostBehaviorContract } from "@/components/posts/behavior/FeedBehaviorContract";
 import { useI18n } from "@/i18n/I18nContext";
 
 
@@ -107,7 +107,7 @@ const ITEM_TYPE = {
  *
  * The wrapper prevents partially hydrated data from reaching the hook-heavy
  * implementation below, keeping hook order stable while allowing callers to
- * skip incomplete feed entities.
+ * skip incomplete post entities.
  *
  * @param {object} props
  * @param {object|null} props.item Domain post entity.
@@ -160,8 +160,8 @@ export default function PostCard({
  * behavior, inline media fallback, profile resolution, reply modal state, and
  * card accessibility into one renderer shared by news and opinions.
  *
- * @param {object} props Normalized feed card props.
- * @returns {import("react").ReactElement} Feed card article.
+ * @param {object} props Normalized post card props.
+ * @returns {import("react").ReactElement} Post card article.
  */
 function BasePostCard({
   item,
@@ -461,7 +461,7 @@ const contextOpenProfile = useFeedProfileAction();
   const bodyText = config.getBodyText?.({ item, feedItem }) ?? feedItem.text;
   const detailPanelProps = config.buildDetailPanelProps?.(item) ?? {};
 
-  // pageCount is a generic feed concept, shared by news and opinion (see
+  // pageCount is a generic post concept, shared by news and opinion (see
   // feed_mapper.py _prepare_feed_pages) — computed and rendered once here
   // instead of duplicated per type adapter. pageCount = extra pages only;
   // the main page always adds 1 to the displayed total.
@@ -471,7 +471,7 @@ const contextOpenProfile = useFeedProfileAction();
       {header.renderSecondary?.()}
       {styles.pageCountText ? (
         <span className={styles.pageCountText}>
-          {t("feed.pagesCount", { count: totalPages }, `${totalPages} pages`)}
+          {t("post.pagesCount", { count: totalPages }, `${totalPages} pages`)}
         </span>
       ) : null}
     </>

@@ -1,7 +1,7 @@
 import { getReputationState } from "../../news/reputationState";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./FeedCommunityNote.module.css";
-import { NEWS_REPUTATION_STATUS } from "@/features/feeds/entities/news/reputationStatus";
+import { NEWS_REPUTATION_STATUS } from "@/features/posts/entities/news/reputationStatus";
 
 /**
  * Resolves a display label for a community-note source link.
@@ -152,10 +152,10 @@ export default function FeedCommunityNote({
       : [];
 
   return (
-    <section className={styles.communityNote} aria-label={t("feed.communityNoteAria", {}, "Community note")}>
+    <section className={styles.communityNote} aria-label={t("post.communityNoteAria", {}, "Community note")}>
       <header className={styles.communityNoteHeader}>
         <i className="fa-solid fa-circle-info" aria-hidden="true"></i>
-        <span>{t("feed.communityNoteLabel", {}, "Readers added context")}</span>
+        <span>{t("post.communityNoteLabel", {}, "Readers added context")}</span>
       </header>
       <p className={styles.communityNoteText}>{highlightedContribution.text}</p>
 
@@ -168,7 +168,7 @@ export default function FeedCommunityNote({
             onOpenContribution(highlightedContribution);
           }}
         >
-          {t("feed.viewFullContribution", {}, "View full contribution")}
+          {t("post.viewFullContribution", {}, "View full contribution")}
         </button>
       ) : null}
 

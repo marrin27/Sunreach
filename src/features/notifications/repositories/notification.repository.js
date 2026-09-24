@@ -5,7 +5,7 @@
  * users. This repository resolves those references into navigable notification
  * records without letting the UI invent notification payloads.
  */
-import { buildMockNews } from "../../feeds/entities/news/selectors";
+import { buildMockNews } from "../../posts/entities/news/selectors";
 import {
   adaptCanonicalFeedToMockNews,
   canonicalUsersById,

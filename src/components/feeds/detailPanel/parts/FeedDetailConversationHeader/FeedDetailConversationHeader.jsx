@@ -4,7 +4,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import styles from "./FeedDetailConversationHeader.module.css";
 
 /**
- * Renders conversation mode and sorting controls for feed detail.
+ * Renders conversation mode and sorting controls for post detail.
  *
  * The header supports comment-only detail views and contribution-enabled views
  * while keeping tab localization close to the UI that presents the controls.
@@ -43,7 +43,7 @@ export default function FeedDetailConversationHeader({
             ></i>
             <span className={styles.commentModeLabel}>
               {isContributionMode
-                ? t("feed.contributions", {}, "Aportaciones")
+                ? t("post.contributions", {}, "Aportaciones")
                 : t("comments.sectionLabel", {}, "comments")}
             </span>
           </button>

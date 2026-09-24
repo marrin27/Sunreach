@@ -1,6 +1,6 @@
 .miniBlock { 
     composes: surface from "../../../shared/FeedItemSurface.module.css";
-    --feed-item-text-margin: var(--feed-item-header-body-gap) 0 0;
+    --post-item-text-margin: var(--post-item-header-body-gap) 0 0;
     padding: 12px 16px 10px; 
     border-bottom:1px solid var(--color-border-soft); 
 }

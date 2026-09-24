@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { FeedInteractionProvider } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { FeedInteractionProvider } from "@/components/posts/behavior/context/FeedInteractionContext";
 import resolveActiveSection from "@/application/appShell/resolveActiveSection";
 import { resolveSafeReturnPath } from "@/application/routing/query";
 import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "@/application/routing/paths";
@@ -137,7 +137,7 @@ export default function BrowserRouteHost({ children }) {
     if (feedContractLoadedRef.current) return;
     feedContractLoadedRef.current = true;
 
-    import("@/application/navigation/bridges/feed/feedNavigationContract").then((module) => {
+    import("@/application/navigation/bridges/post/feedNavigationContract").then((module) => {
       setFeedNavigationContract(() =>
         module.createFeedNavigationContract({
           activeSection: appShellValue.activeSection,

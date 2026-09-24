@@ -22,7 +22,7 @@ import {
 } from "../context/FeedInteractionContext";
 
 describe("post interaction compatibility aliases", () => {
-  it("preserves the feed interaction contract under post names", () => {
+  it("preserves the post interaction contract under post names", () => {
     expect(POST_INTERACTION_ACTION).toBe(FEED_INTERACTION_ACTION);
     expect(POST_INTERACTION_RESULT).toBe(FEED_INTERACTION_RESULT);
     expect(resolvePostInteraction).toBe(resolveFeedInteraction);

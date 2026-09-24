@@ -4,7 +4,7 @@ import { buildNewsFeedItem, createNewsCardConfig } from "./newsFeedAdapter";
 import PostCard from "../feedCard/PostCard";
 
 /**
- * Adapts a canonical news entity into the generic feed card renderer.
+ * Adapts a canonical news entity into the generic post card renderer.
  *
  * This wrapper keeps news-specific mapping and i18n-backed config creation
  * close to the news domain while allowing the generic card to stay type-agnostic.

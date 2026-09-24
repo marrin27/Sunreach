@@ -49,9 +49,9 @@ function normalizeFeedStats(stats = {}) {
 }
 
 /**
- * Adapts a backend feed envelope item to the current news UI contract.
+ * Adapts a backend post envelope item to the current news UI contract.
  *
- * @param {Object} item Feed item returned by a backend feed-like endpoint.
+ * @param {Object} item Post item returned by a backend post-like endpoint.
  * @returns {Object} Normalized news entity.
  */
 export function adaptFeedEnvelopeItemToNews(item = {}) {

@@ -1,5 +1,5 @@
 /**
- * Sort options supported by feed-detail comment threads.
+ * Sort options supported by post-detail comment threads.
  *
  * Each entry stores the i18n key plus a Spanish fallback because these labels
  * are user-visible and must resolve through `t(...)` before rendering.
@@ -22,13 +22,13 @@ export const COMMENT_ORDER_TABS = [
 export const CONTRIBUTION_INTENT_OPTIONS = [
   {
     id: "aclarar",
-    labelKey: "feed.contributionIntentClarify",
+    labelKey: "post.contributionIntentClarify",
     fallbackLabel: "Aclarar",
     icon: "fa-regular fa-lightbulb",
   },
   {
     id: "refutar",
-    labelKey: "feed.contributionIntentRefute",
+    labelKey: "post.contributionIntentRefute",
     fallbackLabel: "Refutar",
     icon: "fa-regular fa-shield-halved",
   },

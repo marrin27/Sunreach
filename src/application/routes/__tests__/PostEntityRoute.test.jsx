@@ -1,8 +1,8 @@
 import { render } from "@testing-library/react";
 import PostEntityRoute from "../PostEntityRoute";
-import { fetchFeedRouteDetail } from "@/features/feeds/repositories";
+import { fetchFeedRouteDetail } from "@/features/posts/repositories";
 
-jest.mock("@/features/feeds/repositories", () => ({
+jest.mock("@/features/posts/repositories", () => ({
   fetchFeedRouteDetail: jest.fn(),
 }));
 

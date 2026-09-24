@@ -4,7 +4,7 @@ import {
   normalizePaginatedResponse,
 } from "../feedPagination";
 
-describe("feed pagination contracts", () => {
+describe("post pagination contracts", () => {
   it("normalizes backend page envelopes", () => {
     expect(
       normalizePaginatedResponse(

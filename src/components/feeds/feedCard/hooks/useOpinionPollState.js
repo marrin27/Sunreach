@@ -8,7 +8,7 @@ import {
 } from "../../opinion/pollState";
 
 /**
- * Subscribes a feed opinion card to its poll state.
+ * Subscribes a post opinion card to its poll state.
  *
  * Poll state is stored in the shared poll store so multiple card/detail
  * renderers stay consistent. This hook exposes the card-facing toggle logic and

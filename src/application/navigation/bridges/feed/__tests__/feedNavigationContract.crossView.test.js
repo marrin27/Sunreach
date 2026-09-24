@@ -126,7 +126,7 @@ describe("feedNavigationContract cross-view regression", () => {
     );
   });
 
-  it("prioritizes forum scope when the feed is forumOnly", () => {
+  it("prioritizes forum scope when the post is forumOnly", () => {
     const { contract, navigateToPath } = setup("forums");
 
     contract.openFeedDetail({

@@ -1,21 +1,21 @@
-import openFeedDetailIfAvailable from "@/application/navigation/bridges/feed/openFeedDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/feeds/behavior/feedBehaviorAdapterUtils";
+import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openFeedDetailIfAvailable";
+import { resolveFeedMediaOptions } from "@/components/posts/behavior/feedBehaviorAdapterUtils";
 
 /**
- * Creates the Home feed behavior contract.
+ * Creates the Home post behavior contract.
  *
- * Home remembers its current state before opening detail, attempts routed feed
+ * Home remembers its current state before opening detail, attempts routed post
  * navigation first, and falls back to local detail state for legacy embedded
  * flows. Contribution opens are preserved through `conversationMode` options.
  *
- * @param {Object} config - Home feed adapter dependencies.
- * @param {string} [config.entityType="news"] - Feed entity type.
- * @param {Function} config.openFeedDetail - Routed feed detail opener.
+ * @param {Object} config - Home post adapter dependencies.
+ * @param {string} [config.entityType="news"] - Post entity type.
+ * @param {Function} config.openFeedDetail - Routed post detail opener.
  * @param {Function} config.rememberHomeState - Home state persistence callback.
  * @param {Function} config.captureDetailReturnSnapshot - Return snapshot callback.
  * @param {Function} config.setSelectedNewsId - Local detail selection setter.
    * @param {Function} config.openContribution - Local contribution opener.
- * @returns {Object} Feed behavior contract for Home feed items.
+ * @returns {Object} Post behavior contract for Home post items.
  */
 export function createHomeFeedBehaviorContract({
   entityType = "news",

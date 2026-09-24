@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
-import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import useDetailSelection from "@/hooks/useDetailSelection";
@@ -22,7 +22,7 @@ import { createListDetailFeedBehaviorContract } from "../adapters/ListDetailFeed
 import { createListsFeedBehaviorContract } from "../adapters/ListsFeedAdapter";
 
 /**
- * Coordinates the Lists interface state, route snapshots, modal state, and feed
+ * Coordinates the Lists interface state, route snapshots, modal state, and post
  * behavior contracts.
  *
  * This hook is the boundary between the Lists page shell and the smaller hooks
@@ -33,7 +33,7 @@ import { createListsFeedBehaviorContract } from "../adapters/ListsFeedAdapter";
  * @param {object} [options]
  * @param {(path: string) => void} [options.onNavigatePath] Navigates within the
  * Lists route family when opening or closing a list detail view.
- * @returns {object} Lists page state, refs, handlers, modal state, and feed
+ * @returns {object} Lists page state, refs, handlers, modal state, and post
  * behavior contracts consumed by the page and its detail contexts.
  */
 export default function useListsController({ onNavigatePath } = {}) {

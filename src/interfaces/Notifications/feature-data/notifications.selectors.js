@@ -90,7 +90,7 @@ export function filterNotificationsByTab(items, activeTab) {
 }
 
 /**
- * Builds a lookup map for notification feed-detail targets.
+ * Builds a lookup map for notification post-detail targets.
  *
  * @param {Array<Object>} news - News entities referenced by notifications.
  * @returns {Map<string, Object>} News entities keyed by string id.

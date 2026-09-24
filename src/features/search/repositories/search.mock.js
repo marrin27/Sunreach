@@ -23,7 +23,7 @@ export const SEARCH_PEOPLE_RESULTS_DATASET = CANONICAL_USERS.filter((user) =>
 }));
 
 /**
- * Mock news search results derived from canonical feeds.
+ * Mock news search results derived from canonical posts.
  *
  * @type {Array<Object>}
  */

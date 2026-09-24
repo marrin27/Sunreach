@@ -10,7 +10,7 @@ import secondaryMenu from "./navigation/secondaryMenu";
 import explore from "./explore/explore";
 import history from "./views/history";
 import notifications from "./views/notifications";
-import feed from "./feeds/feed";
+import post from "./posts/post";
 import search from "./search/search";
 import forum from "./forums/forum";
 import forums from "./forums/forums";
@@ -19,14 +19,14 @@ import buttons from "./core/buttons";
 import messages from "./core/messages";
 import aria from "./core/aria";
 import modals from "./modals/modals";
-import composer from "./feeds/composer";
+import composer from "./posts/composer";
 import months from "./core/months";
 import login from "./core/login";
 import signup from "./core/signup";
 import ui from "./core/ui";
-import media from "./feeds/media";
-import reputation from "./feeds/reputation";
-import comments from "./feeds/comments";
+import media from "./posts/media";
+import reputation from "./posts/reputation";
+import comments from "./posts/comments";
 import following from "./profile/following";
 import home from "./views/home";
 import trends from "./explore/trends";
@@ -50,9 +50,9 @@ const fr = {
   explore,
   history,
   notifications,
-  feed,
-  post: feed,
-  timeline: feed,
+  post,
+  post: post,
+  timeline: post,
   search,
   forum,
   forums,

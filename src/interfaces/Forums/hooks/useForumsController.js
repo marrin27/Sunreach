@@ -12,7 +12,7 @@ import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "@/application/state/context/viewStateScope.helpers";
-import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { getUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
@@ -39,7 +39,7 @@ import { appendReturnToQuery } from "@/application/routing/query";
  * Orchestrates the Forums interface state, navigation, repository data, and editor flows.
  *
  * The controller composes route hydration, scroll memory, forum repository
- * projections, feed navigation contracts, forum moderation actions, and the
+ * projections, post navigation contracts, forum moderation actions, and the
  * create/edit forum modal into the grouped props consumed by `Forums.page`.
  *
  * @param {Object} config - Forums controller config.

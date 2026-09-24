@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
  * @param {Object} options - Observation inputs.
  * @param {import("react").RefObject<HTMLElement>} options.scrollContainerRef - Scroll container that owns notification nodes.
  * @param {Array<Object>} options.notifications - Current notification list.
- * @param {boolean} options.isDetailOpen - Whether feed detail is covering the list.
+ * @param {boolean} options.isDetailOpen - Whether post detail is covering the list.
  * @returns {{seenNotificationIds: Set<string>}} Set of notification ids considered seen.
  */
 export default function useSeenNotifications({

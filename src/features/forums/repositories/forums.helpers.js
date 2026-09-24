@@ -49,7 +49,7 @@ export const hydrateForumMember = (member) => ({
 /**
  * Builds a normalized handle-to-role map for a forum.
  *
- * The map allows feed items, comments, and opinions to display the author's
+ * The map allows post items, comments, and opinions to display the author's
  * forum role without repeatedly scanning the members list.
  *
  * @param {Object|null} forum - Forum record with a `members` array.
@@ -124,7 +124,7 @@ export const annotateOpinionWithRole = (opinion, roleMap) => {
 };
 
 /**
- * Sort comparator for newest-first feed entities.
+ * Sort comparator for newest-first post entities.
  *
  * @param {Object} a - First news/opinion-like entity.
  * @param {Object} b - Second news/opinion-like entity.

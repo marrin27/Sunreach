@@ -1,11 +1,11 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
 
 function logNotificationsDebug() {}
 
 /**
- * Owns notification-to-feed-detail actions.
+ * Owns notification-to-post-detail actions.
  *
  * Notification cards may point at real news/comment/media entities from the
  * simulated backend. This hook validates the target before opening detail, saves
@@ -51,7 +51,7 @@ export default function useNotificationsDetailActions({
       logNotificationsDebug("open-notification:input", { notification });
 
       if (!notification || notification.type === "forums" || notification.type === "forums") {
-        // Forum notifications are navigation events, not feed-detail events, so
+        // Forum notifications are navigation events, not post-detail events, so
         // they must not try to resolve against the news map.
         logNotificationsDebug("open-notification:skip", { reason: "invalid-or-forums", notification });
         return;
@@ -70,7 +70,7 @@ export default function useNotificationsDetailActions({
       }
 
       const news = newsById.get(newsId);
-      // Save the list snapshot before opening feed detail so closing can restore
+      // Save the list snapshot before opening post detail so closing can restore
       // tab, scroll, and selection state without depending on browser history.
       rememberSnapshot?.();
       logNotificationsDebug("open-notification:navigate", {

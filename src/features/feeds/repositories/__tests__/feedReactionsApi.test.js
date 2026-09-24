@@ -41,7 +41,7 @@ describe("post reactions api compatibility", () => {
     });
 
     expect(httpClient.post).toHaveBeenCalledWith(
-      "/feeds/u/agendacultural/news/news-1/vote",
+      "/posts/u/agendacultural/news/news-1/vote",
       {
         value: 1,
       }
@@ -76,7 +76,7 @@ describe("post reactions api compatibility", () => {
     });
 
     expect(httpClient.post).toHaveBeenCalledWith(
-      "/feeds/f/ciberseguridad/opinion/opinion-1/repost"
+      "/posts/f/ciberseguridad/opinion/opinion-1/repost"
     );
     expect(result).toMatchObject({
       postId: "opinion-1",
@@ -101,7 +101,7 @@ describe("post reactions api compatibility", () => {
     });
 
     expect(httpClient.delete).toHaveBeenCalledWith(
-      "/feeds/u/agendacultural/news/news-1/vote"
+      "/posts/u/agendacultural/news/news-1/vote"
     );
     expect(result).toEqual({
       postId: "news-1",
@@ -123,7 +123,7 @@ describe("post reactions api compatibility", () => {
         publicId: "news-1",
         value: 1,
       })
-    ).rejects.toThrow("Could not resolve public feed route.");
+    ).rejects.toThrow("Could not resolve public post route.");
     await expect(
       voteFeedItem({
         scope: "u",

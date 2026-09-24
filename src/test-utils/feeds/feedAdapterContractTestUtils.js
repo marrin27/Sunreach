@@ -2,7 +2,7 @@ import {
   FEED_INTERACTION_ACTION,
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
-} from "@/components/feeds/behavior/FeedInteractionRouter";
+} from "@/components/posts/behavior/FeedInteractionRouter";
 
 /**
  * Expects that openFeedDetail was called with the specified parameters.
@@ -22,7 +22,7 @@ export function expectOpenFeedDetailCall(openFeedDetail, { entityType, entity, o
 }
 
 /**
- * Resolves the feed interaction type for given parameters.
+ * Resolves the post interaction type for given parameters.
  *
  * @param {Object} params - Interaction parameters.
  * @param {string} params.action - Action type.
@@ -43,7 +43,7 @@ export function resolveFeedInteractionType({ action, entity, media, profile, con
 }
 
 /**
- * Expects feed media interaction to open media.
+ * Expects post media interaction to open media.
  *
  * @param {Object} params - Test parameters.
  * @param {Object} params.contract - Contract object.
@@ -62,7 +62,7 @@ export function expectFeedMediaInteraction({ contract, entity, media }) {
 }
 
 /**
- * Expects feed profile interaction to open profile.
+ * Expects post profile interaction to open profile.
  *
  * @param {Object} params - Test parameters.
  * @param {Object} params.contract - Contract object.

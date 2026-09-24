@@ -7,7 +7,7 @@ import styles from "./EmptyState.module.css";
  *
  * The component is intentionally presentational: callers resolve i18n strings
  * upstream and hand fully-formed text in, so the same component can be dropped
- * into feed lists, full-width panels, or three-column screens without pulling
+ * into post lists, full-width panels, or three-column screens without pulling
  * a translation dependency.
  *
  * @param {Object} props

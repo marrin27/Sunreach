@@ -3,13 +3,13 @@ import { createForumFeedBehaviorContract } from "../adapters/ForumFeedAdapter";
 import { resolveForumRouteContext } from "../routing/forumRouteContext";
 
 /**
- * Builds feed behavior handlers for Forum detail news and opinion lists.
+ * Builds post behavior handlers for Forum detail news and opinion lists.
  *
- * The hook bridges older local detail selection with the newer feed navigation
+ * The hook bridges older local detail selection with the newer post navigation
  * contract. Forum route context is derived before opening so forum-only content
  * keeps forum-scoped URLs.
  *
- * @param {Object} config - Forum feed action dependencies.
+ * @param {Object} config - Forum post action dependencies.
  * @param {Object|null} config.activeForum - Active forum record.
  * @param {Function} config.closeOpinionDetail - Local opinion close handler.
  * @param {Function} config.closeNewsDetail - Local news close handler.
@@ -18,9 +18,9 @@ import { resolveForumRouteContext } from "../routing/forumRouteContext";
  * @param {Function} config.rememberForumsState - Persists Forums view state.
  * @param {Function} config.setSelectedNewsId - Selected news setter.
  * @param {Function} config.setSelectedOpinionId - Selected opinion setter.
- * @param {Function} config.closeFeedDetail - Feed navigation close handler.
- * @param {Function} config.openFeedDetail - Feed navigation open handler.
- * @returns {Object} Selection handlers and feed behavior contracts.
+ * @param {Function} config.closeFeedDetail - Post navigation close handler.
+ * @param {Function} config.openFeedDetail - Post navigation open handler.
+ * @returns {Object} Selection handlers and post behavior contracts.
  */
 export default function useForumsNewsActions({
   activeForum,

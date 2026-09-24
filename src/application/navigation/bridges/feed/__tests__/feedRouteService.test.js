@@ -1,6 +1,6 @@
 import FeedRouteService from "../feedRouteService";
-import { listFeedDocuments } from "@/features/feeds/repositories/feedDocument.repository.mock";
-import { getFeedRouteParts } from "@/features/feeds/model/feedRouteParams";
+import { listFeedDocuments } from "@/features/posts/repositories/feedDocument.repository.mock";
+import { getFeedRouteParts } from "@/features/posts/model/feedRouteParams";
 
 const entity = {
   id: "news-1",
@@ -9,16 +9,16 @@ const entity = {
 };
 
 describe("FeedRouteService", () => {
-  it("builds canonical feed routes from container and publicId", () => {
-    const feed = listFeedDocuments().find((item) => item.type === "news" && item.container?.type === "user");
-    const routeParts = getFeedRouteParts(feed);
+  it("builds canonical post routes from container and publicId", () => {
+    const post = listFeedDocuments().find((item) => item.type === "news" && item.container?.type === "user");
+    const routeParts = getFeedRouteParts(post);
 
     expect(routeParts).toBeTruthy();
     expect(
       FeedRouteService.buildDetailPath({
-        entityType: feed.type,
-        entityId: feed.publicId,
-        entity: feed,
+        entityType: post.type,
+        entityId: post.publicId,
+        entity: post,
       })
     ).toBe(`/${routeParts.scope}/${routeParts.ownerSlug}/${routeParts.feedType}/${routeParts.publicId}`);
   });
@@ -27,10 +27,10 @@ describe("FeedRouteService", () => {
     expect(
       FeedRouteService.buildDetailPath({
         entityType: "news",
-        entityId: "feed-1",
+        entityId: "post-1",
         entity: {
           id: "A7x92LpQ",
-          entityId: "feed-1",
+          entityId: "post-1",
           publicId: "A7x92LpQ",
           type: "news",
           createdBy: {
@@ -43,10 +43,10 @@ describe("FeedRouteService", () => {
     expect(
       FeedRouteService.buildDetailPath({
         entityType: "opinion",
-        entityId: "feed-2",
+        entityId: "post-2",
         entity: {
           id: "P91xQa2",
-          entityId: "feed-2",
+          entityId: "post-2",
           publicId: "P91xQa2",
           type: "opinion",
           forum: {
@@ -57,7 +57,7 @@ describe("FeedRouteService", () => {
     ).toBe("/f/ciberseguridad/opinion/P91xQa2");
   });
 
-  it("parses canonical feed detail and media routes", () => {
+  it("parses canonical post detail and media routes", () => {
     expect(FeedRouteService.parseDetailPath("/u/mario/news/A7x92LpQ")).toEqual({
       type: "news",
       params: {

@@ -31,7 +31,7 @@ export default function FeedDetailContentBlock({
       ref={isActiveNews ? setActiveItemRef : null}
     >
       {renderMiniHeader(currentNews ?? resolvedNews, {
-        pageLabel: resolvedShowPageLabel ? t("feed.pageNumber", { number: 1 }, "Page {{number}}") : null,
+        pageLabel: resolvedShowPageLabel ? t("post.pageNumber", { number: 1 }, "Page {{number}}") : null,
         showActions: mergedContentComponentProps?.showActions,
       })}
     </div>

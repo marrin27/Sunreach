@@ -1,11 +1,11 @@
 import fs from "fs";
 import path from "path";
 
-describe("Forums feed navigation ownership", () => {
+describe("Forums post navigation ownership", () => {
   const controllerPath = path.resolve(__dirname, "../useForumsController.js");
   const newsActionsPath = path.resolve(__dirname, "../useForumsNewsActions.js");
 
-  it("does not navigate directly to feed detail routes from Forums logic", () => {
+  it("does not navigate directly to post detail routes from Forums logic", () => {
     const controllerSource = fs.readFileSync(controllerPath, "utf8");
     const newsActionsSource = fs.readFileSync(newsActionsPath, "utf8");
     const source = `${controllerSource}\n${newsActionsSource}`;

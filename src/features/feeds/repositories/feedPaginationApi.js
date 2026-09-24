@@ -47,7 +47,7 @@ function buildFeedListPath({
     params.set("cursor", safeCursor);
   }
 
-  return `/feeds?${params.toString()}`;
+  return `/posts?${params.toString()}`;
 }
 
 function buildFeedCommentsPath(routeParams = {}, options = {}) {

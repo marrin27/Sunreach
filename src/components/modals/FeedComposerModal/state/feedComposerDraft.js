@@ -22,7 +22,7 @@ export const createComposerEntry = () => ({
 /**
  * Creates a full modal draft with root-entry fields and page-level metadata.
  *
- * @returns {object} Empty feed composer draft.
+ * @returns {object} Empty post composer draft.
  */
 export const createComposerDraft = () => ({
   ...createComposerEntry(),
@@ -105,7 +105,7 @@ export const resolveComposerLinkItems = (links = [], prefix = "news") =>
 /**
  * Builds one editable entry from a persisted news, opinion, or page entity.
  *
- * @param {object} entry Existing feed entity or additional page.
+ * @param {object} entry Existing post entity or additional page.
  * @param {string} [prefix="news"] Stable id prefix for generated draft items.
  * @returns {object} Composer entry prefilled from the source entity.
  */
@@ -131,7 +131,7 @@ const buildComposerEntryFromFeed = (entry, prefix = "news") => {
 /**
  * Builds the modal draft used when editing an existing news or opinion item.
  *
- * @param {object} news Existing feed entity.
+ * @param {object} news Existing post entity.
  * @returns {object} Composer draft prefilled from the entity and its pages.
  */
 export const buildComposerDraftFromFeed = (news) => ({
@@ -146,7 +146,7 @@ export const buildComposerDraftFromFeed = (news) => ({
 });
 
 /**
- * Detects whether a preset feed entity should open in opinion mode.
+ * Detects whether a preset post entity should open in opinion mode.
  *
  * @param {object|null} presetFeed Entity passed to the composer as edit preset.
  * @returns {boolean} True when the preset follows the opinion entity shape.

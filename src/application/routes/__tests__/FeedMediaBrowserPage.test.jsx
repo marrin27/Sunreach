@@ -15,7 +15,7 @@ jest.mock("@/application/navigation/bridges/profile/profileNavigation", () => ({
   buildProfileNavigationPath: jest.fn(() => null),
 }));
 
-jest.mock("@/components/feeds/media/FeedMediaViewer", () => ({
+jest.mock("@/components/posts/media/FeedMediaViewer", () => ({
   FeedMediaViewer: (props) => (
     <div>
       <button onClick={props.onClose}>close</button>
@@ -25,8 +25,8 @@ jest.mock("@/components/feeds/media/FeedMediaViewer", () => ({
   ),
 }));
 
-jest.mock("@/components/feeds/news/NewsDetailPanel", () => () => null);
-jest.mock("@/components/feeds/opinion/detailPanel/OpinionDetailPanel", () => () => null);
+jest.mock("@/components/posts/news/NewsDetailPanel", () => () => null);
+jest.mock("@/components/posts/opinion/detailPanel/OpinionDetailPanel", () => () => null);
 
 const mediaItems = [{ id: "m1" }, { id: "m2" }];
 

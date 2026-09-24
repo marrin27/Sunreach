@@ -1,10 +1,10 @@
 /**
- * Public barrel for Feeds model assets.
+ * Public barrel for Posts model assets.
  *
- * Exports schema and domain model helpers for the Feeds feature.
+ * Exports schema and domain model helpers for the Posts feature.
  */
 
-export * from "./feed.schema";
+export * from "./post.schema";
 export {
 	getFeedOwnerSlug as getPostOwnerSlug,
 	getFeedRouteParts as getPostRouteParts,

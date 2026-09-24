@@ -3,18 +3,18 @@ import { useMemo } from "react";
 import styles from "./OpinionDetailPanel.module.css";
 import secondaryMetaStyles from "../../shared/FeedSecondaryMeta.module.css";
 import PostDetailPanel from "../../detailPanel/PostDetailPanel";
-import { FeedProfileProvider, useFeedProfileAction } from "@/components/feeds/shared/context/FeedProfileContext";
+import { FeedProfileProvider, useFeedProfileAction } from "@/components/posts/shared/context/FeedProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { buildInitials } from "./opinionDetailFormatters";
 import buildOpinionDetailConfig from "./opinionDetailConfig";
 import ReputationBadge from "../../shared/ReputationBadge/ReputationBadge";
 import { getOpinionIntegrityState } from "../opinionIntegrityState";
-import { getOpinionIntegritySeverity } from "@/features/feeds/entities/opinion/opinionIntegrityStatus";import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
+import { getOpinionIntegritySeverity } from "@/features/posts/entities/opinion/opinionIntegrityStatus";import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
 import { buildOpinionAfterNews, buildPollOptionToggler } from "../parts/buildOpinionAfterNews";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 
 /**
- * Adapts an opinion entity into the shared feed detail panel.
+ * Adapts an opinion entity into the shared post detail panel.
  *
  * Opinion detail adds poll/debate/AMA state, stance controls, special-format
  * metadata, and after-news sections while still delegating the base detail
@@ -98,7 +98,7 @@ const contextOpenProfile = useFeedProfileAction();
     return null;
   }
 
-  const otherStanceOption = { id: "__stance-other__", label: t("feed.pollOptions.other", {}, "Otra") };
+  const otherStanceOption = { id: "__stance-other__", label: t("post.pollOptions.other", {}, "Otra") };
   const stanceSelectOptions = displayedPositions.length
     ? [...displayedPositions, otherStanceOption]
     : [];
@@ -136,7 +136,7 @@ const contextOpenProfile = useFeedProfileAction();
           <div className={styles.commentComposerStanceRow}>
             <select
               className={styles.commentComposerStanceSelect}
-              aria-label={t("feed.selectStanceLabel", {}, "Select stance")}
+              aria-label={t("post.selectStanceLabel", {}, "Select stance")}
               value={
                 isOtherStanceSelected
                   ? otherStanceOption.id
@@ -160,7 +160,7 @@ const contextOpenProfile = useFeedProfileAction();
                     const sanitized = sanitizeStanceDraft(event.target.value);
                     setStanceDraft(sanitized);
                   }}
-                  placeholder={t("feed.pollOptions.other", {}, "Otra")}
+                  placeholder={t("post.pollOptions.other", {}, "Otra")}
                   maxLength={30}
                 />
                 {stanceDraft ? (
@@ -168,7 +168,7 @@ const contextOpenProfile = useFeedProfileAction();
                     type="button"
                     className={styles.commentComposerStanceOtherClear}
                     onClick={() => setStanceDraft("")}
-                    aria-label={t("feed.clearStanceLabel", {}, "Clear stance")}
+                    aria-label={t("post.clearStanceLabel", {}, "Clear stance")}
                   >
                     <i className="fa-solid fa-xmark" aria-hidden="true"></i>
                   </button>
@@ -214,14 +214,14 @@ const contextOpenProfile = useFeedProfileAction();
     .join(" ");
 
   const panelTitle = isPoll
-    ? t("feed.opinionTypes.poll", {}, "Encuesta")
+    ? t("post.opinionTypes.poll", {}, "Encuesta")
     : shouldUseStanceMode
-    ? t("feed.opinionTypes.debate", {}, "Debate")
+    ? t("post.opinionTypes.debate", {}, "Debate")
     : isAma
-    ? t("feed.opinionTypes.ama", {}, "AMA")
-    : t("feed.opinionTypes.opinion", {}, "Opinion");
+    ? t("post.opinionTypes.ama", {}, "AMA")
+    : t("post.opinionTypes.opinion", {}, "Opinion");
   const amaStatusDetail = isAma
-    ? t("feed.amaQuestionsCount", { count: amaQuestions.length }, "{{count}} preguntas")
+    ? t("post.amaQuestionsCount", { count: amaQuestions.length }, "{{count}} preguntas")
     : "";
   const statusDetailLabel = isPoll
     ? pollInfoLabel

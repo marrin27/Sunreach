@@ -2,7 +2,7 @@ import partStyles from "./FeedItemHeader.module.css";
 import { formatDisplayHandle } from "@/utils/text";
 
 /**
- * Renders the shared author/header block for feed cards.
+ * Renders the shared author/header block for post cards.
  *
  * Header classes come from the adapter config so news and opinion cards can
  * share structure while keeping their CSS contracts separate.
@@ -21,7 +21,7 @@ import { formatDisplayHandle } from "@/utils/text";
  * @param {Function} props.renderSecondary Optional secondary-row renderer.
  * @param {boolean} [props.clickableAuthor=false] Whether author text opens the
  * profile.
- * @returns {import("react").ReactElement} Feed-card header.
+ * @returns {import("react").ReactElement} Post-card header.
  */
 export default function FeedItemHeader({
   classes,

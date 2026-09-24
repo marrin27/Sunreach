@@ -1,10 +1,10 @@
 import fs from "fs";
 import path from "path";
 
-describe("History feed navigation ownership", () => {
+describe("History post navigation ownership", () => {
   const logicPath = path.resolve(__dirname, "../hooks/useHistoryController.js");
 
-  it("does not navigate directly to feed detail routes from local logic", () => {
+  it("does not navigate directly to post detail routes from local logic", () => {
     const source = fs.readFileSync(logicPath, "utf8");
 
     expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
@@ -14,7 +14,7 @@ describe("History feed navigation ownership", () => {
     expect(source).not.toMatch(/FeedRouteService\.buildMediaPath/);
   });
 
-  it("uses feed adapter navigation", () => {
+  it("uses post adapter navigation", () => {
     const source = fs.readFileSync(logicPath, "utf8");
 
     expect(source).toContain("createHistoryFeedBehaviorContract");

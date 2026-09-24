@@ -14,7 +14,7 @@ import {
 } from "..";
 
 describe("post component compatibility aliases", () => {
-  it("preserves the existing feed component implementations", () => {
+  it("preserves the existing post component implementations", () => {
     expect(PostMediaViewer).toBe(FeedMediaViewer);
     expect(PostVideoPlayer).toBe(FeedVideoPlayer);
     expect(buildPostActions).toBe(buildFeedItemActions);

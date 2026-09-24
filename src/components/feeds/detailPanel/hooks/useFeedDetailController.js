@@ -17,14 +17,14 @@ const CURRENT_USER_AVATAR_URL =
   "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
 /**
- * Owns feed detail state, comments, composer, media viewer, and routing.
+ * Owns post detail state, comments, composer, media viewer, and routing.
  *
  * This controller keeps the detail panel render component focused on layout by
  * owning local drafts, contribution validation, comment/reply state, inline media
  * viewer state, route-synchronized media selection, and scroll persistence.
  *
  * @param {Object} config - Detail controller config.
- * @param {Object|null} config.resolvedNews - Resolved feed entity shown in detail.
+ * @param {Object|null} config.resolvedNews - Resolved post entity shown in detail.
  * @param {Object} config.panelProps - Detail panel behavior props.
  * @param {Function} config.onMediaSelect - Optional external media select handler.
  * @param {Function} config.onCreateComment - Optional async comment creation handler.

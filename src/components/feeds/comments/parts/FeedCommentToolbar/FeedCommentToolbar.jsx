@@ -7,7 +7,7 @@ import styles from "./FeedCommentToolbar.module.css";
  * Renders reply and reaction controls for comments and replies.
  *
  * The toolbar builds the reply target shape consumed by `useFeedComments`
- * and delegates like/dislike rendering to the feed owner when a custom reaction
+ * and delegates like/dislike rendering to the post owner when a custom reaction
  * renderer is supplied.
  *
  * @param {Object} props - Toolbar props.

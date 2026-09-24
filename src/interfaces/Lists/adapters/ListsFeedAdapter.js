@@ -2,7 +2,7 @@
  * Creates the Lists overview behavior contract.
  *
  * The Lists overview opens list detail in an embedded view rather than through
- * feed detail routes, but still exposes the same behavior-contract shape used by
+ * post detail routes, but still exposes the same behavior-contract shape used by
  * list item renderers.
  *
  * @param {Object} config - Lists adapter dependencies.

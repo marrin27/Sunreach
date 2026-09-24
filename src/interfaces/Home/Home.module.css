@@ -13,7 +13,7 @@
   min-height: 0;
 }
 
-.feed {
+.post {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -28,7 +28,7 @@
   max-width: 840px;
   width: 100%;
   --sticky-header-offset: 0px;
-  --feed-header-height: 72px;
+  --post-header-height: 72px;
 }
 
 .feedDetail {
@@ -98,7 +98,7 @@
 }
 
 @media (max-width: 600px) {
-  .feed {
+  .post {
     border-left: none;
     border-right: none;
     border-radius: 0;

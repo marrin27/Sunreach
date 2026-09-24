@@ -12,11 +12,11 @@ export const FeedInteractionContext = createContext({
 });
 
 /**
- * Provides feed detail and media actions to nested feed components.
+ * Provides post detail and media actions to nested post components.
  *
- * The provider accepts both generic feed handlers and legacy news/opinion
+ * The provider accepts both generic post handlers and legacy news/opinion
  * handlers, then normalizes them into one context contract. This keeps shared
- * feed cards decoupled from the route shell or feature surface that owns detail
+ * post cards decoupled from the route shell or feature surface that owns detail
  * navigation.
  *
  * @param {Object} props
@@ -57,7 +57,7 @@ export function FeedInteractionProvider({
 
   /**
    * Opens media through the media-specific handler when available, otherwise
-   * falls back to the generic detail handler used by routed feed surfaces.
+   * falls back to the generic detail handler used by routed post surfaces.
    */
   const handleOpenFeedMedia = useCallback((payload = {}) => {
     if (typeof openFeedMedia === "function") {
@@ -72,7 +72,7 @@ export function FeedInteractionProvider({
   }, [openFeedDetail, openFeedMedia]);
 
   /**
-   * Closes whichever feed selection layer the current surface owns.
+   * Closes whichever post selection layer the current surface owns.
    *
    * Different routes expose detail and media closing separately; cards only
    * need one close operation, so this tries the available handlers in order.
@@ -114,9 +114,9 @@ export function FeedInteractionProvider({
 }
 
 /**
- * Reads the current feed interaction contract.
+ * Reads the current post interaction contract.
  *
- * @returns {Object} Feed detail/media actions.
+ * @returns {Object} Post detail/media actions.
  */
 export function useFeedInteraction() {
   return useContext(FeedInteractionContext);

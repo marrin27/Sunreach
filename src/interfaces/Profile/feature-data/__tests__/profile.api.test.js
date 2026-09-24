@@ -15,7 +15,7 @@ describe("fetchProfilePage", () => {
     isMockApiMode.mockReturnValue(false);
   });
 
-  it("loads the backend Profile payload and adapts recent feed news", async () => {
+  it("loads the backend Profile payload and adapts recent post news", async () => {
     http.get.mockResolvedValue({
       user: {
         _id: "user-1",

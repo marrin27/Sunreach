@@ -21,7 +21,7 @@ describe("useHomeFeedState", () => {
     listFollowingUsers.mockResolvedValue([]);
   });
 
-  it("loads the users feed when Home opens on following", async () => {
+  it("loads the users post when Home opens on following", async () => {
     renderHook(() =>
       useHomeFeedState({
         shouldRenderFullLayout: true,
@@ -43,7 +43,7 @@ describe("useHomeFeedState", () => {
     });
   });
 
-  it("loads the forums feed when the Home tab changes to forums", async () => {
+  it("loads the forums post when the Home tab changes to forums", async () => {
     const { result } = renderHook(() =>
       useHomeFeedState({
         shouldRenderFullLayout: true,

@@ -1,4 +1,4 @@
-import feedsCollection from "@collections/feeds.json";
+import feedsCollection from "@collections/posts.json";
 import forumsCollection from "@collections/forums.json";
 import { normalizeNewsShape, normalizeNewsStats } from "@/contracts/normalizers";
 import { canonicalUsersById, canonicalUsersByHandle, getUserIdentity } from "@/dataSource/canonicalUsers";
@@ -14,23 +14,23 @@ function normalizeStats(stats = {}) {
   return normalizeNewsStats(computeFeedStatsFields(stats));
 }
 
-function getForum(feed = {}) {
-  return feed.container?.type === "forum" ? forumsById.get(feed.container.id) ?? null : null;
+function getForum(post = {}) {
+  return post.container?.type === "forum" ? forumsById.get(post.container.id) ?? null : null;
 }
 
-function normalizePage(page = {}, feed = {}) {
-  const identity = getUserIdentity(feed.authorId);
+function normalizePage(page = {}, post = {}) {
+  const identity = getUserIdentity(post.authorId);
   const normalizedPage = {
     ...page,
     id: page._id ?? "",
     _id: page._id,
     ...identity,
-    authorId: feed.authorId ?? "",
+    authorId: post.authorId ?? "",
     text: page.text ?? "",
     newsedAt: page.publishedAt ?? page.createdAt ?? null,
     publishedAt: page.publishedAt ?? page.createdAt ?? null,
     media: page.attachments?.media?.[0]?.url ?? null,
-    stats: normalizeStats(feed.stats),
+    stats: normalizeStats(post.stats),
     attachments: {
       media: toArray(page.attachments?.media),
       links: toArray(page.attachments?.links),
@@ -60,11 +60,11 @@ export function findFeedByRoute({ scope, ownerSlug, feedType, publicId } = {}) {
 
   return (
     feedsCollection.find(
-      (feed) =>
-        feed.type === normalizedFeedType &&
-        feed.publicId === normalizedPublicId &&
-        feed.container?.type === (normalizedScope === "u" ? "user" : "forum") &&
-        feed.container?.id === owner._id
+      (post) =>
+        post.type === normalizedFeedType &&
+        post.publicId === normalizedPublicId &&
+        post.container?.type === (normalizedScope === "u" ? "user" : "forum") &&
+        post.container?.id === owner._id
     ) ?? null
   );
 }
@@ -76,25 +76,25 @@ export function findFeedByIdOrPublicId(type, idOrPublicId) {
 
   return (
     feedsCollection.find(
-      (feed) =>
-        feed.type === normalizedFeedType &&
-        (feed._id === normalizedId || feed.publicId === normalizedId)
+      (post) =>
+        post.type === normalizedFeedType &&
+        (post._id === normalizedId || post.publicId === normalizedId)
     ) ?? null
   );
 }
 
-export function adaptFeedDocumentToUiEntity(feed = {}) {
-  const identity = getUserIdentity(feed.authorId);
-  const author = canonicalUsersById.get(feed.authorId) ?? null;
-  const forum = getForum(feed);
+export function adaptFeedDocumentToUiEntity(post = {}) {
+  const identity = getUserIdentity(post.authorId);
+  const author = canonicalUsersById.get(post.authorId) ?? null;
+  const forum = getForum(post);
   const base = {
-    ...feed,
-    id: feed.publicId ?? feed._id,
-    _id: feed._id,
-    publicId: feed.publicId,
-    type: feed.type,
+    ...post,
+    id: post.publicId ?? post._id,
+    _id: post._id,
+    publicId: post.publicId,
+    type: post.type,
     ...identity,
-    authorId: feed.authorId,
+    authorId: post.authorId,
     createdBy: author
       ? {
           ...author,
@@ -102,16 +102,16 @@ export function adaptFeedDocumentToUiEntity(feed = {}) {
           userId: author._id,
         }
       : null,
-    newsedAt: feed.publishedAt,
-    publishedAt: feed.publishedAt,
-    text: feed.text ?? "",
-    stats: normalizeStats(feed.stats),
+    newsedAt: post.publishedAt,
+    publishedAt: post.publishedAt,
+    text: post.text ?? "",
+    stats: normalizeStats(post.stats),
     attachments: {
-      links: toArray(feed.attachments?.links),
-      media: toArray(feed.attachments?.media),
+      links: toArray(post.attachments?.links),
+      media: toArray(post.attachments?.media),
     },
-    media: feed.attachments?.media?.[0]?.url ?? null,
-    links: toArray(feed.attachments?.links),
+    media: post.attachments?.media?.[0]?.url ?? null,
+    links: toArray(post.attachments?.links),
     forum: forum
       ? {
           id: forum._id,
@@ -126,35 +126,35 @@ export function adaptFeedDocumentToUiEntity(feed = {}) {
     forumId: forum?._id ?? null,
   };
 
-  if (feed.type === "opinion") {
+  if (post.type === "opinion") {
     return {
       ...base,
-      status: feed.status === "published" ? "active" : "inactive",
-      context: feed.opinionData?.context ?? feed.text ?? "",
-      format: feed.opinionData?.format ?? "default",
-      poll: feed.opinionData?.poll ?? null,
-      amaQuestions: toArray(feed.opinionData?.amaQuestions),
-      participantCount: Number(feed.opinionData?.participantCount ?? 0),
-      pages: toArray(feed.opinionData?.pages).map((page) => normalizePage(page, feed)),
+      status: post.status === "published" ? "active" : "inactive",
+      context: post.opinionData?.context ?? post.text ?? "",
+      format: post.opinionData?.format ?? "default",
+      poll: post.opinionData?.poll ?? null,
+      amaQuestions: toArray(post.opinionData?.amaQuestions),
+      participantCount: Number(post.opinionData?.participantCount ?? 0),
+      pages: toArray(post.opinionData?.pages).map((page) => normalizePage(page, post)),
     };
   }
 
   const normalizedNews = normalizeNewsShape({
     ...base,
-    tone: feed.newsData?.tone ?? "",
-    pages: toArray(feed.newsData?.pages).map((page) => normalizePage(page, feed)),
+    tone: post.newsData?.tone ?? "",
+    pages: toArray(post.newsData?.pages).map((page) => normalizePage(page, post)),
   });
   return { ...normalizedNews, reputation: buildNewsReputation(normalizedNews) };
 }
 
 export function resolveFeedRouteEntity(routeParams = {}) {
-  const feed = findFeedByRoute(routeParams);
-  if (!feed) return null;
+  const post = findFeedByRoute(routeParams);
+  if (!post) return null;
 
   return {
-    feed,
-    entity: adaptFeedDocumentToUiEntity(feed),
-    entityType: feed.type,
+    post,
+    entity: adaptFeedDocumentToUiEntity(post),
+    entityType: post.type,
   };
 }
 

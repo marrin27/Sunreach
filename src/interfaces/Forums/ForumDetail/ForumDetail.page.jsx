@@ -1,11 +1,11 @@
 import styles from "./ForumDetail.module.css";
-import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel } from "@/components/feeds";
+import { FEED_ITEM_TYPE, FeedItemList, OpinionDetailPanel } from "@/components/posts";
 import { FORUM_DETAIL_TABS } from "./feature-data";
 import { reportForumContent } from "@/features/forums/repositories";
 import { formatNumber } from "@/utils/numbers";
 import { useForumProfileAction } from "../contexts/ForumProfileContext";
 import { useForumDetailContext } from "../contexts/ForumDetailContext";
-import { FeedProfileProvider } from "@/components/feeds/shared/context/FeedProfileContext";import {
+import { FeedProfileProvider } from "@/components/posts/shared/context/FeedProfileContext";import {
   ForumDetailCommunicationList,
   ForumDetailHeader,
   ForumDetailInfoPanel,
@@ -20,7 +20,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * Forum detail interface.
  *
  * Handles tabbed forum content, embedded opinion detail, grouped communication
- * drill-down, member moderation menus, and feed contracts provided by the parent
+ * drill-down, member moderation menus, and post contracts provided by the parent
  * Forums controller context.
  *
  * @param {Object} props - Detail props.
@@ -166,8 +166,8 @@ export default function ForumDetailView({
 
       <div className={styles.detailPanel}>
         {activeTab === "opinions" ? (
-          // Forum opinion groups flatten into the generic feed renderer; forum
-          // moderation/report actions are added through feed props.
+          // Forum opinion groups flatten into the generic post renderer; forum
+          // moderation/report actions are added through post props.
           <FeedProfileProvider onOpenProfile={resolvedOpenProfile}>            <FeedItemList
               type={FEED_ITEM_TYPE.opinion}
               items={opinionItems.flatMap((item) => item.opinions ?? [])}
@@ -182,7 +182,7 @@ export default function ForumDetailView({
             />
           </FeedProfileProvider>
         ) : activeTab === "news" ? (
-          // News uses the same feed adapter route context as opinions, but report
+          // News uses the same post adapter route context as opinions, but report
           // payloads use the forum-specific content type expected by the mock repo.
           <FeedItemList
             type={FEED_ITEM_TYPE.news}

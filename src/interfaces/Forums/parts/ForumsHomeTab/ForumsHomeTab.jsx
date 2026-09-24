@@ -1,9 +1,9 @@
-import ForumHomeFeedSection from "@/components/feeds/forumHome/ForumHomeFeedSection";
+import ForumHomeFeedSection from "@/components/posts/forumHome/ForumHomeFeedSection";
 
 /**
- * Renders the Forums home feed tab.
+ * Renders the Forums home post tab.
  *
- * This is a thin adapter around the shared forum-home feed component, keeping
+ * This is a thin adapter around the shared forum-home post component, keeping
  * Forums-specific labels and handlers at the interface boundary.
  *
  * @param {Object} props - Home tab props.

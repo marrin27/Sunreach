@@ -109,7 +109,7 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
   const opinionFormatLabel = formatOpinionFormat(safeOpinion.format, t);
   const specialFormatMetaLabel =
     safeOpinion.format && safeOpinion.format !== "default" && opinionFormatLabel
-      ? t("feed.formatLabel", { format: opinionFormatLabel }, "Formato: {{format}}")
+      ? t("post.formatLabel", { format: opinionFormatLabel }, "Formato: {{format}}")
       : "";
   const isOpinionAuthor = useMemo(() => {
     const createdHandle = normalizeUserHandle(createdByUser.handle ?? safeOpinion.handle);

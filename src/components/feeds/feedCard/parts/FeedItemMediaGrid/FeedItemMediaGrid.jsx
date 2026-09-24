@@ -2,7 +2,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import FeedVideoPlayer from "../../../media/FeedVideoPlayer";
 
 /**
- * Renders the shared compact media grid used by feed cards and detail sections.
+ * Renders the shared compact media grid used by post cards and detail sections.
  *
  * The grid intentionally shows at most four media items, matching the compact
  * layout contract while leaving the full collection to the media viewer.

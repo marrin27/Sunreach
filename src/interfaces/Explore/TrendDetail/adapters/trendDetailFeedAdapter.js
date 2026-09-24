@@ -1,19 +1,19 @@
-import openFeedDetailIfAvailable from "@/application/navigation/bridges/feed/openFeedDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/feeds/behavior/feedBehaviorAdapterUtils";
+import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openFeedDetailIfAvailable";
+import { resolveFeedMediaOptions } from "@/components/posts/behavior/feedBehaviorAdapterUtils";
 
 /**
- * Creates the Trend detail feed behavior contract.
+ * Creates the Trend detail post behavior contract.
  *
  * Trend detail persists its state, runs an optional pre-open hook, and injects
  * origin path data before opening routed news detail.
  *
  * @param {Object} config - Trend detail adapter dependencies.
- * @param {Function} config.openFeedDetail - Routed feed detail opener.
+ * @param {Function} config.openFeedDetail - Routed post detail opener.
  * @param {string} config.originPath - Trend detail origin path.
  * @param {Function} config.rememberTrendState - Trend state persistence callback.
  * @param {Function} config.onFallbackDetail - Embedded fallback detail handler.
  * @param {Function} config.beforeOpen - Optional pre-open callback.
- * @returns {Object} Feed behavior contract for Trend detail news.
+ * @returns {Object} Post behavior contract for Trend detail news.
  */
 export function createTrendDetailFeedBehaviorContract({
   openFeedDetail,

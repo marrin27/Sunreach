@@ -82,7 +82,7 @@ const newsWithMedia = {
   },
 };
 
-describe("Feed styles contract", () => {
+describe("Post styles contract", () => {
   test("news uses new-only classes of card and header", () => {
     const { container } = renderWithProviders(<NewsCard news={baseNews} />);
 
@@ -237,7 +237,7 @@ describe("Feed styles contract", () => {
     );
   });
 
-  test("feed card author handle always displays with leading @", () => {
+  test("post card author handle always displays with leading @", () => {
     const newsWithoutPrefix = {
       ...baseNews,
       id: "news-handle-missing-prefix",

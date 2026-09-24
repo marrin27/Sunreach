@@ -2,7 +2,7 @@ import { useState } from "react";
 import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
 import NewsReputationDialog from "./NewsReputationDialog";
 import { getReputationState } from "./reputationState";
-import { getNewsReputationSeverity } from "@/features/feeds/entities/news/reputationStatus";
+import { getNewsReputationSeverity } from "@/features/posts/entities/news/reputationStatus";
 
 /**
  * News reputation badge that opens a detail dialog when a score is available.

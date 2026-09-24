@@ -2,13 +2,13 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import FeedItemMediaGrid from "../parts/FeedItemMediaGrid/FeedItemMediaGrid";
 
-const mockFeedVideoPlayer = jest.fn(() => <div data-testid="feed-video-player" />);
+const mockFeedVideoPlayer = jest.fn(() => <div data-testid="post-video-player" />);
 
-jest.mock("@/components/feeds/media/FeedVideoPlayer", () => ({
+jest.mock("@/components/posts/media/FeedVideoPlayer", () => ({
   __esModule: true,
   default: (props) => {
     mockFeedVideoPlayer(props);
-    return <div data-testid="feed-video-player" />;
+    return <div data-testid="post-video-player" />;
   },
 }));
 

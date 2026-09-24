@@ -1,7 +1,7 @@
 /**
- * Public barrel for Feeds feature domain.
+ * Public barrel for Posts feature domain.
  *
- * Feeds handles rendering, pagination, reactions, and routing of feed entities.
+ * Posts handles rendering, pagination, reactions, and routing of post entities.
  * External consumers import from this barrel.
  */
 

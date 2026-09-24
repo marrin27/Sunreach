@@ -1,5 +1,5 @@
 /**
- * Date utility functions for working with newsedAt timestamps in feed entities.
+ * Date utility functions for working with newsedAt timestamps in post entities.
  * 
  * Provides helpers to:
  * - Extract newsedAt timestamps from entries

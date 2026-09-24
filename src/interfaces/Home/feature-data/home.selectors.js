@@ -41,7 +41,7 @@ export function decorateNews(news, currentNow) {
  * Builds a lookup index for followed profiles.
  *
  * Profiles can be matched by normalized handle, id, or display name because
- * Home feed items may carry different author identifiers.
+ * Home post items may carry different author identifiers.
  *
  * @param {Array<object>} followingUsers Followed profile records.
  * @returns {Map<string, object>} Profile lookup index.

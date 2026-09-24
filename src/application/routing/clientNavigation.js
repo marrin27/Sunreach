@@ -23,7 +23,7 @@ export function useClientLocation() {
  * Adapts React Router navigation to the app's navigate callback contract.
  *
  * Supports `navigate(-1)` for back navigation and `{ replace: true }` for route
- * replacement, matching the subset used by feed/detail navigation.
+ * replacement, matching the subset used by post/detail navigation.
  *
  * @returns {Function} Navigation callback.
  */
@@ -59,7 +59,7 @@ export function useClientParams() {
  * Adapts React Router's URL search params to the app's navigation contract.
  *
  * Returns the underlying URLSearchParams instance (get/has/entries), matching
- * what feed route consumers already read it as.
+ * what post route consumers already read it as.
  *
  * @returns {URLSearchParams} Current URL search params.
  */

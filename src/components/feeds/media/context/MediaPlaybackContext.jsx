@@ -9,9 +9,9 @@ const MediaPlaybackContext = createContext({
 });
 
 /**
- * Stores playback state for feed media by news id and media id.
+ * Stores playback state for post media by news id and media id.
  *
- * Feed cards and media viewer routes share this context so video position and
+ * Post cards and media viewer routes share this context so video position and
  * play state survive opening/closing viewers without forcing that state into
  * each card component.
  *

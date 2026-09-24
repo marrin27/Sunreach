@@ -19,7 +19,7 @@ import {
 } from "../index";
 
 describe("post route compatibility aliases", () => {
-  it("preserves feed route helper behavior under post names", () => {
+  it("preserves post route helper behavior under post names", () => {
     expect(getPostOwnerSlug).toBe(getFeedOwnerSlug);
     expect(getPostRouteParts).toBe(getFeedRouteParts);
     expect(getPostRouteScope).toBe(getFeedRouteScope);

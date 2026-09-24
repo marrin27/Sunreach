@@ -15,9 +15,9 @@ jest.mock("@/application/navigation/bridges/profile/profileNavigation", () => ({
   buildProfileNavigationPath: jest.fn(),
 }));
 
-jest.mock("@/components/feeds", () => ({
+jest.mock("@/components/posts", () => ({
   PostDetailPanel: (props) => (
-    <div data-testid="feed-detail-panel">
+    <div data-testid="post-detail-panel">
       <button onClick={props.onBack}>back</button>
       <button onClick={() => props.onOpenProfile({ handle: "@autora" })}>open-profile</button>
     </div>
@@ -36,7 +36,7 @@ describe("PostEntityBrowserPage", () => {
   });
 
   it("renders PostDetailPanel for news entities", () => {
-    expect(render(<PostEntityBrowserPage entityType="news" entity={{ id: "news-1" }} />).getByTestId("feed-detail-panel")).toBeInTheDocument();
+    expect(render(<PostEntityBrowserPage entityType="news" entity={{ id: "news-1" }} />).getByTestId("post-detail-panel")).toBeInTheDocument();
   });
 
   it("renders OpinionDetailPanel for opinion entities", () => {

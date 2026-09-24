@@ -12,12 +12,12 @@ export { getCurrentUser } from "@/features/user/repositories/currentUser";
 export const HOME_SOURCES = LISTS_FEATURED_SOURCES;
 
 /**
- * Builds source rows from backend feed authors.
+ * Builds source rows from backend post authors.
  *
- * This keeps Home's aside aligned with real feed data: when the app is in real
+ * This keeps Home's aside aligned with real post data: when the app is in real
  * API mode, profile navigation needs backend user ids, not mock-only handles.
  *
- * @param {Array<Object>} newsItems Normalized feed news entities.
+ * @param {Array<Object>} newsItems Normalized post news entities.
  * @param {number} [limit=4] Maximum source rows.
  * @returns {Array<Object>} Featured source rows with backend `userId` when available.
  */

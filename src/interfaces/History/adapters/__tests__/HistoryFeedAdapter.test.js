@@ -1,4 +1,4 @@
-import { expectOpenFeedDetailCall } from "../../../../test-utils/feeds/feedAdapterContractTestUtils";
+import { expectOpenFeedDetailCall } from "../../../../test-utils/posts/feedAdapterContractTestUtils";
 import { createHistoryFeedBehaviorContract } from "../HistoryFeedAdapter";
 
 describe("HistoryFeedAdapter", () => {

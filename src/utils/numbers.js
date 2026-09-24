@@ -2,7 +2,7 @@
  * Shared numeric formatting utilities.
  *
  * This module is the single formatting source for compact counters displayed in
- * feeds, profiles, lists, and sidebars.
+ * posts, profiles, lists, and sidebars.
  */
 
 const DEFAULT_LOCALE = "es-ES";

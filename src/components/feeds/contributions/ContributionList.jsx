@@ -49,7 +49,7 @@ export default function ContributionList({
     return (
       <div className={styles.contentEmpty}>
         <p className={styles.contentEmptyText}>
-          {t("feed.noContributionsYet", {}, "No contributions yet.")}
+          {t("post.noContributionsYet", {}, "No contributions yet.")}
         </p>
       </div>
     );

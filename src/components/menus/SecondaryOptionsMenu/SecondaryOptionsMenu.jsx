@@ -10,7 +10,7 @@ const VIEWPORT_MARGIN = 8;
  * Renders a portal-based secondary options menu.
  *
  * The menu is positioned against the trigger in viewport coordinates so it can
- * escape clipped feed cards, modals, and scroll containers while still closing
+ * escape clipped post cards, modals, and scroll containers while still closing
  * on outside interaction.
  *
  * @param {Object} props

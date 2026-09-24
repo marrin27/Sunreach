@@ -4,7 +4,7 @@ import styles from "./FeedMediaViewer.module.css";
 import {
   FeedProfileProvider,
   useFeedProfileAction,
-} from "@/components/feeds/shared/context/FeedProfileContext";
+} from "@/components/posts/shared/context/FeedProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
@@ -28,7 +28,7 @@ function normalizeIndex(index, total) {
  * embedded detail panel.
  *
  * @param {object} props
- * @param {object} props.item Parent feed entity.
+ * @param {object} props.item Parent post entity.
  * @param {Array<object>} [props.mediaItems=[]] Ordered media items.
  * @param {number} [props.activeIndex=0] Currently selected media index.
  * @param {number} props.totalMediaCount Total media count shown in the counter.

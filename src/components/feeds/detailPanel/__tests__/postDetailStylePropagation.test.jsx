@@ -2,12 +2,12 @@ import { render } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import PostDetailPanel from "../PostDetailPanel";
 import FeedDetailContentComposer from "../parts/FeedDetailContentComposer/FeedDetailContentComposer";
-import { buildOpinionFeedItem } from "@/components/feeds/opinion/opinionFeedAdapter";
-import buildOpinionDetailConfig from "@/components/feeds/opinion/detailPanel/opinionDetailConfig";
+import { buildOpinionFeedItem } from "@/components/posts/opinion/opinionFeedAdapter";
+import buildOpinionDetailConfig from "@/components/posts/opinion/detailPanel/opinionDetailConfig";
 import {
   avatarClasses,
   headerClasses,
-} from "@/components/feeds/feedCard/postStyleContract";
+} from "@/components/posts/feedCard/postStyleContract";
 
 const mockFeedDetailContentComposer = jest.fn(() => null);
 const mockFeedDetailSection = jest.fn(() => null);
@@ -131,12 +131,12 @@ jest.mock("@/application/appShell/context/AppShellContext", () => ({
   }),
 }));
 
-jest.mock("@/components/feeds/profileActions/NewsProfileContext", () => ({
+jest.mock("@/components/posts/profileActions/NewsProfileContext", () => ({
   NewsProfileProvider: ({ children }) => children,
   useNewsProfileAction: () => jest.fn(),
 }));
 
-jest.mock("@/components/feeds/comments/context/FeedThreadContext", () => ({
+jest.mock("@/components/posts/comments/context/FeedThreadContext", () => ({
   FeedThreadProvider: ({ children }) => children,
 }));
 

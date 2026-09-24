@@ -91,7 +91,7 @@ describe("FeedVideoPlayer", () => {
     const video = getVideo();
     expect(video).toHaveAttribute("src", "https://cdn.local/video.mp4");
     expect(video).toHaveAttribute("poster", "https://cdn.local/poster.jpg");
-    expect(screen.getByTestId("feed-video-controls")).toBeInTheDocument();
+    expect(screen.getByTestId("post-video-controls")).toBeInTheDocument();
     expect(onVideoElement).toHaveBeenCalledWith(video);
   });
 

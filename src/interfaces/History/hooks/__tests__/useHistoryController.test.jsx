@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { act, renderHook } from "@testing-library/react";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { FeedInteractionProvider, useFeedInteraction } from "@/components/feeds/behavior/context/FeedInteractionContext";
+import { FeedInteractionProvider, useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 import { HISTORY_NEWS } from "@/features/history/repositories/history.repository";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
@@ -45,7 +45,7 @@ function buildWrapper({
 }
 
 describe("useHistoryController", () => {
-  it("opens history feeds through global openFeedDetail", () => {
+  it("opens history posts through global openFeedDetail", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const onNavigatePath = jest.fn();
     const wrapper = buildWrapper({ openFeedDetail });

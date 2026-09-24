@@ -74,7 +74,7 @@ export function buildOpinionAfterNews({
       <div className={styles.amaSection}>
         <section className={styles.opinionSection}>
           <div className={styles.opinionSectionHeader}>
-            <h2 className={styles.opinionSectionTitle}>{t("feed.ama.questionsAndAnswers", {}, "Questions and answers")}</h2>
+            <h2 className={styles.opinionSectionTitle}>{t("post.ama.questionsAndAnswers", {}, "Questions and answers")}</h2>
           </div>
           <ul className={styles.amaList}>
             {amaQuestions.map((question) => (
@@ -99,7 +99,7 @@ export function buildOpinionAfterNews({
                       <p className={styles.amaAnswerText}>{question.answer.text}</p>
                     </div>
                   ) : (
-                    <p className={styles.amaAnswerPending}>{t("feed.ama.noAnswersYet", {}, "No answer yet.")}</p>
+                    <p className={styles.amaAnswerPending}>{t("post.ama.noAnswersYet", {}, "No answer yet.")}</p>
                   )}
                 </div>
               </li>
@@ -115,7 +115,7 @@ export function buildOpinionAfterNews({
       <div className={styles.opinionExtras}>
         <section className={styles.opinionSection}>
           <div className={styles.opinionSectionHeader}>
-            <h2 className={styles.opinionSectionTitle}>{t("feed.opinions.positionsTitle", {}, "Posturas")}</h2>
+            <h2 className={styles.opinionSectionTitle}>{t("post.opinions.positionsTitle", {}, "Posturas")}</h2>
           </div>
           <div className={styles.opinionPositions}>
             <button
@@ -147,7 +147,7 @@ export function buildOpinionAfterNews({
 
         {conclusions.length ? (
           <section className={styles.opinionSection}>
-            <h2 className={styles.opinionSectionTitle}>{t("feed.opinions.conclusions")}</h2>
+            <h2 className={styles.opinionSectionTitle}>{t("post.opinions.conclusions")}</h2>
             <ul className={styles.opinionConclusionList}>
               {conclusions.map((item, index) => (
                 <li key={`${opinion.id}-conclusion-${index}`}>

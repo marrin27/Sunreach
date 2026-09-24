@@ -4,7 +4,7 @@ import { createNewsCardConfig } from "./newsFeedAdapter";
 import PostDetailPanel from "../detailPanel/PostDetailPanel";
 
 /**
- * News-specific adapter for the shared feed detail panel.
+ * News-specific adapter for the shared post detail panel.
  *
  * The default detail usage is embedded (`disableRouteShell=true`) because most
  * callers already own their route shell and only need the detail content.

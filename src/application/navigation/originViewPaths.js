@@ -1,7 +1,7 @@
 /**
- * Feed route state helpers.
+ * Post route state helpers.
  *
- * Feed detail navigation stores origin data as stable view keys plus snapshots.
+ * Post detail navigation stores origin data as stable view keys plus snapshots.
  * This module is the translation layer between those keys and real application
  * paths, so close/back flows do not need to know which interface opened detail.
  */
@@ -105,7 +105,7 @@ export function resolveOriginViewKey(activeSection, activeUserHandle, activeTren
       return "following";
     case "explore":
       // Trend detail has its own memory owner; plain Explore state should not be
-      // overwritten when a trend opens an embedded feed detail.
+      // overwritten when a trend opens an embedded post detail.
       return activeTrendId ? `trend-${sanitizeRouteSegment(activeTrendId)}` : "explore";
     case "profile": {
       const handle = normalizeUserHandle(activeUserHandle);

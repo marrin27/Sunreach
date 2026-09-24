@@ -10,14 +10,14 @@ import { getReputationState } from "./reputationState";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 
 /**
- * Converts a domain news entity into the normalized feed-card item shape.
+ * Converts a domain news entity into the normalized post-card item shape.
  *
- * The card renderer consumes a shared feed item contract across news and
+ * The card renderer consumes a shared post item contract across news and
  * opinions, so this adapter flattens author, media, links, stats, and canonical
  * `newsedAt` data without mutating the source entity.
  *
  * @param {object} [news={}] Domain news entity.
- * @returns {object} Feed-card data derived from the news entity.
+ * @returns {object} Post-card data derived from the news entity.
  */
 export function buildNewsFeedItem(news = {}) {
   const rootMediaItems = normalizeMediaCollection(news.media, {
@@ -51,14 +51,14 @@ export function buildNewsFeedItem(news = {}) {
 }
 
 /**
- * Builds the configuration object used by the generic feed card for news.
+ * Builds the configuration object used by the generic post card for news.
  *
  * The config supplies styles, header rendering, avatar rendering, detail panel
  * integration, and action mappings while keeping `PostCard` independent
  * from news-specific presentation details.
  *
  * @param {Function} t Translation function.
- * @returns {object} Feed card configuration for news entities.
+ * @returns {object} Post card configuration for news entities.
  */
 export function createNewsCardConfig(t) {
   const tx = (key, params, fallback) => (typeof t === "function" ? t(key, params, fallback) : fallback);

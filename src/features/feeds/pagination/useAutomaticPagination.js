@@ -11,7 +11,7 @@ function resolveRoot(root) {
 
 /**
  * Triggers cursor pagination before the user reaches the end of a rendered
- * feed/comment segment.
+ * post/comment segment.
  *
  * The hook is intentionally UI-agnostic: consumers render the sentinel where
  * the next page should begin, and provide the backend-backed `loadNextPage`.

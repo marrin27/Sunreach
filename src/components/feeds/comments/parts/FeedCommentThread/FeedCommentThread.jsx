@@ -7,7 +7,7 @@ import threadStyles from "./FeedCommentThread.module.css";
  * Renders the reply thread for the currently selected comment.
  *
  * The parent supplies render delegates for avatar, metadata, media, links, and
- * actions so this part keeps thread layout local without importing feed-level
+ * actions so this part keeps thread layout local without importing post-level
  * rendering details from sibling modules.
  *
  * @param {Object} props - Thread props.

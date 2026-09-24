@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
-import { useMediaPlayback } from "@/components/feeds/media/context/MediaPlaybackContext";
+import { useMediaPlayback } from "@/components/posts/media/context/MediaPlaybackContext";
 
 /**
- * Manages the inline media viewer state for one feed item.
+ * Manages the inline media viewer state for one post item.
  *
  * The hook keeps viewer navigation local to the card while delegating playback
  * persistence to `MediaPlaybackContext`, keyed by the parent news id and media

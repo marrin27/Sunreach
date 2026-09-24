@@ -16,16 +16,16 @@ import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
 import { getOpinionIntegrityState } from "./opinionIntegrityState";
-import { getOpinionIntegritySeverity } from "@/features/feeds/entities/opinion/opinionIntegrityStatus";import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
+import { getOpinionIntegritySeverity } from "@/features/posts/entities/opinion/opinionIntegrityStatus";import { useOpinionPollState } from "../feedCard/hooks/useOpinionPollState";
 import { useI18n } from "@/i18n/I18nContext";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 
 
 /**
- * Converts a domain opinion entity into the normalized feed-card item shape.
+ * Converts a domain opinion entity into the normalized post-card item shape.
  *
  * @param {object} [opinion={}] Domain opinion entity.
- * @returns {object} Feed-card data derived from the opinion entity.
+ * @returns {object} Post-card data derived from the opinion entity.
  */
 export function buildOpinionFeedItem(opinion = {}) {
   const createdByUser = opinion.createdBy ?? {};
@@ -54,14 +54,14 @@ export function buildOpinionFeedItem(opinion = {}) {
 }
 
 /**
- * Builds the generic feed-card configuration for one opinion entity.
+ * Builds the generic post-card configuration for one opinion entity.
  *
  * The hook subscribes to poll state and folds opinion-specific status, format,
  * poll rendering, avatar rendering, and detail-panel integration into the
  * adapter contract consumed by `PostCard`.
  *
  * @param {object} opinion Domain opinion entity.
- * @returns {object} Feed card configuration for opinion entities.
+ * @returns {object} Post card configuration for opinion entities.
  */
 export function useOpinionCardConfig(opinion) {
   const { t } = useI18n();
@@ -92,7 +92,7 @@ export function useOpinionCardConfig(opinion) {
     const opinionFormatLabel = formatOpinionFormat(opinion?.format, t);
     const specialFormatMetaLabel =
       opinion?.format && opinion.format !== "default" && opinionFormatLabel
-        ? t("feed.formatLabel", { format: opinionFormatLabel }, "Formato: {{format}}")
+        ? t("post.formatLabel", { format: opinionFormatLabel }, "Formato: {{format}}")
         : "";
     const { isClosed } = getPollTimeStatus(localizedPoll?.endsAt, { t });
     const shouldShowPollResults = Boolean(pollOptions.length && (isClosed || selectedPollOptions.length));

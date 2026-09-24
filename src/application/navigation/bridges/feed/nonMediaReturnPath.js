@@ -2,7 +2,7 @@ import FeedRouteService from "./feedRouteService";
 import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/routing/query";
 
 /**
- * Resolves the entity id from a parsed feed route.
+ * Resolves the entity id from a parsed post route.
  *
  * @param {Object|null} parsedRoute - Parsed detail route.
  * @param {string|number|null} fallbackEntityId - Fallback entity id.
@@ -29,8 +29,8 @@ function resolveEntityIdFromRoute(parsedRoute, fallbackEntityId) {
  * @param {string|null} [config.secondaryCandidatePath=null] - Fallback candidate tried when
  *   candidatePath is missing or unsafe, before falling back to fallbackPath.
  * @param {string} [config.fallbackPath=""] - Fallback route.
- * @param {string} [config.entityType="news"] - Feed entity type.
- * @param {string|number|null} [config.entityId=null] - Feed entity id.
+ * @param {string} [config.entityType="news"] - Post entity type.
+ * @param {string|number|null} [config.entityId=null] - Post entity id.
  * @param {Object|null} [config.routeContext=null] - Explicit route context.
  * @returns {string} Safe non-media return path.
  */

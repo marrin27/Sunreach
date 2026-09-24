@@ -1,19 +1,19 @@
 import { useCallback, useState } from "react";
-import { useAutomaticPagination, mergeUniquePageItems } from "@/features/feeds/pagination";
+import { useAutomaticPagination, mergeUniquePageItems } from "@/features/posts/pagination";
 import {
   fetchFeedCommentRepliesPage,
   fetchFeedParentCommentsPage,
-} from "@/features/feeds/repositories/feedPaginationApi";
+} from "@/features/posts/repositories/feedPaginationApi";
 
 /**
- * Owns cursor-based pagination for a feed detail panel's parent comments and
+ * Owns cursor-based pagination for a post detail panel's parent comments and
  * per-comment replies: pagination state, page loaders, and the automatic
  * (intersection-observer-driven) pagination sentinels.
  *
  * @param {Object} config - Pagination config.
- * @param {Object|null} config.currentNews - Current (possibly locally updated) feed entity.
+ * @param {Object|null} config.currentNews - Current (possibly locally updated) post entity.
  * @param {Function} config.setCurrentNews - Setter for the parent's currentNews state, used to merge loaded pages.
- * @param {Object|null} config.resolvedNews - Original resolved feed entity, used as a fallback for feedRouteParams.
+ * @param {Object|null} config.resolvedNews - Original resolved post entity, used as a fallback for feedRouteParams.
  * @param {string|null} config.selectedCommentId - Currently selected/threaded comment id, if any.
  * @param {Object|null} config.selectedComment - The selected comment object, used as a pagination fallback.
  * @param {string} config.conversationMode - Current conversation mode; parent-comment pagination pauses in "contribution" mode.

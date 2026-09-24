@@ -43,7 +43,7 @@ export default function FeedDetailPagesList({
             ref={isPageActive ? setActiveItemRef : null}
           >
             {renderMiniHeader(page, {
-              pageLabel: resolvedShowPageLabel ? t("feed.pageNumber", { number: index + 2 }, "Page {{number}}") : null,
+              pageLabel: resolvedShowPageLabel ? t("post.pageNumber", { number: index + 2 }, "Page {{number}}") : null,
               showActions: false,
               entryIndex: index,
               hideTimestampDivider: true,

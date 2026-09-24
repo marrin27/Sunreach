@@ -14,10 +14,10 @@ import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../repositori
  */
 export function buildMockNews(referenceDate = NEWS_REFERENCE_DATE) {
   const offsetMs = resolveNewsDateOffset(referenceDate);
-  const newsFeeds = listFeedDocuments().filter((feed) => feed.type === "news");
+  const newsFeeds = listFeedDocuments().filter((post) => post.type === "news");
 
-  return newsFeeds.map((feed) => {
-    const news = adaptFeedDocumentToUiEntity(feed);
+  return newsFeeds.map((post) => {
+    const news = adaptFeedDocumentToUiEntity(post);
     return hydrateNews(shiftNewsDates(news, offsetMs));
   });
 }

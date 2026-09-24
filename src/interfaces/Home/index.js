@@ -2,7 +2,7 @@
  * Home module boundary:
  * - `Home.page.jsx`: render/UI composition and providers only.
  * - `hooks/`: domain state, side effects, and handlers.
- * - `adapters/`: feed behavior contracts.
+ * - `adapters/`: post behavior contracts.
  * - `routing/`: local navigation with Home snapshots.
  * - `feature-data/`: data sources, API, selectors, and publishing.
  *

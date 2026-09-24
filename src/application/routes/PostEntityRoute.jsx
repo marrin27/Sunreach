@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useClientSearchParams } from "@/application/routing/clientNavigation";
 import PostEntityBrowserPage from "./PostEntityBrowserPage";
-import { resolveDetailBackPathFromSearchParams } from "@/application/navigation/bridges/feed/feedNavigationPaths";
+import { resolveDetailBackPathFromSearchParams } from "@/application/navigation/bridges/post/feedNavigationPaths";
 import { ROUTE_PATHS } from "@/application/routing/paths";
-import { fetchFeedRouteDetail } from "@/features/feeds/repositories";
+import { fetchFeedRouteDetail } from "@/features/posts/repositories";
 import NotFoundPage from "@/interfaces/NotFound";
 
 /**
- * Common resolver for canonical feed detail routes.
+ * Common resolver for canonical post detail routes.
  *
  * It owns the `/u|f/{ownerSlug}/{news|opinion}/{publicId}` contract so route
  * files stay thin and validation is identical for user and forum containers.

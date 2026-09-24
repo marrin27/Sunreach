@@ -10,7 +10,7 @@ const home = {
   subscriptionFilterLabel: "Siguiendo",
   noSubscriptionsLabel: "Aún no sigues a ningún medio.",
   showingNewsFrom: "Mostrando noticias de",
-  feedTabsAria: "Tipo de feed en inicio",
+  feedTabsAria: "Tipo de post en inicio",
   viewAllSources: "Ver todas",
   removeFilterLabel: "Quitar filtro",
   removeFilterAria: "Quitar filtro de noticias",

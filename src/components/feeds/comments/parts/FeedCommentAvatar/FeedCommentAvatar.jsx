@@ -1,12 +1,12 @@
 import styles from "./FeedCommentAvatar.module.css";
 import { combineClassNames } from "../../hooks/threadUtils";
-import { renderFeedAvatar } from "@/components/feeds/shared/avatar/renderFeedAvatar";
+import { renderFeedAvatar } from "@/components/posts/shared/avatar/renderFeedAvatar";
  
 /**
  * Renders a comment avatar with repository-backed fallbacks.
  *
- * Delegates to the shared feed avatar renderer so comments match the same
- * photo-or-initials contract used by feed cards and detail panels.
+ * Delegates to the shared post avatar renderer so comments match the same
+ * photo-or-initials contract used by post cards and detail panels.
  *
  * @param {Object} props - Avatar props.
  * @param {string} [props.avatarUrl] - Explicit avatar image URL.

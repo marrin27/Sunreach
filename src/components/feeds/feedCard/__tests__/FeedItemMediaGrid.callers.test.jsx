@@ -19,7 +19,7 @@ const mockFormatRelativeTime = jest.fn(() => "relative");
 const mockResolveNewsedAt = jest.fn((news) => news.newsedAt);
 const mockNewsReputationBadge = jest.fn(() => null);
 
-jest.mock("@/components/feeds/feedCard/parts/FeedItemMediaGrid/FeedItemMediaGrid", () => ({
+jest.mock("@/components/posts/feedCard/parts/FeedItemMediaGrid/FeedItemMediaGrid", () => ({
   __esModule: true,
   default: (props) => {
     mockFeedItemMediaGrid(props);
@@ -27,7 +27,7 @@ jest.mock("@/components/feeds/feedCard/parts/FeedItemMediaGrid/FeedItemMediaGrid
   },
 }));
 
-jest.mock("@/components/feeds/actions/FeedItemActionsBar", () => ({
+jest.mock("@/components/posts/actions/FeedItemActionsBar", () => ({
   __esModule: true,
   default: (props) => {
     mockFeedItemActions(props);
@@ -35,11 +35,11 @@ jest.mock("@/components/feeds/actions/FeedItemActionsBar", () => ({
   },
 }));
 
-jest.mock("@/components/feeds/actions/actionsFactory", () => ({
+jest.mock("@/components/posts/actions/actionsFactory", () => ({
   buildFeedItemActions: (...args) => mockBuildFeedItemActions(...args),
 }));
 
-jest.mock("@/components/feeds/feedCard/parts/FeedItemLinkPreviews/FeedItemLinkPreviews", () => ({
+jest.mock("@/components/posts/feedCard/parts/FeedItemLinkPreviews/FeedItemLinkPreviews", () => ({
   __esModule: true,
   default: (props) => {
     mockFeedItemLinkPreviews(props);
@@ -47,7 +47,7 @@ jest.mock("@/components/feeds/feedCard/parts/FeedItemLinkPreviews/FeedItemLinkPr
   },
 }));
 
-jest.mock("@/components/feeds/shared/FeedCommunityNote", () => ({
+jest.mock("@/components/posts/shared/FeedCommunityNote", () => ({
   __esModule: true,
   default: (props) => {
     mockFeedCommunityNote(props);
@@ -59,11 +59,11 @@ jest.mock("@/features/user/repositories", () => ({
   getCurrentUser: (...args) => mockGetCurrentUser(...args),
 }));
 
-jest.mock("@/components/feeds/news/reputationState", () => ({
+jest.mock("@/components/posts/news/reputationState", () => ({
   getReputationState: (...args) => mockGetReputationState(...args),
 }));
 
-jest.mock("@/components/feeds/feedCard/parts/FeedItemHeader/FeedItemHeader", () => ({
+jest.mock("@/components/posts/feedCard/parts/FeedItemHeader/FeedItemHeader", () => ({
   __esModule: true,
   default: (props) => {
     mockFeedItemHeader(props);
@@ -71,7 +71,7 @@ jest.mock("@/components/feeds/feedCard/parts/FeedItemHeader/FeedItemHeader", () 
   },
 }));
 
-jest.mock("@/components/feeds/feedCard/parts/FeedItemSecondaryMenu/FeedItemSecondaryMenu", () => ({
+jest.mock("@/components/posts/feedCard/parts/FeedItemSecondaryMenu/FeedItemSecondaryMenu", () => ({
   __esModule: true,
   default: (props) => {
     mockFeedItemSecondaryMenu(props);
@@ -79,7 +79,7 @@ jest.mock("@/components/feeds/feedCard/parts/FeedItemSecondaryMenu/FeedItemSecon
   },
 }));
 
-jest.mock("@/components/feeds/shared/avatar/renderFeedAvatar", () => ({
+jest.mock("@/components/posts/shared/avatar/renderFeedAvatar", () => ({
   renderFeedAvatar: (...args) => mockRenderFeedAvatar(...args),
 }));
 
@@ -96,7 +96,7 @@ jest.mock("@/contracts/dateContract", () => ({
   resolveNewsedAt: (...args) => mockResolveNewsedAt(...args),
 }));
 
-jest.mock("@/components/feeds/news/NewsReputationBadge", () => ({
+jest.mock("@/components/posts/news/NewsReputationBadge", () => ({
   __esModule: true,
   default: (props) => {
     mockNewsReputationBadge(props);

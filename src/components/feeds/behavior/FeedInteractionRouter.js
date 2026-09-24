@@ -31,22 +31,22 @@ function hasMediaIdentity(media) {
 }
 
 /**
- * Resolves a feed interaction into a declarative result.
+ * Resolves a post interaction into a declarative result.
  *
  * Cards, media, profiles, and action buttons all ask this router before
- * executing behavior. That keeps cross-view feed semantics consistent: missing
+ * executing behavior. That keeps cross-view post semantics consistent: missing
  * handlers become explicit no-ops instead of ad hoc conditional branches in
  * every renderer.
  *
  * @param {object} [params]
- * @param {string} params.action Feed interaction action id.
- * @param {object|null} params.entity Feed entity being interacted with.
+ * @param {string} params.action Post interaction action id.
+ * @param {object|null} params.entity Post entity being interacted with.
  * @param {object|null} [params.media=null] Media item for media interactions.
  * @param {object|null} [params.profile=null] Profile for author interactions.
- * @param {object|null} params.contract Feed behavior contract.
+ * @param {object|null} params.contract Post behavior contract.
  * @param {object|null} [params.routeContext=null] Optional route context.
  * @param {object} params.capabilities Fallback capability flags.
- * @returns {object} Declarative interaction result consumed by feed renderers.
+ * @returns {object} Declarative interaction result consumed by post renderers.
  */
 export function resolveFeedInteraction({
   action,

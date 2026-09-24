@@ -23,18 +23,18 @@ describe("post detail api compatibility", () => {
         feedType: "news",
         publicId: "A7x92LpQ",
       })
-    ).toBe("/feeds/u/mario/news/A7x92LpQ");
+    ).toBe("/posts/u/mario/news/A7x92LpQ");
   });
 
-  it("loads a feed detail route from the backend resolver", async () => {
+  it("loads a post detail route from the backend resolver", async () => {
     http.get.mockResolvedValue({
       item: {
         entityType: "news",
-        entityId: "feed-1",
+        entityId: "post-1",
         publicId: "A7x92LpQ",
         publishedAt: "2026-05-31T07:41:16.147Z",
         entity: {
-          text: "Feed detail",
+          text: "Post detail",
           stats: {
             comments: 4,
             reposts: 2,
@@ -53,7 +53,7 @@ describe("post detail api compatibility", () => {
       parentComments: [
         {
           _id: "comment-1",
-          feedId: "feed-1",
+          feedId: "post-1",
           authorId: "user-2",
           text: "comment",
           likes: 1,
@@ -73,7 +73,7 @@ describe("post detail api compatibility", () => {
       publicId: "A7x92LpQ",
     });
 
-    expect(http.get).toHaveBeenCalledWith("/feeds/u/mario/news/A7x92LpQ", {
+    expect(http.get).toHaveBeenCalledWith("/posts/u/mario/news/A7x92LpQ", {
       auth: false,
       retryOnAuth: false,
     });
@@ -81,7 +81,7 @@ describe("post detail api compatibility", () => {
       entityType: "news",
       entity: expect.objectContaining({
         id: "A7x92LpQ",
-        entityId: "feed-1",
+        entityId: "post-1",
         publicId: "A7x92LpQ",
         feedRouteParams: {
           scope: "u",
@@ -91,7 +91,7 @@ describe("post detail api compatibility", () => {
         },
         newsedAt: "2026-05-31T07:41:16.147Z",
         publishedAt: "2026-05-31T07:41:16.147Z",
-        text: "Feed detail",
+        text: "Post detail",
         stats: expect.objectContaining({
           replies: 4,
           retweets: 2,

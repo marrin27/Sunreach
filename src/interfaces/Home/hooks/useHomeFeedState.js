@@ -17,18 +17,18 @@ import { listNews } from "../feature-data/home.api";
 import { getInitials } from "@/utils/text";
 
 /**
- * Owns Home feed loading and derived feed collections.
+ * Owns Home post loading and derived post collections.
  *
- * The hook hydrates the selected feed tab from route identity, loads repository
+ * The hook hydrates the selected post tab from route identity, loads repository
  * news for the main timeline, builds subscription filters, and derives forum
- * feed data from forum repositories.
+ * post data from forum repositories.
  *
  * @param {object} params
- * @param {boolean} params.shouldRenderFullLayout Whether feed data should load.
- * @param {string} [params.initialActiveFeedTab="following"] Initial feed tab.
+ * @param {boolean} params.shouldRenderFullLayout Whether post data should load.
+ * @param {string} [params.initialActiveFeedTab="following"] Initial post tab.
  * @param {string} [params.routeIdentity="home:following"] Route identity used
  * to rehydrate tab state only when the logical route changes.
- * @returns {object} Feed loading state, derived collections, and mutation
+ * @returns {object} Post loading state, derived collections, and mutation
  * helpers.
  */
 export default function useHomeFeedState({
@@ -226,7 +226,7 @@ export default function useHomeFeedState({
     loadNews();
 
     // The repository is synchronous today, but the effect keeps the async guard
-    // because the Home contract already treats feed loading as replaceable I/O.
+    // because the Home contract already treats post loading as replaceable I/O.
     return () => {
       isActive = false;
     };

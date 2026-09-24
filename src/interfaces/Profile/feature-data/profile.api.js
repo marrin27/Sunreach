@@ -1,5 +1,5 @@
 import http, { isMockApiMode } from "@/api/httpClient";
-import { adaptFeedEnvelopeItemToNews } from "@/features/feeds/repositories/feedEnvelopeAdapter";
+import { adaptFeedEnvelopeItemToNews } from "@/features/posts/repositories/feedEnvelopeAdapter";
 import { getUserByHandle } from "@/features/user/repositories";
 import { normalizeUserShape } from "@/contracts";
 import { isObjectPayload } from "@/api/apiRepository";
@@ -24,7 +24,7 @@ function mapUserDetailPayload(payload) {
  *
  * Accepts either a backend user id or a public handle — the backend resolves
  * whichever was given. Callers pass the id when they already have it (own
- * session, embedded feed author id) and the handle otherwise (profile routes
+ * session, embedded post author id) and the handle otherwise (profile routes
  * reached only by `/u/:handle`), without needing two separate call paths.
  *
  * @param {string} identifier Backend user id or handle (with or without `@`).

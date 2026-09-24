@@ -2,7 +2,7 @@ import IconButton from "../../../../uiUtils/IconButton/IconButton";
 import styles from "./FeedDetailHeader.module.css";
 
 /**
- * Renders the sticky header for feed detail panels.
+ * Renders the sticky header for post detail panels.
  *
  * The floating reply button appears only when the inline composer is out of
  * view, based on visibility state owned by the detail controller.
@@ -18,7 +18,7 @@ export default function FeedDetailHeader({
   onReply,
 }) {
   return (
-    <header data-feed-detail-header="true" className={styles.newsDetailHeader}>
+    <header data-post-detail-header="true" className={styles.newsDetailHeader}>
       <IconButton
         className={styles.newsDetailBack}
         icon="fa-solid fa-arrow-left"

@@ -15,13 +15,13 @@ jest.mock("@/api/httpClient", () => ({
   isMockApiMode: jest.fn(),
 }));
 
-describe("feed pagination api", () => {
+describe("post pagination api", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     isMockApiMode.mockReturnValue(false);
   });
 
-  it("builds backend feed list paths with cursor pagination", () => {
+  it("builds backend post list paths with cursor pagination", () => {
     expect(
       buildFeedListPath({
         source: "forums",
@@ -29,10 +29,10 @@ describe("feed pagination api", () => {
         limit: 25,
         cursor: "next-1",
       })
-    ).toBe("/feeds?source=forums&limit=25&types=news&types=opinion&cursor=next-1");
+    ).toBe("/posts?source=forums&limit=25&types=news&types=opinion&cursor=next-1");
   });
 
-  it("builds parent comment page paths from canonical feed routes", () => {
+  it("builds parent comment page paths from canonical post routes", () => {
     expect(
       buildFeedCommentsPath(
         {
@@ -46,7 +46,7 @@ describe("feed pagination api", () => {
           cursor: "comments-2",
         }
       )
-    ).toBe("/feeds/u/mario/news/A7x92LpQ/comments?limit=10&cursor=comments-2");
+    ).toBe("/posts/u/mario/news/A7x92LpQ/comments?limit=10&cursor=comments-2");
   });
 
   it("builds specific comment reply page paths", () => {
@@ -64,7 +64,7 @@ describe("feed pagination api", () => {
           cursor: "reply-2",
         }
       )
-    ).toBe("/feeds/f/tech/news/B2/comments/comment%201/replies?limit=5&cursor=reply-2");
+    ).toBe("/posts/f/tech/news/B2/comments/comment%201/replies?limit=5&cursor=reply-2");
   });
 
   it("fetches and adapts parent comment pages", async () => {
@@ -93,7 +93,7 @@ describe("feed pagination api", () => {
       }
     );
 
-    expect(http.get).toHaveBeenCalledWith("/feeds/u/mario/news/A7x92LpQ/comments?limit=10", {
+    expect(http.get).toHaveBeenCalledWith("/posts/u/mario/news/A7x92LpQ/comments?limit=10", {
       auth: false,
       retryOnAuth: false,
     });
@@ -127,7 +127,7 @@ describe("feed pagination api", () => {
       "comment-1"
     );
 
-    expect(http.get).toHaveBeenCalledWith("/feeds/u/mario/news/A7x92LpQ/comments/comment-1/replies?limit=10", {
+    expect(http.get).toHaveBeenCalledWith("/posts/u/mario/news/A7x92LpQ/comments/comment-1/replies?limit=10", {
       auth: false,
       retryOnAuth: false,
     });

@@ -3,7 +3,7 @@ import { getInitials } from "@/utils/text";
 
 /**
  * Renders the shared avatar visual (photo or initials fallback) used by both
- * feed cards and feed detail views, so the avatar-vs-initials decision lives
+ * post cards and post detail views, so the avatar-vs-initials decision lives
  * in one place instead of being reimplemented per surface.
  *
  * @param {object} params
@@ -51,7 +51,7 @@ export function renderFeedAvatar({
  * Computes a 2-letter initials fallback from a display name or handle.
  *
  * Thin wrapper over the canonical `getInitials` (utils/text.js) that adds the
- * feed-specific fallback chain: prefer displayName, fall back to a handle
+ * post-specific fallback chain: prefer displayName, fall back to a handle
  * (stripping its leading @), and return a placeholder when neither is
  * available. The `initials` field some entities return from the backend is
  * legacy and must not be used.
