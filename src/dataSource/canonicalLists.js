@@ -1,7 +1,7 @@
 import listsCollection from "@collections/lists.json";
 import listItemsCollection from "@collections/listItems.json";
 import { canonicalUsersById } from "./canonicalUsers";
-import { canonicalFeedsById, adaptCanonicalFeedToMockNews } from "./canonicalFeeds";
+import { canonicalPostsById, adaptCanonicalFeedToMockNews } from "./canonicalPosts";
 import { toArray } from "./collectionUtils";
 
 export function listCanonicalLists() {
@@ -16,7 +16,7 @@ export function listCanonicalLists() {
     const creator = canonicalUsersById.get(list.createdByUserId);
     const news = toArray(listItemsByListId.get(list._id))
       .sort((a, b) => Number(a.position ?? 0) - Number(b.position ?? 0))
-      .map((item) => canonicalFeedsById.get(item.feedId))
+      .map((item) => canonicalPostsById.get(item.feedId))
       .filter(Boolean)
       .map(adaptCanonicalFeedToMockNews);
 

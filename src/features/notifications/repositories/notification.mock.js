@@ -6,7 +6,7 @@ export {
   adaptCanonicalFeedToMockNews,
   getCanonicalCommentById,
   getCanonicalFeedById,
-} from "@/dataSource/canonicalFeeds";
+} from "@/dataSource/canonicalPosts";
 
 /**
  * Fixed seed date used to keep notification relative times stable.

@@ -4,12 +4,12 @@
 import HomePage from "@/interfaces/Home";
 import ScopedViewRoute from "@/application/state/ScopedViewRoute";
 import usePageMemory from "@/application/state/usePageMemory";
-import { normalizeHomeFeedTab } from "@/application/routing/tabs/homeFeedTabs";
+import { normalizeHomePostTab } from "@/application/routing/tabs/homePostTabs";
 import { HOME_PATH } from "@/application/routing/paths";
 
 export function HomeViewRouteView({ pathname, tab }) {
   const { memory } = usePageMemory("home", {});
-  const resolvedFeedTab = normalizeHomeFeedTab(tab ?? memory.activeFeedTab ?? "following");
+  const resolvedPostTab = normalizeHomePostTab(tab ?? memory.activePostTab ?? "following");
 
   return (
     <ScopedViewRoute
@@ -17,8 +17,8 @@ export function HomeViewRouteView({ pathname, tab }) {
       pageKey="home"
       providerKey={() => pathname}
       scope={{
-        routeKey: `home:${resolvedFeedTab}`,
-        initialActiveFeedTab: resolvedFeedTab,
+        routeKey: `home:${resolvedPostTab}`,
+        initialActivePostTab: resolvedPostTab,
         initialSelectedNewsId: null,
         initialSelectedOpinionId: null,
       }}

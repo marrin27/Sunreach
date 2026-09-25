@@ -1,6 +1,6 @@
 import { getForumByRouteId } from "@/features/forums/repositories";
 import { normalizeUserHandle } from "@/features/user/repositories";
-import FeedRouteService from "@/application/navigation/bridges/post/feedRouteService";
+import PostRouteService from "@/application/navigation/bridges/post/postRouteService";
 import { normalizeForumScope } from "@/application/navigation/scopes";
 /**
  * Resolves normalized forum scope from supported entity metadata shapes.
@@ -125,7 +125,7 @@ export function isEntityInsideScope(scopeContext, entity) {
  */
 export function buildScopedEntityDetailPath(scopeContext, entityType, entityId) {
   const routeContext = toRouteContext(scopeContext);
-  return FeedRouteService.buildDetailPath({
+  return PostRouteService.buildDetailPath({
     entityType,
     entityId,
     routeContext,
@@ -148,7 +148,7 @@ export function buildScopedDetailBackPath(scopeContext, entityType, entityId) {
     return scopedEntityPath;
   }
 
-  return FeedRouteService.buildDetailPath({
+  return PostRouteService.buildDetailPath({
     entityType,
     entityId,
   });

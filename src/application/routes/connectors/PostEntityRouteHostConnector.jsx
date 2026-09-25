@@ -1,6 +1,6 @@
 import { useClientParams, useClientSearchParams } from "@/application/routing/clientNavigation";
 import PostEntityRoute from "@/application/routes/PostEntityRoute";
-import FeedMediaRoute from "@/application/routes/FeedMediaRoute";
+import PostMediaRoute from "@/application/routes/PostMediaRoute";
 
 export default function PostEntityRouteHost({ scope, media = false }) {
   const searchParams = useClientSearchParams();
@@ -8,7 +8,7 @@ export default function PostEntityRouteHost({ scope, media = false }) {
   const searchParamsObject = Object.fromEntries(searchParams.entries());
 
   return media ? (
-    <FeedMediaRoute scope={scope} params={params} searchParams={searchParamsObject} />
+    <PostMediaRoute scope={scope} params={params} searchParams={searchParamsObject} />
   ) : (
     <PostEntityRoute scope={scope} params={params} searchParams={searchParamsObject} />
   );

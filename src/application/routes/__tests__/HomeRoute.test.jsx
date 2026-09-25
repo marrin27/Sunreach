@@ -49,17 +49,17 @@ jest.mock("@/components/posts", () => ({
   FEED_ITEM_TYPE: {
     news: "news",
   },
-  FeedItemList: () => null,
+  PostItemList: () => null,
   NewsDetailPanel: () => null,
 }));
 
-jest.mock("@/components/posts/forumHome/ForumHomeFeedSection", () => () => null);
+jest.mock("@/components/posts/forumHome/ForumHomePostSection", () => () => null);
 jest.mock("@/components/aside/AsideSearch", () => () => null);
 jest.mock("@/components/aside/FeaturedSourcesPanel", () => () => null);
 jest.mock("@/components/aside/TrendPanel", () => ({
   TrendPanel: () => null,
 }));
-jest.mock("@/components/modals/FeedComposerModal", () => () => null);
+jest.mock("@/components/modals/PostComposerModal", () => () => null);
 jest.mock("@/components/bars/EntityFilterBar/EntityFilterBar", () => () => null);
 jest.mock("@/components/bars/ContextNoticeBar", () => () => null);
 jest.mock("@/components/menus/TabsNav", () => ({

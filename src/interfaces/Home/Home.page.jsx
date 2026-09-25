@@ -2,7 +2,7 @@ import styles from "./Home.module.css";
 import { FeedItemList, NewsDetailPanel } from "@/components/posts";
 import ForumHomeFeedSection from "@/components/posts/forumHome/ForumHomeFeedSection";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
-import FeedComposerModal from "@/components/modals/FeedComposerModal";
+import FeedComposerModal from "@/components/modals/PostComposerModal";
 import EntityFilterBar from "@/components/bars/EntityFilterBar/EntityFilterBar";
 import ContextNoticeBar from "@/components/bars/ContextNoticeBar";
 import { TabsNav } from "@/components/menus/TabsNav";

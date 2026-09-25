@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useClientSearchParams } from "@/application/routing/clientNavigation";
 import PostEntityBrowserPage from "./PostEntityBrowserPage";
-import { resolveDetailBackPathFromSearchParams } from "@/application/navigation/bridges/post/feedNavigationPaths";
+import { resolveDetailBackPathFromSearchParams } from "@/application/navigation/bridges/post/postNavigationPaths";
 import { ROUTE_PATHS } from "@/application/routing/paths";
-import { fetchFeedRouteDetail } from "@/features/posts/repositories";
+import { fetchPostRouteDetail } from "@/features/posts/repositories";
 import NotFoundPage from "@/interfaces/NotFound";
 
 /**
@@ -24,7 +24,7 @@ export default function PostEntityRoute({ scope, params }) {
     let isMounted = true;
     setStatus("loading");
 
-    fetchFeedRouteDetail({ scope, ownerSlug, feedType, publicId })
+    fetchPostRouteDetail({ scope, ownerSlug, feedType, publicId })
       .then((nextResolved) => {
         if (!isMounted) return;
         setResolved(nextResolved);

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { FeedInteractionProvider } from "@/components/posts/behavior/context/FeedInteractionContext";
+import { PostInteractionProvider } from "@/components/posts/behavior/context/PostInteractionContext";
 import resolveActiveSection from "@/application/appShell/resolveActiveSection";
 import { resolveSafeReturnPath } from "@/application/routing/query";
 import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "@/application/routing/paths";
@@ -44,15 +44,15 @@ function resolveProfileFromOpenArgs(profileOrEvent, maybeProfile) {
   return profileOrEvent ?? maybeProfile ?? null;
 }
 
-function createDisabledFeedNavigationContract() {
-  const closeFeedSelection = ({ fallbackPath = HOME_PATH } = {}) => fallbackPath;
+function createDisabledPostNavigationContract() {
+  const closePostSelection = ({ fallbackPath = HOME_PATH } = {}) => fallbackPath;
 
   return {
-    openFeedDetail: () => null,
-    openFeedMedia: () => null,
-    closeFeedSelection,
-    closeFeedDetail: closeFeedSelection,
-    closeFeedMedia: closeFeedSelection,
+    openPostDetail: () => null,
+    openPostMedia: () => null,
+    closePostSelection,
+    closePostDetail: closePostSelection,
+    closePostMedia: closePostSelection,
   };
 }
 
@@ -64,8 +64,8 @@ export default function BrowserRouteHost({ children }) {
   const searchParams = useMemo(() => new URLSearchParams(search), [search]);
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
-  const [feedNavigationContract, setFeedNavigationContract] = useState(() =>
-    createDisabledFeedNavigationContract()
+  const [feedNavigationContract, setPostNavigationContract] = useState(() =>
+    createDisabledPostNavigationContract()
   );
   const feedContractLoadedRef = useRef(false);
 
@@ -137,9 +137,9 @@ export default function BrowserRouteHost({ children }) {
     if (feedContractLoadedRef.current) return;
     feedContractLoadedRef.current = true;
 
-    import("@/application/navigation/bridges/post/feedNavigationContract").then((module) => {
-      setFeedNavigationContract(() =>
-        module.createFeedNavigationContract({
+    import("@/application/navigation/bridges/post/postNavigationContract").then((module) => {
+      setPostNavigationContract(() =>
+        module.createPostNavigationContract({
           activeSection: appShellValue.activeSection,
           navigateToPath: (targetPath, navigateOptions = {}) => {
             if (!targetPath) return;
@@ -154,15 +154,15 @@ export default function BrowserRouteHost({ children }) {
 
   return (
     <AppShellProvider value={appShellValue}>
-      <FeedInteractionProvider
-        openFeedDetail={feedNavigationContract.openFeedDetail}
-        openFeedMedia={feedNavigationContract.openFeedMedia}
-        closeFeedSelection={feedNavigationContract.closeFeedSelection}
-        closeFeedDetail={feedNavigationContract.closeFeedDetail}
-        closeFeedMedia={feedNavigationContract.closeFeedMedia}
+      <PostInteractionProvider
+        openPostDetail={feedNavigationContract.openPostDetail}
+        openPostMedia={feedNavigationContract.openPostMedia}
+        closePostSelection={feedNavigationContract.closePostSelection}
+        closePostDetail={feedNavigationContract.closePostDetail}
+        closePostMedia={feedNavigationContract.closePostMedia}
       >
         {children}
-      </FeedInteractionProvider>
+      </PostInteractionProvider>
     </AppShellProvider>
   );
 }

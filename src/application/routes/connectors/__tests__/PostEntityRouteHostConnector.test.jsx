@@ -12,7 +12,7 @@ jest.mock("@/application/routing/clientNavigation", () => ({
 jest.mock("@/application/routes/PostEntityRoute", () => (props) => (
   <div data-testid="entity-route" data-props={JSON.stringify(props)} />
 ));
-jest.mock("@/application/routes/FeedMediaRoute", () => (props) => (
+jest.mock("@/application/routes/PostMediaRoute", () => (props) => (
   <div data-testid="media-route" data-props={JSON.stringify(props)} />
 ));
 
@@ -28,7 +28,7 @@ describe("PostEntityRouteHostConnector", () => {
     expect(getByTestId("entity-route")).toBeInTheDocument();
   });
 
-  it("renders FeedMediaRoute when media=true", () => {
+  it("renders PostMediaRoute when media=true", () => {
     const { getByTestId } = render(<PostEntityRouteHost scope="u" media />);
 
     expect(getByTestId("media-route")).toBeInTheDocument();

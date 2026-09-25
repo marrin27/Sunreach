@@ -1,4 +1,4 @@
-import FeedRouteService from "@/application/navigation/bridges/post/feedRouteService";
+import FeedRouteService from "@/application/navigation/bridges/post/postRouteService";
 import {
   EXPLORE_PATH,
   FORUMS_PATH,

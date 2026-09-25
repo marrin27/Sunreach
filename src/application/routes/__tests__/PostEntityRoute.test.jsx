@@ -1,9 +1,9 @@
 import { render } from "@testing-library/react";
 import PostEntityRoute from "../PostEntityRoute";
-import { fetchFeedRouteDetail } from "@/features/posts/repositories";
+import { fetchPostRouteDetail } from "@/features/posts/repositories";
 
 jest.mock("@/features/posts/repositories", () => ({
-  fetchFeedRouteDetail: jest.fn(),
+  fetchPostRouteDetail: jest.fn(),
 }));
 
 jest.mock("@/application/routing/clientNavigation", () => ({
@@ -18,11 +18,11 @@ jest.mock("@/interfaces/NotFound", () => () => <div data-testid="not-found" />);
 
 describe("PostEntityRoute compatibility", () => {
   beforeEach(() => {
-    fetchFeedRouteDetail.mockReset();
+    fetchPostRouteDetail.mockReset();
   });
 
   it("renders nothing while loading", () => {
-    fetchFeedRouteDetail.mockReturnValue(new Promise(() => {}));
+    fetchPostRouteDetail.mockReturnValue(new Promise(() => {}));
 
     const { container } = render(
       <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />
@@ -32,7 +32,7 @@ describe("PostEntityRoute compatibility", () => {
   });
 
   it("renders PostEntityBrowserPage when the entity resolves", async () => {
-    fetchFeedRouteDetail.mockResolvedValue({ entityType: "news", entity: { id: "news-1" } });
+    fetchPostRouteDetail.mockResolvedValue({ entityType: "news", entity: { id: "news-1" } });
 
     const { findByTestId } = render(
       <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />
@@ -42,7 +42,7 @@ describe("PostEntityRoute compatibility", () => {
   });
 
   it("renders NotFoundPage when the entity does not resolve", async () => {
-    fetchFeedRouteDetail.mockResolvedValue(null);
+    fetchPostRouteDetail.mockResolvedValue(null);
 
     const { findByTestId } = render(
       <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "x" }} />
@@ -52,7 +52,7 @@ describe("PostEntityRoute compatibility", () => {
   });
 
   it("renders NotFoundPage when the request fails", async () => {
-    fetchFeedRouteDetail.mockRejectedValue(new Error("network error"));
+    fetchPostRouteDetail.mockRejectedValue(new Error("network error"));
 
     const { findByTestId } = render(
       <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />

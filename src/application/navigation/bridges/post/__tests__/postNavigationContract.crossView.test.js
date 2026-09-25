@@ -1,0 +1,252 @@
+import {
+  createPostNavigationContract,
+  normalizeDetailOrigin,
+  resolvePostReturnPath,
+} from "../postNavigationContract";
+
+describe("feedNavigationContract cross-view regression", () => {
+  const baseSnapshot = {
+    home: { scrollTop: 180 },
+    forums: { activeTab: "all", scrollTop: 120 },
+    lists: { activeListId: "lista-1", scrollTop: 340 },
+    "profile:@tu_redaccion": { activeTab: "news", scrollTop: 260 },
+  };
+
+  const setup = (activeSection, activeUserHandle = null) => {
+    const navigateToPath = jest.fn();
+    const rememberViewState = jest.fn();
+    const getViewState = jest.fn((viewKey, fallback) => baseSnapshot[viewKey] ?? fallback);
+
+    const contract = createPostNavigationContract({
+      activeSection,
+      activeUserHandle,
+      getViewState,
+      rememberViewState,
+      navigateToPath,
+    });
+
+    return { contract, navigateToPath, rememberViewState };
+  };
+
+  it.each([
+    ["Home", "home", null, "home", "/u/tu_redaccion/news/news-1"],
+    ["Forums", "forums", null, "forums", "/u/tu_redaccion/news/news-1"],
+    ["Lists", "lists", null, "lists", "/u/tu_redaccion/news/news-1"],
+    ["Profile", "profile", "@tu_redaccion", "profile:@tu_redaccion", "/u/tu_redaccion/news/news-1"],
+  ])(
+    "%s: first click opens canonical detail and preserves origin snapshot",
+    (_label, section, handle, expectedOriginKey, expectedPath) => {
+      const { contract, navigateToPath, rememberViewState } = setup(section, handle);
+
+      const detailOrigin = contract.openPostDetail({
+        entityType: "news",
+        entity: { id: "news-1", handle: "@tu_redaccion" },
+      });
+
+      expect(detailOrigin).toEqual(
+        expect.objectContaining({
+          originViewKey: expectedOriginKey,
+          newsId: "news-1",
+          feedSelection: expect.objectContaining({ type: "news", id: "news-1" }),
+        })
+      );
+      expect(rememberViewState).toHaveBeenCalledWith(
+        expectedOriginKey,
+        expect.objectContaining({
+          selectedPostEntity: expect.objectContaining({ type: "news", id: "news-1" }),
+        })
+      );
+      expect(navigateToPath).toHaveBeenCalledWith(
+        expect.stringContaining(expectedPath),
+        expect.objectContaining({
+          state: expect.objectContaining({
+            detailOrigin: expect.objectContaining({ originViewKey: expectedOriginKey }),
+            feedEntity: expect.objectContaining({ id: "news-1" }),
+          }),
+        })
+      );
+    }
+  );
+
+  it("opens news media on canonical segmented /photo route", () => {
+    const { contract, navigateToPath } = setup("Home");
+
+    contract.openPostDetail({
+      entityType: "news",
+      entity: { id: "news-1", handle: "@tu_redaccion" },
+      options: { mediaId: "media-main" },
+    });
+
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("/u/tu_redaccion/news/news-1/photo/media-main"),
+      expect.objectContaining({
+        state: expect.objectContaining({
+          detailOrigin: expect.objectContaining({
+            newsId: "news-1",
+            mediaId: "media-main",
+          }),
+        }),
+      })
+    );
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("returnTo=%2F"),
+      expect.any(Object)
+    );
+  });
+
+  it("resolves canonical routes for opinion and news", () => {
+    const { contract, navigateToPath } = setup("forums");
+
+    contract.openPostDetail({ entityType: "opinion", entity: { id: "op-9", handle: "@tu_redaccion" } });
+    contract.openPostDetail({ entityType: "news", entity: { id: "news-7", handle: "@tu_redaccion" } });
+
+    expect(navigateToPath).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining("/u/tu_redaccion/opinion/op-9"),
+      expect.objectContaining({ state: expect.any(Object) })
+    );
+    expect(navigateToPath).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining("/u/tu_redaccion/news/news-7"),
+      expect.objectContaining({ state: expect.any(Object) })
+    );
+  });
+
+  it("uses handle-based scope when the entity has an author", () => {
+    const { contract, navigateToPath } = setup("Home");
+
+    contract.openPostDetail({
+      entityType: "news",
+      entity: { id: "news-33", handle: "@tu_redaccion" },
+    });
+
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("/u/tu_redaccion/news/news-33"),
+      expect.objectContaining({ state: expect.any(Object) })
+    );
+  });
+
+  it("prioritizes forum scope when the post is forumOnly", () => {
+    const { contract, navigateToPath } = setup("forums");
+
+    contract.openPostDetail({
+      entityType: "news",
+      entity: {
+        id: "news-44",
+        forumOnly: true,
+        forumName: "Forum Alertas Urbanas",
+        handle: "@tu_redaccion",
+      },
+    });
+
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("/f/forum-alertas-urbanas/news/news-44"),
+      expect.objectContaining({ state: expect.any(Object) })
+    );
+  });
+
+  it("derives forum routeContext in Forums view from the entity even if news has an author", () => {
+    const { contract, navigateToPath } = setup("forums");
+
+    contract.openPostDetail({
+      entityType: "news",
+      entity: {
+        id: "forum-news-77",
+        handle: "@tu_redaccion",
+        forumId: "forum-tech",
+        forum: { routeId: "forum-tech" },
+      },
+    });
+
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("/f/forum-tech/news/forum-news-77"),
+      expect.objectContaining({ state: expect.any(Object) })
+    );
+  });
+
+  it("falls back to author scope when Forums has no forum metadata as a controlled fallback", () => {
+    const { contract, navigateToPath } = setup("forums");
+
+    contract.openPostDetail({
+      entityType: "news",
+      entity: {
+        id: "forum-news-without-forum",
+        handle: "@tu_redaccion",
+      },
+    });
+
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("/u/tu_redaccion/news/forum-news-without-forum"),
+      expect.objectContaining({ state: expect.any(Object) })
+    );
+  });
+
+  it.each([
+    ["home", "/home"],
+    ["forums", "/forums/tabs/home"],
+    ["lists", "/lists/lista-1"],
+    ["profile:@tu_redaccion", "/u/tu_redaccion/tabs/news"],
+  ])("%s: closing media/detail returns to the correct origin", (originViewKey, expectedPath) => {
+    const detailOrigin = normalizeDetailOrigin({
+      originViewKey,
+      originSnapshot: baseSnapshot[originViewKey] ?? { scrollTop: 0 },
+      newsId: "news-1",
+      mediaId: "news-1-media-main",
+    });
+
+    expect(resolvePostReturnPath(detailOrigin, "/home")).toBe(expectedPath);
+  });
+
+  it("closePostSelection prioritizes originPath and maintains strict aliases", () => {
+    const { contract, navigateToPath } = setup("Home");
+    const detailOrigin = normalizeDetailOrigin({
+      originViewKey: "forums",
+      originPath: "/history/tabs/news",
+      feedSelection: { type: "news", id: "news-1", ownerViewKey: "forums", snapshot: { activeTab: "Home" } },
+    });
+
+    expect(contract.closePostDetail).toBe(contract.closePostSelection);
+    expect(contract.closePostMedia).toBe(contract.closePostSelection);
+
+    const targetPath = contract.closePostSelection({ detailOrigin, fallbackPath: "/home" });
+
+    expect(targetPath).toBe("/history/tabs/news");
+    expect(navigateToPath).toHaveBeenCalledWith("/history/tabs/news", { replace: true });
+  });
+
+  it("resolvePostReturnPath reconstructs by snapshot/owner and then uses explicit fallback", () => {
+    const reconstructed = resolvePostReturnPath({
+      feedSelection: {
+        type: "news",
+        id: "news-1",
+        ownerViewKey: "notifications",
+        snapshot: { activeTab: "menciones" },
+      },
+    });
+
+    expect(reconstructed).toBe("/notifications/tabs/menciones");
+
+    const fallbackToOwnerSection = resolvePostReturnPath(
+      {
+        feedSelection: {
+          type: "news",
+          id: "news-1",
+          ownerViewKey: "notifications",
+          snapshot: {},
+        },
+      },
+      ""
+    );
+
+    expect(fallbackToOwnerSection).toBe("/notifications/tabs/all");
+  });
+
+  it("navigates to fallback when closePostDetail is called without detailOrigin", () => {
+    const { contract, navigateToPath } = setup("Home");
+
+    const targetPath = contract.closePostDetail();
+
+    expect(targetPath).toBe("/home");
+    expect(navigateToPath).toHaveBeenCalledWith("/home", { replace: true });
+  });
+});
