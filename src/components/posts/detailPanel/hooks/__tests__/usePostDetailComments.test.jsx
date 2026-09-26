@@ -1,5 +1,5 @@
 import { renderHook, act } from "@testing-library/react";
-import { useFeedDetailComments } from "../usePostDetailComments";
+import { usePostDetailComments } from "../usePostDetailComments";
 
 const newsFixture = {
   id: "news-1",
@@ -41,7 +41,7 @@ const newsFixture = {
 
 function setupHook(overrides = {}) {
   return renderHook(() =>
-    useFeedDetailComments({
+    usePostDetailComments({
       currentNews: newsFixture,
       localReplies: {},
       resolvedAllowContribution: true,

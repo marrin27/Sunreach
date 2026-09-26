@@ -29,7 +29,7 @@ export const decorateForumComment = (comment, nowRef) => ({
  * @param {number|Date} nowRef - Reference time used for deterministic formatting.
  * @returns {Object} News record decorated with relative `time` fields.
  */
-export const decorateForumNewsForFeed = (news, nowRef) => ({
+export const decorateForumNewsForPost = (news, nowRef) => ({
   ...news,
   time: formatRelativeTime(resolveNewsedAt(news), { now: nowRef }),
   comments: (news.comments ?? []).map((comment) => decorateForumComment(comment, nowRef)),
@@ -43,29 +43,29 @@ export const decorateForumNewsForFeed = (news, nowRef) => ({
  *
  * @param {Object} config - Home post build config.
  * @param {string} config.currentUserHandle - Current user handle.
- * @param {string|null} [config.activeForumFeedId=null] - Optional forum id filter.
+ * @param {string|null} [config.activeForumPostId=null] - Optional forum id filter.
  * @param {number|Date} [config.nowRef=Date.now()] - Reference time for relative labels.
  * @returns {Object} Home post data for Forums:
  *   - forumsHomeForums: joined forums
- *   - activeForumFeed: active forum record or null
- *   - feedForumItems: compact selector records
- *   - homeFeedNews: decorated news list
+ *   - activeForumPost: active forum record or null
+ *   - postForumItems: compact selector records
+ *   - homePostNews: decorated news list
  */
-export function buildForumHomeFeedData({ currentUserHandle, activeForumFeedId = null, nowRef = Date.now() }) {
+export function buildForumHomePostData({ currentUserHandle, activeForumPostId = null, nowRef = Date.now() }) {
   const forumsHomeForums = getForumsByMemberHandle(currentUserHandle);
-  const activeForumFeed = activeForumFeedId
-    ? forumsHomeForums.find((forum) => forum.id === activeForumFeedId) ?? null
+  const activeForumPost = activeForumPostId
+    ? forumsHomeForums.find((forum) => forum.id === activeForumPostId) ?? null
     : null;
 
-  const feedForumItems = forumsHomeForums.map((forum) => ({
+  const postForumItems = forumsHomeForums.map((forum) => ({
     id: forum.id,
     displayName: forum.title,
     initials: getInitials(forum.title),
     avatarUrl: forum.bannerUrl,
   }));
 
-  const targetForumIds = activeForumFeedId
-    ? [activeForumFeedId]
+  const targetForumIds = activeForumPostId
+    ? [activeForumPostId]
     : forumsHomeForums.map((forum) => forum.id);
 
   const index = new Map();
@@ -74,16 +74,16 @@ export function buildForumHomeFeedData({ currentUserHandle, activeForumFeedId = 
       if (!news?.id || index.has(news.id)) {
         return;
       }
-      index.set(news.id, decorateForumNewsForFeed(news, nowRef));
+      index.set(news.id, decorateForumNewsForPost(news, nowRef));
     });
   });
 
-  const homeFeedNews = Array.from(index.values()).sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
+  const homePostNews = Array.from(index.values()).sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
 
   return {
     forumsHomeForums,
-    activeForumFeed,
-    feedForumItems,
-    homeFeedNews,
+    activeForumPost,
+    postForumItems,
+    homePostNews,
   };
 }

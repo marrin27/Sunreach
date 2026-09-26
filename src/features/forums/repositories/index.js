@@ -54,4 +54,4 @@ export {
   createForumContentReport,
 } from "./forums.content";
 
-export { buildForumHomeFeedData, decorateForumNewsForFeed } from "./forums.homePost";
+export { buildForumHomePostData, decorateForumNewsForPost } from "./forums.homePost";

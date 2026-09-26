@@ -1,47 +1,47 @@
-import { resolveFeedEntity } from "../postEntity.repository";
+import { resolvePostEntity } from "../postEntity.repository";
 import { getOpinionById } from "../../entities/opinion/selectors";
 import { buildMockNews } from "../../entities/news/selectors";
 import { getForumsForTab, getForumById, getForumNewsItems, getForumPublications } from "@/features/forums/repositories";
 import { getHistoryNews } from "@/features/history/repositories/history.repository";
-import { listFeedDocuments, adaptFeedDocumentToUiEntity, findFeedByIdOrPublicId } from "../postDocument.repository.mock";
+import { listPostDocuments, adaptPostDocumentToUiEntity, findPostByIdOrPublicId } from "../postDocument.repository.mock";
 
 jest.mock("../postDocument.repository.mock", () => {
   const actual = "../postDocument.repository.mock";
   return {
     ...actual,
-    findFeedByIdOrPublicId: jest.fn(actual.findFeedByIdOrPublicId),
+    findPostByIdOrPublicId: jest.fn(actual.findPostByIdOrPublicId),
   };
 });
 
 describe("postEntityRepository", () => {
   beforeEach(() => {
-    findFeedByIdOrPublicId.mockClear();
+    findPostByIdOrPublicId.mockClear();
   });
   it("resolves a news by id", () => {
     const firstNews = buildMockNews()[0];
-    const result = resolveFeedEntity("news", firstNews.id);
+    const result = resolvePostEntity("news", firstNews.id);
 
     expect(result).toBeTruthy();
     expect(result.id).toBe(firstNews.id);
   });
 
   it("resolves an opinion by id from global opinions", () => {
-    const opinionFeed = listFeedDocuments().find((post) => post.type === "opinion");
-    const existingOpinion = getOpinionById(opinionFeed.publicId);
+    const opinionPost = listPostDocuments().find((post) => post.type === "opinion");
+    const existingOpinion = getOpinionById(opinionPost.publicId);
     expect(existingOpinion).not.toBeNull();
 
-    const result = resolveFeedEntity("opinion", existingOpinion.id);
+    const result = resolvePostEntity("opinion", existingOpinion.id);
     expect(result).toEqual(existingOpinion);
   });
 
   it("resolves a unified forum opinion by public id", () => {
-    const opinionFeed = listFeedDocuments().find(
+    const opinionPost = listPostDocuments().find(
       (post) => post.type === "opinion" && post.container?.type === "forum"
     );
-    expect(opinionFeed).toBeTruthy();
+    expect(opinionPost).toBeTruthy();
 
-    const result = resolveFeedEntity("opinion", opinionFeed.publicId);
-    expect(result).toEqual(adaptFeedDocumentToUiEntity(opinionFeed));
+    const result = resolvePostEntity("opinion", opinionPost.publicId);
+    expect(result).toEqual(adaptPostDocumentToUiEntity(opinionPost));
   });
 
   it("resolves news by id from forum news groups when not news-level", () => {
@@ -51,7 +51,7 @@ describe("postEntityRepository", () => {
     const newsGroup = getForumNewsItems(forumId)[0];
     expect(newsGroup).toBeTruthy();
 
-    const result = resolveFeedEntity("news", newsGroup.id);
+    const result = resolvePostEntity("news", newsGroup.id);
     expect(result).toEqual(newsGroup);
   });
 
@@ -70,7 +70,7 @@ describe("postEntityRepository", () => {
       return;
     }
 
-    const result = resolveFeedEntity("news", publication.id, {
+    const result = resolvePostEntity("news", publication.id, {
       scopeContext: {
         scopeType: "forum",
         scopeSegment: forum.routeId,
@@ -89,15 +89,15 @@ describe("postEntityRepository", () => {
   });
 
   it("returns null for unknown type or id", () => {
-    expect(resolveFeedEntity("invalid", "x")).toBeNull();
-    expect(resolveFeedEntity("news", "nonexistent-id")).toBeNull();
+    expect(resolvePostEntity("invalid", "x")).toBeNull();
+    expect(resolvePostEntity("news", "nonexistent-id")).toBeNull();
   });
 
   it("resolves history news by id", () => {
     const historyNews = getHistoryNews()[0];
     expect(historyNews).toBeTruthy();
 
-    const result = resolveFeedEntity("news", historyNews.id);
+    const result = resolvePostEntity("news", historyNews.id);
     expect(result).toBeTruthy();
     expect(result.id).toBe(historyNews.id);
     expect(result.displayName).toBe(historyNews.displayName);

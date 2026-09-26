@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useI18n } from "@/i18n/I18nContext";
-import { buildNewsFeedItem, createNewsCardConfig } from "./newsPostAdapter";
+import { buildNewsPostItem, createNewsCardConfig } from "./newsPostAdapter";
 import PostCard from "../postCard/PostCard";
 
 /**
@@ -16,12 +16,12 @@ import PostCard from "../postCard/PostCard";
 export default function NewsCard({ news, ...props }) {
   const { t } = useI18n();
   const newsConfig = useMemo(() => createNewsCardConfig(t), [t]);
-  const mappedNews = buildNewsFeedItem(news);
+  const mappedNews = buildNewsPostItem(news);
 
   return (
     <PostCard
       item={news}
-      feedItem={mappedNews}
+      postItem={mappedNews}
       config={newsConfig}
       {...props}
     />

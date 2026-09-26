@@ -1,24 +1,25 @@
 import {
-  createFeedBehaviorContract,
-  createFeedInteractionCapabilities,
+  createPostBehaviorContract,
+  createPostInteractionCapabilities,
 } from "./PostBehaviorContract";
 
-export const FEED_INTERACTION_ACTION = {
+export const POST_INTERACTION_ACTION = {
   card: "card",
   media: "media",
   profile: "profile",
   link: "link",
 };
 
-export const FEED_INTERACTION_RESULT = {
+export const POST_INTERACTION_RESULT = {
   openMedia: "OPEN_MEDIA",
   openDetail: "OPEN_DETAIL",
   openProfile: "OPEN_PROFILE",
   noop: "NOOP",
 };
 
-export const POST_INTERACTION_ACTION = FEED_INTERACTION_ACTION;
-export const POST_INTERACTION_RESULT = FEED_INTERACTION_RESULT;
+// Backward-compatible aliases.
+export const FEED_INTERACTION_ACTION = POST_INTERACTION_ACTION;
+export const FEED_INTERACTION_RESULT = POST_INTERACTION_RESULT;
 
 /**
  * Checks whether a media object has enough identity to be routed or previewed.
@@ -48,7 +49,7 @@ function hasMediaIdentity(media) {
  * @param {object} params.capabilities Fallback capability flags.
  * @returns {object} Declarative interaction result consumed by post renderers.
  */
-export function resolveFeedInteraction({
+export function resolvePostInteraction({
   action,
   entity,
   media = null,
@@ -57,13 +58,13 @@ export function resolveFeedInteraction({
   routeContext = null,
   capabilities,
 } = {}) {
-  const behaviorContract = createFeedBehaviorContract(contract);
-  const resolvedCapabilities = createFeedInteractionCapabilities(capabilities);
+  const behaviorContract = createPostBehaviorContract(contract);
+  const resolvedCapabilities = createPostInteractionCapabilities(capabilities);
 
-  if (action === FEED_INTERACTION_ACTION.media) {
+  if (action === POST_INTERACTION_ACTION.media) {
     if (hasMediaIdentity(media)) {
       return {
-        type: FEED_INTERACTION_RESULT.openMedia,
+        type: POST_INTERACTION_RESULT.openMedia,
         entity,
         media,
         routeContext,
@@ -72,7 +73,7 @@ export function resolveFeedInteraction({
     }
 
     return {
-      type: FEED_INTERACTION_RESULT.noop,
+      type: POST_INTERACTION_RESULT.noop,
       reason: "missing-media",
       entity,
       routeContext,
@@ -80,10 +81,10 @@ export function resolveFeedInteraction({
     };
   }
 
-  if (action === FEED_INTERACTION_ACTION.card) {
+  if (action === POST_INTERACTION_ACTION.card) {
     if (entity && (behaviorContract.onOpenDetail || resolvedCapabilities.canOpenDetail)) {
       return {
-        type: FEED_INTERACTION_RESULT.openDetail,
+        type: POST_INTERACTION_RESULT.openDetail,
         entity,
         routeContext,
         contract: behaviorContract,
@@ -91,7 +92,7 @@ export function resolveFeedInteraction({
     }
 
     return {
-      type: FEED_INTERACTION_RESULT.noop,
+      type: POST_INTERACTION_RESULT.noop,
       reason: "missing-detail-handler",
       entity,
       routeContext,
@@ -99,10 +100,10 @@ export function resolveFeedInteraction({
     };
   }
 
-  if (action === FEED_INTERACTION_ACTION.profile) {
+  if (action === POST_INTERACTION_ACTION.profile) {
     if (profile && (behaviorContract.onOpenProfile || resolvedCapabilities.canOpenProfile)) {
       return {
-        type: FEED_INTERACTION_RESULT.openProfile,
+        type: POST_INTERACTION_RESULT.openProfile,
         entity,
         profile,
         routeContext,
@@ -111,7 +112,7 @@ export function resolveFeedInteraction({
     }
 
     return {
-      type: FEED_INTERACTION_RESULT.noop,
+      type: POST_INTERACTION_RESULT.noop,
       reason: "missing-profile-handler",
       entity,
       profile,
@@ -120,9 +121,9 @@ export function resolveFeedInteraction({
     };
   }
 
-  if (action === FEED_INTERACTION_ACTION.link) {
+  if (action === POST_INTERACTION_ACTION.link) {
     return {
-      type: FEED_INTERACTION_RESULT.noop,
+      type: POST_INTERACTION_RESULT.noop,
       reason: "internal-link",
       entity,
       routeContext,
@@ -131,7 +132,7 @@ export function resolveFeedInteraction({
   }
 
   return {
-    type: FEED_INTERACTION_RESULT.noop,
+    type: POST_INTERACTION_RESULT.noop,
     reason: "unknown-action",
     entity,
     routeContext,
@@ -139,4 +140,5 @@ export function resolveFeedInteraction({
   };
 }
 
-export const resolvePostInteraction = resolveFeedInteraction;
+// Backward-compatible aliases.
+export const resolveFeedInteraction = resolvePostInteraction;

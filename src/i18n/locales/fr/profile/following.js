@@ -10,7 +10,7 @@ const following = {
   hasNewPosts: "{{name}} a de nouveaux messages",
   disableAlerts: "Désactiver les alertes pour {{name}}",
   enableAlerts: "Activer les alertes pour {{name}}",
-  feedTabsAria: "Type de flux à l'accueil",
+  postTabsAria: "Type de flux à l'accueil",
   viewAllSources: "Voir tous",
   unfollowAria: "Ne plus suivre {{name}}",
   followAria: "Suivre {{name}}",

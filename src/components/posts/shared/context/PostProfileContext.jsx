@@ -1,13 +1,13 @@
 import { createProfileOpenContext } from "./createProfileOpenContext";
 
 /**
- * FeedProfileContext manages the "open author profile" action across post
+ * PostProfileContext manages the "open author profile" action across post
  * surfaces — news, opinion, and anything else that renders a post item.
  *
  * Previously split into NewsProfileContext/OpinionProfileContext, but no real
  * caller ever gave News and Opinion different handlers: every actual usage
  * (Profile.page.jsx, ForumDetail.page.jsx, PostDetailPanel.jsx,
- * FeedMediaViewer.jsx) wraps both with the identical callback. Meanwhile
+ * PostMediaViewer.jsx) wraps both with the identical callback. Meanwhile
  * PostCard.jsx — the single generic renderer for both types — only ever
  * read the News context, regardless of the item's actual type. Splitting the
  * context bought nothing and created a real footgun: wrapping only one of
@@ -15,18 +15,15 @@ import { createProfileOpenContext } from "./createProfileOpenContext";
  * component happened to read which context. One context, one source of truth.
  *
  * @example
- * const openProfile = useFeedProfileAction();
+ * const openProfile = usePostProfileAction();
  * openProfile({ handle: '@username' });
  */
 const {
-  ProfileOpenContext: FeedProfileContext,
-  ProfileOpenProvider: FeedProfileProvider,
-  useProfileOpenAction: useFeedProfileAction,
+  ProfileOpenContext: PostProfileContext,
+  ProfileOpenProvider: PostProfileProvider,
+  useProfileOpenAction: usePostProfileAction,
 } = createProfileOpenContext();
 
-export { FeedProfileProvider, useFeedProfileAction };
+export { PostProfileProvider, usePostProfileAction };
 
-export const PostProfileProvider = FeedProfileProvider;
-export const usePostProfileAction = useFeedProfileAction;
-
-export default FeedProfileContext;
+export default PostProfileContext;

@@ -1,4 +1,4 @@
-import { FEED_ITEM_TYPE, FeedItemList } from "@/components/posts";
+import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./NewsResultsList.module.css";
 
@@ -11,24 +11,24 @@ import styles from "./NewsResultsList.module.css";
  *
  * @param {Object} props
  * @param {Array<Object>} props.news Search-backed news rows to render.
- * @param {Object} props.feedBehaviorContract Post interaction adapter for search results.
+ * @param {Object} props.postBehaviorContract Post interaction adapter for search results.
  * @param {Function} [props.onEditNews] Optional edit handler forwarded to post cards.
  * @returns {JSX.Element}
  */
 export default function NewsResultsList({
   news,
-  feedBehaviorContract,
+  postBehaviorContract,
   onEditNews,
 }) {
   const { t } = useI18n();
   return (
     <section aria-label={t("search.relatedPostsLabel", {}, "Publicaciones relacionadas")}>
       <h2 className={styles.sectionTitle}>{t("search.posts", {}, "Publicaciones")}</h2>
-      <FeedItemList
-        type={FEED_ITEM_TYPE.news}
+      <PostItemList
+        type={POST_ITEM_TYPE.news}
         items={news}
         showEmptyState={false}
-        feedBehaviorContract={feedBehaviorContract}
+        postBehaviorContract={postBehaviorContract}
         onEditNews={onEditNews}
       />
     </section>

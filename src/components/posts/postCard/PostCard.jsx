@@ -1,19 +1,19 @@
 import { useMemo, useState } from "react";
 
-import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
-import { useFeedProfileAction } from "@/components/posts/shared/context/PostProfileContext";
+import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostProfileAction } from "@/components/posts/shared/context/PostProfileContext";
 import {
   deletePostVote,
   repostPost,
   votePost,
 } from "@/features/posts/repositories";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
-import { FeedMediaViewer } from "../media/PostMediaViewer";
-import FeedItemHeader from "./parts/PostItemHeader/PostItemHeader";
-import FeedItemBody from "./parts/PostItemBody/PostItemBody";
-import FeedItemSecondaryMenu from "./parts/PostItemSecondaryMenu/PostItemSecondaryMenu";
+import { PostMediaViewer } from "../media/PostMediaViewer";
+import PostItemHeader from "./parts/PostItemHeader/PostItemHeader";
+import PostItemBody from "./parts/PostItemBody/PostItemBody";
+import PostItemSecondaryMenu from "./parts/PostItemSecondaryMenu/PostItemSecondaryMenu";
 import ReplyModal from "../replyModal/ReplyModal";
-import { useFeedItemMediaViewer } from "./hooks/usePostItemMediaViewer";
+import { usePostItemMediaViewer } from "./hooks/usePostItemMediaViewer";
 import { normalizeMediaCollection, normalizeMediaItem } from "../shared/media/normalizeMediaItem";
 import {
   POST_INTERACTION_ACTION,
@@ -111,7 +111,7 @@ const ITEM_TYPE = {
  *
  * @param {object} props
  * @param {object|null} props.item Domain post entity.
- * @param {object|null} props.feedItem Normalized post-card entity.
+ * @param {object|null} props.postItem Normalized post-card entity.
  * @param {object|null} props.config Adapter config for the entity type.
  * @param {Function} props.onOpenProfile Profile open callback.
  * @param {Function} props.onReportToForum Forum report callback.
@@ -119,36 +119,36 @@ const ITEM_TYPE = {
  * actions should be shown.
  * @param {string} [props.className=""] Extra class name for the card root.
  * @param {Function} props.onEditNews Edit callback.
- * @param {object|null} [props.feedBehaviorContract=null] Compatibility behavior
+ * @param {object|null} [props.postBehaviorContract=null] Compatibility behavior
  * contract overriding default post interactions.
  * @returns {import("react").ReactElement|null} Post card or null.
  */
 export default function PostCard({
   item,
-  feedItem,
+  postItem,
   config,
   onOpenProfile,
   onReportToForum,
   canModerateForumContent = false,
   className = "",
   onEditNews,
-  feedBehaviorContract = null,
+  postBehaviorContract = null,
 }) {
-  if (!item || !config || !feedItem) {
+  if (!item || !config || !postItem) {
     return null;
   }
 
   return (
     <PostCardContent
       item={item}
-      feedItem={feedItem}
+      postItem={postItem}
       config={config}
       onOpenProfile={onOpenProfile}
       onReportToForum={onReportToForum}
       canModerateForumContent={canModerateForumContent}
       className={className}
       onEditNews={onEditNews}
-      feedBehaviorContract={feedBehaviorContract}
+      postBehaviorContract={postBehaviorContract}
     />
   );
 }
@@ -165,33 +165,33 @@ export default function PostCard({
  */
 function PostCardContent({
   item,
-  feedItem,
+  postItem,
   config,
   onOpenProfile,
   onReportToForum,
   canModerateForumContent,
   className,
   onEditNews,
-  feedBehaviorContract,
+  postBehaviorContract,
 }) {
   const styles = config.styles;
   const itemType = config.type ?? "news";
-  const reactionPostId = feedItem?.id ?? item?.id ?? item?._id;
+  const reactionPostId = postItem?.id ?? item?.id ?? item?._id;
   const { t } = useI18n();
 
   validatePostStylesContract(styles, itemType)
   const mediaItems = useMemo(
-    () => (Array.isArray(feedItem.media) ? feedItem.media : []),
-    [feedItem.media]
+    () => (Array.isArray(postItem.media) ? postItem.media : []),
+    [postItem.media]
   );
-  const links = Array.isArray(feedItem.links) ? feedItem.links : [];
+  const links = Array.isArray(postItem.links) ? postItem.links : [];
   const normalizedMediaItems = useMemo(
     () =>
       normalizeMediaCollection(mediaItems, {
-        idFactory: (_, index) => `${feedItem.id ?? itemType}-media-${index}`,
+        idFactory: (_, index) => `${postItem.id ?? itemType}-media-${index}`,
         defaultAlt: "Contenido adjunto",
       }),
-    [feedItem.id, mediaItems, itemType]
+    [postItem.id, mediaItems, itemType]
   );
   const aggregatedViewerMediaItems = useMemo(() => {
     const baseItems = normalizedMediaItems.map((mediaItem, index) => ({
@@ -257,30 +257,30 @@ function PostCardContent({
     return [...baseItems, ...pageItems];
   }, [item?.id, item?.pages, itemType, normalizedMediaItems]);
 
-  const { openFeedDetail, openFeedMedia, openNewsDetail, openOpinionDetail } = useFeedInteraction();
-const contextOpenProfile = useFeedProfileAction();
-  const mediaViewer = useFeedItemMediaViewer(aggregatedViewerMediaItems, item?.id);
+  const { openPostDetail, openPostMedia, openNewsDetail, openOpinionDetail } = usePostInteraction();
+const contextOpenProfile = usePostProfileAction();
+  const mediaViewer = usePostItemMediaViewer(aggregatedViewerMediaItems, item?.id);
   const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
   const [replyModalInitialMode, setReplyModalInitialMode] = useState("comments");
   const defaultSelectHandler =
     itemType === ITEM_TYPE.opinion ? openOpinionDetail : openNewsDetail;
   const handlePrimarySelect =
     typeof defaultSelectHandler === "function" ? defaultSelectHandler : null;
-  const hasContractDetailHandler = typeof feedBehaviorContract?.onOpenDetail === "function";
+  const hasContractDetailHandler = typeof postBehaviorContract?.onOpenDetail === "function";
   const isInteractive = hasContractDetailHandler || typeof handlePrimarySelect === "function";
   const behaviorContract = useMemo(
     () =>
       createPostBehaviorContract({
-        ...feedBehaviorContract,
-        entityType: feedBehaviorContract?.entityType ?? itemType,
+        ...postBehaviorContract,
+        entityType: postBehaviorContract?.entityType ?? itemType,
         onOpenDetail:
-          feedBehaviorContract?.onOpenDetail ??
+          postBehaviorContract?.onOpenDetail ??
           (isInteractive ? (entity, context = {}) => handlePrimarySelect(entity, context) : null),
         onOpenMedia:
-          feedBehaviorContract?.onOpenMedia ??
-          (typeof openFeedDetail === "function" && typeof openFeedMedia === "function"
+          postBehaviorContract?.onOpenMedia ??
+          (typeof openPostDetail === "function" && typeof openPostMedia === "function"
             ? (entity, media, context = {}) =>
-                openFeedMedia({
+                openPostMedia({
                   entityType: itemType,
                   entity,
                   options: {
@@ -290,18 +290,18 @@ const contextOpenProfile = useFeedProfileAction();
                   },
                 })
             : null),
-        onOpenProfile: feedBehaviorContract?.onOpenProfile ?? onOpenProfile ?? config.onOpenProfile ?? contextOpenProfile,
+        onOpenProfile: postBehaviorContract?.onOpenProfile ?? onOpenProfile ?? config.onOpenProfile ?? contextOpenProfile,
       }),
     [
       config.onOpenProfile,
       contextOpenProfile,
-      feedBehaviorContract,
+      postBehaviorContract,
       handlePrimarySelect,
       isInteractive,
       itemType,
       onOpenProfile,
-      openFeedDetail,
-      openFeedMedia,
+      openPostDetail,
+      openPostMedia,
     ]
   );
 
@@ -393,7 +393,7 @@ const contextOpenProfile = useFeedProfileAction();
     event?.stopPropagation();
 
     const selectedMediaItem = aggregatedViewerMediaItems[index] ?? normalizedMediaItems[index] ?? null;
-    const canOpenMediaRoute = typeof openFeedDetail === "function";
+    const canOpenMediaRoute = typeof openPostDetail === "function";
     const mediaInteraction = resolvePostInteraction({
       action: POST_INTERACTION_ACTION.media,
       entity: item,
@@ -434,7 +434,7 @@ const contextOpenProfile = useFeedProfileAction();
     setIsReplyModalOpen(false);
   };
 
-  const handleVoteFeedItem = ({ value }) =>
+  const handleVotePostItem = ({ value }) =>
     votePost({
       entity: item,
       entityType: itemType,
@@ -442,27 +442,27 @@ const contextOpenProfile = useFeedProfileAction();
       value,
     });
 
-  const handleDeleteFeedItemVote = () =>
+  const handleDeletePostItemVote = () =>
     deletePostVote({
       entity: item,
       entityType: itemType,
       postId: reactionPostId,
     });
 
-  const handleRepostFeedItem = () =>
+  const handleRepostPostItem = () =>
     repostPost({
       entity: item,
       entityType: itemType,
       postId: reactionPostId,
     });
 
-  const mappedItem = config.mapToActionsItem?.(item, feedItem) ?? item;
-  const header = config.buildHeader?.({ item, feedItem }) ?? {};
-  const bodyText = config.getBodyText?.({ item, feedItem }) ?? feedItem.text;
+  const mappedItem = config.mapToActionsItem?.(item, postItem) ?? item;
+  const header = config.buildHeader?.({ item, postItem }) ?? {};
+  const bodyText = config.getBodyText?.({ item, postItem }) ?? postItem.text;
   const detailPanelProps = config.buildDetailPanelProps?.(item) ?? {};
 
   // pageCount is a generic post concept, shared by news and opinion (see
-  // feed_mapper.py _prepare_feed_pages) — computed and rendered once here
+  // post_mapper.py _prepare_post_pages) — computed and rendered once here
   // instead of duplicated per type adapter. pageCount = extra pages only;
   // the main page always adds 1 to the displayed total.
   const totalPages = typeof item?.pageCount === "number" ? item.pageCount + 1 : 1;
@@ -486,16 +486,16 @@ const contextOpenProfile = useFeedProfileAction();
       tabIndex={isInteractive ? 0 : undefined}
     >
       <div className={styles.menuWrapper}>
-        <FeedItemSecondaryMenu
+        <PostItemSecondaryMenu
           type={itemType}
-          item={feedItem.author}
+          item={postItem.author}
           onReportToForum={onReportToForum ? () => onReportToForum(item) : null}
           canModerateForumContent={canModerateForumContent}
         />
       </div>
 
       <header>
-        <FeedItemHeader
+        <PostItemHeader
           classes={styles.headerClasses}
           onOpenProfile={handleOpenProfile}
           profile={item.createdBy ?? item}
@@ -505,15 +505,15 @@ const contextOpenProfile = useFeedProfileAction();
           timeLabel={header.timeLabel}
           showTime={header.showTime ?? true}
           clickableAuthor
-          renderAvatar={() => config.renderAvatar?.({ item, feedItem })}
+          renderAvatar={() => config.renderAvatar?.({ item, postItem })}
           renderSecondary={renderSecondaryWithPageCount}
           renderPrimaryExtra={header.renderPrimaryExtra}
         />
       </header>
 
-      <FeedItemBody
+      <PostItemBody
         item={item}
-        feedItem={feedItem}
+        postItem={postItem}
         bodyText={bodyText}
         links={links}
         normalizedMediaItems={normalizedMediaItems}
@@ -528,13 +528,13 @@ const contextOpenProfile = useFeedProfileAction();
         onMediaPlaybackStateChange={handleMediaPlaybackStateChange}
         onOpenCommunityContribution={handleOpenCommunityContribution}
         onEditNews={onEditNews}
-        onVoteFeedItem={handleVoteFeedItem}
-        onDeleteFeedItemVote={handleDeleteFeedItemVote}
-        onRepostFeedItem={handleRepostFeedItem}
+        onVotePostItem={handleVotePostItem}
+        onDeletePostItemVote={handleDeletePostItemVote}
+        onRepostPostItem={handleRepostPostItem}
       />
 
       {mediaViewer.isMediaViewerOpen && config.DetailPanelComponent ? (
-        <FeedMediaViewer
+        <PostMediaViewer
           item={mappedItem}
           mediaItems={aggregatedViewerMediaItems}
           activeIndex={mediaViewer.activeMediaIndex}
@@ -565,4 +565,4 @@ const contextOpenProfile = useFeedProfileAction();
   );
 }
 
-export { ITEM_TYPE as FEED_ITEM_TYPE };
+export { ITEM_TYPE as POST_ITEM_TYPE };

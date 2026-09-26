@@ -10,26 +10,26 @@ import {
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useI18n } from "@/i18n/I18nContext";
 import {
-  buildComposerDraftFromFeed,
+  buildComposerDraftFromPost,
   createComposerDraft,
   createComposerEntry,
-  isOpinionPresetFeed,
-  resolveOpinionTypeFromPresetFeed,
-  resolvePollOptionsFromPresetFeed,
+  isOpinionPresetPost,
+  resolveOpinionTypeFromPresetPost,
+  resolvePollOptionsFromPresetPost,
 } from "../state/postComposerDraft.js";
 import {
-  buildFeedComposerPayload,
+  buildPostComposerPayload,
   evaluateComposerEntry,
   getComposerEntries,
   hasInvalidComposerEntries,
   markComposerDraftValidation,
 } from "../payload/postComposerPayload.js";
-import useFeedComposerDropdowns from "./usePostComposerDropdowns.js";
-import useFeedComposerMedia from "./usePostComposerMedia.js";
-import useFeedComposerPoll from "./usePostComposerPoll.js";
+import usePostComposerDropdowns from "./usePostComposerDropdowns.js";
+import usePostComposerMedia from "./usePostComposerMedia.js";
+import usePostComposerPoll from "./usePostComposerPoll.js";
 
 /**
- * Coordinates the FeedComposer modal state, validation, draft editing, and
+ * Coordinates the PostComposer modal state, validation, draft editing, and
  * publish payload creation.
  *
  * The controller owns the workflow-level decisions: opening in create or edit
@@ -42,7 +42,7 @@ import useFeedComposerPoll from "./usePostComposerPoll.js";
  * @param {Function} params.onClose Modal close callback.
  * @param {Function} params.onPublish Publish callback that receives the final
  * composer payload.
- * @param {object|null} params.presetFeed Existing entity used when editing.
+ * @param {object|null} params.presetPost Existing entity used when editing.
  * @param {object|null} params.forumContext Forum context that may lock composer
  * mode or audience.
  * @param {Array<object>} params.availableForums Forums available as publish
@@ -50,11 +50,11 @@ import useFeedComposerPoll from "./usePostComposerPoll.js";
  * @returns {object} Grouped state, derived values, actions, and refs for the
  * composer provider.
  */
-export function useFeedComposerController({
+export function usePostComposerController({
   isOpen,
   onClose,
   onPublish,
-  presetFeed,
+  presetPost,
   forumContext,
   availableForums,
 }) {
@@ -80,9 +80,9 @@ export function useFeedComposerController({
     handleRemovePollOption,
     validatePollForPublish,
     buildPollPayload,
-  } = useFeedComposerPoll();
+  } = usePostComposerPoll();
   const [selectedForumIds, setSelectedForumIds] = useState([]);
-  const dropdowns = useFeedComposerDropdowns();
+  const dropdowns = usePostComposerDropdowns();
   const {
     isForumListOpen,
     forumListStyle,
@@ -104,7 +104,7 @@ export function useFeedComposerController({
   const topicInputRef = useRef(null);
   const composerTextareaRef = useRef(null);
 
-  const isEditingPreset = Boolean(presetFeed?.id);
+  const isEditingPreset = Boolean(presetPost?.id);
 
   const forcedComposerMode =
     forumContext?.composerMode === "opinion" || forumContext?.composerMode === "noticia"
@@ -191,7 +191,7 @@ export function useFeedComposerController({
     handleConfirmCrop,
     handleRemoveMediaItem,
     resetMediaState,
-  } = useFeedComposerMedia({
+  } = usePostComposerMedia({
     showFeedback,
     updateComposerEntry,
     updateComposerEntryByIndex,
@@ -243,16 +243,16 @@ export function useFeedComposerController({
       return;
     }
 
-    if (presetFeed) {
-      const isOpinionPreset = isOpinionPresetFeed(presetFeed);
+    if (presetPost) {
+      const isOpinionPreset = isOpinionPresetPost(presetPost);
       const nextOpinionType = isOpinionPreset
-        ? resolveOpinionTypeFromPresetFeed(presetFeed)
+        ? resolveOpinionTypeFromPresetPost(presetPost)
         : "default";
-      resetComposerState(buildComposerDraftFromFeed(presetFeed), {
+      resetComposerState(buildComposerDraftFromPost(presetPost), {
         composerMode: isOpinionPreset ? "opinion" : "noticia",
         opinionType: nextOpinionType,
-        pollOptions: nextOpinionType === "poll" ? resolvePollOptionsFromPresetFeed(presetFeed) : ["", ""],
-        pollAllowsMultiple: Boolean(presetFeed?.poll?.allowMultiple),
+        pollOptions: nextOpinionType === "poll" ? resolvePollOptionsFromPresetPost(presetPost) : ["", ""],
+        pollAllowsMultiple: Boolean(presetPost?.poll?.allowMultiple),
       });
       return;
     }
@@ -260,7 +260,7 @@ export function useFeedComposerController({
     resetComposerState(createComposerDraft(), {
       composerMode: forcedComposerMode ?? "noticia",
     });
-  }, [forcedComposerMode, isOpen, presetFeed, resetComposerState]);
+  }, [forcedComposerMode, isOpen, presetPost, resetComposerState]);
 
   const resolveComposerEntry = useCallback((draft) => {
     if (draft.activePageIndex == null) {
@@ -451,7 +451,7 @@ export function useFeedComposerController({
       isPublishing: true,
     }));
 
-    const payload = buildFeedComposerPayload({
+    const payload = buildPostComposerPayload({
       composerDraft,
       composerMode,
       opinionType,
@@ -625,4 +625,4 @@ export function useFeedComposerController({
   };
 }
 
-export default useFeedComposerController;
+export default usePostComposerController;

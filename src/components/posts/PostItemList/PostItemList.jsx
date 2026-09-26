@@ -4,7 +4,7 @@ import EmptyState from "@/components/feedback/EmptyState";
 import styles from "./PostItemList.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
-export default function FeedItemList({
+export default function PostItemList({
   type,
   items,
   isLoading = false,
@@ -16,7 +16,7 @@ export default function FeedItemList({
   emptyIconLabel,
   emptyActionLabel,
   onEmptyAction,
-  feedBehaviorContract = null,
+  postBehaviorContract = null,
   className = "",
   onEditNews,
   onOpenProfile,
@@ -56,11 +56,11 @@ export default function FeedItemList({
     onOpenProfile,
     onReportToForum,
     canModerateForumContent,
-    feedBehaviorContract,
+    postBehaviorContract,
   };
 
   return (
-    <div className={styles.feedItemList}>
+    <div className={styles.postItemList}>
       {items.map((item) => (
         <CardComponent
           key={item.id}

@@ -16,7 +16,7 @@ import styles from "../../../shared/linkPreviews/LinkPreviewCard.module.css";
  * @param {number} [props.maxItems=1] Maximum number of preview cards to render.
  * @returns {JSX.Element|null}
  */
-export default function FeedItemLinkPreviews({
+export default function PostItemLinkPreviews({
   links = [],
   onLinkClick,
   maxItems = 1,

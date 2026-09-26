@@ -11,7 +11,7 @@ import styles from "./PostDetailMeta.module.css";
  * @param {Object} props
  * @returns {JSX.Element|null}
  */
-export default function FeedDetailMeta({
+export default function PostDetailMeta({
   threadNotice,
   isThreadNoticeDocked,
   threadNoticeBarRef,

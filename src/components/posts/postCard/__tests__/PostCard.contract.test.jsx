@@ -144,7 +144,7 @@ describe("Post styles contract", () => {
     const { container } = renderWithProviders(
       <NewsCard
         news={baseNews}
-        feedBehaviorContract={{
+        postBehaviorContract={{
           mode: "routed",
           entityType: "news",
           onOpenDetail,
@@ -163,7 +163,7 @@ describe("Post styles contract", () => {
     const { getByRole } = renderWithProviders(
       <NewsCard
         news={newsWithMedia}
-        feedBehaviorContract={{
+        postBehaviorContract={{
           mode: "routed",
           entityType: "news",
           onOpenDetail,

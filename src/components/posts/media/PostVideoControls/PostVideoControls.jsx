@@ -3,7 +3,7 @@ import styles from "./PostVideoControls.module.css";
 import { formatVideoTime } from "../PostVideoPlayer/PostVideoPlayer.utils";
 
 /**
- * Renders the custom controls for `FeedVideoPlayer`.
+ * Renders the custom controls for `PostVideoPlayer`.
  *
  * This component is intentionally stateless: playback, volume, timeline, and
  * visibility state live in the player so inline and viewer variants share the
@@ -37,7 +37,7 @@ import { formatVideoTime } from "../PostVideoPlayer/PostVideoPlayer.utils";
  * @param {number} props.volumeProgress Volume progress percentage.
  * @returns {import("react").ReactElement} Video controls.
  */
-export default function FeedVideoControls({
+export default function PostVideoControls({
   className,
   controlsWidth,
   currentTime,

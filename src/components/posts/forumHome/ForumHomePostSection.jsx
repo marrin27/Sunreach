@@ -1,4 +1,4 @@
-import { FEED_ITEM_TYPE, FeedItemList } from "../index";
+import { POST_ITEM_TYPE, PostItemList } from "../index";
 import EntityFilterBar from "../../bars/EntityFilterBar/EntityFilterBar";
 import ContextNoticeBar from "../../bars/ContextNoticeBar";
 import { useI18n } from "@/i18n/I18nContext";
@@ -14,13 +14,13 @@ import styles from "./ForumHomePostSection.module.css";
  * @param {Object} props
  * @returns {JSX.Element}
  */
-export default function ForumHomeFeedSection({
-  activeForumFeed,
-  activeForumFeedId,
-  feedForumItems,
-  setActiveForumFeedId,
+export default function ForumHomePostSection({
+  activeForumPost,
+  activeForumPostId,
+  postForumItems,
+  setActiveForumPostId,
   handleSelectForumsTab,
-  homeFeedNews,
+  homePostNews,
   emptyMessage,
   emptyDescription,
   emptyIcon,
@@ -28,41 +28,41 @@ export default function ForumHomeFeedSection({
   emptyActionLabel,
   onEmptyAction,
   onOpenProfile,
-  feedBehaviorContract,
+  postBehaviorContract,
 }) {
   const { t } = useI18n();
   return (
     <section className={styles.homeTab}>
       <EntityFilterBar
-        items={feedForumItems}
-        activeId={activeForumFeedId}
-        onToggle={(forumId) => setActiveForumFeedId((current) => (current === forumId ? null : forumId))}
+        items={postForumItems}
+        activeId={activeForumPostId}
+        onToggle={(forumId) => setActiveForumPostId((current) => (current === forumId ? null : forumId))}
         actionLabel={t("tabs.forums", {}, "Forums")}
         actionIcon="fa-solid fa-comments"
         onAction={() => {
-          setActiveForumFeedId(null);
+          setActiveForumPostId(null);
           handleSelectForumsTab?.("mis-forums");
         }}
         emptyLabel={t("forums.noForumsLabel", {}, "You don't belong to any forum yet.")}
         mediaVariant="banner"
       />
 
-      {activeForumFeed ? (
+      {activeForumPost ? (
         <ContextNoticeBar
           text={
             <>
-              {t("common.of", { name: activeForumFeed.title }, "Mostrando publicaciones de")} <strong>{activeForumFeed.title}</strong>.
+              {t("common.of", { name: activeForumPost.title }, "Mostrando publicaciones de")} <strong>{activeForumPost.title}</strong>.
             </>
           }
           actionLabel={t("home.removeFilterLabel", {}, "Remove filter")}
           actionAriaLabel={t("forums.removePublicationFilter", {}, "Remove filter de publicaciones")}
-          onAction={() => setActiveForumFeedId(null)}
+          onAction={() => setActiveForumPostId(null)}
         />
       ) : null}
 
-      <FeedItemList
-        type={FEED_ITEM_TYPE.news}
-        items={homeFeedNews}
+      <PostItemList
+        type={POST_ITEM_TYPE.news}
+        items={homePostNews}
         isLoading={false}
         error={null}
         emptyMessage={emptyMessage}
@@ -72,7 +72,7 @@ export default function ForumHomeFeedSection({
         emptyActionLabel={emptyActionLabel}
         onEmptyAction={onEmptyAction}
         onOpenProfile={onOpenProfile}
-        feedBehaviorContract={feedBehaviorContract}
+        postBehaviorContract={postBehaviorContract}
       />
     </section>
   );

@@ -4,8 +4,8 @@ import { HOME_LIMITS } from "../feature-data/home.limits";
 import { listFollowingUsers } from "@/features/following/repositories/following.repository";
 import { normalizeUserHandle } from "@/features/user/repositories";
 import {
-  HOME_FEED_TAB_IDS,
-  normalizeHomeFeedTab,
+  HOME_POST_TAB_IDS,
+  normalizeHomePostTab,
 } from "@/application/routing/tabs/homePostTabs";
 import {
   buildFollowingUserIndex,
@@ -25,15 +25,15 @@ import { getInitials } from "@/utils/text";
  *
  * @param {object} params
  * @param {boolean} params.shouldRenderFullLayout Whether post data should load.
- * @param {string} [params.initialActiveFeedTab="following"] Initial post tab.
+ * @param {string} [params.initialActivePostTab="following"] Initial post tab.
  * @param {string} [params.routeIdentity="home:following"] Route identity used
  * to rehydrate tab state only when the logical route changes.
  * @returns {object} Post loading state, derived collections, and mutation
  * helpers.
  */
-export default function useHomeFeedState({
+export default function useHomePostState({
   shouldRenderFullLayout,
-  initialActiveFeedTab = "following",
+  initialActivePostTab = "following",
   routeIdentity = "home:following",
 }) {
   const [userNewsCollection, setUserNewsCollection] = useState([]);
@@ -43,14 +43,14 @@ export default function useHomeFeedState({
   const [followingUsers, setFollowingUsers] = useState([]);
   const [timeReference, setTimeReference] = useState(() => Date.now());
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
-  const [activeFeedTab, setActiveFeedTab] = useState(normalizeHomeFeedTab(initialActiveFeedTab));
-  const [activeForumFeedId, setActiveForumFeedId] = useState(null);
-  const hydratedFeedRouteRef = useRef(null);
+  const [activePostTab, setActivePostTab] = useState(normalizeHomePostTab(initialActivePostTab));
+  const [activeForumPostId, setActiveForumPostId] = useState(null);
+  const hydratedPostRouteRef = useRef(null);
 
-  const activeFeedSource =
-    activeFeedTab === HOME_FEED_TAB_IDS.forums ? "forums" : "users";
+  const activePostSource =
+    activePostTab === HOME_POST_TAB_IDS.forums ? "forums" : "users";
   const activeNewsCollection =
-    activeFeedSource === "forums" ? forumNewsCollection : userNewsCollection;
+    activePostSource === "forums" ? forumNewsCollection : userNewsCollection;
 
   const news = useMemo(
     () => activeNewsCollection.map((news) => decorateNews(news, timeReference)),
@@ -110,7 +110,7 @@ export default function useHomeFeedState({
     [activeSubscriptionId, timeReference, userNewsFromFollowedUsers]
   );
 
-  const feedForumItems = useMemo(() => {
+  const postForumItems = useMemo(() => {
     const map = new Map();
 
     forumNewsCollection.forEach((entry) => {
@@ -133,34 +133,34 @@ export default function useHomeFeedState({
     return Array.from(map.values());
   }, [forumNewsCollection]);
 
-  const activeForumFeed = useMemo(
-    () => feedForumItems.find((forum) => forum.id === activeForumFeedId) ?? null,
-    [activeForumFeedId, feedForumItems]
+  const activeForumPost = useMemo(
+    () => postForumItems.find((forum) => forum.id === activeForumPostId) ?? null,
+    [activeForumPostId, postForumItems]
   );
 
-  const homeFeedNews = useMemo(
+  const homePostNews = useMemo(
     () =>
-      activeForumFeedId
+      activeForumPostId
         ? forumNews.filter((entry) => {
             const forum = entry?.forum;
             const id = String(forum?.id ?? forum?._id ?? forum?.routeSlug ?? "");
-            return id === activeForumFeedId;
+            return id === activeForumPostId;
           })
         : forumNews,
-    [activeForumFeedId, forumNews]
+    [activeForumPostId, forumNews]
   );
 
   useEffect(() => {
-    // `initialActiveFeedTab` is route-derived, while tab clicks are local. Rehydrate
+    // `initialActivePostTab` is route-derived, while tab clicks are local. Rehydrate
     // only when the route identity changes so intermediate shell renders cannot
     // overwrite a user's current tab selection.
-    if (hydratedFeedRouteRef.current === routeIdentity) {
+    if (hydratedPostRouteRef.current === routeIdentity) {
       return;
     }
 
-    hydratedFeedRouteRef.current = routeIdentity;
-    setActiveFeedTab(normalizeHomeFeedTab(initialActiveFeedTab));
-  }, [initialActiveFeedTab, routeIdentity]);
+    hydratedPostRouteRef.current = routeIdentity;
+    setActivePostTab(normalizeHomePostTab(initialActivePostTab));
+  }, [initialActivePostTab, routeIdentity]);
 
   useEffect(() => {
     if (!shouldRenderFullLayout) {
@@ -192,16 +192,16 @@ export default function useHomeFeedState({
 
       try {
         const data = await listNews({
-          source: activeFeedSource,
+          source: activePostSource,
           types: ["news"],
-          limit: HOME_LIMITS.newsFeedMaxNews,
+          limit: HOME_LIMITS.newsPostMaxNews,
         });
         if (!isActive) {
           return;
         }
 
-        const cappedData = data.slice(0, HOME_LIMITS.newsFeedMaxNews);
-        if (activeFeedSource === "forums") {
+        const cappedData = data.slice(0, HOME_LIMITS.newsPostMaxNews);
+        if (activePostSource === "forums") {
           setForumNewsCollection(cappedData);
         } else {
           setUserNewsCollection(cappedData);
@@ -230,7 +230,7 @@ export default function useHomeFeedState({
     return () => {
       isActive = false;
     };
-  }, [activeFeedSource, shouldRenderFullLayout]);
+  }, [activePostSource, shouldRenderFullLayout]);
 
   const appendPublishedNews = (createdNews) => {
     if (!createdNews?.id) {
@@ -263,13 +263,13 @@ export default function useHomeFeedState({
     activeSubscription,
     activeSubscriptionId,
     timelineNews,
-    activeFeedTab,
-    setActiveFeedTab,
-    activeForumFeed,
-    activeForumFeedId,
-    feedForumItems,
-    homeFeedNews,
-    setActiveForumFeedId,
+    activePostTab,
+    setActivePostTab,
+    activeForumPost,
+    activeForumPostId,
+    postForumItems,
+    homePostNews,
+    setActiveForumPostId,
     setActiveSubscriptionId,
     appendPublishedNews,
     updateNewsInCollection,

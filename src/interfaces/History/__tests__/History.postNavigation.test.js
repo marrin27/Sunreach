@@ -10,8 +10,8 @@ describe("History post navigation ownership", () => {
     expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
     expect(source).not.toMatch(/navigate\(buildOpinionPath\(/);
     expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
-    expect(source).not.toMatch(/FeedRouteService\.buildDetailPath/);
-    expect(source).not.toMatch(/FeedRouteService\.buildMediaPath/);
+    expect(source).not.toMatch(/PostRouteService\.buildDetailPath/);
+    expect(source).not.toMatch(/PostRouteService\.buildMediaPath/);
   });
 
   it("uses post adapter navigation", () => {

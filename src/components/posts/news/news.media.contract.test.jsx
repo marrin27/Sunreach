@@ -4,7 +4,7 @@ import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext"
 import { I18nProvider } from "@/i18n/I18nContext";
 import { UserListsProvider } from "@/features/lists/contexts/ListsUserContext";
 import NewsCard from "./NewsCard";
-import { buildNewsFeedItem } from "./newsPostAdapter";
+import { buildNewsPostItem } from "./newsPostAdapter";
 import { buildInlineMediaItems } from "../detailPanel/utils/inlineMediaViewer";
 
 const baseNews = {
@@ -67,13 +67,13 @@ describe("Media normalization contract", () => {
     expect(image).toBeTruthy();
     expect(image.getAttribute("src")).toBe(expectedUrl);
 
-    const feedItem = buildNewsFeedItem(news);
+    const postItem = buildNewsPostItem(news);
     const detailItems = buildInlineMediaItems(news, 0);
 
-    expect(feedItem.media[0]?.url).toBe(expectedUrl);
+    expect(postItem.media[0]?.url).toBe(expectedUrl);
     expect(detailItems[0]?.url).toBe(expectedUrl);
-    expect(feedItem.media[0]?.id).toBe(detailItems[0]?.id);
-    expect(detailItems[0]?.type).toBe(feedItem.media[0]?.type);
+    expect(postItem.media[0]?.id).toBe(detailItems[0]?.id);
+    expect(detailItems[0]?.type).toBe(postItem.media[0]?.type);
   });
 
   test("mix news.media + attachments.media maintains order and consistent output", () => {
@@ -89,16 +89,16 @@ describe("Media normalization contract", () => {
       },
     };
 
-    const feedItem = buildNewsFeedItem(news);
+    const postItem = buildNewsPostItem(news);
     const detailItems = buildInlineMediaItems(news, 0);
 
-    expect(feedItem.media.map((item) => item.url)).toEqual([
+    expect(postItem.media.map((item) => item.url)).toEqual([
       "https://cdn.example.com/main-preview.jpg",
       "https://cdn.example.com/attachment-src.jpg",
       "https://cdn.example.com/attachment-url.jpg",
     ]);
 
-    expect(detailItems.map((item) => item.url)).toEqual(feedItem.media.map((item) => item.url));
-    expect(detailItems.map((item) => item.type)).toEqual(feedItem.media.map((item) => item.type));
+    expect(detailItems.map((item) => item.url)).toEqual(postItem.media.map((item) => item.url));
+    expect(detailItems.map((item) => item.type)).toEqual(postItem.media.map((item) => item.type));
   });
 });

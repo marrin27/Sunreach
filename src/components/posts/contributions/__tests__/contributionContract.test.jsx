@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import ContributionList from "../ContributionList";
-import FeedDetailContributionToolbar from "../../detailPanel/parts/PostDetailContributionToolbar/PostDetailContributionToolbar";
+import PostDetailContributionToolbar from "../../detailPanel/parts/PostDetailContributionToolbar/PostDetailContributionToolbar";
 
 jest.mock("../../comments/PostComments", () => {
   const actual = "../../comments/PostComments";
@@ -57,8 +57,8 @@ describe("ContributionList", () => {
         conversationMode="contribution"
       />
     );
-    const feedComments = getByTestId("post-comments");
-    const renderedComments = JSON.parse(feedComments.getAttribute("data-comments"));
+    const postComments = getByTestId("post-comments");
+    const renderedComments = JSON.parse(postComments.getAttribute("data-comments"));
     expect(renderedComments).toHaveLength(2);
     expect(renderedComments.every((c) => c.mode === "contribution")).toBe(true);
   });
@@ -85,8 +85,8 @@ describe("ContributionList", () => {
         onThreadNoticeVisuals={jest.fn()}
       />
     );
-    const feedComments = getByTestId("post-comments");
-    expect(feedComments.getAttribute("data-comments")).not.toBeNull();
+    const postComments = getByTestId("post-comments");
+    expect(postComments.getAttribute("data-comments")).not.toBeNull();
   });
 
   test("returns null when comments is undefined", () => {
@@ -132,7 +132,7 @@ describe("PostDetailContributionToolbar contract", () => {
 
     const { container } = render(
       <I18nProvider>
-        <FeedDetailContributionToolbar {...props} />
+        <PostDetailContributionToolbar {...props} />
       </I18nProvider>
     );
     expect(container).toBeTruthy();

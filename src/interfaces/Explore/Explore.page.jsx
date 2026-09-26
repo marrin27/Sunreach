@@ -257,7 +257,7 @@ export default function ExplorePage({
   }
 
   const mainContent = (
-    <section className={sharedStyles.exploreFeed} aria-label={t("explore.mainPostLabel", {}, "Discovery")}>
+    <section className={sharedStyles.explorePost} aria-label={t("explore.mainPostLabel", {}, "Discovery")}>
       <div className={styles.scrollArea}>
         <div className={styles.stickyRegion}>
                   <ExploreSearchBar

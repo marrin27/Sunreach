@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { createForumFeedBehaviorContract } from "../adapters/ForumPostAdapter";
+import { createForumPostBehaviorContract } from "../adapters/ForumPostAdapter";
 import { resolveForumRouteContext } from "../routing/forumRouteContext";
 
 /**
@@ -18,8 +18,8 @@ import { resolveForumRouteContext } from "../routing/forumRouteContext";
  * @param {Function} config.rememberForumsState - Persists Forums view state.
  * @param {Function} config.setSelectedNewsId - Selected news setter.
  * @param {Function} config.setSelectedOpinionId - Selected opinion setter.
- * @param {Function} config.closeFeedDetail - Post navigation close handler.
- * @param {Function} config.openFeedDetail - Post navigation open handler.
+ * @param {Function} config.closePostDetail - Post navigation close handler.
+ * @param {Function} config.openPostDetail - Post navigation open handler.
  * @returns {Object} Selection handlers and post behavior contracts.
  */
 export default function useForumsNewsActions({
@@ -31,19 +31,19 @@ export default function useForumsNewsActions({
   rememberForumsState,
   setSelectedNewsId,
   setSelectedOpinionId,
-  closeFeedDetail,
-  openFeedDetail,
+  closePostDetail,
+  openPostDetail,
 }) {
   const buildForumRouteContext = useCallback(
     (entity = null) => resolveForumRouteContext({ activeForum, entity }),
     [activeForum]
   );
 
-  const forumOpinionFeedBehaviorContract = useMemo(
+  const forumOpinionPostBehaviorContract = useMemo(
     () =>
-      createForumFeedBehaviorContract({
+      createForumPostBehaviorContract({
         entityType: "opinion",
-        openFeedDetail,
+        openPostDetail,
         resolveRouteContext: buildForumRouteContext,
         onFallbackDetail: (opinion) => openOpinionDetail(opinion.id),
         afterOpen: (opinion) => {
@@ -51,30 +51,30 @@ export default function useForumsNewsActions({
           rememberForumsState({ selectedNewsId: null, selectedOpinionId: opinion.id });
         },
       }),
-    [buildForumRouteContext, openFeedDetail, openOpinionDetail, rememberForumsState, setSelectedNewsId]
+    [buildForumRouteContext, openPostDetail, openOpinionDetail, rememberForumsState, setSelectedNewsId]
   );
 
   const handleSelectOpinion = useCallback(
-    (opinion, options = {}) => forumOpinionFeedBehaviorContract.onOpenDetail(opinion, options),
-    [forumOpinionFeedBehaviorContract]
+    (opinion, options = {}) => forumOpinionPostBehaviorContract.onOpenDetail(opinion, options),
+    [forumOpinionPostBehaviorContract]
   );
 
-  const handleCloseHomeFeedNewsDetail = useCallback(() => {
-    closeFeedDetail?.();
+  const handleCloseHomePostNewsDetail = useCallback(() => {
+    closePostDetail?.();
     closeNewsDetail();
     rememberForumsState({ selectedNewsId: null });
-  }, [closeFeedDetail, closeNewsDetail, rememberForumsState]);
+  }, [closePostDetail, closeNewsDetail, rememberForumsState]);
 
   const handleCloseOpinionDetail = useCallback(() => {
     closeOpinionDetail();
     rememberForumsState({ selectedOpinionId: null });
   }, [closeOpinionDetail, rememberForumsState]);
 
-  const forumNewsFeedBehaviorContract = useMemo(
+  const forumNewsPostBehaviorContract = useMemo(
     () =>
-      createForumFeedBehaviorContract({
+      createForumPostBehaviorContract({
         entityType: "news",
-        openFeedDetail,
+        openPostDetail,
         resolveRouteContext: buildForumRouteContext,
         onFallbackDetail: (news) => openNewsDetail(news.id),
         afterOpen: () => {
@@ -85,7 +85,7 @@ export default function useForumsNewsActions({
       }),
     [
       buildForumRouteContext,
-      openFeedDetail,
+      openPostDetail,
       openNewsDetail,
       rememberForumsState,
       setSelectedNewsId,
@@ -96,9 +96,9 @@ export default function useForumsNewsActions({
   const handleSelectNews = useCallback(
     (newsItem, options = {}) => {
       const previewNews = newsItem?.news?.[0] ?? newsItem;
-      return forumNewsFeedBehaviorContract.onOpenDetail(previewNews, options);
+      return forumNewsPostBehaviorContract.onOpenDetail(previewNews, options);
     },
-    [forumNewsFeedBehaviorContract]
+    [forumNewsPostBehaviorContract]
   );
 
   const handleCloseNewsDetail = useCallback(() => {
@@ -109,10 +109,10 @@ export default function useForumsNewsActions({
   return {
     handleSelectOpinion,
     handleCloseOpinionDetail,
-    handleCloseHomeFeedNewsDetail,
+    handleCloseHomePostNewsDetail,
     handleSelectNews,
     handleCloseNewsDetail,
-    forumOpinionFeedBehaviorContract,
-    forumNewsFeedBehaviorContract,
+    forumOpinionPostBehaviorContract,
+    forumNewsPostBehaviorContract,
   };
 }

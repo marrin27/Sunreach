@@ -2,7 +2,7 @@
  * Supported post behavior modes.
  * @type {Object<string, string>}
  */
-export const FEED_BEHAVIOR_MODE = {
+export const POST_BEHAVIOR_MODE = {
   routed: "routed",
   embedded: "embedded",
 };
@@ -26,11 +26,11 @@ function isFunction(value) {
  * @param {Object} [contract={}] - Partial behavior contract.
  * @returns {Object} Normalized behavior contract.
  */
-export function createFeedBehaviorContract(contract = {}) {
+export function createPostBehaviorContract(contract = {}) {
   const mode =
-    contract?.mode === FEED_BEHAVIOR_MODE.routed
-      ? FEED_BEHAVIOR_MODE.routed
-      : FEED_BEHAVIOR_MODE.embedded;
+    contract?.mode === POST_BEHAVIOR_MODE.routed
+      ? POST_BEHAVIOR_MODE.routed
+      : POST_BEHAVIOR_MODE.embedded;
 
   return {
     mode,
@@ -38,7 +38,8 @@ export function createFeedBehaviorContract(contract = {}) {
     scopeResolver: isFunction(contract?.scopeResolver) ? contract.scopeResolver : null,
     onOpenDetail: isFunction(contract?.onOpenDetail) ? contract.onOpenDetail : null,
     onOpenMedia: isFunction(contract?.onOpenMedia) ? contract.onOpenMedia : null,
-    onOpenProfile: isFunction(contract?.onOpenProfile) ? contract.onOpenProfile : null,};
+    onOpenProfile: isFunction(contract?.onOpenProfile) ? contract.onOpenProfile : null,
+  };
 }
 
 /**
@@ -47,13 +48,15 @@ export function createFeedBehaviorContract(contract = {}) {
  * @param {Object} [capabilities={}] - Partial capability flags.
  * @returns {Object} Boolean capability flags.
  */
-export function createFeedInteractionCapabilities(capabilities = {}) {
+export function createPostInteractionCapabilities(capabilities = {}) {
   return {
     canOpenDetail: Boolean(capabilities?.canOpenDetail),
     canOpenMedia: Boolean(capabilities?.canOpenMedia),
-    canOpenProfile: Boolean(capabilities?.canOpenProfile), };
+    canOpenProfile: Boolean(capabilities?.canOpenProfile),
+  };
 }
 
-export const POST_BEHAVIOR_MODE = FEED_BEHAVIOR_MODE;
-export const createPostBehaviorContract = createFeedBehaviorContract;
-export const createPostInteractionCapabilities = createFeedInteractionCapabilities;
+// Backward-compatible aliases.
+export const FEED_BEHAVIOR_MODE = POST_BEHAVIOR_MODE;
+export const createFeedBehaviorContract = createPostBehaviorContract;
+export const createFeedInteractionCapabilities = createPostInteractionCapabilities;

@@ -1,12 +1,12 @@
 import styles from "./History.module.css";
 import { useMemo } from "react";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
-import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "@/components/posts";
+import { POST_ITEM_TYPE, PostItemList, NewsDetailPanel } from "@/components/posts";
 import EmptyState from "@/components/feedback/EmptyState";
 import HistoryAside from "./parts/HistoryAside/HistoryAside";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { FeedProfileProvider } from "@/components/posts/shared/context/PostProfileContext";import { useI18n } from "@/i18n/I18nContext";
+import { PostProfileProvider } from "@/components/posts/shared/context/PostProfileContext";import { useI18n } from "@/i18n/I18nContext";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import useHistoryController from "./hooks/useHistoryController";
 import { HISTORY_TABS } from "./feature-data/history.tabs";
@@ -41,7 +41,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
     handleNavigate,
     handleOpenProfile,
     handleTabChange,
-    historyFeedBehaviorContract,
+    historyPostBehaviorContract,
     scrollContainerRef,
     selectedNews,
     selectedCommentId,
@@ -79,8 +79,8 @@ export default function HistoryPage({ onNavigatePath } = {}) {
             <div className={styles.historyBody}>
               {activeTab === "news" ? (
                 <section id="history-panel-news" aria-label={t("history.newsHistoryLabel", {}, "Post history")} role="tabpanel" tabIndex={0}>
-                  <FeedItemList
-                    type={FEED_ITEM_TYPE.news}
+                  <PostItemList
+                    type={POST_ITEM_TYPE.news}
                     items={activeNews}
                     emptyMessage={t("history.emptyNews", {}, "You haven't saved any posts here yet.")}
                     emptyDescription={t("history.emptyDescriptionNews", {}, "Save posts while reading to build your personal news history.")}
@@ -88,7 +88,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
                     emptyIconLabel={t("history.emptyIconAria", {}, "History")}
                     emptyActionLabel={t("home.exploreNews", {}, "Explore news")}
                     onEmptyAction={() => handleNavigate?.("Explore")}
-                    feedBehaviorContract={{ ...historyFeedBehaviorContract, onOpenProfile: handleOpenProfile }}
+                    postBehaviorContract={{ ...historyPostBehaviorContract, onOpenProfile: handleOpenProfile }}
                     onEditNews={handleEditNews}
                   />
                 </section>
@@ -139,7 +139,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
         onLogout: handleLogout,
       }}
     >
-      <FeedProfileProvider onOpenProfile={handleOpenProfile}>
+      <PostProfileProvider onOpenProfile={handleOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={historyMain}
@@ -151,7 +151,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
           contentClassName={styles.contentArea}
           asideClassName={styles.asideRail}
         />
-      </FeedProfileProvider>
+      </PostProfileProvider>
     </SidebarActionsProvider>
   );
 }

@@ -1,4 +1,4 @@
-export const DEFAULT_FEED_PAGE_LIMIT = 20;
+export const DEFAULT_POST_PAGE_LIMIT = 20;
 export const DEFAULT_COMMENT_PAGE_LIMIT = 10;
 export const DEFAULT_REPLY_PAGE_LIMIT = 10;
 export const DEFAULT_PREFETCH_ROOT_MARGIN = "720px 0px 720px 0px";
@@ -8,7 +8,7 @@ export function normalizeCursor(value) {
   return cursor || null;
 }
 
-export function normalizePageLimit(value, fallback = DEFAULT_FEED_PAGE_LIMIT) {
+export function normalizePageLimit(value, fallback = DEFAULT_POST_PAGE_LIMIT) {
   const limit = Number(value);
   if (!Number.isFinite(limit) || limit <= 0) {
     return fallback;

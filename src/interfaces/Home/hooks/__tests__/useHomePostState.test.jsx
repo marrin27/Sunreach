@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 
-import useHomeFeedState from "../useHomePostState";
+import useHomePostState from "../useHomePostState";
 import { listNews } from "../../feature-data/home.api";
 import { listFollowingUsers } from "@/features/following/repositories/following.repository";
 
@@ -23,9 +23,9 @@ describe("useHomePostState", () => {
 
   it("loads the users post when Home opens on following", async () => {
     renderHook(() =>
-      useHomeFeedState({
+      useHomePostState({
         shouldRenderFullLayout: true,
-        initialActiveFeedTab: "following",
+        initialActivePostTab: "following",
         routeIdentity: "home:following",
       })
     );
@@ -45,9 +45,9 @@ describe("useHomePostState", () => {
 
   it("loads the forums post when the Home tab changes to forums", async () => {
     const { result } = renderHook(() =>
-      useHomeFeedState({
+      useHomePostState({
         shouldRenderFullLayout: true,
-        initialActiveFeedTab: "following",
+        initialActivePostTab: "following",
         routeIdentity: "home:following",
       })
     );
@@ -61,7 +61,7 @@ describe("useHomePostState", () => {
     });
 
     act(() => {
-      result.current.setActiveFeedTab("forums");
+      result.current.setActivePostTab("forums");
     });
 
     await waitFor(() => {
@@ -103,9 +103,9 @@ describe("useHomePostState", () => {
     ]);
 
     const { result } = renderHook(() =>
-      useHomeFeedState({
+      useHomePostState({
         shouldRenderFullLayout: true,
-        initialActiveFeedTab: "following",
+        initialActivePostTab: "following",
         routeIdentity: "home:following",
       })
     );

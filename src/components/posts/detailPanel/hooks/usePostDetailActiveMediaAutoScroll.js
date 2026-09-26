@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
  * Missing roots or active targets are no-ops. `activeItemKeyRef` makes repeated
  * StrictMode executions idempotent for the same media key.
  */
-export function useFeedDetailActiveMediaAutoScroll({
+export function usePostDetailActiveMediaAutoScroll({
   activeMediaKey,
   activeItemRef,
   scrollRef,
@@ -38,4 +38,4 @@ export function useFeedDetailActiveMediaAutoScroll({
   }, [activeItemRef, activeMediaKey, scrollRef, visibilityRootRef]);
 }
 
-export default useFeedDetailActiveMediaAutoScroll;
+export default usePostDetailActiveMediaAutoScroll;

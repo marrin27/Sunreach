@@ -13,7 +13,7 @@
   min-height: 0;
 }
 
-.layoutProfileFeed {
+.layoutProfilePost {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -103,7 +103,7 @@
 }
 
 @media (max-width: 600px) {
-  .layoutProfileFeed {
+  .layoutProfilePost {
     border-left: none;
     border-right: none;
     box-shadow: none;

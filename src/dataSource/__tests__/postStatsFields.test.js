@@ -1,4 +1,4 @@
-import { computeFeedStatsFields } from "../postStatsFields";
+import { computePostStatsFields } from "../postStatsFields";
 
 describe("computePostStatsFields", () => {
   it("maps raw stats to shared field names", () => {
@@ -9,7 +9,7 @@ describe("computePostStatsFields", () => {
       dislikes: 2,
       views: 100,
     };
-    expect(computeFeedStatsFields(stats)).toEqual({
+    expect(computePostStatsFields(stats)).toEqual({
       replies: 5,
       retweets: 3,
       likes: 10,
@@ -19,7 +19,7 @@ describe("computePostStatsFields", () => {
   });
 
   it("returns zeros for empty input", () => {
-    expect(computeFeedStatsFields()).toEqual({
+    expect(computePostStatsFields()).toEqual({
       replies: 0,
       retweets: 0,
       likes: 0,
@@ -29,7 +29,7 @@ describe("computePostStatsFields", () => {
   });
 
   it("handles missing fields", () => {
-    expect(computeFeedStatsFields({ likes: 5 })).toEqual({
+    expect(computePostStatsFields({ likes: 5 })).toEqual({
       replies: 0,
       retweets: 0,
       likes: 5,
@@ -39,7 +39,7 @@ describe("computePostStatsFields", () => {
   });
 
   it("converts string values to numbers", () => {
-    expect(computeFeedStatsFields({ likes: "10", views: "100" })).toEqual({
+    expect(computePostStatsFields({ likes: "10", views: "100" })).toEqual({
       replies: 0,
       retweets: 0,
       likes: 10,
@@ -49,7 +49,7 @@ describe("computePostStatsFields", () => {
   });
 
   it("handles null/undefined values", () => {
-    expect(computeFeedStatsFields({ likes: null, views: undefined })).toEqual({
+    expect(computePostStatsFields({ likes: null, views: undefined })).toEqual({
       replies: 0,
       retweets: 0,
       likes: 0,

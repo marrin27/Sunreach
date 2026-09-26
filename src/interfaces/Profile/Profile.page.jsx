@@ -1,9 +1,9 @@
 import { useState } from "react";
 import styles from "./Profile.module.css";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
-import { FeedMediaViewer } from "@/components/posts";
+import { PostMediaViewer } from "@/components/posts";
 import ConfirmationDialog from "@/components/uiUtils/ConfirmationDialog";
-import { FeedProfileProvider } from "@/components/posts/shared/context/PostProfileContext";
+import { PostProfileProvider } from "@/components/posts/shared/context/PostProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { getUserByHandle } from "@/features/user/repositories";
 import { ProfileAside, ProfileHeader, ProfileTimeline, ProfileUnavailableState } from "./parts";
@@ -75,7 +75,7 @@ export default function ProfilePage({
 
  if (!profile) {
     const emptyMain = (
-      <section className={styles.layoutProfileFeed} aria-label={t("messages.unavailableProfile", {}, "Profile unavailable")}>
+      <section className={styles.layoutProfilePost} aria-label={t("messages.unavailableProfile", {}, "Profile unavailable")}>
         <div className={styles.scrollArea}>
           <ProfileUnavailableState
             hasResolvedIdentity={derivedData.hasResolvedIdentity}
@@ -112,7 +112,7 @@ export default function ProfilePage({
   }
 
   const profileMain = (
-    <section className={styles.layoutProfileFeed} aria-label={`${t("nav.items.profile", {}, "Profile")} ${t("common.of", { name: profile.displayName }, ` ${profile.displayName}`)}`}>
+    <section className={styles.layoutProfilePost} aria-label={`${t("nav.items.profile", {}, "Profile")} ${t("common.of", { name: profile.displayName }, ` ${profile.displayName}`)}`}>
       <div className={styles.scrollArea}>
         {!isTimelineDetailOpen ? (
           // Hide the header while an embedded timeline detail is open to match
@@ -175,7 +175,7 @@ export default function ProfilePage({
         onLogout: navigation.onLogout,
       }}
     >
-      <FeedProfileProvider onOpenProfile={navigation.handleProfileOpen}>
+      <PostProfileProvider onOpenProfile={navigation.handleProfileOpen}>
         <AppThreeColumnScreen
             sidebar={<NavigationSidebar />}
             main={profileMain}
@@ -193,7 +193,7 @@ export default function ProfilePage({
             onSave={detailActions.handlers.handleSaveProfileChanges}
           />
             {detailActions.profileMediaViewer && detailActions.profileViewerNews ? (
-              <FeedMediaViewer
+              <PostMediaViewer
                 item={detailActions.profileViewerNews}
                 mediaItems={detailActions.profileViewerMediaItems}
                 activeIndex={0}
@@ -219,7 +219,7 @@ export default function ProfilePage({
               closeLabel={t("buttons.close", {}, "Close")}
               onClose={detailActions.handlers.handleCloseReputationDialog}
             />
-      </FeedProfileProvider>
+      </PostProfileProvider>
     </SidebarActionsProvider>
   );
 }

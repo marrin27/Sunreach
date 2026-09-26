@@ -1,4 +1,4 @@
-import ForumHomeFeedSection from "@/components/posts/forumHome/ForumHomePostSection";
+import ForumHomePostSection from "@/components/posts/forumHome/ForumHomePostSection";
 
 /**
  * Renders the Forums home post tab.
@@ -10,13 +10,13 @@ import ForumHomeFeedSection from "@/components/posts/forumHome/ForumHomePostSect
  * @returns {import("react").ReactElement} Forums home tab content.
  */
 export default function ForumsHomeTab({
-  activeForumFeed,
-  activeForumFeedId,
-  feedBehaviorContract,
-  feedForumItems,
+  activeForumPost,
+  activeForumPostId,
+  postBehaviorContract,
+  postForumItems,
   handleSelectTab,
-  homeFeedNews,
-  setActiveForumFeedId,
+  homePostNews,
+  setActiveForumPostId,
   onOpenProfile,
   emptyMessage,
   emptyDescription,
@@ -26,14 +26,14 @@ export default function ForumsHomeTab({
   onEmptyAction,
 }) {
   return (
-    <ForumHomeFeedSection
-      activeForumFeed={activeForumFeed}
-      activeForumFeedId={activeForumFeedId}
-      feedBehaviorContract={feedBehaviorContract}
-      feedForumItems={feedForumItems}
-      setActiveForumFeedId={setActiveForumFeedId}
+    <ForumHomePostSection
+      activeForumPost={activeForumPost}
+      activeForumPostId={activeForumPostId}
+      postBehaviorContract={postBehaviorContract}
+      postForumItems={postForumItems}
+      setActiveForumPostId={setActiveForumPostId}
       handleSelectForumsTab={handleSelectTab}
-      homeFeedNews={homeFeedNews}
+      homePostNews={homePostNews}
       emptyMessage={emptyMessage}
       emptyDescription={emptyDescription}
       emptyIcon={emptyIcon}

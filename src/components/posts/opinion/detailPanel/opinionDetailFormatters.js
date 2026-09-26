@@ -1,4 +1,4 @@
-import { getFeedAuthorInitials } from "@/components/posts/shared/avatar/renderPostAvatar";
+import { getPostAuthorInitials } from "@/components/posts/shared/avatar/renderPostAvatar";
 
 
 /**
@@ -8,4 +8,4 @@ import { getFeedAuthorInitials } from "@/components/posts/shared/avatar/renderPo
  * @param {string} handle Profile handle.
  * @returns {string} Up to two uppercase initials.
  */
-export const buildInitials = (displayName, handle) => getFeedAuthorInitials(displayName, handle);
+export const buildInitials = (displayName, handle) => getPostAuthorInitials(displayName, handle);

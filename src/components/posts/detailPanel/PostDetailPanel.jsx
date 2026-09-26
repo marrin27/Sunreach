@@ -1,24 +1,24 @@
 import { useMemo, useRef } from "react";
 import styles from "./PostDetailPanel.module.css";
-import FeedCommentActionButton from "../comments/parts/PostCommentActionButton/PostCommentActionButton";
-import FeedDetailHeader from "./parts/PostDetailHeader/PostDetailHeader";
-import FeedDetailMeta from "./parts/PostDetailMeta/PostDetailMeta";
-import FeedDetailContentComposer from "./parts/PostDetailContentComposer/PostDetailContentComposer";
-import FeedDetailFooter from "./parts/PostDetailFooter/PostDetailFooter";
-import FeedDetailContributionToolbar from "./parts/PostDetailContributionToolbar/PostDetailContributionToolbar";
-import { FeedMediaViewer } from "../media/PostMediaViewer";
-import { useFeedProfileAction, FeedProfileProvider, } from "@/components/posts/shared/context/PostProfileContext";
-import { FeedThreadProvider } from "@/components/posts/comments/context/PostThreadContext";
+import PostCommentActionButton from "../comments/parts/PostCommentActionButton/PostCommentActionButton";
+import PostDetailHeader from "./parts/PostDetailHeader/PostDetailHeader";
+import PostDetailMeta from "./parts/PostDetailMeta/PostDetailMeta";
+import PostDetailContentComposer from "./parts/PostDetailContentComposer/PostDetailContentComposer";
+import PostDetailFooter from "./parts/PostDetailFooter/PostDetailFooter";
+import PostDetailContributionToolbar from "./parts/PostDetailContributionToolbar/PostDetailContributionToolbar";
+import { PostMediaViewer } from "../media/PostMediaViewer";
+import { usePostProfileAction, PostProfileProvider, } from "@/components/posts/shared/context/PostProfileContext";
+import { PostThreadProvider } from "@/components/posts/comments/context/PostThreadContext";
 import { createNewsCardConfig } from "../news/newsPostAdapter";
-import { useFeedDetailController } from "./hooks/usePostDetailController";
+import { usePostDetailController } from "./hooks/usePostDetailController";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
-import FeedDetailAside from "./parts/PostDetailAside/PostDetailAside";
+import PostDetailAside from "./parts/PostDetailAside/PostDetailAside";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { getCurrentUser } from "@/features/user/repositories";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
-import { applyFeedEntityMediaContract } from "../shared/media/normalizeMediaItem";
+import { applyPostEntityMediaContract } from "../shared/media/normalizeMediaItem";
 
 /**
  * Renders the shared post detail experience for news-like entities.
@@ -74,7 +74,7 @@ export function PostDetailPanel({
   const defaultNewsConfig = useMemo(() => createNewsCardConfig(t), [t]);
   const resolvedConfig = config ?? defaultNewsConfig;
 const resolvedNews = useMemo(
-  () => applyFeedEntityMediaContract(resolvedConfig.mapItemToNews?.(item) ?? item),
+  () => applyPostEntityMediaContract(resolvedConfig.mapItemToNews?.(item) ?? item),
   [resolvedConfig, item]
 );
   const panelProps = resolvedConfig.getPanelProps?.({ item: resolvedNews, news: resolvedNews }) ?? {};
@@ -105,7 +105,7 @@ const resolvedNews = useMemo(
     return null;
   }, [activeMediaState, resolvedNews?.id]);
 
-  const controller = useFeedDetailController({
+  const controller = usePostDetailController({
     resolvedNews,
     panelProps: {
       resolvedAllowContribution,
@@ -125,7 +125,7 @@ const resolvedNews = useMemo(
   });
 
   const { state, actions, derived, refs } = controller;
-const contextOpenProfile = useFeedProfileAction();
+const contextOpenProfile = usePostProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const asideRef = useRef(null);
   const scrollContainerRef = useRef(null);
@@ -152,7 +152,7 @@ const contextOpenProfile = useFeedProfileAction();
   const shouldRenderContent = Boolean(state.currentNews);
 
   const renderContributionToolbar = () => (
-    <FeedDetailContributionToolbar
+    <PostDetailContributionToolbar
       contributionIntent={state.contributionIntent}
       contributionAttachments={state.contributionAttachments}
       contributionError={state.contributionError}
@@ -171,7 +171,7 @@ const contextOpenProfile = useFeedProfileAction();
 
   const renderReactionButtons = ({ reaction, onLike, onDislike }) => (
     <>
-      <FeedCommentActionButton
+      <PostCommentActionButton
         label={t("post.actions.like", {}, "Me gusta")}
         title={t("post.actions.like", {}, "Me gusta")}
         icon="fa-regular fa-thumbs-up"
@@ -180,7 +180,7 @@ const contextOpenProfile = useFeedProfileAction();
         isActive={reaction?.liked}
         onClick={onLike}
       />
-      <FeedCommentActionButton
+      <PostCommentActionButton
         label={t("post.actions.dislike", {}, "No me gusta")}
         title={t("post.actions.dislike", {}, "No me gusta")}
         icon="fa-regular fa-thumbs-down"
@@ -192,7 +192,7 @@ const contextOpenProfile = useFeedProfileAction();
     </>
   );
 
-  const FeedThreadContextValue = {
+  const PostThreadContextValue = {
     ...derived.commentThreadContextValue,
     renderReactionButtons,
   };
@@ -226,11 +226,11 @@ const contextOpenProfile = useFeedProfileAction();
   if (!shouldRenderContent) return null;
 
   const detailPanelContent = (
-    <FeedProfileProvider onOpenProfile={resolvedOpenProfile}>
-      <FeedThreadProvider value={FeedThreadContextValue}>
+    <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
+      <PostThreadProvider value={PostThreadContextValue}>
         <div ref={refs.containerRef} className={`${containerClassName}`.trim()}>
           {!hideHeader ? (
-            <FeedDetailHeader
+            <PostDetailHeader
               backButtonAriaLabel={resolvedBackButtonAriaLabel}
               title={resolvedTitle}
               onBack={actions.handleBackClick}
@@ -239,14 +239,14 @@ const contextOpenProfile = useFeedProfileAction();
             />
           ) : null}
 
-          <FeedDetailMeta
+          <PostDetailMeta
             threadNotice={state.threadNotice}
             isThreadNoticeDocked={state.isThreadNoticeDocked}
             threadNoticeBarRef={refs.threadNoticeBarRef}
             onDismiss={actions.handleThreadNoticeDismiss}
           />
 
-          <FeedDetailContentComposer
+          <PostDetailContentComposer
             scrollRef={refs.scrollRef}
             currentNews={state.currentNews}
             resolvedNews={resolvedNews}
@@ -296,7 +296,7 @@ const contextOpenProfile = useFeedProfileAction();
             onCommentOrderChange={actions.handleCommentOrderChange}
             onOpenContributionSection={actions.handleOpenContributionSection}
           />
-          <FeedDetailFooter
+          <PostDetailFooter
             hideConversation={resolvedHideConversation}
             isReplyModalOpen={state.isReplyModalOpen}
             onCloseReplyModal={actions.handleCloseReplyModal}
@@ -306,7 +306,7 @@ const contextOpenProfile = useFeedProfileAction();
             replyModalProps={resolvedReplyModalProps}
           />
           {!disableInlineMediaViewer && state.inlineViewerState.isOpen && state.inlineViewerState.mediaItems.length ? (
-            <FeedMediaViewer
+            <PostMediaViewer
               item={state.inlineViewerState.item ?? state.currentNews ?? resolvedNews}
               mediaItems={state.inlineViewerState.mediaItems}
               activeIndex={state.inlineViewerState.activeIndex}
@@ -332,8 +332,8 @@ const contextOpenProfile = useFeedProfileAction();
             />
           ) : null}
         </div>
-      </FeedThreadProvider>
-    </FeedProfileProvider>
+      </PostThreadProvider>
+    </PostProfileProvider>
   );
 
   if (disableRouteShell) {
@@ -358,7 +358,7 @@ const contextOpenProfile = useFeedProfileAction();
           )
 
   const detailPanelAside = (
-    <FeedDetailAside
+    <PostDetailAside
       searchClassName={styles.routeAsideSearch}
       onAsideSearchSubmit={onSubmitGlobalSearch}
       onNavigate={handleNavigate}
@@ -374,7 +374,7 @@ const contextOpenProfile = useFeedProfileAction();
         onLogout,
       }}
     >
-            <FeedProfileProvider onOpenProfile={onOpenProfileFromShell ?? resolvedOpenProfile}>
+            <PostProfileProvider onOpenProfile={onOpenProfileFromShell ?? resolvedOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main= {detailPanelMain}
@@ -386,7 +386,7 @@ const contextOpenProfile = useFeedProfileAction();
           contentClassName={styles.routeContentArea}
           asideClassName={styles.routeAside}
         />
-      </FeedProfileProvider>
+      </PostProfileProvider>
     </SidebarActionsProvider>
   );
 }

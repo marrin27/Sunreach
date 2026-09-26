@@ -21,7 +21,7 @@ export const HOME_SOURCES = LISTS_FEATURED_SOURCES;
  * @param {number} [limit=4] Maximum source rows.
  * @returns {Array<Object>} Featured source rows with backend `userId` when available.
  */
-export function buildHomeSourcesFromFeed(newsItems = [], limit = 4) {
+export function buildHomeSourcesFromPost(newsItems = [], limit = 4) {
   const sourcesByHandle = new Map();
 
   newsItems.forEach((item) => {

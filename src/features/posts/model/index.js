@@ -6,9 +6,9 @@
 
 export * from "./post.schema";
 export {
-	getFeedOwnerSlug as getPostOwnerSlug,
-	getFeedRouteParts as getPostRouteParts,
-	getFeedRouteScope as getPostRouteScope,
-	normalizeFeedType as normalizePostType,
+	getPostOwnerSlug as getPostOwnerSlug,
+	getPostRouteParts as getPostRouteParts,
+	getPostRouteScope as getPostRouteScope,
+	normalizePostType as normalizePostType,
 	normalizeRouteScope as normalizePostRouteScope,
 } from "./postRouteParams";

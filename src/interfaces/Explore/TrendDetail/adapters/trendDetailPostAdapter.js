@@ -1,5 +1,5 @@
-import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
+import openPostDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
+import { resolvePostMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
 
 /**
  * Creates the Trend detail post behavior contract.
@@ -8,15 +8,15 @@ import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehavio
  * origin path data before opening routed news detail.
  *
  * @param {Object} config - Trend detail adapter dependencies.
- * @param {Function} config.openFeedDetail - Routed post detail opener.
+ * @param {Function} config.openPostDetail - Routed post detail opener.
  * @param {string} config.originPath - Trend detail origin path.
  * @param {Function} config.rememberTrendState - Trend state persistence callback.
  * @param {Function} config.onFallbackDetail - Embedded fallback detail handler.
  * @param {Function} config.beforeOpen - Optional pre-open callback.
  * @returns {Object} Post behavior contract for Trend detail news.
  */
-export function createTrendDetailFeedBehaviorContract({
-  openFeedDetail,
+export function createTrendDetailPostBehaviorContract({
+  openPostDetail,
   originPath,
   rememberTrendState,
   onFallbackDetail,
@@ -31,8 +31,8 @@ export function createTrendDetailFeedBehaviorContract({
       ...options,
       ...(originPath && !options.originPath ? { originPath } : {}),
     };
-    const openedOnRoute = openFeedDetailIfAvailable({
-      openFeedDetail,
+    const openedOnRoute = openPostDetailIfAvailable({
+      openPostDetail,
       entityType: "news",
       entity: news,
       options: detailOptions,
@@ -50,6 +50,6 @@ export function createTrendDetailFeedBehaviorContract({
     entityType: "news",
     onOpenDetail: openDetail,
     onOpenMedia: (news, media, options = {}) =>
-      openDetail(news, resolveFeedMediaOptions(media, options)),
+      openDetail(news, resolvePostMediaOptions(media, options)),
   };
 }

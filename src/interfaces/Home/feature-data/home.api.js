@@ -1,12 +1,12 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { buildMockNews } from "@/features/posts/entities/news";
-import { adaptFeedEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
-import { buildFeedListPath } from "@/features/posts/repositories/postPaginationApi";
+import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { buildPostListPath } from "@/features/posts/repositories/postPaginationApi";
 import { getCurrentUser } from "./home.data";
 import { HOME_LIMITS } from "./home.limits";
 
-const HOME_FEED_SOURCE = "users";
-const HOME_FEED_TYPES = ["news"];
+const HOME_POST_SOURCE = "users";
+const HOME_POST_TYPES = ["news"];
 
 /**
  * Adapts a backend post envelope item to the current Home news contract.
@@ -17,8 +17,8 @@ const HOME_FEED_TYPES = ["news"];
  * @param {Object} item Post item returned by `GET /api/v1/posts`.
  * @returns {Object} Normalized news entity.
  */
-export function adaptFeedItemToNews(item = {}) {
-  return adaptFeedEnvelopeItemToNews(item);
+export function adaptPostItemToNews(item = {}) {
+  return adaptPostEnvelopeItemToNews(item);
 }
 
 /**
@@ -44,10 +44,10 @@ export async function listNews(options = {}) {
   }
 
   const data = await http.get(
-    buildFeedListPath({
-      source: HOME_FEED_SOURCE,
-      types: HOME_FEED_TYPES,
-      limit: HOME_LIMITS.newsFeedMaxNews,
+    buildPostListPath({
+      source: HOME_POST_SOURCE,
+      types: HOME_POST_TYPES,
+      limit: HOME_LIMITS.newsPostMaxNews,
       ...options,
     })
   );
@@ -55,7 +55,7 @@ export async function listNews(options = {}) {
     throw new Error("Invalid posts response");
   }
 
-  return data.items.map(adaptFeedItemToNews);
+  return data.items.map(adaptPostItemToNews);
 }
 
 /**

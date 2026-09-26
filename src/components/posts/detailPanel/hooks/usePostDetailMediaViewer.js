@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useMediaPlayback } from "@/components/posts/media/context/MediaPlaybackContext";
-import useFeedRouteBridge from "@/application/navigation/bridges/post/usePostRouteBridge";
+import usePostRouteBridge from "@/application/navigation/bridges/post/usePostRouteBridge";
 import {
   buildAggregatedViewerMediaItems,
   buildInlineMediaItems,
@@ -12,7 +12,7 @@ import {
  * the viewer, moving between media items, keeping it in sync with the
  * route-driven media id, and persisting per-media playback state.
  *
- * Route synchronization is delegated to `useFeedRouteBridge`, so the viewer
+ * Route synchronization is delegated to `usePostRouteBridge`, so the viewer
  * mirrors whichever media id the current URL points at (opened from a click,
  * a direct link, or browser back/forward).
  *
@@ -25,7 +25,7 @@ import {
  * @param {React.RefObject<HTMLElement>} config.scrollContainerRef - Scroll container used by the route bridge.
  * @returns {Object} Inline viewer state, playback state, and its handlers.
  */
-export function useFeedDetailMediaViewer({
+export function usePostDetailMediaViewer({
   currentNews,
   resolvedNews,
   entityType = "news",
@@ -44,7 +44,7 @@ export function useFeedDetailMediaViewer({
   const { getNewsPlaybackState, updateMediaPlaybackState: updateNewsMediaPlaybackState } =
     useMediaPlayback();
 
-  const mediaRouteBridge = useFeedRouteBridge({
+  const mediaRouteBridge = usePostRouteBridge({
     selectedNewsId: currentNews?.id ?? resolvedNews?.id ?? null,
     selectedEntityType: entityType,
     scrollContainerRef,
@@ -201,4 +201,4 @@ export function useFeedDetailMediaViewer({
   };
 }
 
-export default useFeedDetailMediaViewer;
+export default usePostDetailMediaViewer;

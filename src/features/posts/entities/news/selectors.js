@@ -1,6 +1,6 @@
 import { hydrateNews } from "./hydration";
 import { NEWS_REFERENCE_DATE, resolveNewsDateOffset, shiftNewsDates } from "./normalizers";
-import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../repositories/postDocument.repository.mock";
+import { listPostDocuments, adaptPostDocumentToUiEntity } from "../../repositories/postDocument.repository.mock";
 
 /**
  * Builds hydrated mock news relative to a reference date.
@@ -14,10 +14,10 @@ import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../repositori
  */
 export function buildMockNews(referenceDate = NEWS_REFERENCE_DATE) {
   const offsetMs = resolveNewsDateOffset(referenceDate);
-  const newsPosts = listFeedDocuments().filter((post) => post.type === "news");
+  const newsPosts = listPostDocuments().filter((post) => post.type === "news");
 
   return newsPosts.map((post) => {
-    const news = adaptFeedDocumentToUiEntity(post);
+    const news = adaptPostDocumentToUiEntity(post);
     return hydrateNews(shiftNewsDates(news, offsetMs));
   });
 }

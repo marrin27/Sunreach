@@ -2,7 +2,7 @@ describe("home post api", () => {
   let http;
   let isMockApiMode;
   let listNews;
-  let adaptFeedItemToNews;
+  let adaptPostItemToNews;
 
   beforeEach(() => {
     jest.resetModules();
@@ -20,7 +20,7 @@ describe("home post api", () => {
 
     const homeApi = require("../home.api");
     listNews = homeApi.listNews;
-    adaptFeedItemToNews = homeApi.adaptFeedItemToNews;
+    adaptPostItemToNews = homeApi.adaptPostItemToNews;
   });
 
   afterEach(() => {
@@ -102,7 +102,7 @@ describe("home post api", () => {
   });
 
   it("adapts forum metadata without treating it as authoritative business logic", () => {
-    const result = adaptFeedItemToNews({
+    const result = adaptPostItemToNews({
       entityId: "news-2",
       publicId: "K29mLp8",
       publishedAt: "2026-05-20T11:00:00.000Z",

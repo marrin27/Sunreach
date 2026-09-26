@@ -2,12 +2,12 @@ import { useCallback } from "react";
 import { useClientNavigate } from "@/application/routing/clientNavigation";
 
 import useHomeComposer from "./useHomeComposer";
-import useHomeFeedState from "./useHomePostState";
+import useHomePostState from "./useHomePostState";
 import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
-import { buildHomeFeedPath } from "@/application/routing/viewPaths";
+import { buildHomePostPath } from "@/application/routing/viewPaths";
 import { isMockApiMode } from "@/api/httpClient";
-import { buildHomeSourcesFromFeed, HOME_SOURCES } from "../feature-data";
+import { buildHomeSourcesFromPost, HOME_SOURCES } from "../feature-data";
 
 /**
  * Coordinates the Home interface.
@@ -29,9 +29,9 @@ export default function useHomeController({
   initialSelectedOpinionId = null,
   onRememberState,
   renderOnlyComposer = false,
-  composerPresetFeed = null,
+  composerPresetPost = null,
   composerForumContext = null,
-  initialActiveFeedTab = "following",
+  initialActivePostTab = "following",
   routeIdentity = "home:following",
   onNavigateSection,
   onLogout,
@@ -51,9 +51,9 @@ export default function useHomeController({
     onLogout,
   });
 
-  const feedState = useHomeFeedState({
+  const postState = useHomePostState({
     shouldRenderFullLayout,
-    initialActiveFeedTab,
+    initialActivePostTab,
     routeIdentity,
   });
 
@@ -61,36 +61,36 @@ export default function useHomeController({
     initialSelectedNewsId,
     initialSelectedOpinionId,
     shouldRenderFullLayout,
-    news: feedState.news,
+    news: postState.news,
     rememberHomeState: navigation.rememberHomeState,
     latestScrollTopRef: navigation.latestScrollTopRef,
     scrollContainerRef: navigation.scrollContainerRef,
-    updateNewsInCollection: feedState.updateNewsInCollection,
+    updateNewsInCollection: postState.updateNewsInCollection,
   });
 
   const composer = useHomeComposer({
     shouldOpenComposer,
     onComposerIntentHandled,
     onComposerClosed,
-    composerPresetFeed,
-    appendPublishedNews: feedState.appendPublishedNews,
+    composerPresetPost,
+    appendPublishedNews: postState.appendPublishedNews,
   });
 
   const handleToggleSubscription = useCallback((subscriptionId) => {
-    feedState.setActiveSubscriptionId((current) =>
+    postState.setActiveSubscriptionId((current) =>
       current === subscriptionId ? null : subscriptionId
     );
-  }, [feedState]);
-  const handleSelectFeedTab = useCallback(
+  }, [postState]);
+  const handleSelectPostTab = useCallback(
     (tabId) => {
-      if (!tabId || tabId === feedState.activeFeedTab) {
+      if (!tabId || tabId === postState.activePostTab) {
         return;
       }
-      feedState.setActiveFeedTab(tabId);
-      navigation.rememberHomeState({ activeFeedTab: tabId }, { markRemembered: true });
-      navigate(buildHomeFeedPath(tabId));
+      postState.setActivePostTab(tabId);
+      navigation.rememberHomeState({ activePostTab: tabId }, { markRemembered: true });
+      navigate(buildHomePostPath(tabId));
     },
-    [feedState, navigate, navigation]
+    [postState, navigate, navigation]
   );
 
   const handleOpenModal = useCallback(() => {
@@ -111,7 +111,7 @@ export default function useHomeController({
 
   const featuredSources = isMockApiMode()
   ? HOME_SOURCES
-  : buildHomeSourcesFromFeed(feedState.timelineNews);
+  : buildHomeSourcesFromPost(postState.timelineNews);
 
   return {
     shouldRenderFullLayout,
@@ -119,27 +119,27 @@ export default function useHomeController({
     scrollContainerRef: navigation.scrollContainerRef,
     asideRef: navigation.asideRef,
     selectedNews: interactions.selectedNews,
-    selectedFeedEntity: interactions.selectedFeedEntity,
-    selectedFeedEntityType: interactions.selectedFeedEntityType,
+    selectedPostEntity: interactions.selectedPostEntity,
+    selectedPostEntityType: interactions.selectedPostEntityType,
     detailConversationMode: interactions.detailConversationMode,
-    isLoadingNews: feedState.isLoadingNews,
-    newsError: feedState.newsError,
-    subscriptions: feedState.subscriptions,
-    activeSubscription: feedState.activeSubscription,
-    activeSubscriptionId: feedState.activeSubscriptionId,
-    timelineNews: feedState.timelineNews,
-    activeFeedTab: feedState.activeFeedTab,
-    activeForumFeed: feedState.activeForumFeed,
-    activeForumFeedId: feedState.activeForumFeedId,
-    feedForumItems: feedState.feedForumItems,
-    homeFeedNews: feedState.homeFeedNews,
+    isLoadingNews: postState.isLoadingNews,
+    newsError: postState.newsError,
+    subscriptions: postState.subscriptions,
+    activeSubscription: postState.activeSubscription,
+    activeSubscriptionId: postState.activeSubscriptionId,
+    timelineNews: postState.timelineNews,
+    activePostTab: postState.activePostTab,
+    activeForumPost: postState.activeForumPost,
+    activeForumPostId: postState.activeForumPostId,
+    postForumItems: postState.postForumItems,
+    homePostNews: postState.homePostNews,
     featuredSources,
     topExploreTrends: navigation.topExploreTrends,
     isModalOpen: composer.isModalOpen,
     activeComposerPreset: composer.activeComposerPreset,
     availableForumTargets: composer.availableForumTargets,
-    feedItemType: interactions.feedItemType,
-    homeFeedBehaviorContract: interactions.homeFeedBehaviorContract,
+    postItemType: interactions.postItemType,
+    homePostBehaviorContract: interactions.homePostBehaviorContract,
     createNewsComment: interactions.createNewsComment,
     handleNavClick: navigation.handleNavClick,
     handleOpenModal,
@@ -148,8 +148,8 @@ export default function useHomeController({
     handleDetailNewsUpdate: interactions.handleDetailNewsUpdate,
     handleEditNews,
     handleToggleSubscription,
-    handleSelectFeedTab,
-    setActiveForumFeedId: feedState.setActiveForumFeedId,
+    handleSelectPostTab,
+    setActiveForumPostId: postState.setActiveForumPostId,
     handleOpenSubscriptionsPanel: navigation.handleOpenSubscriptionsPanel,
     handleOpenExplore: navigation.handleOpenExplore,
     handleOpenFeaturedSourceProfile: navigation.handleOpenFeaturedSourceProfile,

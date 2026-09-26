@@ -8,7 +8,7 @@ import { useLayoutEffect, useState } from "react";
  * target it keeps the default margin. State updates are idempotent for React
  * StrictMode.
  */
-export function useFeedDetailVisibilityRoot({ newsId, visibilityRootRef, scrollRef, containerRef }) {
+export function usePostDetailVisibilityRoot({ newsId, visibilityRootRef, scrollRef, containerRef }) {
   const [visibilityRootEl, setVisibilityRootEl] = useState(null);
   const [visibilityRootMargin, setVisibilityRootMargin] = useState("0px 0px 0px 0px");
 
@@ -40,4 +40,4 @@ export function useFeedDetailVisibilityRoot({ newsId, visibilityRootRef, scrollR
   return { visibilityRootEl, visibilityRootMargin };
 }
 
-export default useFeedDetailVisibilityRoot;
+export default usePostDetailVisibilityRoot;

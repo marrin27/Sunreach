@@ -1,10 +1,10 @@
-import { createListsFeedBehaviorContract } from "../ListsPostAdapter";
+import { createListsPostBehaviorContract } from "../ListsPostAdapter";
 
 describe("ListsPostAdapter", () => {
   it("declares list opening without mixing it with news routes", () => {
     const onOpenList = jest.fn();
     const list = { id: "lista-1" };
-    const contract = createListsFeedBehaviorContract({ onOpenList });
+    const contract = createListsPostBehaviorContract({ onOpenList });
 
     contract.onOpenDetail(list);
 

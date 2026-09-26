@@ -7,7 +7,7 @@ import { hydrateUserEntry } from "../../../user/repositories/selectors";
  *
  * This combines global news normalization, profile identity hydration,
  * route ids, comments, and optional page entries. Reputation is resolved
- * upstream by `adaptFeedDocumentToUiEntity` — the single shared adapter used
+ * upstream by `adaptPostDocumentToUiEntity` — the single shared adapter used
  * by both mock news lists and the routed detail resolver — and is preserved
  * here via spread, not recomputed.
  *

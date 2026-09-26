@@ -1,8 +1,8 @@
 import { createContext, useContext, useMemo } from "react";
 
-const FeedComposerStateContext = createContext(null);
-const FeedComposerActionsContext = createContext(null);
-const FeedComposerRefsContext = createContext(null);
+const PostComposerStateContext = createContext(null);
+const PostComposerActionsContext = createContext(null);
+const PostComposerRefsContext = createContext(null);
 
 /**
  * Splits composer state, actions, and refs into separate contexts.
@@ -20,15 +20,15 @@ const FeedComposerRefsContext = createContext(null);
  * @param {import("react").ReactNode} props.children Modal subtree.
  * @returns {import("react").ReactElement} Context provider tree.
  */
-export function FeedComposerProvider({ state, derived, actions, refs, data, children }) {
+export function PostComposerProvider({ state, derived, actions, refs, data, children }) {
   const stateValue = useMemo(() => ({ state, derived, data }), [state, derived, data]);
 
   return (
-    <FeedComposerStateContext.Provider value={stateValue}>
-      <FeedComposerActionsContext.Provider value={actions}>
-        <FeedComposerRefsContext.Provider value={refs}>{children}</FeedComposerRefsContext.Provider>
-      </FeedComposerActionsContext.Provider>
-    </FeedComposerStateContext.Provider>
+    <PostComposerStateContext.Provider value={stateValue}>
+      <PostComposerActionsContext.Provider value={actions}>
+        <PostComposerRefsContext.Provider value={refs}>{children}</PostComposerRefsContext.Provider>
+      </PostComposerActionsContext.Provider>
+    </PostComposerStateContext.Provider>
   );
 }
 
@@ -37,8 +37,8 @@ export function FeedComposerProvider({ state, derived, actions, refs, data, chil
  *
  * @returns {object|null} Composer state context value.
  */
-export function useFeedComposerState() {
-  return useContext(FeedComposerStateContext);
+export function usePostComposerState() {
+  return useContext(PostComposerStateContext);
 }
 
 /**
@@ -46,8 +46,8 @@ export function useFeedComposerState() {
  *
  * @returns {object|null} Composer action context value.
  */
-export function useFeedComposerActions() {
-  return useContext(FeedComposerActionsContext);
+export function usePostComposerActions() {
+  return useContext(PostComposerActionsContext);
 }
 
 /**
@@ -55,6 +55,6 @@ export function useFeedComposerActions() {
  *
  * @returns {object|null} Composer refs context value.
  */
-export function useFeedComposerRefs() {
-  return useContext(FeedComposerRefsContext);
+export function usePostComposerRefs() {
+  return useContext(PostComposerRefsContext);
 }

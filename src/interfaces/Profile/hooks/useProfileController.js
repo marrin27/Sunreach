@@ -109,7 +109,7 @@ export default function useProfileController({
         return;
       }
 
-      handleAddNews({ presetFeed: entry });
+      handleAddNews({ presetPost: entry });
     },
     [handleAddNews]
   );

@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useI18n } from "@/i18n/I18nContext";
-import { useFeedProfileAction } from "@/components/posts/shared/context/PostProfileContext";
-import { FeedThreadProvider, useFeedThread } from "@/components/posts/comments/context/PostThreadContext";
+import { usePostProfileAction } from "@/components/posts/shared/context/PostProfileContext";
+import { PostThreadProvider, usePostThread } from "@/components/posts/comments/context/PostThreadContext";
 import ContextNoticeBar from "../../bars/ContextNoticeBar";
-import FeedCommentComposer from "./parts/PostCommentComposer/PostCommentComposer";
-import FeedCommentThread from "./parts/PostCommentThread/PostCommentThread";
-import FeedCommentToolbar from "./parts/PostCommentToolbar/PostCommentToolbar";
+import PostCommentComposer from "./parts/PostCommentComposer/PostCommentComposer";
+import PostCommentThread from "./parts/PostCommentThread/PostCommentThread";
+import PostCommentToolbar from "./parts/PostCommentToolbar/PostCommentToolbar";
 import CommentAvatar from "./parts/PostCommentAvatar/PostCommentAvatar";
 import { renderCommentLink, renderCommentMedia, renderCommentMeta } from "./commentRenderers";
-import { useFeedComments } from "./hooks/usePostComments";
+import { usePostComments } from "./hooks/usePostComments";
 import {
   combineClassNames,
   getScrollParent,
@@ -23,8 +23,8 @@ import styles from "./PostComments.module.css";
  * Renders the comment list and owns the DOM behavior around active reply threads.
  *
  * This component bridges three sources of state: direct props from post cards,
- * optional `FeedThreadContext` values from detail panels, and local transient
- * state from `useFeedComments`. It also reports thread notice visibility to
+ * optional `PostThreadContext` values from detail panels, and local transient
+ * state from `usePostComments`. It also reports thread notice visibility to
  * the parent detail panel without forcing scroll progress through React state.
  *
  * @param {Object} props - Comment list props.
@@ -49,7 +49,7 @@ import styles from "./PostComments.module.css";
  * @param {"default"|"compact"} [props.variant="default"] - Visual density variant.
  * @returns {import("react").ReactElement} Comment list with optional active reply thread.
  */
-function FeedCommentsContent({
+function PostCommentsContent({
   comments = [],
   selectedCommentId: selectedCommentIdProp,
   selectedComment: selectedCommentProp,
@@ -75,7 +75,7 @@ function FeedCommentsContent({
   visibilityRootMargin = "-72px 0px 0px 0px",
   variant = "default",
 }) {
-  const threadContext = useFeedThread();
+  const threadContext = usePostThread();
   const { t } = useI18n();
   const selectedCommentId = selectedCommentIdProp ?? threadContext?.selectedCommentId;
   const selectedComment = selectedCommentProp ?? threadContext?.selectedComment;
@@ -90,7 +90,7 @@ function FeedCommentsContent({
   const onReplyDislike = onReplyDislikeProp ?? threadContext?.onReplyDislike;
   const renderReactionButtons = renderReactionButtonsProp ?? threadContext?.renderReactionButtons;
 
-const contextOpenProfile = useFeedProfileAction();
+const contextOpenProfile = usePostProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
 
   const {
@@ -108,7 +108,7 @@ const contextOpenProfile = useFeedProfileAction();
     normalizedSelectedReplies,
     replyDrafts,
     setActiveReplyTarget,
-  } = useFeedComments({
+  } = usePostComments({
     comments,
     selectedComment,
     selectedCommentId,
@@ -291,7 +291,7 @@ const contextOpenProfile = useFeedProfileAction();
     };
 
   const renderReplyActions = (commentId, reply) => (
-    <FeedCommentToolbar
+    <PostCommentToolbar
       comment={{ id: commentId }}
       reply={reply}
       reaction={getReplyReaction(commentId, reply)}
@@ -356,7 +356,7 @@ const contextOpenProfile = useFeedProfileAction();
                     {renderCommentMedia(mediaItems)}
                     {renderCommentLink(comment, mediaItems)}
                     <div className={styles.commentFooter}>
-                      <FeedCommentToolbar
+                      <PostCommentToolbar
                         comment={comment}
                         reaction={commentReaction}
                         replyCount={
@@ -372,7 +372,7 @@ const contextOpenProfile = useFeedProfileAction();
                       />
                     </div>
                     {activeReplyTarget?.commentId === comment.id && !activeReplyTarget?.replyId ? (
-                      <FeedCommentComposer
+                      <PostCommentComposer
                         target={{ commentId: comment.id }}
                         placeholder={t("comments.replyPlaceholder", {}, "Responder a este comment...")}
                         value={replyDrafts[comment.id] ?? ""}
@@ -406,7 +406,7 @@ const contextOpenProfile = useFeedProfileAction();
                   />
                 ) : null}
                 {isThreadActive ? (
-                  <FeedCommentThread
+                  <PostCommentThread
                     comment={comment}
                     replies={replies}
                     isActive={isThreadActive}
@@ -440,20 +440,20 @@ const contextOpenProfile = useFeedProfileAction();
  * Public comment list wrapper.
  *
  * Post cards can render with plain props, while detail panels can opt into a
- * local `FeedThreadProvider` so deeply nested comment controls read the same
+ * local `PostThreadProvider` so deeply nested comment controls read the same
  * selected-thread contract without prop drilling.
  *
  * @param {Object} props - Wrapper props.
  * @param {Array<Object>} [props.comments=[]] - Comment entities to render.
- * @param {Object} [props.threadContextValue] - Optional `FeedThreadContext` value.
+ * @param {Object} [props.threadContextValue] - Optional `PostThreadContext` value.
  * @param {boolean} [props.useThreadProvider=false] - Whether to mount a local thread provider.
  * @returns {import("react").ReactElement} Comment list content, optionally provider-wrapped.
  */
-export default function FeedComments({ comments = [], threadContextValue, useThreadProvider = false, ...props }) {
-  const content = <FeedCommentsContent comments={comments} {...props} />;
+export default function PostComments({ comments = [], threadContextValue, useThreadProvider = false, ...props }) {
+  const content = <PostCommentsContent comments={comments} {...props} />;
 
   if (useThreadProvider) {
-    return <FeedThreadProvider value={threadContextValue}>{content}</FeedThreadProvider>;
+    return <PostThreadProvider value={threadContextValue}>{content}</PostThreadProvider>;
   }
 
   return content;

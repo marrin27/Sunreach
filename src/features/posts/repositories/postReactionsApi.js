@@ -1,5 +1,5 @@
 import httpClient, { isMockApiMode } from "@/api/httpClient";
-import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../model/postRouteParams";
+import { getPostRouteParts, normalizePostType, normalizeRouteScope } from "../model/postRouteParams";
 
 const SUPPORTED_ENTITY_TYPES = new Set(["news", "opinion"]);
 const SUPPORTED_VOTE_VALUES = new Set([-1, 1]);
@@ -39,53 +39,53 @@ function resolveRouteParams({
   routeParams,
   scope,
   ownerSlug,
-  feedType,
+  postType,
   publicId,
   entityType,
   postId,
 } = {}) {
   const explicitRouteParams = {
-    scope: scope ?? routeParams?.scope ?? entity?.feedRouteParams?.scope,
-    ownerSlug: ownerSlug ?? routeParams?.ownerSlug ?? entity?.feedRouteParams?.ownerSlug,
-    feedType:
-      feedType ??
-      routeParams?.feedType ??
-      entity?.feedRouteParams?.feedType ??
+    scope: scope ?? routeParams?.scope ?? entity?.postRouteParams?.scope,
+    ownerSlug: ownerSlug ?? routeParams?.ownerSlug ?? entity?.postRouteParams?.ownerSlug,
+    postType:
+      postType ??
+      routeParams?.postType ??
+      entity?.postRouteParams?.postType ??
       entityType ??
       entity?.type ??
       entity?.entityType,
     publicId:
       publicId ??
       routeParams?.publicId ??
-      entity?.feedRouteParams?.publicId ??
+      entity?.postRouteParams?.publicId ??
       entity?.publicId ??
       postId,
   };
 
-  const resolvedFromEntity = entity ? getFeedRouteParts(entity) : null;
+  const resolvedFromEntity = entity ? getPostRouteParts(entity) : null;
   const resolvedScope =
     normalizeRouteScope(explicitRouteParams.scope) ?? resolvedFromEntity?.scope;
   const resolvedOwnerSlug =
     String(explicitRouteParams.ownerSlug ?? resolvedFromEntity?.ownerSlug ?? "").trim();
-  const resolvedFeedType =
-    normalizeFeedType(explicitRouteParams.feedType) ?? resolvedFromEntity?.feedType;
+  const resolvedPostType =
+    normalizePostType(explicitRouteParams.postType) ?? resolvedFromEntity?.postType;
   const resolvedPublicId =
     String(explicitRouteParams.publicId ?? resolvedFromEntity?.publicId ?? "").trim();
 
-  if (!resolvedScope || !resolvedOwnerSlug || !resolvedFeedType || !resolvedPublicId) {
+  if (!resolvedScope || !resolvedOwnerSlug || !resolvedPostType || !resolvedPublicId) {
     throw new Error("Could not resolve public post route.");
   }
 
   return {
     scope: resolvedScope,
     ownerSlug: resolveOwnerSlug(resolvedOwnerSlug),
-    feedType: resolveEntityType(resolvedFeedType),
+    postType: resolveEntityType(resolvedPostType),
     publicId: resolvePostId(resolvedPublicId),
   };
 }
 
-function buildFeedReactionPath(routeParams, action) {
-  return `/posts/${encodeURIComponent(routeParams.scope)}/${encodeURIComponent(routeParams.ownerSlug)}/${encodeURIComponent(routeParams.feedType)}/${encodeURIComponent(routeParams.publicId)}/${action}`;
+function buildPostReactionPath(routeParams, action) {
+  return `/posts/${encodeURIComponent(routeParams.scope)}/${encodeURIComponent(routeParams.ownerSlug)}/${encodeURIComponent(routeParams.postType)}/${encodeURIComponent(routeParams.publicId)}/${action}`;
 }
 
 function resolveVoteValue(value) {
@@ -98,7 +98,7 @@ function resolveVoteValue(value) {
   return numericValue;
 }
 
-export function normalizeFeedReactionResponse(payload = {}) {
+export function normalizePostReactionResponse(payload = {}) {
   return {
     postId: payload?.postId ?? null,
     userId: payload?.userId ?? null,
@@ -110,65 +110,64 @@ export function normalizeFeedReactionResponse(payload = {}) {
   };
 }
 
-export async function voteFeedItem(options = {}) {
+export async function votePostItem(options = {}) {
   const routeParams = resolveRouteParams(options);
   const safeValue = resolveVoteValue(options.value);
 
   if (isMockApiMode()) {
-    // FeedItemActionsBar already applies the vote optimistically before this
+    // PostItemActionsBar already applies the vote optimistically before this
     // resolves; mock mode just echoes the requested value back so the
     // reconciliation step in toggleInteraction doesn't fight that local state.
-    return normalizeFeedReactionResponse({
+    return normalizePostReactionResponse({
       postId: routeParams.publicId,
-      entityType: routeParams.feedType,
+      entityType: routeParams.postType,
       kind: "vote",
       value: safeValue,
     });
   }
 
-  const payload = await httpClient.post(buildFeedReactionPath(routeParams, "vote"), {
+  const payload = await httpClient.post(buildPostReactionPath(routeParams, "vote"), {
     value: safeValue,
   });
 
-  return normalizeFeedReactionResponse(payload);
+  return normalizePostReactionResponse(payload);
 }
 
-export async function deleteFeedItemVote(options = {}) {
+export async function deletePostItemVote(options = {}) {
   const routeParams = resolveRouteParams(options);
 
   if (!isMockApiMode()) {
-    await httpClient.delete(buildFeedReactionPath(routeParams, "vote"));
+    await httpClient.delete(buildPostReactionPath(routeParams, "vote"));
   }
 
-  return normalizeFeedReactionResponse({
+  return normalizePostReactionResponse({
     postId: routeParams.publicId,
-    entityType: routeParams.feedType,
+    entityType: routeParams.postType,
     kind: "vote",
     value: 0,
   });
 }
 
-export async function repostFeedItem(options = {}) {
+export async function repostPostItem(options = {}) {
   const routeParams = resolveRouteParams(options);
 
   if (isMockApiMode()) {
     // Reposts are idempotent server-side (backend README: "increments stats
     // only when the repost becomes active for the first time"), so the mock
     // always echoes back the active state.
-    return normalizeFeedReactionResponse({
+    return normalizePostReactionResponse({
       postId: routeParams.publicId,
-      entityType: routeParams.feedType,
+      entityType: routeParams.postType,
       kind: "repost",
       value: 1,
     });
   }
 
-  const payload = await httpClient.post(buildFeedReactionPath(routeParams, "repost"));
+  const payload = await httpClient.post(buildPostReactionPath(routeParams, "repost"));
 
-  return normalizeFeedReactionResponse(payload);
+  return normalizePostReactionResponse(payload);
 }
 
-export const deletePostVote = deleteFeedItemVote;
-export const normalizePostReactionResponse = normalizeFeedReactionResponse;
-export const repostPost = repostFeedItem;
-export const votePost = voteFeedItem;
+export const deletePostVote = deletePostItemVote;
+export const repostPost = repostPostItem;
+export const votePost = votePostItem;

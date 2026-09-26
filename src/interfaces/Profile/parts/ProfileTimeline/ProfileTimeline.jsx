@@ -1,7 +1,7 @@
 import { TabsNav } from "@/components/menus/TabsNav";
 import {
-  FEED_ITEM_TYPE,
-  FeedItemList,
+  POST_ITEM_TYPE,
+  PostItemList,
   OpinionDetailPanel,
   NewsDetailPanel,
 } from "@/components/posts";
@@ -49,8 +49,8 @@ export default function ProfileTimeline({
     profileLists,
     isOwnProfile,
     savedListIds,
-    profileNewsFeedBehaviorContract,
-    profileOpinionFeedBehaviorContract,
+    profileNewsPostBehaviorContract,
+    profileOpinionPostBehaviorContract,
     handleCloseNewsDetail,
     handleCloseOpinionDetail,
     handleTabChange,
@@ -227,11 +227,11 @@ export default function ProfileTimeline({
             aria-label={t("profile.aria.publications")}
           >
             {timelineEntries.length > 0 ? (
-              <FeedItemList
-                type={FEED_ITEM_TYPE.news}
+              <PostItemList
+                type={POST_ITEM_TYPE.news}
                 items={timelineEntries}
-                feedBehaviorContract={{
-                  ...profileNewsFeedBehaviorContract,
+                postBehaviorContract={{
+                  ...profileNewsPostBehaviorContract,
                   onOpenProfile,
                 }}
                 onEditNews={onEditNews}
@@ -248,11 +248,11 @@ export default function ProfileTimeline({
             aria-label={t("profile.aria.opinions")}
           >
             {profileOpinions.length > 0 ? (
-              <FeedItemList
-                type={FEED_ITEM_TYPE.opinion}
+              <PostItemList
+                type={POST_ITEM_TYPE.opinion}
                 items={profileOpinions}
-                feedBehaviorContract={{
-                  ...profileOpinionFeedBehaviorContract,
+                postBehaviorContract={{
+                  ...profileOpinionPostBehaviorContract,
                   onOpenProfile,
                 }}
                 onEditNews={onEditNews}

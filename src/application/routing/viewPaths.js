@@ -6,14 +6,14 @@
  * properly formatted pathname that can be used by the client router.
  * 
  * Base routes are defined in paths.js. Post entity routes are managed by
- * FeedRouteService. This module combines these pieces into complete navigation paths.
+ * PostRouteService. This module combines these pieces into complete navigation paths.
  * 
  * All functions handle null/undefined values gracefully and return sensible defaults.
  * Query parameters are encoded using buildRouteQueryString.
  * 
  * @example
  * // Navigate to home post with specific tab
- * const path = buildHomeFeedPath('trending');
+ * const path = buildHomePostPath('trending');
  * router.push(path);
  * 
  * // Navigate to history with news detail
@@ -25,7 +25,7 @@
 import { ROUTE_PATHS } from "./paths";
 import { getNavigationPath } from "@/application/navigation/sections";
 import { buildRouteQueryString } from "@/application/routing/textTokens";
-import { normalizeHomeFeedTab } from "@/application/routing/tabs/homePostTabs";
+import { normalizeHomePostTab } from "@/application/routing/tabs/homePostTabs";
 import { normalizeForumsTab } from "@/application/routing/tabs/forumsTabs";
 
 /**
@@ -66,12 +66,12 @@ export function buildProfilePath(handle) {
 
 /**
  * Builds the route path for home post with optional tab selection.
- * @param {string} [feedTabId] - Post tab identifier (e.g., 'following', 'trending')
+ * @param {string} [postTabId] - Post tab identifier (e.g., 'following', 'trending')
  * @returns {string} Route path to home post or specific tab
  */
-export function buildHomeFeedPath(feedTabId) {
-  const normalizedFeedTab = normalizeHomeFeedTab(feedTabId);
-  return ROUTE_PATHS.homeTab(normalizedFeedTab);
+export function buildHomePostPath(postTabId) {
+  const normalizedPostTab = normalizeHomePostTab(postTabId);
+  return ROUTE_PATHS.homeTab(normalizedPostTab);
 }
 
 /**

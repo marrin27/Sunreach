@@ -30,20 +30,20 @@ export const ROUTE_PATHS = {
   forumsTab: (tab = ":tab") => `/forums/tabs/${tab}`,
   forumDetail: (forumId = ":forumId") => `/f/${forumId}`,
   forumDetailTab: (forumId = ":forumId", forumTab = ":forumTab") => `/f/${forumId}/tabs/${forumTab}`,
-  feedDetail: (
+  postDetail: (
     scope = ":scope",
     ownerSlug = ":ownerSlug",
-    feedType = ":postType",
+    postType = ":postType",
     publicId = ":publicId"
-  ) => `/${scope}/${ownerSlug}/${feedType}/${publicId}`,
-  feedMedia: (
+  ) => `/${scope}/${ownerSlug}/${postType}/${publicId}`,
+  postMedia: (
     scope = ":scope",
     ownerSlug = ":ownerSlug",
-    feedType = ":postType",
+    postType = ":postType",
     publicId = ":publicId",
     mediaType = ":mediaType",
     mediaId = ":mediaId"
-  ) => `/${scope}/${ownerSlug}/${feedType}/${publicId}/${mediaType}/${mediaId}`,
+  ) => `/${scope}/${ownerSlug}/${postType}/${publicId}/${mediaType}/${mediaId}`,
 };
 
 /**

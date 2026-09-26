@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import styles from "./OpinionDetailPanel.module.css";
 import secondaryMetaStyles from "../../shared/PostSecondaryMeta.module.css";
 import PostDetailPanel from "../../detailPanel/PostDetailPanel";
-import { FeedProfileProvider, useFeedProfileAction } from "@/components/posts/shared/context/PostProfileContext";
+import { PostProfileProvider, usePostProfileAction } from "@/components/posts/shared/context/PostProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { buildInitials } from "./opinionDetailFormatters";
 import buildOpinionDetailConfig from "./opinionDetailConfig";
@@ -42,7 +42,7 @@ export default function OpinionDetailPanel({
 }) {
   const { t } = useI18n();
   const safeOpinion = opinion ?? {};
-const contextOpenProfile = useFeedProfileAction();
+const contextOpenProfile = usePostProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
 
   const createdByUser = safeOpinion.createdBy ?? {};
@@ -306,7 +306,7 @@ const contextOpenProfile = useFeedProfileAction();
   });
 
   return (
-    <FeedProfileProvider onOpenProfile={resolvedOpenProfile}>
+    <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
       <PostDetailPanel
       className={panelClassName}
       onBack={onBack}
@@ -320,6 +320,6 @@ const contextOpenProfile = useFeedProfileAction();
       activeMediaState={activeMediaState}
       disableRouteShell={disableRouteShell}
       />
-    </FeedProfileProvider>
+    </PostProfileProvider>
   );
 }

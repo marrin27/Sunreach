@@ -1,31 +1,31 @@
 import {
-  FEED_INTERACTION_ACTION,
-  FEED_INTERACTION_RESULT,
-  resolveFeedInteraction,
+  POST_INTERACTION_ACTION,
+  POST_INTERACTION_RESULT,
+  resolvePostInteraction,
 } from "@/components/posts/behavior/PostInteractionRouter";
-import FeedRouteService from "@/application/navigation/bridges/post/postRouteService";
+import PostRouteService from "@/application/navigation/bridges/post/postRouteService";
 import {
-  expectFeedProfileInteraction,
-  expectOpenFeedDetailCall,
+  expectPostProfileInteraction,
+  expectOpenPostDetailCall,
 } from "@/test-utils/posts/postAdapterContractTestUtils";
-import { createProfileFeedBehaviorContract } from "../ProfilePostAdapter";
+import { createProfilePostBehaviorContract } from "../ProfilePostAdapter";
 
 const routeContext = { handle: "radardeportivo", scopeType: "handle" };
 
 describe("ProfilePostAdapter", () => {
   it("news card-click resolves scoped profile detail with Profile returnTo", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    const openPostDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "profile-news-1", handle: "@radardeportivo" };
-    const contract = createProfileFeedBehaviorContract({
+    const contract = createProfilePostBehaviorContract({
       entityType: "news",
-      openFeedDetail,
+      openPostDetail,
       resolveRouteContext: () => routeContext,
       originPath: "/@radardeportivo/tabs/news",
     });
 
     contract.onOpenDetail(news);
 
-    expectOpenFeedDetailCall(openFeedDetail, {
+    expectOpenPostDetailCall(openPostDetail, {
       entityType: "news",
       entity: news,
       options: {
@@ -34,7 +34,7 @@ describe("ProfilePostAdapter", () => {
       },
     });
     expect(
-      FeedRouteService.buildDetailPath({
+      PostRouteService.buildDetailPath({
         entityType: "news",
         entityId: news.id,
         routeContext,
@@ -43,18 +43,18 @@ describe("ProfilePostAdapter", () => {
   });
 
   it("opinion card-click resolves scoped profile detail", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    const openPostDetail = jest.fn(() => ({ opened: true }));
     const opinion = { id: "profile-opinion-1", createdBy: { handle: "@radardeportivo" } };
-    const contract = createProfileFeedBehaviorContract({
+    const contract = createProfilePostBehaviorContract({
       entityType: "opinion",
-      openFeedDetail,
+      openPostDetail,
       resolveRouteContext: () => routeContext,
       originPath: "/@radardeportivo/tabs/opinions",
     });
 
     contract.onOpenDetail(opinion);
 
-    expectOpenFeedDetailCall(openFeedDetail, {
+    expectOpenPostDetailCall(openPostDetail, {
       entityType: "opinion",
       entity: opinion,
       options: {
@@ -63,7 +63,7 @@ describe("ProfilePostAdapter", () => {
       },
     });
     expect(
-      FeedRouteService.buildDetailPath({
+      PostRouteService.buildDetailPath({
         entityType: "opinion",
         entityId: opinion.id,
         routeContext,
@@ -72,25 +72,25 @@ describe("ProfilePostAdapter", () => {
   });
 
   it("media-click resolves OPEN_MEDIA and preserves mediaId", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    const openPostDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "profile-news-1" };
     const media = { id: "profile-media-1", type: "photo" };
-    const contract = createProfileFeedBehaviorContract({
+    const contract = createProfilePostBehaviorContract({
       entityType: "news",
-      openFeedDetail,
+      openPostDetail,
       resolveRouteContext: () => routeContext,
     });
 
-    const interaction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.media,
+    const interaction = resolvePostInteraction({
+      action: POST_INTERACTION_ACTION.media,
       entity: news,
       media,
       contract,
     });
     interaction.contract.onOpenMedia(news, media);
 
-    expect(interaction.type).toBe(FEED_INTERACTION_RESULT.openMedia);
-    expectOpenFeedDetailCall(openFeedDetail, {
+    expect(interaction.type).toBe(POST_INTERACTION_RESULT.openMedia);
+    expectOpenPostDetailCall(openPostDetail, {
       entityType: "news",
       entity: news,
       options: {
@@ -104,11 +104,11 @@ describe("ProfilePostAdapter", () => {
   it("profile-click opens profile from the contract", () => {
     const onOpenProfile = jest.fn();
     const contract = {
-      ...createProfileFeedBehaviorContract({ entityType: "news" }),
+      ...createProfilePostBehaviorContract({ entityType: "news" }),
       onOpenProfile,
     };
 
-    expectFeedProfileInteraction({
+    expectPostProfileInteraction({
       entity: { id: "profile-news-1" },
       profile: { handle: "@radardeportivo" },
       contract,

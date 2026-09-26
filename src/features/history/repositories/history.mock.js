@@ -6,7 +6,7 @@
   *
   * Sourced from the canonical post repository, same as `search.js`'s
   * `SEARCH_NEWS_RESULTS_DATASET`. Author identity, comments, and stats all
-  * come from `adaptCanonicalFeedToMockNews` — nothing hand-authored here.
+  * come from `adaptCanonicalPostToMockNews` — nothing hand-authored here.
   *
   * @type {Array<Object>}
   */

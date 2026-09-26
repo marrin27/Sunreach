@@ -9,7 +9,7 @@ import ExploreSearchBar from "@/components/bars/ExploreSearchBar";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useI18n } from "@/i18n/I18nContext";
 import EmptyState from "@/components/feedback/EmptyState";
-import { FeedProfileProvider } from "@/components/posts/shared/context/PostProfileContext";import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
+import { PostProfileProvider } from "@/components/posts/shared/context/PostProfileContext";import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
 import PeopleResultsList from "./parts/PeopleResultsList/PeopleResultsList";
 import NewsResultsList from "./parts/NewsResultsList/NewsResultsList";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
@@ -49,7 +49,7 @@ export default function SearchResultsView() {
     detailConversationMode,
   } = results;
   const {
-    feedBehaviorContract,
+    postBehaviorContract,
     handleCloseNewsDetail,
     handleEditNews,
   } = post;
@@ -61,7 +61,7 @@ export default function SearchResultsView() {
 
   const searchResultsMain = (
     <section
-      className={`${exploreSharedStyles.exploreFeed} ${styles.searchResults}`.trim()}
+      className={`${exploreSharedStyles.explorePost} ${styles.searchResults}`.trim()}
       aria-label={t("search.searchResults", {}, "Search results")}
     >
       <div className={resultsScrollClassName.join(" ")} ref={resultsScrollRef}>
@@ -120,7 +120,7 @@ export default function SearchResultsView() {
               {activeSections.showNewsSection ? (
                 <NewsResultsList
                   news={activeResultSet.news}
-                  feedBehaviorContract={feedBehaviorContract}
+                  postBehaviorContract={postBehaviorContract}
                   onEditNews={handleEditNews}
                 />
               ) : null}
@@ -148,7 +148,7 @@ export default function SearchResultsView() {
 
   return (
     <SidebarActionsProvider value={sidebarActions}>
-      <FeedProfileProvider onOpenProfile={people.handleProfileOpen}>
+      <PostProfileProvider onOpenProfile={people.handleProfileOpen}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={searchResultsMain}
@@ -160,7 +160,7 @@ export default function SearchResultsView() {
           contentClassName={exploreSharedStyles.contentArea}
           asideClassName={exploreSharedStyles.rightRail}
         />
-      </FeedProfileProvider>
+      </PostProfileProvider>
     </SidebarActionsProvider>
   );
 }

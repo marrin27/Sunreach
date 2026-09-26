@@ -1,5 +1,5 @@
-import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
+import openPostDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
+import { resolvePostMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
 
 /**
  * Creates the Add-to-list news behavior contract.
@@ -9,13 +9,13 @@ import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehavio
  * with the rest of the app.
  *
  * @param {Object} config - Add-to-list adapter dependencies.
- * @param {Function} config.openFeedDetail - Routed post detail opener.
+ * @param {Function} config.openPostDetail - Routed post detail opener.
  * @param {string} config.originPath - Add-to-list origin path.
  * @param {Function} config.onPreviewNews - Embedded preview handler.
  * @returns {Object} Embedded behavior contract for selectable news.
  */
-export function createAddNewsToListFeedBehaviorContract({
-  openFeedDetail,
+export function createAddNewsToListPostBehaviorContract({
+  openPostDetail,
   originPath,
   onPreviewNews,
 } = {}) {
@@ -30,11 +30,11 @@ export function createAddNewsToListFeedBehaviorContract({
     if (!news?.id) return null;
 
     const detailOptions = {
-      ...resolveFeedMediaOptions(media, options),
+      ...resolvePostMediaOptions(media, options),
       ...(originPath && !options.originPath ? { originPath } : {}),
     };
-    const openedOnRoute = openFeedDetailIfAvailable({
-      openFeedDetail,
+    const openedOnRoute = openPostDetailIfAvailable({
+      openPostDetail,
       entityType: "news",
       entity: news,
       options: detailOptions,

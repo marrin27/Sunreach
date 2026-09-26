@@ -13,7 +13,7 @@
   min-height: 0;
 }
 
-.forumsFeed {
+.forumsPost {
   display: flex;
   flex-direction: column;
   flex: 1;

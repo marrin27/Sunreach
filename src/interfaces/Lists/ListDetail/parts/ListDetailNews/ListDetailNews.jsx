@@ -1,4 +1,4 @@
-import { FEED_ITEM_TYPE, FeedItemList } from "@/components/posts";
+import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ListDetailNews.module.css";
 
@@ -14,7 +14,7 @@ import styles from "./ListDetailNews.module.css";
  * @param {Array<Object>} props.news - Sorted news entries.
  * @param {string} props.sortMode - Current sort id.
  * @param {Function} props.onSortChange - Sort change callback.
- * @param {Object} props.feedBehaviorContract - Post behavior adapter contract.
+ * @param {Object} props.postBehaviorContract - Post behavior adapter contract.
  * @param {Function} props.onEditNews - Edit callback.
  * @returns {import("react").ReactElement} List detail news section.
  */
@@ -24,7 +24,7 @@ export default function ListDetailNews({
   news,
   sortMode,
   onSortChange,
-  feedBehaviorContract,
+  postBehaviorContract,
   onEditNews,
 }) {
   const { t } = useI18n();
@@ -59,11 +59,11 @@ export default function ListDetailNews({
       </header>
 
       <div className={styles.newsBody}>
-        <FeedItemList
-          type={FEED_ITEM_TYPE.news}
+        <PostItemList
+          type={POST_ITEM_TYPE.news}
           items={news}
           showEmptyState={false}
-          feedBehaviorContract={feedBehaviorContract}
+          postBehaviorContract={postBehaviorContract}
           onEditNews={onEditNews}
         />
       </div>

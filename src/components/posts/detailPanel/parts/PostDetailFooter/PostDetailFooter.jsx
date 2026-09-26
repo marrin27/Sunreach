@@ -9,7 +9,7 @@ import ReplyModal from "../../../replyModal/ReplyModal";
  * @param {Object} props
  * @returns {JSX.Element|null}
  */
-export default function FeedDetailFooter({
+export default function PostDetailFooter({
   hideConversation,
   isReplyModalOpen,
   onCloseReplyModal,

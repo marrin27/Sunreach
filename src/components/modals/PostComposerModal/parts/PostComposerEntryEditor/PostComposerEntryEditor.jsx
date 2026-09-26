@@ -1,11 +1,11 @@
 import TagChip from "@/components/uiUtils/TagChip";
-import { FEED_COMPOSER_LIMITS } from "../../config/postComposerConfig";
+import { POST_COMPOSER_LIMITS } from "../../config/postComposerConfig";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostComposerEntryEditor.module.css";
-import FeedComposerFooter from "../PostComposerFooter/PostComposerFooter";
-import FeedComposerLinkList from "../PostComposerLinkList/PostComposerLinkList";
-import FeedComposerMediaGrid from "../PostComposerMediaGrid/PostComposerMediaGrid";
-import FeedComposerPollOptions from "../PostComposerPollOptions/PostComposerPollOptions";
+import PostComposerFooter from "../PostComposerFooter/PostComposerFooter";
+import PostComposerLinkList from "../PostComposerLinkList/PostComposerLinkList";
+import PostComposerMediaGrid from "../PostComposerMediaGrid/PostComposerMediaGrid";
+import PostComposerPollOptions from "../PostComposerPollOptions/PostComposerPollOptions";
 
 /**
  * Renders the editable controls for the currently active composer entry.
@@ -22,7 +22,7 @@ import FeedComposerPollOptions from "../PostComposerPollOptions/PostComposerPoll
  * @param {object} props.entryContext Active entry plus its capped media items.
  * @returns {import("react").ReactElement} Active entry editor.
  */
-export default function FeedComposerEntryEditor({ state, derived, actions, refs, entryContext }) {
+export default function PostComposerEntryEditor({ state, derived, actions, refs, entryContext }) {
   const { t } = useI18n();
   const { composerDraft, isFocused, composerMode, opinionType, pollOptions, pollDurationDays, pollAllowsMultiple, pollError, isOpinionTypeListOpen, opinionTypeListStyle } =
     state;
@@ -71,7 +71,7 @@ export default function FeedComposerEntryEditor({ state, derived, actions, refs,
           className={styles.composerTextarea}
           placeholder={t("composer.whatsHappening", {}, "What's happening?")}
           rows={1}
-          maxLength={FEED_COMPOSER_LIMITS.contentMaxLength}
+          maxLength={POST_COMPOSER_LIMITS.contentMaxLength}
           value={entry.contentValue}
           onChange={(event) => {
             const { value } = event.target;
@@ -170,20 +170,20 @@ export default function FeedComposerEntryEditor({ state, derived, actions, refs,
         </div>
       ) : null}
 
-      <FeedComposerMediaGrid
+      <PostComposerMediaGrid
         items={limitedMediaItems}
         canEdit
         onCrop={(item) => handleOpenCropModal(composerDraft.activePageIndex, item)}
         onRemove={(itemId) => handleRemoveAttachment("media", itemId)}
       />
 
-      <FeedComposerLinkList
+      <PostComposerLinkList
         links={entry.linkItems}
         canEdit
         onRemove={(itemId) => handleRemoveAttachment("links", itemId)}
       />
 
-      <FeedComposerPollOptions
+      <PostComposerPollOptions
         isPollMode={isPollMode}
         pollAllowsMultiple={pollAllowsMultiple}
         pollOptions={pollOptions}
@@ -192,7 +192,7 @@ export default function FeedComposerEntryEditor({ state, derived, actions, refs,
         isPollOptionLimitReached={isPollOptionLimitReached}
         isEditingPollPreset={isEditingPollPreset}
       />
-      <FeedComposerFooter
+      <PostComposerFooter
         shouldRequireAttachments={shouldRequireAttachments}
         activeEntry={activeEntry}
         topicButtonTitle={topicButtonTitle}

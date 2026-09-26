@@ -28,7 +28,7 @@ describe("PostMediaRoute", () => {
     resolvePostRouteEntity.mockReturnValue(null);
 
     const { getByTestId } = render(
-      <PostMediaRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1", mediaId: "m1" }} />
+      <PostMediaRoute scope="u" params={{ ownerSlug: "tu_redaccion", postType: "news", publicId: "news-1", mediaId: "m1" }} />
     );
 
     expect(getByTestId("not-found")).toBeInTheDocument();
@@ -39,7 +39,7 @@ describe("PostMediaRoute", () => {
     resolveMediaSelection.mockReturnValue({ mediaItems: [], activeIndex: -1 });
 
     const { getByTestId } = render(
-      <PostMediaRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1", mediaId: "m1" }} />
+      <PostMediaRoute scope="u" params={{ ownerSlug: "tu_redaccion", postType: "news", publicId: "news-1", mediaId: "m1" }} />
     );
 
     expect(getByTestId("not-found")).toBeInTheDocument();
@@ -52,7 +52,7 @@ describe("PostMediaRoute", () => {
     const { getByTestId } = render(
       <PostMediaRoute
         scope="u"
-        params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1", mediaId: "m1" }}
+        params={{ ownerSlug: "tu_redaccion", postType: "news", publicId: "news-1", mediaId: "m1" }}
         searchParams={{ returnTo: "/home" }}
       />
     );

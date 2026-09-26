@@ -1,5 +1,5 @@
-import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
+import openPostDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
+import { resolvePostMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
 
 /**
  * Creates the List detail news behavior contract.
@@ -9,14 +9,14 @@ import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehavio
  * injected so closing detail returns to the list.
  *
  * @param {Object} config - List detail adapter dependencies.
- * @param {Function} config.openFeedDetail - Routed post detail opener.
+ * @param {Function} config.openPostDetail - Routed post detail opener.
  * @param {string} config.originPath - List detail origin path.
  * @param {Function} config.onFallbackDetail - Embedded fallback detail handler.
  * @param {Function} config.afterOpen - Post-open callback.
  * @returns {Object} Post behavior contract for list detail news.
  */
-export function createListDetailFeedBehaviorContract({
-  openFeedDetail,
+export function createListDetailPostBehaviorContract({
+  openPostDetail,
   originPath,
   onFallbackDetail,
   afterOpen,
@@ -28,8 +28,8 @@ export function createListDetailFeedBehaviorContract({
       ...options,
       ...(originPath && !options.originPath ? { originPath } : {}),
     };
-    const openedOnRoute = openFeedDetailIfAvailable({
-      openFeedDetail,
+    const openedOnRoute = openPostDetailIfAvailable({
+      openPostDetail,
       entityType: "news",
       entity: news,
       options: detailOptions,
@@ -48,6 +48,6 @@ export function createListDetailFeedBehaviorContract({
     entityType: "news",
     onOpenDetail: openDetail,
     onOpenMedia: (news, media, options = {}) =>
-      openDetail(news, resolveFeedMediaOptions(media, options)),
+      openDetail(news, resolvePostMediaOptions(media, options)),
   };
 }

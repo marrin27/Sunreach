@@ -20,7 +20,7 @@ import { createNews, getCurrentUser, publishHomeComposerDraft } from "../feature
  * @param {Function} params.onComposerIntentHandled Composer intent handled
  * callback.
  * @param {Function} params.onComposerClosed Composer closed callback.
- * @param {object|null} params.composerPresetFeed Existing news used for edit
+ * @param {object|null} params.composerPresetPost Existing news used for edit
  * mode.
  * @param {Function} params.appendPublishedNews Timeline append callback.
  * @returns {object} Composer state, forum targets, and composer actions.
@@ -29,7 +29,7 @@ export default function useHomeComposer({
   shouldOpenComposer,
   onComposerIntentHandled,
   onComposerClosed,
-  composerPresetFeed,
+  composerPresetPost,
   appendPublishedNews,
 }) {
   const currentUser = getCurrentUser();
@@ -72,14 +72,14 @@ export default function useHomeComposer({
 
   const {
     isOpen: isModalOpen,
-    presetFeed: activeComposerPreset,
+    presetPost: activeComposerPreset,
     openComposer,
     openComposerWithPreset,
     closeComposer,
     publishComposer,
   } = useComposerState({
     shouldOpen: shouldOpenComposer,
-    presetFeed: composerPresetFeed,
+    presetPost: composerPresetPost,
     onIntentHandled: onComposerIntentHandled,
     onClosed: onComposerClosed,
     onPublish: handlePublishNews,

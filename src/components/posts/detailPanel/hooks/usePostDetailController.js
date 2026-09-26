@@ -2,14 +2,14 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import useModalState from "@/hooks/useModalState";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useThreadNoticeVisuals } from "./useThreadNoticeVisuals";
-import { useFeedDetailComments } from "./usePostDetailComments";
-import { useFeedDetailVisibilityRoot } from "./usePostDetailVisibilityRoot";
-import { useFeedDetailAutoScrollToComment } from "./usePostDetailAutoScrollToComment";
-import { useFeedDetailActiveMediaAutoScroll } from "./usePostDetailActiveMediaAutoScroll";
+import { usePostDetailComments } from "./usePostDetailComments";
+import { usePostDetailVisibilityRoot } from "./usePostDetailVisibilityRoot";
+import { usePostDetailAutoScrollToComment } from "./usePostDetailAutoScrollToComment";
+import { usePostDetailActiveMediaAutoScroll } from "./usePostDetailActiveMediaAutoScroll";
 import { normalizeReplyDraft, buildReplyTargetKey } from "../utils/replyUtils";
-import { useFeedDetailMediaViewer } from "./usePostDetailMediaViewer";
-import { useFeedDetailComposer } from "./usePostDetailComposer";
-import { useFeedDetailCommentPagination } from "./usePostDetailCommentPagination";
+import { usePostDetailMediaViewer } from "./usePostDetailMediaViewer";
+import { usePostDetailComposer } from "./usePostDetailComposer";
+import { usePostDetailCommentPagination } from "./usePostDetailCommentPagination";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { normalizeUserHandle } from "@/features/user/repositories/normalizers";
 const CURRENT_USER_INITIALS = "TU";
@@ -33,7 +33,7 @@ const CURRENT_USER_AVATAR_URL =
  * @param {React.RefObject<HTMLElement>} config.visibilityRootRef - Root used for observers.
  * @returns {Object} Grouped `state`, `actions`, `derived`, and `refs` for the detail panel.
  */
-export function useFeedDetailController({
+export function usePostDetailController({
   resolvedNews,
   panelProps,
   onMediaSelect,
@@ -101,7 +101,7 @@ export function useFeedDetailController({
     handleInlineCommentSubmit,
     handleContributionFilesSelected,
     resetForNews: resetComposerForNews,
-  } = useFeedDetailComposer({
+  } = usePostDetailComposer({
     currentNews,
     setCurrentNews,
     resolvedAllowContribution,
@@ -112,7 +112,7 @@ export function useFeedDetailController({
     scrollContainerRef: scrollRef,
   });
 
-  const commentDetails = useFeedDetailComments({
+  const commentDetails = usePostDetailComments({
     currentNews,
     localReplies,
     resolvedAllowContribution,
@@ -148,7 +148,7 @@ export function useFeedDetailController({
     parentCommentsPaginationObserver,
     repliesPaginationObserver,
     resetForNews: resetCommentPagination,
-  } = useFeedDetailCommentPagination({
+  } = usePostDetailCommentPagination({
     currentNews,
     setCurrentNews,
     resolvedNews,
@@ -158,7 +158,7 @@ export function useFeedDetailController({
     scrollContainerRef: scrollRef,
   });
 
-  const { visibilityRootEl, visibilityRootMargin } = useFeedDetailVisibilityRoot({
+  const { visibilityRootEl, visibilityRootMargin } = usePostDetailVisibilityRoot({
     newsId: currentNews?.id,
     visibilityRootRef,
     scrollRef,
@@ -176,7 +176,7 @@ export function useFeedDetailController({
     handleInlineViewerNext,
     handleInlineViewerPrevious,
     updateInlineViewerMediaPlaybackState,
-  } = useFeedDetailMediaViewer({
+  } = usePostDetailMediaViewer({
     currentNews,
     resolvedNews,
     entityType: panelProps?.entityType ?? "news",
@@ -388,14 +388,14 @@ export function useFeedDetailController({
   }, [currentNews?.pages, resolvedNews?.pages]);
 
 
-  useFeedDetailActiveMediaAutoScroll({
+  usePostDetailActiveMediaAutoScroll({
     activeMediaKey: panelProps?.activeMediaKey,
     activeItemRef,
     scrollRef,
     visibilityRootRef,
   });
 
-  useFeedDetailAutoScrollToComment({
+  usePostDetailAutoScrollToComment({
     selectedCommentId: commentDetails.selectedCommentId,
     currentNewsId: currentNews?.id,
     resolvedNewsId: resolvedNews?.id,
@@ -497,4 +497,4 @@ export function useFeedDetailController({
   };
 }
 
-export default useFeedDetailController;
+export default usePostDetailController;

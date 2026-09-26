@@ -1,5 +1,5 @@
-import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
+import openPostDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
+import { resolvePostMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
 
 /**
  * Creates the Profile post behavior contract.
@@ -10,7 +10,7 @@ import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehavio
  *
  * @param {Object} config - Profile post adapter dependencies.
  * @param {string} config.entityType - Post entity type.
- * @param {Function} config.openFeedDetail - Routed post detail opener.
+ * @param {Function} config.openPostDetail - Routed post detail opener.
  * @param {Function} config.resolveRouteContext - Profile route context resolver.
  * @param {string} config.originPath - Profile route origin path.
  * @param {Function} config.rememberProfileState - Profile state persistence callback.
@@ -18,9 +18,9 @@ import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehavio
  * @param {Function} config.afterOpen - Post-open callback.
  * @returns {Object} Post behavior contract for Profile post items.
  */
-export function createProfileFeedBehaviorContract({
+export function createProfilePostBehaviorContract({
   entityType,
-  openFeedDetail,
+  openPostDetail,
   resolveRouteContext,
   originPath,
   rememberProfileState,
@@ -38,8 +38,8 @@ export function createProfileFeedBehaviorContract({
     };
 
     rememberProfileState?.();
-    const openedOnRoute = openFeedDetailIfAvailable({
-      openFeedDetail,
+    const openedOnRoute = openPostDetailIfAvailable({
+      openPostDetail,
       entityType,
       entity,
       options: detailOptions,
@@ -59,6 +59,6 @@ export function createProfileFeedBehaviorContract({
     scopeResolver: resolveRouteContext,
     onOpenDetail: openDetail,
     onOpenMedia: (entity, media, options = {}) =>
-      openDetail(entity, resolveFeedMediaOptions(media, options)),
+      openDetail(entity, resolvePostMediaOptions(media, options)),
   };
 }

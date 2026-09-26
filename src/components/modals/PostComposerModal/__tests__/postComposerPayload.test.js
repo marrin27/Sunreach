@@ -1,5 +1,5 @@
 import {
-  buildFeedComposerPayload,
+  buildPostComposerPayload,
   evaluateComposerEntry,
   hasInvalidComposerEntries,
   markComposerDraftValidation,
@@ -20,7 +20,7 @@ function buildDraft(overrides = {}) {
 
 describe("postComposerPayload", () => {
   it("builds payload with simple text", () => {
-    const payload = buildFeedComposerPayload({
+    const payload = buildPostComposerPayload({
       composerDraft: buildDraft(),
       composerMode: "news",
       opinionType: "default",
@@ -39,7 +39,7 @@ describe("postComposerPayload", () => {
   });
 
   it("builds payload with link and forumVisibility", () => {
-    const payload = buildFeedComposerPayload({
+    const payload = buildPostComposerPayload({
       composerDraft: buildDraft({
         linkItems: [{ id: "link-1", url: "https://news.local/context" }],
       }),
@@ -55,7 +55,7 @@ describe("postComposerPayload", () => {
   });
 
   it("builds payload with media and pages", () => {
-    const payload = buildFeedComposerPayload({
+    const payload = buildPostComposerPayload({
       composerDraft: buildDraft({
         mediaItems: [
           {
@@ -109,13 +109,13 @@ describe("postComposerPayload", () => {
       allowsMultiple: true,
       endsAt: "2026-01-01T00:00:00.000Z",
     };
-    const pollOpinion = buildFeedComposerPayload({
+    const pollOpinion = buildPostComposerPayload({
       composerDraft: buildDraft(),
       composerMode: "opinion",
       opinionType: "poll",
       pollPayload,
     });
-    const defaultOpinion = buildFeedComposerPayload({
+    const defaultOpinion = buildPostComposerPayload({
       composerDraft: buildDraft(),
       composerMode: "opinion",
       opinionType: "default",

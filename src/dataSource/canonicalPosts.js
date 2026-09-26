@@ -1,7 +1,7 @@
 import postsCollection from "@collections/posts.json";
 import commentsCollection from "@collections/post_comments.json";
 import { getUserIdentity } from "./canonicalUsers";
-import { computeFeedStatsFields } from "./postStatsFields";
+import { computePostStatsFields } from "./postStatsFields";
 import { toArray } from "./collectionUtils";
 
 export const canonicalPostsById = new Map(postsCollection.map((post) => [post._id, post]));
@@ -33,13 +33,13 @@ export function getCanonicalCommentById(commentId) {
   return comment ? adaptCanonicalCommentToMockComment(comment) : null;
 }
 
-export function getCanonicalFeedById(feedId) {
-  return canonicalPostsById.get(feedId) ?? null;
+export function getCanonicalPostById(postId) {
+  return canonicalPostsById.get(postId) ?? null;
 }
 
-export function adaptCanonicalFeedToMockNews(post = {}) {
+export function adaptCanonicalPostToMockNews(post = {}) {
   const rootComments = commentsCollection
-    .filter((comment) => comment.feedId === post._id && comment.parentComment === null)
+    .filter((comment) => comment.postId === post._id && comment.parentComment === null)
     .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
   const attachments = {
     links: toArray(post.attachments?.links),
@@ -59,7 +59,7 @@ export function adaptCanonicalFeedToMockNews(post = {}) {
     text: post.text ?? "",
     media: attachments.media[0]?.url ?? null,
     attachments,
-    stats: computeFeedStatsFields(post.stats),
+    stats: computePostStatsFields(post.stats),
     comments: rootComments.map(adaptCanonicalCommentToMockComment),
   };
 }
@@ -69,7 +69,7 @@ export function listCanonicalNews({ limit, authorId } = {}) {
     .filter((post) => post.type === "news")
     .filter((post) => !authorId || post.authorId === authorId)
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-    .map(adaptCanonicalFeedToMockNews);
+    .map(adaptCanonicalPostToMockNews);
 
   return typeof limit === "number" ? news.slice(0, limit) : news;
 }

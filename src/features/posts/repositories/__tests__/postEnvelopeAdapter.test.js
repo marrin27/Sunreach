@@ -1,4 +1,4 @@
-import { adaptFeedEnvelopeItemToNews } from "../postEnvelopeAdapter";
+import { adaptPostEnvelopeItemToNews } from "../postEnvelopeAdapter";
 
 describe("adaptPostEnvelopeItemToNews", () => {
   it("adapts a basic post item", () => {
@@ -15,7 +15,7 @@ describe("adaptPostEnvelopeItemToNews", () => {
         handle: "@author",
       },
     };
-    const result = adaptFeedEnvelopeItemToNews(item);
+    const result = adaptPostEnvelopeItemToNews(item);
     expect(result.id).toBe("news-1");
     expect(result.text).toBe("News text");
     expect(result.displayName).toBe("Author");
@@ -28,7 +28,7 @@ describe("adaptPostEnvelopeItemToNews", () => {
       },
       entityId: "entity-123",
     };
-    const result = adaptFeedEnvelopeItemToNews(item);
+    const result = adaptPostEnvelopeItemToNews(item);
     expect(result.entityId).toBe("entity-123");
   });
 
@@ -40,7 +40,7 @@ describe("adaptPostEnvelopeItemToNews", () => {
         handle: "@entityauthor",
       },
     };
-    const result = adaptFeedEnvelopeItemToNews(item);
+    const result = adaptPostEnvelopeItemToNews(item);
     expect(result.displayName).toBe("Entity Author");
   });
 
@@ -57,7 +57,7 @@ describe("adaptPostEnvelopeItemToNews", () => {
         },
       },
     };
-    const result = adaptFeedEnvelopeItemToNews(item);
+    const result = adaptPostEnvelopeItemToNews(item);
     expect(result.stats.replies).toBe(5);
     expect(result.stats.retweets).toBe(3);
     expect(result.stats.likes).toBe(10);
@@ -75,7 +75,7 @@ describe("adaptPostEnvelopeItemToNews", () => {
         },
       },
     };
-    const result = adaptFeedEnvelopeItemToNews(item);
+    const result = adaptPostEnvelopeItemToNews(item);
     expect(result.stats.replies).toBe(5);
     expect(result.stats.retweets).toBe(3);
   });
@@ -91,7 +91,7 @@ describe("adaptPostEnvelopeItemToNews", () => {
         bannerAlt: "Banner",
       },
     };
-    const result = adaptFeedEnvelopeItemToNews(item);
+    const result = adaptPostEnvelopeItemToNews(item);
     expect(result.forum).toBeTruthy();
     expect(result.forum.id).toBe("f1");
     expect(result.forum.title).toBe("Test Forum");
@@ -102,7 +102,7 @@ describe("adaptPostEnvelopeItemToNews", () => {
       entity: { _id: "e1" },
       forum: null,
     };
-    const result = adaptFeedEnvelopeItemToNews(item);
+    const result = adaptPostEnvelopeItemToNews(item);
     expect(result.forum).toBeNull();
   });
 
@@ -110,12 +110,12 @@ describe("adaptPostEnvelopeItemToNews", () => {
     const item1 = {
       entity: { _id: "e1", tone: "urgent" },
     };
-    expect(adaptFeedEnvelopeItemToNews(item1).tone).toBe("urgent");
+    expect(adaptPostEnvelopeItemToNews(item1).tone).toBe("urgent");
 
     const item2 = {
       entity: { _id: "e1", newsData: { tone: "neutral" } },
     };
-    expect(adaptFeedEnvelopeItemToNews(item2).tone).toBe("neutral");
+    expect(adaptPostEnvelopeItemToNews(item2).tone).toBe("neutral");
   });
 
   it("normalizes pages array", () => {
@@ -125,7 +125,7 @@ describe("adaptPostEnvelopeItemToNews", () => {
         pages: [{ _id: "p1", text: "Page 1" }],
       },
     };
-    const result = adaptFeedEnvelopeItemToNews(item);
+    const result = adaptPostEnvelopeItemToNews(item);
     expect(result.pages).toHaveLength(1);
   });
 
@@ -136,7 +136,7 @@ describe("adaptPostEnvelopeItemToNews", () => {
         newsData: { pages: [{ _id: "p1" }] },
       },
     };
-    expect(adaptFeedEnvelopeItemToNews(item1).pages).toHaveLength(1);
+    expect(adaptPostEnvelopeItemToNews(item1).pages).toHaveLength(1);
 
     const item2 = {
       entity: {
@@ -144,6 +144,6 @@ describe("adaptPostEnvelopeItemToNews", () => {
         opinionData: { pages: [{ _id: "p1" }] },
       },
     };
-    expect(adaptFeedEnvelopeItemToNews(item2).pages).toHaveLength(1);
+    expect(adaptPostEnvelopeItemToNews(item2).pages).toHaveLength(1);
   });
 });

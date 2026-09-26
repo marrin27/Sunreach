@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import FeedComments from "../../../comments/PostComments";
+import PostComments from "../../../comments/PostComments";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostDetailBody.module.css";
 
@@ -12,7 +12,7 @@ import styles from "./PostDetailBody.module.css";
  * @param {Object} props
  * @returns {JSX.Element}
  */
-export default function FeedDetailBody({
+export default function PostDetailBody({
   scrollRef,
   newsBlock,
   afterNews,
@@ -51,7 +51,7 @@ export default function FeedDetailBody({
             {conversationHeader}
             {commentComposer}
             {preparedComments.length ? (
-              <FeedComments
+              <PostComments
                 comments={preparedComments}
                 paginationSentinelRef={parentCommentsPaginationSentinelRef}
                 replyPaginationSentinelRef={repliesPaginationSentinelRef}

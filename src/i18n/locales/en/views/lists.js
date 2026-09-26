@@ -68,7 +68,7 @@ const lists = {
   addNewsMainSectionLabel: "Add news to a list",
   savedListsMainSectionLabel: "Saved lists",
   savePostLabel: "Save to lists",
-  sourcesThatFeedListsTitle: "Sources that post your lists",
+  sourcesThatPostListsTitle: "Sources that post your lists",
   yourLists: "Your lists",
   goToReadLater: "Go to 'Read later'",
   feedback: {

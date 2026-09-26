@@ -1,4 +1,4 @@
-import FeedCommentComposer from "../PostCommentComposer/PostCommentComposer";
+import PostCommentComposer from "../PostCommentComposer/PostCommentComposer";
 import { useI18n } from "@/i18n/I18nContext";
 import { combineClassNames, resolveUserForEntry } from "../../hooks/threadUtils";
 import threadStyles from "./PostCommentThread.module.css";
@@ -30,7 +30,7 @@ import threadStyles from "./PostCommentThread.module.css";
  * @param {Function} props.mapCommentMediaItems - Media normalization helper.
  * @returns {import("react").ReactElement} Active reply-thread block.
  */
-export default function FeedCommentThread({
+export default function PostCommentThread({
   comment,
   replies,
   isActive,
@@ -86,7 +86,7 @@ export default function FeedCommentThread({
                     <div className={threadStyles.commentReplyFooter}>
                       {renderReplyActions(comment.id, reply)}
                       {activeReplyTarget?.commentId === comment.id && activeReplyTarget?.replyId === reply.id ? (
-                        <FeedCommentComposer
+                        <PostCommentComposer
                           target={{ commentId: comment.id, replyId: reply.id }}
                           placeholder={t('comments.replyToUserPlaceholder', { name: reply.displayName }, `Responder a ${reply.displayName}...`)}
                           value={replyDrafts[`${comment.id}-${reply.id}`] ?? ""}

@@ -1,20 +1,20 @@
 import {
-  FEED_INTERACTION_ACTION,
-  FEED_INTERACTION_RESULT,
-  resolveFeedInteraction,
+  POST_INTERACTION_ACTION,
+  POST_INTERACTION_RESULT,
+  resolvePostInteraction,
 } from "@/components/posts/behavior/PostInteractionRouter";
 
 /**
- * Expects that openFeedDetail was called with the specified parameters.
+ * Expects that openPostDetail was called with the specified parameters.
  *
- * @param {Function} openFeedDetail - Mocked openFeedDetail function.
+ * @param {Function} openPostDetail - Mocked openPostDetail function.
  * @param {Object} params - Expected call parameters.
  * @param {string} params.entityType - Entity type.
  * @param {Object} params.entity - Entity object.
  * @param {Object} [params.options={}] - Options object.
  */
-export function expectOpenFeedDetailCall(openFeedDetail, { entityType, entity, options = {} }) {
-  expect(openFeedDetail).toHaveBeenCalledWith({
+export function expectOpenPostDetailCall(openPostDetail, { entityType, entity, options = {} }) {
+  expect(openPostDetail).toHaveBeenCalledWith({
     entityType,
     entity,
     options,
@@ -32,8 +32,8 @@ export function expectOpenFeedDetailCall(openFeedDetail, { entityType, entity, o
  * @param {Object} params.contract - Contract object.
  * @returns {string} Interaction type.
  */
-export function resolveFeedInteractionType({ action, entity, media, profile, contract }) {
-  return resolveFeedInteraction({
+export function resolvePostInteractionType({ action, entity, media, profile, contract }) {
+  return resolvePostInteraction({
     action,
     entity,
     media,
@@ -50,15 +50,15 @@ export function resolveFeedInteractionType({ action, entity, media, profile, con
  * @param {Object} params.entity - Entity object.
  * @param {Object} params.media - Media object.
  */
-export function expectFeedMediaInteraction({ contract, entity, media }) {
+export function expectPostMediaInteraction({ contract, entity, media }) {
   expect(
-    resolveFeedInteractionType({
-      action: FEED_INTERACTION_ACTION.media,
+    resolvePostInteractionType({
+      action: POST_INTERACTION_ACTION.media,
       entity,
       media,
       contract,
     })
-  ).toBe(FEED_INTERACTION_RESULT.openMedia);
+  ).toBe(POST_INTERACTION_RESULT.openMedia);
 }
 
 /**
@@ -69,13 +69,13 @@ export function expectFeedMediaInteraction({ contract, entity, media }) {
  * @param {Object} params.entity - Entity object.
  * @param {Object} params.profile - Profile object.
  */
-export function expectFeedProfileInteraction({ contract, entity, profile }) {
+export function expectPostProfileInteraction({ contract, entity, profile }) {
   expect(
-    resolveFeedInteractionType({
-      action: FEED_INTERACTION_ACTION.profile,
+    resolvePostInteractionType({
+      action: POST_INTERACTION_ACTION.profile,
       entity,
       profile,
       contract,
     })
-  ).toBe(FEED_INTERACTION_RESULT.openProfile);
+  ).toBe(POST_INTERACTION_RESULT.openProfile);
 }

@@ -1,8 +1,8 @@
 import { useCallback, useState } from "react";
 import { useAutomaticPagination, mergeUniquePageItems } from "@/features/posts/pagination";
 import {
-  fetchFeedCommentRepliesPage,
-  fetchFeedParentCommentsPage,
+  fetchPostCommentRepliesPage,
+  fetchPostParentCommentsPage,
 } from "@/features/posts/repositories/postPaginationApi";
 
 /**
@@ -13,14 +13,14 @@ import {
  * @param {Object} config - Pagination config.
  * @param {Object|null} config.currentNews - Current (possibly locally updated) post entity.
  * @param {Function} config.setCurrentNews - Setter for the parent's currentNews state, used to merge loaded pages.
- * @param {Object|null} config.resolvedNews - Original resolved post entity, used as a fallback for feedRouteParams.
+ * @param {Object|null} config.resolvedNews - Original resolved post entity, used as a fallback for postRouteParams.
  * @param {string|null} config.selectedCommentId - Currently selected/threaded comment id, if any.
  * @param {Object|null} config.selectedComment - The selected comment object, used as a pagination fallback.
  * @param {string} config.conversationMode - Current conversation mode; parent-comment pagination pauses in "contribution" mode.
  * @param {React.RefObject<HTMLElement>} config.scrollContainerRef - Scroll container used as the intersection-observer root.
  * @returns {Object} Pagination state, sentinel refs, and a resetForNews helper.
  */
-export function useFeedDetailCommentPagination({
+export function usePostDetailCommentPagination({
   currentNews,
   setCurrentNews,
   resolvedNews,
@@ -37,7 +37,7 @@ export function useFeedDetailCommentPagination({
   });
   const [repliesPaginationByCommentId, setRepliesPaginationByCommentId] = useState({});
 
-  const feedRouteParams = currentNews?.feedRouteParams ?? resolvedNews?.feedRouteParams ?? null;
+  const postRouteParams = currentNews?.postRouteParams ?? resolvedNews?.postRouteParams ?? null;
 
   const selectedCommentPagination = selectedCommentId
     ? repliesPaginationByCommentId[selectedCommentId] ?? {
@@ -49,7 +49,7 @@ export function useFeedDetailCommentPagination({
     : null;
 
   const loadNextParentCommentsPage = useCallback(async ({ cursor } = {}) => {
-    if (!feedRouteParams || parentCommentsPagination.isLoading || !parentCommentsPagination.hasMore) {
+    if (!postRouteParams || parentCommentsPagination.isLoading || !parentCommentsPagination.hasMore) {
       return;
     }
 
@@ -60,7 +60,7 @@ export function useFeedDetailCommentPagination({
     }));
 
     try {
-      const page = await fetchFeedParentCommentsPage(feedRouteParams, {
+      const page = await fetchPostParentCommentsPage(postRouteParams, {
         cursor: cursor ?? parentCommentsPagination.nextCursor,
       });
 
@@ -88,12 +88,12 @@ export function useFeedDetailCommentPagination({
       }));
       throw error;
     }
-  }, [feedRouteParams, parentCommentsPagination.hasMore, parentCommentsPagination.isLoading, parentCommentsPagination.nextCursor, setCurrentNews]);
+  }, [postRouteParams, parentCommentsPagination.hasMore, parentCommentsPagination.isLoading, parentCommentsPagination.nextCursor, setCurrentNews]);
 
   const loadNextRepliesPage = useCallback(async ({ cursor } = {}) => {
     const commentId = selectedCommentId;
     const pagination = commentId ? repliesPaginationByCommentId[commentId] : null;
-    if (!feedRouteParams || !commentId || pagination?.isLoading || !pagination?.hasMore) {
+    if (!postRouteParams || !commentId || pagination?.isLoading || !pagination?.hasMore) {
       return;
     }
 
@@ -107,7 +107,7 @@ export function useFeedDetailCommentPagination({
     }));
 
     try {
-      const page = await fetchFeedCommentRepliesPage(feedRouteParams, commentId, {
+      const page = await fetchPostCommentRepliesPage(postRouteParams, commentId, {
         cursor: cursor ?? pagination.nextCursor,
       });
 
@@ -147,10 +147,10 @@ export function useFeedDetailCommentPagination({
       }));
       throw error;
     }
-  }, [feedRouteParams, repliesPaginationByCommentId, selectedCommentId, setCurrentNews]);
+  }, [postRouteParams, repliesPaginationByCommentId, selectedCommentId, setCurrentNews]);
 
   const parentCommentsPaginationObserver = useAutomaticPagination({
-    enabled: Boolean(feedRouteParams && parentCommentsPagination.nextCursor) && conversationMode !== "contribution",
+    enabled: Boolean(postRouteParams && parentCommentsPagination.nextCursor) && conversationMode !== "contribution",
     hasMore: parentCommentsPagination.hasMore,
     isLoading: parentCommentsPagination.isLoading,
     cursor: parentCommentsPagination.nextCursor,
@@ -159,7 +159,7 @@ export function useFeedDetailCommentPagination({
   });
 
   const repliesPaginationObserver = useAutomaticPagination({
-    enabled: Boolean(feedRouteParams && selectedCommentId && selectedCommentPagination?.nextCursor),
+    enabled: Boolean(postRouteParams && selectedCommentId && selectedCommentPagination?.nextCursor),
     hasMore: Boolean(selectedCommentPagination?.hasMore),
     isLoading: Boolean(selectedCommentPagination?.isLoading),
     cursor: selectedCommentPagination?.nextCursor ?? null,
@@ -197,4 +197,4 @@ export function useFeedDetailCommentPagination({
   };
 }
 
-export default useFeedDetailCommentPagination;
+export default usePostDetailCommentPagination;

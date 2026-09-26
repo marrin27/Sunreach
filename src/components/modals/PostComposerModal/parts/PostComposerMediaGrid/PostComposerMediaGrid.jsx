@@ -16,7 +16,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * enabled.
  * @returns {import("react").ReactElement|null} Media grid or null when empty.
  */
-export default function FeedComposerMediaGrid({
+export default function PostComposerMediaGrid({
   items,
   onCrop,
   onRemove,

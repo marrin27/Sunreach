@@ -1,15 +1,15 @@
 import { MediaCropModal } from "../MediaCropModal";
 import {
-  FEED_COMPOSER_MODAL_ARIA_LABEL,
-  FEED_COMPOSER_MODAL_TITLE,
+  POST_COMPOSER_MODAL_ARIA_LABEL,
+  POST_COMPOSER_MODAL_TITLE,
 } from "./config/postComposerConfig";
-import { isOpinionPresetFeed } from "./state/postComposerDraft";
+import { isOpinionPresetPost } from "./state/postComposerDraft";
 import styles from "./PostComposerModal.module.css";
-import { FeedComposerProvider } from "./context/PostComposerContext";
-import useFeedComposerController from "./hooks/usePostComposerController";
-import FeedComposerEntriesList from "./parts/PostComposerEntriesList/PostComposerEntriesList";
-import FeedComposerHeaderBar from "./parts/PostComposerHeaderBar/PostComposerHeaderBar";
-import FeedComposerModalShell from "./parts/PostComposerModalShell/PostComposerModalShell";
+import { PostComposerProvider } from "./context/PostComposerContext";
+import usePostComposerController from "./hooks/usePostComposerController";
+import PostComposerEntriesList from "./parts/PostComposerEntriesList/PostComposerEntriesList";
+import PostComposerHeaderBar from "./parts/PostComposerHeaderBar/PostComposerHeaderBar";
+import PostComposerModalShell from "./parts/PostComposerModalShell/PostComposerModalShell";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
@@ -27,7 +27,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {Function} props.onClose Close callback.
  * @param {Function} props.onPublish Publish callback receiving the composer
  * payload.
- * @param {object|null} props.presetFeed Existing post entity when editing.
+ * @param {object|null} props.presetPost Existing post entity when editing.
  * @param {object} props.currentUser Current user data used for the avatar.
  * @param {object|null} [props.forumContext=null] Optional forum publishing
  * constraints.
@@ -35,34 +35,34 @@ import { useI18n } from "@/i18n/I18nContext";
  * @returns {import("react").ReactElement|null} Composer modal or null when
  * closed.
  */
-export default function FeedComposerModal({
+export default function PostComposerModal({
   isOpen,
   title,
   ariaLabel,
   onClose,
   onPublish,
-  presetFeed,
+  presetPost,
   currentUser,
   forumContext = null,
   availableForums = [],
 }) {
   const { t } = useI18n();
-  const isEditingPreset = Boolean(presetFeed?.id);
-  const isOpinionEditPreset = isEditingPreset && isOpinionPresetFeed(presetFeed);
+  const isEditingPreset = Boolean(presetPost?.id);
+  const isOpinionEditPreset = isEditingPreset && isOpinionPresetPost(presetPost);
   const resolvedTitle =
     title ??
     (isEditingPreset
       ? isOpinionEditPreset
         ? t("composer.editOpinionTitle", {}, "Edit opinion")
         : t("composer.editNewsTitle", {}, "Edit news")
-      : t(FEED_COMPOSER_MODAL_TITLE, {}, "Create post"));
+      : t(POST_COMPOSER_MODAL_TITLE, {}, "Create post"));
   const resolvedAriaLabel =
-    ariaLabel ?? t(FEED_COMPOSER_MODAL_ARIA_LABEL, {}, "Create post");
-  const { state, derived, actions, refs } = useFeedComposerController({
+    ariaLabel ?? t(POST_COMPOSER_MODAL_ARIA_LABEL, {}, "Create post");
+  const { state, derived, actions, refs } = usePostComposerController({
     isOpen,
     onClose,
     onPublish,
-    presetFeed,
+    presetPost,
     forumContext,
     availableForums,
   });
@@ -81,7 +81,7 @@ export default function FeedComposerModal({
 
   return (
     <>
-      <FeedComposerProvider
+      <PostComposerProvider
         state={state}
         derived={derived}
         actions={actions}
@@ -95,14 +95,14 @@ export default function FeedComposerModal({
                 {currentUser?.initials ?? "TU"}
               </span>
               <div className={styles.composerFields}>
-                <FeedComposerHeaderBar
+                <PostComposerHeaderBar
                   state={state}
                   derived={derived}
                   actions={actions}
                   refs={refs}
                   data={{ availableForums }}
                 />
-                <FeedComposerEntriesList
+                <PostComposerEntriesList
                   state={state}
                   derived={derived}
                   actions={actions}
@@ -112,7 +112,7 @@ export default function FeedComposerModal({
             </div>
           </form>
         </PostComposerModalShell>
-      </FeedComposerProvider>
+      </PostComposerProvider>
       {cropModalState ? (
         <MediaCropModal
           isOpen={Boolean(cropModalState)}

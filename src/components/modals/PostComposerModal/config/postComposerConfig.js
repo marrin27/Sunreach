@@ -1,9 +1,9 @@
 import { translateStatic } from "@/i18n/translation";
 
-export const FEED_COMPOSER_MODAL_TITLE = "composer.createNewsTitle";
-export const FEED_COMPOSER_MODAL_ARIA_LABEL = "composer.addNewsAriaLabel";
+export const POST_COMPOSER_MODAL_TITLE = "composer.createNewsTitle";
+export const POST_COMPOSER_MODAL_ARIA_LABEL = "composer.addNewsAriaLabel";
 
-export const FEED_COMPOSER_LIMITS = {
+export const POST_COMPOSER_LIMITS = {
   contentMaxLength: 1000,
   mediaMaxItems: 4,
 };

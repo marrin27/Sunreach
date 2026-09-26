@@ -3,7 +3,7 @@ import { useCallback, useRef, useState } from "react";
 import {
   CROP_RATIO_OPTIONS,
   findCropOptionByAspect,
-  FEED_COMPOSER_LIMITS,
+  POST_COMPOSER_LIMITS,
 } from "../config/postComposerConfig";
 import {
   getMediaValidationMessage,
@@ -40,7 +40,7 @@ function revokeComposerPreviewUrl(previewUrl) {
  * entry or the root entry.
  * @returns {object} Crop state, file input ref, and media action handlers.
  */
-export default function useFeedComposerMedia({
+export default function usePostComposerMedia({
   showFeedback,
   updateComposerEntry,
   updateComposerEntryByIndex,
@@ -104,7 +104,7 @@ export default function useFeedComposerMedia({
       const uploadedFiles = uploadResults.filter(Boolean);
 
       updateComposerEntry((draft) => {
-        const remainingSlots = Math.max(0, FEED_COMPOSER_LIMITS.mediaMaxItems - draft.mediaItems.length);
+        const remainingSlots = Math.max(0, POST_COMPOSER_LIMITS.mediaMaxItems - draft.mediaItems.length);
         const filesToInclude = uploadedFiles.slice(0, remainingSlots);
 
         return {

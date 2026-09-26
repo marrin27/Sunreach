@@ -1,7 +1,7 @@
 export { default } from "./PostComposerModal.jsx";
-export { default as FeedComposerModal } from "./PostComposerModal.jsx";
+export { default as PostComposerModal } from "./PostComposerModal.jsx";
 export {
-  buildComposerDraftFromFeed,
+  buildComposerDraftFromPost,
   createComposerDraft,
   createComposerEntry,
   resolveComposerLinkItems,
@@ -9,7 +9,7 @@ export {
 } from "./state/postComposerDraft.js";
 export {
   CROP_RATIO_OPTIONS,
-  FEED_COMPOSER_MODAL_TITLE,
-  FEED_COMPOSER_MODAL_ARIA_LABEL,
+  POST_COMPOSER_MODAL_TITLE,
+  POST_COMPOSER_MODAL_ARIA_LABEL,
   findCropOptionByAspect,
 } from "./config/postComposerConfig.js";

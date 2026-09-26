@@ -1,18 +1,18 @@
 import styles from "./Home.module.css";
-import { FeedItemList, NewsDetailPanel } from "@/components/posts";
-import ForumHomeFeedSection from "@/components/posts/forumHome/ForumHomePostSection";
+import { PostItemList, NewsDetailPanel } from "@/components/posts";
+import ForumHomePostSection from "@/components/posts/forumHome/ForumHomePostSection";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
-import FeedComposerModal from "@/components/modals/PostComposerModal";
+import PostComposerModal from "@/components/modals/PostComposerModal";
 import EntityFilterBar from "@/components/bars/EntityFilterBar/EntityFilterBar";
 import ContextNoticeBar from "@/components/bars/ContextNoticeBar";
 import { TabsNav } from "@/components/menus/TabsNav";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
-import { FeedProfileProvider } from "@/components/posts/shared/context/PostProfileContext";
+import { PostProfileProvider } from "@/components/posts/shared/context/PostProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import HomeAside from "./parts/HomeAside/HomeAside";import { useI18n } from "@/i18n/I18nContext";
-import { HOME_FEED_TABS, normalizeHomeFeedTab } from "@/application/routing/tabs/homePostTabs";
+import { HOME_POST_TABS, normalizeHomePostTab } from "@/application/routing/tabs/homePostTabs";
 import {
   getCurrentUser,
 } from "./feature-data";
@@ -33,7 +33,7 @@ import { useHomeController } from "./hooks";
  * @param {string} [props.initialSelectedOpinionId] - Initial selected opinion ID.
  * @param {Function} [props.onRememberState] - Callback to remember state.
  * @param {boolean} [props.renderOnlyComposer=false] - Whether to render only the composer.
- * @param {Object} [props.composerPresetFeed] - Preset news for composer.
+ * @param {Object} [props.composerPresetPost] - Preset news for composer.
  * @param {Object} [props.composerForumContext] - Forum context for composer.
  * @returns {import("react").ReactElement} The HomePage component.
  */
@@ -46,7 +46,7 @@ export default function HomePage({
   initialSelectedOpinionId,
   onRememberState,
   renderOnlyComposer = false,
-  composerPresetFeed = null,
+  composerPresetPost = null,
   composerForumContext = null,
 } = {}) {
   const { t } = useI18n();
@@ -59,8 +59,8 @@ export default function HomePage({
     initialSelectedOpinionId ?? viewStateScope?.initialSelectedOpinionId ?? null;
   const resolvedRememberState =
     onRememberState ?? viewStateScope?.onRememberState;
-  const resolvedInitialActiveFeedTab = normalizeHomeFeedTab(
-    viewStateScope?.initialActiveFeedTab ?? "following"
+  const resolvedInitialActivePostTab = normalizeHomePostTab(
+    viewStateScope?.initialActivePostTab ?? "following"
   );
   const {
     onNavigateSection,
@@ -73,25 +73,25 @@ export default function HomePage({
     shouldRenderFullLayout,
     scrollContainerRef,
     asideRef,
-    selectedFeedEntity,
+    selectedPostEntity,
     detailConversationMode,
     isLoadingNews,
     newsError,
     subscriptions,
     activeSubscription,
     timelineNews,
-    activeFeedTab,
-    activeForumFeed,
-    activeForumFeedId,
-    feedForumItems,
-    homeFeedNews,
+    activePostTab,
+    activeForumPost,
+    activeForumPostId,
+    postForumItems,
+    homePostNews,
     featuredSources,
     topExploreTrends,
     isModalOpen,
     activeComposerPreset,
     availableForumTargets,
-    feedItemType,
-    homeFeedBehaviorContract,
+    postItemType,
+    homePostBehaviorContract,
     createNewsComment,
     handleNavClick,
     handleOpenModal,
@@ -100,8 +100,8 @@ export default function HomePage({
     handleDetailNewsUpdate,
     handleEditNews,
     handleToggleSubscription,
-    handleSelectFeedTab,
-    setActiveForumFeedId,
+    handleSelectPostTab,
+    setActiveForumPostId,
     handleOpenSubscriptionsPanel,
     handleOpenExplore,
     handleOpenFeaturedSourceProfile,
@@ -118,24 +118,24 @@ export default function HomePage({
     initialSelectedOpinionId: resolvedInitialSelectedOpinionId,
     onRememberState: resolvedRememberState,
     renderOnlyComposer,
-    composerPresetFeed,
+    composerPresetPost,
     composerForumContext,
     routeIdentity: viewStateScope?.routeKey ?? "home:following",
     onNavigateSection,
     onLogout,
     onOpenProfile,
     onSubmitGlobalSearch,
-    initialActiveFeedTab: resolvedInitialActiveFeedTab,
+    initialActivePostTab: resolvedInitialActivePostTab,
   });
 
   const currentUser = getCurrentUser();
 
   const homeMain = (
     <section className={styles.post} aria-label={t("home.postSectionLabel", {}, "Most recent news")}>
-      {selectedFeedEntity ? (
+      {selectedPostEntity ? (
         <NewsDetailPanel
-          className={styles.feedDetail}
-          news={selectedFeedEntity}
+          className={styles.postDetail}
+          news={selectedPostEntity}
           backButtonAriaLabel={t("aria.backToHome", {}, "Back to home")}
           onBack={handleCloseNewsDetail}
           onCreateComment={createNewsComment}
@@ -147,7 +147,7 @@ export default function HomePage({
         />
       ) : (
         <>
-          <div className={styles.feedTimeline}>
+          <div className={styles.postTimeline}>
             <button
               type="button"
               className={styles.composerLauncher}
@@ -170,13 +170,13 @@ export default function HomePage({
               </span>
             </button>
             <TabsNav
-              tabs={HOME_FEED_TABS}
+              tabs={HOME_POST_TABS}
               variant="menu-panel"
-              activeTab={activeFeedTab}
-              onTabChange={handleSelectFeedTab}
+              activeTab={activePostTab}
+              onTabChange={handleSelectPostTab}
               ariaLabel={t("home.postTabsAria", {}, "Post type in home")}
             />
-            {activeFeedTab === "following" ? (
+            {activePostTab === "following" ? (
               <>
                 <EntityFilterBar
                   items={subscriptions}
@@ -199,8 +199,8 @@ export default function HomePage({
                     onAction={() => handleToggleSubscription(activeSubscription.id)}
                   />
                 ) : null}
-                <FeedItemList
-                  type={feedItemType}
+                <PostItemList
+                  type={postItemType}
                   items={timelineNews}
                   isLoading={isLoadingNews}
                   error={newsError}
@@ -215,23 +215,23 @@ export default function HomePage({
                   emptyIconLabel={t("home.emptyIconAria", {}, "News")}
                   emptyActionLabel={t("home.exploreNews", {}, "Explore news")}
                   onEmptyAction={() => onNavigateSection?.("Explore")}
-                  feedBehaviorContract={{
-                    ...homeFeedBehaviorContract,
+                  postBehaviorContract={{
+                    ...homePostBehaviorContract,
                     onOpenProfile: handleProfileOpen,
                   }}
                   onEditNews={handleEditNews}
                 />
               </>
             ) : (
-              <ForumHomeFeedSection
-                activeForumFeed={activeForumFeed}
-                activeForumFeedId={activeForumFeedId}
-                feedForumItems={feedForumItems}
-                setActiveForumFeedId={setActiveForumFeedId}
-                homeFeedNews={homeFeedNews}
+              <ForumHomePostSection
+                activeForumPost={activeForumPost}
+                activeForumPostId={activeForumPostId}
+                postForumItems={postForumItems}
+                setActiveForumPostId={setActiveForumPostId}
+                homePostNews={homePostNews}
                 onOpenProfile={handleProfileOpen}
-                feedBehaviorContract={{
-                  ...homeFeedBehaviorContract,
+                postBehaviorContract={{
+                  ...homePostBehaviorContract,
                   onOpenProfile: handleProfileOpen,
                 }}
                 emptyMessage={t("home.emptyForumNews", {}, "No news in your forums yet.")}
@@ -267,7 +267,7 @@ export default function HomePage({
         onLogout: handleLogout,
       }}
     >
-      <FeedProfileProvider onOpenProfile={handleProfileOpen}>
+      <PostProfileProvider onOpenProfile={handleProfileOpen}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={homeMain}
@@ -279,16 +279,16 @@ export default function HomePage({
           contentClassName={styles.contentArea}
           asideClassName={styles.asideRail}
         />
-      </FeedProfileProvider>
+      </PostProfileProvider>
     </SidebarActionsProvider>
   ) : null;
 
   const composerModal = (
-    <FeedComposerModal
+    <PostComposerModal
       isOpen={isModalOpen}
       onClose={handleCloseModal}
       onPublish={publishComposer}
-      presetFeed={activeComposerPreset}
+      presetPost={activeComposerPreset}
       currentUser={currentUser}
       forumContext={composerForumContext}
       availableForums={availableForumTargets}

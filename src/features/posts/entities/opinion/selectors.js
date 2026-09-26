@@ -1,6 +1,6 @@
 import { normalizeUserHandle } from "../../../user/repositories/normalizers";
 import { toNewsTimestamp } from "@/contracts/dateContract";
-import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../repositories/postDocument.repository.mock";
+import { listPostDocuments, adaptPostDocumentToUiEntity } from "../../repositories/postDocument.repository.mock";
 
 function normalizeForumToken(value) {
   return decodeURIComponent(String(value ?? "").trim().toLowerCase()).replace(/\+/g, "-");
@@ -12,9 +12,9 @@ function normalizeForumToken(value) {
  * @returns {Array<Object>} Opinion UI entities adapted from post documents.
  */
 function buildMockOpinions() {
-  return listFeedDocuments()
+  return listPostDocuments()
     .filter((post) => post.type === "opinion")
-    .map(adaptFeedDocumentToUiEntity);
+    .map(adaptPostDocumentToUiEntity);
 }
 
 /**

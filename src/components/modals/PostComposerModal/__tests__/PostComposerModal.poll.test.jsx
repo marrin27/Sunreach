@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
 import { I18nProvider } from "@/i18n/I18nContext";
-import FeedComposerModal from "../PostComposerModal";
+import PostComposerModal from "../PostComposerModal";
 
 const currentUser = {
   displayName: "Newsroom 24/7",
@@ -17,7 +17,7 @@ function renderComposer(props = {}) {
   const renderResult = render(
     <I18nProvider>
       <FeedbackProvider>
-        <FeedComposerModal
+        <PostComposerModal
           isOpen
           currentUser={currentUser}
           onClose={onClose}

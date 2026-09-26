@@ -29,12 +29,12 @@ import useProfileNavigation from "@/hooks/useProfileNavigation";
 import useRememberState from "@/hooks/useRememberState";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useDetailSelection from "@/hooks/useDetailSelection";
-import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { translateStatic } from "@/i18n/translation";
 import { ROUTE_PATHS } from "@/application/routing/paths";
-import { createTrendDetailFeedBehaviorContract } from "../adapters/trendDetailPostAdapter";
+import { createTrendDetailPostBehaviorContract } from "../adapters/trendDetailPostAdapter";
 import { formatRelativeTime } from "@/utils/date";
 
 export const TREND_DETAIL_CONVERSATION_TABS = [
@@ -80,7 +80,7 @@ export default function useTrendDetailController({
     openDetail,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: initialSelectedNewsId });
-  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { closePostDetail, openPostDetail } = usePostInteraction();
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
@@ -255,10 +255,10 @@ export default function useTrendDetailController({
     onCloseTrend?.();
   };
 
-  const trendFeedBehaviorContract = useMemo(
+  const trendPostBehaviorContract = useMemo(
     () =>
-      createTrendDetailFeedBehaviorContract({
-        openFeedDetail,
+      createTrendDetailPostBehaviorContract({
+        openPostDetail,
         originPath: ROUTE_PATHS.trend(trendId),
         rememberTrendState,
         // Post detail opens through the shared route contract, but the trend
@@ -266,7 +266,7 @@ export default function useTrendDetailController({
         beforeOpen: () => setInlineComposerVisible(true),
         onFallbackDetail: (news, options = {}) => openDetail(news.id, options),
       }),
-    [openDetail, openFeedDetail, rememberTrendState, trendId]
+    [openDetail, openPostDetail, rememberTrendState, trendId]
   );
 
   const handleEditNews = (news) => {
@@ -280,13 +280,13 @@ export default function useTrendDetailController({
       originSection: "Explore",
       stateSnapshot: snapshot,
       originTrendId: trendId,
-      presetFeed: news,
+      presetPost: news,
     });
   };
 
   const handleCloseNewsDetail = () => {
     setInlineComposerVisible(true);
-    closeFeedDetail?.();
+    closePostDetail?.();
     closeDetail();
   };
 
@@ -335,7 +335,7 @@ export default function useTrendDetailController({
     scrollAreaRef,
     selectedNews,
     setInlineComposerVisible,
-    trendFeedBehaviorContract,
+    trendPostBehaviorContract,
     trendNews,
   };
 }

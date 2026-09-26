@@ -1,4 +1,4 @@
-import { FEED_COMPOSER_LIMITS } from "../config/postComposerConfig";
+import { POST_COMPOSER_LIMITS } from "../config/postComposerConfig";
 
 /**
  * Normalizes free-form composer text before validation or payload creation.
@@ -32,7 +32,7 @@ export function getComposerEntries(draft = {}) {
 export function evaluateComposerEntry(entry = {}) {
   const mediaItems = Array.isArray(entry.mediaItems) ? entry.mediaItems : [];
   const linkItems = Array.isArray(entry.linkItems) ? entry.linkItems : [];
-  const limitedMediaItems = mediaItems.slice(0, FEED_COMPOSER_LIMITS.mediaMaxItems);
+  const limitedMediaItems = mediaItems.slice(0, POST_COMPOSER_LIMITS.mediaMaxItems);
   const hasAttachments = limitedMediaItems.length > 0 || linkItems.length > 0;
   const contentIsEmpty = !normalizeComposerText(entry.contentValue);
   const attachmentsAreEmpty = !hasAttachments;
@@ -164,7 +164,7 @@ export function buildComposerPagePayload(page = {}, index, { timestampFactory = 
  * to create deterministic page ids in tests.
  * @returns {object} Publish payload.
  */
-export function buildFeedComposerPayload({
+export function buildPostComposerPayload({
   composerDraft = {},
   composerMode,
   opinionType,

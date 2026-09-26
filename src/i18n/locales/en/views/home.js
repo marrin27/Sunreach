@@ -4,13 +4,13 @@
  * @type {Record<string, unknown>}
  */
 const home = {
-  feedSectionLabel: "Latest news",
+  postSectionLabel: "Latest news",
   neighborhoodTrendsTitle: "Neighborhood trends",
   featuredSourcesTitle: "Featured sources",
   subscriptionFilterLabel: "Following",
   noSubscriptionsLabel: "You don't follow any sources yet.",
   showingNewsFrom: "Showing news from",
-  feedTabsAria: "Post type at home",
+  postTabsAria: "Post type at home",
   viewAllSources: "View all",
   removeFilterLabel: "Remove filter",
   removeFilterAria: "Remove post filter",

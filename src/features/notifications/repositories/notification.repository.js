@@ -7,10 +7,10 @@
  */
 import { buildMockNews } from "../../posts/entities/news/selectors";
 import {
-  adaptCanonicalFeedToMockNews,
+  adaptCanonicalPostToMockNews,
   canonicalUsersById,
   getCanonicalCommentById,
-  getCanonicalFeedById,
+  getCanonicalPostById,
   NOTIFICATION_NEWS_SEED_DATE,
   NOTIFICATION_SOURCE_HANDLES,
   NOTIFICATION_TEMPLATES,
@@ -77,9 +77,9 @@ function findReply(comment, replyId) {
  * @returns {Object} Notification payload before user hydration and validation.
  */
 function resolveNotificationPayload(template, news) {
-  const canonicalFeed = getCanonicalFeedById(template.source?.feedId);
-  const sourceNews = canonicalFeed
-    ? adaptCanonicalFeedToMockNews(canonicalFeed)
+  const canonicalPost = getCanonicalPostById(template.source?.postId);
+  const sourceNews = canonicalPost
+    ? adaptCanonicalPostToMockNews(canonicalPost)
     : findNews(news, template.source?.newsId);
 
   if (template.source?.kind === "reply") {

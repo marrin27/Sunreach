@@ -9,7 +9,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
  *
  * @returns {object} Dropdown state, trigger/list refs, and open/close actions.
  */
-export default function useFeedComposerDropdowns() {
+export default function usePostComposerDropdowns() {
   const [isOpinionTypeListOpen, setIsOpinionTypeListOpen] = useState(false);
   const [opinionTypeListStyle, setOpinionTypeListStyle] = useState(null);
   const opinionTypeButtonRef = useRef(null);

@@ -21,7 +21,7 @@ import { uploadMediaFile } from "@/features/media/repositories";
  * @param {React.RefObject<HTMLElement>} config.scrollContainerRef - Scroll container scrolled to top when opening a contribution.
  * @returns {Object} Composer state, derived labels, and its handlers.
  */
-export function useFeedDetailComposer({
+export function usePostDetailComposer({
   currentNews,
   setCurrentNews,
   resolvedAllowContribution,
@@ -299,4 +299,4 @@ export function useFeedDetailComposer({
   };
 }
 
-export default useFeedDetailComposer;
+export default usePostDetailComposer;

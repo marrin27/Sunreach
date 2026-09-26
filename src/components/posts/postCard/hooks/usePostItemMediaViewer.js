@@ -15,7 +15,7 @@ import { useMediaPlayback } from "@/components/posts/media/context/MediaPlayback
  * @returns {object} Viewer state, navigation handlers, comment toggle, and
  * playback update helper.
  */
-export function useFeedItemMediaViewer(mediaItems = [], newsId = null) {
+export function usePostItemMediaViewer(mediaItems = [], newsId = null) {
   const [isMediaViewerOpen, setIsMediaViewerOpen] = useState(false);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [showViewerComments, setShowViewerComments] = useState(false);

@@ -1,33 +1,33 @@
 import {
-  FEED_INTERACTION_ACTION,
-  FEED_INTERACTION_RESULT,
-  resolveFeedInteraction,
+  POST_INTERACTION_ACTION,
+  POST_INTERACTION_RESULT,
+  resolvePostInteraction,
 } from "@/components/posts/behavior/PostInteractionRouter";
 import {
-  expectOpenFeedDetailCall,
+  expectOpenPostDetailCall,
 } from "@/test-utils/posts/postAdapterContractTestUtils";
-import { createHomeFeedBehaviorContract } from "../HomePostAdapter";
+import { createHomePostBehaviorContract } from "../HomePostAdapter";
 
 describe("HomePostAdapter", () => {
   it("card uses the contract to open detail", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
-    const contract = createHomeFeedBehaviorContract({
-      openFeedDetail,
+    const openPostDetail = jest.fn(() => ({ opened: true }));
+    const contract = createHomePostBehaviorContract({
+      openPostDetail,
       rememberHomeState: jest.fn(),
       captureDetailReturnSnapshot: jest.fn(),
       setSelectedNewsId: jest.fn(),
     });
     const news = { id: "news-home-1" };
 
-    const interaction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.card,
+    const interaction = resolvePostInteraction({
+      action: POST_INTERACTION_ACTION.card,
       entity: news,
       contract,
     });
     interaction.contract.onOpenDetail(news);
 
-    expect(interaction.type).toBe(FEED_INTERACTION_RESULT.openDetail);
-    expectOpenFeedDetailCall(openFeedDetail, {
+    expect(interaction.type).toBe(POST_INTERACTION_RESULT.openDetail);
+    expectOpenPostDetailCall(openPostDetail, {
       entityType: "news",
       entity: news,
       options: {},
@@ -35,9 +35,9 @@ describe("HomePostAdapter", () => {
   });
 
   it("media uses the contract to open media route", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
-    const contract = createHomeFeedBehaviorContract({
-      openFeedDetail,
+    const openPostDetail = jest.fn(() => ({ opened: true }));
+    const contract = createHomePostBehaviorContract({
+      openPostDetail,
       rememberHomeState: jest.fn(),
       captureDetailReturnSnapshot: jest.fn(),
       setSelectedNewsId: jest.fn(),
@@ -45,16 +45,16 @@ describe("HomePostAdapter", () => {
     const news = { id: "news-home-1" };
     const media = { id: "media-home-1", type: "video" };
 
-    const interaction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.media,
+    const interaction = resolvePostInteraction({
+      action: POST_INTERACTION_ACTION.media,
       entity: news,
       media,
       contract,
     });
     interaction.contract.onOpenMedia(news, media);
 
-    expect(interaction.type).toBe(FEED_INTERACTION_RESULT.openMedia);
-    expectOpenFeedDetailCall(openFeedDetail, {
+    expect(interaction.type).toBe(POST_INTERACTION_RESULT.openMedia);
+    expectOpenPostDetailCall(openPostDetail, {
       entityType: "news",
       entity: news,
       options: {

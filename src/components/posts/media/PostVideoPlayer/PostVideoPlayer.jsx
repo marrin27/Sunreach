@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import styles from "./PostVideoPlayer.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import FeedVideoControls from "../PostVideoControls";
+import PostVideoControls from "../PostVideoControls";
 
 /**
  * Renders the post video player used by inline cards and the media viewer.
@@ -28,7 +28,7 @@ import FeedVideoControls from "../PostVideoControls";
  * @param {boolean} props.shouldPlay Controlled play state.
  * @returns {import("react").ReactElement} Video player.
  */
-export default function FeedVideoPlayer({
+export default function PostVideoPlayer({
   source,
   poster,
   alt = "Post video",
@@ -555,7 +555,7 @@ export default function FeedVideoPlayer({
             </div>
           )
         ) : (
-          <FeedVideoControls
+          <PostVideoControls
             className={controlBarClassNames}
             controlsWidth={controlsWidth}
             currentTime={currentTime}

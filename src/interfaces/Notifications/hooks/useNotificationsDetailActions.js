@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 
 function logNotificationsDebug() {}
 
@@ -16,7 +16,7 @@ function logNotificationsDebug() {}
  * @param {Object|null} options.detailOrigin - Route origin payload for closing detail.
  * @param {Map<string, Object>} options.newsById - News lookup used to validate targets.
  * @param {Function} [options.rememberSnapshot] - Persists the current list state.
- * @param {{type: string, id: string}|null} [options.selectedFeedSelection] - Active route selection.
+ * @param {{type: string, id: string}|null} [options.selectedPostSelection] - Active route selection.
  * @param {Function} options.setActiveTab - Active tab setter.
  * @returns {Object} Selected news/comment state and notification detail handlers.
  */
@@ -24,18 +24,18 @@ export default function useNotificationsDetailActions({
   detailOrigin,
   newsById,
   rememberSnapshot,
-  selectedFeedSelection,
+  selectedPostSelection,
   setActiveTab,
 }) {
-  const { closeFeedDetail, openNewsDetail } = useFeedInteraction();
+  const { closePostDetail, openNewsDetail } = usePostInteraction();
   const [selectedCommentId, setSelectedCommentId] = useState(null);
   const [selectedNewsIdFallback, setSelectedNewsIdFallback] = useState(null);
-  const selectedEntityType = selectedFeedSelection?.type ?? null;
+  const selectedEntityType = selectedPostSelection?.type ?? null;
   // Route-backed selections are authoritative, but local fallback keeps the
   // embedded detail working in shells that have not moved selection into route state.
   const selectedNewsId =
     selectedEntityType === "news"
-      ? selectedFeedSelection?.id ?? null
+      ? selectedPostSelection?.id ?? null
       : selectedNewsIdFallback ?? null;
 
   const selectedNews = useMemo(() => {
@@ -99,10 +99,10 @@ export default function useNotificationsDetailActions({
     const hostSnapshot = rememberSnapshot?.({
       selectedNewsId: null,
       selectedOpinionId: null,
-      feedSelection: null,
-      selectedFeedEntity: null,
+      postSelection: null,
+      selectedPostEntity: null,
     });
-    closeFeedDetail?.({
+    closePostDetail?.({
       detailOrigin: {
         ...(detailOrigin ?? {}),
         ...(hostSnapshot ? { originSnapshot: hostSnapshot } : {}),
@@ -110,7 +110,7 @@ export default function useNotificationsDetailActions({
     });
     setSelectedCommentId(null);
     setSelectedNewsIdFallback(null);
-  }, [closeFeedDetail, detailOrigin, rememberSnapshot]);
+  }, [closePostDetail, detailOrigin, rememberSnapshot]);
 
   const handleTabChange = useCallback(
     ({ tabId, activeTab, scrollContainerRef }) => {

@@ -1,19 +1,19 @@
-import { expectOpenFeedDetailCall } from "../../../../../test-utils/posts/postAdapterContractTestUtils";
-import { createTrendDetailFeedBehaviorContract } from "../trendDetailPostAdapter";
+import { expectOpenPostDetailCall } from "../../../../../test-utils/posts/postAdapterContractTestUtils";
+import { createTrendDetailPostBehaviorContract } from "../trendDetailPostAdapter";
 
 describe("trendDetailPostAdapter", () => {
   it("card-click opens detail with trend origin", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    const openPostDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "trend-news-1" };
-    const contract = createTrendDetailFeedBehaviorContract({
-      openFeedDetail,
+    const contract = createTrendDetailPostBehaviorContract({
+      openPostDetail,
       originPath: "/explore/trend/clima",
       rememberTrendState: jest.fn(),
     });
 
     contract.onOpenDetail(news);
 
-    expectOpenFeedDetailCall(openFeedDetail, {
+    expectOpenPostDetailCall(openPostDetail, {
       entityType: "news",
       entity: news,
       options: {
@@ -23,17 +23,17 @@ describe("trendDetailPostAdapter", () => {
   });
 
   it("media-click opens media preserving trend origin", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    const openPostDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "trend-news-1" };
-    const contract = createTrendDetailFeedBehaviorContract({
-      openFeedDetail,
+    const contract = createTrendDetailPostBehaviorContract({
+      openPostDetail,
       originPath: "/explore/trend/clima",
       rememberTrendState: jest.fn(),
     });
 
     contract.onOpenMedia(news, { id: "trend-media-1", type: "video" });
 
-    expectOpenFeedDetailCall(openFeedDetail, {
+    expectOpenPostDetailCall(openPostDetail, {
       entityType: "news",
       entity: news,
       options: {

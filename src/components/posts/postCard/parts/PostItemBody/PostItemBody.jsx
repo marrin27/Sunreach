@@ -1,11 +1,11 @@
 import { getCurrentUser } from "@/features/user/repositories";
 import partStyles from "./PostItemBody.module.css";
-import FeedItemActions from "../../../actions/PostItemActionsBar";
+import PostItemActions from "../../../actions/PostItemActionsBar";
 import { useI18n } from "@/i18n/I18nContext";
-import { buildFeedItemActions } from "../../../actions/actionsFactory";
-import FeedItemMediaGrid from "../PostItemMediaGrid/PostItemMediaGrid";
-import FeedItemLinkPreviews from "../PostItemLinkPreviews/PostItemLinkPreviews";
-import FeedCommunityNote from "../../../shared/PostCommunityNote/PostCommunityNote";
+import { buildPostItemActions } from "../../../actions/actionsFactory";
+import PostItemMediaGrid from "../PostItemMediaGrid/PostItemMediaGrid";
+import PostItemLinkPreviews from "../PostItemLinkPreviews/PostItemLinkPreviews";
+import PostCommunityNote from "../../../shared/PostCommunityNote/PostCommunityNote";
 import { getReputationState } from "../../../news/reputationState";
 
 /**
@@ -18,7 +18,7 @@ import { getReputationState } from "../../../news/reputationState";
  *
  * @param {object} props
  * @param {object} props.item Domain post entity.
- * @param {object} props.feedItem Normalized post-card entity.
+ * @param {object} props.postItem Normalized post-card entity.
  * @param {string} props.bodyText Text content to render.
  * @param {Array<object>} props.links Link preview data.
  * @param {Array<object>} props.normalizedMediaItems Media items for the card
@@ -37,14 +37,14 @@ import { getReputationState } from "../../../news/reputationState";
  * callback.
  * @param {Function} props.onOpenCommunityContribution Community note callback.
  * @param {Function} props.onEditNews Edit callback for current-user items.
- * @param {Function} props.onVoteFeedItem Vote mutation callback.
- * @param {Function} props.onDeleteFeedItemVote Vote deletion callback.
- * @param {Function} props.onRepostFeedItem Repost mutation callback.
+ * @param {Function} props.onVotePostItem Vote mutation callback.
+ * @param {Function} props.onDeletePostItemVote Vote deletion callback.
+ * @param {Function} props.onRepostPostItem Repost mutation callback.
  * @returns {import("react").ReactElement} Post-card body.
  */
-export default function FeedItemBody({
+export default function PostItemBody({
   item,
-  feedItem,
+  postItem,
   bodyText,
   links,
   normalizedMediaItems,
@@ -58,14 +58,14 @@ export default function FeedItemBody({
   onMediaPlaybackStateChange,
   onOpenCommunityContribution,
   onEditNews,
-  onVoteFeedItem,
-  onDeleteFeedItemVote,
-  onRepostFeedItem,
+  onVotePostItem,
+  onDeletePostItemVote,
+  onRepostPostItem,
 }) {
   const { t } = useI18n();
   const reputationState = getReputationState(item);
   const normalizedAuthorHandle =
-    (feedItem?.author?.handle ?? item?.createdBy?.handle ?? item?.handle ?? "")
+    (postItem?.author?.handle ?? item?.createdBy?.handle ?? item?.handle ?? "")
       .toString()
       .toLowerCase();
   const isCurrentUserItem =
@@ -75,27 +75,27 @@ export default function FeedItemBody({
   return (
     <div className={styles.body}>
       {bodyText ? <p className={styles.bodyText}>{bodyText}</p> : null}
-      {config.renderBodyExtras?.({ item, feedItem })}
-      <FeedItemMediaGrid
+      {config.renderBodyExtras?.({ item, postItem })}
+      <PostItemMediaGrid
         mediaItems={normalizedMediaItems}
         onMediaSelect={handleMediaClick}
         classes={styles.mediaClasses}
         imageAriaLabel={t('media.openImageLabel', {}, 'Open enlarged image')}
-        getItemKey={(mediaItem, index) => mediaItem.id ?? `${feedItem.id}-media-${index}`}
+        getItemKey={(mediaItem, index) => mediaItem.id ?? `${postItem.id}-media-${index}`}
         mediaPlaybackState={mediaPlaybackState}
         onMediaPlaybackStateChange={onMediaPlaybackStateChange}
         controlsVariant="full"
       />
 
       {!normalizedMediaItems.length ? (
-        <FeedItemLinkPreviews
+        <PostItemLinkPreviews
           links={links}
           onLinkClick={(event) => event?.stopPropagation()}
           maxItems={1}
         />
       ) : null}
 
-      <FeedCommunityNote
+      <PostCommunityNote
         news={item}
         reputationState={reputationState}
         onClick={(event) => event.stopPropagation()}
@@ -103,18 +103,18 @@ export default function FeedItemBody({
       />
 
       <div className={`${styles.actionsRow} ${partStyles.actionsRow}`.trim()}>
-        <FeedItemActions
+        <PostItemActions
           item={mappedItem}
-          actionItems={buildFeedItemActions("news")}
+          actionItems={buildPostItemActions("news")}
           stats={mappedItem.stats}
           onReply={isInteractive ? () => handleContributionShortcut("comments") : undefined}
           showContributionShortcut={isInteractive}
           onOpenContribution={isInteractive ? () => handleContributionShortcut("contribution") : undefined}
           showEditShortcut={isInteractive && isCurrentUserItem}
           onEditNews={isInteractive ? onEditNews : undefined}
-          onVoteFeedItem={onVoteFeedItem}
-          onDeleteFeedItemVote={onDeleteFeedItemVote}
-          onRepostFeedItem={onRepostFeedItem}
+          onVotePostItem={onVotePostItem}
+          onDeletePostItemVote={onDeletePostItemVote}
+          onRepostPostItem={onRepostPostItem}
         />
       </div>
     </div>

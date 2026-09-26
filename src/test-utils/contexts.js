@@ -1,7 +1,7 @@
 import { FC, ReactNode } from "react";
 
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { FeedInteractionProvider } from "@/components/posts/behavior/context/PostInteractionContext";
+import { PostInteractionProvider } from "@/components/posts/behavior/context/PostInteractionContext";
 import { I18nProvider } from "@/i18n/I18nContext";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 
@@ -14,7 +14,7 @@ interface AppShellValue {
 
 interface ProvidersProps {
   appShell?: AppShellValue;
-  feedInteraction?: { openFeedDetail?: jest.Mock };
+  postInteraction?: { openPostDetail?: jest.Mock };
   viewStateScope?: Record<string, unknown>;
   children: ReactNode;
 }
@@ -26,7 +26,7 @@ export function buildProviders({
     onRequestAddNews: jest.fn(),
     onOpenProfile: jest.fn(),
   },
-  feedInteraction = {},
+  postInteraction = {},
   viewStateScope = {},
   children,
 }: ProvidersProps) {
@@ -34,11 +34,11 @@ export function buildProviders({
     return (
       <I18nProvider>
         <AppShellProvider value={appShell}>
-          <FeedInteractionProvider openFeedDetail={feedInteraction.openFeedDetail}>
+          <PostInteractionProvider openPostDetail={postInteraction.openPostDetail}>
             <ViewStateScopeProvider value={viewStateScope}>
               {innerChildren}
             </ViewStateScopeProvider>
-          </FeedInteractionProvider>
+          </PostInteractionProvider>
         </AppShellProvider>
       </I18nProvider>
     );

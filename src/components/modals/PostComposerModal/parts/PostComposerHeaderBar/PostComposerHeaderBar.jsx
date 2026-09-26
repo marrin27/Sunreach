@@ -16,7 +16,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {object} props.data Static composer data.
  * @returns {import("react").ReactElement} Header controls row.
  */
-export default function FeedComposerHeaderBar({ state, derived, actions, refs, data }) {
+export default function PostComposerHeaderBar({ state, derived, actions, refs, data }) {
   const { t } = useI18n();
   const { composerMode, isForumListOpen, forumListStyle, selectedForumIds } = state;
   const { hasAvailableForums, forumSelectionLabel, isComposerModeLocked, isForumAudienceLocked } =

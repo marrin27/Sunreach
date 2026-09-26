@@ -9,7 +9,7 @@ import { getUserByHandle } from "@/features/user/repositories";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useRememberState from "@/hooks/useRememberState";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
-import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import {
@@ -21,7 +21,7 @@ import {
   listHistorySources,
 } from "@/features/history/repositories/history.repository";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
-import { createHistoryFeedBehaviorContract } from "../adapters/HistoryPostAdapter";
+import { createHistoryPostBehaviorContract } from "../adapters/HistoryPostAdapter";
 import { createHistorySnapshot, persistHistorySnapshot } from "../state/historySnapshot";
 
 const HISTORY_TAB_IDS = {
@@ -80,7 +80,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
   const [historyPeople, setHistoryPeople] = useState(HISTORY_PEOPLE);
   const [historySources, setHistorySources] = useState(HISTORY_SOURCES);
 
-  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { closePostDetail, openPostDetail } = usePostInteraction();
   const limitedHistoryNews = useMemo(
     () => historyNews.slice(0, HISTORY_LIMITS.maxNews),
     [historyNews]
@@ -355,15 +355,15 @@ export function useHistoryController({ onNavigatePath } = {}) {
     setDetailConversationMode(options.conversationMode === "contribution" ? "contribution" : "comments");
   }, []);
 
-  const historyFeedBehaviorContract = useMemo(
+  const historyPostBehaviorContract = useMemo(
     () =>
-      createHistoryFeedBehaviorContract({
+      createHistoryPostBehaviorContract({
         entityType: "news",
-        openFeedDetail,
+        openPostDetail,
         rememberHistoryState,
         onFallbackDetail: handleFallbackSelectNews,
       }),
-    [handleFallbackSelectNews, openFeedDetail, rememberHistoryState]
+    [handleFallbackSelectNews, openPostDetail, rememberHistoryState]
   );
 
   const handleOpenContributionShortcut = (news) => {
@@ -371,7 +371,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
       return;
     }
 
-    historyFeedBehaviorContract.onOpenDetail(news, { conversationMode: "contribution" });
+    historyPostBehaviorContract.onOpenDetail(news, { conversationMode: "contribution" });
   };
 
   const handleEditNews = (news) => {
@@ -391,7 +391,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
       originView: "history",
       originSection: "History",
       stateSnapshot: snapshot,
-      presetFeed: news,
+      presetPost: news,
     });
   };
 
@@ -400,7 +400,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     // valid for news entities in this interface.
     setSelectedNewsId(null);
     setSelectedCommentId(null);
-    closeFeedDetail?.();
+    closePostDetail?.();
     setDetailConversationMode("comments");
     onNavigatePath?.(buildHistoryTabPath(HISTORY_TAB_IDS.NEWS));
   };
@@ -420,10 +420,10 @@ export function useHistoryController({ onNavigatePath } = {}) {
     handleLogout,
     handleNavigate,
     handleOpenContributionShortcut,
-    handleSelectNews: historyFeedBehaviorContract.onOpenDetail,
+    handleSelectNews: historyPostBehaviorContract.onOpenDetail,
     handleOpenProfile,
     handleTabChange,
-    historyFeedBehaviorContract,
+    historyPostBehaviorContract,
     historySources,
     scrollContainerRef,
     selectedNews,

@@ -49,7 +49,7 @@ export function useClientNavigate() {
 /**
  * Adapts React Router's dynamic route params to the app's navigation contract.
  *
- * @returns {Object} Route params keyed by segment name (e.g. { ownerSlug, feedType, publicId }).
+ * @returns {Object} Route params keyed by segment name (e.g. { ownerSlug, postType, publicId }).
  */
 export function useClientParams() {
   return useParams();

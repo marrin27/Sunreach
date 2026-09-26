@@ -109,7 +109,7 @@ export const resolveComposerLinkItems = (links = [], prefix = "news") =>
  * @param {string} [prefix="news"] Stable id prefix for generated draft items.
  * @returns {object} Composer entry prefilled from the source entity.
  */
-const buildComposerEntryFromFeed = (entry, prefix = "news") => {
+const buildComposerEntryFromPost = (entry, prefix = "news") => {
   const entryText = entry?.text ?? entry?.context ?? "";
   const entryTopic = entry?.tone ?? "";
   const rawMedia = Array.isArray(entry?.media) ? entry.media : [entry?.media].filter(Boolean);
@@ -134,11 +134,11 @@ const buildComposerEntryFromFeed = (entry, prefix = "news") => {
  * @param {object} news Existing post entity.
  * @returns {object} Composer draft prefilled from the entity and its pages.
  */
-export const buildComposerDraftFromFeed = (news) => ({
-  ...buildComposerEntryFromFeed(news, news?.id ?? "news"),
+export const buildComposerDraftFromPost = (news) => ({
+  ...buildComposerEntryFromPost(news, news?.id ?? "news"),
   pages: Array.isArray(news?.pages)
     ? news.pages.map((page, index) =>
-        buildComposerEntryFromFeed(page, `${news?.id ?? "news"}-page-${index}`)
+        buildComposerEntryFromPost(page, `${news?.id ?? "news"}-page-${index}`)
       )
     : [],
   activePageIndex: null,
@@ -148,26 +148,26 @@ export const buildComposerDraftFromFeed = (news) => ({
 /**
  * Detects whether a preset post entity should open in opinion mode.
  *
- * @param {object|null} presetFeed Entity passed to the composer as edit preset.
+ * @param {object|null} presetPost Entity passed to the composer as edit preset.
  * @returns {boolean} True when the preset follows the opinion entity shape.
  */
-export const isOpinionPresetFeed = (presetFeed) =>
+export const isOpinionPresetPost = (presetPost) =>
   Boolean(
-    presetFeed?.context != null ||
-      (presetFeed?.type && String(presetFeed.type).toLowerCase() === "opinion")
+    presetPost?.context != null ||
+      (presetPost?.type && String(presetPost.type).toLowerCase() === "opinion")
   );
 
 /**
  * Resolves the opinion subtype that should be selected for an edit preset.
  *
- * @param {object|null} presetFeed Entity passed to the composer as edit preset.
+ * @param {object|null} presetPost Entity passed to the composer as edit preset.
  * @returns {"default"|"ama"|"debate"|"poll"} Composer opinion type.
  */
-export const resolveOpinionTypeFromPresetFeed = (presetFeed) => {
-  if (Array.isArray(presetFeed?.poll?.options) && presetFeed.poll.options.length > 0) {
+export const resolveOpinionTypeFromPresetPost = (presetPost) => {
+  if (Array.isArray(presetPost?.poll?.options) && presetPost.poll.options.length > 0) {
     return "poll";
   }
-  const format = String(presetFeed?.format ?? "").toLowerCase();
+  const format = String(presetPost?.format ?? "").toLowerCase();
   if (format === "ama" || format === "debate" || format === "poll") {
     return format;
   }
@@ -180,12 +180,12 @@ export const resolveOpinionTypeFromPresetFeed = (presetFeed) => {
  * The composer needs at least two editable rows even when a malformed preset
  * has no usable poll options.
  *
- * @param {object|null} presetFeed Entity passed to the composer as edit preset.
+ * @param {object|null} presetPost Entity passed to the composer as edit preset.
  * @returns {Array<string>} Existing poll labels or two empty rows.
  */
-export const resolvePollOptionsFromPresetFeed = (presetFeed) => {
-  const options = Array.isArray(presetFeed?.poll?.options)
-    ? presetFeed.poll.options.map((option) => (option?.label ?? "").trim()).filter(Boolean)
+export const resolvePollOptionsFromPresetPost = (presetPost) => {
+  const options = Array.isArray(presetPost?.poll?.options)
+    ? presetPost.poll.options.map((option) => (option?.label ?? "").trim()).filter(Boolean)
     : [];
 
   if (!options.length) {

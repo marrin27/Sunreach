@@ -10,9 +10,9 @@ import {
 } from "./pollState";
 import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
-import feedCardStyles from "../postCard/PostCard.module.css";
+import postCardStyles from "../postCard/PostCard.module.css";
 import { avatarClasses, headerClasses, secondaryMetaClasses } from "../postCard/postStyleContract";
-import { renderFeedAvatar } from "../shared/avatar/renderPostAvatar";
+import { renderPostAvatar } from "../shared/avatar/renderPostAvatar";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
 import { getOpinionIntegrityState } from "./opinionIntegrityState";
@@ -27,7 +27,7 @@ import { resolveNewsedAt } from "@/contracts/dateContract";
  * @param {object} [opinion={}] Domain opinion entity.
  * @returns {object} Post-card data derived from the opinion entity.
  */
-export function buildOpinionFeedItem(opinion = {}) {
+export function buildOpinionPostItem(opinion = {}) {
   const createdByUser = opinion.createdBy ?? {};
   return {
     id: opinion.id,
@@ -105,31 +105,31 @@ export function useOpinionCardConfig(opinion) {
     return {
       type: "opinion",
       styles: {
-        card: feedCardStyles.card,
-        cardInteractive: feedCardStyles.cardInteractive,
-        menuWrapper: feedCardStyles.menuWrapper,
-        body: feedCardStyles.body,
-        bodyText: feedCardStyles.bodyText,
-        actionsRow: feedCardStyles.actionsRow,
+        card: postCardStyles.card,
+        cardInteractive: postCardStyles.cardInteractive,
+        menuWrapper: postCardStyles.menuWrapper,
+        body: postCardStyles.body,
+        bodyText: postCardStyles.bodyText,
+        actionsRow: postCardStyles.actionsRow,
         pageCountText: secondaryMetaClasses.pages,
         headerClasses,
         avatarClasses,
         mediaClasses: {
-          container: feedCardStyles.media,
-          containerGrid: feedCardStyles.mediaGridContainer,
-          singleMedia: `${feedCardStyles.mediaButton} ${feedCardStyles.singleMedia}`.trim(),
-          singleMediaButton: `${feedCardStyles.mediaButton} ${feedCardStyles.singleMedia}`.trim(),
-          mediaGrid: feedCardStyles.mediaGrid,
-          mediaGridItem: feedCardStyles.mediaGridItem,
-          mediaGridButton: `${feedCardStyles.mediaButton} ${feedCardStyles.mediaGridButton}`.trim(),
-          mediaGridCountClass: (count) => feedCardStyles[`mediaGridCount${count}`],
+          container: postCardStyles.media,
+          containerGrid: postCardStyles.mediaGridContainer,
+          singleMedia: `${postCardStyles.mediaButton} ${postCardStyles.singleMedia}`.trim(),
+          singleMediaButton: `${postCardStyles.mediaButton} ${postCardStyles.singleMedia}`.trim(),
+          mediaGrid: postCardStyles.mediaGrid,
+          mediaGridItem: postCardStyles.mediaGridItem,
+          mediaGridButton: `${postCardStyles.mediaButton} ${postCardStyles.mediaGridButton}`.trim(),
+          mediaGridCountClass: (count) => postCardStyles[`mediaGridCount${count}`],
         },
       },
-      buildHeader: ({ feedItem }) => ({
-        displayName: feedItem.author?.displayName,
-        handle: feedItem.author?.handle,
+      buildHeader: ({ postItem }) => ({
+        displayName: postItem.author?.displayName,
+        handle: postItem.author?.handle,
         forumRole: opinion?.authorForumRole ?? null,
-        timeLabel: formatNewsRelativeTimeLabel(feedItem.newsedAt),
+        timeLabel: formatNewsRelativeTimeLabel(postItem.newsedAt),
         renderSecondary: () => (
           <span className={secondaryMetaClasses.statusGroup}>
             <span className={`${styles.metaBadge} ${opinion?.status === "active" ? styles.statusActive : styles.statusInactive}`.trim()}>
@@ -146,11 +146,11 @@ export function useOpinionCardConfig(opinion) {
         ),
       }),
       
-      renderAvatar: ({ feedItem }) =>
-        renderFeedAvatar({
-          avatarUrl: feedItem.author?.avatarUrl,
-          displayName: feedItem.author?.displayName,
-          handle: feedItem.author?.handle,
+      renderAvatar: ({ postItem }) =>
+        renderPostAvatar({
+          avatarUrl: postItem.author?.avatarUrl,
+          displayName: postItem.author?.displayName,
+          handle: postItem.author?.handle,
           ...avatarClasses,
         }),
 

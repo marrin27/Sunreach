@@ -19,7 +19,7 @@ import {
 } from "@/features/search/repositories/search.repository";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useExploreSearchContext } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
-import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import useDetailSelection from "@/hooks/useDetailSelection";
@@ -37,7 +37,7 @@ import {
   getSearchActiveSections,
   selectSearchTabResultSet,
 } from "../feature-data/searchResults.selectors";
-import { createSearchResultsFeedBehaviorContract } from "../adapters/searchResultsPostAdapter";
+import { createSearchResultsPostBehaviorContract } from "../adapters/searchResultsPostAdapter";
 
 /**
  * Coordinates the Explore search-results page.
@@ -80,7 +80,7 @@ export default function useSearchResultsController() {
     openDetail,
     closeDetail,
   } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
-  const { openFeedDetail } = useFeedInteraction();
+  const { openPostDetail } = usePostInteraction();
   const [searchPeopleResults, setSearchPeopleResults] = useState(SEARCH_PEOPLE_RESULTS);
   const [searchNewsResults, setSearchNewsResults] = useState(SEARCH_NEWS_RESULTS);
   const [featuredSourceVoices, setFeaturedSourceVoices] = useState(communityVoices);
@@ -219,22 +219,22 @@ export default function useSearchResultsController() {
     persist: rememberSearchState,
   });
 
-  const searchResultsFeedBehaviorContract = useMemo(
+  const searchResultsPostBehaviorContract = useMemo(
     () =>
-      createSearchResultsFeedBehaviorContract({
-        openFeedDetail,
+      createSearchResultsPostBehaviorContract({
+        openPostDetail,
         originPath: buildSearchResultsPath(submittedQuery),
         rememberSearchState,
         onFallbackDetail: (news, options = {}) => openDetail(news.id, options),
       }),
-    [openDetail, openFeedDetail, rememberSearchState, submittedQuery]
+    [openDetail, openPostDetail, rememberSearchState, submittedQuery]
   );
-  const feedBehaviorContract = useMemo(
+  const postBehaviorContract = useMemo(
     () => ({
-      ...searchResultsFeedBehaviorContract,
+      ...searchResultsPostBehaviorContract,
       onOpenProfile: handleProfileOpen,
     }),
-    [handleProfileOpen, searchResultsFeedBehaviorContract]
+    [handleProfileOpen, searchResultsPostBehaviorContract]
   );
 
   const handleCloseNewsDetail = useCallback(() => {
@@ -285,7 +285,7 @@ export default function useSearchResultsController() {
       detailConversationMode,
     },
     post: {
-      feedBehaviorContract,
+      postBehaviorContract,
       handleCloseNewsDetail,
       handleEditNews,
     },

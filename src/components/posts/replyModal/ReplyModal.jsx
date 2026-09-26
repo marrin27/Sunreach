@@ -4,7 +4,7 @@ import IconButton from "../../uiUtils/IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "@/utils/date";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
-import { useFeedProfileAction } from "@/components/posts/shared/context/PostProfileContext";
+import { usePostProfileAction } from "@/components/posts/shared/context/PostProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 
@@ -46,7 +46,7 @@ export default function ReplyModal({
   const [isComposerFocused, setIsComposerFocused] = useState(false);
   const [isOtherStanceSelected, setIsOtherStanceSelected] = useState(false);
   const [stanceDraft, setStanceDraft] = useState("");
-const contextOpenProfile = useFeedProfileAction();
+const contextOpenProfile = usePostProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const textareaRef = useRef(null);
   const contributionIntentOptions = useMemo(

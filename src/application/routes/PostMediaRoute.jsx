@@ -8,10 +8,10 @@ import NotFoundPage from "@/interfaces/NotFound";
 export default function PostMediaRoute({ scope, params, searchParams }) {
   const resolvedSearchParams = searchParams ?? {};
   const ownerSlug = params?.ownerSlug;
-  const feedType = params?.feedType;
+  const postType = params?.postType;
   const publicId = params?.publicId;
   const mediaId = params?.mediaId;
-  const resolved = resolvePostRouteEntity({ scope, ownerSlug, feedType, publicId });
+  const resolved = resolvePostRouteEntity({ scope, ownerSlug, postType, publicId });
 
   if (!resolved || !mediaId) {
     return <NotFoundPage />;
@@ -27,7 +27,7 @@ export default function PostMediaRoute({ scope, params, searchParams }) {
     return <NotFoundPage />;
   }
 
-  const detailPath = ROUTE_PATHS.feedDetail(scope, ownerSlug, feedType, publicId);
+  const detailPath = ROUTE_PATHS.postDetail(scope, ownerSlug, postType, publicId);
   const returnPath = sanitizeNonMediaReturnPath({
     candidatePath: resolvedSearchParams?.nonMediaReturnTo,
     secondaryCandidatePath: resolvedSearchParams?.returnTo,

@@ -35,7 +35,7 @@ function autosizeTextarea(element) {
  * @param {string} [props.className=""] - Optional extra class name.
  * @returns {import("react").ReactElement} Inline reply composer.
  */
-export default function FeedCommentComposer({
+export default function PostCommentComposer({
   target,
   value,
   placeholder,

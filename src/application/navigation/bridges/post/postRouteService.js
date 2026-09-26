@@ -26,10 +26,10 @@ function buildUnifiedEntityPath(entity = null) {
   const routeParts = getPostRouteParts(entity ?? {});
   if (!routeParts) return null;
 
-  return ROUTE_PATHS.feedDetail(
+  return ROUTE_PATHS.postDetail(
     routeParts.scope,
     routeParts.ownerSlug,
-    routeParts.feedType,
+    routeParts.postType,
     normalizeScopedSegment(routeParts.publicId)
   );
 }
@@ -38,10 +38,10 @@ function buildUnifiedMediaPath(entity = null, mediaId, mediaType = "photo") {
   const routeParts = getPostRouteParts(entity ?? {});
   if (!routeParts || !mediaId) return null;
 
-  return ROUTE_PATHS.feedMedia(
+  return ROUTE_PATHS.postMedia(
     routeParts.scope,
     routeParts.ownerSlug,
-    routeParts.feedType,
+    routeParts.postType,
     normalizeScopedSegment(routeParts.publicId),
     normalizeMediaType(mediaType),
     normalizeScopedSegment(mediaId)
@@ -77,30 +77,30 @@ function normalizeCanonicalOwnerSlugFromScope(base = {}) {
 
 function buildCanonicalScopedEntityPath(base = {}, entityType, entityId) {
   const scopeParts = normalizeCanonicalOwnerSlugFromScope(base);
-  const feedType = normalizePostType(entityType);
+  const postType = normalizePostType(entityType);
   const publicId = normalizeScopedSegment(entityId);
 
-  if (!scopeParts?.scope || !scopeParts?.ownerSlug || !feedType || !publicId) {
+  if (!scopeParts?.scope || !scopeParts?.ownerSlug || !postType || !publicId) {
     return null;
   }
 
-  return ROUTE_PATHS.feedDetail(scopeParts.scope, scopeParts.ownerSlug, feedType, publicId);
+  return ROUTE_PATHS.postDetail(scopeParts.scope, scopeParts.ownerSlug, postType, publicId);
 }
 
 function buildCanonicalScopedMediaPath(base = {}, entityType, entityId, mediaId, mediaType = "photo") {
   const scopeParts = normalizeCanonicalOwnerSlugFromScope(base);
-  const feedType = normalizePostType(entityType);
+  const postType = normalizePostType(entityType);
   const publicId = normalizeScopedSegment(entityId);
   const safeMediaId = normalizeScopedSegment(mediaId);
 
-  if (!scopeParts?.scope || !scopeParts?.ownerSlug || !feedType || !publicId || !safeMediaId) {
+  if (!scopeParts?.scope || !scopeParts?.ownerSlug || !postType || !publicId || !safeMediaId) {
     return null;
   }
 
-  return ROUTE_PATHS.feedMedia(
+  return ROUTE_PATHS.postMedia(
     scopeParts.scope,
     scopeParts.ownerSlug,
-    feedType,
+    postType,
     publicId,
     normalizeMediaType(mediaType),
     safeMediaId
@@ -382,11 +382,11 @@ export function buildMediaPathFromDetailPath(basePath, mediaId, mediaType = "pho
 
   const unifiedMatch = String(path).match(/^\/(u|f)\/([^/]+)\/(news|opinion)\/([^/?#]+)/);
   if (unifiedMatch) {
-    const [, scope, ownerSlug, feedType, publicId] = unifiedMatch;
-    return ROUTE_PATHS.feedMedia(
+    const [, scope, ownerSlug, postType, publicId] = unifiedMatch;
+    return ROUTE_PATHS.postMedia(
       scope,
       ownerSlug,
-      feedType,
+      postType,
       publicId,
       normalizedMediaType,
       normalizeScopedSegment(mediaId)

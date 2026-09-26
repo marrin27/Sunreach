@@ -1,5 +1,5 @@
 import http, { isMockApiMode } from "@/api/httpClient";
-import { adaptFeedDetailResponse, buildFeedDetailPath, fetchFeedRouteDetail } from "../postDetailApi";
+import { adaptPostDetailResponse, buildPostDetailPath, fetchPostRouteDetail } from "../postDetailApi";
 
 jest.mock("@/api/httpClient", () => ({
   __esModule: true,
@@ -17,10 +17,10 @@ describe("post detail api compatibility", () => {
 
   it("builds the canonical backend detail path", () => {
     expect(
-      buildFeedDetailPath({
+      buildPostDetailPath({
         scope: "u",
         ownerSlug: "mario",
-        feedType: "news",
+        postType: "news",
         publicId: "A7x92LpQ",
       })
     ).toBe("/posts/u/mario/news/A7x92LpQ");
@@ -53,7 +53,7 @@ describe("post detail api compatibility", () => {
       parentComments: [
         {
           _id: "comment-1",
-          feedId: "post-1",
+          postId: "post-1",
           authorId: "user-2",
           text: "comment",
           likes: 1,
@@ -66,10 +66,10 @@ describe("post detail api compatibility", () => {
       hasMoreParentComments: false,
     });
 
-    const result = await fetchFeedRouteDetail({
+    const result = await fetchPostRouteDetail({
       scope: "u",
       ownerSlug: "mario",
-      feedType: "news",
+      postType: "news",
       publicId: "A7x92LpQ",
     });
 
@@ -83,10 +83,10 @@ describe("post detail api compatibility", () => {
         id: "A7x92LpQ",
         entityId: "post-1",
         publicId: "A7x92LpQ",
-        feedRouteParams: {
+        postRouteParams: {
           scope: "u",
           ownerSlug: "mario",
-          feedType: "news",
+          postType: "news",
           publicId: "A7x92LpQ",
         },
         newsedAt: "2026-05-31T07:41:16.147Z",
@@ -110,7 +110,7 @@ describe("post detail api compatibility", () => {
   });
 
   it("adapts opinion details without treating them as news-only data", () => {
-    const result = adaptFeedDetailResponse({
+    const result = adaptPostDetailResponse({
       item: {
         entityType: "opinion",
         entityId: "opinion-1",

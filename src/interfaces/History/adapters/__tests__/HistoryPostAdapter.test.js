@@ -1,13 +1,13 @@
-import { expectOpenFeedDetailCall } from "../../../../test-utils/posts/postAdapterContractTestUtils";
-import { createHistoryFeedBehaviorContract } from "../HistoryPostAdapter";
+import { expectOpenPostDetailCall } from "../../../../test-utils/posts/postAdapterContractTestUtils";
+import { createHistoryPostBehaviorContract } from "../HistoryPostAdapter";
 
 describe("HistoryPostAdapter", () => {
   it("card delegates to global openPostDetail without building manual routes", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    const openPostDetail = jest.fn(() => ({ opened: true }));
     const rememberHistoryState = jest.fn();
     const onFallbackDetail = jest.fn();
-    const contract = createHistoryFeedBehaviorContract({
-      openFeedDetail,
+    const contract = createHistoryPostBehaviorContract({
+      openPostDetail,
       rememberHistoryState,
       onFallbackDetail,
     });
@@ -17,7 +17,7 @@ describe("HistoryPostAdapter", () => {
 
     expect(result).toBe(true);
     expect(rememberHistoryState).toHaveBeenCalled();
-    expectOpenFeedDetailCall(openFeedDetail, {
+    expectOpenPostDetailCall(openPostDetail, {
       entityType: "news",
       entity: news,
       options: { conversationMode: "contribution" },
@@ -26,14 +26,14 @@ describe("HistoryPostAdapter", () => {
   });
 
   it("media preserves mediaId/mediaType when delegating to openDetail", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
-    const contract = createHistoryFeedBehaviorContract({ openFeedDetail });
+    const openPostDetail = jest.fn(() => ({ opened: true }));
+    const contract = createHistoryPostBehaviorContract({ openPostDetail });
     const news = { id: "history-news-1" };
 
     const result = contract.onOpenMedia(news, { id: "history-media-1", type: "video" });
 
     expect(result).toBe(true);
-    expectOpenFeedDetailCall(openFeedDetail, {
+    expectOpenPostDetailCall(openPostDetail, {
       entityType: "news",
       entity: news,
       options: {
@@ -45,7 +45,7 @@ describe("HistoryPostAdapter", () => {
 
   it("uses local fallback only if there is no routed opening", () => {
     const onFallbackDetail = jest.fn();
-    const contract = createHistoryFeedBehaviorContract({ onFallbackDetail });
+    const contract = createHistoryPostBehaviorContract({ onFallbackDetail });
     const news = { id: "history-news-1" };
 
     expect(contract.onOpenDetail(news)).toBe(false);

@@ -1,11 +1,11 @@
 import { renderHook } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import {
-  buildNewsFeedItem,
+  buildNewsPostItem,
   createNewsCardConfig,
 } from "@/components/posts/news/newsPostAdapter";
 import {
-  buildOpinionFeedItem,
+  buildOpinionPostItem,
   useOpinionCardConfig,
 } from "@/components/posts/opinion/opinionPostAdapter";
 import buildOpinionDetailConfig from "@/components/posts/opinion/detailPanel/opinionDetailConfig";
@@ -82,7 +82,7 @@ describe("post header style contract", () => {
     expect(config.styles.headerClasses).toBe(headerClasses);
     expect(config.styles.avatarClasses).toBe(avatarClasses);
 
-    const avatar = config.renderAvatar({ feedItem: buildNewsFeedItem(news) });
+    const avatar = config.renderAvatar({ postItem: buildNewsPostItem(news) });
     expect(avatar.props.className).toBe(avatarClasses.avatarClassName);
     expect(avatar.props.children.props.className).toBe(
       avatarClasses.avatarInitialsClassName
@@ -98,7 +98,7 @@ describe("post header style contract", () => {
     expect(result.current.styles.avatarClasses).toBe(avatarClasses);
 
     const avatar = result.current.renderAvatar({
-      feedItem: buildOpinionFeedItem(opinion),
+      postItem: buildOpinionPostItem(opinion),
     });
     expect(avatar.props.className).toBe(avatarClasses.avatarClassName);
     expect(avatar.props.children.props.className).toBe(

@@ -1,15 +1,15 @@
 import usersCollection from "@collections/users.json";
 import forumsCollection from "@collections/forums.json";
 
-const FEED_TYPES = new Set(["news", "opinion"]);
+const POST_TYPES = new Set(["news", "opinion"]);
 const ROUTE_SCOPES = new Set(["u", "f"]);
 
 const usersById = new Map(usersCollection.map((profile) => [profile._id, profile]));
 const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
 
-export function normalizeFeedType(value) {
-  const feedType = String(value ?? "").trim().toLowerCase();
-  return FEED_TYPES.has(feedType) ? feedType : null;
+export function normalizePostType(value) {
+  const postType = String(value ?? "").trim().toLowerCase();
+  return POST_TYPES.has(postType) ? postType : null;
 }
 
 export function normalizeRouteScope(value) {
@@ -17,7 +17,7 @@ export function normalizeRouteScope(value) {
   return ROUTE_SCOPES.has(scope) ? scope : null;
 }
 
-export function getFeedOwnerSlug(post = {}) {
+export function getPostOwnerSlug(post = {}) {
   if (post.container?.type === "user") {
     return usersById.get(post.container.id)?.handleNormalized ?? null;
   }
@@ -29,7 +29,7 @@ export function getFeedOwnerSlug(post = {}) {
   return null;
 }
 
-export function getFeedRouteScope(post = {}) {
+export function getPostRouteScope(post = {}) {
   if (post.container?.type === "user") return "u";
   if (post.container?.type === "forum") return "f";
   return null;
@@ -42,8 +42,8 @@ function normalizeUserOwnerSlug(value) {
 
 function resolveBackendEnvelopeRouteParts(post = {}) {
   const publicId = String(post.publicId ?? "").trim();
-  const feedType = normalizeFeedType(post.type ?? post.entityType);
-  if (!publicId || !feedType) {
+  const postType = normalizePostType(post.type ?? post.entityType);
+  if (!publicId || !postType) {
     return null;
   }
 
@@ -52,7 +52,7 @@ function resolveBackendEnvelopeRouteParts(post = {}) {
     return {
       scope: "f",
       ownerSlug: forumSlug,
-      feedType,
+      postType,
       publicId,
     };
   }
@@ -72,26 +72,28 @@ function resolveBackendEnvelopeRouteParts(post = {}) {
   return {
     scope: "u",
     ownerSlug,
-    feedType,
+    postType,
     publicId,
   };
 }
 
-export function getFeedRouteParts(post = {}) {
-  const scope = getFeedRouteScope(post);
-  const ownerSlug = getFeedOwnerSlug(post);
-  const feedType = normalizeFeedType(post.type);
+export function getPostRouteParts(post = {}) {
+  const scope = getPostRouteScope(post);
+  const ownerSlug = getPostOwnerSlug(post);
+  const postType = normalizePostType(post.type);
   const publicId = String(post.publicId ?? "").trim();
 
-  if (!scope || !ownerSlug || !feedType || !publicId) {
+  if (!scope || !ownerSlug || !postType || !publicId) {
     return resolveBackendEnvelopeRouteParts(post);
   }
 
-  return { scope, ownerSlug, feedType, publicId };
+  return { scope, ownerSlug, postType, publicId };
 }
 
-export const getPostOwnerSlug = getFeedOwnerSlug;
-export const getPostRouteScope = getFeedRouteScope;
-export const getPostRouteParts = getFeedRouteParts;
-export const normalizePostType = normalizeFeedType;
 export const normalizePostRouteScope = normalizeRouteScope;
+
+// Backward-compatible aliases.
+export const normalizeFeedType = normalizePostType;
+export const getFeedOwnerSlug = getPostOwnerSlug;
+export const getFeedRouteScope = getPostRouteScope;
+export const getFeedRouteParts = getPostRouteParts;

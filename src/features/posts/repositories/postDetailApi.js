@@ -1,22 +1,22 @@
 import http, { isMockApiMode } from "@/api/httpClient";
-import { adaptFeedEnvelopeItemToNews } from "./postEnvelopeAdapter";
-import { resolveFeedRouteEntity } from "./postDocument.repository.mock";
+import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
+import { resolvePostRouteEntity } from "./postDocument.repository.mock";
 
 function normalizeRouteSegment(value) {
   return String(value ?? "").trim();
 }
 
-function buildFeedDetailPath({ scope, ownerSlug, feedType, publicId } = {}) {
+function buildPostDetailPath({ scope, ownerSlug, postType, publicId } = {}) {
   const safeScope = normalizeRouteSegment(scope);
   const safeOwnerSlug = normalizeRouteSegment(ownerSlug);
-  const safeFeedType = normalizeRouteSegment(feedType);
+  const safePostType = normalizeRouteSegment(postType);
   const safePublicId = normalizeRouteSegment(publicId);
 
-  if (!safeScope || !safeOwnerSlug || !safeFeedType || !safePublicId) {
+  if (!safeScope || !safeOwnerSlug || !safePostType || !safePublicId) {
     return null;
   }
 
-  return `/posts/${encodeURIComponent(safeScope)}/${encodeURIComponent(safeOwnerSlug)}/${encodeURIComponent(safeFeedType)}/${encodeURIComponent(safePublicId)}`;
+  return `/posts/${encodeURIComponent(safeScope)}/${encodeURIComponent(safeOwnerSlug)}/${encodeURIComponent(safePostType)}/${encodeURIComponent(safePublicId)}`;
 }
 
 function adaptParentComment(comment = {}) {
@@ -44,7 +44,7 @@ function adaptParentComment(comment = {}) {
   };
 }
 
-function adaptFeedDetailResponse(data = {}, routeParams = {}) {
+function adaptPostDetailResponse(data = {}, routeParams = {}) {
   const item = data?.item;
   if (!item || typeof item !== "object") {
     throw new Error("Invalid post detail response");
@@ -52,7 +52,7 @@ function adaptFeedDetailResponse(data = {}, routeParams = {}) {
 
   const entityType = item.entityType ?? "news";
   const entity = item.entity && typeof item.entity === "object" ? item.entity : {};
-  const baseEntity = adaptFeedEnvelopeItemToNews(item);
+  const baseEntity = adaptPostEnvelopeItemToNews(item);
   const detailEntity =
     entityType === "opinion"
       ? {
@@ -72,10 +72,10 @@ function adaptFeedDetailResponse(data = {}, routeParams = {}) {
     entityType,
     entity: {
       ...detailEntity,
-      feedRouteParams: {
+      postRouteParams: {
         scope: routeParams.scope ?? data.scope ?? null,
         ownerSlug: routeParams.ownerSlug ?? data.ownerSlug ?? null,
-        feedType: routeParams.feedType ?? entityType,
+        postType: routeParams.postType ?? entityType,
         publicId: routeParams.publicId ?? detailEntity.publicId ?? detailEntity.id ?? null,
       },
       comments: Array.isArray(data.parentComments)
@@ -97,9 +97,9 @@ function adaptFeedDetailResponse(data = {}, routeParams = {}) {
  * @param {Object} routeParams Canonical route params.
  * @returns {Promise<{entityType: string, entity: Object}|null>}
  */
-export async function fetchFeedRouteDetail(routeParams = {}) {
+export async function fetchPostRouteDetail(routeParams = {}) {
   if (isMockApiMode()) {
-    const resolved = resolveFeedRouteEntity(routeParams);
+    const resolved = resolvePostRouteEntity(routeParams);
     if (!resolved) return null;
     return {
       entityType: resolved.entityType,
@@ -107,15 +107,11 @@ export async function fetchFeedRouteDetail(routeParams = {}) {
     };
   }
 
-  const path = buildFeedDetailPath(routeParams);
+  const path = buildPostDetailPath(routeParams);
   if (!path) return null;
 
   const data = await http.get(path, { auth: false, retryOnAuth: false });
-  return adaptFeedDetailResponse(data, routeParams);
+  return adaptPostDetailResponse(data, routeParams);
 }
 
-export const adaptPostDetailResponse = adaptFeedDetailResponse;
-export const buildPostDetailPath = buildFeedDetailPath;
-export const fetchPostRouteDetail = fetchFeedRouteDetail;
-
-export { adaptFeedDetailResponse, buildFeedDetailPath };
+export { adaptPostDetailResponse, buildPostDetailPath };

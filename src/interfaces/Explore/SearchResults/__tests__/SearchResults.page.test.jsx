@@ -2,7 +2,7 @@ import { render, screen, fireEvent, waitFor, act } from "@testing-library/react"
 
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { ExploreSearchProvider } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
-import { FeedInteractionProvider } from "@/components/posts/behavior/context/PostInteractionContext";
+import { PostInteractionProvider } from "@/components/posts/behavior/context/PostInteractionContext";
 import { I18nProvider } from "@/i18n/I18nContext";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 import SearchResultsView from "../SearchResults.page";
@@ -112,19 +112,19 @@ jest.mock("../parts/SearchResultsHeader/SearchResultsHeader", () => ({
 
 jest.mock("../parts/NewsResultsList/NewsResultsList", () => ({
   __esModule: true,
-  default: function MockNewsResultsList({ news, feedBehaviorContract }) {
+  default: function MockNewsResultsList({ news, postBehaviorContract }) {
     const firstNews = news[0];
 
     return (
       <div>
         <span data-testid="news-results-count">{news.length}</span>
-        <button type="button" onClick={() => feedBehaviorContract.onOpenDetail(firstNews)}>
+        <button type="button" onClick={() => postBehaviorContract.onOpenDetail(firstNews)}>
           open first result
         </button>
         <button
           type="button"
           onClick={() =>
-            feedBehaviorContract.onOpenMedia(firstNews, {
+            postBehaviorContract.onOpenMedia(firstNews, {
               id: "search-media-1",
               type: "photo",
             })
@@ -140,7 +140,7 @@ jest.mock("../parts/NewsResultsList/NewsResultsList", () => ({
 function renderSearchResults({
   activeTab = "top",
   submittedQuery = "urban climate",
-  openFeedDetail = jest.fn(() => ({ opened: true })),
+  openPostDetail = jest.fn(() => ({ opened: true })),
 } = {}) {
   const appShellValue = {
     onNavigateSection: jest.fn(),
@@ -176,7 +176,7 @@ function renderSearchResults({
   render(
     <I18nProvider>
       <AppShellProvider value={appShellValue}>
-        <FeedInteractionProvider openFeedDetail={openFeedDetail}>
+        <PostInteractionProvider openPostDetail={openPostDetail}>
           <ViewStateScopeProvider
             value={{
               initialSearchQuery: submittedQuery,
@@ -187,12 +187,12 @@ function renderSearchResults({
               <SearchResultsView />
             </ExploreSearchProvider>
           </ViewStateScopeProvider>
-        </FeedInteractionProvider>
+        </PostInteractionProvider>
       </AppShellProvider>
     </I18nProvider>
   );
 
-  return { openFeedDetail, appShellValue, searchContextValue };
+  return { openPostDetail, appShellValue, searchContextValue };
 }
 
 describe("SearchResultsView", () => {
@@ -221,11 +221,11 @@ describe("SearchResultsView", () => {
   });
 
   it("uses SearchResultsPostAdapter for card-click and preserves originPath", () => {
-    const { openFeedDetail } = renderSearchResults({ submittedQuery: "urban climate" });
+    const { openPostDetail } = renderSearchResults({ submittedQuery: "urban climate" });
 
     fireEvent.click(screen.getByText("open first result"));
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expect(openPostDetail).toHaveBeenCalledWith({
       entityType: "news",
       entity: expect.objectContaining({ id: expect.any(String) }),
       options: {
@@ -235,11 +235,11 @@ describe("SearchResultsView", () => {
   });
 
   it("uses SearchResultsPostAdapter for media-click and preserves mediaId", () => {
-    const { openFeedDetail } = renderSearchResults({ submittedQuery: "urban climate" });
+    const { openPostDetail } = renderSearchResults({ submittedQuery: "urban climate" });
 
     fireEvent.click(screen.getByText("open first media"));
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expect(openPostDetail).toHaveBeenCalledWith({
       entityType: "news",
       entity: expect.objectContaining({ id: expect.any(String) }),
       options: {

@@ -24,7 +24,7 @@ const TIMELINE_HANDLES = [
  * Resolves a user's timeline straight from the canonical post collection.
  *
  * Content, stats, media, and comments (with nested replies) all come from
- * `posts.json` / `feed_comments.json` via `listCanonicalNews`. Nothing here
+ * `posts.json` / `post_comments.json` via `listCanonicalNews`. Nothing here
  * is hand-authored — a handle with no posts in the canonical collection gets an
  * empty timeline, not invented posts.
  *

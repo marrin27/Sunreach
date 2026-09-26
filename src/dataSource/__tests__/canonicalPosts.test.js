@@ -1,8 +1,8 @@
 import {
   adaptCanonicalCommentToMockComment,
   getCanonicalCommentById,
-  getCanonicalFeedById,
-  adaptCanonicalFeedToMockNews,
+  getCanonicalPostById,
+  adaptCanonicalPostToMockNews,
   listCanonicalNews,
   canonicalPostsById,
   canonicalCommentsById,
@@ -62,15 +62,15 @@ describe("getCanonicalCommentById", () => {
 
 describe("getCanonicalPostById", () => {
   it("returns null for unknown post", () => {
-    expect(getCanonicalFeedById("unknown")).toBeNull();
+    expect(getCanonicalPostById("unknown")).toBeNull();
   });
 
   it("returns post for known id", () => {
-    const firstFeedId = canonicalPostsById.keys().next().value;
-    if (firstFeedId) {
-      const result = getCanonicalFeedById(firstFeedId);
+    const firstPostId = canonicalPostsById.keys().next().value;
+    if (firstPostId) {
+      const result = getCanonicalPostById(firstPostId);
       expect(result).toBeTruthy();
-      expect(result._id).toBe(firstFeedId);
+      expect(result._id).toBe(firstPostId);
     }
   });
 });
@@ -86,7 +86,7 @@ describe("adaptCanonicalPostToMockNews", () => {
       publishedAt: "2026-05-20T10:00:00.000Z",
       stats: { likes: 10, views: 100 },
     };
-    const result = adaptCanonicalFeedToMockNews(post);
+    const result = adaptCanonicalPostToMockNews(post);
     expect(result.id).toBe("news-1");
     expect(result.type).toBe("news");
     expect(result.text).toBe("News text");
@@ -97,12 +97,12 @@ describe("adaptCanonicalPostToMockNews", () => {
 
   it("falls back to _id when publicId is absent", () => {
     const post = { _id: "f1" };
-    const result = adaptCanonicalFeedToMockNews(post);
+    const result = adaptCanonicalPostToMockNews(post);
     expect(result.id).toBe("f1");
   });
 
   it("returns defaults for empty input", () => {
-    const result = adaptCanonicalFeedToMockNews();
+    const result = adaptCanonicalPostToMockNews();
     expect(result.id).toBe("");
     expect(result.text).toBe("");
     expect(result.stats.likes).toBe(0);

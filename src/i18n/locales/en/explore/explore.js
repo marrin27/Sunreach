@@ -15,7 +15,7 @@ const explore = {
   sectionsAria: "Explore sections",
   viewAllRecommendations: "View all recommendations",
   trendRelatedPostsLabel: "Posts related to trend",
-  mainFeedLabel: "Discovery",
+  mainPostLabel: "Discovery",
   trendsSectionLabel: "Featured topics",
   newsTitle: "News",
   featuredSourcesTitle: "Featured sources",

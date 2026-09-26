@@ -5,9 +5,9 @@ import ForumsHomeTab from "../ForumsHomeTab";
 
 jest.mock("@/components/posts/forumHome/ForumHomePostSection", () => ({
   __esModule: true,
-  default: ({ feedBehaviorContract }) => (
+  default: ({ postBehaviorContract }) => (
     <div data-testid="forum-home-contract">
-      {feedBehaviorContract?.entityType ?? "missing"}
+      {postBehaviorContract?.entityType ?? "missing"}
     </div>
   ),
 }));
@@ -17,13 +17,13 @@ describe("ForumsHomeTab post contract", () => {
     render(
       <I18nProvider>
         <ForumsHomeTab
-          activeForumFeed={null}
-          activeForumFeedId={null}
-          feedBehaviorContract={{ entityType: "news" }}
-          feedForumItems={[]}
+          activeForumPost={null}
+          activeForumPostId={null}
+          postBehaviorContract={{ entityType: "news" }}
+          postForumItems={[]}
           handleSelectTab={jest.fn()}
-          homeFeedNews={[]}
-          setActiveForumFeedId={jest.fn()}
+          homePostNews={[]}
+          setActiveForumPostId={jest.fn()}
           onOpenProfile={jest.fn()}
         />
       </I18nProvider>

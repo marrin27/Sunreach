@@ -64,10 +64,10 @@ export default function BrowserRouteHost({ children }) {
   const searchParams = useMemo(() => new URLSearchParams(search), [search]);
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
-  const [feedNavigationContract, setPostNavigationContract] = useState(() =>
+  const [postNavigationContract, setPostNavigationContract] = useState(() =>
     createDisabledPostNavigationContract()
   );
-  const feedContractLoadedRef = useRef(false);
+  const postContractLoadedRef = useRef(false);
 
   useEffect(() => {
     if (pathname === LOGIN_PATH || hasClientAuthSession()) return;
@@ -134,8 +134,8 @@ export default function BrowserRouteHost({ children }) {
   }, [navigate, pathname, pendingSearchInput, pendingSearchQuery, search, searchParams]);
 
   useEffect(() => {
-    if (feedContractLoadedRef.current) return;
-    feedContractLoadedRef.current = true;
+    if (postContractLoadedRef.current) return;
+    postContractLoadedRef.current = true;
 
     import("@/application/navigation/bridges/post/postNavigationContract").then((module) => {
       setPostNavigationContract(() =>
@@ -155,11 +155,11 @@ export default function BrowserRouteHost({ children }) {
   return (
     <AppShellProvider value={appShellValue}>
       <PostInteractionProvider
-        openPostDetail={feedNavigationContract.openPostDetail}
-        openPostMedia={feedNavigationContract.openPostMedia}
-        closePostSelection={feedNavigationContract.closePostSelection}
-        closePostDetail={feedNavigationContract.closePostDetail}
-        closePostMedia={feedNavigationContract.closePostMedia}
+        openPostDetail={postNavigationContract.openPostDetail}
+        openPostMedia={postNavigationContract.openPostMedia}
+        closePostSelection={postNavigationContract.closePostSelection}
+        closePostDetail={postNavigationContract.closePostDetail}
+        closePostMedia={postNavigationContract.closePostMedia}
       >
         {children}
       </PostInteractionProvider>

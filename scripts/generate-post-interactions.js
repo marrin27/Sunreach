@@ -48,7 +48,7 @@ function loadJson(filePath) {
 const posts = loadJson(POSTS_PATH);
 const users = loadJson(USERS_PATH);
 
-const FEED_IDS = posts
+const POST_IDS = posts
   ? posts.filter((p) => !p.status || p.status === 'published').map((p) => p._id)
   : Array.from({ length: 10 }, () => randomHexId(24));
 
@@ -68,7 +68,7 @@ while (results.length < TARGET_COUNT && attempts < MAX_ATTEMPTS) {
   attempts++;
 
   const userId = F.helpers.arrayElement(USER_IDS);
-  const feedId = F.helpers.arrayElement(FEED_IDS);
+  const feedId = F.helpers.arrayElement(POST_IDS);
   const kind = F.datatype.boolean(0.78) ? 'vote' : 'repost';
   const key = `${userId}|${feedId}|${kind}`;
 

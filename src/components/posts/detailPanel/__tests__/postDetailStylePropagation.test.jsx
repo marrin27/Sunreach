@@ -1,16 +1,16 @@
 import { render } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import PostDetailPanel from "../PostDetailPanel";
-import FeedDetailContentComposer from "../parts/PostDetailContentComposer/PostDetailContentComposer";
-import { buildOpinionFeedItem } from "@/components/posts/opinion/opinionPostAdapter";
+import PostDetailContentComposer from "../parts/PostDetailContentComposer/PostDetailContentComposer";
+import { buildOpinionPostItem } from "@/components/posts/opinion/opinionPostAdapter";
 import buildOpinionDetailConfig from "@/components/posts/opinion/detailPanel/opinionDetailConfig";
 import {
   avatarClasses,
   headerClasses,
 } from "@/components/posts/postCard/postStyleContract";
 
-const mockFeedDetailContentComposer = jest.fn(() => null);
-const mockFeedDetailSection = jest.fn(() => null);
+const mockPostDetailContentComposer = jest.fn(() => null);
+const mockPostDetailSection = jest.fn(() => null);
 
 jest.mock("../parts/PostDetailContentComposer/PostDetailContentComposer", () => {
   const actual = jest.requireActual("../parts/PostDetailContentComposer/PostDetailContentComposer");
@@ -18,7 +18,7 @@ jest.mock("../parts/PostDetailContentComposer/PostDetailContentComposer", () => 
     __esModule: true,
     ...actual,
     default: (props) => {
-      mockFeedDetailContentComposer(props);
+      mockPostDetailContentComposer(props);
       return actual.default(props);
     },
   };
@@ -26,7 +26,7 @@ jest.mock("../parts/PostDetailContentComposer/PostDetailContentComposer", () => 
 
 jest.mock("../parts/PostDetailSection/PostDetailSection", () => ({
   __esModule: true,
-  default: (props) => mockFeedDetailSection(props),
+  default: (props) => mockPostDetailSection(props),
 }));
 
 jest.mock("../parts/PostDetailContentBlock/PostDetailContentBlock", () => ({
@@ -55,7 +55,7 @@ jest.mock("../parts/PostDetailPagesList/PostDetailPagesList", () => ({
 }));
 
 jest.mock("../hooks/usePostDetailController", () => ({
-  useFeedDetailController: () => ({
+  usePostDetailController: () => ({
     state: {
       currentNews: { id: "opinion-detail-contract" },
       contributionIntent: null,
@@ -137,7 +137,7 @@ jest.mock("@/components/posts/profileActions/NewsProfileContext", () => ({
 }));
 
 jest.mock("@/components/posts/comments/context/PostThreadContext", () => ({
-  FeedThreadProvider: ({ children }) => children,
+  PostThreadProvider: ({ children }) => children,
 }));
 
 jest.mock("@/features/user/repositories", () => ({
@@ -150,7 +150,7 @@ jest.mock("../../comments/parts/PostCommentActionButton/PostCommentActionButton"
 }));
 
 jest.mock("../../media/PostMediaViewer", () => ({
-  FeedMediaViewer: () => null,
+  PostMediaViewer: () => null,
 }));
 
 jest.mock("../../../menus/NavigationSidebar", () => ({
@@ -226,7 +226,7 @@ const opinionConfig = buildOpinionDetailConfig({
 const composerProps = {
   scrollRef: { current: null },
       currentNews: { id: "opinion-detail-contract" },
-  resolvedNews: buildOpinionFeedItem(opinion),
+  resolvedNews: buildOpinionPostItem(opinion),
   isCompact: false,
   mergedContentComponentProps: { showActions: false },
   resolvedShowReputation: false,
@@ -276,8 +276,8 @@ const composerProps = {
 
 describe("opinion detail style propagation", () => {
   beforeEach(() => {
-    mockFeedDetailContentComposer.mockClear();
-    mockFeedDetailSection.mockClear();
+    mockPostDetailContentComposer.mockClear();
+    mockPostDetailSection.mockClear();
   });
 
   it("passes the shared classes from PostDetailPanel to PostDetailContentComposer", () => {
@@ -297,7 +297,7 @@ describe("opinion detail style propagation", () => {
       </I18nProvider>
     );
 
-    const props = mockFeedDetailContentComposer.mock.calls[0][0];
+    const props = mockPostDetailContentComposer.mock.calls[0][0];
     expect(props.headerClasses).toBe(headerClasses);
     expect(props.avatarClasses).toBe(avatarClasses);
   });
@@ -305,11 +305,11 @@ describe("opinion detail style propagation", () => {
   it("passes the shared classes from PostDetailContentComposer to PostDetailSection", () => {
     render(
       <I18nProvider>
-        <FeedDetailContentComposer {...composerProps} />
+        <PostDetailContentComposer {...composerProps} />
       </I18nProvider>
     );
 
-    const props = mockFeedDetailSection.mock.calls[0][0];
+    const props = mockPostDetailSection.mock.calls[0][0];
     expect(props.headerClasses).toBe(headerClasses);
     expect(props.avatarClasses).toBe(avatarClasses);
   });

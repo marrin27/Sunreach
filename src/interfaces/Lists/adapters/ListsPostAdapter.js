@@ -10,7 +10,7 @@
  * @param {Function} config.onOpenProfile - Profile open handler for list owners.
  * @returns {Object} Embedded list behavior contract.
  */
-export function createListsFeedBehaviorContract({
+export function createListsPostBehaviorContract({
   onOpenList,
   onOpenProfile,
 } = {}) {

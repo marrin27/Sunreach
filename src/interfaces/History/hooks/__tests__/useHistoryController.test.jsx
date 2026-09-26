@@ -1,14 +1,14 @@
 import { useEffect } from "react";
 import { act, renderHook } from "@testing-library/react";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { FeedInteractionProvider, useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { PostInteractionProvider, usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 import { HISTORY_NEWS } from "@/features/history/repositories/history.repository";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
 import useHistoryController from "../useHistoryController";
 
 function InteractionBridge({ onReady }) {
-  const interaction = useFeedInteraction();
+  const interaction = usePostInteraction();
 
   useEffect(() => {
     onReady(interaction);
@@ -18,7 +18,7 @@ function InteractionBridge({ onReady }) {
 }
 
 function buildWrapper({
-  openFeedDetail = null,
+  openPostDetail = null,
   viewStateScope = { routeKey: "history" },
   onInteractionReady = null,
 } = {}) {
@@ -34,10 +34,10 @@ function buildWrapper({
     return (
       <AppShellProvider value={appShellValue}>
         <ViewStateScopeProvider value={viewStateScope}>
-          <FeedInteractionProvider openFeedDetail={openFeedDetail}>
+          <PostInteractionProvider openPostDetail={openPostDetail}>
             {onInteractionReady ? <InteractionBridge onReady={onInteractionReady} /> : null}
             {children}
-          </FeedInteractionProvider>
+          </PostInteractionProvider>
         </ViewStateScopeProvider>
       </AppShellProvider>
     );
@@ -46,9 +46,9 @@ function buildWrapper({
 
 describe("useHistoryController", () => {
   it("opens history posts through global openPostDetail", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    const openPostDetail = jest.fn(() => ({ opened: true }));
     const onNavigatePath = jest.fn();
-    const wrapper = buildWrapper({ openFeedDetail });
+    const wrapper = buildWrapper({ openPostDetail });
     const { result } = renderHook(() => useHistoryController({ onNavigatePath }), { wrapper });
 
     act(() => {
@@ -56,7 +56,7 @@ describe("useHistoryController", () => {
     });
 
     expect(result.current.selectedNews).toBeNull();
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expect(openPostDetail).toHaveBeenCalledWith({
       entityType: "news",
       entity: HISTORY_NEWS[0],
       options: {},
@@ -79,7 +79,7 @@ describe("useHistoryController", () => {
 
   it("closes local detail and returns to the history listing URL", () => {
     const onNavigatePath = jest.fn();
-    const wrapper = buildWrapper({ openFeedDetail: jest.fn() });
+    const wrapper = buildWrapper({ openPostDetail: jest.fn() });
     const { result } = renderHook(() => useHistoryController({ onNavigatePath }), { wrapper });
 
     act(() => {
@@ -107,10 +107,10 @@ describe("useHistoryController", () => {
   });
 
   it("external opening uses routed openPostDetail", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    const openPostDetail = jest.fn(() => ({ opened: true }));
     let interactionApi = null;
     const wrapper = buildWrapper({
-      openFeedDetail,
+      openPostDetail,
       onInteractionReady: (api) => {
         interactionApi = api;
       },
@@ -124,7 +124,7 @@ describe("useHistoryController", () => {
       });
     });
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expect(openPostDetail).toHaveBeenCalledWith({
       entityType: "news",
       entity: HISTORY_NEWS[0],
       options: { mediaId: "history-media-1", mediaType: "photo" },

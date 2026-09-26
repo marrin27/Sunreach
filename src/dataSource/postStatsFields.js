@@ -5,7 +5,7 @@
  * @param {Object} [stats={}] - Raw stats object from a post document.
  * @returns {Object} Stats fields using the shared field names.
  */
-export function computeFeedStatsFields(stats = {}) {
+export function computePostStatsFields(stats = {}) {
   return {
     replies: Number(stats.comments ?? 0),
     retweets: Number(stats.reposts ?? 0),

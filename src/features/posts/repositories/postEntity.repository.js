@@ -19,8 +19,8 @@ import {
 } from "@/features/forums/repositories";
 import { getAllUsers } from "@/features/user/repositories/selectors";
 import {
-  findFeedByIdOrPublicId,
-  adaptFeedDocumentToUiEntity,
+  findPostByIdOrPublicId,
+  adaptPostDocumentToUiEntity,
 } from "@/features/posts/repositories/postDocument.repository.mock";
 
 /**
@@ -188,12 +188,12 @@ function findForumOpinionGroupById(opinionId, options = {}) {
  * @param {Object} [options={}] - Optional route/scope context for scoped lookups.
  * @returns {Object|null} Resolved post entity, or null for unknown types/ids.
  */
-export function resolveFeedEntity(type, id, options = {}) {
+export function resolvePostEntity(type, id, options = {}) {
   if (!type || !id) return null;
 
-  const unifiedFeed = findFeedByIdOrPublicId(type, id);
-  if (unifiedFeed) {
-    return adaptFeedDocumentToUiEntity(unifiedFeed);
+  const unifiedPost = findPostByIdOrPublicId(type, id);
+  if (unifiedPost) {
+    return adaptPostDocumentToUiEntity(unifiedPost);
   }
 
   if (type === "news") {

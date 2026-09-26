@@ -1,18 +1,18 @@
 import { render } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
-import FeedItemBody from "../parts/PostItemBody/PostItemBody";
-import FeedDetailSection from "../../detailPanel/parts/PostDetailSection/PostDetailSection";
+import PostItemBody from "../parts/PostItemBody/PostItemBody";
+import PostDetailSection from "../../detailPanel/parts/PostDetailSection/PostDetailSection";
 
-const mockFeedItemMediaGrid = jest.fn(() => null);
-const mockFeedItemActions = jest.fn(() => null);
-const mockBuildFeedItemActions = jest.fn(() => []);
-const mockFeedItemLinkPreviews = jest.fn(() => null);
-const mockFeedCommunityNote = jest.fn(() => null);
+const mockPostItemMediaGrid = jest.fn(() => null);
+const mockPostItemActions = jest.fn(() => null);
+const mockBuildPostItemActions = jest.fn(() => []);
+const mockPostItemLinkPreviews = jest.fn(() => null);
+const mockPostCommunityNote = jest.fn(() => null);
 const mockGetCurrentUser = jest.fn(() => null);
 const mockGetReputationState = jest.fn(() => null);
-const mockFeedItemHeader = jest.fn(() => null);
-const mockFeedItemSecondaryMenu = jest.fn(() => null);
-const mockRenderFeedAvatar = jest.fn(() => null);
+const mockPostItemHeader = jest.fn(() => null);
+const mockPostItemSecondaryMenu = jest.fn(() => null);
+const mockRenderPostAvatar = jest.fn(() => null);
 const mockGetUserByHandle = jest.fn(() => null);
 const mockFormatAbsoluteTime = jest.fn(() => "absolute");
 const mockFormatRelativeTime = jest.fn(() => "relative");
@@ -22,7 +22,7 @@ const mockNewsReputationBadge = jest.fn(() => null);
 jest.mock("@/components/posts/postCard/parts/PostItemMediaGrid/PostItemMediaGrid", () => ({
   __esModule: true,
   default: (props) => {
-    mockFeedItemMediaGrid(props);
+    mockPostItemMediaGrid(props);
     return null;
   },
 }));
@@ -30,19 +30,19 @@ jest.mock("@/components/posts/postCard/parts/PostItemMediaGrid/PostItemMediaGrid
 jest.mock("@/components/posts/actions/PostItemActionsBar", () => ({
   __esModule: true,
   default: (props) => {
-    mockFeedItemActions(props);
+    mockPostItemActions(props);
     return null;
   },
 }));
 
 jest.mock("@/components/posts/actions/actionsFactory", () => ({
-  buildFeedItemActions: (...args) => mockBuildFeedItemActions(...args),
+  buildPostItemActions: (...args) => mockBuildPostItemActions(...args),
 }));
 
 jest.mock("@/components/posts/postCard/parts/PostItemLinkPreviews/PostItemLinkPreviews", () => ({
   __esModule: true,
   default: (props) => {
-    mockFeedItemLinkPreviews(props);
+    mockPostItemLinkPreviews(props);
     return null;
   },
 }));
@@ -50,7 +50,7 @@ jest.mock("@/components/posts/postCard/parts/PostItemLinkPreviews/PostItemLinkPr
 jest.mock("@/components/posts/shared/PostCommunityNote", () => ({
   __esModule: true,
   default: (props) => {
-    mockFeedCommunityNote(props);
+    mockPostCommunityNote(props);
     return null;
   },
 }));
@@ -66,7 +66,7 @@ jest.mock("@/components/posts/news/reputationState", () => ({
 jest.mock("@/components/posts/postCard/parts/PostItemHeader/PostItemHeader", () => ({
   __esModule: true,
   default: (props) => {
-    mockFeedItemHeader(props);
+    mockPostItemHeader(props);
     return null;
   },
 }));
@@ -74,13 +74,13 @@ jest.mock("@/components/posts/postCard/parts/PostItemHeader/PostItemHeader", () 
 jest.mock("@/components/posts/postCard/parts/PostItemSecondaryMenu/PostItemSecondaryMenu", () => ({
   __esModule: true,
   default: (props) => {
-    mockFeedItemSecondaryMenu(props);
+    mockPostItemSecondaryMenu(props);
     return null;
   },
 }));
 
 jest.mock("@/components/posts/shared/avatar/renderPostAvatar", () => ({
-  renderFeedAvatar: (...args) => mockRenderFeedAvatar(...args),
+  renderPostAvatar: (...args) => mockRenderPostAvatar(...args),
 }));
 
 jest.mock("@/features/user/repositories/selectors", () => ({
@@ -146,9 +146,9 @@ describe("shared media grid caller propagation", () => {
     };
 
     renderWithI18n(
-      <FeedItemBody
+      <PostItemBody
         item={{ id: "news-1", stats: {} }}
-        feedItem={{ id: "news-1", author: { handle: "@author" } }}
+        postItem={{ id: "news-1", author: { handle: "@author" } }}
         bodyText="Body"
         links={[]}
         normalizedMediaItems={normalizedMediaItems}
@@ -162,13 +162,13 @@ describe("shared media grid caller propagation", () => {
         onMediaPlaybackStateChange={onMediaPlaybackStateChange}
         onOpenCommunityContribution={jest.fn()}
         onEditNews={jest.fn()}
-        onVoteFeedItem={jest.fn()}
-        onDeleteFeedItemVote={jest.fn()}
-        onRepostFeedItem={jest.fn()}
+        onVotePostItem={jest.fn()}
+        onDeletePostItemVote={jest.fn()}
+        onRepostPostItem={jest.fn()}
       />
     );
 
-    const props = mockFeedItemMediaGrid.mock.calls[0][0];
+    const props = mockPostItemMediaGrid.mock.calls[0][0];
 
     expect(props).toEqual(
       expect.objectContaining({
@@ -196,7 +196,7 @@ describe("shared media grid caller propagation", () => {
     const avatarClasses = { avatarClassName: "detailAvatar" };
 
     renderWithI18n(
-      <FeedDetailSection
+      <PostDetailSection
         news={{
           id: "detail-news",
           displayName: "Detail Author",
@@ -225,7 +225,7 @@ describe("shared media grid caller propagation", () => {
       />
     );
 
-    const props = mockFeedItemMediaGrid.mock.calls[0][0];
+    const props = mockPostItemMediaGrid.mock.calls[0][0];
 
     expect(props).toEqual(
       expect.objectContaining({

@@ -8,7 +8,7 @@
  * @param {Object} [options={}] - Existing post open options.
  * @returns {Object} Options with `mediaId` and `mediaType`.
  */
-export function resolveFeedMediaOptions(media = {}, options = {}) {
+export function resolvePostMediaOptions(media = {}, options = {}) {
   return {
     ...options,
     mediaId: options.mediaId ?? media?.id ?? null,

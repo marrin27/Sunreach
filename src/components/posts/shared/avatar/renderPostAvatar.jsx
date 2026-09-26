@@ -15,7 +15,7 @@ import { getInitials } from "@/utils/text";
  * @param {string} params.avatarInitialsClassName Initials text class name.
  * @returns {import("react").ReactElement} Avatar visual.
  */
-export function renderFeedAvatar({
+export function renderPostAvatar({
   avatarUrl,
   displayName,
   handle,
@@ -42,7 +42,7 @@ export function renderFeedAvatar({
 
   return (
      <span className={avatarClassName}>
-      <span className={avatarInitialsClassName}>{getFeedAuthorInitials(displayName, handle)}</span>
+      <span className={avatarInitialsClassName}>{getPostAuthorInitials(displayName, handle)}</span>
     </span>
   );
 }
@@ -60,10 +60,11 @@ export function renderFeedAvatar({
  * @param {string} [handle]
  * @returns {string}
  */
-export function getFeedAuthorInitials(displayName, handle) {
+export function getPostAuthorInitials(displayName, handle) {
   const base = (displayName || handle || "").replace(/^@/, "").trim();
   return getInitials(base) || "??";
  }
 
-export const renderPostAvatar = renderFeedAvatar;
-export const getPostAuthorInitials = getFeedAuthorInitials;
+// Backward-compatible aliases.
+export const renderFeedAvatar = renderPostAvatar;
+export const getFeedAuthorInitials = getPostAuthorInitials;

@@ -11,7 +11,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {Object} props
  * @returns {JSX.Element}
  */
-export default function FeedDetailCommentComposer({
+export default function PostDetailCommentComposer({
   currentUserAvatarUrl,
   currentUserInitials,
   inlineComposerRef,

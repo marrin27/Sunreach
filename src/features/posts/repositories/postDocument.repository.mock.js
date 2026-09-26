@@ -2,16 +2,16 @@ import postsCollection from "@collections/posts.json";
 import forumsCollection from "@collections/forums.json";
 import { normalizeNewsShape, normalizeNewsStats } from "@/contracts/normalizers";
 import { canonicalUsersById, canonicalUsersByHandle, getUserIdentity } from "@/dataSource/canonicalUsers";
-import { computeFeedStatsFields } from "@/dataSource/postStatsFields";
+import { computePostStatsFields } from "@/dataSource/postStatsFields";
 import { toArray } from "@/dataSource/collectionUtils";
 import { buildNewsReputation } from "../entities/news/normalizers";
-import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../model/postRouteParams";
+import { getPostRouteParts, normalizePostType, normalizeRouteScope } from "../model/postRouteParams";
 
 const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
 const forumsBySlug = new Map(forumsCollection.map((forum) => [forum.routeSlug, forum]));
 
 function normalizeStats(stats = {}) {
-  return normalizeNewsStats(computeFeedStatsFields(stats));
+  return normalizeNewsStats(computePostStatsFields(stats));
 }
 
 function getForum(post = {}) {
@@ -39,13 +39,13 @@ function normalizePage(page = {}, post = {}) {
   return { ...normalizedPage, reputation: buildNewsReputation(normalizedPage) };
 }
 
-export function findFeedByRoute({ scope, ownerSlug, feedType, publicId } = {}) {
+export function findPostByRoute({ scope, ownerSlug, postType, publicId } = {}) {
   const normalizedScope = normalizeRouteScope(scope);
-  const normalizedFeedType = normalizeFeedType(feedType);
+  const normalizedPostType = normalizePostType(postType);
   const normalizedOwnerSlug = String(ownerSlug ?? "").trim().toLowerCase();
   const normalizedPublicId = String(publicId ?? "").trim();
 
-  if (!normalizedScope || !normalizedFeedType || !normalizedOwnerSlug || !normalizedPublicId) {
+  if (!normalizedScope || !normalizedPostType || !normalizedOwnerSlug || !normalizedPublicId) {
     return null;
   }
 
@@ -61,7 +61,7 @@ export function findFeedByRoute({ scope, ownerSlug, feedType, publicId } = {}) {
   return (
     postsCollection.find(
       (post) =>
-        post.type === normalizedFeedType &&
+        post.type === normalizedPostType &&
         post.publicId === normalizedPublicId &&
         post.container?.type === (normalizedScope === "u" ? "user" : "forum") &&
         post.container?.id === owner._id
@@ -69,21 +69,21 @@ export function findFeedByRoute({ scope, ownerSlug, feedType, publicId } = {}) {
   );
 }
 
-export function findFeedByIdOrPublicId(type, idOrPublicId) {
-  const normalizedFeedType = normalizeFeedType(type);
+export function findPostByIdOrPublicId(type, idOrPublicId) {
+  const normalizedPostType = normalizePostType(type);
   const normalizedId = String(idOrPublicId ?? "").trim();
-  if (!normalizedFeedType || !normalizedId) return null;
+  if (!normalizedPostType || !normalizedId) return null;
 
   return (
     postsCollection.find(
       (post) =>
-        post.type === normalizedFeedType &&
+        post.type === normalizedPostType &&
         (post._id === normalizedId || post.publicId === normalizedId)
     ) ?? null
   );
 }
 
-export function adaptFeedDocumentToUiEntity(post = {}) {
+export function adaptPostDocumentToUiEntity(post = {}) {
   const identity = getUserIdentity(post.authorId);
   const author = canonicalUsersById.get(post.authorId) ?? null;
   const forum = getForum(post);
@@ -147,25 +147,19 @@ export function adaptFeedDocumentToUiEntity(post = {}) {
   return { ...normalizedNews, reputation: buildNewsReputation(normalizedNews) };
 }
 
-export function resolveFeedRouteEntity(routeParams = {}) {
-  const post = findFeedByRoute(routeParams);
+export function resolvePostRouteEntity(routeParams = {}) {
+  const post = findPostByRoute(routeParams);
   if (!post) return null;
 
   return {
     post,
-    entity: adaptFeedDocumentToUiEntity(post),
+    entity: adaptPostDocumentToUiEntity(post),
     entityType: post.type,
   };
 }
 
-export function listFeedDocuments() {
+export function listPostDocuments() {
   return postsCollection;
 }
 
-export const adaptPostDocumentToUiEntity = adaptFeedDocumentToUiEntity;
-export const findPostByIdOrPublicId = findFeedByIdOrPublicId;
-export const findPostByRoute = findFeedByRoute;
-export const listPostDocuments = listFeedDocuments;
-export const resolvePostRouteEntity = resolveFeedRouteEntity;
-
-export { getFeedRouteParts, normalizeFeedType, normalizeRouteScope };
+export { getPostRouteParts, normalizePostType, normalizeRouteScope };

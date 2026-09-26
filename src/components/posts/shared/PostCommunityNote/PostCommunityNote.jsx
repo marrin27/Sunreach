@@ -113,7 +113,7 @@ function normalizeCommunityMediaItems(highlightedContribution) {
  * @param {Object|null} [props.reputationState] Optional precomputed reputation state.
  * @returns {JSX.Element|null}
  */
-export default function FeedCommunityNote({
+export default function PostCommunityNote({
   news,
   onClick,
   onOpenContribution,

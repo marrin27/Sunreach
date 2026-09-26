@@ -1,5 +1,5 @@
-import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
+import openPostDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
+import { resolvePostMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
 
 /**
  * Creates the Home post behavior contract.
@@ -10,16 +10,16 @@ import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehavio
  *
  * @param {Object} config - Home post adapter dependencies.
  * @param {string} [config.entityType="news"] - Post entity type.
- * @param {Function} config.openFeedDetail - Routed post detail opener.
+ * @param {Function} config.openPostDetail - Routed post detail opener.
  * @param {Function} config.rememberHomeState - Home state persistence callback.
  * @param {Function} config.captureDetailReturnSnapshot - Return snapshot callback.
  * @param {Function} config.setSelectedNewsId - Local detail selection setter.
    * @param {Function} config.openContribution - Local contribution opener.
  * @returns {Object} Post behavior contract for Home post items.
  */
-export function createHomeFeedBehaviorContract({
+export function createHomePostBehaviorContract({
   entityType = "news",
-  openFeedDetail,
+  openPostDetail,
   rememberHomeState,
   captureDetailReturnSnapshot,
   setSelectedNewsId,
@@ -31,8 +31,8 @@ export function createHomeFeedBehaviorContract({
     rememberHomeState?.();
     captureDetailReturnSnapshot?.(entity);
 
-    const openedOnRoute = openFeedDetailIfAvailable({
-      openFeedDetail,
+    const openedOnRoute = openPostDetailIfAvailable({
+      openPostDetail,
       entityType,
       entity,
       options,
@@ -52,6 +52,6 @@ export function createHomeFeedBehaviorContract({
     entityType,
     onOpenDetail: openDetail,
     onOpenMedia: (entity, media, options = {}) =>
-      openDetail(entity, resolveFeedMediaOptions(media, options)),
+      openDetail(entity, resolvePostMediaOptions(media, options)),
   };
 }

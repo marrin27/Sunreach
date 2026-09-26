@@ -1,6 +1,6 @@
 import StandardAside from "@/components/aside/StandardAside";
 import { useI18n } from "@/i18n/I18nContext";
-import { buildFeedDetailAsideTrends, buildFeedDetailFeaturedSources } from "./postDetailAsideModel";
+import { buildPostDetailAsideTrends, buildPostDetailFeaturedSources } from "./postDetailAsideModel";
 
 /**
  * Aside for PostDetailPanel's standalone route shell.
@@ -12,7 +12,7 @@ import { buildFeedDetailAsideTrends, buildFeedDetailFeaturedSources } from "./po
  * @param {Function} props.onOpenProfile - Profile navigation callback.
  * @returns {import("react").ReactElement}
  */
-export default function FeedDetailAside({ searchClassName, onAsideSearchSubmit, onNavigate, onOpenProfile }) {
+export default function PostDetailAside({ searchClassName, onAsideSearchSubmit, onNavigate, onOpenProfile }) {
   const { t } = useI18n();
 
   return (
@@ -21,13 +21,13 @@ export default function FeedDetailAside({ searchClassName, onAsideSearchSubmit, 
       trend={{
         title: t("post.trendsTitle", {}, "Trends"),
         titleId: "post-detail-trends-title",
-        items: buildFeedDetailAsideTrends(),
+        items: buildPostDetailAsideTrends(),
         onAction: () => onNavigate(t("nav.items.explore", {}, "Explorar")),
       }}
       sources={{
         title: t("post.featuredSourcesTitle", {}, "Fuentes destacadas"),
         titleId: "post-detail-featured-sources-title",
-        items: buildFeedDetailFeaturedSources(),
+        items: buildPostDetailFeaturedSources(),
         headerActionLabel: t("search.people", {}, "View profiles"),
         headerActionIcon: "fa-solid fa-user-group",
         onHeaderAction: () => onNavigate(t("nav.items.following", {}, "Following")),

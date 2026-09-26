@@ -10,7 +10,7 @@ describe("Explore post navigation ownership", () => {
   it("does not pass local fallbackPath for post detail close", () => {
     const source = `${fs.readFileSync(searchResultsPath, "utf8")}\n${fs.readFileSync(trendDetailPath, "utf8")}`;
 
-    expect(source).not.toMatch(/closeFeedDetail\(\{\s*fallbackPath/);
+    expect(source).not.toMatch(/closePostDetail\(\{\s*fallbackPath/);
   });
 
   it("TrendDetail usa contrato de post", () => {

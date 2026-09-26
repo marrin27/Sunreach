@@ -31,10 +31,10 @@ function loadJson(filePath) {
 
 const feeds = loadJson(FEEDS_PATH) || [];
 const users = loadJson(USERS_PATH) || [];
-const FEED_IDS = feeds.filter((f) => !f.status || f.status === 'published').map((f) => f._id);
+const POST_IDS = feeds.filter((f) => !f.status || f.status === 'published').map((f) => f._id);
 const USER_IDS = users.map((u) => u._id).filter(Boolean);
 
-if (!FEED_IDS.length || !USER_IDS.length) {
+if (!POST_IDS.length || !USER_IDS.length) {
   console.error('Need at least one published post and one user to generate reports.');
   process.exit(1);
 }
@@ -94,7 +94,7 @@ for (let i = 0; i < N; i++) {
     status,
     createdAt: createdAt.toISOString(),
     updatedAt: updatedAt.toISOString(),
-    feedId: F.helpers.arrayElement(FEED_IDS),
+    feedId: F.helpers.arrayElement(POST_IDS),
   });
 }
 

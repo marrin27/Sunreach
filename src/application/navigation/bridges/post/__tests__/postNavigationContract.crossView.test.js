@@ -47,7 +47,7 @@ describe("postNavigationContract cross-view regression", () => {
         expect.objectContaining({
           originViewKey: expectedOriginKey,
           newsId: "news-1",
-          feedSelection: expect.objectContaining({ type: "news", id: "news-1" }),
+          postSelection: expect.objectContaining({ type: "news", id: "news-1" }),
         })
       );
       expect(rememberViewState).toHaveBeenCalledWith(
@@ -61,7 +61,7 @@ describe("postNavigationContract cross-view regression", () => {
         expect.objectContaining({
           state: expect.objectContaining({
             detailOrigin: expect.objectContaining({ originViewKey: expectedOriginKey }),
-            feedEntity: expect.objectContaining({ id: "news-1" }),
+            postEntity: expect.objectContaining({ id: "news-1" }),
           }),
         })
       );
@@ -202,7 +202,7 @@ describe("postNavigationContract cross-view regression", () => {
     const detailOrigin = normalizeDetailOrigin({
       originViewKey: "forums",
       originPath: "/history/tabs/news",
-      feedSelection: { type: "news", id: "news-1", ownerViewKey: "forums", snapshot: { activeTab: "Home" } },
+      postSelection: { type: "news", id: "news-1", ownerViewKey: "forums", snapshot: { activeTab: "Home" } },
     });
 
     expect(contract.closePostDetail).toBe(contract.closePostSelection);
@@ -216,7 +216,7 @@ describe("postNavigationContract cross-view regression", () => {
 
   it("resolvePostReturnPath reconstructs by snapshot/owner and then uses explicit fallback", () => {
     const reconstructed = resolvePostReturnPath({
-      feedSelection: {
+      postSelection: {
         type: "news",
         id: "news-1",
         ownerViewKey: "notifications",
@@ -228,7 +228,7 @@ describe("postNavigationContract cross-view regression", () => {
 
     const fallbackToOwnerSection = resolvePostReturnPath(
       {
-        feedSelection: {
+        postSelection: {
           type: "news",
           id: "news-1",
           ownerViewKey: "notifications",

@@ -56,7 +56,7 @@ export default function useProfileDetailActions({
         return;
       }
 
-      // FeedMediaViewer expects post-shaped media, so the raw profile media is
+      // PostMediaViewer expects post-shaped media, so the raw profile media is
       // first stored as a lightweight modal preset and projected below.
       openProfileMediaViewerModal({
         type,

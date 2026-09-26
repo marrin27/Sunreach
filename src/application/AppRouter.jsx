@@ -8,7 +8,7 @@ import {
 } from "@/application/routing/clientNavigation";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { HOME_PATH, ROUTE_PATHS } from "@/application/routing/paths";
-import { buildHomeFeedPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
+import { buildHomePostPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
 import AppBootSplash from "@/application/AppBootSplash";
 
 const HomeViewRoute = lazy(() => import("@/application/routes/HomeRoute"));
@@ -67,7 +67,7 @@ function HomeTabRoute() {
   const { tab } = useClientParams();
   return (
     <HostedRoute>
-      <HomeViewRouteStandalone pathname={tab ? buildHomeFeedPath(tab) : HOME_PATH} tab={tab} />
+      <HomeViewRouteStandalone pathname={tab ? buildHomePostPath(tab) : HOME_PATH} tab={tab} />
     </HostedRoute>
   );
 }

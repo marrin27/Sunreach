@@ -10,7 +10,7 @@ import { ADD_NEWS_SEARCH_DATASET, ADD_NEWS_TO_LIST_LIMITS, ADD_NEWS_TO_LIST_TABS
 import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
 import { TabsNav } from "@/components/menus/TabsNav";
 import IconButton from "@/components/uiUtils/IconButton";
-import { FEED_ITEM_TYPE, FeedItemList } from "@/components/posts";
+import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
 import { useAddNewsToListContext } from "../contexts/AddNewsToListContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { getListDisplayName } from "@/features/lists/model/listFormatting";
@@ -27,7 +27,7 @@ export default function AddNewsToListView({
   const { t } = useI18n();
   const {
     onBack,
-    feedBehaviorContract,
+    postBehaviorContract,
     onEditNews,
   } = useAddNewsToListContext();
   const [searchValue, setSearchValue] = useState("");
@@ -142,11 +142,11 @@ export default function AddNewsToListView({
           {/* News list */}
           {activeResultSet.news.length > 0 ? (
             <section aria-label={t("lists.availablePosts", {}, "Available posts")}>
-              <FeedItemList
-                type={FEED_ITEM_TYPE.news}
+              <PostItemList
+                type={POST_ITEM_TYPE.news}
                 items={activeResultSet.news}
                 showEmptyState={false}
-                feedBehaviorContract={feedBehaviorContract}
+                postBehaviorContract={postBehaviorContract}
                 onEditNews={onEditNews}
               />
             </section>

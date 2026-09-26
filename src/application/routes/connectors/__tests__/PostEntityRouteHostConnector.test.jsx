@@ -18,7 +18,7 @@ jest.mock("@/application/routes/PostMediaRoute", () => (props) => (
 
 describe("PostEntityRouteHostConnector", () => {
   beforeEach(() => {
-    mockUseParams.mockReturnValue({ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" });
+    mockUseParams.mockReturnValue({ ownerSlug: "tu_redaccion", postType: "news", publicId: "news-1" });
     mockUseSearchParams.mockReturnValue(new URLSearchParams("returnTo=%2Fhome"));
   });
 
@@ -39,7 +39,7 @@ describe("PostEntityRouteHostConnector", () => {
 
     const passedProps = JSON.parse(getByTestId("entity-route").dataset.props);
     expect(passedProps.scope).toBe("f");
-    expect(passedProps.params).toEqual({ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" });
+    expect(passedProps.params).toEqual({ ownerSlug: "tu_redaccion", postType: "news", publicId: "news-1" });
     expect(passedProps.searchParams).toEqual({ returnTo: "/home" });
   });
 });

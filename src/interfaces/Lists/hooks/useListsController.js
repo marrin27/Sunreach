@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
-import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import useDetailSelection from "@/hooks/useDetailSelection";
@@ -17,9 +17,9 @@ import useListsDerivedData from "./useListsDerivedData";
 import useListsDetailActions from "./useListsDetailActions";
 import useListsNavigation from "./useListsNavigation";
 import { buildListPath } from "@/application/routing/viewPaths";
-import { createAddNewsToListFeedBehaviorContract } from "../adapters/AddNewsToListPostAdapter";
-import { createListDetailFeedBehaviorContract } from "../adapters/ListDetailPostAdapter";
-import { createListsFeedBehaviorContract } from "../adapters/ListsPostAdapter";
+import { createAddNewsToListPostBehaviorContract } from "../adapters/AddNewsToListPostAdapter";
+import { createListDetailPostBehaviorContract } from "../adapters/ListDetailPostAdapter";
+import { createListsPostBehaviorContract } from "../adapters/ListsPostAdapter";
 
 /**
  * Coordinates the Lists interface state, route snapshots, modal state, and post
@@ -52,7 +52,7 @@ export default function useListsController({ onNavigatePath } = {}) {
 
   const { lists, createList, updateList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
-  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { closePostDetail, openPostDetail } = usePostInteraction();
 
   const [activeListId, setActiveListId] = useState(resolvedInitialActiveListId);
   const {
@@ -165,10 +165,10 @@ export default function useListsController({ onNavigatePath } = {}) {
     [activeListId, derivedData.activeList]
   );
 
-  const listDetailFeedBehaviorContract = useMemo(
+  const listDetailPostBehaviorContract = useMemo(
     () =>
-      createListDetailFeedBehaviorContract({
-        openFeedDetail,
+      createListDetailPostBehaviorContract({
+        openPostDetail,
         originPath: activeListOriginPath,
         onFallbackDetail: detailActions.handleSelectNews,
         // Keep local selected-news state synchronized even when routed detail
@@ -177,12 +177,12 @@ export default function useListsController({ onNavigatePath } = {}) {
           detailActions.handleSelectNews(news, options);
         },
       }),
-    [activeListOriginPath, detailActions, openFeedDetail]
+    [activeListOriginPath, detailActions, openPostDetail]
   );
 
-  const listsFeedBehaviorContract = useMemo(
+  const listsPostBehaviorContract = useMemo(
     () =>
-      createListsFeedBehaviorContract({
+      createListsPostBehaviorContract({
         onOpenList: (list) => handleOpenList(list?.routeId ?? list?.id),
         onOpenProfile: navigation.handleOpenProfile,
       }),
@@ -194,15 +194,15 @@ export default function useListsController({ onNavigatePath } = {}) {
     [onSubmitGlobalSearch]
   );
 
-  // ListDetailFeedAdapter handles card-click via feedBehaviorContract.onOpenDetail.
-  // External opens fall through to openFeedDetail routed in the provider.
-  // AddNewsToList keeps embedded preview via AddNewsToListFeedAdapter.
+  // ListDetailPostAdapter handles card-click via postBehaviorContract.onOpenDetail.
+  // External opens fall through to openPostDetail routed in the provider.
+  // AddNewsToList keeps embedded preview via AddNewsToListPostAdapter.
 
   // Context keeps ListDetail parts independent from Lists.page while avoiding a
   // long prop chain through the header and news sections.
   const listDetailContextValue = {
     onBack: detailActions.handleBackToOverview,
-    feedBehaviorContract: listDetailFeedBehaviorContract,
+    postBehaviorContract: listDetailPostBehaviorContract,
     onEditNews: handleEditNews,
     onOpenProfile: navigation.handleOpenProfile,
     onOpenMenu: toggleListMenu,
@@ -222,10 +222,10 @@ export default function useListsController({ onNavigatePath } = {}) {
     openMenuListId,
   };
 
-  const addNewsToListFeedBehaviorContract = useMemo(
+  const addNewsToListPostBehaviorContract = useMemo(
     () =>
-      createAddNewsToListFeedBehaviorContract({
-        openFeedDetail,
+      createAddNewsToListPostBehaviorContract({
+        openPostDetail,
         originPath: buildListPath(detailActions.addNewsState.addingNewsForList?.routeId ?? detailActions.addNewsState.addingNewsForList?.id),
         onPreviewNews: (news, options = {}) => {
           // Add-news search results preview locally instead of taking over the
@@ -236,14 +236,14 @@ export default function useListsController({ onNavigatePath } = {}) {
           );
         },
       }),
-    [detailActions, openFeedDetail]
+    [detailActions, openPostDetail]
   );
 
   const handleCloseSelectedNewsDetail = useCallback(() => {
-    closeFeedDetail?.();
+    closePostDetail?.();
     detailActions.closeDetail();
     rememberSnapshot({ selectedNewsId: null });
-  }, [closeFeedDetail, detailActions, rememberSnapshot]);
+  }, [closePostDetail, detailActions, rememberSnapshot]);
 
   const addNewsToListContextValue = {
     onBack: () => {
@@ -252,7 +252,7 @@ export default function useListsController({ onNavigatePath } = {}) {
       detailActions.setLocalSelectedAddNewsNews(null);
       rememberSnapshot({ addingNewsForList: null });
     },
-    feedBehaviorContract: addNewsToListFeedBehaviorContract,
+    postBehaviorContract: addNewsToListPostBehaviorContract,
     onEditNews: handleEditNews,
     onOpenProfile: navigation.handleOpenProfile,
   };
@@ -286,7 +286,7 @@ export default function useListsController({ onNavigatePath } = {}) {
     setSelectedNewsId,
     detailConversationMode,
     rememberSnapshot,
-    listsFeedBehaviorContract,
+    listsPostBehaviorContract,
     listDetailContextValue,
     addNewsToListContextValue,
     handleCloseSelectedNewsDetail,

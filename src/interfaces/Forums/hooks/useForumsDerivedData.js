@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { buildForumHomeFeedData, getForumById, getForumCommunicationItems, getForumNewsItems, getForumOpinionItems, getForumsForTab, getForumRoleForHandle, MAX_FORUM_RULES } from "@/features/forums/repositories";
+import { buildForumHomePostData, getForumById, getForumCommunicationItems, getForumNewsItems, getForumOpinionItems, getForumsForTab, getForumRoleForHandle, MAX_FORUM_RULES } from "@/features/forums/repositories";
 import { FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
 
 /**
@@ -13,7 +13,7 @@ import { FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
  * @param {Object} config - Derived data config.
  * @param {string} config.currentUserHandle - Current profile handle.
  * @param {number} config.forumContentVersion - Version token for repository mutations.
- * @param {string|null} config.activeForumFeedId - Active Home post forum filter.
+ * @param {string|null} config.activeForumPostId - Active Home post forum filter.
  * @param {string} config.activeTopicFilter - Active suggested-forums topic id.
  * @param {string} config.activeTab - Active Forums overview tab.
  * @param {string} config.submittedSearchQuery - Submitted forum search query.
@@ -23,22 +23,22 @@ import { FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
  */
 export default function useForumsDerivedData({
   currentUserHandle,
-  activeForumFeedId,
+  activeForumPostId,
   activeTopicFilter,
   activeTab,
   submittedSearchQuery,
   selectedNewsId,
   activeForumId,
 }) {
-  const forumHomeFeedData = useMemo(
-    () => buildForumHomeFeedData({ currentUserHandle, activeForumFeedId, nowRef: Date.now() }),
-    [activeForumFeedId, currentUserHandle]
+  const forumHomePostData = useMemo(
+    () => buildForumHomePostData({ currentUserHandle, activeForumPostId, nowRef: Date.now() }),
+    [activeForumPostId, currentUserHandle]
   );
-  const { forumsHomeForums: forumsHomeForums, activeForumFeed, feedForumItems, homeFeedNews } = forumHomeFeedData;
+  const { forumsHomeForums: forumsHomeForums, activeForumPost, postForumItems, homePostNews } = forumHomePostData;
 
   const selectedHomeNews = useMemo(
-    () => homeFeedNews.find((news) => news.id === selectedNewsId) ?? null,
-    [homeFeedNews, selectedNewsId]
+    () => homePostNews.find((news) => news.id === selectedNewsId) ?? null,
+    [homePostNews, selectedNewsId]
   );
 
   const suggestedForums = useMemo(() => {
@@ -73,9 +73,9 @@ export default function useForumsDerivedData({
 
   return {
     forumsHomeForums,
-    activeForumFeed,
-    feedForumItems,
-    homeFeedNews,
+    activeForumPost,
+    postForumItems,
+    homePostNews,
     selectedHomeNews,
     suggestedForums,
     searchedForums,

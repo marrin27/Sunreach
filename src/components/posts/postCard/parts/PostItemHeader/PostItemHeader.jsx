@@ -23,7 +23,7 @@ import { formatDisplayHandle } from "@/utils/text";
  * profile.
  * @returns {import("react").ReactElement} Post-card header.
  */
-export default function FeedItemHeader({
+export default function PostItemHeader({
   classes,
   onOpenProfile,
   profile,

@@ -1,18 +1,18 @@
-import FeedItemActions from "../../../actions/PostItemActionsBar";
-import { buildFeedItemActions } from "../../../actions/actionsFactory";
-import FeedItemMediaGrid from "../../../postCard/parts/PostItemMediaGrid/PostItemMediaGrid";
-import FeedItemLinkPreviews from "../../../postCard/parts/PostItemLinkPreviews/PostItemLinkPreviews";
+import PostItemActions from "../../../actions/PostItemActionsBar";
+import { buildPostItemActions } from "../../../actions/actionsFactory";
+import PostItemMediaGrid from "../../../postCard/parts/PostItemMediaGrid/PostItemMediaGrid";
+import PostItemLinkPreviews from "../../../postCard/parts/PostItemLinkPreviews/PostItemLinkPreviews";
 import { useI18n } from "@/i18n/I18nContext";
 
-import FeedItemSecondaryMenu from "../../../postCard/parts/PostItemSecondaryMenu/PostItemSecondaryMenu";
-import FeedItemHeader from "../../../postCard/parts/PostItemHeader/PostItemHeader";
-import { renderFeedAvatar } from "../../../shared/avatar/renderPostAvatar";
+import PostItemSecondaryMenu from "../../../postCard/parts/PostItemSecondaryMenu/PostItemSecondaryMenu";
+import PostItemHeader from "../../../postCard/parts/PostItemHeader/PostItemHeader";
+import { renderPostAvatar } from "../../../shared/avatar/renderPostAvatar";
 import { formatAbsoluteTime, formatRelativeTime } from "@/utils/date";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { getReputationState } from "../../../news/reputationState";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 import NewsReputationBadge from "../../../news/NewsReputationBadge";
-import FeedCommunityNote from "../../../shared/PostCommunityNote/PostCommunityNote";
+import PostCommunityNote from "../../../shared/PostCommunityNote/PostCommunityNote";
 import { secondaryMetaClasses } from "../../../postCard/postStyleContract";
 import styles from "./PostDetailSection.module.css";
 
@@ -36,7 +36,7 @@ const DETAIL_MEDIA_CLASSES = {
  * @param {Object} props
  * @returns {JSX.Element|null}
  */
-export default function FeedDetailSection({
+export default function PostDetailSection({
   news,
   pageLabel,
   entryIndex = 0,
@@ -69,7 +69,7 @@ export default function FeedDetailSection({
   const mediaItems = buildInlineMediaItems(news, entryIndex);
   const links = Array.isArray(news?.attachments?.links) ? news.attachments.links : [];
   // pageCount = number of EXTRA pages (never includes the main one, see
-  // feed_mapper.py) — the displayed total always adds 1 for the main page.
+  // post_mapper.py) — the displayed total always adds 1 for the main page.
   const totalPages = typeof news.pageCount === "number" ? news.pageCount + 1 : 0;
   const secondaryMeta = mergedContentComponentProps?.secondaryMeta ?? null;
   const detailReputationState = showReputation && !news?.isPage ? getReputationState(news, { t }) : null;
@@ -91,7 +91,7 @@ export default function FeedDetailSection({
   return (
     <section className={styles.miniBlock} aria-label={t("post.newsContentAria", {}, "Contenido de la noticia")}>
       <div className={styles.miniHeaderRow}>
-        <FeedItemHeader
+        <PostItemHeader
           classes={headerClasses}
           onOpenProfile={onOpenProfile}
           profile={resolvedUser ?? news}
@@ -102,7 +102,7 @@ export default function FeedDetailSection({
           showTime={Boolean(timestampLabel)}
           clickableAuthor
           renderAvatar={() =>
-            renderFeedAvatar({
+            renderPostAvatar({
               avatarUrl,
               displayName,
               handle,
@@ -114,14 +114,14 @@ export default function FeedDetailSection({
 
         {showMenu ? (
           <div className={styles.miniMenuWrapper}>
-            <FeedItemSecondaryMenu type="news" item={news} />
+            <PostItemSecondaryMenu type="news" item={news} />
           </div>
         ) : null}
       </div>
 
       {news.text ? <p className={styles.miniText}>{news.text}</p> : null}
       {mediaItems.length ? (
-        <FeedItemMediaGrid
+        <PostItemMediaGrid
           mediaItems={mediaItems}
           classes={DETAIL_MEDIA_CLASSES}
           onMediaSelect={(event, index) => onMediaSelect?.(mediaItems[index])}
@@ -131,13 +131,13 @@ export default function FeedDetailSection({
         />
       ) : null}
       {links.length ? (
-        <FeedItemLinkPreviews
+        <PostItemLinkPreviews
           links={links}
           onLinkClick={(event) => event.stopPropagation()}
           maxItems={1}
         />
       ) : null}
-      <FeedCommunityNote
+      <PostCommunityNote
         news={news}
         onClick={(event) => event.stopPropagation()}
         onOpenContribution={onOpenContributionSection}
@@ -148,9 +148,9 @@ export default function FeedDetailSection({
 
       {showActions ? (
         <div className={styles.miniActionsRow}>
-          <FeedItemActions
+          <PostItemActions
             item={news}
-            actionItems={buildFeedItemActions("news")}
+            actionItems={buildPostItemActions("news")}
             stats={news.stats}
             onReply={handleOpenReplyModal}
             layout={mergedContentComponentProps?.contentActionsLayout ?? "horizontal"}

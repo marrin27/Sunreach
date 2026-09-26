@@ -1,4 +1,4 @@
-import FeedRouteService from "@/application/navigation/bridges/post/postRouteService";
+import PostRouteService from "@/application/navigation/bridges/post/postRouteService";
 import {
   EXPLORE_PATH,
   FORUMS_PATH,
@@ -23,7 +23,7 @@ import {
 describe("PostRouteService and viewPaths", () => {
   it("PostRouteService uses the unified u/f scope for news/opinion", () => {
     expect(
-      FeedRouteService.buildDetailPath({
+      PostRouteService.buildDetailPath({
         entityType: "news",
         entityId: "news-1",
         routeContext: {
@@ -34,7 +34,7 @@ describe("PostRouteService and viewPaths", () => {
     ).toBe("/u/tu_redaccion/news/news-1");
 
     expect(
-      FeedRouteService.buildDetailPath({
+      PostRouteService.buildDetailPath({
         entityType: "opinion",
         entityId: "op-1",
         routeContext: {
@@ -46,7 +46,7 @@ describe("PostRouteService and viewPaths", () => {
 
   it("prioritizes forum name when routeContext sets scopeType forum", () => {
     expect(
-      FeedRouteService.buildDetailPath({
+      PostRouteService.buildDetailPath({
         entityType: "news",
         entityId: "news-99",
         routeContext: {
@@ -60,7 +60,7 @@ describe("PostRouteService and viewPaths", () => {
 
   it("generates /video|/photo segments from unified routes only", () => {
     expect(
-      FeedRouteService.buildMediaPathFromDetailPath(
+      PostRouteService.buildMediaPathFromDetailPath(
         "/u/tu_redaccion/news/news-1",
         "media-1",
         "video"
@@ -68,7 +68,7 @@ describe("PostRouteService and viewPaths", () => {
     ).toBe("/u/tu_redaccion/news/news-1/video/media-1");
 
     expect(
-      FeedRouteService.buildMediaPathFromDetailPath("/invalid/post-path", "media-2", "photo")
+      PostRouteService.buildMediaPathFromDetailPath("/invalid/post-path", "media-2", "photo")
     ).toBeNull();
   });
 

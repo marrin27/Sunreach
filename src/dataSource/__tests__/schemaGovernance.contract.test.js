@@ -1,7 +1,7 @@
 import { listCanonicalLists } from "../canonicalLists";
 import { normalizeListShape, normalizeNewsShape, normalizeUserShape } from "@/contracts";
 import { USER_DATASET } from "@/features/user/repositories/user.mock";
-import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "@/features/posts/repositories/postDocument.repository.mock";
+import { listPostDocuments, adaptPostDocumentToUiEntity } from "@/features/posts/repositories/postDocument.repository.mock";
 import commentsCollection from "@collections/post_comments.json";
 import reactionsCollection from "@collections/post_interactions.json";
 import reportsCollection from "@collections/reports.json";
@@ -204,7 +204,7 @@ function collectStringValues(value, path = "root") {
   return typeof value === "string" ? [{ path, value }] : [];
 }
 
-function expectFeedPageContract(page, path) {
+function expectPostPageContract(page, path) {
   expectStringField(page, "_id", path);
   expect(typeof page.publicId).toBe("undefined");
   expect(typeof page.authorId).toBe("undefined");
@@ -221,7 +221,7 @@ function expectFeedPageContract(page, path) {
 describe("schema governance contract", () => {
   test("rejects legacy news/opinions fields in the canonical posts collection", () => {
     const canonicalSources = {
-      posts: listFeedDocuments(),
+      posts: listPostDocuments(),
     };
 
     const violations = Object.entries(canonicalSources).flatMap(([sourceName, sourceValue]) =>
@@ -232,8 +232,8 @@ describe("schema governance contract", () => {
   });
 
   test("validates canonical posts contract", () => {
-    listFeedDocuments().forEach((post, feedIndex) => {
-      const path = `posts[${feedIndex}]`;
+    listPostDocuments().forEach((post, postIndex) => {
+      const path = `posts[${postIndex}]`;
       expectStringField(post, "_id", path);
       expectStringField(post, "publicId", path);
       expect(["news", "opinion"]).toContain(post.type);
@@ -261,7 +261,7 @@ describe("schema governance contract", () => {
         expect(isObject(post.newsData)).toBe(true);
         expect(Array.isArray(post.newsData.pages)).toBe(true);
         post.newsData.pages.forEach((page, pageIndex) => {
-          expectFeedPageContract(page, `${path}.newsData.pages[${pageIndex}]`);
+          expectPostPageContract(page, `${path}.newsData.pages[${pageIndex}]`);
         });
         expect(post.opinionData).toBeNull();
       } else {
@@ -270,7 +270,7 @@ describe("schema governance contract", () => {
         expect(isObject(post.opinionData)).toBe(true);
         if (Array.isArray(post.opinionData.pages)) {
           post.opinionData.pages.forEach((page, pageIndex) => {
-            expectFeedPageContract(page, `${path}.opinionData.pages[${pageIndex}]`);
+            expectPostPageContract(page, `${path}.opinionData.pages[${pageIndex}]`);
           });
         }
         if (post.visibility.scope === "followers") {
@@ -284,7 +284,7 @@ describe("schema governance contract", () => {
   });
 
   test("validates dependent collection relationships against posts", () => {
-    const feedIds = new Set(listFeedDocuments().map((post) => post._id));
+    const postIds = new Set(listPostDocuments().map((post) => post._id));
     const userIds = new Set(usersCollection.map((user) => user._id));
     const forumIds = new Set(forumsCollection.map((forum) => forum._id));
     const listIds = new Set(listsCollection.map((list) => list._id));
@@ -309,7 +309,7 @@ describe("schema governance contract", () => {
     expect(legacyViolations).toEqual([]);
 
     commentsCollection.forEach((comment, index) => {
-      expect(feedIds.has(comment.feedId)).toBe(true);
+      expect(postIds.has(comment.postId)).toBe(true);
       expect(userIds.has(comment.authorId)).toBe(true);
       if (comment.parentComment !== null) {
         expect(commentIds.has(comment.parentComment)).toBe(true);
@@ -320,18 +320,18 @@ describe("schema governance contract", () => {
     });
 
     reactionsCollection.forEach((reaction) => {
-      expect(feedIds.has(reaction.feedId)).toBe(true);
+      expect(postIds.has(reaction.postId)).toBe(true);
       expect(userIds.has(reaction.userId)).toBe(true);
     });
 
     reportsCollection.forEach((report) => {
-      expect(feedIds.has(report.feedId)).toBe(true);
+      expect(postIds.has(report.postId)).toBe(true);
       expect(userIds.has(report.userId)).toBe(true);
     });
 
     listItemsCollection.forEach((item) => {
       expect(listIds.has(item.listId)).toBe(true);
-      expect(feedIds.has(item.feedId)).toBe(true);
+      expect(postIds.has(item.postId)).toBe(true);
       expect(userIds.has(item.addedByUserId)).toBe(true);
     });
 
@@ -340,10 +340,10 @@ describe("schema governance contract", () => {
       if (notification.actorId !== null) {
         expect(userIds.has(notification.actorId)).toBe(true);
       }
-      if (notification.source?.feedId) {
+      if (notification.source?.postId) {
         expect(notification.source.kind).not.toBe("news");
         expect(notification.source.kind).not.toBe("opinion");
-        expect(feedIds.has(notification.source.feedId)).toBe(true);
+        expect(postIds.has(notification.source.postId)).toBe(true);
       }
       if (notification.source?.commentId) {
         if (commentIds.has(notification.source.commentId)) {
@@ -382,7 +382,7 @@ describe("schema governance contract", () => {
 
   test("validates simulated media and profiles contract", () => {
     const mediaBackedCollections = {
-      posts: listFeedDocuments(),
+      posts: listPostDocuments(),
       comments: commentsCollection,
       forums: forumsCollection,
       users: usersCollection,
@@ -415,10 +415,10 @@ describe("schema governance contract", () => {
   });
 
   test("validates normalized news and comments contract", () => {
-    const newsFeed = listFeedDocuments().filter((post) => post.type === "news");
-    expect(newsFeed.length).toBeGreaterThan(0);
-    newsFeed.forEach((post, newsIndex) => {
-      const normalized = normalizeNewsShape(adaptFeedDocumentToUiEntity(post));
+    const newsPost = listPostDocuments().filter((post) => post.type === "news");
+    expect(newsPost.length).toBeGreaterThan(0);
+    newsPost.forEach((post, newsIndex) => {
+      const normalized = normalizeNewsShape(adaptPostDocumentToUiEntity(post));
       expectNewsContract(normalized, `news[${newsIndex}]`);
     });
   });

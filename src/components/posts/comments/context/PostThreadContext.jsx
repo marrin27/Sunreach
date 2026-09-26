@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-const FeedThreadContext = createContext(null);
+const PostThreadContext = createContext(null);
 
 /**
  * Provides thread-level data and actions to nested news/comment components.
@@ -10,11 +10,11 @@ const FeedThreadContext = createContext(null);
  * @param {import("react").ReactNode} props.children Provider subtree.
  * @returns {import("react").ReactElement} Thread context provider.
  */
-export function FeedThreadProvider({ value, children }) {
+export function PostThreadProvider({ value, children }) {
   return (
-    <FeedThreadContext.Provider value={value}>
+    <PostThreadContext.Provider value={value}>
       {children}
-    </FeedThreadContext.Provider>
+    </PostThreadContext.Provider>
   );
 }
 
@@ -25,8 +25,8 @@ export function FeedThreadProvider({ value, children }) {
  * instead of throwing.
  * @returns {object|null} Thread context value.
  */
-export function useFeedThread(optional = true) {
-  const context = useContext(FeedThreadContext);
+export function usePostThread(optional = true) {
+  const context = useContext(PostThreadContext);
 
   if (!context && !optional) {
     throw new Error("usePostThread must be used within PostThreadProvider");
@@ -35,4 +35,4 @@ export function useFeedThread(optional = true) {
   return context;
 }
 
-export default FeedThreadContext;
+export default PostThreadContext;

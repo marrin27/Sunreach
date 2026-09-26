@@ -1,5 +1,5 @@
 import { useI18n } from "@/i18n/I18nContext";
-import FeedVideoPlayer from "../../../media/PostVideoPlayer";
+import PostVideoPlayer from "../../../media/PostVideoPlayer";
 
 /**
  * Renders the shared compact media grid used by post cards and detail sections.
@@ -18,7 +18,7 @@ import FeedVideoPlayer from "../../../media/PostVideoPlayer";
  * @param {Function} [props.getItemKey] Optional stable key resolver.
  * @returns {import("react").ReactElement|null} Media grid or null when empty.
  */
-export default function FeedItemMediaGrid({
+export default function PostItemMediaGrid({
   mediaItems = [],
   onMediaSelect,
   classes = {},
@@ -53,7 +53,7 @@ export default function FeedItemMediaGrid({
     const playbackState = hasPersistedPlayback ? mediaPlaybackState[mediaId] : null;
 
     return (
-      <FeedVideoPlayer
+      <PostVideoPlayer
         source={item.url}
         poster={item.poster}
         alt={item.alt ?? "Post video"}

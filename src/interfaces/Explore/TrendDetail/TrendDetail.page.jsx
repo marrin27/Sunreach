@@ -2,10 +2,10 @@ import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import TrendDetailAside from "./parts/TrendDetailAside/TrendDetailAside";
 import { TabsNav } from "@/components/menus/TabsNav";
-import { FEED_ITEM_TYPE, FeedItemList, NewsDetailPanel } from "@/components/posts";
+import { POST_ITEM_TYPE, PostItemList, NewsDetailPanel } from "@/components/posts";
 import IconButton from "@/components/uiUtils/IconButton";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { FeedProfileProvider } from "@/components/posts/shared/context/PostProfileContext";import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
+import { PostProfileProvider } from "@/components/posts/shared/context/PostProfileContext";import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
 import useTrendDetailController, { TREND_DETAIL_CONVERSATION_TABS } from "./hooks/useTrendDetailController";
 
@@ -48,7 +48,7 @@ export default function TrendDetailPage({
     scrollAreaRef,
     selectedNews,
     setInlineComposerVisible,
-    trendFeedBehaviorContract,
+    trendPostBehaviorContract,
     trendNews,
   } = useTrendDetailController({
     trendId,
@@ -118,12 +118,12 @@ export default function TrendDetailPage({
                           </header>
 
                           <div className={styles.newsBody}>
-                            <FeedItemList
-                              type={FEED_ITEM_TYPE.news}
+                            <PostItemList
+                              type={POST_ITEM_TYPE.news}
                               items={orderedNews}
                               showEmptyState={false}
-                              feedBehaviorContract={{
-                                ...trendFeedBehaviorContract,
+                              postBehaviorContract={{
+                                ...trendPostBehaviorContract,
                                 onOpenProfile: handleProfileOpen,
                               }}
                               onEditNews={handleEditNews}
@@ -165,7 +165,7 @@ export default function TrendDetailPage({
         onLogout: handleLogout,
       }}
     >
-      <FeedProfileProvider onOpenProfile={handleProfileOpen}>
+      <PostProfileProvider onOpenProfile={handleProfileOpen}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={trendDetailMain}
@@ -177,7 +177,7 @@ export default function TrendDetailPage({
           contentClassName={styles.contentArea}
           asideClassName={styles.rightRail}
         />
-      </FeedProfileProvider>
+      </PostProfileProvider>
     </SidebarActionsProvider>
   );
 }

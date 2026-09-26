@@ -46,7 +46,7 @@ jest.mock("@/layout/AppThreeColumnScreen", () => ({
 }));
 
 jest.mock("@/components/posts", () => ({
-  FEED_ITEM_TYPE: {
+  POST_ITEM_TYPE: {
     news: "news",
   },
   PostItemList: () => null,

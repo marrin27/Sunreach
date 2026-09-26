@@ -3,10 +3,10 @@ import {
   createComposerDraft,
   resolveComposerMediaItems,
   resolveComposerLinkItems,
-  buildComposerDraftFromFeed,
-  isOpinionPresetFeed,
-  resolveOpinionTypeFromPresetFeed,
-  resolvePollOptionsFromPresetFeed,
+  buildComposerDraftFromPost,
+  isOpinionPresetPost,
+  resolveOpinionTypeFromPresetPost,
+  resolvePollOptionsFromPresetPost,
 } from "../postComposerDraft";
 
 describe("createComposerEntry", () => {
@@ -190,7 +190,7 @@ describe("resolveComposerLinkItems", () => {
 
 describe("buildComposerDraftFromPost", () => {
   it("returns empty draft for null news", () => {
-    const result = buildComposerDraftFromFeed(null);
+    const result = buildComposerDraftFromPost(null);
     expect(result).toMatchObject({
       contentValue: "",
       pages: [],
@@ -210,7 +210,7 @@ describe("buildComposerDraftFromPost", () => {
         links: ["https://link.com"],
       },
     };
-    const result = buildComposerDraftFromFeed(news);
+    const result = buildComposerDraftFromPost(news);
     expect(result.contentValue).toBe("News content");
     expect(result.topicValue).toBe("informativo");
     expect(result.mediaItems).toHaveLength(2);
@@ -226,7 +226,7 @@ describe("buildComposerDraftFromPost", () => {
         { id: "p2", text: "Page 2" },
       ],
     };
-    const result = buildComposerDraftFromFeed(news);
+    const result = buildComposerDraftFromPost(news);
     expect(result.pages).toHaveLength(2);
     expect(result.pages[0].contentValue).toBe("Page 1");
     expect(result.pages[1].contentValue).toBe("Page 2");
@@ -234,7 +234,7 @@ describe("buildComposerDraftFromPost", () => {
 
   it("uses context field when text is absent", () => {
     const news = { id: "news-1", context: "Opinion context" };
-    const result = buildComposerDraftFromFeed(news);
+    const result = buildComposerDraftFromPost(news);
     expect(result.contentValue).toBe("Opinion context");
   });
 
@@ -243,67 +243,67 @@ describe("buildComposerDraftFromPost", () => {
       id: "news-1",
       media: { url: "https://example.com/img.jpg" },
     };
-    const result = buildComposerDraftFromFeed(news);
+    const result = buildComposerDraftFromPost(news);
     expect(result.mediaItems).toHaveLength(1);
   });
 });
 
 describe("isOpinionPresetPost", () => {
   it("returns false for null", () => {
-    expect(isOpinionPresetFeed(null)).toBe(false);
+    expect(isOpinionPresetPost(null)).toBe(false);
   });
 
   it("returns true when context is present", () => {
-    expect(isOpinionPresetFeed({ context: "Opinion" })).toBe(true);
+    expect(isOpinionPresetPost({ context: "Opinion" })).toBe(true);
   });
 
   it("returns true when type is opinion", () => {
-    expect(isOpinionPresetFeed({ type: "opinion" })).toBe(true);
+    expect(isOpinionPresetPost({ type: "opinion" })).toBe(true);
   });
 
   it("returns true when type is OPINION (case insensitive)", () => {
-    expect(isOpinionPresetFeed({ type: "OPINION" })).toBe(true);
+    expect(isOpinionPresetPost({ type: "OPINION" })).toBe(true);
   });
 
   it("returns false for news type", () => {
-    expect(isOpinionPresetFeed({ type: "news" })).toBe(false);
+    expect(isOpinionPresetPost({ type: "news" })).toBe(false);
   });
 
   it("returns false for empty object", () => {
-    expect(isOpinionPresetFeed({})).toBe(false);
+    expect(isOpinionPresetPost({})).toBe(false);
   });
 });
 
 describe("resolveOpinionTypeFromPresetPost", () => {
   it("returns default for null", () => {
-    expect(resolveOpinionTypeFromPresetFeed(null)).toBe("default");
+    expect(resolveOpinionTypeFromPresetPost(null)).toBe("default");
   });
 
   it("returns poll when poll options exist", () => {
     const preset = {
       poll: { options: [{ label: "A" }, { label: "B" }] },
     };
-    expect(resolveOpinionTypeFromPresetFeed(preset)).toBe("poll");
+    expect(resolveOpinionTypeFromPresetPost(preset)).toBe("poll");
   });
 
   it("returns poll from format field", () => {
-    expect(resolveOpinionTypeFromPresetFeed({ format: "poll" })).toBe("poll");
+    expect(resolveOpinionTypeFromPresetPost({ format: "poll" })).toBe("poll");
   });
 
   it("returns ama from format field", () => {
-    expect(resolveOpinionTypeFromPresetFeed({ format: "ama" })).toBe("ama");
+    expect(resolveOpinionTypeFromPresetPost({ format: "ama" })).toBe("ama");
   });
 
   it("returns debate from format field", () => {
-    expect(resolveOpinionTypeFromPresetFeed({ format: "debate" })).toBe("debate");
+    expect(resolveOpinionTypeFromPresetPost({ format: "debate" })).toBe("debate");
   });
 
   it("returns default for unknown format", () => {
-    expect(resolveOpinionTypeFromPresetFeed({ format: "unknown" })).toBe("default");
+    expect(resolveOpinionTypeFromPresetPost({ format: "unknown" })).toBe("default");
   });
 
   it("returns default for empty object", () => {
-    expect(resolveOpinionTypeFromPresetFeed({})).toBe("default");
+    expect(resolveOpinionTypeFromPresetPost({})).toBe("default");
   });
 
   it("poll options take precedence over format", () => {
@@ -311,17 +311,17 @@ describe("resolveOpinionTypeFromPresetPost", () => {
       format: "ama",
       poll: { options: [{ label: "A" }] },
     };
-    expect(resolveOpinionTypeFromPresetFeed(preset)).toBe("poll");
+    expect(resolveOpinionTypeFromPresetPost(preset)).toBe("poll");
   });
 });
 
 describe("resolvePollOptionsFromPresetPost", () => {
   it("returns two empty rows for null preset", () => {
-    expect(resolvePollOptionsFromPresetFeed(null)).toEqual(["", ""]);
+    expect(resolvePollOptionsFromPresetPost(null)).toEqual(["", ""]);
   });
 
   it("returns two empty rows when no poll options", () => {
-    expect(resolvePollOptionsFromPresetFeed({})).toEqual(["", ""]);
+    expect(resolvePollOptionsFromPresetPost({})).toEqual(["", ""]);
   });
 
   it("extracts poll option labels", () => {
@@ -330,7 +330,7 @@ describe("resolvePollOptionsFromPresetPost", () => {
         options: [{ label: "Option A" }, { label: "Option B" }],
       },
     };
-    expect(resolvePollOptionsFromPresetFeed(preset)).toEqual(["Option A", "Option B"]);
+    expect(resolvePollOptionsFromPresetPost(preset)).toEqual(["Option A", "Option B"]);
   });
 
   it("trims whitespace from labels", () => {
@@ -339,7 +339,7 @@ describe("resolvePollOptionsFromPresetPost", () => {
         options: [{ label: "  Option A  " }],
       },
     };
-    expect(resolvePollOptionsFromPresetFeed(preset)).toEqual(["Option A"]);
+    expect(resolvePollOptionsFromPresetPost(preset)).toEqual(["Option A"]);
   });
 
   it("filters out empty labels", () => {
@@ -348,7 +348,7 @@ describe("resolvePollOptionsFromPresetPost", () => {
         options: [{ label: "Valid" }, { label: "" }, { label: "   " }],
       },
     };
-    expect(resolvePollOptionsFromPresetFeed(preset)).toEqual(["Valid"]);
+    expect(resolvePollOptionsFromPresetPost(preset)).toEqual(["Valid"]);
   });
 
   it("filters out options without label", () => {
@@ -357,7 +357,7 @@ describe("resolvePollOptionsFromPresetPost", () => {
         options: [{ id: "opt1" }, { label: "Valid" }],
       },
     };
-    expect(resolvePollOptionsFromPresetFeed(preset)).toEqual(["Valid"]);
+    expect(resolvePollOptionsFromPresetPost(preset)).toEqual(["Valid"]);
   });
 
   it("returns two empty rows when all labels are empty", () => {
@@ -366,6 +366,6 @@ describe("resolvePollOptionsFromPresetPost", () => {
         options: [{ label: "" }, { label: "   " }],
       },
     };
-    expect(resolvePollOptionsFromPresetFeed(preset)).toEqual(["", ""]);
+    expect(resolvePollOptionsFromPresetPost(preset)).toEqual(["", ""]);
   });
 });

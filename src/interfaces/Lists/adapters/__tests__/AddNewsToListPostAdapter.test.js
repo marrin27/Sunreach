@@ -1,18 +1,18 @@
 import {
-  FEED_INTERACTION_ACTION,
-  FEED_INTERACTION_RESULT,
-  resolveFeedInteraction,
+  POST_INTERACTION_ACTION,
+  POST_INTERACTION_RESULT,
+  resolvePostInteraction,
 } from "@/components/posts/behavior/PostInteractionRouter";
 import {
-  expectOpenFeedDetailCall,
+  expectOpenPostDetailCall,
 } from "@/test-utils/posts/postAdapterContractTestUtils";
-import { createAddNewsToListFeedBehaviorContract } from "../AddNewsToListPostAdapter";
+import { createAddNewsToListPostBehaviorContract } from "../AddNewsToListPostAdapter";
 
 describe("AddNewsToListPostAdapter", () => {
   it("card-click previews the news explicitly", () => {
     const onPreviewNews = jest.fn();
     const news = { id: "candidate-news-1" };
-    const contract = createAddNewsToListFeedBehaviorContract({
+    const contract = createAddNewsToListPostBehaviorContract({
       onPreviewNews,
       originPath: "/lists/lista-1",
     });
@@ -23,26 +23,26 @@ describe("AddNewsToListPostAdapter", () => {
   });
 
   it("media-click opens media routed and preserves list returnTo", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    const openPostDetail = jest.fn(() => ({ opened: true }));
     const onPreviewNews = jest.fn();
     const news = { id: "candidate-news-1" };
     const media = { id: "candidate-media-1", type: "photo" };
-    const contract = createAddNewsToListFeedBehaviorContract({
-      openFeedDetail,
+    const contract = createAddNewsToListPostBehaviorContract({
+      openPostDetail,
       originPath: "/lists/lista-1",
       onPreviewNews,
     });
 
-    const interaction = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.media,
+    const interaction = resolvePostInteraction({
+      action: POST_INTERACTION_ACTION.media,
       entity: news,
       media,
       contract,
     });
     interaction.contract.onOpenMedia(news, media);
 
-    expect(interaction.type).toBe(FEED_INTERACTION_RESULT.openMedia);
-    expectOpenFeedDetailCall(openFeedDetail, {
+    expect(interaction.type).toBe(POST_INTERACTION_RESULT.openMedia);
+    expectOpenPostDetailCall(openPostDetail, {
       entityType: "news",
       entity: news,
       options: {

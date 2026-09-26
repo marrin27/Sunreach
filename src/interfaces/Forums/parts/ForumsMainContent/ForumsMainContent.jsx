@@ -44,7 +44,7 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
       <NewsDetailPanel
         news={detailSelection.selectedHomeNews}
         backButtonAriaLabel={t("forums.backToHome", {}, "Back to forums home")}
-        onBack={detailSelection.handleCloseHomeFeedNewsDetail}
+        onBack={detailSelection.handleCloseHomePostNewsDetail}
         visibilityRootRef={refs.scrollContainerRef}
         initialConversationMode={detailSelection.newsDetailConversationMode}
         autoFocusComposer={detailSelection.newsDetailConversationMode === "contribution"}
@@ -92,13 +92,13 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
         />
       ) : filters.activeTab === "home" ? (
         <ForumsHomeTab
-          activeForumFeed={filters.activeForumFeed}
-          activeForumFeedId={filters.activeForumFeedId}
-          feedForumItems={filters.feedForumItems}
-          feedBehaviorContract={filters.homeFeedBehaviorContract}
+          activeForumPost={filters.activeForumPost}
+          activeForumPostId={filters.activeForumPostId}
+          postForumItems={filters.postForumItems}
+          postBehaviorContract={filters.homePostBehaviorContract}
           handleSelectTab={filters.handleSelectTab}
-          homeFeedNews={detailSelection.homeFeedNews}
-          setActiveForumFeedId={filters.setActiveForumFeedId}
+          homePostNews={detailSelection.homePostNews}
+          setActiveForumPostId={filters.setActiveForumPostId}
           onOpenProfile={navigation.handleOpenProfile}
           emptyMessage={t("forums.emptyHomeNews", {}, "No news yet in your forums.")}
           emptyDescription={t("forums.emptyDescription", {}, "Browse suggested forums to find communities you'd like to join.")}

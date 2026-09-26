@@ -70,13 +70,13 @@ function buildSelectionStatePayload(selection) {
   if (!normalized) {
     return {
       selectedPostEntity: null,
-      feedSelection: null,
+      postSelection: null,
     };
   }
 
   return {
     selectedPostEntity: normalized,
-    feedSelection: normalized,
+    postSelection: normalized,
   };
 }
 
@@ -194,10 +194,10 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
   const base = asObject(detailOrigin);
 
   // Old callers stored `newsId`/`opinionId` directly on detailOrigin. New callers
-  // store `feedSelection`; normalize both into one shape before return routing.
-  const feedSelection = normalizePostSelection(
-    options.feedSelection ??
-      base.feedSelection ??
+  // store `postSelection`; normalize both into one shape before return routing.
+  const postSelection = normalizePostSelection(
+    options.postSelection ??
+      base.postSelection ??
       readSelectionFromDetailOrigin({
         newsId: options.newsId ?? base.newsId,
         opinionId: options.opinionId ?? base.opinionId,
@@ -206,17 +206,17 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
       type: options.entityType ?? base.entityType,
       id: options.entityId ?? base.entityId ?? options.newsId ?? base.newsId ?? options.opinionId ?? base.opinionId,
       ownerViewKey:
-        options.originViewKey ?? base.originViewKey ?? base.feedSelection?.ownerViewKey ?? base.feedSelection?.origin,
+        options.originViewKey ?? base.originViewKey ?? base.postSelection?.ownerViewKey ?? base.postSelection?.origin,
       originPath: options.originPath ?? base.originPath,
       snapshot: options.originSnapshot ?? base.originSnapshot,
       mediaId: options.mediaId ?? base.mediaId,
     }
   );
   const normalizedOriginViewKey = normalizeOriginViewKey(
-    options.originViewKey ?? base.originViewKey ?? feedSelection?.ownerViewKey ?? feedSelection?.origin
+    options.originViewKey ?? base.originViewKey ?? postSelection?.ownerViewKey ?? postSelection?.origin
   );
 
-  if (!normalizedOriginViewKey && !feedSelection) {
+  if (!normalizedOriginViewKey && !postSelection) {
     return null;
   }
 
@@ -224,8 +224,8 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
   const rawOriginPath = options.originPath ?? base.originPath;
   const originPath = rawOriginPath ? normalizeRoutePath(rawOriginPath, HOME_PATH) : "";
   const mediaId = sanitizeRouteSegment(options.mediaId ?? base.mediaId);
-  const normalizedPostSelection = feedSelection
-    ? normalizePostSelection(feedSelection, {
+  const normalizedPostSelection = postSelection
+    ? normalizePostSelection(postSelection, {
         ownerViewKey: normalizedOriginViewKey,
         originPath: originPath || HOME_PATH,
         snapshot: options.originSnapshot ?? base.originSnapshot,
@@ -234,11 +234,11 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
     : null;
 
   // Keep legacy id fields in the normalized payload while also exposing the
-  // canonical `feedSelection` object. Some page memories still read the former.
+  // canonical `postSelection` object. Some page memories still read the former.
   return {
     ...(normalizedOriginViewKey ? { originViewKey: normalizedOriginViewKey } : {}),
     originSnapshot: asObject(options.originSnapshot ?? base.originSnapshot),
-    ...(normalizedPostSelection ? { feedSelection: normalizedPostSelection } : {}),
+    ...(normalizedPostSelection ? { postSelection: normalizedPostSelection } : {}),
     ...(normalizedPostSelection?.type ? { entityType: normalizedPostSelection.type } : {}),
     ...(normalizedPostSelection?.id ? { entityId: normalizedPostSelection.id } : {}),
     ...(originPath ? { originPath } : {}),
@@ -271,11 +271,11 @@ export function resolvePostReturnPath(detailOrigin, fallbackPath = HOME_PATH) {
   }
 
   const ownerViewKey =
-    normalizeOriginViewKey(normalizedOrigin.feedSelection?.ownerViewKey) ||
+    normalizeOriginViewKey(normalizedOrigin.postSelection?.ownerViewKey) ||
     normalizeOriginViewKey(normalizedOrigin.originViewKey);
-  const feedSelectionSnapshot = asObject(normalizedOrigin.feedSelection?.snapshot);
+  const postSelectionSnapshot = asObject(normalizedOrigin.postSelection?.snapshot);
   const ownerSnapshot =
-    Object.keys(feedSelectionSnapshot).length > 0 ? feedSelectionSnapshot : asObject(normalizedOrigin.originSnapshot);
+    Object.keys(postSelectionSnapshot).length > 0 ? postSelectionSnapshot : asObject(normalizedOrigin.originSnapshot);
   const reconstructedPath = buildPathFromOrigin(ownerViewKey, ownerSnapshot);
   if (reconstructedPath) {
     return reconstructedPath;
@@ -350,7 +350,7 @@ export function createPostNavigationContract({
       options.originPath ?? currentPath ?? buildPathFromOrigin(originViewKey, originSnapshot) ?? HOME_PATH,
       HOME_PATH
     );
-    const feedSelection = createPostSelection({
+    const postSelection = createPostSelection({
       type: normalizedEntityType,
       id: entityId,
       origin: originViewKey,
@@ -368,14 +368,14 @@ export function createPostNavigationContract({
       originViewKey,
       originPath,
       originSnapshot,
-      feedSelection,
+      postSelection,
       mediaId,
     });
 
     if (typeof rememberViewState === "function") {
       rememberViewState(originViewKey, {
         ...originSnapshot,
-        ...buildSelectionStatePayload(feedSelection),
+        ...buildSelectionStatePayload(postSelection),
       });
     }
 
@@ -388,11 +388,11 @@ export function createPostNavigationContract({
     const canonicalPostEntity =
       resolvePostEntity(normalizedEntityType, entityId, { routeContext }) ??
       requestedPostEntity;
-    const feedEntity = asObject(canonicalPostEntity);
+    const postEntity = asObject(canonicalPostEntity);
 
     // Route paths are built from canonical entities when available so forum-only
     // records and hydrated profile/list projections keep their intended scope.
-    if (!feedEntity?.id) {
+    if (!postEntity?.id) {
       return null;
     }
 
@@ -400,7 +400,7 @@ export function createPostNavigationContract({
       entityType: normalizedEntityType,
       entityId,
       routeContext,
-      entity: feedEntity,
+      entity: postEntity,
     });
     const rawTargetPath = mediaId
       ? PostRouteService.buildMediaPath({
@@ -421,7 +421,7 @@ export function createPostNavigationContract({
     navigateToPath(targetPath, {
       state: {
         detailOrigin,
-        feedEntity,
+        postEntity,
       },
     });
 

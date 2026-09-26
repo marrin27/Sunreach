@@ -2,7 +2,7 @@ import {
   normalizeMediaItem,
   normalizeMediaCollection,
   resolveMediaUrl,
-  applyFeedEntityMediaContract,
+  applyPostEntityMediaContract,
 } from "../normalizeMediaItem";
 
 describe("resolveMediaUrl", () => {
@@ -122,8 +122,8 @@ describe("normalizeMediaCollection", () => {
 
 describe("applyPostEntityMediaContract", () => {
   it("returns entity as-is for invalid input", () => {
-    expect(applyFeedEntityMediaContract(null)).toBeNull();
-    expect(applyFeedEntityMediaContract("string")).toBe("string");
+    expect(applyPostEntityMediaContract(null)).toBeNull();
+    expect(applyPostEntityMediaContract("string")).toBe("string");
   });
 
   it("normalizes media into primary and attachments", () => {
@@ -131,14 +131,14 @@ describe("applyPostEntityMediaContract", () => {
       id: "news-1",
       media: ["https://example.com/1.jpg", "https://example.com/2.jpg"],
     };
-    const result = applyFeedEntityMediaContract(entity);
+    const result = applyPostEntityMediaContract(entity);
     expect(result.media).toBeTruthy();
     expect(result.attachments.media).toHaveLength(1);
   });
 
   it("handles entity with no media", () => {
     const entity = { id: "news-1" };
-    const result = applyFeedEntityMediaContract(entity);
+    const result = applyPostEntityMediaContract(entity);
     expect(result.media).toBeNull();
     expect(result.attachments.media).toEqual([]);
   });
@@ -154,7 +154,7 @@ describe("applyPostEntityMediaContract", () => {
         },
       ],
     };
-    const result = applyFeedEntityMediaContract(entity);
+    const result = applyPostEntityMediaContract(entity);
     expect(result.pages[0].media).toBeTruthy();
   });
 });

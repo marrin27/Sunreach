@@ -1,10 +1,10 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import {
   buildCommentRepliesPath,
-  buildFeedCommentsPath,
-  buildFeedListPath,
-  fetchFeedCommentRepliesPage,
-  fetchFeedParentCommentsPage,
+  buildPostCommentsPath,
+  buildPostListPath,
+  fetchPostCommentRepliesPage,
+  fetchPostParentCommentsPage,
 } from "../postPaginationApi";
 
 jest.mock("@/api/httpClient", () => ({
@@ -23,7 +23,7 @@ describe("post pagination api", () => {
 
   it("builds backend post list paths with cursor pagination", () => {
     expect(
-      buildFeedListPath({
+      buildPostListPath({
         source: "forums",
         types: ["news", "opinion"],
         limit: 25,
@@ -34,11 +34,11 @@ describe("post pagination api", () => {
 
   it("builds parent comment page paths from canonical post routes", () => {
     expect(
-      buildFeedCommentsPath(
+      buildPostCommentsPath(
         {
           scope: "u",
           ownerSlug: "mario",
-          feedType: "news",
+          postType: "news",
           publicId: "A7x92LpQ",
         },
         {
@@ -55,7 +55,7 @@ describe("post pagination api", () => {
         {
           scope: "f",
           ownerSlug: "tech",
-          feedType: "news",
+          postType: "news",
           publicId: "B2",
         },
         "comment 1",
@@ -81,11 +81,11 @@ describe("post pagination api", () => {
       hasMore: true,
     });
 
-    const page = await fetchFeedParentCommentsPage(
+    const page = await fetchPostParentCommentsPage(
       {
         scope: "u",
         ownerSlug: "mario",
-        feedType: "news",
+        postType: "news",
         publicId: "A7x92LpQ",
       },
       {
@@ -117,11 +117,11 @@ describe("post pagination api", () => {
       hasMore: false,
     });
 
-    const page = await fetchFeedCommentRepliesPage(
+    const page = await fetchPostCommentRepliesPage(
       {
         scope: "u",
         ownerSlug: "mario",
-        feedType: "news",
+        postType: "news",
         publicId: "A7x92LpQ",
       },
       "comment-1"

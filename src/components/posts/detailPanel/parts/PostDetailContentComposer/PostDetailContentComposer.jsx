@@ -1,9 +1,9 @@
-import FeedDetailBody from "../PostDetailBody/PostDetailBody";
-import FeedDetailConversationHeader from "../PostDetailConversationHeader/PostDetailConversationHeader";
-import FeedDetailSection from "../PostDetailSection/PostDetailSection";
-import FeedDetailCommentComposer from "../PostDetailCommentComposer/PostDetailCommentComposer";
-import FeedDetailContentBlock from "../PostDetailContentBlock/PostDetailContentBlock";
-import FeedDetailPagesList from "../PostDetailPagesList/PostDetailPagesList";
+import PostDetailBody from "../PostDetailBody/PostDetailBody";
+import PostDetailConversationHeader from "../PostDetailConversationHeader/PostDetailConversationHeader";
+import PostDetailSection from "../PostDetailSection/PostDetailSection";
+import PostDetailCommentComposer from "../PostDetailCommentComposer/PostDetailCommentComposer";
+import PostDetailContentBlock from "../PostDetailContentBlock/PostDetailContentBlock";
+import PostDetailPagesList from "../PostDetailPagesList/PostDetailPagesList";
 
 /**
  * Composes the major content sections of a post detail panel.
@@ -14,7 +14,7 @@ import FeedDetailPagesList from "../PostDetailPagesList/PostDetailPagesList";
  * @param {Object} props
  * @returns {JSX.Element}
  */
-export default function FeedDetailContentComposer({
+export default function PostDetailContentComposer({
   scrollRef,
   currentNews,
   resolvedNews,
@@ -65,7 +65,7 @@ export default function FeedDetailContentComposer({
   onOpenContributionSection,
 }) {
   const renderMiniHeader = (targetNews, options = {}) => (
-    <FeedDetailSection
+    <PostDetailSection
       news={targetNews ?? currentNews ?? resolvedNews}
       headerClasses={headerClasses}
       avatarClasses={avatarClasses}
@@ -89,7 +89,7 @@ export default function FeedDetailContentComposer({
   );
 
   const newsBlock = (
-    <FeedDetailContentBlock
+    <PostDetailContentBlock
       isActiveNews={isActiveNews}
       setActiveItemRef={setActiveItemRef}
       renderMiniHeader={renderMiniHeader}
@@ -101,7 +101,7 @@ export default function FeedDetailContentComposer({
   );
 
   const pages = (
-    <FeedDetailPagesList
+    <PostDetailPagesList
       newsPages={newsPages}
       currentNews={currentNews}
       isActivePage={isActivePage}
@@ -112,7 +112,7 @@ export default function FeedDetailContentComposer({
   );
 
   const conversationHeader = (
-    <FeedDetailConversationHeader
+    <PostDetailConversationHeader
       allowContribution={resolvedAllowContribution}
       isContributionMode={isContributionMode}
       commentOrder={commentOrder}
@@ -122,7 +122,7 @@ export default function FeedDetailContentComposer({
   );
 
   const commentComposer = (
-    <FeedDetailCommentComposer
+    <PostDetailCommentComposer
       currentUserAvatarUrl={currentUserAvatarUrl}
       currentUserInitials={currentUserInitials}
       inlineComposerRef={inlineComposerRef}
@@ -141,7 +141,7 @@ export default function FeedDetailContentComposer({
   );
 
   return (
-    <FeedDetailBody
+    <PostDetailBody
       scrollRef={scrollRef}
       newsBlock={newsBlock}
       afterNews={

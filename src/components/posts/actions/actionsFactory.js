@@ -43,9 +43,9 @@ export function opinionExtraActions() {
  * @param {string} [type="news"] - Post type.
  * @returns {Array<Object>} Action definitions for the post.
  */
-export function buildFeedItemActions(type = "news") {
+export function buildPostItemActions(type = "news") {
   const extras = type === "opinion" ? opinionExtraActions() : newsExtraActions();
   return [...commonActions(), ...extras];
 }
 
-export const buildPostActions = buildFeedItemActions;
+export const buildPostActions = buildPostItemActions;

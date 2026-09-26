@@ -20,7 +20,7 @@ describe("PostRouteService", () => {
         entityId: post.publicId,
         entity: post,
       })
-    ).toBe(`/${routeParts.scope}/${routeParts.ownerSlug}/${routeParts.feedType}/${routeParts.publicId}`);
+    ).toBe(`/${routeParts.scope}/${routeParts.ownerSlug}/${routeParts.postType}/${routeParts.publicId}`);
   });
 
   it("builds canonical backend envelope routes without local container data", () => {

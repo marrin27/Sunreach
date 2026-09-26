@@ -17,7 +17,7 @@ import { formatNumber } from "@/utils/numbers";
  * @param {string} [props.className=""] - Optional extra class name.
  * @returns {import("react").ReactElement} Accessible comment action button.
  */
-export function FeedCommentActionButton({
+export function PostCommentActionButton({
   isActive = false,
   onClick,
   onKeyDown,
@@ -54,4 +54,4 @@ export function FeedCommentActionButton({
   );
 }
 
-export default FeedCommentActionButton;
+export default PostCommentActionButton;

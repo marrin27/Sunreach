@@ -1,2 +1,2 @@
 export { default } from "./PostMediaViewer";
-export { default as FeedMediaViewer } from "./PostMediaViewer";
+export { default as PostMediaViewer } from "./PostMediaViewer";

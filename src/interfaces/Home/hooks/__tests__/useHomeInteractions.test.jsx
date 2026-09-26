@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { act, render, renderHook } from "@testing-library/react";
 
-import { FeedInteractionProvider, useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { PostInteractionProvider, usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import useHomeInteractions from "../useHomeInteractions";
 
 const mockNavigate = jest.fn();
@@ -13,7 +13,7 @@ jest.mock("@/application/routing/clientNavigation", () => ({
 }));
 
 function InteractionBridge({ onReady }) {
-  const interaction = useFeedInteraction();
+  const interaction = usePostInteraction();
 
   useEffect(() => {
     onReady(interaction);
@@ -50,25 +50,25 @@ describe("useHomeInteractions", () => {
   });
 
   it("integration: external opening falls into routed openPostDetail without local registration", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    const openPostDetail = jest.fn(() => ({ opened: true }));
     let interactionApi = null;
 
     render(
-      <FeedInteractionProvider openFeedDetail={openFeedDetail}>
+      <PostInteractionProvider openPostDetail={openPostDetail}>
         <InteractionBridge
           onReady={(api) => {
             interactionApi = api;
           }}
         />
         <HomeInteractionsHarness />
-      </FeedInteractionProvider>
+      </PostInteractionProvider>
     );
 
     act(() => {
       interactionApi.openNewsDetail({ id: "news-1" }, { mediaId: "news-1-media-main" });
     });
 
-    expect(openFeedDetail).toHaveBeenCalledWith({
+    expect(openPostDetail).toHaveBeenCalledWith({
       entityType: "news",
       entity: { id: "news-1" },
       options: { mediaId: "news-1-media-main" },

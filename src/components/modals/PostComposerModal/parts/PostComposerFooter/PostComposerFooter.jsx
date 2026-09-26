@@ -1,7 +1,7 @@
 import {
-  useFeedComposerActions,
-  useFeedComposerRefs,
-  useFeedComposerState,
+  usePostComposerActions,
+  usePostComposerRefs,
+  usePostComposerState,
 } from "../../context/PostComposerContext";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostComposerFooter.module.css";
@@ -18,11 +18,11 @@ import sharedStyles from "../../styles/PostComposerShared.module.css";
  * @returns {import("react").ReactElement|null} Footer controls, or null when
  * required composer context is missing.
  */
-export default function FeedComposerFooter(props) {
+export default function PostComposerFooter(props) {
   const { t } = useI18n();
-  const contextState = useFeedComposerState();
-  const contextActions = useFeedComposerActions();
-  const contextRefs = useFeedComposerRefs();
+  const contextState = usePostComposerState();
+  const contextActions = usePostComposerActions();
+  const contextRefs = usePostComposerRefs();
 
   const resolvedState = props.state ?? contextState?.state;
   const resolvedDerived = props.derived ?? contextState?.derived;

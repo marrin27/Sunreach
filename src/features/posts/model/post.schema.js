@@ -6,7 +6,7 @@
  */
 
 /**
- * @typedef {Object} FeedStats
+ * @typedef {Object} PostStats
  * @property {number} replies
  * @property {number} retweets
  * @property {number} likes
@@ -15,13 +15,13 @@
  */
 
 /**
- * @typedef {Object} FeedAttachment
+ * @typedef {Object} PostAttachment
  * @property {Array<Object>} media
  * @property {Array<Object>} links
  */
 
 /**
- * @typedef {Object} FeedForumInfo
+ * @typedef {Object} PostForumInfo
  * @property {string} id
  * @property {string} title
  * @property {string} routeId
@@ -44,14 +44,14 @@
  * @property {string|null} newsedAt
  * @property {string|null} publishedAt
  * @property {string} text
- * @property {FeedStats} stats
- * @property {FeedAttachment} attachments
+ * @property {PostStats} stats
+ * @property {PostAttachment} attachments
  * @property {string|null} media
- * @property {FeedForumInfo|null} forum
+ * @property {PostForumInfo|null} forum
  */
 
 /**
  * Legacy name retained while individual post entities migrate to PostEntity.
  *
- * @typedef {PostEntity} FeedEntity
+ * @typedef {PostEntity} PostEntity
  */

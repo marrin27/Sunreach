@@ -29,7 +29,7 @@ function normalizePollDurationDays(value) {
  *
  * @returns {object} Poll state, derived counts, validation, and payload helpers.
  */
-export default function useFeedComposerPoll() {
+export default function usePostComposerPoll() {
   const [pollOptions, setPollOptions] = useState(() => DEFAULT_POLL_OPTIONS);
   const [pollDurationDays, setPollDurationDays] = useState(DEFAULT_POLL_DURATION_DAYS);
   const [pollAllowsMultiple, setPollAllowsMultiple] = useState(false);

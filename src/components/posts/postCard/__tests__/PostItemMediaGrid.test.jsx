@@ -1,13 +1,13 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
-import FeedItemMediaGrid from "../parts/PostItemMediaGrid/PostItemMediaGrid";
+import PostItemMediaGrid from "../parts/PostItemMediaGrid/PostItemMediaGrid";
 
-const mockFeedVideoPlayer = jest.fn(() => <div data-testid="post-video-player" />);
+const mockPostVideoPlayer = jest.fn(() => <div data-testid="post-video-player" />);
 
 jest.mock("@/components/posts/media/PostVideoPlayer", () => ({
   __esModule: true,
   default: (props) => {
-    mockFeedVideoPlayer(props);
+    mockPostVideoPlayer(props);
     return <div data-testid="post-video-player" />;
   },
 }));
@@ -26,13 +26,13 @@ const classes = {
 const renderGrid = (props = {}) =>
   render(
     <I18nProvider>
-      <FeedItemMediaGrid classes={classes} {...props} />
+      <PostItemMediaGrid classes={classes} {...props} />
     </I18nProvider>
   );
 
 describe("PostItemMediaGrid", () => {
   beforeEach(() => {
-    mockFeedVideoPlayer.mockClear();
+    mockPostVideoPlayer.mockClear();
   });
 
   it("renders nothing without media", () => {
@@ -120,7 +120,7 @@ describe("PostItemMediaGrid", () => {
       controlsVariant: "label",
     });
 
-    expect(mockFeedVideoPlayer).toHaveBeenCalledWith(
+    expect(mockPostVideoPlayer).toHaveBeenCalledWith(
       expect.objectContaining({
         source: "https://cdn.example.com/video.mp4",
         poster: "https://cdn.example.com/poster.jpg",
@@ -133,7 +133,7 @@ describe("PostItemMediaGrid", () => {
       })
     );
 
-    const videoProps = mockFeedVideoPlayer.mock.calls[0][0];
+    const videoProps = mockPostVideoPlayer.mock.calls[0][0];
     const event = { stopPropagation: jest.fn() };
 
     videoProps.onExpand(event);
@@ -154,7 +154,7 @@ describe("PostItemMediaGrid", () => {
     });
 
     expect(screen.getByAltText("")).toHaveAttribute("alt", "");
-    expect(mockFeedVideoPlayer).toHaveBeenCalledWith(
+    expect(mockPostVideoPlayer).toHaveBeenCalledWith(
       expect.objectContaining({ alt: "Post video" })
     );
   });

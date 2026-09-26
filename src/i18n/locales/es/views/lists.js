@@ -68,7 +68,7 @@ const lists = {
   addNewsMainSectionLabel: "Añadir noticias a una lista",
   savedListsMainSectionLabel: "Listas guardadas",
   savePostLabel: "Guardar en listas",
-  sourcesThatFeedListsTitle: "Fuentes que alimentan tus listas",
+  sourcesThatPostListsTitle: "Fuentes que alimentan tus listas",
   yourLists: "Tus listas",
   goToReadLater: "Ir a 'Ver más tarde'",
   feedback: {

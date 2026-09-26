@@ -1,11 +1,11 @@
 import { useCallback, useState } from "react";
-import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 
 /**
  * Manages detail selection state (news/opinion detail panel).
  * 
  * Supports two modes:
- * - Route-based: delegates to openFeedDetail (routes to detail views)
+ * - Route-based: delegates to openPostDetail (routes to detail views)
  * - Local state: manages selectedId and conversationMode in component state
  * 
  * Returns both state values and action methods for controlling the detail panel.
@@ -13,7 +13,7 @@ import { useFeedInteraction } from "@/components/posts/behavior/context/PostInte
  * @param {Object} config - Configuration object
  * @param {string} [config.initialSelectedId=null] - Initial selected entity ID
  * @param {string} [config.initialConversationMode='comments'] - Initial conversation mode ('comments' or 'contribution')
- * @param {boolean} [config.routeFirst=true] - If true, prefer route-based detail (openFeedDetail); if false, use local state
+ * @param {boolean} [config.routeFirst=true] - If true, prefer route-based detail (openPostDetail); if false, use local state
  * @returns {Object} State and action object
  */
 export function useDetailSelection({
@@ -21,11 +21,11 @@ export function useDetailSelection({
   initialConversationMode = "comments",
   routeFirst = true,
 } = {}) {
-  const { openFeedDetail } = useFeedInteraction();
+  const { openPostDetail } = usePostInteraction();
   const [selectedId, setSelectedId] = useState(initialSelectedId);
   const [detailConversationMode, setDetailConversationMode] = useState(initialConversationMode);
 
-  const shouldUseRouteDetail = routeFirst && typeof openFeedDetail === "function";
+  const shouldUseRouteDetail = routeFirst && typeof openPostDetail === "function";
 
   const openDetail = useCallback((id, options = {}) => {
     const nextMode = options?.conversationMode === "contribution" ? "contribution" : "comments";

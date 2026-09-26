@@ -10,7 +10,7 @@ import styles from "./PostDetailHeader.module.css";
  * @param {Object} props
  * @returns {JSX.Element}
  */
-export default function FeedDetailHeader({
+export default function PostDetailHeader({
   backButtonAriaLabel,
   title,
   onBack,

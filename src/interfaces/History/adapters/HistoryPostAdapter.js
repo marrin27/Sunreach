@@ -1,5 +1,5 @@
-import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
+import openPostDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
+import { resolvePostMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
 
 /**
  * Creates the History post behavior contract.
@@ -9,14 +9,14 @@ import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehavio
  *
  * @param {Object} config - History post adapter dependencies.
  * @param {string} [config.entityType="news"] - Post entity type.
- * @param {Function} config.openFeedDetail - Routed post detail opener.
+ * @param {Function} config.openPostDetail - Routed post detail opener.
  * @param {Function} config.rememberHistoryState - History state persistence callback.
  * @param {Function} config.onFallbackDetail - Embedded fallback detail handler.
  * @returns {Object} Post behavior contract for History post items.
  */
-export function createHistoryFeedBehaviorContract({
+export function createHistoryPostBehaviorContract({
   entityType = "news",
-  openFeedDetail,
+  openPostDetail,
   rememberHistoryState,
   onFallbackDetail,
 } = {}) {
@@ -25,8 +25,8 @@ export function createHistoryFeedBehaviorContract({
 
     rememberHistoryState?.();
 
-    const openedOnRoute = openFeedDetailIfAvailable({
-      openFeedDetail,
+    const openedOnRoute = openPostDetailIfAvailable({
+      openPostDetail,
       entityType,
       entity,
       options,
@@ -44,6 +44,6 @@ export function createHistoryFeedBehaviorContract({
     entityType,
     onOpenDetail: openDetail,
     onOpenMedia: (entity, media, options = {}) =>
-      openDetail(entity, resolveFeedMediaOptions(media, options)),
+      openDetail(entity, resolvePostMediaOptions(media, options)),
   };
 }

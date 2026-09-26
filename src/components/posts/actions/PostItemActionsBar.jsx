@@ -152,16 +152,16 @@ function buildRepostStateFromResponse(previous, value) {
  * @param {Function} [props.onOpenContribution] - Opens the contribution composer.
  * @param {boolean} [props.showEditShortcut=false] - Whether to show the edit shortcut.
  * @param {Function} [props.onEditNews] - Opens the edit flow for the current item.
- * @param {Function} [props.onVoteFeedItem] - Persists like/dislike vote changes.
- * @param {Function} [props.onDeleteFeedItemVote] - Removes the current vote.
- * @param {Function} [props.onRepostFeedItem] - Persists repost changes.
+ * @param {Function} [props.onVotePostItem] - Persists like/dislike vote changes.
+ * @param {Function} [props.onDeletePostItemVote] - Removes the current vote.
+ * @param {Function} [props.onRepostPostItem] - Persists repost changes.
  * @param {boolean} [props.replyActive=false] - Whether the reply action should appear active.
  * @param {"horizontal"|"vertical"} [props.layout="horizontal"] - Action layout mode.
  * @param {"default"|"compact"} [props.variant="default"] - Visual density variant.
  * @param {Array<Object>} [props.actionItems] - Optional action contract override.
  * @returns {import("react").ReactElement} Post action bar.
  */
-export default function FeedItemActionsBar({
+export default function PostItemActionsBar({
   item,
   stats,
   onReply,
@@ -170,16 +170,16 @@ export default function FeedItemActionsBar({
   onOpenContribution,
   showEditShortcut = false,
   onEditNews,
-  onVoteFeedItem,
-  onDeleteFeedItemVote,
-  onRepostFeedItem,
+  onVotePostItem,
+  onDeletePostItemVote,
+  onRepostPostItem,
   replyActive = false,
   layout = "horizontal",
   variant = "default",
   actionItems,
 }) {
   const { t } = useI18n();
-  const feedItem = item;
+  const postItem = item;
   const isCompact = variant === "compact";
   const [interactions, setInteractions] = useState(() => ({
     likes: { active: false, count: stats?.likes ?? 0 },
@@ -215,7 +215,7 @@ export default function FeedItemActionsBar({
   }, [actionItems, t]);
 
   const saveOptions = useMemo(() => {
-    const newsId = feedItem?.id;
+    const newsId = postItem?.id;
 
     return [...ownedLists].sort((first, second) => {
       const firstSaved = newsId ? isNewsInList(newsId, first.id) : false;
@@ -230,7 +230,7 @@ export default function FeedItemActionsBar({
 
       return first.name.localeCompare(second.name, "es", { sensitivity: "base" });
     });
-  }, [ownedLists, isNewsInList, feedItem?.id]);
+  }, [ownedLists, isNewsInList, postItem?.id]);
 
   const getListById = useCallback(
     (listId) => saveOptions.find((list) => list.id === listId) ?? null,
@@ -273,7 +273,7 @@ export default function FeedItemActionsBar({
     };
   }, [isSaveMenuOpen]);
 
-  const isSaved = feedItem?.id ? isNewsSaved(feedItem.id) : false;
+  const isSaved = postItem?.id ? isNewsSaved(postItem.id) : false;
 
   const toggleInteraction = async (key) => {
     if (pendingInteractionKey) {
@@ -289,12 +289,12 @@ export default function FeedItemActionsBar({
       (key === "dislikes" && previousInteractions.dislikes.active);
     const mutation =
       key === "retweets"
-        ? () => onRepostFeedItem?.({ item: feedItem })
+        ? () => onRepostPostItem?.({ item: postItem })
         : isVoteRemoval
-          ? () => onDeleteFeedItemVote?.({ item: feedItem })
+          ? () => onDeletePostItemVote?.({ item: postItem })
           : () =>
-              onVoteFeedItem?.({
-                item: feedItem,
+              onVotePostItem?.({
+                item: postItem,
                 value: getVoteValueFromAction(key),
               });
 
@@ -332,24 +332,24 @@ export default function FeedItemActionsBar({
   };
 
   const handleSaveToList = (listId) => {
-    if (!feedItem?.id) return;
-    const isAlreadySaved = isNewsInList(feedItem.id, listId);
+    if (!postItem?.id) return;
+    const isAlreadySaved = isNewsInList(postItem.id, listId);
     const targetList = getListById(listId);
     const listName = targetList?.name ?? "list";
 
     if (isAlreadySaved) {
-      removeNewsFromList(feedItem.id, listId);
+      removeNewsFromList(postItem.id, listId);
       showFeedback({
         message: t("lists.feedback.removedSaved", { name: listName }, `List "${listName}" removed from saved`),
         actionLabel: t("buttons.undo", {}, "Undo"),
-        onAction: () => addNewsToList(feedItem, listId),
+        onAction: () => addNewsToList(postItem, listId),
       });
     } else {
-      addNewsToList(feedItem, listId);
+      addNewsToList(postItem, listId);
       showFeedback({
         message: t("lists.feedback.saved", { name: listName }, `List "${listName}" saved`),
         actionLabel: t("buttons.undo", {}, "Undo"),
-        onAction: () => removeNewsFromList(feedItem.id, listId),
+        onAction: () => removeNewsFromList(postItem.id, listId),
       });
     }
 
@@ -366,7 +366,7 @@ export default function FeedItemActionsBar({
       return;
     }
 
-    const createdList = createList(listDraft, feedItem);
+    const createdList = createList(listDraft, postItem);
     showFeedback({
       message: t("lists.feedback.created", { name: createdList?.name ?? listDraft.name }, `List "${createdList?.name ?? listDraft.name}" created`),
     });
@@ -397,11 +397,11 @@ export default function FeedItemActionsBar({
   const shouldShowContributionShortcut =
     showContributionShortcut && !shouldShowEditShortcut;
   const editLabelKey =
-    String(feedItem?.type ?? "").toLowerCase() === "opinion"
+    String(postItem?.type ?? "").toLowerCase() === "opinion"
       ? "post.editOpinionLabel"
       : "post.editPostLabel";
   const editLabelFallback =
-    String(feedItem?.type ?? "").toLowerCase() === "opinion"
+    String(postItem?.type ?? "").toLowerCase() === "opinion"
       ? "Edit opinion"
       : "Edit news";
 
@@ -471,7 +471,7 @@ export default function FeedItemActionsBar({
               title={t(editLabelKey, {}, editLabelFallback)}
               onClick={(event) => {
                 event.stopPropagation();
-                onEditNews?.(feedItem?.raw ?? feedItem);
+                onEditNews?.(postItem?.raw ?? postItem);
               }}
             >
               <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>
@@ -521,7 +521,7 @@ export default function FeedItemActionsBar({
                       key={list.id}
                       type="button"
                       className={`${styles.saveMenuItem} ${
-                        isNewsInList(feedItem?.id, list.id) ? styles.saveMenuItemActive : ""
+                        isNewsInList(postItem?.id, list.id) ? styles.saveMenuItemActive : ""
                       }`}
                       onClick={(event) => {
                         event.stopPropagation();
@@ -530,7 +530,7 @@ export default function FeedItemActionsBar({
                     >
                       <i
                         className={`${
-                          isNewsInList(feedItem?.id, list.id)
+                          isNewsInList(postItem?.id, list.id)
                             ? "fa-solid fa-bookmark"
                             : "fa-regular fa-bookmark"
                         } ${styles.saveMenuItemIcon}`}

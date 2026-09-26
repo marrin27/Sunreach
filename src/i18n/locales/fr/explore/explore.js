@@ -15,7 +15,7 @@ const explore = {
   sectionsAria: "Sections d'exploration",
   viewAllRecommendations: "Voir toutes les recommandations",
   trendRelatedPostsLabel: "Messages liés à la tendance",
-  mainFeedLabel: "Découverte",
+  mainPostLabel: "Découverte",
   trendsSectionLabel: "Sujets en vedette",
   newsTitle: "News",
   featuredSourcesTitle: "Sources mises en avant",

@@ -1,30 +1,30 @@
 import {
-  normalizeFeedType,
+  normalizePostType,
   normalizeRouteScope,
-  getFeedOwnerSlug,
-  getFeedRouteScope,
-  getFeedRouteParts,
+  getPostOwnerSlug,
+  getPostRouteScope,
+  getPostRouteParts,
 } from "../postRouteParams";
 
 describe("normalizePostType", () => {
   it("returns valid post types", () => {
-    expect(normalizeFeedType("news")).toBe("news");
-    expect(normalizeFeedType("opinion")).toBe("opinion");
+    expect(normalizePostType("news")).toBe("news");
+    expect(normalizePostType("opinion")).toBe("opinion");
   });
 
   it("is case-insensitive", () => {
-    expect(normalizeFeedType("NEWS")).toBe("news");
-    expect(normalizeFeedType("Opinion")).toBe("opinion");
+    expect(normalizePostType("NEWS")).toBe("news");
+    expect(normalizePostType("Opinion")).toBe("opinion");
   });
 
   it("returns null for invalid types", () => {
-    expect(normalizeFeedType("invalid")).toBeNull();
-    expect(normalizeFeedType("")).toBeNull();
-    expect(normalizeFeedType(null)).toBeNull();
+    expect(normalizePostType("invalid")).toBeNull();
+    expect(normalizePostType("")).toBeNull();
+    expect(normalizePostType(null)).toBeNull();
   });
 
   it("trims whitespace", () => {
-    expect(normalizeFeedType("  news  ")).toBe("news");
+    expect(normalizePostType("  news  ")).toBe("news");
   });
 });
 
@@ -48,39 +48,39 @@ describe("normalizeRouteScope", () => {
 describe("getPostOwnerSlug", () => {
   it("returns user handle for user container", () => {
     const post = { container: { type: "user", id: "1b4bac296ff0cde34888e6a6" } };
-    const result = getFeedOwnerSlug(post);
+    const result = getPostOwnerSlug(post);
     expect(result).toBeTruthy();
   });
 
   it("returns forum slug for forum container", () => {
     const post = { container: { type: "forum", id: "a7ce46a8cc3d6430e6ce526c" } };
-    const result = getFeedOwnerSlug(post);
+    const result = getPostOwnerSlug(post);
     expect(result).toBeTruthy();
   });
 
   it("returns null for unknown container type", () => {
     const post = { container: { type: "unknown" } };
-    expect(getFeedOwnerSlug(post)).toBeNull();
+    expect(getPostOwnerSlug(post)).toBeNull();
   });
 });
 
 describe("getPostRouteScope", () => {
   it("returns u for user container", () => {
-    expect(getFeedRouteScope({ container: { type: "user" } })).toBe("u");
+    expect(getPostRouteScope({ container: { type: "user" } })).toBe("u");
   });
 
   it("returns f for forum container", () => {
-    expect(getFeedRouteScope({ container: { type: "forum" } })).toBe("f");
+    expect(getPostRouteScope({ container: { type: "forum" } })).toBe("f");
   });
 
   it("returns null for unknown container", () => {
-    expect(getFeedRouteScope({ container: { type: "unknown" } })).toBeNull();
+    expect(getPostRouteScope({ container: { type: "unknown" } })).toBeNull();
   });
 });
 
 describe("getPostRouteParts", () => {
   it("returns null for incomplete post", () => {
-    expect(getFeedRouteParts({})).toBeNull();
+    expect(getPostRouteParts({})).toBeNull();
   });
 
   it("returns route parts for valid post", () => {
@@ -89,10 +89,10 @@ describe("getPostRouteParts", () => {
       type: "news",
       publicId: "news-1",
     };
-    const result = getFeedRouteParts(post);
+    const result = getPostRouteParts(post);
     if (result) {
       expect(result.scope).toBe("u");
-      expect(result.feedType).toBe("news");
+      expect(result.postType).toBe("news");
       expect(result.publicId).toBe("news-1");
     }
   });

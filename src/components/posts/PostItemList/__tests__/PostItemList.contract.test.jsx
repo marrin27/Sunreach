@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 
 import { I18nProvider } from "@/i18n/I18nContext";
-import FeedItemList from "../PostItemList";
+import PostItemList from "../PostItemList";
 
 const mockNewsCard = jest.fn(() => null);
 
@@ -19,16 +19,16 @@ describe("PostItemList contract boundary", () => {
     const contract = { mode: "routed", entityType: "news", onOpenDetail: jest.fn() };
 
     renderWithI18n(
-      <FeedItemList
+      <PostItemList
         type="news"
         items={[{ id: "news-1" }]}
-        feedBehaviorContract={contract}
+        postBehaviorContract={contract}
       />
     );
 
     expect(mockNewsCard).toHaveBeenCalledWith(
       expect.objectContaining({
-        feedBehaviorContract: contract,
+        postBehaviorContract: contract,
       })
     );
     expect(mockNewsCard.mock.calls[0][0]).not.toHaveProperty("onSelect");
@@ -39,10 +39,10 @@ describe("PostItemList contract boundary", () => {
     const onOpenProfile = jest.fn();
 
     renderWithI18n(
-      <FeedItemList
+      <PostItemList
         type="news"
         items={[{ id: "news-1" }]}
-        feedBehaviorContract={{ mode: "routed", entityType: "news" }}
+        postBehaviorContract={{ mode: "routed", entityType: "news" }}
         onEditNews={onEditNews}
         onOpenProfile={onOpenProfile}
         canModerateForumContent

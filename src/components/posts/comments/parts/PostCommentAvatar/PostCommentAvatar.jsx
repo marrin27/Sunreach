@@ -1,6 +1,6 @@
 import styles from "./PostCommentAvatar.module.css";
 import { combineClassNames } from "../../hooks/threadUtils";
-import { renderFeedAvatar } from "@/components/posts/shared/avatar/renderPostAvatar";
+import { renderPostAvatar } from "@/components/posts/shared/avatar/renderPostAvatar";
  
 /**
  * Renders a comment avatar with repository-backed fallbacks.
@@ -16,7 +16,7 @@ import { renderFeedAvatar } from "@/components/posts/shared/avatar/renderPostAva
  * @returns {import("react").ReactElement} Avatar image or initials fallback.
  */
 export default function CommentAvatar({ avatarUrl, displayName, handle, className = "" }) {
-  return renderFeedAvatar({
+  return renderPostAvatar({
     avatarUrl,
     displayName,
     handle,

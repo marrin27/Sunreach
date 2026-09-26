@@ -1,9 +1,9 @@
-import { FEED_COMPOSER_LIMITS } from "../../config/postComposerConfig";
+import { POST_COMPOSER_LIMITS } from "../../config/postComposerConfig";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostComposerEntriesList.module.css";
-import FeedComposerEntryEditor from "../PostComposerEntryEditor/PostComposerEntryEditor";
-import FeedComposerLinkList from "../PostComposerLinkList/PostComposerLinkList";
-import FeedComposerMediaGrid from "../PostComposerMediaGrid/PostComposerMediaGrid";
+import PostComposerEntryEditor from "../PostComposerEntryEditor/PostComposerEntryEditor";
+import PostComposerLinkList from "../PostComposerLinkList/PostComposerLinkList";
+import PostComposerMediaGrid from "../PostComposerMediaGrid/PostComposerMediaGrid";
 
 /**
  * Renders the root composer entry and any additional page entries.
@@ -19,7 +19,7 @@ import FeedComposerMediaGrid from "../PostComposerMediaGrid/PostComposerMediaGri
  * @param {object} props.refs Composer refs used by the active editor.
  * @returns {Array<import("react").ReactElement>} Ordered composer entries.
  */
-export default function FeedComposerEntriesList({ state, derived, actions, refs }) {
+export default function PostComposerEntriesList({ state, derived, actions, refs }) {
   const { t } = useI18n();
   const { composerDraft } = state;
   const { composerEntries, hasPages } = derived;
@@ -27,7 +27,7 @@ export default function FeedComposerEntriesList({ state, derived, actions, refs 
 
   return composerEntries.map(({ entry, pageIndex }) => {
     const isActive = composerDraft.activePageIndex === pageIndex;
-    const limitedMediaItems = entry.mediaItems.slice(0, FEED_COMPOSER_LIMITS.mediaMaxItems);
+    const limitedMediaItems = entry.mediaItems.slice(0, POST_COMPOSER_LIMITS.mediaMaxItems);
     const entryLabel = pageIndex == null ? t("composer.pageLabel", { number: 1 }, "Page 1") : t("composer.pageLabel", { number: pageIndex + 2 }, `Page ${pageIndex + 2}`);
     const entryBadgeClassName =
       pageIndex == null ? styles.composerEntryBadgeMaster : styles.composerEntryBadgePage;
@@ -79,7 +79,7 @@ export default function FeedComposerEntriesList({ state, derived, actions, refs 
         ) : null}
 
         {isActive ? (
-          <FeedComposerEntryEditor
+          <PostComposerEntryEditor
             state={state}
             derived={derived}
             actions={actions}
@@ -92,8 +92,8 @@ export default function FeedComposerEntriesList({ state, derived, actions, refs 
               <span className={styles.composerTopicStatic}>{entry.topicValue}</span>
             ) : null}
             {entry.contentValue ? <p className={styles.composerEntryText}>{entry.contentValue}</p> : null}
-            <FeedComposerMediaGrid items={limitedMediaItems} />
-            <FeedComposerLinkList links={entry.linkItems} />
+            <PostComposerMediaGrid items={limitedMediaItems} />
+            <PostComposerLinkList links={entry.linkItems} />
           </>
         )}
       </div>

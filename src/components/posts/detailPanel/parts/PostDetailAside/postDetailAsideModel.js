@@ -1,6 +1,6 @@
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
-import { getFeedAuthorInitials } from "@/components/posts/shared/avatar/renderPostAvatar";
+import { getPostAuthorInitials } from "@/components/posts/shared/avatar/renderPostAvatar";
 
 const FEATURED_SOURCE_HANDLES = ["@BilbaoVigilante", "@SevillaMueve", "@RadioCosta"];
 
@@ -9,7 +9,7 @@ const FEATURED_SOURCE_HANDLES = ["@BilbaoVigilante", "@SevillaMueve", "@RadioCos
  *
  * @returns {Array<Object>} Explore trend items.
  */
-export function buildFeedDetailAsideTrends() {
+export function buildPostDetailAsideTrends() {
   return getExploreParaTiTopTrends();
 }
 
@@ -18,7 +18,7 @@ export function buildFeedDetailAsideTrends() {
  *
  * @returns {Array<Object>} Featured source projections.
  */
-export function buildFeedDetailFeaturedSources() {
+export function buildPostDetailFeaturedSources() {
   return FEATURED_SOURCE_HANDLES
     .map((handle) => getUserByHandle(handle))
     .filter(Boolean)
@@ -26,7 +26,7 @@ export function buildFeedDetailFeaturedSources() {
       id: profile.id,
       displayName: profile.displayName,
       handle: profile.handle,
-      initials: getFeedAuthorInitials(profile.displayName, profile.handle),
+      initials: getPostAuthorInitials(profile.displayName, profile.handle),
       bio: profile.bio,
     }));
 }

@@ -5,7 +5,7 @@ import TagChip from "../../uiUtils/TagChip";
 import styles from "../postCard/PostCard.module.css";
 import { avatarClasses, headerClasses, secondaryMetaClasses } from "../postCard/postStyleContract";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
-import { renderFeedAvatar } from "../shared/avatar/renderPostAvatar";
+import { renderPostAvatar } from "../shared/avatar/renderPostAvatar";
 import { getReputationState } from "./reputationState";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 
@@ -19,7 +19,7 @@ import { resolveNewsedAt } from "@/contracts/dateContract";
  * @param {object} [news={}] Domain news entity.
  * @returns {object} Post-card data derived from the news entity.
  */
-export function buildNewsFeedItem(news = {}) {
+export function buildNewsPostItem(news = {}) {
   const rootMediaItems = normalizeMediaCollection(news.media, {
     idFactory: (_, index) =>
       index === 0
@@ -85,13 +85,13 @@ export function createNewsCardConfig(t) {
         mediaGridCountClass: (count) => styles[`mediaGridCount${count}`],
       },
     },
-    buildHeader: ({ item, feedItem }) => {
-    const relativeTimeLabel = formatNewsRelativeTimeLabel(feedItem.newsedAt);
+    buildHeader: ({ item, postItem }) => {
+    const relativeTimeLabel = formatNewsRelativeTimeLabel(postItem.newsedAt);
     const reputationState = getReputationState(item, { t });
 
     return {
-      displayName: feedItem.author?.displayName,
-      handle: feedItem.author?.handle,
+      displayName: postItem.author?.displayName,
+      handle: postItem.author?.handle,
       forumRole: item?.authorForumRole ?? null,
       timeLabel: relativeTimeLabel,
       renderPrimaryExtra: () => (item?.tone ? <TagChip label={item.tone} variant="static" /> : null),
@@ -103,11 +103,11 @@ export function createNewsCardConfig(t) {
       ),
     };
   },
-  renderAvatar: ({ feedItem }) => {
-    return renderFeedAvatar({
-      avatarUrl: feedItem.author?.avatarUrl,
-      displayName: feedItem.author?.displayName,
-      handle: feedItem.author?.handle,
+  renderAvatar: ({ postItem }) => {
+    return renderPostAvatar({
+      avatarUrl: postItem.author?.avatarUrl,
+      displayName: postItem.author?.displayName,
+      handle: postItem.author?.handle,
       ...avatarClasses,
     });
   },

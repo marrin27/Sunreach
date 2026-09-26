@@ -46,7 +46,7 @@ function loadJson(filePath) {
 const posts = loadJson(POSTS_PATH);
 const users = loadJson(USERS_PATH);
 
-const FEED_IDS = posts
+const POST_IDS = posts
   ? posts.filter((p) => !p.status || p.status === 'published').map((p) => p._id)
   : Array.from({ length: 10 }, () => randomHexId(24));
 
@@ -156,7 +156,7 @@ function makeThread(feedId, feedBaseDate, maxDepth) {
 }
 
 const allComments = [];
-const feedsPool = [...FEED_IDS];
+const feedsPool = [...POST_IDS];
 
 while (allComments.length < TARGET_COUNT && feedsPool.length > 0) {
   // Pick a post to comment on; some posts end up with zero comments simply

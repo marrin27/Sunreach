@@ -1,15 +1,15 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 
-import { adaptFeedEnvelopeItemToNews } from "./postEnvelopeAdapter";
+import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 import {
   DEFAULT_COMMENT_PAGE_LIMIT,
-  DEFAULT_FEED_PAGE_LIMIT,
+  DEFAULT_POST_PAGE_LIMIT,
   DEFAULT_REPLY_PAGE_LIMIT,
   normalizeCursor,
   normalizePageLimit,
   normalizePaginatedResponse,
 } from "../pagination";
-import { buildFeedDetailPath } from "./postDetailApi";
+import { buildPostDetailPath } from "./postDetailApi";
 
 function appendCursorParams(path, { cursor, limit } = {}) {
   const params = new URLSearchParams();
@@ -27,15 +27,15 @@ function appendCursorParams(path, { cursor, limit } = {}) {
   return query ? `${path}?${query}` : path;
 }
 
-function buildFeedListPath({
+function buildPostListPath({
   source = "users",
   types = ["news"],
   cursor,
-  limit = DEFAULT_FEED_PAGE_LIMIT,
+  limit = DEFAULT_POST_PAGE_LIMIT,
 } = {}) {
   const params = new URLSearchParams();
   params.set("source", source);
-  params.set("limit", String(normalizePageLimit(limit, DEFAULT_FEED_PAGE_LIMIT)));
+  params.set("limit", String(normalizePageLimit(limit, DEFAULT_POST_PAGE_LIMIT)));
 
   const safeTypes = Array.isArray(types) ? types : [];
   safeTypes.forEach((type) => {
@@ -50,8 +50,8 @@ function buildFeedListPath({
   return `/posts?${params.toString()}`;
 }
 
-function buildFeedCommentsPath(routeParams = {}, options = {}) {
-  const detailPath = buildFeedDetailPath(routeParams);
+function buildPostCommentsPath(routeParams = {}, options = {}) {
+  const detailPath = buildPostDetailPath(routeParams);
   if (!detailPath) return null;
 
   return appendCursorParams(`${detailPath}/comments`, {
@@ -61,7 +61,7 @@ function buildFeedCommentsPath(routeParams = {}, options = {}) {
 }
 
 function buildCommentRepliesPath(routeParams = {}, commentId, options = {}) {
-  const detailPath = buildFeedDetailPath(routeParams);
+  const detailPath = buildPostDetailPath(routeParams);
   const safeCommentId = String(commentId ?? "").trim();
   if (!detailPath || !safeCommentId) return null;
 
@@ -91,21 +91,21 @@ function adaptComment(comment = {}) {
   };
 }
 
-export async function fetchFeedPage(options = {}) {
+export async function fetchPostPage(options = {}) {
   if (isMockApiMode()) {
     return { items: [], nextCursor: null, hasMore: false };
   }
 
-  const data = await http.get(buildFeedListPath(options));
-  return normalizePaginatedResponse(data, adaptFeedEnvelopeItemToNews);
+  const data = await http.get(buildPostListPath(options));
+  return normalizePaginatedResponse(data, adaptPostEnvelopeItemToNews);
 }
 
-export async function fetchFeedParentCommentsPage(routeParams = {}, options = {}) {
+export async function fetchPostParentCommentsPage(routeParams = {}, options = {}) {
   if (isMockApiMode()) {
     return { items: [], nextCursor: null, hasMore: false };
   }
 
-  const path = buildFeedCommentsPath(routeParams, options);
+  const path = buildPostCommentsPath(routeParams, options);
   if (!path) {
     return { items: [], nextCursor: null, hasMore: false };
   }
@@ -114,7 +114,7 @@ export async function fetchFeedParentCommentsPage(routeParams = {}, options = {}
   return normalizePaginatedResponse(data, adaptComment);
 }
 
-export async function fetchFeedCommentRepliesPage(routeParams = {}, commentId, options = {}) {
+export async function fetchPostCommentRepliesPage(routeParams = {}, commentId, options = {}) {
   if (isMockApiMode()) {
     return { items: [], nextCursor: null, hasMore: false };
   }
@@ -128,15 +128,10 @@ export async function fetchFeedCommentRepliesPage(routeParams = {}, commentId, o
   return normalizePaginatedResponse(data, adaptComment);
 }
 
-export const buildPostCommentsPath = buildFeedCommentsPath;
-export const buildPostCommentRepliesPath = buildCommentRepliesPath;
-export const fetchPostParentCommentsPage = fetchFeedParentCommentsPage;
-export const fetchPostCommentRepliesPage = fetchFeedCommentRepliesPage;
-
 export {
   adaptComment as adaptPaginatedComment,
   appendCursorParams,
   buildCommentRepliesPath,
-  buildFeedCommentsPath,
-  buildFeedListPath,
+  buildPostCommentsPath,
+  buildPostListPath,
 };

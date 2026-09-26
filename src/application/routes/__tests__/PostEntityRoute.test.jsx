@@ -25,7 +25,7 @@ describe("PostEntityRoute compatibility", () => {
     fetchPostRouteDetail.mockReturnValue(new Promise(() => {}));
 
     const { container } = render(
-      <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />
+      <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", postType: "news", publicId: "news-1" }} />
     );
 
     expect(container).toBeEmptyDOMElement();
@@ -35,7 +35,7 @@ describe("PostEntityRoute compatibility", () => {
     fetchPostRouteDetail.mockResolvedValue({ entityType: "news", entity: { id: "news-1" } });
 
     const { findByTestId } = render(
-      <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />
+      <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", postType: "news", publicId: "news-1" }} />
     );
 
     expect((await findByTestId("entity-page")).dataset.entityType).toBe("news");
@@ -45,7 +45,7 @@ describe("PostEntityRoute compatibility", () => {
     fetchPostRouteDetail.mockResolvedValue(null);
 
     const { findByTestId } = render(
-      <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "x" }} />
+      <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", postType: "news", publicId: "x" }} />
     );
 
     expect(await findByTestId("not-found")).toBeInTheDocument();
@@ -55,7 +55,7 @@ describe("PostEntityRoute compatibility", () => {
     fetchPostRouteDetail.mockRejectedValue(new Error("network error"));
 
     const { findByTestId } = render(
-      <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", feedType: "news", publicId: "news-1" }} />
+      <PostEntityRoute scope="u" params={{ ownerSlug: "tu_redaccion", postType: "news", publicId: "news-1" }} />
     );
 
     expect(await findByTestId("not-found")).toBeInTheDocument();

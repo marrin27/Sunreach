@@ -17,14 +17,14 @@ export default function PostEntityRoute({ scope, params }) {
   const [resolved, setResolved] = useState(null);
   const [status, setStatus] = useState("loading");
   const ownerSlug = params?.ownerSlug;
-  const feedType = params?.feedType;
+  const postType = params?.postType;
   const publicId = params?.publicId;
 
   useEffect(() => {
     let isMounted = true;
     setStatus("loading");
 
-    fetchPostRouteDetail({ scope, ownerSlug, feedType, publicId })
+    fetchPostRouteDetail({ scope, ownerSlug, postType, publicId })
       .then((nextResolved) => {
         if (!isMounted) return;
         setResolved(nextResolved);
@@ -39,7 +39,7 @@ export default function PostEntityRoute({ scope, params }) {
     return () => {
       isMounted = false;
     };
-  }, [feedType, ownerSlug, publicId, scope]);
+  }, [postType, ownerSlug, publicId, scope]);
 
   const fallbackBackPath = useMemo(
     () => resolveDetailBackPathFromSearchParams(Object.fromEntries(searchParams.entries()), ROUTE_PATHS.home),

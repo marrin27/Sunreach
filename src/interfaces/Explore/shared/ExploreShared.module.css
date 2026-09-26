@@ -14,7 +14,7 @@
   min-width: 0;
 }
 
-.exploreFeed {
+.explorePost {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
@@ -140,7 +140,7 @@
     --three-column-gap-mobile: 16px;
   }
 
-  .exploreFeed {
+  .explorePost {
     border-radius: 28px;
   }
 

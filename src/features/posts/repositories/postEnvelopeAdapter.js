@@ -4,7 +4,7 @@ function toObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
 
-function normalizeFeedForum(forum = null) {
+function normalizePostForum(forum = null) {
   const safeForum = toObject(forum);
   if (!Object.keys(safeForum).length) {
     return null;
@@ -20,7 +20,7 @@ function normalizeFeedForum(forum = null) {
   };
 }
 
-function normalizeFeedAuthor(author = null) {
+function normalizePostAuthor(author = null) {
   const { initials: _legacyInitials, ...safeAuthor } = toObject(author);
   if (!Object.keys(safeAuthor).length) {
     return null;
@@ -36,7 +36,7 @@ function normalizeFeedAuthor(author = null) {
   };
 }
 
-function normalizeFeedStats(stats = {}) {
+function normalizePostStats(stats = {}) {
   const safeStats = toObject(stats);
   return {
     ...safeStats,
@@ -54,9 +54,9 @@ function normalizeFeedStats(stats = {}) {
  * @param {Object} item Post item returned by a backend post-like endpoint.
  * @returns {Object} Normalized news entity.
  */
-export function adaptFeedEnvelopeItemToNews(item = {}) {
+export function adaptPostEnvelopeItemToNews(item = {}) {
   const { initials: _legacyInitials, ...entity } = toObject(item?.entity);
-  const author = normalizeFeedAuthor(item?.author);
+  const author = normalizePostAuthor(item?.author);
   const publishedAt = entity.publishedAt ?? item.publishedAt ?? entity.newsedAt ?? item.newsedAt ?? null;
   const entityId = String(entity.id ?? entity._id ?? item.entityId ?? "");
   const publicId = String(entity.publicId ?? item.publicId ?? "");
@@ -84,9 +84,7 @@ export function adaptFeedEnvelopeItemToNews(item = {}) {
         : Array.isArray(entity.opinionData?.pages)
           ? entity.opinionData.pages
           : [],
-    stats: normalizeFeedStats(entity.stats),
-    forum: normalizeFeedForum(item.forum ?? entity.forum),
+    stats: normalizePostStats(entity.stats),
+    forum: normalizePostForum(item.forum ?? entity.forum),
   });
 }
-
-export const adaptPostEnvelopeItemToNews = adaptFeedEnvelopeItemToNews;

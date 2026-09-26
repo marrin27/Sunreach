@@ -1,7 +1,7 @@
 import {
-  FEED_INTERACTION_ACTION,
-  FEED_INTERACTION_RESULT,
-  resolveFeedInteraction,
+  POST_INTERACTION_ACTION,
+  POST_INTERACTION_RESULT,
+  resolvePostInteraction,
 } from "../PostInteractionRouter";
 
 const entity = { id: "news-1", text: "News" };
@@ -11,68 +11,68 @@ const profile = { handle: "@ana" };
 describe("PostInteractionRouter", () => {
   it("media-click always resolves OPEN_MEDIA", () => {
     expect(
-      resolveFeedInteraction({
-        action: FEED_INTERACTION_ACTION.media,
+      resolvePostInteraction({
+        action: POST_INTERACTION_ACTION.media,
         entity,
         media,
         contract: { onOpenDetail: jest.fn() },
         capabilities: { canOpenDetail: true },
       }).type
-    ).toBe(FEED_INTERACTION_RESULT.openMedia);
+    ).toBe(POST_INTERACTION_RESULT.openMedia);
   });
 
   it("card-click resolves OPEN_DETAIL", () => {
     expect(
-      resolveFeedInteraction({
-        action: FEED_INTERACTION_ACTION.card,
+      resolvePostInteraction({
+        action: POST_INTERACTION_ACTION.card,
         entity,
         contract: { onOpenDetail: jest.fn() },
       }).type
-    ).toBe(FEED_INTERACTION_RESULT.openDetail);
+    ).toBe(POST_INTERACTION_RESULT.openDetail);
   });
 
   it("profile-click resolves OPEN_PROFILE", () => {
     expect(
-      resolveFeedInteraction({
-        action: FEED_INTERACTION_ACTION.profile,
+      resolvePostInteraction({
+        action: POST_INTERACTION_ACTION.profile,
         entity,
         profile,
         contract: { onOpenProfile: jest.fn() },
       }).type
-    ).toBe(FEED_INTERACTION_RESULT.openProfile);
+    ).toBe(POST_INTERACTION_RESULT.openProfile);
   });
 
   it("link-click does not open detail", () => {
     expect(
-      resolveFeedInteraction({
-        action: FEED_INTERACTION_ACTION.link,
+      resolvePostInteraction({
+        action: POST_INTERACTION_ACTION.link,
         entity,
         contract: { onOpenDetail: jest.fn() },
         capabilities: { canOpenDetail: true },
       }).type
-    ).toBe(FEED_INTERACTION_RESULT.noop);
+    ).toBe(POST_INTERACTION_RESULT.noop);
   });
 
   it("media-click does not fall into OPEN_DETAIL even if onOpenDetail exists", () => {
     expect(
-      resolveFeedInteraction({
-        action: FEED_INTERACTION_ACTION.media,
+      resolvePostInteraction({
+        action: POST_INTERACTION_ACTION.media,
         entity,
         media,
         contract: { onOpenDetail: jest.fn() },
       }).type
-    ).toBe(FEED_INTERACTION_RESULT.openMedia);
+    ).toBe(POST_INTERACTION_RESULT.openMedia);
   });
 
   it("if onOpenMedia is missing it uses a fallback defined by OPEN_MEDIA", () => {
-    const result = resolveFeedInteraction({
-      action: FEED_INTERACTION_ACTION.media,
+    const result = resolvePostInteraction({
+      action: POST_INTERACTION_ACTION.media,
       entity,
       media,
       contract: {},
     });
 
-    expect(result.type).toBe(FEED_INTERACTION_RESULT.openMedia);
+    expect(result.type).toBe(POST_INTERACTION_RESULT.openMedia);
     expect(result.contract.onOpenMedia).toBeNull();
   });
 });

@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
  * Missing roots or comment elements are no-ops. The last target ref prevents
  * duplicate scrolls to the same destination under React StrictMode.
  */
-export function useFeedDetailAutoScrollToComment({ selectedCommentId, currentNewsId, resolvedNewsId, scrollRef }) {
+export function usePostDetailAutoScrollToComment({ selectedCommentId, currentNewsId, resolvedNewsId, scrollRef }) {
   const lastAutoScrollCommentRef = useRef({ newsId: null, commentId: null });
 
   useEffect(() => {
@@ -28,4 +28,4 @@ export function useFeedDetailAutoScrollToComment({ selectedCommentId, currentNew
   }, [currentNewsId, resolvedNewsId, scrollRef, selectedCommentId]);
 }
 
-export default useFeedDetailAutoScrollToComment;
+export default usePostDetailAutoScrollToComment;

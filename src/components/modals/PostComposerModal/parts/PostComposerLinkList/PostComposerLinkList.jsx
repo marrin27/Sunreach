@@ -10,7 +10,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {boolean} [props.canEdit=false] Whether remove controls are enabled.
  * @returns {import("react").ReactElement|null} Link list or null when empty.
  */
-export default function FeedComposerLinkList({ links, onRemove, canEdit = false }) {
+export default function PostComposerLinkList({ links, onRemove, canEdit = false }) {
   const { t } = useI18n();
   if (!links.length) {
     return null;

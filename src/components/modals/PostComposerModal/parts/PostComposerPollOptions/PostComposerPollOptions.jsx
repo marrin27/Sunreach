@@ -1,4 +1,4 @@
-import { useFeedComposerActions, useFeedComposerState } from "../../context/PostComposerContext";
+import { usePostComposerActions, usePostComposerState } from "../../context/PostComposerContext";
 import styles from "./PostComposerPollOptions.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
@@ -13,10 +13,10 @@ import { useI18n } from "@/i18n/I18nContext";
  * @returns {import("react").ReactElement|null} Poll controls, or null outside
  * poll mode.
  */
-export default function FeedComposerPollOptions(props) {
+export default function PostComposerPollOptions(props) {
   const { t } = useI18n();
-  const contextState = useFeedComposerState();
-  const contextActions = useFeedComposerActions();
+  const contextState = usePostComposerState();
+  const contextActions = usePostComposerActions();
 
   const resolvedState = props.state ?? contextState?.state;
   const resolvedDerived = props.derived ?? contextState?.derived;

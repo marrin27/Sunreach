@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 
 import { I18nProvider } from "@/i18n/I18nContext";
-import FeedItemList from "../PostItemList";
+import PostItemList from "../PostItemList";
 
 jest.mock("../../news/NewsCard", () => ({
   __esModule: true,
@@ -18,7 +18,7 @@ describe("PostItemList layout", () => {
 
   test("renders a vertical container for items", () => {
     const items = [{ id: "p1" }, { id: "p2" }];
-    const { container } = renderWithI18n(<FeedItemList type="news" items={items} />);
+    const { container } = renderWithI18n(<PostItemList type="news" items={items} />);
 
     expect(container.firstChild).toHaveClass("postItemList");
     expect(screen.getAllByTestId("news-card")).toHaveLength(2);
@@ -26,7 +26,7 @@ describe("PostItemList layout", () => {
 
   test("shows loading with state class", () => {
     const { container } = renderWithI18n(
-      <FeedItemList type="news" items={[]} isLoading loadingMessage="Loading news..." />
+      <PostItemList type="news" items={[]} isLoading loadingMessage="Loading news..." />
     );
 
     expect(container.firstChild).toHaveClass("statusMessage");

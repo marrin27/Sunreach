@@ -1,5 +1,5 @@
 import styles from "./ContributionList.module.css";
-import FeedComments from "../comments/PostComments";
+import PostComments from "../comments/PostComments";
 import { useI18n } from "@/i18n/I18nContext";
 
 const CONTRIBUTION_MODE = "contribution";
@@ -10,7 +10,7 @@ const CONTRIBUTION_MODE = "contribution";
  * When the conversation is in comments mode the list renders nothing so the
  * parent can fall back to the normal comment rendering path. In contribution
  * mode the list filters to `mode === "contribution"` items, delegates
- * rendering to `FeedComments`, and shows an empty state when no
+ * rendering to `PostComments`, and shows an empty state when no
  * contributions exist.
  *
  * @param {Object} props
@@ -56,7 +56,7 @@ export default function ContributionList({
   }
 
   return (
-    <FeedComments
+    <PostComments
       comments={contributionComments}
       paginationSentinelRef={parentCommentsPaginationSentinelRef}
       replyPaginationSentinelRef={repliesPaginationSentinelRef}

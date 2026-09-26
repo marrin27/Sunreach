@@ -4,7 +4,7 @@ import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import { NewsDetailPanel } from "@/components/posts";
 import { useI18n } from "@/i18n/I18nContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { FeedProfileProvider } from "@/components/posts/shared/context/PostProfileContext";import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
+import { PostProfileProvider } from "@/components/posts/shared/context/PostProfileContext";import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import NotificationsTabs from "./parts/NotificationsTabs/NotificationsTabs";
 import NotificationsList from "./parts/NotificationsList/NotificationsList";
 import NotificationsAside from "./parts/NotificationsAside/NotificationsAside";
@@ -101,7 +101,7 @@ export default function NotificationsPage() {
         onLogout: navigation.handleLogout,
       }}
     >
-      <FeedProfileProvider onOpenProfile={navigation.handleOpenProfile}>        <AppThreeColumnScreen
+      <PostProfileProvider onOpenProfile={navigation.handleOpenProfile}>        <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={notificationsMain}
           aside={notificationsAside}
@@ -112,7 +112,7 @@ export default function NotificationsPage() {
           contentClassName={styles.contentArea}
           asideClassName={styles.asideRail}
         />
-      </FeedProfileProvider>
+      </PostProfileProvider>
     </SidebarActionsProvider>
   );
 }

@@ -12,7 +12,7 @@ import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "@/application/state/context/viewStateScope.helpers";
-import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { getUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
@@ -72,7 +72,7 @@ export default function useForumsController({
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
   const { t } = useI18n();
   const { showFeedback } = useFeedback();
-  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { closePostDetail, openPostDetail } = usePostInteraction();
   const viewStateScope = useViewStateScope();
 
   const scopedInitials = resolveViewStateScopeInitials(viewStateScope, {
@@ -121,7 +121,7 @@ export default function useForumsController({
   const [searchValue, setSearchValue] = useState("");
   const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
   const [activeTopicFilter, setActiveTopicFilter] = useState(resolvedInitialActiveTopicFilter);
-  const [activeForumFeedId, setActiveForumFeedId] = useState(null);
+  const [activeForumPostId, setActiveForumPostId] = useState(null);
   const [forumContentVersion, setForumContentVersion] = useState(0);
 
   const hydratedRouteRef = useRef(null);
@@ -174,9 +174,9 @@ export default function useForumsController({
 
   const {
     forumsHomeForums,
-    activeForumFeed,
-    feedForumItems,
-    homeFeedNews,
+    activeForumPost,
+    postForumItems,
+    homePostNews,
     selectedHomeNews,
     suggestedForums,
     searchedForums,
@@ -189,7 +189,7 @@ export default function useForumsController({
   } = useForumsDerivedData({
     currentUserHandle,
     forumContentVersion,
-    activeForumFeedId,
+    activeForumPostId,
     activeTopicFilter,
     activeTab,
     submittedSearchQuery,
@@ -369,11 +369,11 @@ export default function useForumsController({
   const {
     handleSelectOpinion,
     handleCloseOpinionDetail,
-    handleCloseHomeFeedNewsDetail,
+    handleCloseHomePostNewsDetail,
     handleSelectNews,
     handleCloseNewsDetail,
-    forumOpinionFeedBehaviorContract,
-    forumNewsFeedBehaviorContract,
+    forumOpinionPostBehaviorContract,
+    forumNewsPostBehaviorContract,
   } = useForumsNewsActions({
     activeForum,
     closeOpinionDetail,
@@ -383,8 +383,8 @@ export default function useForumsController({
     rememberForumsState,
     setSelectedNewsId,
     setSelectedOpinionId,
-    closeFeedDetail,
-    openFeedDetail,
+    closePostDetail,
+    openPostDetail,
   });
 
   const handleRequestForumCommunication = useCallback(
@@ -416,10 +416,10 @@ export default function useForumsController({
         selectedOpinionId,
         selectedNewsId,
         onSelectOpinion: handleSelectOpinion,
-        opinionFeedBehaviorContract: forumOpinionFeedBehaviorContract,
+        opinionPostBehaviorContract: forumOpinionPostBehaviorContract,
         onCloseOpinionDetail: handleCloseOpinionDetail,
         onSelectNews: handleSelectNews,
-        newsFeedBehaviorContract: forumNewsFeedBehaviorContract,
+        newsPostBehaviorContract: forumNewsPostBehaviorContract,
         onCloseNewsDetail: handleCloseNewsDetail,
         visibilityRootRef: scrollContainerRef,
         onToggleMembership: handleToggleForumMembership,
@@ -463,13 +463,13 @@ export default function useForumsController({
       searchValue,
       forumLimitNotice,
       submittedSearchQuery,
-      activeForumFeed,
-      activeForumFeedId,
-      feedForumItems,
-      homeFeedBehaviorContract: forumNewsFeedBehaviorContract,
+      activeForumPost,
+      activeForumPostId,
+      postForumItems,
+      homePostBehaviorContract: forumNewsPostBehaviorContract,
       setSearchValue,
       setActiveTopicFilter: handleSelectTopicFilter,
-      setActiveForumFeedId,
+      setActiveForumPostId,
       clearForumLimitNotice: () => setForumLimitNotice(""),
       handleSearchSubmit,
       handleSelectTab,
@@ -481,12 +481,12 @@ export default function useForumsController({
       forumsHomeForums,
       suggestedForums,
       searchedForums,
-      homeFeedNews,
+      homePostNews,
       selectedHomeNews,
       newsDetailConversationMode,
       forumDetailContextValue,
       handleOpenForumDetail,
-      handleCloseHomeFeedNewsDetail,
+      handleCloseHomePostNewsDetail,
       handleOpenCreateForumModal,
     },
     editorState: forumEditorState,

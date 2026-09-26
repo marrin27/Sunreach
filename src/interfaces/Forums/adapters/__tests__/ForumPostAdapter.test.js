@@ -1,13 +1,13 @@
-import { expectOpenFeedDetailCall } from "../../../../test-utils/posts/postAdapterContractTestUtils";
-import { createForumFeedBehaviorContract } from "../ForumPostAdapter";
+import { expectOpenPostDetailCall } from "../../../../test-utils/posts/postAdapterContractTestUtils";
+import { createForumPostBehaviorContract } from "../ForumPostAdapter";
 
 describe("ForumPostAdapter", () => {
   it("card opens scoped detail with forum routeContext", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    const openPostDetail = jest.fn(() => ({ opened: true }));
     const routeContext = { forum: "forum-tech", scopeType: "forum" };
-    const contract = createForumFeedBehaviorContract({
+    const contract = createForumPostBehaviorContract({
       entityType: "news",
-      openFeedDetail,
+      openPostDetail,
       resolveRouteContext: () => routeContext,
       afterOpen: jest.fn(),
     });
@@ -15,7 +15,7 @@ describe("ForumPostAdapter", () => {
 
     contract.onOpenDetail(news);
 
-    expectOpenFeedDetailCall(openFeedDetail, {
+    expectOpenPostDetailCall(openPostDetail, {
       entityType: "news",
       entity: news,
       options: { routeContext },
@@ -23,18 +23,18 @@ describe("ForumPostAdapter", () => {
   });
 
   it("media opens scoped route/media viewer with mediaId", () => {
-    const openFeedDetail = jest.fn(() => ({ opened: true }));
+    const openPostDetail = jest.fn(() => ({ opened: true }));
     const routeContext = { forum: "forum-tech", scopeType: "forum" };
-    const contract = createForumFeedBehaviorContract({
+    const contract = createForumPostBehaviorContract({
       entityType: "opinion",
-      openFeedDetail,
+      openPostDetail,
       resolveRouteContext: () => routeContext,
     });
     const opinion = { id: "forum-opinion-1" };
 
     contract.onOpenMedia(opinion, { id: "forum-media-1", type: "photo" });
 
-    expectOpenFeedDetailCall(openFeedDetail, {
+    expectOpenPostDetailCall(openPostDetail, {
       entityType: "opinion",
       entity: opinion,
       options: {

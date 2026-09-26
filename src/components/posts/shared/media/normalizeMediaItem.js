@@ -132,7 +132,7 @@ export function normalizeMediaCollection(input, options = {}) {
  * @param {Object} entity - News-shaped entity (or a page within one).
  * @returns {Object} Entity with `.media` and `.attachments.media` normalized.
  */
-export function applyFeedEntityMediaContract(entity) {
+export function applyPostEntityMediaContract(entity) {
   if (!entity || typeof entity !== "object") {
     return entity;
   }
@@ -151,7 +151,7 @@ export function applyFeedEntityMediaContract(entity) {
   const [primary = null, ...attachments] = [...rootMedia, ...attachmentMedia];
 
   // Pages are a generic post concept shared by news and opinion (see
-  // feed_mapper.py), but the raw document nests them under
+  // post_mapper.py), but the raw document nests them under
   // newsData.pages / opinionData.pages rather than at entity root. Flatten
   // once here, at the shared boundary, instead of each adapter/hook
   // re-deriving it independently.
@@ -165,11 +165,15 @@ export function applyFeedEntityMediaContract(entity) {
       media: attachments,
     },
     pages: Array.isArray(rawPages)
-      ? rawPages.map((page) => applyFeedEntityMediaContract(page))
+      ? rawPages.map((page) => applyPostEntityMediaContract(page))
       : rawPages,
   };
 }
 
-export const applyPostEntityMediaContract = applyFeedEntityMediaContract;
 export const normalizePostMediaItem = normalizeMediaItem;
 export const normalizePostMediaCollection = normalizeMediaCollection;
+
+// Backward-compatible aliases.
+export const applyFeedEntityMediaContract = applyPostEntityMediaContract;
+export const normalizeFeedMediaItem = normalizeMediaItem;
+export const normalizeFeedMediaCollection = normalizeMediaCollection;

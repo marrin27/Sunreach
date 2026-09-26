@@ -1,5 +1,5 @@
 import http, { isMockApiMode } from "@/api/httpClient";
-import { adaptFeedEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
 import { getUserByHandle } from "@/features/user/repositories";
 import { normalizeUserShape } from "@/contracts";
 import { isObjectPayload } from "@/api/apiRepository";
@@ -12,7 +12,7 @@ function mapUserDetailPayload(payload) {
   return normalizeUserShape({
     ...payload.user,
     timeline: Array.isArray(payload.recentNews)
-      ? payload.recentNews.map(adaptFeedEnvelopeItemToNews)
+      ? payload.recentNews.map(adaptPostEnvelopeItemToNews)
       : [],
     hasMoreNews: payload.hasMoreNews === true,
     recentNewsLimit: Number(payload.recentNewsLimit ?? 0),

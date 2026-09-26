@@ -3,9 +3,9 @@ import { listCanonicalNotifications } from "@/dataSource/canonicalNotifications"
 
 export { canonicalUsersById } from "@/dataSource/canonicalUsers";
 export {
-  adaptCanonicalFeedToMockNews,
+  adaptCanonicalPostToMockNews,
   getCanonicalCommentById,
-  getCanonicalFeedById,
+  getCanonicalPostById,
 } from "@/dataSource/canonicalPosts";
 
 /**

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import FeedVideoPlayer from "../PostVideoPlayer";
+import PostVideoPlayer from "../PostVideoPlayer";
 import styles from "./PostMediaViewer.module.css";
 import {
-  FeedProfileProvider,
-  useFeedProfileAction,
+  PostProfileProvider,
+  usePostProfileAction,
 } from "@/components/posts/shared/context/PostProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 
@@ -49,7 +49,7 @@ function normalizeIndex(index, total) {
  * are enabled.
  * @returns {import("react").ReactElement} Media viewer dialog.
  */
-export function FeedMediaViewer({
+export function PostMediaViewer({
   item,
   mediaItems = [],
   activeIndex = 0,
@@ -81,7 +81,7 @@ export function FeedMediaViewer({
   );
   const currentItem = totalMedia ? validMedia[currentIndex] : null;
   const overlayRef = useRef(null);
-const contextOpenProfile = useFeedProfileAction();
+const contextOpenProfile = usePostProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const videoElementRef = useRef(null);
   const [activeMediaState, setActiveMediaState] = useState(null);
@@ -191,7 +191,7 @@ const contextOpenProfile = useFeedProfileAction();
       return (
         <div className={styles.mediaFrame}>
           <div className={styles.mediaContent}>
-            <FeedVideoPlayer
+            <PostVideoPlayer
               key={currentItem.id || currentItem.url}
               source={currentItem.url}
               poster={currentItem.poster}
@@ -397,7 +397,7 @@ const contextOpenProfile = useFeedProfileAction();
             className={styles.commentsColumn}
             aria-label={t("media.detailCommentsAria", {}, "Post detail and comments")}
           >
-            <FeedProfileProvider onOpenProfile={handleOpenProfile}>
+            <PostProfileProvider onOpenProfile={handleOpenProfile}>
               <DetailPanel
                 {...resolvedDetailProps}
                 className={styles.commentsPanel}
@@ -414,7 +414,7 @@ const contextOpenProfile = useFeedProfileAction();
                 disableInlineMediaViewer
                 disableRouteShell
               />
-            </FeedProfileProvider>
+            </PostProfileProvider>
           </aside>
         )}
       </div>
@@ -422,4 +422,4 @@ const contextOpenProfile = useFeedProfileAction();
   );
 }
 
-export default FeedMediaViewer;
+export default PostMediaViewer;

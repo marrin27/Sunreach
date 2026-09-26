@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import { I18nProvider } from "@/i18n/I18nContext";
-import FeedVideoPlayer from "../PostVideoPlayer";
+import PostVideoPlayer from "../PostVideoPlayer";
 
 let resizeObserverInstances = [];
 let intersectionObserverInstances = [];
@@ -28,7 +28,7 @@ class MockIntersectionObserver {
 function renderPlayer(props = {}) {
   return render(
     <I18nProvider>
-      <FeedVideoPlayer
+      <PostVideoPlayer
         source="https://cdn.local/video.mp4"
         poster="https://cdn.local/poster.jpg"
         alt="Video de prueba"
@@ -162,7 +162,7 @@ describe("PostVideoPlayer", () => {
 
     rerender(
       <I18nProvider>
-        <FeedVideoPlayer
+        <PostVideoPlayer
           source="https://cdn.local/video.mp4"
           poster="https://cdn.local/poster.jpg"
           alt="Video de prueba"
@@ -177,7 +177,7 @@ describe("PostVideoPlayer", () => {
 
     rerender(
       <I18nProvider>
-        <FeedVideoPlayer
+        <PostVideoPlayer
           source="https://cdn.local/video.mp4"
           poster="https://cdn.local/poster.jpg"
           alt="Video de prueba"

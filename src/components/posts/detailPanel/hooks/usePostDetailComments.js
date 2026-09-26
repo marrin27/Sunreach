@@ -54,7 +54,7 @@ const buildReplyCollections = (comments = [], localReplies = {}) => {
  * @param {Function|null} config.renderReactionButtons - Optional reaction renderer.
  * @returns {Object} Prepared comments, selected thread data, reactions, and handlers.
  */
-export function useFeedDetailComments({
+export function usePostDetailComments({
   currentNews,
   localReplies,
   resolvedAllowContribution,
@@ -340,4 +340,4 @@ export function useFeedDetailComments({
   };
 }
 
-export default useFeedDetailComments;
+export default usePostDetailComments;

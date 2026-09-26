@@ -10,7 +10,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {Object} props
  * @returns {JSX.Element|null}
  */
-export default function FeedDetailPagesList({
+export default function PostDetailPagesList({
   newsPages,
   currentNews,
   isActivePage,

@@ -1,5 +1,5 @@
-import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
+import openPostDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
+import { resolvePostMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
 
 /**
  * Creates the Forum post behavior contract.
@@ -10,15 +10,15 @@ import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehavio
  *
  * @param {Object} config - Forum post adapter dependencies.
  * @param {string} config.entityType - Post entity type.
- * @param {Function} config.openFeedDetail - Routed post detail opener.
+ * @param {Function} config.openPostDetail - Routed post detail opener.
  * @param {Function} config.resolveRouteContext - Forum route context resolver.
  * @param {Function} config.onFallbackDetail - Embedded fallback detail handler.
  * @param {Function} config.afterOpen - Post-open callback.
  * @returns {Object} Post behavior contract for Forum post items.
  */
-export function createForumFeedBehaviorContract({
+export function createForumPostBehaviorContract({
   entityType,
-  openFeedDetail,
+  openPostDetail,
   resolveRouteContext,
   onFallbackDetail,
   afterOpen,
@@ -28,8 +28,8 @@ export function createForumFeedBehaviorContract({
 
     const routeContext = resolveRouteContext?.(entity) ?? options?.routeContext ?? null;
     const detailOptions = routeContext ? { ...options, routeContext } : options;
-    const openedOnRoute = openFeedDetailIfAvailable({
-      openFeedDetail,
+    const openedOnRoute = openPostDetailIfAvailable({
+      openPostDetail,
       entityType,
       entity,
       options: detailOptions,
@@ -49,6 +49,6 @@ export function createForumFeedBehaviorContract({
     scopeResolver: resolveRouteContext,
     onOpenDetail: openDetail,
     onOpenMedia: (entity, media, options = {}) =>
-      openDetail(entity, resolveFeedMediaOptions(media, options)),
+      openDetail(entity, resolvePostMediaOptions(media, options)),
   };
 }

@@ -1,4 +1,4 @@
-export function createMockFeedBehaviorContract(overrides = {}) {
+export function createMockPostBehaviorContract(overrides = {}) {
   return {
     onOpenDetail: jest.fn(),
     onOpenMedia: jest.fn(),

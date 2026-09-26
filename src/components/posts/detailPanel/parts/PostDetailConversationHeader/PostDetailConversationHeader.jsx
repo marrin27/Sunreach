@@ -12,7 +12,7 @@ import styles from "./PostDetailConversationHeader.module.css";
  * @param {Object} props
  * @returns {JSX.Element}
  */
-export default function FeedDetailConversationHeader({
+export default function PostDetailConversationHeader({
   allowContribution,
   isContributionMode,
   commentOrder,

@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useClientLocation } from "@/application/routing/clientNavigation";
 
-import { FEED_ITEM_TYPE } from "@/components/posts";
+import { POST_ITEM_TYPE } from "@/components/posts";
 import useDetailSelection from "@/hooks/useDetailSelection";
-import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import {
-  getFeedRouteEntityId,
-  shouldRestoreFeedScroll,
+  getPostRouteEntityId,
+  shouldRestorePostScroll,
 } from "@/application/navigation/bridges/post/postRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
-import FeedRouteService from "@/application/navigation/bridges/post/postRouteService";
-import { createHomeFeedBehaviorContract } from "../adapters/HomePostAdapter";
+import PostRouteService from "@/application/navigation/bridges/post/postRouteService";
+import { createHomePostBehaviorContract } from "../adapters/HomePostAdapter";
 
 /**
  * Coordinates Home post-detail selection and route-aware media/detail behavior.
@@ -42,7 +42,7 @@ export default function useHomeInteractions({
   updateNewsInCollection,
 }) {
   const location = useClientLocation();
-  const { closeFeedDetail, openFeedDetail } = useFeedInteraction();
+  const { closePostDetail, openPostDetail } = usePostInteraction();
 
   const previousRouteEntityRef = useRef(null);
   const previousRoutePathRef = useRef(null);
@@ -58,22 +58,22 @@ export default function useHomeInteractions({
     closeDetail,
     } = useDetailSelection({ initialSelectedId });
 
-  const selectedFeedEntityType = useMemo(() => {
+  const selectedPostEntityType = useMemo(() => {
     if (initialSelectedOpinionId && selectedNewsId === initialSelectedOpinionId) return "opinion";
     if (initialSelectedNewsId && selectedNewsId === initialSelectedNewsId) return "news";
     return "news";
   }, [initialSelectedNewsId, initialSelectedOpinionId, selectedNewsId]);
   
-  const selectedFeedEntity = useMemo(
+  const selectedPostEntity = useMemo(
      () => news.find((news) => news.id === selectedNewsId) ?? null,
      [news, selectedNewsId]
    );
 
-  const selectedNews = selectedFeedEntity;
+  const selectedNews = selectedPostEntity;
 
   useEffect(() => {
     const currentPath = `${location.pathname}${location.search ?? ""}`;
-    const detailRoute = FeedRouteService.parseDetailPath(currentPath);
+    const detailRoute = PostRouteService.parseDetailPath(currentPath);
     const detailEntityId =
       detailRoute?.params?.newsId ??
       detailRoute?.params?.opinionId ??
@@ -103,7 +103,7 @@ export default function useHomeInteractions({
       const previousPath = previousRoutePathRef.current ?? "/home";
       detailReturnSnapshotRef.current = {
         originPath: previousPath,
-        originEntityId: getFeedRouteEntityId(previousPath),
+        originEntityId: getPostRouteEntityId(previousPath),
         newsId: detailEntityId,
         scrollTop: latestScrollTopRef.current ?? 0,
       };
@@ -153,7 +153,7 @@ export default function useHomeInteractions({
     const currentPath = `${location.pathname}${location.search ?? ""}`;
     const detailReturnSnapshot = detailReturnSnapshotRef.current;
 
-    const targetPath = closeFeedDetail?.({ detailOrigin: null }) ?? "/home";
+    const targetPath = closePostDetail?.({ detailOrigin: null }) ?? "/home";
     closeDetail();
 
     // Direct opens have no captured origin. In that case we only restore the
@@ -168,14 +168,14 @@ export default function useHomeInteractions({
       return;
     }
 
-    const canRestore = shouldRestoreFeedScroll({
+    const canRestore = shouldRestorePostScroll({
       fromPath: currentPath,
       toPath: targetPath,
       expectedOriginPath: detailReturnSnapshot.originPath,
       expectedNewsId: detailReturnSnapshot.newsId,
     });
 
-    const targetEntityId = getFeedRouteEntityId(targetPath);
+    const targetEntityId = getPostRouteEntityId(targetPath);
 
     // The snapshot belongs to one origin route. If close navigation lands
     // elsewhere, preserving the browser/router result is safer than forcing Home
@@ -196,7 +196,7 @@ export default function useHomeInteractions({
     latestScrollTopRef,
     location.pathname,
     location.search,
-    closeFeedDetail,
+    closePostDetail,
     scrollContainerRef,
   ]);
 
@@ -211,7 +211,7 @@ export default function useHomeInteractions({
     (entity) => {
       detailReturnSnapshotRef.current = {
         originPath: `${location.pathname}${location.search ?? ""}`,
-        originEntityId: getFeedRouteEntityId(`${location.pathname}${location.search ?? ""}`),
+        originEntityId: getPostRouteEntityId(`${location.pathname}${location.search ?? ""}`),
         newsId: entity?.id ?? null,
         scrollTop: latestScrollTopRef.current ?? 0,
       };
@@ -219,11 +219,11 @@ export default function useHomeInteractions({
     [latestScrollTopRef, location.pathname, location.search]
   );
 
-  const homeFeedBehaviorContract = useMemo(
+  const homePostBehaviorContract = useMemo(
     () =>
-      createHomeFeedBehaviorContract({
+      createHomePostBehaviorContract({
         entityType: "news",
-        openFeedDetail,
+        openPostDetail,
         rememberHomeState,
         captureDetailReturnSnapshot,
         setSelectedNewsId,
@@ -232,7 +232,7 @@ export default function useHomeInteractions({
     [
       captureDetailReturnSnapshot,
       openContribution,
-      openFeedDetail,
+      openPostDetail,
       rememberHomeState,
       setSelectedNewsId,
     ]
@@ -240,11 +240,11 @@ export default function useHomeInteractions({
 
   return {
     selectedNews,
-    selectedFeedEntity,
-    selectedFeedEntityType,
+    selectedPostEntity,
+    selectedPostEntityType,
     detailConversationMode,
-    feedItemType: FEED_ITEM_TYPE.news,
-    homeFeedBehaviorContract,
+    postItemType: POST_ITEM_TYPE.news,
+    homePostBehaviorContract,
     createNewsComment,
     handleOpenContributionShortcut,
     handleCloseNewsDetail,

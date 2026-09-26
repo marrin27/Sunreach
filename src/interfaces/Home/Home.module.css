@@ -31,11 +31,11 @@
   --post-header-height: 72px;
 }
 
-.feedDetail {
+.postDetail {
   margin-top: 8px;
 }
 
-.feedTimeline {
+.postTimeline {
   display: flex;
   flex-direction: column;
   min-height: 0;

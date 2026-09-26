@@ -16,7 +16,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {import("react").ReactNode} props.children Composer form contents.
  * @returns {import("react").ReactElement} Modal shell.
  */
-export default function FeedComposerModalShell({ ariaLabel, title, onClose, children }) {
+export default function PostComposerModalShell({ ariaLabel, title, onClose, children }) {
   const { t } = useI18n();
   return (
     <div className={shellStyles.modalOverlay} role="presentation" onClick={onClose}>

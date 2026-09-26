@@ -113,7 +113,7 @@ export default function useListsDetailActions({
     if (!news) return;
     const snapshot = rememberSnapshot();
     didRememberRef.current = true;
-    onRequestAddNews?.({ originView: "lists", originSection: "Lists", stateSnapshot: snapshot, presetFeed: news });
+    onRequestAddNews?.({ originView: "lists", originSection: "Lists", stateSnapshot: snapshot, presetPost: news });
   }, [rememberSnapshot]);
 
   const { pendingValue: deleteConfirmList, isOpen: isDeleteConfirmOpen, requestConfirm: requestDeleteConfirm, cancelConfirm: cancelDeleteConfirm, confirmAction: confirmDelete } = useConfirmAction({

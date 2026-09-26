@@ -1,9 +1,9 @@
 import httpClient from "@/api/httpClient";
 import {
-  deleteFeedItemVote,
-  normalizeFeedReactionResponse,
-  repostFeedItem,
-  voteFeedItem,
+  deletePostItemVote,
+  normalizePostReactionResponse,
+  repostPostItem,
+  votePostItem,
 } from "../postReactionsApi";
 
 jest.mock("@/api/httpClient", () => ({
@@ -32,10 +32,10 @@ describe("post reactions api compatibility", () => {
       updatedAt: "2026-05-25T17:46:23.842Z",
     });
 
-    const result = await voteFeedItem({
+    const result = await votePostItem({
       scope: "u",
       ownerSlug: "agendacultural",
-      feedType: "news",
+      postType: "news",
       publicId: "news-1",
       value: 1,
     });
@@ -66,11 +66,11 @@ describe("post reactions api compatibility", () => {
       value: 1,
     });
 
-    const result = await repostFeedItem({
+    const result = await repostPostItem({
       routeParams: {
         scope: "f",
         ownerSlug: "ciberseguridad",
-        feedType: "opinion",
+        postType: "opinion",
         publicId: "opinion-1",
       },
     });
@@ -90,7 +90,7 @@ describe("post reactions api compatibility", () => {
   it("deletes the authenticated user vote through the backend endpoint", async () => {
     httpClient.delete.mockResolvedValueOnce(null);
 
-    const result = await deleteFeedItemVote({
+    const result = await deletePostItemVote({
       entity: {
         publicId: "news-1",
         type: "news",
@@ -116,19 +116,19 @@ describe("post reactions api compatibility", () => {
 
   it("validates supported entity types and vote values before sending", async () => {
     await expect(
-      voteFeedItem({
+      votePostItem({
         scope: "x",
         ownerSlug: "agendacultural",
-        feedType: "news",
+        postType: "news",
         publicId: "news-1",
         value: 1,
       })
     ).rejects.toThrow("Could not resolve public post route.");
     await expect(
-      voteFeedItem({
+      votePostItem({
         scope: "u",
         ownerSlug: "agendacultural",
-        feedType: "news",
+        postType: "news",
         publicId: "news-1",
         value: 0,
       })
@@ -137,7 +137,7 @@ describe("post reactions api compatibility", () => {
   });
 
   it("normalizes missing backend fields without inventing business data", () => {
-    expect(normalizeFeedReactionResponse({})).toEqual({
+    expect(normalizePostReactionResponse({})).toEqual({
       postId: null,
       userId: null,
       entityType: null,

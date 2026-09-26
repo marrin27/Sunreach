@@ -40,9 +40,9 @@ function loadJson(filePath) {
 
 const lists = loadJson(LISTS_PATH) || [];
 const feeds = loadJson(FEEDS_PATH) || [];
-const FEED_IDS = feeds.filter((f) => !f.status || f.status === 'published').map((f) => f._id);
+const POST_IDS = feeds.filter((f) => !f.status || f.status === 'published').map((f) => f._id);
 
-if (!lists.length || !FEED_IDS.length) {
+if (!lists.length || !POST_IDS.length) {
   console.error('Need at least one list and one published post to generate list items.');
   process.exit(1);
 }
@@ -56,7 +56,7 @@ for (const list of lists) {
   let tries = 0;
   while (chosenFeeds.length < itemCount && tries < itemCount * 10) {
     tries++;
-    const feedId = F.helpers.arrayElement(FEED_IDS);
+    const feedId = F.helpers.arrayElement(POST_IDS);
     if (usedFeeds.has(feedId)) continue;
     usedFeeds.add(feedId);
     chosenFeeds.push(feedId);

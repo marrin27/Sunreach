@@ -1,5 +1,5 @@
-import { FeedProfileProvider, useFeedProfileAction } from "@/components/posts/shared/context/PostProfileContext";
-import { buildOpinionFeedItem, useOpinionCardConfig } from "../opinionPostAdapter";
+import { PostProfileProvider, usePostProfileAction } from "@/components/posts/shared/context/PostProfileContext";
+import { buildOpinionPostItem, useOpinionCardConfig } from "../opinionPostAdapter";
 import PostCard from "../../postCard/PostCard";
 
 /**
@@ -15,9 +15,9 @@ import PostCard from "../../postCard/PostCard";
  * @returns {import("react").ReactElement|null} Opinion post card.
  */
 export default function OpinionCard({ opinion, onOpenProfile, ...props }) {
-  const contextOpenProfile = useFeedProfileAction();
+  const contextOpenProfile = usePostProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
-  const feedItem = buildOpinionFeedItem(opinion);
+  const postItem = buildOpinionPostItem(opinion);
   const config = useOpinionCardConfig(opinion);
 
   if (!opinion) {
@@ -25,14 +25,14 @@ export default function OpinionCard({ opinion, onOpenProfile, ...props }) {
   }
 
   return (
-    <FeedProfileProvider onOpenProfile={resolvedOpenProfile}>
+    <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
       <PostCard
         item={opinion}
-        feedItem={feedItem}
+        postItem={postItem}
         config={config}
         onOpenProfile={resolvedOpenProfile}
         {...props}
       />
-    </FeedProfileProvider>
+    </PostProfileProvider>
   );
 }

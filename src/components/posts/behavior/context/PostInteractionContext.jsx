@@ -1,12 +1,11 @@
-
 import { createContext, useCallback, useContext, useMemo } from "react";
 
-export const FeedInteractionContext = createContext({
-  openFeedDetail: null,
-  openFeedMedia: null,
-  closeFeedSelection: null,
-  closeFeedDetail: null,
-  closeFeedMedia: null,
+export const PostInteractionContext = createContext({
+  openPostDetail: null,
+  openPostMedia: null,
+  closePostSelection: null,
+  closePostDetail: null,
+  closePostMedia: null,
   openNewsDetail: null,
   openOpinionDetail: null,
 });
@@ -22,13 +21,13 @@ export const FeedInteractionContext = createContext({
  * @param {Object} props
  * @returns {JSX.Element}
  */
-export function FeedInteractionProvider({
+export function PostInteractionProvider({
   children,
-  openFeedDetail = null,
-  openFeedMedia = null,
-  closeFeedSelection = null,
-  closeFeedDetail = null,
-  closeFeedMedia = null,
+  openPostDetail = null,
+  openPostMedia = null,
+  closePostSelection = null,
+  closePostDetail = null,
+  closePostMedia = null,
   openNewsDetail = null,
   openOpinionDetail = null,
 }) {
@@ -36,40 +35,39 @@ export function FeedInteractionProvider({
     (news, options = {}) => {
       if (typeof openNewsDetail === "function") {
         openNewsDetail(news, options);
-      } else if (typeof openFeedDetail === "function") {
-        openFeedDetail({ entityType: "news", entity: news, options });
+      } else if (typeof openPostDetail === "function") {
+        openPostDetail({ entityType: "news", entity: news, options });
       }
     },
-    [openFeedDetail, openNewsDetail]
+    [openPostDetail, openNewsDetail]
   );
 
   const handleOpenOpinionDetail = useCallback(
     (opinion, options = {}) => {
       if (typeof openOpinionDetail === "function") {
         openOpinionDetail(opinion, options);
-      } else if (typeof openFeedDetail === "function") {
-        openFeedDetail({ entityType: "opinion", entity: opinion, options });
+      } else if (typeof openPostDetail === "function") {
+        openPostDetail({ entityType: "opinion", entity: opinion, options });
       }
     },
-    [openFeedDetail, openOpinionDetail]
+    [openPostDetail, openOpinionDetail]
   );
-
 
   /**
    * Opens media through the media-specific handler when available, otherwise
    * falls back to the generic detail handler used by routed post surfaces.
    */
-  const handleOpenFeedMedia = useCallback((payload = {}) => {
-    if (typeof openFeedMedia === "function") {
-      return openFeedMedia(payload);
+  const handleOpenPostMedia = useCallback((payload = {}) => {
+    if (typeof openPostMedia === "function") {
+      return openPostMedia(payload);
     }
 
-    if (typeof openFeedDetail === "function") {
-      return openFeedDetail(payload);
+    if (typeof openPostDetail === "function") {
+      return openPostDetail(payload);
     }
 
     return null;
-  }, [openFeedDetail, openFeedMedia]);
+  }, [openPostDetail, openPostMedia]);
 
   /**
    * Closes whichever post selection layer the current surface owns.
@@ -77,39 +75,39 @@ export function FeedInteractionProvider({
    * Different routes expose detail and media closing separately; cards only
    * need one close operation, so this tries the available handlers in order.
    */
-  const handleCloseFeedSelection = useCallback((payload = {}) => {
-    if (typeof closeFeedSelection === "function") {
-      return closeFeedSelection(payload);
+  const handleClosePostSelection = useCallback((payload = {}) => {
+    if (typeof closePostSelection === "function") {
+      return closePostSelection(payload);
     }
 
-    if (typeof closeFeedDetail === "function") {
-      return closeFeedDetail(payload);
+    if (typeof closePostDetail === "function") {
+      return closePostDetail(payload);
     }
 
-    if (typeof closeFeedMedia === "function") {
-      return closeFeedMedia(payload);
+    if (typeof closePostMedia === "function") {
+      return closePostMedia(payload);
     }
 
     return null;
-  }, [closeFeedDetail, closeFeedMedia, closeFeedSelection]);
+  }, [closePostDetail, closePostMedia, closePostSelection]);
 
   const value = useMemo(
     () => ({
-      openFeedDetail,
-      openFeedMedia: handleOpenFeedMedia,
-      closeFeedSelection: handleCloseFeedSelection,
-      closeFeedDetail: handleCloseFeedSelection,
-      closeFeedMedia: handleCloseFeedSelection,
+      openPostDetail,
+      openPostMedia: handleOpenPostMedia,
+      closePostSelection: handleClosePostSelection,
+      closePostDetail: handleClosePostSelection,
+      closePostMedia: handleClosePostSelection,
       openNewsDetail: handleOpenNewsDetail,
       openOpinionDetail: handleOpenOpinionDetail,
     }),
-    [handleCloseFeedSelection, handleOpenFeedMedia, handleOpenOpinionDetail, handleOpenNewsDetail, openFeedDetail]
+    [handleClosePostSelection, handleOpenPostMedia, handleOpenOpinionDetail, handleOpenNewsDetail, openPostDetail]
   );
 
   return (
-    <FeedInteractionContext.Provider value={value}>
+    <PostInteractionContext.Provider value={value}>
       {children}
-    </FeedInteractionContext.Provider>
+    </PostInteractionContext.Provider>
   );
 }
 
@@ -118,13 +116,13 @@ export function FeedInteractionProvider({
  *
  * @returns {Object} Post detail/media actions.
  */
-export function useFeedInteraction() {
-  return useContext(FeedInteractionContext);
+export function usePostInteraction() {
+  return useContext(PostInteractionContext);
 }
 
-export const PostInteractionContext = FeedInteractionContext;
-export const PostInteractionProvider = FeedInteractionProvider;
-export const usePostInteraction = useFeedInteraction;
+// Backward-compatible aliases.
+export const FeedInteractionContext = PostInteractionContext;
+export const FeedInteractionProvider = PostInteractionProvider;
+export const useFeedInteraction = usePostInteraction;
 
-export default FeedInteractionContext;
-
+export default PostInteractionContext;

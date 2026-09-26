@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo } from "react";
 
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
-import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useI18n } from "@/i18n/I18nContext";
 import useDetailSelection from "@/hooks/useDetailSelection";
@@ -9,7 +9,7 @@ import { LISTS_OVERVIEW } from "@/features/lists/repositories/lists.repository";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { getOpinionsByUserHandle } from "@/features/posts/entities/opinion";
 import { getListDisplayName } from "@/features/lists/model/listFormatting";
-import { createProfileFeedBehaviorContract } from "../../../adapters/ProfilePostAdapter";
+import { createProfilePostBehaviorContract } from "../../../adapters/ProfilePostAdapter";
 import { buildProfileTabPath } from "@/application/routing/viewPaths";
 
 /**
@@ -50,7 +50,7 @@ export default function useProfileTimelineController({
   const { lists: savedLists, saveList, removeList } = useUserLists();
   const { t } = useI18n();
   const { showFeedback } = useFeedback();
-  const { openFeedDetail, closeFeedDetail } = useFeedInteraction();
+  const { openPostDetail, closePostDetail } = usePostInteraction();
 
   const normalizedUserHandle = profile?.handle?.toLowerCase() ?? "";
   const isOwnProfile =
@@ -139,11 +139,11 @@ export default function useProfileTimelineController({
     onDetailVisibilityChange?.(isDetailOpen);
   }, [isDetailOpen, onDetailVisibilityChange]);
 
-  const profileNewsFeedBehaviorContract = useMemo(
+  const profileNewsPostBehaviorContract = useMemo(
     () =>
-      createProfileFeedBehaviorContract({
+      createProfilePostBehaviorContract({
         entityType: "news",
-        openFeedDetail,
+        openPostDetail,
         resolveRouteContext: buildProfileRouteContext,
         originPath: buildProfileTabPath(profile?.handle, activeTab),
         // Fallback is only used when routed post detail is unavailable, keeping
@@ -151,32 +151,32 @@ export default function useProfileTimelineController({
         onFallbackDetail: (news, options = {}) => openDetail(news.id, options),
         afterOpen: (news) => onRememberState?.({ selectedNewsId: news.id, selectedOpinionId: null }),
       }),
-    [activeTab, buildProfileRouteContext, onRememberState, openDetail, openFeedDetail, profile?.handle]
+    [activeTab, buildProfileRouteContext, onRememberState, openDetail, openPostDetail, profile?.handle]
   );
 
-  const profileOpinionFeedBehaviorContract = useMemo(
+  const profileOpinionPostBehaviorContract = useMemo(
     () =>
-      createProfileFeedBehaviorContract({
+      createProfilePostBehaviorContract({
         entityType: "opinion",
-        openFeedDetail,
+        openPostDetail,
         resolveRouteContext: buildProfileRouteContext,
         originPath: buildProfileTabPath(profile?.handle, activeTab),
         onFallbackDetail: (opinion, options = {}) => openOpinionDetail(opinion.id, options),
         afterOpen: (opinion) => onRememberState?.({ selectedOpinionId: opinion.id, selectedNewsId: null }),
       }),
-    [activeTab, buildProfileRouteContext, onRememberState, openFeedDetail, openOpinionDetail, profile?.handle]
+    [activeTab, buildProfileRouteContext, onRememberState, openPostDetail, openOpinionDetail, profile?.handle]
   );
 
   const handleCloseNewsDetail = useCallback(() => {
-    closeFeedDetail?.();
+    closePostDetail?.();
     closeDetail();
-  }, [closeDetail, closeFeedDetail]);
+  }, [closeDetail, closePostDetail]);
 
   const handleCloseOpinionDetail = useCallback(() => {
-    closeFeedDetail?.();
+    closePostDetail?.();
     closeOpinionDetail();
     onRememberState?.({ selectedOpinionId: null });
-  }, [closeFeedDetail, closeOpinionDetail, onRememberState]);
+  }, [closePostDetail, closeOpinionDetail, onRememberState]);
 
   const handleTabChange = useCallback(
     (tabId) => {
@@ -244,8 +244,8 @@ export default function useProfileTimelineController({
     profileLists,
     isOwnProfile,
     savedListIds,
-    profileNewsFeedBehaviorContract,
-    profileOpinionFeedBehaviorContract,
+    profileNewsPostBehaviorContract,
+    profileOpinionPostBehaviorContract,
     handleCloseNewsDetail,
     handleCloseOpinionDetail,
     handleTabChange,
