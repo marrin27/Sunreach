@@ -1,50 +1,5 @@
 import { formatNumber } from "@/utils/numbers";
-
-/**
- * Spanish month names accepted by legacy `joined` profile strings.
- *
- * IMPORTANT: These keys must remain in Spanish because they parse existing
- * stored data that uses Spanish month names. Do not translate.
- *
- * @type {Object<string, number>}
- */
-const JOINED_MONTH_INDEX = {
-  enero: 0,
-  febrero: 1,
-  marzo: 2,
-  abril: 3,
-  mayo: 4,
-  junio: 5,
-  julio: 6,
-  agosto: 7,
-  septiembre: 8,
-  setiembre: 8,
-  octubre: 9,
-  noviembre: 10,
-  diciembre: 11,
-};
-
-/**
- * Converts stored joined text into a localized display label.
- *
- * Existing mock profiles store `joined` as display text, so this parser preserves
- * unknown formats while localizing known month/year strings.
- *
- * @param {string} joined - Raw joined label from the profile entity.
- * @param {Function} t - Translation function.
- * @returns {string} Localized joined label or original text.
- */
-function formatJoinedLabel(joined, t) {
-  const text = String(joined ?? "").trim();
-  if (!text) return "";
-  const match = text.match(/(?:Joined in)\s+([a-záéíóúñ]+)\s+(\d{4})/i);  if (!match) return text;
-  const month = match[1].toLowerCase();
-  const year = Number(match[2]);
-  const monthIndex = JOINED_MONTH_INDEX[month];
-  if (!Number.isInteger(monthIndex) || Number.isNaN(year)) return text;
-  const monthLabel = t(`months.${monthIndex}`, {}, match[1]);
-  return t("profile.joinedOn", { month: monthLabel, year }, "Joined in {{month}} {{year}}");
-}
+import { formatJoinedLabel } from "@/utils/date";
 
 /**
  * Builds normalized display data for the profile header.

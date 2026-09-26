@@ -16,7 +16,7 @@
 //   node generate-users.js [count] > output.json
 //   node generate-users.js 60 > users.json
 
-const { fakerEN: F } = require('@faker-js/faker');
+import { fakerEN as F } from '@faker-js/faker';
 
 const N = parseInt(process.argv[2] || '30', 10);
 
@@ -92,9 +92,7 @@ function joinedDate() {
   ];
   const year = F.number.int({ min: 2013, max: 2024 });
   const month = F.helpers.arrayElement(months);
-  return F.datatype.boolean(0.1)
-    ? `Joined ${month} ${year}`
-    : `Member since ${month} ${year}`;
+  return { month, year };
 }
 
 function makeHandle() {

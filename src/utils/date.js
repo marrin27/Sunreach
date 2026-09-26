@@ -162,3 +162,46 @@ export function formatCreatedMonthYear(value) {
   const locale = getActiveLocale();
   return getFormatter(locale, { month: "short", year: "numeric" }).format(date);
 }
+
+/**
+ * English month names mapped to month index (0-11).
+ * @type {Object<string, number>}
+ */
+const ENGLISH_MONTH_INDEX = {
+  january: 0,
+  february: 1,
+  march: 2,
+  april: 3,
+  may: 4,
+  june: 5,
+  july: 6,
+  august: 7,
+  september: 8,
+  october: 9,
+  november: 10,
+  december: 11,
+};
+
+/**
+ * Formats a user's join date using i18n translation.
+ * Expects structured data: { month: "September", year: 2019 }
+ *
+ * @param {Object} joined - Structured join data with month (English name) and year.
+ * @param {Function} t - Translation function from I18nContext.
+ * @returns {string} Localized "Joined in [month] [year]" string or empty string.
+ */
+export function formatJoinedLabel(joined, t) {
+  if (!joined || typeof joined !== "object" || !joined.month || !joined.year) {
+    return "";
+  }
+
+  const monthIndex = ENGLISH_MONTH_INDEX[joined.month.toLowerCase()];
+  const year = Number(joined.year);
+
+  if (!Number.isInteger(monthIndex) || Number.isNaN(year)) {
+    return "";
+  }
+
+  const monthLabel = t(`months.${monthIndex}`, {}, joined.month);
+  return t("profile.joinedOn", { month: monthLabel, year }, "Joined in {{month}} {{year}}");
+}
