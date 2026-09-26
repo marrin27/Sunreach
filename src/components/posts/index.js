@@ -10,6 +10,6 @@ export { default as PostVideoPlayer } from "./media/PostVideoPlayer";
 export * from "./actions/actionsFactory";
 
 // Backward-compatible aliases.
-export { default as FeedMediaViewer } from "./media/PostMediaViewer";
-export { default as FeedVideoPlayer } from "./media/PostVideoPlayer";
-export { buildPostItemActions as buildFeedItemActions } from "./actions/actionsFactory";
+export { default as PostMediaViewer } from "./media/PostMediaViewer";
+export { default as PostVideoPlayer } from "./media/PostVideoPlayer";
+export { buildPostItemActions as buildPostItemActions } from "./actions/actionsFactory";

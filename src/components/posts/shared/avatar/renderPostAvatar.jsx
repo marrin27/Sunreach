@@ -66,5 +66,5 @@ export function getPostAuthorInitials(displayName, handle) {
  }
 
 // Backward-compatible aliases.
-export const renderFeedAvatar = renderPostAvatar;
-export const getFeedAuthorInitials = getPostAuthorInitials;
+export const renderPostAvatar = renderPostAvatar;
+export const getPostAuthorInitials = getPostAuthorInitials;

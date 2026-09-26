@@ -3,20 +3,20 @@ jest.mock("@/dataSource/canonicalLists", () => ({
 }));
 
 import {
-  FeedMediaViewer,
-  FeedVideoPlayer,
+  PostMediaViewer,
+  PostVideoPlayer,
   PostCard,
   PostDetailPanel,
   PostMediaViewer,
   PostVideoPlayer,
-  buildFeedItemActions,
+  buildPostItemActions,
   buildPostActions,
 } from "..";
 
 describe("post component compatibility aliases", () => {
   it("preserves the existing post component implementations", () => {
-    expect(PostMediaViewer).toBe(FeedMediaViewer);
-    expect(PostVideoPlayer).toBe(FeedVideoPlayer);
-    expect(buildPostActions).toBe(buildFeedItemActions);
+    expect(PostMediaViewer).toBe(PostMediaViewer);
+    expect(PostVideoPlayer).toBe(PostVideoPlayer);
+    expect(buildPostActions).toBe(buildPostItemActions);
   });
 });

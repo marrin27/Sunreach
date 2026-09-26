@@ -20,7 +20,7 @@ src/dataSource/                   ← bridge from collections/ JSON into JS enti
 src/features/<domain>/repositories/ ← domain access layer (the only place *.mock.js may be imported)
 ```
 
-`src/dataSource/` (`canonicalUsers.js`, `canonicalFeeds.js`, `canonicalFollows.js`, `canonicalLists.js`, `canonicalNotifications.js`, `canonicalTrends.js`, plus `collectionUtils.js` / `feedStatsFields.js`) derives JS entities from `collections/*.json`.
+`src/dataSource/` (`canonicalUsers.js`, `canonicalFeeds.js`, `canonicalFollows.js`, `canonicalLists.js`, `canonicalNotifications.js`, `canonicalTrends.js`, plus `collectionUtils.js` / `postStatsFields.js`) derives JS entities from `collections/*.json`.
 
 The canonical `feeds` collection stores individual post entities. In frontend
 domain language, each `news` or `opinion` document is a **post**; `feed` remains

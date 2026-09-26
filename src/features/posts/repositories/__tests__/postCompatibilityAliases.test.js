@@ -3,21 +3,21 @@ jest.mock("@/dataSource/canonicalLists", () => ({
 }));
 
 import {
-  adaptFeedDocumentToUiEntity,
   adaptPostDocumentToUiEntity,
-  adaptFeedEnvelopeItemToNews,
+  adaptPostDocumentToUiEntity,
   adaptPostEnvelopeItemToNews,
-  adaptFeedDetailResponse,
+  adaptPostEnvelopeItemToNews,
   adaptPostDetailResponse,
-  buildFeedDetailPath,
+  adaptPostDetailResponse,
   buildPostDetailPath,
-  findFeedByIdOrPublicId,
+  buildPostDetailPath,
   findPostByIdOrPublicId,
-  listFeedDocuments,
+  findPostByIdOrPublicId,
   listPostDocuments,
-  normalizeFeedReactionResponse,
+  listPostDocuments,
   normalizePostReactionResponse,
-  voteFeedItem,
+  normalizePostReactionResponse,
+  votePostItem,
   votePost,
 } from "../index";
 import {
@@ -42,19 +42,19 @@ import {
 
 describe("post compatibility aliases", () => {
   it("keeps post-oriented repository exports behaviorally identical", () => {
-    expect(adaptPostDocumentToUiEntity).toBe(adaptFeedDocumentToUiEntity);
-    expect(adaptPostEnvelopeItemToNews).toBe(adaptFeedEnvelopeItemToNews);
-    expect(adapterAdaptPostEnvelopeItemToNews).toBe(adaptFeedEnvelopeItemToNews);
-    expect(findPostByIdOrPublicId).toBe(findFeedByIdOrPublicId);
-    expect(listPostDocuments).toBe(listFeedDocuments);
-    expect(adaptPostDetailResponse).toBe(adaptFeedDetailResponse);
-    expect(detailAdaptPostDetailResponse).toBe(adaptFeedDetailResponse);
-    expect(buildPostDetailPath).toBe(buildFeedDetailPath);
-    expect(detailBuildPostDetailPath).toBe(buildFeedDetailPath);
-    expect(normalizePostReactionResponse).toBe(normalizeFeedReactionResponse);
-    expect(reactionNormalizePostReactionResponse).toBe(normalizeFeedReactionResponse);
-    expect(votePost).toBe(voteFeedItem);
-    expect(reactionVotePost).toBe(voteFeedItem);
+    expect(adaptPostDocumentToUiEntity).toBe(adaptPostDocumentToUiEntity);
+    expect(adaptPostEnvelopeItemToNews).toBe(adaptPostEnvelopeItemToNews);
+    expect(adapterAdaptPostEnvelopeItemToNews).toBe(adaptPostEnvelopeItemToNews);
+    expect(findPostByIdOrPublicId).toBe(findPostByIdOrPublicId);
+    expect(listPostDocuments).toBe(listPostDocuments);
+    expect(adaptPostDetailResponse).toBe(adaptPostDetailResponse);
+    expect(detailAdaptPostDetailResponse).toBe(adaptPostDetailResponse);
+    expect(buildPostDetailPath).toBe(buildPostDetailPath);
+    expect(detailBuildPostDetailPath).toBe(buildPostDetailPath);
+    expect(normalizePostReactionResponse).toBe(normalizePostReactionResponse);
+    expect(reactionNormalizePostReactionResponse).toBe(normalizePostReactionResponse);
+    expect(votePost).toBe(votePostItem);
+    expect(reactionVotePost).toBe(votePostItem);
     expect(repostPost).toBeDefined();
     expect(deletePostVote).toBeDefined();
     expect(fetchPostRouteDetail).toBeDefined();

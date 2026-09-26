@@ -13,28 +13,28 @@ export * from "./postReactionsApi";
 export * from "./postDetailApi";
 
 export {
-	adaptPostDocumentToUiEntity as adaptFeedDocumentToUiEntity,
-	findPostByIdOrPublicId as findFeedByIdOrPublicId,
-	findPostByRoute as findFeedByRoute,
-	listPostDocuments as listFeedDocuments,
-	resolvePostRouteEntity as resolveFeedRouteEntity,
+	adaptPostDocumentToUiEntity as adaptPostDocumentToUiEntity,
+	findPostByIdOrPublicId as findPostByIdOrPublicId,
+	findPostByRoute as findPostByRoute,
+	listPostDocuments as listPostDocuments,
+	resolvePostRouteEntity as resolvePostRouteEntity,
 } from "./postDocument.repository.mock";
-export { resolvePostEntity as resolveFeedEntity } from "./postEntity.repository";
-export { adaptPostEnvelopeItemToNews as adaptFeedEnvelopeItemToNews } from "./postEnvelopeAdapter";
+export { resolvePostEntity as resolvePostEntity } from "./postEntity.repository";
+export { adaptPostEnvelopeItemToNews as adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 export {
-	adaptPostDetailResponse as adaptFeedDetailResponse,
-	buildPostDetailPath as buildFeedDetailPath,
-	fetchPostRouteDetail as fetchFeedRouteDetail,
+	adaptPostDetailResponse as adaptPostDetailResponse,
+	buildPostDetailPath as buildPostDetailPath,
+	fetchPostRouteDetail as fetchPostRouteDetail,
 } from "./postDetailApi";
 export {
-	buildPostCommentsPath as buildFeedCommentsPath,
+	buildPostCommentsPath as buildPostCommentsPath,
 	buildPostCommentRepliesPath as buildCommentRepliesPath,
-	fetchPostParentCommentsPage as fetchFeedParentCommentsPage,
-	fetchPostCommentRepliesPage as fetchFeedCommentRepliesPage,
+	fetchPostParentCommentsPage as fetchPostParentCommentsPage,
+	fetchPostCommentRepliesPage as fetchPostCommentRepliesPage,
 } from "./postPaginationApi";
 export {
-	deletePostVote as deleteFeedItemVote,
-	normalizePostReactionResponse as normalizeFeedReactionResponse,
-	repostPost as repostFeedItem,
-	votePost as voteFeedItem,
+	deletePostVote as deletePostItemVote,
+	normalizePostReactionResponse as normalizePostReactionResponse,
+	repostPost as repostPostItem,
+	votePost as votePostItem,
 } from "./postReactionsApi";

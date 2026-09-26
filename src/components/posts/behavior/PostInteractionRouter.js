@@ -141,4 +141,4 @@ export function resolvePostInteraction({
 }
 
 // Backward-compatible aliases.
-export const resolveFeedInteraction = resolvePostInteraction;
+export const resolvePostInteraction = resolvePostInteraction;

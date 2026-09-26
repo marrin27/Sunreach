@@ -121,8 +121,8 @@ export function usePostInteraction() {
 }
 
 // Backward-compatible aliases.
-export const FeedInteractionContext = PostInteractionContext;
-export const FeedInteractionProvider = PostInteractionProvider;
-export const useFeedInteraction = usePostInteraction;
+export const PostInteractionContext = PostInteractionContext;
+export const PostInteractionProvider = PostInteractionProvider;
+export const usePostInteraction = usePostInteraction;
 
 export default PostInteractionContext;

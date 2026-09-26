@@ -111,7 +111,7 @@
         <mxCell id="nav-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#45b7d1;" vertex="1" parent="1">
           <mxGeometry x="715" y="410" width="280" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="feedbridge" value="feed/&#xa;useFeedRouteBridge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#45b7d1;fontColor=#ffffff;strokeColor=#1864ab;fontSize=10;" vertex="1" parent="1">
+        <mxCell id="postbridge" value="post/&#xa;useFeedRouteBridge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#45b7d1;fontColor=#ffffff;strokeColor=#1864ab;fontSize=10;" vertex="1" parent="1">
           <mxGeometry x="725" y="425" width="80" height="40" as="geometry" />
         </mxCell>
         <mxCell id="profilebridge" value="profile/&#xa;profileNavigation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#45b7d1;fontColor=#ffffff;strokeColor=#1864ab;fontSize=10;" vertex="1" parent="1">
@@ -186,7 +186,7 @@
         <mxCell id="features-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8e4ff;strokeColor=#5f27cd;dashed=1;verticalAlign=top;" vertex="1" parent="1">
           <mxGeometry x="40" y="770" width="760" height="180" as="geometry" />
         </mxCell>
-        <mxCell id="feat-feeds" value="feeds/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a29bfe;fontColor=#ffffff;strokeColor=#5f27cd;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="feat-posts" value="posts/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a29bfe;fontColor=#ffffff;strokeColor=#5f27cd;fontSize=11;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="55" y="790" width="80" height="40" as="geometry" />
         </mxCell>
         <mxCell id="feat-forums" value="forums/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a29bfe;fontColor=#ffffff;strokeColor=#5f27cd;fontSize=11;fontStyle=1;" vertex="1" parent="1">
@@ -241,7 +241,7 @@
         <mxCell id="components-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe0f0;strokeColor=#b83280;dashed=1;verticalAlign=top;" vertex="1" parent="1">
           <mxGeometry x="820" y="770" width="380" height="180" as="geometry" />
         </mxCell>
-        <mxCell id="comp-feeds" value="feeds/&#xa;FeedCard, FeedItemList, MediaGrid" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fd79a8;fontColor=#ffffff;strokeColor=#b83280;fontSize=10;" vertex="1" parent="1">
+        <mxCell id="comp-posts" value="posts/&#xa;FeedCard, FeedItemList, MediaGrid" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fd79a8;fontColor=#ffffff;strokeColor=#b83280;fontSize=10;" vertex="1" parent="1">
           <mxGeometry x="835" y="790" width="170" height="40" as="geometry" />
         </mxCell>
         <mxCell id="comp-modals" value="modals/&#xa;FeedComposer, Reply, MediaCrop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fd79a8;fontColor=#ffffff;strokeColor=#b83280;fontSize=10;" vertex="1" parent="1">

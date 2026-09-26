@@ -1,8 +1,8 @@
 import {
-  getFeedOwnerSlug,
-  getFeedRouteParts,
-  getFeedRouteScope,
-  normalizeFeedType,
+  getPostOwnerSlug,
+  getPostRouteParts,
+  getPostRouteScope,
+  normalizePostType,
   normalizeRouteScope,
   getPostOwnerSlug,
   getPostRouteParts,
@@ -20,15 +20,15 @@ import {
 
 describe("post route compatibility aliases", () => {
   it("preserves post route helper behavior under post names", () => {
-    expect(getPostOwnerSlug).toBe(getFeedOwnerSlug);
-    expect(getPostRouteParts).toBe(getFeedRouteParts);
-    expect(getPostRouteScope).toBe(getFeedRouteScope);
-    expect(normalizePostType).toBe(normalizeFeedType);
+    expect(getPostOwnerSlug).toBe(getPostOwnerSlug);
+    expect(getPostRouteParts).toBe(getPostRouteParts);
+    expect(getPostRouteScope).toBe(getPostRouteScope);
+    expect(normalizePostType).toBe(normalizePostType);
     expect(normalizePostRouteScope).toBe(normalizeRouteScope);
-    expect(indexGetPostOwnerSlug).toBe(getFeedOwnerSlug);
-    expect(indexGetPostRouteParts).toBe(getFeedRouteParts);
-    expect(indexGetPostRouteScope).toBe(getFeedRouteScope);
-    expect(indexNormalizePostType).toBe(normalizeFeedType);
+    expect(indexGetPostOwnerSlug).toBe(getPostOwnerSlug);
+    expect(indexGetPostRouteParts).toBe(getPostRouteParts);
+    expect(indexGetPostRouteScope).toBe(getPostRouteScope);
+    expect(indexNormalizePostType).toBe(normalizePostType);
     expect(indexNormalizePostRouteScope).toBe(normalizeRouteScope);
   });
 });

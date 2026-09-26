@@ -93,7 +93,7 @@ export function getPostRouteParts(post = {}) {
 export const normalizePostRouteScope = normalizeRouteScope;
 
 // Backward-compatible aliases.
-export const normalizeFeedType = normalizePostType;
-export const getFeedOwnerSlug = getPostOwnerSlug;
-export const getFeedRouteScope = getPostRouteScope;
-export const getFeedRouteParts = getPostRouteParts;
+export const normalizePostType = normalizePostType;
+export const getPostOwnerSlug = getPostOwnerSlug;
+export const getPostRouteScope = getPostRouteScope;
+export const getPostRouteParts = getPostRouteParts;

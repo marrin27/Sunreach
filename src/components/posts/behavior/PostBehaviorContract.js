@@ -58,5 +58,5 @@ export function createPostInteractionCapabilities(capabilities = {}) {
 
 // Backward-compatible aliases.
 export const FEED_BEHAVIOR_MODE = POST_BEHAVIOR_MODE;
-export const createFeedBehaviorContract = createPostBehaviorContract;
-export const createFeedInteractionCapabilities = createPostInteractionCapabilities;
+export const createPostBehaviorContract = createPostBehaviorContract;
+export const createPostInteractionCapabilities = createPostInteractionCapabilities;
