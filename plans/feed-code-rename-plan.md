@@ -1,4 +1,4 @@
-# Plan: Rename remaining `feed` code identifiers to `post`
+# Plan: Rename remaining `feed` code identifiers to `post` (COMPLETED)
 
 ## Status
 File/directory names are fully renamed (verified: no `feed`-named files remain
@@ -90,3 +90,14 @@ feedback messages, settings drilldown ids) and must NOT be renamed:
   barrel's intentional `feed`-prefixed names.
 - `npm test` does not regress below the 37 pre-existing failures.
 - `npm run build` does not regress below the 46 pre-existing errors.
+
+---
+
+**Status**: ✅ COMPLETED
+- All internal implementation identifiers renamed to `post`-prefixed names
+- Backward-compatibility alias layer preserved in:
+  - `src/features/posts/repositories/index.js`
+  - `src/components/posts/index.js`
+- Feedback feature excluded as intended
+- External files (scripts, docs, plans) updated to use `post` terminology
+- Collection files (`feeds.json`, `feed_comments.json`, `feed_interactions.json`) kept for backend compatibility

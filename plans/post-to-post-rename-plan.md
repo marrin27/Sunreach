@@ -1,4 +1,4 @@
-# Plan: Rename all "post"-named files and directories to "post"
+# Plan: Rename all "post"-named files and directories to "post" (COMPLETED)
 
 ## Scope
 Rename every file and directory whose name contains the substring `feed`
@@ -40,3 +40,14 @@ The following contain `feed` as a substring but refer to an unrelated
 - After renaming, `grep -i` for any remaining `feed` in file/dir names
   (excluding the feedback files) should return nothing.
 - `npm test` and `npm run build` must pass.
+
+---
+
+**Status**: ✅ COMPLETED
+- File/directory names fully renamed
+- Internal code identifiers updated to `post`
+- Backward-compatibility aliases preserved in:
+  - `src/features/posts/repositories/index.js`
+  - `src/components/posts/index.js`
+- Feedback feature excluded as intended
+- Collection files (`feeds.json`, `feed_comments.json`, `feed_interactions.json`) kept for backend compatibility

@@ -187,10 +187,10 @@
         <mxCell id="svc-auth" value="&lt;b&gt;AuthService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;login, refresh, logout&lt;br&gt;Argon2 verify, JWT&lt;br&gt;rotation + reuse detect&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
           <mxGeometry x="100" y="585" width="140" height="65" as="geometry" />
         </mxCell>
-        <mxCell id="svc-post" value="&lt;b&gt;FeedService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;home post, container posts&lt;br&gt;post detail, comments&lt;br&gt;visibility rules, ID gen&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+        <mxCell id="svc-post" value="&lt;b&gt;PostService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;home post, container posts&lt;br&gt;post detail, comments&lt;br&gt;visibility rules, ID gen&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
           <mxGeometry x="250" y="585" width="140" height="65" as="geometry" />
         </mxCell>
-        <mxCell id="svc-interact" value="&lt;b&gt;FeedInteraction&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;vote (like/dislike)&lt;br&gt;repost&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+        <mxCell id="svc-interact" value="&lt;b&gt;PostInteraction&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;vote (like/dislike)&lt;br&gt;repost&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
           <mxGeometry x="400" y="585" width="130" height="55" as="geometry" />
         </mxCell>
         <mxCell id="svc-user" value="&lt;b&gt;UserService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;followed users&lt;br&gt;profile + recent news&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
@@ -242,13 +242,13 @@
         <mxCell id="repo-refresh" value="&lt;b&gt;RefreshTokens&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
           <mxGeometry x="190" y="785" width="100" height="35" as="geometry" />
         </mxCell>
-        <mxCell id="repo-post" value="&lt;b&gt;Feed&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+        <mxCell id="repo-post" value="&lt;b&gt;Post&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
           <mxGeometry x="300" y="785" width="80" height="35" as="geometry" />
         </mxCell>
-        <mxCell id="repo-interact" value="&lt;b&gt;FeedInteractions&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+        <mxCell id="repo-interact" value="&lt;b&gt;PostInteractions&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
           <mxGeometry x="390" y="785" width="110" height="35" as="geometry" />
         </mxCell>
-        <mxCell id="repo-comments" value="&lt;b&gt;FeedComments&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+        <mxCell id="repo-comments" value="&lt;b&gt;PostComments&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
           <mxGeometry x="510" y="785" width="100" height="35" as="geometry" />
         </mxCell>
         <mxCell id="repo-media" value="&lt;b&gt;Media&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">

@@ -1,7 +1,7 @@
 // generate-comments.js
 // Generates plausible comment records for app_noticias / Sunreach, matching
 // the exact schema observed in the sample JSON (parentComment, text, likes,
-// dislikes, optional isVerified, timestamps, feedId, authorId).
+// dislikes, optional isVerified, timestamps, postId, authorId).
 //
 // Same principles as the other generators:
 // - All content in English.
@@ -11,13 +11,13 @@
 //   verified-comment flag (matching how it only ever appears as `true` and
 //   is otherwise omitted rather than `false`), like/dislike ranges that
 //   taper off the deeper a reply sits in the thread.
-// - feedId and authorId are pulled from real posts/users JSON files when
+// - postId and authorId are pulled from real posts/users JSON files when
 //   available, and only PUBLISHED posts get comments, so the dataset stays
 //   referentially consistent and realistic.
 //
 // Usage:
 //   node generate-comments.js [count] [postsJsonPath] [usersJsonPath] > output.json
-//   node generate-comments.js 60 feeds.json users.json > comments.json
+//   node generate-comments.js 60 posts.json users.json > comments.json
 
 const fs = require('fs');
 const path = require('path');
@@ -92,7 +92,7 @@ const REPLY_TEMPLATES = [
   'Same here, been tracking this for weeks and the numbers keep shifting.',
 ];
 
-function baseFeedTimestamp() {
+function basePostTimestamp() {
   return F.date.between({ from: '2024-09-01T00:00:00.000Z', to: '2024-11-01T00:00:00.000Z' });
 }
 
@@ -107,7 +107,7 @@ function likesForDepth(depth) {
   return F.number.int({ min, max });
 }
 
-function makeComment(feedId, parentComment, depth, timestamp) {
+function makeComment(postId, parentComment, depth, timestamp) {
   const likes = likesForDepth(depth);
   const dislikes = F.number.int({ min: 0, max: Math.max(1, Math.round(likes * 0.08)) });
   const record = {
@@ -118,7 +118,7 @@ function makeComment(feedId, parentComment, depth, timestamp) {
     dislikes,
     createdAt: timestamp.toISOString(),
     updatedAt: timestamp.toISOString(),
-    feedId,
+    postId,
     authorId: F.helpers.arrayElement(USER_IDS),
   };
   // isVerified only ever appears as `true` in the real data — never as
@@ -127,11 +127,11 @@ function makeComment(feedId, parentComment, depth, timestamp) {
   return record;
 }
 
-function makeThread(feedId, feedBaseDate, maxDepth) {
+function makeThread(postId, postBaseDate, maxDepth) {
   const thread = [];
-  let cursor = new Date(feedBaseDate.getTime() + F.number.int({ min: 3, max: 20 }) * 60000);
+  let cursor = new Date(postBaseDate.getTime() + F.number.int({ min: 3, max: 20 }) * 60000);
 
-  const root = makeComment(feedId, null, 0, cursor);
+  const root = makeComment(postId, null, 0, cursor);
   thread.push(root);
 
   // Number of direct replies to this root comment.
@@ -140,14 +140,14 @@ function makeThread(feedId, feedBaseDate, maxDepth) {
 
   for (let i = 0; i < replyCount; i++) {
     cursor = new Date(cursor.getTime() + F.number.int({ min: 1, max: 8 }) * 60000);
-    const reply = makeComment(feedId, root._id, 1, cursor);
+    const reply = makeComment(postId, root._id, 1, cursor);
     thread.push(reply);
     lastParentForNesting = reply;
 
     // Occasionally nest one more level (a reply to this reply), up to maxDepth.
     if (maxDepth > 1 && F.datatype.boolean(0.25)) {
       cursor = new Date(cursor.getTime() + F.number.int({ min: 1, max: 6 }) * 60000);
-      const nested = makeComment(feedId, lastParentForNesting._id, 2, cursor);
+      const nested = makeComment(postId, lastParentForNesting._id, 2, cursor);
       thread.push(nested);
     }
   }
@@ -156,26 +156,26 @@ function makeThread(feedId, feedBaseDate, maxDepth) {
 }
 
 const allComments = [];
-const feedsPool = [...POST_IDS];
+const postsPool = [...POST_IDS];
 
-while (allComments.length < TARGET_COUNT && feedsPool.length > 0) {
+while (allComments.length < TARGET_COUNT && postsPool.length > 0) {
   // Pick a post to comment on; some posts end up with zero comments simply
   // by not being picked, which is itself a useful test case.
-  const idx = F.number.int({ min: 0, max: feedsPool.length - 1 });
-  const feedId = feedsPool[idx];
-  const feedBaseDate = baseFeedTimestamp();
+  const idx = F.number.int({ min: 0, max: postsPool.length - 1 });
+  const postId = postsPool[idx];
+  const postBaseDate = basePostTimestamp();
 
   // Number of separate root-level threads on this post.
   const threadCount = F.number.int({ min: 1, max: 3 });
   for (let t = 0; t < threadCount; t++) {
-    const thread = makeThread(feedId, feedBaseDate, 2);
+    const thread = makeThread(postId, postBaseDate, 2);
     allComments.push(...thread);
     if (allComments.length >= TARGET_COUNT) break;
   }
 
-  // Remove the feed sometimes so not every post gets hit repeatedly, but
+  // Remove the post sometimes so not every post gets hit repeatedly, but
   // allow revisiting occasionally to build a few "busy" threads.
-  if (F.datatype.boolean(0.7)) feedsPool.splice(idx, 1);
+  if (F.datatype.boolean(0.7)) postsPool.splice(idx, 1);
 }
 
 process.stdout.write(JSON.stringify(allComments.slice(0, TARGET_COUNT >= allComments.length ? allComments.length : TARGET_COUNT), null, 2));

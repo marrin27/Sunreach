@@ -55,8 +55,3 @@ export function createPostInteractionCapabilities(capabilities = {}) {
     canOpenProfile: Boolean(capabilities?.canOpenProfile),
   };
 }
-
-// Backward-compatible aliases.
-export const FEED_BEHAVIOR_MODE = POST_BEHAVIOR_MODE;
-export const createPostBehaviorContract = createPostBehaviorContract;
-export const createPostInteractionCapabilities = createPostInteractionCapabilities;

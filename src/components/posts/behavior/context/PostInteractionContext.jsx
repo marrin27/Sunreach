@@ -120,9 +120,4 @@ export function usePostInteraction() {
   return useContext(PostInteractionContext);
 }
 
-// Backward-compatible aliases.
-export const PostInteractionContext = PostInteractionContext;
-export const PostInteractionProvider = PostInteractionProvider;
-export const usePostInteraction = usePostInteraction;
-
 export default PostInteractionContext;

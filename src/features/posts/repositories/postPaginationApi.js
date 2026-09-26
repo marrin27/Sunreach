@@ -60,7 +60,7 @@ function buildPostCommentsPath(routeParams = {}, options = {}) {
   });
 }
 
-function buildCommentRepliesPath(routeParams = {}, commentId, options = {}) {
+function buildPostCommentRepliesPath(routeParams = {}, commentId, options = {}) {
   const detailPath = buildPostDetailPath(routeParams);
   const safeCommentId = String(commentId ?? "").trim();
   if (!detailPath || !safeCommentId) return null;
@@ -119,7 +119,7 @@ export async function fetchPostCommentRepliesPage(routeParams = {}, commentId, o
     return { items: [], nextCursor: null, hasMore: false };
   }
 
-  const path = buildCommentRepliesPath(routeParams, commentId, options);
+  const path = buildPostCommentRepliesPath(routeParams, commentId, options);
   if (!path) {
     return { items: [], nextCursor: null, hasMore: false };
   }
@@ -131,7 +131,7 @@ export async function fetchPostCommentRepliesPage(routeParams = {}, commentId, o
 export {
   adaptComment as adaptPaginatedComment,
   appendCursorParams,
-  buildCommentRepliesPath,
+  buildPostCommentRepliesPath,
   buildPostCommentsPath,
   buildPostListPath,
 };

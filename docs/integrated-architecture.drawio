@@ -154,7 +154,7 @@
         <mxCell id="fe-components-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe0f0;strokeColor=#b83280;dashed=1;" vertex="1" parent="1">
           <mxGeometry x="580" y="595" width="240" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="fe-components" value="&lt;b&gt;Components&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;posts (FeedCard, FeedItemList)&lt;br&gt;modals (FeedComposer, Reply)&lt;br&gt;uiUtils (Avatar, TagChip)&lt;br&gt;feedback (Toast, Confirmation)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fd79a8;fontColor=#ffffff;strokeColor=#b83280;fontSize=10;" vertex="1" parent="1">
+        <mxCell id="fe-components" value="&lt;b&gt;Components&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;posts (PostCard, PostItemList)&lt;br&gt;modals (PostComposer, Reply)&lt;br&gt;uiUtils (Avatar, TagChip)&lt;br&gt;feedback (Toast, Confirmation)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fd79a8;fontColor=#ffffff;strokeColor=#b83280;fontSize=10;" vertex="1" parent="1">
           <mxGeometry x="595" y="610" width="210" height="75" as="geometry" />
         </mxCell>
 
@@ -373,10 +373,10 @@
         <mxCell id="be-svc-auth" value="&lt;b&gt;AuthService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;login, refresh, logout&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
           <mxGeometry x="965" y="605" width="110" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="be-svc-post" value="&lt;b&gt;FeedService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;home post, comments&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
+        <mxCell id="be-svc-post" value="&lt;b&gt;PostService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;home post, comments&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
           <mxGeometry x="1085" y="605" width="110" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="be-svc-interact" value="&lt;b&gt;FeedInteraction&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;vote, repost&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
+        <mxCell id="be-svc-interact" value="&lt;b&gt;PostInteraction&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;vote, repost&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
           <mxGeometry x="1205" y="605" width="110" height="40" as="geometry" />
         </mxCell>
         <mxCell id="be-svc-user" value="&lt;b&gt;UserService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;followed, profile&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
@@ -420,13 +420,13 @@
         <mxCell id="be-repo-refresh" value="&lt;b&gt;RefreshTokens&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
           <mxGeometry x="1045" y="755" width="100" height="35" as="geometry" />
         </mxCell>
-        <mxCell id="be-repo-post" value="&lt;b&gt;Feed&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+        <mxCell id="be-repo-post" value="&lt;b&gt;Post&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
           <mxGeometry x="1155" y="755" width="70" height="35" as="geometry" />
         </mxCell>
-        <mxCell id="be-repo-interact" value="&lt;b&gt;FeedInteractions&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+        <mxCell id="be-repo-interact" value="&lt;b&gt;PostInteractions&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
           <mxGeometry x="1235" y="755" width="110" height="35" as="geometry" />
         </mxCell>
-        <mxCell id="be-repo-comments" value="&lt;b&gt;FeedComments&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+        <mxCell id="be-repo-comments" value="&lt;b&gt;PostComments&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
           <mxGeometry x="1355" y="755" width="100" height="35" as="geometry" />
         </mxCell>
         <mxCell id="be-repo-media" value="&lt;b&gt;Media&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">

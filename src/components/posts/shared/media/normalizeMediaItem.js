@@ -172,8 +172,3 @@ export function applyPostEntityMediaContract(entity) {
 
 export const normalizePostMediaItem = normalizeMediaItem;
 export const normalizePostMediaCollection = normalizeMediaCollection;
-
-// Backward-compatible aliases.
-export const applyPostEntityMediaContract = applyPostEntityMediaContract;
-export const normalizePostMediaItem = normalizeMediaItem;
-export const normalizePostMediaCollection = normalizeMediaCollection;

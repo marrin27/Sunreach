@@ -1,5 +1,5 @@
 // generate-posts.js
-// Generates plausible feed/post ("news") records for app_noticias / Sunreach,
+// Generates plausible post ("news") records for app_noticias / Sunreach,
 // matching the exact schema observed in the sample JSON (publicId, type,
 // authorId, container, text, attachments, stats, visibility, status,
 // timestamps, newsData.pages, opinionData, optional reputation).
@@ -17,7 +17,7 @@
 //
 // Usage:
 //   node generate-posts.js [count] [usersJsonPath] [forumsJsonPath] > output.json
-//   node generate-posts.js 40 users.json forums.json > feeds.json
+//   node generate-posts.js 40 users.json forums.json > posts.json
 
 const fs = require('fs');
 const path = require('path');

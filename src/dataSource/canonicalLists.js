@@ -1,5 +1,5 @@
-import listsCollection from "@collections/lists.json";
-import listItemsCollection from "@collections/listItems.json";
+import listsCollection from "@collections/user_lists.json";
+import listItemsCollection from "@collections/list_posts.json";
 import { canonicalUsersById } from "./canonicalUsers";
 import { canonicalPostsById, adaptCanonicalPostToMockNews } from "./canonicalPosts";
 import { toArray } from "./collectionUtils";

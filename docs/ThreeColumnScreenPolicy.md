@@ -19,7 +19,7 @@ Manual mounts are only allowed when there is an explicit technical reason:
    Maintain their own composition due to explore-specific navigation/rail differences.
 2. **`Profile`**  
    Has a conditional double shell (profile found/not found) and modals coupled to the current layout.
-3. **`FeedDetailPanel` with `withThreeColumnLayout`**  
+3. **`PostDetailPanel` with `withThreeColumnLayout`**  
    Reuses embedded structure to open detail outside standard routes.
 
 If an exception is no longer needed, it must be migrated to `AppThreeColumnScreen`.

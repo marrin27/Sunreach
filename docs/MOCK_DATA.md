@@ -20,9 +20,9 @@ src/dataSource/                   ← bridge from collections/ JSON into JS enti
 src/features/<domain>/repositories/ ← domain access layer (the only place *.mock.js may be imported)
 ```
 
-`src/dataSource/` (`canonicalUsers.js`, `canonicalFeeds.js`, `canonicalFollows.js`, `canonicalLists.js`, `canonicalNotifications.js`, `canonicalTrends.js`, plus `collectionUtils.js` / `postStatsFields.js`) derives JS entities from `collections/*.json`.
+`src/dataSource/` (`canonicalUsers.js`, `canonicalPosts.js`, `canonicalFollows.js`, `canonicalLists.js`, `canonicalNotifications.js`, `canonicalTrends.js`, plus `collectionUtils.js` / `postStatsFields.js`) derives JS entities from `collections/*.json`.
 
-The canonical `feeds` collection stores individual post entities. In frontend
+The canonical `posts` collection stores individual post entities. In frontend
 domain language, each `news` or `opinion` document is a **post**; `feed` remains
 the compatibility and timeline vocabulary for ordered collections.
 
@@ -45,7 +45,7 @@ Examples:
 ```text
 forums.mock.js
 user.mock.js
-feedDocument.repository.mock.js
+postDocument.repository.mock.js
 ```
 
 This makes the eventual purge a single command:
@@ -130,7 +130,7 @@ The rule is scoped to these UI folders rather than to every file outside `*.repo
 For example:
 
 ```text
-feedDetailApi.js
+postDetailApi.js
 forums.content.js
 selectors.js
 ```

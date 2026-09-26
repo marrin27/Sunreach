@@ -1,17 +1,17 @@
 // generate-reports.js
 // Generates plausible content-report records for app_noticias / Sunreach,
 // matching the schema observed in the sample (userId, reason, details,
-// status, timestamps, feedId).
+// status, timestamps, postId).
 //
 // Usage:
-//   node generate-reports.js [count] [feedsJsonPath] [usersJsonPath] > reports.json
+//   node generate-reports.js [count] [postsJsonPath] [usersJsonPath] > reports.json
 
 const fs = require('fs');
 const path = require('path');
 const { fakerEN: F } = require('@faker-js/faker');
 
 const N = parseInt(process.argv[2] || '15', 10);
-const FEEDS_PATH = process.argv[3] || 'posts.json';
+const POSTS_PATH = process.argv[3] || 'posts.json';
 const USERS_PATH = process.argv[4] || 'users.json';
 
 function randomHexId(len) {
@@ -29,9 +29,9 @@ function loadJson(filePath) {
   }
 }
 
-const feeds = loadJson(FEEDS_PATH) || [];
+const posts = loadJson(POSTS_PATH) || [];
 const users = loadJson(USERS_PATH) || [];
-const POST_IDS = feeds.filter((f) => !f.status || f.status === 'published').map((f) => f._id);
+const POST_IDS = posts.filter((f) => !f.status || f.status === 'published').map((f) => f._id);
 const USER_IDS = users.map((u) => u._id).filter(Boolean);
 
 if (!POST_IDS.length || !USER_IDS.length) {
@@ -94,7 +94,7 @@ for (let i = 0; i < N; i++) {
     status,
     createdAt: createdAt.toISOString(),
     updatedAt: updatedAt.toISOString(),
-    feedId: F.helpers.arrayElement(POST_IDS),
+    postId: F.helpers.arrayElement(POST_IDS),
   });
 }
 

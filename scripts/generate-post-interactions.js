@@ -1,12 +1,12 @@
-// generate-feed-interactions.js
+// generate-post-interactions.js
 // Generates plausible interaction records (votes/reposts) for
 // app_noticias / Sunreach, matching the schema observed in the sample JSON
-// (userId, kind, value, timestamps, feedId).
+// (userId, kind, value, timestamps, postId).
 //
 // Design notes:
 // - Two observed kinds: "vote" (value 1 or -1) and "repost" (value always 1).
 // - A real app would not let the same user vote twice on the same post, so
-//   this generator enforces uniqueness per (userId, feedId, kind) — a useful
+//   this generator enforces uniqueness per (userId, postId, kind) — a useful
 //   invariant to keep in test data, and also gives you confidence any
 //   duplicate you *do* insert later is intentional.
 // - Mostly upvotes (matches the ~80/20 skew in the sample), a minority of
@@ -14,12 +14,12 @@
 // - updatedAt usually equals createdAt, but occasionally the vote flips
 //   (createdAt stays, updatedAt moves later) — a useful edge case: someone
 //   who upvoted then changed their mind to a downvote (or vice versa).
-// - userId/feedId are pulled from real users/posts JSON files when
+// - userId/postId are pulled from real users/posts JSON files when
 //   available, and only PUBLISHED posts receive interactions.
 //
 // Usage:
-//   node generate-feed-interactions.js [count] [feedsJsonPath] [usersJsonPath] > output.json
-//   node generate-feed-interactions.js 80 feeds.json users.json > interactions.json
+//   node generate-post-interactions.js [count] [postsJsonPath] [usersJsonPath] > output.json
+//   node generate-post-interactions.js 80 posts.json users.json > interactions.json
 
 const fs = require('fs');
 const path = require('path');
@@ -58,7 +58,7 @@ function randomTimestamp() {
   return F.date.between({ from: '2026-04-01T00:00:00.000Z', to: '2026-09-19T00:00:00.000Z' });
 }
 
-const seen = new Set(); // `${userId}|${feedId}|${kind}` — enforce one interaction per user/post/kind
+const seen = new Set(); // `${userId}|${postId}|${kind}` — enforce one interaction per user/post/kind
 const results = [];
 
 let attempts = 0;
@@ -68,9 +68,9 @@ while (results.length < TARGET_COUNT && attempts < MAX_ATTEMPTS) {
   attempts++;
 
   const userId = F.helpers.arrayElement(USER_IDS);
-  const feedId = F.helpers.arrayElement(POST_IDS);
+  const postId = F.helpers.arrayElement(POST_IDS);
   const kind = F.datatype.boolean(0.78) ? 'vote' : 'repost';
-  const key = `${userId}|${feedId}|${kind}`;
+  const key = `${userId}|${postId}|${kind}`;
 
   if (seen.has(key)) continue; // this user already interacted this way on this post
   seen.add(key);
@@ -92,7 +92,7 @@ while (results.length < TARGET_COUNT && attempts < MAX_ATTEMPTS) {
     value,
     createdAt: createdAt.toISOString(),
     updatedAt: updatedAt.toISOString(),
-    feedId,
+    postId,
   });
 }
 

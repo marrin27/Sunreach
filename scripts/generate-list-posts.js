@@ -1,6 +1,6 @@
-// generate-list-feeds.js
+// generate-list-posts.js
 // Generates plausible list-item records for app_noticias / Sunreach,
-// matching the schema observed in the sample (position, addedAt, feedId,
+// matching the schema observed in the sample (position, addedAt, postId,
 // listId, addedByUserId).
 //
 // Design notes:
@@ -9,11 +9,11 @@
 // - position is 0-based and sequential per list; addedAt goes backwards in
 //   time as position increases (position 0 = most recently added), which
 //   is the ordering the sample data follows.
-// - Each list gets a different, random-sized set of feeds (1 to 6 items),
-//   never repeating the same feed twice within one list.
+// - Each list gets a different, random-sized set of posts (1 to 6 items),
+//   never repeating the same post twice within one list.
 //
 // Usage:
-//   node generate-list-feeds.js [maxPerList] [listsJsonPath] [feedsJsonPath] > list_feeds.json
+//   node generate-list-posts.js [maxPerList] [listsJsonPath] [postsJsonPath] > list_posts.json
 
 const fs = require('fs');
 const path = require('path');
@@ -21,7 +21,7 @@ const { fakerEN: F } = require('@faker-js/faker');
 
 const MAX_PER_LIST = parseInt(process.argv[2] || '6', 10);
 const LISTS_PATH = process.argv[3] || 'user_lists.json';
-const FEEDS_PATH = process.argv[4] || 'posts.json';
+const POSTS_PATH = process.argv[4] || 'posts.json';
 
 function randomHexId(len) {
   let s = '';
@@ -39,8 +39,8 @@ function loadJson(filePath) {
 }
 
 const lists = loadJson(LISTS_PATH) || [];
-const feeds = loadJson(FEEDS_PATH) || [];
-const POST_IDS = feeds.filter((f) => !f.status || f.status === 'published').map((f) => f._id);
+const posts = loadJson(POSTS_PATH) || [];
+const POST_IDS = posts.filter((f) => !f.status || f.status === 'published').map((f) => f._id);
 
 if (!lists.length || !POST_IDS.length) {
   console.error('Need at least one list and one published post to generate list items.');
@@ -51,27 +51,27 @@ const results = [];
 
 for (const list of lists) {
   const itemCount = F.number.int({ min: 1, max: MAX_PER_LIST });
-  const usedFeeds = new Set();
-  const chosenFeeds = [];
+  const usedPosts = new Set();
+  const chosenPosts = [];
   let tries = 0;
-  while (chosenFeeds.length < itemCount && tries < itemCount * 10) {
+  while (chosenPosts.length < itemCount && tries < itemCount * 10) {
     tries++;
-    const feedId = F.helpers.arrayElement(POST_IDS);
-    if (usedFeeds.has(feedId)) continue;
-    usedFeeds.add(feedId);
-    chosenFeeds.push(feedId);
+    const postId = F.helpers.arrayElement(POST_IDS);
+    if (usedPosts.has(postId)) continue;
+    usedPosts.add(postId);
+    chosenPosts.push(postId);
   }
 
   // Most-recently-added item is position 0; each earlier position goes
   // further back in time.
   let cursor = F.date.between({ from: '2024-01-01T00:00:00.000Z', to: '2026-09-19T00:00:00.000Z' });
 
-  chosenFeeds.forEach((feedId, position) => {
+  chosenPosts.forEach((postId, position) => {
     results.push({
       _id: randomHexId(24),
       position,
       addedAt: cursor.toISOString(),
-      feedId,
+      postId,
       listId: list._id,
       addedByUserId: list.createdByUserId,
     });

@@ -10,18 +10,15 @@ PROJECT_NAME is transitioning from local mock repositories to real backend
 endpoints. Some flows already call the backend and other flows still use local
 data while their endpoints do not exist.
 
-### Post and feed vocabulary
+### Post vocabulary
 
-The frontend uses two related but different concepts:
+The frontend uses the following concept:
 
 - **Post:** one published `news` or `opinion` entity, including its comments,
   reactions, media, and nested pages.
-- **Feed:** an ordered collection or timeline of posts, such as Home,
-  Following, History, or a forum stream.
 
-The current backend and mock contracts retain legacy names such as `/feeds`,
-`feedId`, and `feedRouteParams`. Those names are compatibility contracts and do
-not change the frontend distinction above.
+The current backend and mock contracts retain legacy names such as `/posts`,
+`postId`, and `postRouteParams`. Those names are compatibility contracts.
 
 The architecture must make each transition explicit: a real endpoint replaces
 the equivalent frontend simulation at its data boundary, while temporary mock
@@ -134,7 +131,7 @@ Example:
 // interfaces/Home/feature-data/home.api.js
 export async function listNews() {
   // Mock mode may read local data.
-  // Real mode calls the feed endpoint.
+  // Real mode calls the post endpoint.
 }
 ```
 
@@ -169,7 +166,7 @@ Responsibilities:
 - Simulate users
 - Simulate posts
 - Simulate comments
-- Simulate feeds
+- Simulate post lists
 - Simulate settings
 - Simulate notifications
 
@@ -195,7 +192,7 @@ GET /posts
 GET /posts/:id
 GET /users/:id
 GET /comments?postId=:id
-GET /feeds
+GET /posts?source=home
 GET /settings
 ```
 

@@ -74,12 +74,12 @@ Examples include:
 
 # Accessibility Features
 
-## Post and Feed Semantics
+## Post and Timeline Semantics
 
 Individual news and opinion content is referred to as a **post** in component
-labels and accessible names. A **feed** is the ordered timeline that contains
+labels and accessible names. A **post timeline** is the ordered timeline that contains
 those posts. Keep post detail, reply, reaction, media, and composer labels
-post-specific; keep feed density and timeline controls feed-specific.
+post-specific; keep timeline density and timeline controls timeline-specific.
 
 ## Accessibility Preferences
 
@@ -90,7 +90,7 @@ Current preferences include:
 - High contrast mode
 - Adjustable text size
 - Reduced motion
-- Feed density
+- Timeline density
 - Reading mode
 - Media autoplay
 - Text-to-speech (future)
@@ -111,7 +111,7 @@ The entire application should be usable using only a keyboard.
 This includes:
 
 - navigation sidebar;
-- feeds;
+- post timelines;
 - comments;
 - dialogs;
 - menus;
@@ -262,7 +262,7 @@ Examples include:
 - IconButton
 - FormField
 - Dialog
-- FeedCard
+- PostCard
 - MediaViewer
 
 Shared accessibility behaviour should be implemented once and reused throughout the application.

@@ -17,10 +17,6 @@ export const POST_INTERACTION_RESULT = {
   noop: "NOOP",
 };
 
-// Backward-compatible aliases.
-export const FEED_INTERACTION_ACTION = POST_INTERACTION_ACTION;
-export const FEED_INTERACTION_RESULT = POST_INTERACTION_RESULT;
-
 /**
  * Checks whether a media object has enough identity to be routed or previewed.
  *
@@ -139,6 +135,3 @@ export function resolvePostInteraction({
     contract: behaviorContract,
   };
 }
-
-// Backward-compatible aliases.
-export const resolvePostInteraction = resolvePostInteraction;

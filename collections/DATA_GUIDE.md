@@ -38,9 +38,9 @@ The mock layer is temporary infrastructure. When a domain receives a live backen
 | `users.json` | `users` | 85 |
 | `forums.json` | `forums` | 13 |
 | `forumMemberships.json` | `forumMemberships` | 47 |
-| `feeds.json` | `feeds` | 134 |
-| `feed_comments.json` | `comments` | 116 |
-| `feed_interactions.json` | `reactions` | 25 |
+| `posts.json` | `posts` | 134 |
+| `post_comments.json` | `comments` | 116 |
+| `post_interactions.json` | `reactions` | 25 |
 | `lists.json` | `lists` | 10 |
 | `listItems.json` | `listItems` | 38 |
 | `follows.json` | `follows` | 18 |
@@ -57,42 +57,42 @@ Top-level documents use deterministic MongoDB-compatible 24-character hexadecima
 
 Important relationships include:
 
-- `feeds.authorId` references `users._id`.
-- `feeds.container.id` references either `users._id` or `forums._id`, based on `container.type`.
-- `comments.feedId` references `feeds._id`.
+- `posts.authorId` references `users._id`.
+- `posts.container.id` references either `users._id` or `forums._id`, based on `container.type`.
+- `comments.postId` references `posts._id`.
 - `comments.authorId` references `users._id`.
 - `comments.parentComment` references `comments._id` for replies.
 - `forumMemberships.userId` and `forumMemberships.forumId` reference users and forums.
-- `listItems.listId` and `listItems.feedId` reference lists and feeds.
+- `listItems.listId` and `listItems.postId` reference lists and posts.
 - `follows.followerId` and `follows.followingId` reference users.
-- `notifications` and `reports` reference their related users, feeds, and comments.
+- `notifications` and `reports` reference their related users, posts, and comments.
 
 Do not introduce a second identity scheme in a collection. Update the canonical document and its references together.
 
-## Feed Rules
+## Post Rules
 
-`feeds.json` combines news and opinion documents. The `type` field is either `news` or `opinion`.
+`posts.json` combines news and opinion documents. The `type` field is either `news` or `opinion`.
 
 In frontend terminology, each document in this collection is an individual
-post. The collection and relationship names remain `feeds` and `feedId` for
+post. The collection and relationship names remain `posts` and `postId` for
 backend seed/import compatibility; they must not be bulk-renamed as part of the
 frontend vocabulary migration.
 
-- News feeds use global visibility and contain `newsData`.
-- Opinion feeds use `followers` or `forum` visibility and contain `opinionData`.
+- News posts use global visibility and contain `newsData`.
+- Opinion posts use `followers` or `forum` visibility and contain `opinionData`.
 - A user-owned opinion uses `container.type: "user"`.
 - A forum-owned opinion uses `container.type: "forum"`.
 - Nested pages inherit the parent post identity and engagement; they are not independent posts.
-- Public URLs are built from the container, feed type, and `publicId`.
+- Public URLs are built from the container, post type, and `publicId`.
 
 ## Reactions
 
-`feed_interactions.json` stores likes, dislikes, and reposts:
+`post_interactions.json` stores likes, dislikes, and reposts:
 
 - `kind: "vote", value: 1` is a like.
 - `kind: "vote", value: -1` is a dislike.
 - `kind: "repost", value: 1` is a repost.
-- A user has at most one vote per feed and one repost per feed.
+- A user has at most one vote per post and one repost per post.
 - Changing a like to a dislike updates the vote value instead of creating another vote document.
 
 ## Media
