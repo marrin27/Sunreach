@@ -30,7 +30,7 @@ const renderGrid = (props = {}) =>
     </I18nProvider>
   );
 
-describe("FeedItemMediaGrid", () => {
+describe("PostItemMediaGrid", () => {
   beforeEach(() => {
     mockFeedVideoPlayer.mockClear();
   });

@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useI18n } from "@/i18n/I18nContext";
-import { useFeedProfileAction } from "@/components/posts/shared/context/FeedProfileContext";
-import { FeedThreadProvider, useFeedThread } from "@/components/posts/comments/context/FeedThreadContext";
+import { useFeedProfileAction } from "@/components/posts/shared/context/PostProfileContext";
+import { FeedThreadProvider, useFeedThread } from "@/components/posts/comments/context/PostThreadContext";
 import ContextNoticeBar from "../../bars/ContextNoticeBar";
 import FeedCommentComposer from "./parts/PostCommentComposer/PostCommentComposer";
 import FeedCommentThread from "./parts/PostCommentThread/PostCommentThread";
 import FeedCommentToolbar from "./parts/PostCommentToolbar/PostCommentToolbar";
 import CommentAvatar from "./parts/PostCommentAvatar/PostCommentAvatar";
 import { renderCommentLink, renderCommentMedia, renderCommentMeta } from "./commentRenderers";
-import { useFeedComments } from "./hooks/useFeedComments";
+import { useFeedComments } from "./hooks/usePostComments";
 import {
   combineClassNames,
   getScrollParent,

@@ -1,6 +1,6 @@
 import StandardAside from "@/components/aside/StandardAside";
 import { useI18n } from "@/i18n/I18nContext";
-import { buildFeedDetailAsideTrends, buildFeedDetailFeaturedSources } from "./feedDetailAsideModel";
+import { buildFeedDetailAsideTrends, buildFeedDetailFeaturedSources } from "./postDetailAsideModel";
 
 /**
  * Aside for PostDetailPanel's standalone route shell.

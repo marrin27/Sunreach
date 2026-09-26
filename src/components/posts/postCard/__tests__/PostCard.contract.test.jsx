@@ -139,7 +139,7 @@ describe("Post styles contract", () => {
     expect(container.querySelector(".headerSecondaryRow")).toBeTruthy();
   });
 
-  test("feedBehaviorContract governs card-click", () => {
+  test("postBehaviorContract governs card-click", () => {
     const onOpenDetail = jest.fn();
     const { container } = renderWithProviders(
       <NewsCard
@@ -157,7 +157,7 @@ describe("Post styles contract", () => {
     expect(onOpenDetail).toHaveBeenCalledWith(baseNews, {});
   });
 
-  test("feedBehaviorContract governs media-click", () => {
+  test("postBehaviorContract governs media-click", () => {
     const onOpenDetail = jest.fn();
     const onOpenMedia = jest.fn();
     const { getByRole } = renderWithProviders(

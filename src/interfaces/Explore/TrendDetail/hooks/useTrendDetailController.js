@@ -29,12 +29,12 @@ import useProfileNavigation from "@/hooks/useProfileNavigation";
 import useRememberState from "@/hooks/useRememberState";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useDetailSelection from "@/hooks/useDetailSelection";
-import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { translateStatic } from "@/i18n/translation";
 import { ROUTE_PATHS } from "@/application/routing/paths";
-import { createTrendDetailFeedBehaviorContract } from "../adapters/trendDetailFeedAdapter";
+import { createTrendDetailFeedBehaviorContract } from "../adapters/trendDetailPostAdapter";
 import { formatRelativeTime } from "@/utils/date";
 
 export const TREND_DETAIL_CONVERSATION_TABS = [

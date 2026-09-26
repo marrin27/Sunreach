@@ -423,7 +423,7 @@ export const SETTINGS_DRILLDOWN = {
       },
       {
         id: "translate-post-text",
-        labelKey: "settings.items.translateFeedText",
+        labelKey: "settings.items.translatePostText",
         type: "toggle",
         defaultValue: true,
       },

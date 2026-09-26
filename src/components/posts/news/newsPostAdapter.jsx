@@ -5,7 +5,7 @@ import TagChip from "../../uiUtils/TagChip";
 import styles from "../postCard/PostCard.module.css";
 import { avatarClasses, headerClasses, secondaryMetaClasses } from "../postCard/postStyleContract";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
-import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
+import { renderFeedAvatar } from "../shared/avatar/renderPostAvatar";
 import { getReputationState } from "./reputationState";
 import { resolveNewsedAt } from "@/contracts/dateContract";
 

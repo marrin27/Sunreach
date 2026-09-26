@@ -21,7 +21,7 @@ const { fakerEN: F } = require('@faker-js/faker');
 
 const MAX_PER_LIST = parseInt(process.argv[2] || '6', 10);
 const LISTS_PATH = process.argv[3] || 'user_lists.json';
-const FEEDS_PATH = process.argv[4] || 'feeds.json';
+const FEEDS_PATH = process.argv[4] || 'posts.json';
 
 function randomHexId(len) {
   let s = '';
@@ -43,7 +43,7 @@ const feeds = loadJson(FEEDS_PATH) || [];
 const FEED_IDS = feeds.filter((f) => !f.status || f.status === 'published').map((f) => f._id);
 
 if (!lists.length || !FEED_IDS.length) {
-  console.error('Need at least one list and one published feed to generate list items.');
+  console.error('Need at least one list and one published post to generate list items.');
   process.exit(1);
 }
 

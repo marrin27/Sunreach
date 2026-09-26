@@ -4,7 +4,7 @@ import {
   resolvePostReturnPath,
 } from "../postNavigationContract";
 
-describe("feedNavigationContract cross-view regression", () => {
+describe("postNavigationContract cross-view regression", () => {
   const baseSnapshot = {
     home: { scrollTop: 180 },
     forums: { activeTab: "all", scrollTop: 120 },

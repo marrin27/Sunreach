@@ -7,10 +7,10 @@ import FeedDetailContentComposer from "./parts/PostDetailContentComposer/PostDet
 import FeedDetailFooter from "./parts/PostDetailFooter/PostDetailFooter";
 import FeedDetailContributionToolbar from "./parts/PostDetailContributionToolbar/PostDetailContributionToolbar";
 import { FeedMediaViewer } from "../media/PostMediaViewer";
-import { useFeedProfileAction, FeedProfileProvider, } from "@/components/posts/shared/context/FeedProfileContext";
-import { FeedThreadProvider } from "@/components/posts/comments/context/FeedThreadContext";
-import { createNewsCardConfig } from "../news/newsFeedAdapter";
-import { useFeedDetailController } from "./hooks/useFeedDetailController";
+import { useFeedProfileAction, FeedProfileProvider, } from "@/components/posts/shared/context/PostProfileContext";
+import { FeedThreadProvider } from "@/components/posts/comments/context/PostThreadContext";
+import { createNewsCardConfig } from "../news/newsPostAdapter";
+import { useFeedDetailController } from "./hooks/usePostDetailController";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
 import FeedDetailAside from "./parts/PostDetailAside/PostDetailAside";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";

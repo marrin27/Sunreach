@@ -1,5 +1,5 @@
 import http, { isMockApiMode } from "@/api/httpClient";
-import { adaptFeedEnvelopeItemToNews } from "@/features/posts/repositories/feedEnvelopeAdapter";
+import { adaptFeedEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
 import { getUserByHandle } from "@/features/user/repositories";
 import { normalizeUserShape } from "@/contracts";
 import { isObjectPayload } from "@/api/apiRepository";

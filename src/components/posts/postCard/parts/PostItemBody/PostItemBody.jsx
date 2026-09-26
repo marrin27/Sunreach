@@ -1,6 +1,6 @@
 import { getCurrentUser } from "@/features/user/repositories";
 import partStyles from "./PostItemBody.module.css";
-import FeedItemActions from "../../../actions/FeedItemActionsBar";
+import FeedItemActions from "../../../actions/PostItemActionsBar";
 import { useI18n } from "@/i18n/I18nContext";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
 import FeedItemMediaGrid from "../PostItemMediaGrid/PostItemMediaGrid";

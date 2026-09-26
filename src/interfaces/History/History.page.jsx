@@ -6,7 +6,7 @@ import EmptyState from "@/components/feedback/EmptyState";
 import HistoryAside from "./parts/HistoryAside/HistoryAside";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { FeedProfileProvider } from "@/components/posts/shared/context/FeedProfileContext";import { useI18n } from "@/i18n/I18nContext";
+import { FeedProfileProvider } from "@/components/posts/shared/context/PostProfileContext";import { useI18n } from "@/i18n/I18nContext";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import useHistoryController from "./hooks/useHistoryController";
 import { HISTORY_TABS } from "./feature-data/history.tabs";

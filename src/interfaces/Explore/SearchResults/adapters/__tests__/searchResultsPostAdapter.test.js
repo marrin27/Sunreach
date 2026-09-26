@@ -1,8 +1,8 @@
 import FeedRouteService from "@/application/navigation/bridges/post/postRouteService";
-import { expectOpenFeedDetailCall } from "@/test-utils/posts/feedAdapterContractTestUtils";
-import { createSearchResultsFeedBehaviorContract } from "../searchResultsFeedAdapter";
+import { expectOpenFeedDetailCall } from "@/test-utils/posts/postAdapterContractTestUtils";
+import { createSearchResultsFeedBehaviorContract } from "../searchResultsPostAdapter";
 
-describe("searchResultsFeedAdapter", () => {
+describe("searchResultsPostAdapter", () => {
   it("card-click opens detail with search returnTo", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "search-news-1", handle: "@radardeportivo" };

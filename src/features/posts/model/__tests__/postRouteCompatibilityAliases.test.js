@@ -9,7 +9,7 @@ import {
   getPostRouteScope,
   normalizePostType,
   normalizePostRouteScope,
-} from "../feedRouteParams";
+} from "../postRouteParams";
 import {
   getPostOwnerSlug as indexGetPostOwnerSlug,
   getPostRouteParts as indexGetPostRouteParts,

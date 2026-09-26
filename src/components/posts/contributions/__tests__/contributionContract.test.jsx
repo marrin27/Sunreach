@@ -3,8 +3,8 @@ import { I18nProvider } from "@/i18n/I18nContext";
 import ContributionList from "../ContributionList";
 import FeedDetailContributionToolbar from "../../detailPanel/parts/PostDetailContributionToolbar/PostDetailContributionToolbar";
 
-jest.mock("../../comments/FeedComments", () => {
-  const actual = jest.requireActual("../../comments/FeedComments");
+jest.mock("../../comments/PostComments", () => {
+  const actual = "../../comments/PostComments";
   return {
     __esModule: true,
     ...actual,
@@ -75,7 +75,7 @@ describe("ContributionList", () => {
     expect(container.textContent).toContain("No contributions yet.");
   });
 
-  test("passes FeedComments props through", () => {
+  test("passes PostComments props through", () => {
     const { getByTestId } = renderWithI18n(
       <ContributionList
         comments={sampleComments}
@@ -100,7 +100,7 @@ describe("ContributionList", () => {
   });
 });
 
-describe("FeedDetailContributionToolbar contract", () => {
+describe("PostDetailContributionToolbar contract", () => {
   const intentOptions = [
     { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
     { id: "refutar", label: "Refutar", icon: "fa-regular fa-shield-halved" },

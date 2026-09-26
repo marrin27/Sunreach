@@ -1,5 +1,5 @@
 import openFeedDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
-import { resolveFeedMediaOptions } from "@/components/posts/behavior/feedBehaviorAdapterUtils";
+import { resolveFeedMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
 
 /**
  * Creates the Trend detail post behavior contract.

@@ -16,7 +16,7 @@ describe("Explore post navigation ownership", () => {
   it("TrendDetail usa contrato de post", () => {
     const source = fs.readFileSync(trendDetailPath, "utf8");
 
-    expect(source).toContain("createTrendDetailFeedBehaviorContract");
+    expect(source).toContain("createTrendDetailPostBehaviorContract");
   });
 
   it("limita el volumen visible y ofrece carga progresiva", () => {

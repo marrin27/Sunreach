@@ -1,7 +1,7 @@
 import {
   createFeedBehaviorContract,
   createFeedInteractionCapabilities,
-} from "./FeedBehaviorContract";
+} from "./PostBehaviorContract";
 
 export const FEED_INTERACTION_ACTION = {
   card: "card",

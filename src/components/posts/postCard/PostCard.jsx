@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
-import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
-import { useFeedProfileAction } from "@/components/posts/shared/context/FeedProfileContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { useFeedProfileAction } from "@/components/posts/shared/context/PostProfileContext";
 import {
   deletePostVote,
   repostPost,
@@ -13,14 +13,14 @@ import FeedItemHeader from "./parts/PostItemHeader/PostItemHeader";
 import FeedItemBody from "./parts/PostItemBody/PostItemBody";
 import FeedItemSecondaryMenu from "./parts/PostItemSecondaryMenu/PostItemSecondaryMenu";
 import ReplyModal from "../replyModal/ReplyModal";
-import { useFeedItemMediaViewer } from "./hooks/useFeedItemMediaViewer";
+import { useFeedItemMediaViewer } from "./hooks/usePostItemMediaViewer";
 import { normalizeMediaCollection, normalizeMediaItem } from "../shared/media/normalizeMediaItem";
 import {
   POST_INTERACTION_ACTION,
   POST_INTERACTION_RESULT,
   resolvePostInteraction,
-} from "../behavior/FeedInteractionRouter";
-import { createPostBehaviorContract } from "../behavior/FeedBehaviorContract";
+} from "../behavior/PostInteractionRouter";
+import { createPostBehaviorContract } from "../behavior/PostBehaviorContract";
 import { useI18n } from "@/i18n/I18nContext";
 
 

@@ -1,7 +1,7 @@
 import { listCanonicalLists } from "../canonicalLists";
 import { normalizeListShape, normalizeNewsShape, normalizeUserShape } from "@/contracts";
 import { USER_DATASET } from "@/features/user/repositories/user.mock";
-import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "@/features/posts/repositories/feedDocument.repository.mock";
+import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "@/features/posts/repositories/postDocument.repository.mock";
 import commentsCollection from "@collections/post_comments.json";
 import reactionsCollection from "@collections/post_interactions.json";
 import reportsCollection from "@collections/reports.json";

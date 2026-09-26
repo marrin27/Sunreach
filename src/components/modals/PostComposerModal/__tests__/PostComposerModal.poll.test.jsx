@@ -37,7 +37,7 @@ function switchToPollMode() {
   fireEvent.click(screen.getByRole("option", { name: /Poll/i }));
 }
 
-describe("FeedComposerModal polls", () => {
+describe("PostComposerModal polls", () => {
   it("activates poll, edits options, adds and removes option", () => {
     renderComposer();
 

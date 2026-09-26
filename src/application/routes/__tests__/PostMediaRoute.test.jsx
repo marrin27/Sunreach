@@ -6,7 +6,7 @@ jest.mock("@/features/posts/repositories", () => ({
   resolvePostRouteEntity: jest.fn(),
 }));
 
-jest.mock("@/application/navigation/bridges/post/feedMediaRouteUtils", () => ({
+jest.mock("@/application/navigation/bridges/post/postMediaRouteUtils", () => ({
   resolveMediaSelection: jest.fn(),
 }));
 
@@ -16,7 +16,7 @@ jest.mock("../PostMediaBrowserPage", () => (props) => (
 
 jest.mock("@/interfaces/NotFound", () => () => <div data-testid="not-found" />);
 
-const { resolveMediaSelection } = jest.requireMock("@/application/navigation/bridges/post/feedMediaRouteUtils");
+const { resolveMediaSelection } = jest.requireMock("@/application/navigation/bridges/post/postMediaRouteUtils");
 
 describe("PostMediaRoute", () => {
   beforeEach(() => {

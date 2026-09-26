@@ -27,7 +27,7 @@ export default function ListsAside({
         onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
       }}
       sources={{
-        title: t("lists.sourcesThatFeedListsTitle"),
+        title: t("lists.sourcesThatPostListsTitle"),
         titleId: "lists-featured-sources",
         items: featuredSources,
         headerActionLabel: t("lists.goToReadLater"),

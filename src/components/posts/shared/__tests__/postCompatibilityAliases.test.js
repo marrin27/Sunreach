@@ -11,7 +11,7 @@ import {
   getPostAuthorInitials,
   renderFeedAvatar,
   renderPostAvatar,
-} from "../avatar/renderFeedAvatar";
+} from "../avatar/renderPostAvatar";
 
 describe("post shared helper compatibility aliases", () => {
   it("preserves shared media and avatar behavior under post names", () => {

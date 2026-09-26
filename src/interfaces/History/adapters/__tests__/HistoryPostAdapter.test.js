@@ -1,8 +1,8 @@
-import { expectOpenFeedDetailCall } from "../../../../test-utils/posts/feedAdapterContractTestUtils";
-import { createHistoryFeedBehaviorContract } from "../HistoryFeedAdapter";
+import { expectOpenFeedDetailCall } from "../../../../test-utils/posts/postAdapterContractTestUtils";
+import { createHistoryFeedBehaviorContract } from "../HistoryPostAdapter";
 
-describe("HistoryFeedAdapter", () => {
-  it("card delegates to global openFeedDetail without building manual routes", () => {
+describe("HistoryPostAdapter", () => {
+  it("card delegates to global openPostDetail without building manual routes", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const rememberHistoryState = jest.fn();
     const onFallbackDetail = jest.fn();

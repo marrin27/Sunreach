@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/i18n/I18nContext";
-import { CONTRIBUTION_INTENT_OPTIONS } from "../utils/feedDetailConstants";
+import { CONTRIBUTION_INTENT_OPTIONS } from "../utils/postDetailConstants";
 import { getMediaValidationMessage, validateMediaFile } from "@/utils/mediaValidation";
 import { useContributionIntent } from "@/components/posts/comments/hooks/useContributionIntent";
 import { uploadMediaFile } from "@/features/media/repositories";

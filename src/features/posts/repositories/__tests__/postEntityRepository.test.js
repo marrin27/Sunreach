@@ -1,19 +1,19 @@
-import { resolveFeedEntity } from "../feedEntity.repository";
+import { resolveFeedEntity } from "../postEntity.repository";
 import { getOpinionById } from "../../entities/opinion/selectors";
 import { buildMockNews } from "../../entities/news/selectors";
 import { getForumsForTab, getForumById, getForumNewsItems, getForumPublications } from "@/features/forums/repositories";
 import { getHistoryNews } from "@/features/history/repositories/history.repository";
-import { listFeedDocuments, adaptFeedDocumentToUiEntity, findFeedByIdOrPublicId } from "../feedDocument.repository.mock";
+import { listFeedDocuments, adaptFeedDocumentToUiEntity, findFeedByIdOrPublicId } from "../postDocument.repository.mock";
 
-jest.mock("../feedDocument.repository.mock", () => {
-  const actual = jest.requireActual("../feedDocument.repository.mock");
+jest.mock("../postDocument.repository.mock", () => {
+  const actual = "../postDocument.repository.mock";
   return {
     ...actual,
     findFeedByIdOrPublicId: jest.fn(actual.findFeedByIdOrPublicId),
   };
 });
 
-describe("feedEntityRepository", () => {
+describe("postEntityRepository", () => {
   beforeEach(() => {
     findFeedByIdOrPublicId.mockClear();
   });

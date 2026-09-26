@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
-import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import useDetailSelection from "@/hooks/useDetailSelection";
@@ -17,9 +17,9 @@ import useListsDerivedData from "./useListsDerivedData";
 import useListsDetailActions from "./useListsDetailActions";
 import useListsNavigation from "./useListsNavigation";
 import { buildListPath } from "@/application/routing/viewPaths";
-import { createAddNewsToListFeedBehaviorContract } from "../adapters/AddNewsToListFeedAdapter";
-import { createListDetailFeedBehaviorContract } from "../adapters/ListDetailFeedAdapter";
-import { createListsFeedBehaviorContract } from "../adapters/ListsFeedAdapter";
+import { createAddNewsToListFeedBehaviorContract } from "../adapters/AddNewsToListPostAdapter";
+import { createListDetailFeedBehaviorContract } from "../adapters/ListDetailPostAdapter";
+import { createListsFeedBehaviorContract } from "../adapters/ListsPostAdapter";
 
 /**
  * Coordinates the Lists interface state, route snapshots, modal state, and post

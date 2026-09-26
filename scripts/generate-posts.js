@@ -78,7 +78,7 @@ const POST_TEMPLATES = [
   ['Live Update', 'Radar update: the cold front is bringing heavy rainfall to the northwest and will push storms further inland overnight. Emergency services are advising against travel on secondary roads.'],
   ['Technology', 'Exclusive: a major platform will test mandatory labels for AI-generated content in Stories. The initial rollout covers 12 countries with live review from regional moderators.'],
   ['Culture', 'The Sounds of the Neighborhood festival adds three more headliners for closing night. Multi-camera streaming and free access to the archive of past sessions will be available.'],
-  ['Coverage', 'We are starting hybrid livestream tests from the central press room. Sharing the setup with remote operators and a clean feed for local syndication.'],
+  ['Coverage', 'We are starting hybrid livestream tests from the central press room. Sharing the setup with remote operators and a clean post for local syndication.'],
   ['', 'Pinning the collaborative guide for new alerts. Includes protocols, verification forms and the on-call calendar.'],
   ['', 'Afternoon briefing: weather checks with coastal neighborhoods and coverage of alternative transit options.'],
   ['', 'Open link to the incident dashboard. Added a collaborative layer with a point of contact for each neighborhood to speed up response.'],

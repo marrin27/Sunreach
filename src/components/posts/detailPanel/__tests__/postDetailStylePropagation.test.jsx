@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import PostDetailPanel from "../PostDetailPanel";
 import FeedDetailContentComposer from "../parts/PostDetailContentComposer/PostDetailContentComposer";
-import { buildOpinionFeedItem } from "@/components/posts/opinion/opinionFeedAdapter";
+import { buildOpinionFeedItem } from "@/components/posts/opinion/opinionPostAdapter";
 import buildOpinionDetailConfig from "@/components/posts/opinion/detailPanel/opinionDetailConfig";
 import {
   avatarClasses,
@@ -54,7 +54,7 @@ jest.mock("../parts/PostDetailPagesList/PostDetailPagesList", () => ({
   default: () => null,
 }));
 
-jest.mock("../hooks/useFeedDetailController", () => ({
+jest.mock("../hooks/usePostDetailController", () => ({
   useFeedDetailController: () => ({
     state: {
       currentNews: { id: "opinion-detail-contract" },
@@ -136,7 +136,7 @@ jest.mock("@/components/posts/profileActions/NewsProfileContext", () => ({
   useNewsProfileAction: () => jest.fn(),
 }));
 
-jest.mock("@/components/posts/comments/context/FeedThreadContext", () => ({
+jest.mock("@/components/posts/comments/context/PostThreadContext", () => ({
   FeedThreadProvider: ({ children }) => children,
 }));
 
@@ -280,7 +280,7 @@ describe("opinion detail style propagation", () => {
     mockFeedDetailSection.mockClear();
   });
 
-  it("passes the shared classes from PostDetailPanel to FeedDetailContentComposer", () => {
+  it("passes the shared classes from PostDetailPanel to PostDetailContentComposer", () => {
     render(
       <I18nProvider>
         <PostDetailPanel
@@ -302,7 +302,7 @@ describe("opinion detail style propagation", () => {
     expect(props.avatarClasses).toBe(avatarClasses);
   });
 
-  it("passes the shared classes from FeedDetailContentComposer to FeedDetailSection", () => {
+  it("passes the shared classes from PostDetailContentComposer to PostDetailSection", () => {
     render(
       <I18nProvider>
         <FeedDetailContentComposer {...composerProps} />

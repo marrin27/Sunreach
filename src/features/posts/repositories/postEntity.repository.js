@@ -21,7 +21,7 @@ import { getAllUsers } from "@/features/user/repositories/selectors";
 import {
   findFeedByIdOrPublicId,
   adaptFeedDocumentToUiEntity,
-} from "@/features/posts/repositories/feedDocument.repository.mock";
+} from "@/features/posts/repositories/postDocument.repository.mock";
 
 /**
  * Resolves the canonical forum id from a post route scope context.

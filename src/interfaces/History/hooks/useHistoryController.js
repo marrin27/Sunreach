@@ -9,7 +9,7 @@ import { getUserByHandle } from "@/features/user/repositories";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useRememberState from "@/hooks/useRememberState";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
-import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import {
@@ -21,7 +21,7 @@ import {
   listHistorySources,
 } from "@/features/history/repositories/history.repository";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
-import { createHistoryFeedBehaviorContract } from "../adapters/HistoryFeedAdapter";
+import { createHistoryFeedBehaviorContract } from "../adapters/HistoryPostAdapter";
 import { createHistorySnapshot, persistHistorySnapshot } from "../state/historySnapshot";
 
 const HISTORY_TAB_IDS = {

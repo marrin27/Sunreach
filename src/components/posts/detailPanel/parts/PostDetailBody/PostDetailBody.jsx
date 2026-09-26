@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import FeedComments from "../../../comments/FeedComments";
+import FeedComments from "../../../comments/PostComments";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostDetailBody.module.css";
 

@@ -10,12 +10,12 @@ jest.mock("../../opinion/card/OpinionCard", () => (props) => mockNewsCard(props)
 
 const renderWithI18n = (ui) => render(<I18nProvider>{ui}</I18nProvider>);
 
-describe("FeedItemList contract boundary", () => {
+describe("PostItemList contract boundary", () => {
   beforeEach(() => {
     mockNewsCard.mockClear();
   });
 
-  it("delivers feedBehaviorContract as unique semantic surface", () => {
+  it("delivers postBehaviorContract as unique semantic surface", () => {
     const contract = { mode: "routed", entityType: "news", onOpenDetail: jest.fn() };
 
     renderWithI18n(

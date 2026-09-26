@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useI18n } from "@/i18n/I18nContext";
-import { buildNewsFeedItem, createNewsCardConfig } from "./newsFeedAdapter";
+import { buildNewsFeedItem, createNewsCardConfig } from "./newsPostAdapter";
 import PostCard from "../postCard/PostCard";
 
 /**

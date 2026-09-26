@@ -120,7 +120,7 @@ describe("normalizeMediaCollection", () => {
   });
 });
 
-describe("applyFeedEntityMediaContract", () => {
+describe("applyPostEntityMediaContract", () => {
   it("returns entity as-is for invalid input", () => {
     expect(applyFeedEntityMediaContract(null)).toBeNull();
     expect(applyFeedEntityMediaContract("string")).toBe("string");

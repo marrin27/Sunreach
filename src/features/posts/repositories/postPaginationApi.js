@@ -1,6 +1,6 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 
-import { adaptFeedEnvelopeItemToNews } from "./feedEnvelopeAdapter";
+import { adaptFeedEnvelopeItemToNews } from "./postEnvelopeAdapter";
 import {
   DEFAULT_COMMENT_PAGE_LIMIT,
   DEFAULT_FEED_PAGE_LIMIT,
@@ -9,7 +9,7 @@ import {
   normalizePageLimit,
   normalizePaginatedResponse,
 } from "../pagination";
-import { buildFeedDetailPath } from "./feedDetailApi";
+import { buildFeedDetailPath } from "./postDetailApi";
 
 function appendCursorParams(path, { cursor, limit } = {}) {
   const params = new URLSearchParams();

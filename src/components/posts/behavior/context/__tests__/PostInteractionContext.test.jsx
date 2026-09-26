@@ -1,7 +1,7 @@
 import { act, render } from "@testing-library/react";
 import { useEffect } from "react";
 
-import { FeedInteractionProvider, useFeedInteraction } from "../FeedInteractionContext";
+import { FeedInteractionProvider, useFeedInteraction } from "../PostInteractionContext";
 
 function InteractionBridge({ onReady }) {
   const interaction = useFeedInteraction();
@@ -13,8 +13,8 @@ function InteractionBridge({ onReady }) {
   return null;
 }
 
-describe("FeedInteractionContext", () => {
-  it("opens news detail through openFeedDetail when there is no specific handler", () => {
+describe("PostInteractionContext", () => {
+  it("opens news detail through openPostDetail when there is no specific handler", () => {
     const openFeedDetail = jest.fn();
     let interactionApi = null;
 
@@ -37,7 +37,7 @@ describe("FeedInteractionContext", () => {
     });
   });
 
-  it("opens opinion detail through openFeedDetail when there is no specific handler", () => {
+  it("opens opinion detail through openPostDetail when there is no specific handler", () => {
     const openFeedDetail = jest.fn();
     let interactionApi = null;
 
@@ -81,7 +81,7 @@ describe("FeedInteractionContext", () => {
     expect(openFeedDetail).not.toHaveBeenCalled();
   });
 
-  it("opens media through openFeedMedia and uses openFeedDetail as fallback", () => {
+  it("opens media through openPostMedia and uses openPostDetail as fallback", () => {
     const openFeedMedia = jest.fn();
     const openFeedDetail = jest.fn();
     let interactionApi = null;

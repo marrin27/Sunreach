@@ -4,9 +4,9 @@ import {
   getFeedOwnerSlug,
   getFeedRouteScope,
   getFeedRouteParts,
-} from "../feedRouteParams";
+} from "../postRouteParams";
 
-describe("normalizeFeedType", () => {
+describe("normalizePostType", () => {
   it("returns valid post types", () => {
     expect(normalizeFeedType("news")).toBe("news");
     expect(normalizeFeedType("opinion")).toBe("opinion");
@@ -45,7 +45,7 @@ describe("normalizeRouteScope", () => {
   });
 });
 
-describe("getFeedOwnerSlug", () => {
+describe("getPostOwnerSlug", () => {
   it("returns user handle for user container", () => {
     const post = { container: { type: "user", id: "1b4bac296ff0cde34888e6a6" } };
     const result = getFeedOwnerSlug(post);
@@ -64,7 +64,7 @@ describe("getFeedOwnerSlug", () => {
   });
 });
 
-describe("getFeedRouteScope", () => {
+describe("getPostRouteScope", () => {
   it("returns u for user container", () => {
     expect(getFeedRouteScope({ container: { type: "user" } })).toBe("u");
   });
@@ -78,7 +78,7 @@ describe("getFeedRouteScope", () => {
   });
 });
 
-describe("getFeedRouteParts", () => {
+describe("getPostRouteParts", () => {
   it("returns null for incomplete post", () => {
     expect(getFeedRouteParts({})).toBeNull();
   });

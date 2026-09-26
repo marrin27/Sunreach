@@ -1,5 +1,5 @@
 import { renderHook, act } from "@testing-library/react";
-import { useFeedDetailComments } from "../useFeedDetailComments";
+import { useFeedDetailComments } from "../usePostDetailComments";
 
 const newsFixture = {
   id: "news-1",
@@ -54,7 +54,7 @@ function setupHook(overrides = {}) {
   );
 }
 
-describe("useFeedDetailComments", () => {
+describe("usePostDetailComments", () => {
   test("merges remote and local replies in preparedComments", () => {
     const localReply = {
       id: "r-local",

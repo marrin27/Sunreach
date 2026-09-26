@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import ForumsHomeTab from "../ForumsHomeTab";
 
-jest.mock("@/components/posts/forumHome/ForumHomeFeedSection", () => ({
+jest.mock("@/components/posts/forumHome/ForumHomePostSection", () => ({
   __esModule: true,
   default: ({ feedBehaviorContract }) => (
     <div data-testid="forum-home-contract">

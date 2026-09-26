@@ -4,7 +4,7 @@ import styles from "./PostMediaViewer.module.css";
 import {
   FeedProfileProvider,
   useFeedProfileAction,
-} from "@/components/posts/shared/context/FeedProfileContext";
+} from "@/components/posts/shared/context/PostProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**

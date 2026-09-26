@@ -6,7 +6,7 @@ import { normalizeUserHandle } from "@/features/user/repositories";
 import {
   HOME_FEED_TAB_IDS,
   normalizeHomeFeedTab,
-} from "@/application/routing/tabs/homeFeedTabs";
+} from "@/application/routing/tabs/homePostTabs";
 import {
   buildFollowingUserIndex,
   buildSubscriptions,

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 
-import { DEFAULT_PREFETCH_ROOT_MARGIN, normalizeCursor } from "./feedPagination";
+import { DEFAULT_PREFETCH_ROOT_MARGIN, normalizeCursor } from "./postPagination";
 
 function resolveRoot(root) {
   if (!root) return null;

@@ -20,8 +20,8 @@ import {
   buildTrendPath,
 } from "../viewPaths";
 
-describe("FeedRouteService and viewPaths", () => {
-  it("FeedRouteService uses the unified u/f scope for news/opinion", () => {
+describe("PostRouteService and viewPaths", () => {
+  it("PostRouteService uses the unified u/f scope for news/opinion", () => {
     expect(
       FeedRouteService.buildDetailPath({
         entityType: "news",

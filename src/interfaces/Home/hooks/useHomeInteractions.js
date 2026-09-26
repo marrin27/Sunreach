@@ -3,14 +3,14 @@ import { useClientLocation } from "@/application/routing/clientNavigation";
 
 import { FEED_ITEM_TYPE } from "@/components/posts";
 import useDetailSelection from "@/hooks/useDetailSelection";
-import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import {
   getFeedRouteEntityId,
   shouldRestoreFeedScroll,
 } from "@/application/navigation/bridges/post/postRouteScrollPolicy";
 import { createNewsComment } from "../feature-data";
 import FeedRouteService from "@/application/navigation/bridges/post/postRouteService";
-import { createHomeFeedBehaviorContract } from "../adapters/HomeFeedAdapter";
+import { createHomeFeedBehaviorContract } from "../adapters/HomePostAdapter";
 
 /**
  * Coordinates Home post-detail selection and route-aware media/detail behavior.

@@ -1,4 +1,4 @@
-import FeedItemActions from "../../../actions/FeedItemActionsBar";
+import FeedItemActions from "../../../actions/PostItemActionsBar";
 import { buildFeedItemActions } from "../../../actions/actionsFactory";
 import FeedItemMediaGrid from "../../../postCard/parts/PostItemMediaGrid/PostItemMediaGrid";
 import FeedItemLinkPreviews from "../../../postCard/parts/PostItemLinkPreviews/PostItemLinkPreviews";
@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n/I18nContext";
 
 import FeedItemSecondaryMenu from "../../../postCard/parts/PostItemSecondaryMenu/PostItemSecondaryMenu";
 import FeedItemHeader from "../../../postCard/parts/PostItemHeader/PostItemHeader";
-import { renderFeedAvatar } from "../../../shared/avatar/renderFeedAvatar";
+import { renderFeedAvatar } from "../../../shared/avatar/renderPostAvatar";
 import { formatAbsoluteTime, formatRelativeTime } from "@/utils/date";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { getReputationState } from "../../../news/reputationState";

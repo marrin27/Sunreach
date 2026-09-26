@@ -1,4 +1,4 @@
-# Plan: Rename all "feed"-named files and directories to "post"
+# Plan: Rename all "post"-named files and directories to "post"
 
 ## Scope
 Rename every file and directory whose name contains the substring `feed`

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useMediaPlayback } from "@/components/posts/media/context/MediaPlaybackContext";
-import useFeedRouteBridge from "@/application/navigation/bridges/post/useFeedRouteBridge";
+import useFeedRouteBridge from "@/application/navigation/bridges/post/usePostRouteBridge";
 import {
   buildAggregatedViewerMediaItems,
   buildInlineMediaItems,

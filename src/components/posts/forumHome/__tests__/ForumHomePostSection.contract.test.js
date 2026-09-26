@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-describe("ForumHomeFeedSection post contract", () => {
+describe("ForumHomePostSection post contract", () => {
   it("does not redefine critical semantics outside the inherited contract", () => {
     const source = fs.readFileSync(path.resolve(__dirname, "../ForumHomePostSection.jsx"), "utf8");
 

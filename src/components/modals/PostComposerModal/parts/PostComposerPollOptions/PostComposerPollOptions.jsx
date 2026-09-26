@@ -1,4 +1,4 @@
-import { useFeedComposerActions, useFeedComposerState } from "../../context/FeedComposerContext";
+import { useFeedComposerActions, useFeedComposerState } from "../../context/PostComposerContext";
 import styles from "./PostComposerPollOptions.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 

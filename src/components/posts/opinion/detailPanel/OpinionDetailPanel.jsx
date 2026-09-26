@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import styles from "./OpinionDetailPanel.module.css";
 import secondaryMetaStyles from "../../shared/PostSecondaryMeta.module.css";
 import PostDetailPanel from "../../detailPanel/PostDetailPanel";
-import { FeedProfileProvider, useFeedProfileAction } from "@/components/posts/shared/context/FeedProfileContext";
+import { FeedProfileProvider, useFeedProfileAction } from "@/components/posts/shared/context/PostProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { buildInitials } from "./opinionDetailFormatters";
 import buildOpinionDetailConfig from "./opinionDetailConfig";

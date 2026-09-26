@@ -1,4 +1,4 @@
-import { FEED_COMPOSER_LIMITS } from "../config/feedComposerConfig";
+import { FEED_COMPOSER_LIMITS } from "../config/postComposerConfig";
 
 /**
  * Normalizes free-form composer text before validation or payload creation.

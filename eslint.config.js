@@ -129,7 +129,7 @@ export default [
   rules: {
     "jest/expect-expect": [
       "warn",
-      { assertFunctionNames: ["expect", "expectOpenFeedDetailCall"] }
+      { assertFunctionNames: ["expect", "expectOpenPostDetailCall"] }
     ]
   }
 },

@@ -1,5 +1,5 @@
 import httpClient, { isMockApiMode } from "@/api/httpClient";
-import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../model/feedRouteParams";
+import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../model/postRouteParams";
 
 const SUPPORTED_ENTITY_TYPES = new Set(["news", "opinion"]);
 const SUPPORTED_VOTE_VALUES = new Set([-1, 1]);

@@ -4,7 +4,7 @@ import { NewsDetailPanel } from "@/components/posts";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import ListDetail from "./ListDetail";
 import AddNewsToListView from "./AddNewsToList";
-import { FeedProfileProvider } from "@/components/posts/shared/context/FeedProfileContext";
+import { FeedProfileProvider } from "@/components/posts/shared/context/PostProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { ListDetailProvider } from "./contexts/ListDetailContext";

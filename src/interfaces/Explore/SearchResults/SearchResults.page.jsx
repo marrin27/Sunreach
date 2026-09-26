@@ -9,7 +9,7 @@ import ExploreSearchBar from "@/components/bars/ExploreSearchBar";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useI18n } from "@/i18n/I18nContext";
 import EmptyState from "@/components/feedback/EmptyState";
-import { FeedProfileProvider } from "@/components/posts/shared/context/FeedProfileContext";import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
+import { FeedProfileProvider } from "@/components/posts/shared/context/PostProfileContext";import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
 import PeopleResultsList from "./parts/PeopleResultsList/PeopleResultsList";
 import NewsResultsList from "./parts/NewsResultsList/NewsResultsList";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";

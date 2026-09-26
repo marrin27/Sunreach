@@ -2,13 +2,13 @@ import {
   FEED_INTERACTION_ACTION,
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
-} from "@/components/posts/behavior/FeedInteractionRouter";
+} from "@/components/posts/behavior/PostInteractionRouter";
 import {
   expectOpenFeedDetailCall,
-} from "@/test-utils/posts/feedAdapterContractTestUtils";
-import { createHomeFeedBehaviorContract } from "../HomeFeedAdapter";
+} from "@/test-utils/posts/postAdapterContractTestUtils";
+import { createHomeFeedBehaviorContract } from "../HomePostAdapter";
 
-describe("HomeFeedAdapter", () => {
+describe("HomePostAdapter", () => {
   it("card uses the contract to open detail", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const contract = createHomeFeedBehaviorContract({

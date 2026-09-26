@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { createForumFeedBehaviorContract } from "../adapters/ForumFeedAdapter";
+import { createForumFeedBehaviorContract } from "../adapters/ForumPostAdapter";
 import { resolveForumRouteContext } from "../routing/forumRouteContext";
 
 /**

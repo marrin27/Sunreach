@@ -14,7 +14,7 @@ When reviewing remaining references, classify each as one of:
 2. `timeline-feed`: ordered collection/timeline semantics that should remain `Feed`.
 3. `transport-compatibility`: backend or mock field names that intentionally stay `feed`.
 4. `persistence-compatibility`: stored IDs, fixture names, or serialized data that must not be renamed in this phase.
-5. `general-english`: ordinary language use of "feed" that is not a technical or semantic reference.
+5. `general-english`: ordinary language use of "post" that is not a technical or semantic reference.
 
 ## Guardrail
 

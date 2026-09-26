@@ -2,14 +2,14 @@ import {
   FEED_INTERACTION_ACTION,
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
-} from "@/components/posts/behavior/FeedInteractionRouter";
+} from "@/components/posts/behavior/PostInteractionRouter";
 import FeedRouteService from "@/application/navigation/bridges/post/postRouteService";
 import {  expectFeedProfileInteraction,
   expectOpenFeedDetailCall,
-} from "@/test-utils/posts/feedAdapterContractTestUtils";
-import { createListDetailFeedBehaviorContract } from "../ListDetailFeedAdapter";
+} from "@/test-utils/posts/postAdapterContractTestUtils";
+import { createListDetailFeedBehaviorContract } from "../ListDetailPostAdapter";
 
-describe("ListDetailFeedAdapter", () => {
+describe("ListDetailPostAdapter", () => {
   it("card-click opens detail with list returnTo", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "list-news-1", handle: "@radardeportivo" };

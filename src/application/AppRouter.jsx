@@ -235,10 +235,10 @@ export default function AppRouter() {
         <Route path="/lists/:listId" element={<ListsRoute />} />
         <Route path="/settings" element={<SettingsRoute />} />
         <Route path="/settings/:section" element={<SettingsRoute />} />
-        <Route path="/u/:ownerSlug/:feedType/:publicId" element={<PostEntityRouteHost scope="u" />} />
-        <Route path="/u/:ownerSlug/:feedType/:publicId/:mediaType/:mediaId" element={<PostEntityRouteHost scope="u" media />} />
-        <Route path="/f/:ownerSlug/:feedType/:publicId" element={<PostEntityRouteHost scope="f" />} />
-        <Route path="/f/:ownerSlug/:feedType/:publicId/:mediaType/:mediaId" element={<PostEntityRouteHost scope="f" media />} />
+        <Route path="/u/:ownerSlug/:postType/:publicId" element={<PostEntityRouteHost scope="u" />} />
+        <Route path="/u/:ownerSlug/:postType/:publicId/:mediaType/:mediaId" element={<PostEntityRouteHost scope="u" media />} />
+        <Route path="/f/:ownerSlug/:postType/:publicId" element={<PostEntityRouteHost scope="f" />} />
+        <Route path="/f/:ownerSlug/:postType/:publicId/:mediaType/:mediaId" element={<PostEntityRouteHost scope="f" media />} />
         <Route path="/u/:handle/tabs/:tab" element={<ScopedProfileRoute withTab />} />
         <Route path="/u/:handle" element={<ScopedProfileRoute />} />
         <Route path="*" element={<HostedRoute><NotFoundPage /></HostedRoute>} />

@@ -1,5 +1,5 @@
 import http, { isMockApiMode } from "@/api/httpClient";
-import { adaptFeedDetailResponse, buildFeedDetailPath, fetchFeedRouteDetail } from "../feedDetailApi";
+import { adaptFeedDetailResponse, buildFeedDetailPath, fetchFeedRouteDetail } from "../postDetailApi";
 
 jest.mock("@/api/httpClient", () => ({
   __esModule: true,

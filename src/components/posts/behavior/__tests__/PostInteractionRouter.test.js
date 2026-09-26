@@ -2,13 +2,13 @@ import {
   FEED_INTERACTION_ACTION,
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
-} from "../FeedInteractionRouter";
+} from "../PostInteractionRouter";
 
 const entity = { id: "news-1", text: "News" };
 const media = { id: "media-1", type: "photo", url: "https://example.com/image.jpg" };
 const profile = { handle: "@ana" };
 
-describe("FeedInteractionRouter", () => {
+describe("PostInteractionRouter", () => {
   it("media-click always resolves OPEN_MEDIA", () => {
     expect(
       resolveFeedInteraction({

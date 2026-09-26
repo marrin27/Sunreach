@@ -1,6 +1,6 @@
 import styles from "./Home.module.css";
 import { FeedItemList, NewsDetailPanel } from "@/components/posts";
-import ForumHomeFeedSection from "@/components/posts/forumHome/ForumHomeFeedSection";
+import ForumHomeFeedSection from "@/components/posts/forumHome/ForumHomePostSection";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import FeedComposerModal from "@/components/modals/PostComposerModal";
 import EntityFilterBar from "@/components/bars/EntityFilterBar/EntityFilterBar";
@@ -8,11 +8,11 @@ import ContextNoticeBar from "@/components/bars/ContextNoticeBar";
 import { TabsNav } from "@/components/menus/TabsNav";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
-import { FeedProfileProvider } from "@/components/posts/shared/context/FeedProfileContext";
+import { FeedProfileProvider } from "@/components/posts/shared/context/PostProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import HomeAside from "./parts/HomeAside/HomeAside";import { useI18n } from "@/i18n/I18nContext";
-import { HOME_FEED_TABS, normalizeHomeFeedTab } from "@/application/routing/tabs/homeFeedTabs";
+import { HOME_FEED_TABS, normalizeHomeFeedTab } from "@/application/routing/tabs/homePostTabs";
 import {
   getCurrentUser,
 } from "./feature-data";
@@ -131,7 +131,7 @@ export default function HomePage({
   const currentUser = getCurrentUser();
 
   const homeMain = (
-    <section className={styles.post} aria-label={t("home.feedSectionLabel", {}, "Most recent news")}>
+    <section className={styles.post} aria-label={t("home.postSectionLabel", {}, "Most recent news")}>
       {selectedFeedEntity ? (
         <NewsDetailPanel
           className={styles.feedDetail}
@@ -174,7 +174,7 @@ export default function HomePage({
               variant="menu-panel"
               activeTab={activeFeedTab}
               onTabChange={handleSelectFeedTab}
-              ariaLabel={t("home.feedTabsAria", {}, "Post type in home")}
+              ariaLabel={t("home.postTabsAria", {}, "Post type in home")}
             />
             {activeFeedTab === "following" ? (
               <>

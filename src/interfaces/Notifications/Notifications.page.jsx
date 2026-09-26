@@ -4,7 +4,7 @@ import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import { NewsDetailPanel } from "@/components/posts";
 import { useI18n } from "@/i18n/I18nContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { FeedProfileProvider } from "@/components/posts/shared/context/FeedProfileContext";import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
+import { FeedProfileProvider } from "@/components/posts/shared/context/PostProfileContext";import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import NotificationsTabs from "./parts/NotificationsTabs/NotificationsTabs";
 import NotificationsList from "./parts/NotificationsList/NotificationsList";
 import NotificationsAside from "./parts/NotificationsAside/NotificationsAside";

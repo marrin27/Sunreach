@@ -27,7 +27,7 @@ jest.mock("@/components/posts/postCard/parts/PostItemMediaGrid/PostItemMediaGrid
   },
 }));
 
-jest.mock("@/components/posts/actions/FeedItemActionsBar", () => ({
+jest.mock("@/components/posts/actions/PostItemActionsBar", () => ({
   __esModule: true,
   default: (props) => {
     mockFeedItemActions(props);
@@ -79,7 +79,7 @@ jest.mock("@/components/posts/postCard/parts/PostItemSecondaryMenu/PostItemSecon
   },
 }));
 
-jest.mock("@/components/posts/shared/avatar/renderFeedAvatar", () => ({
+jest.mock("@/components/posts/shared/avatar/renderPostAvatar", () => ({
   renderFeedAvatar: (...args) => mockRenderFeedAvatar(...args),
 }));
 
@@ -135,7 +135,7 @@ describe("shared media grid caller propagation", () => {
     jest.clearAllMocks();
   });
 
-  it("passes playback state and callbacks from FeedItemBody to the shared grid", () => {
+  it("passes playback state and callbacks from PostItemBody to the shared grid", () => {
     const handleMediaClick = jest.fn();
     const onMediaPlaybackStateChange = jest.fn();
     const styles = {

@@ -10,7 +10,7 @@ import { buildRouteTextToken } from "@/application/routing/textTokens";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { normalizeForumScope } from "@/application/navigation/scopes";
 import { hasUserHandle } from "@/features/user/repositories/selectors";
-import { getPostRouteParts, normalizePostType, normalizeRouteScope } from "@/features/posts/model/feedRouteParams";
+import { getPostRouteParts, normalizePostType, normalizeRouteScope } from "@/features/posts/model/postRouteParams";
 
 /**
  * Normalizes media route type values to the supported route tokens.

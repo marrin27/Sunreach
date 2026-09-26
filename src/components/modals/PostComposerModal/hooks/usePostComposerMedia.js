@@ -4,7 +4,7 @@ import {
   CROP_RATIO_OPTIONS,
   findCropOptionByAspect,
   FEED_COMPOSER_LIMITS,
-} from "../config/feedComposerConfig";
+} from "../config/postComposerConfig";
 import {
   getMediaValidationMessage,
   validateMediaFile,

@@ -33,13 +33,13 @@ export const ROUTE_PATHS = {
   feedDetail: (
     scope = ":scope",
     ownerSlug = ":ownerSlug",
-    feedType = ":feedType",
+    feedType = ":postType",
     publicId = ":publicId"
   ) => `/${scope}/${ownerSlug}/${feedType}/${publicId}`,
   feedMedia: (
     scope = ":scope",
     ownerSlug = ":ownerSlug",
-    feedType = ":feedType",
+    feedType = ":postType",
     publicId = ":publicId",
     mediaType = ":mediaType",
     mediaId = ":mediaId"

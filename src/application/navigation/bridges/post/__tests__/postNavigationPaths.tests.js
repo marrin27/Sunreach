@@ -1,7 +1,7 @@
 import { resolveDetailBackPath, resolveDetailBackPathFromSearchParams } from "../postNavigationPaths";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 
-describe("feedNavigationPaths", () => {
+describe("postNavigationPaths", () => {
   describe("resolveDetailBackPath", () => {
     it("prioritizes nonMediaReturnTo over returnTo", () => {
       const result = resolveDetailBackPath({

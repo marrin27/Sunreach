@@ -1,7 +1,7 @@
 import postsCollection from "@collections/posts.json";
 import commentsCollection from "@collections/post_comments.json";
 import { getUserIdentity } from "./canonicalUsers";
-import { computeFeedStatsFields } from "./feedStatsFields";
+import { computeFeedStatsFields } from "./postStatsFields";
 import { toArray } from "./collectionUtils";
 
 export const canonicalPostsById = new Map(postsCollection.map((post) => [post._id, post]));

@@ -12,7 +12,7 @@ import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
 import feedCardStyles from "../postCard/PostCard.module.css";
 import { avatarClasses, headerClasses, secondaryMetaClasses } from "../postCard/postStyleContract";
-import { renderFeedAvatar } from "../shared/avatar/renderFeedAvatar";
+import { renderFeedAvatar } from "../shared/avatar/renderPostAvatar";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
 import { getOpinionIntegrityState } from "./opinionIntegrityState";

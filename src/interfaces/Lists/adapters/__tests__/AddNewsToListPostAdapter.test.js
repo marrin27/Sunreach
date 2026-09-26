@@ -2,13 +2,13 @@ import {
   FEED_INTERACTION_ACTION,
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
-} from "@/components/posts/behavior/FeedInteractionRouter";
+} from "@/components/posts/behavior/PostInteractionRouter";
 import {
   expectOpenFeedDetailCall,
-} from "@/test-utils/posts/feedAdapterContractTestUtils";
-import { createAddNewsToListFeedBehaviorContract } from "../AddNewsToListFeedAdapter";
+} from "@/test-utils/posts/postAdapterContractTestUtils";
+import { createAddNewsToListFeedBehaviorContract } from "../AddNewsToListPostAdapter";
 
-describe("AddNewsToListFeedAdapter", () => {
+describe("AddNewsToListPostAdapter", () => {
   it("card-click previews the news explicitly", () => {
     const onPreviewNews = jest.fn();
     const news = { id: "candidate-news-1" };

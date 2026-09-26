@@ -7,7 +7,7 @@ import {
   isOpinionPresetFeed,
   resolveOpinionTypeFromPresetFeed,
   resolvePollOptionsFromPresetFeed,
-} from "../feedComposerDraft";
+} from "../postComposerDraft";
 
 describe("createComposerEntry", () => {
   it("creates an empty composer entry with default values", () => {
@@ -188,7 +188,7 @@ describe("resolveComposerLinkItems", () => {
   });
 });
 
-describe("buildComposerDraftFromFeed", () => {
+describe("buildComposerDraftFromPost", () => {
   it("returns empty draft for null news", () => {
     const result = buildComposerDraftFromFeed(null);
     expect(result).toMatchObject({
@@ -248,7 +248,7 @@ describe("buildComposerDraftFromFeed", () => {
   });
 });
 
-describe("isOpinionPresetFeed", () => {
+describe("isOpinionPresetPost", () => {
   it("returns false for null", () => {
     expect(isOpinionPresetFeed(null)).toBe(false);
   });
@@ -274,7 +274,7 @@ describe("isOpinionPresetFeed", () => {
   });
 });
 
-describe("resolveOpinionTypeFromPresetFeed", () => {
+describe("resolveOpinionTypeFromPresetPost", () => {
   it("returns default for null", () => {
     expect(resolveOpinionTypeFromPresetFeed(null)).toBe("default");
   });
@@ -315,7 +315,7 @@ describe("resolveOpinionTypeFromPresetFeed", () => {
   });
 });
 
-describe("resolvePollOptionsFromPresetFeed", () => {
+describe("resolvePollOptionsFromPresetPost", () => {
   it("returns two empty rows for null preset", () => {
     expect(resolvePollOptionsFromPresetFeed(null)).toEqual(["", ""]);
   });

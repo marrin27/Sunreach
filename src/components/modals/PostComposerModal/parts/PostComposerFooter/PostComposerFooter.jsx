@@ -2,7 +2,7 @@ import {
   useFeedComposerActions,
   useFeedComposerRefs,
   useFeedComposerState,
-} from "../../context/FeedComposerContext";
+} from "../../context/PostComposerContext";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostComposerFooter.module.css";
 import sharedStyles from "../../styles/PostComposerShared.module.css";

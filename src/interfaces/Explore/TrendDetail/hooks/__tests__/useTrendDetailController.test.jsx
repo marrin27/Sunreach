@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { FeedInteractionProvider, useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
+import { FeedInteractionProvider, useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { I18nProvider } from "@/i18n/I18nContext";
 import useTrendDetailController from "../useTrendDetailController";
 
@@ -39,7 +39,7 @@ function buildWrapper({ openFeedDetail = null, onInteractionReady = null } = {})
 }
 
 describe("useTrendDetailController", () => {
-  it("external opening uses openFeedDetail routed", async () => {
+  it("external opening uses openPostDetail routed", async () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     let interactionApi = null;
     const wrapper = buildWrapper({
@@ -74,7 +74,7 @@ describe("useTrendDetailController", () => {
     expect(result.current.selectedNews).toBeNull();
   });
 
-  it("internal card-click continues using TrendDetailFeedAdapter with trend originPath", async () => {
+  it("internal card-click continues using TrendDetailPostAdapter with trend originPath", async () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const wrapper = buildWrapper({ openFeedDetail });
     const { result } = renderHook(

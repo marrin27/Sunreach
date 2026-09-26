@@ -25,7 +25,7 @@
 import { ROUTE_PATHS } from "./paths";
 import { getNavigationPath } from "@/application/navigation/sections";
 import { buildRouteQueryString } from "@/application/routing/textTokens";
-import { normalizeHomeFeedTab } from "@/application/routing/tabs/homeFeedTabs";
+import { normalizeHomeFeedTab } from "@/application/routing/tabs/homePostTabs";
 import { normalizeForumsTab } from "@/application/routing/tabs/forumsTabs";
 
 /**

@@ -1,7 +1,7 @@
-import { expectOpenFeedDetailCall } from "../../../../test-utils/posts/feedAdapterContractTestUtils";
-import { createForumFeedBehaviorContract } from "../ForumFeedAdapter";
+import { expectOpenFeedDetailCall } from "../../../../test-utils/posts/postAdapterContractTestUtils";
+import { createForumFeedBehaviorContract } from "../ForumPostAdapter";
 
-describe("ForumFeedAdapter", () => {
+describe("ForumPostAdapter", () => {
   it("card opens scoped detail with forum routeContext", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const routeContext = { forum: "forum-tech", scopeType: "forum" };

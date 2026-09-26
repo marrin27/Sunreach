@@ -3,8 +3,8 @@ import {
   evaluateComposerEntry,
   hasInvalidComposerEntries,
   markComposerDraftValidation,
-} from "../payload/feedComposerPayload";
-import { createComposerDraft, createComposerEntry } from "../state/feedComposerDraft";
+} from "../payload/postComposerPayload";
+import { createComposerDraft, createComposerEntry } from "../state/postComposerDraft";
 
 function buildDraft(overrides = {}) {
   return {
@@ -18,7 +18,7 @@ function buildDraft(overrides = {}) {
   };
 }
 
-describe("feedComposerPayload", () => {
+describe("postComposerPayload", () => {
   it("builds payload with simple text", () => {
     const payload = buildFeedComposerPayload({
       composerDraft: buildDraft(),

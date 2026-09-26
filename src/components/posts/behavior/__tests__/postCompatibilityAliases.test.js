@@ -5,13 +5,13 @@ import {
   POST_INTERACTION_RESULT,
   resolveFeedInteraction,
   resolvePostInteraction,
-} from "../FeedInteractionRouter";
+} from "../PostInteractionRouter";
 import {
   FEED_BEHAVIOR_MODE,
   POST_BEHAVIOR_MODE,
   createFeedBehaviorContract,
   createPostBehaviorContract,
-} from "../FeedBehaviorContract";
+} from "../PostBehaviorContract";
 import {
   FeedInteractionContext,
   FeedInteractionProvider,
@@ -19,7 +19,7 @@ import {
   PostInteractionProvider,
   useFeedInteraction,
   usePostInteraction,
-} from "../context/FeedInteractionContext";
+} from "../context/PostInteractionContext";
 
 describe("post interaction compatibility aliases", () => {
   it("preserves the post interaction contract under post names", () => {

@@ -19,7 +19,7 @@ import {
 } from "@/features/search/repositories/search.repository";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useExploreSearchContext } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
-import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import useDetailSelection from "@/hooks/useDetailSelection";
@@ -37,7 +37,7 @@ import {
   getSearchActiveSections,
   selectSearchTabResultSet,
 } from "../feature-data/searchResults.selectors";
-import { createSearchResultsFeedBehaviorContract } from "../adapters/searchResultsFeedAdapter";
+import { createSearchResultsFeedBehaviorContract } from "../adapters/searchResultsPostAdapter";
 
 /**
  * Coordinates the Explore search-results page.

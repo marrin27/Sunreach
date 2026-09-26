@@ -12,7 +12,7 @@ import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "@/application/state/context/viewStateScope.helpers";
-import { useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
+import { useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { getUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";

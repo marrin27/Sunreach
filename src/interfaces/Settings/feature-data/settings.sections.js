@@ -235,7 +235,7 @@ export const SETTINGS_BY_SECTION = {
     },
     {
       id: "post-density",
-      labelKey: "settings.items.feedDensity",
+      labelKey: "settings.items.postDensity",
       type: "select",
       defaultValue: "standard",
       options: [
@@ -246,7 +246,7 @@ export const SETTINGS_BY_SECTION = {
     },
     {
       id: "default-post-content",
-      labelKey: "settings.items.defaultFeedContent",
+      labelKey: "settings.items.defaultPostContent",
       type: "select",
       defaultValue: "all",
       options: [

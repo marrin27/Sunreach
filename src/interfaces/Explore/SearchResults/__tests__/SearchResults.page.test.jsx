@@ -2,7 +2,7 @@ import { render, screen, fireEvent, waitFor, act } from "@testing-library/react"
 
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { ExploreSearchProvider } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
-import { FeedInteractionProvider } from "@/components/posts/behavior/context/FeedInteractionContext";
+import { FeedInteractionProvider } from "@/components/posts/behavior/context/PostInteractionContext";
 import { I18nProvider } from "@/i18n/I18nContext";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 import SearchResultsView from "../SearchResults.page";
@@ -220,7 +220,7 @@ describe("SearchResultsView", () => {
     expect(Number(screen.getByTestId("news-results-count").textContent)).toBeGreaterThan(0);
   });
 
-  it("uses SearchResultsFeedAdapter for card-click and preserves originPath", () => {
+  it("uses SearchResultsPostAdapter for card-click and preserves originPath", () => {
     const { openFeedDetail } = renderSearchResults({ submittedQuery: "urban climate" });
 
     fireEvent.click(screen.getByText("open first result"));
@@ -234,7 +234,7 @@ describe("SearchResultsView", () => {
     });
   });
 
-  it("uses SearchResultsFeedAdapter for media-click and preserves mediaId", () => {
+  it("uses SearchResultsPostAdapter for media-click and preserves mediaId", () => {
     const { openFeedDetail } = renderSearchResults({ submittedQuery: "urban climate" });
 
     fireEvent.click(screen.getByText("open first media"));

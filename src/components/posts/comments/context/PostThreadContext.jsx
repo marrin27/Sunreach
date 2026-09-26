@@ -29,7 +29,7 @@ export function useFeedThread(optional = true) {
   const context = useContext(FeedThreadContext);
 
   if (!context && !optional) {
-    throw new Error("useFeedThread must be used within FeedThreadProvider");
+    throw new Error("usePostThread must be used within PostThreadProvider");
   }
 
   return context;

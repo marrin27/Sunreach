@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { act, render, renderHook } from "@testing-library/react";
 
-import { FeedInteractionProvider, useFeedInteraction } from "@/components/posts/behavior/context/FeedInteractionContext";
+import { FeedInteractionProvider, useFeedInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import useHomeInteractions from "../useHomeInteractions";
 
 const mockNavigate = jest.fn();
@@ -49,7 +49,7 @@ describe("useHomeInteractions", () => {
     jest.restoreAllMocks();
   });
 
-  it("integration: external opening falls into routed openFeedDetail without local registration", () => {
+  it("integration: external opening falls into routed openPostDetail without local registration", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     let interactionApi = null;
 
@@ -147,6 +147,6 @@ describe("useHomeInteractions", () => {
     const path = require("path");
     const source = fs.readFileSync(path.resolve(__dirname, "../useHomeInteractions.js"), "utf8");
 
-    expect(source).toContain("createHomeFeedBehaviorContract");
+    expect(source).toContain("createHomePostBehaviorContract");
   });
 });

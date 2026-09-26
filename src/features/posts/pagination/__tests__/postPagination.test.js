@@ -2,7 +2,7 @@ import {
   mergeUniquePageItems,
   normalizePageLimit,
   normalizePaginatedResponse,
-} from "../feedPagination";
+} from "../postPagination";
 
 describe("post pagination contracts", () => {
   it("normalizes backend page envelopes", () => {

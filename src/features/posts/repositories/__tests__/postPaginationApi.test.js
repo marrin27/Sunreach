@@ -5,7 +5,7 @@ import {
   buildFeedListPath,
   fetchFeedCommentRepliesPage,
   fetchFeedParentCommentsPage,
-} from "../feedPaginationApi";
+} from "../postPaginationApi";
 
 jest.mock("@/api/httpClient", () => ({
   __esModule: true,

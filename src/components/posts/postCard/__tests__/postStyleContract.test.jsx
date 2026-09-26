@@ -3,11 +3,11 @@ import { I18nProvider } from "@/i18n/I18nContext";
 import {
   buildNewsFeedItem,
   createNewsCardConfig,
-} from "@/components/posts/news/newsFeedAdapter";
+} from "@/components/posts/news/newsPostAdapter";
 import {
   buildOpinionFeedItem,
   useOpinionCardConfig,
-} from "@/components/posts/opinion/opinionFeedAdapter";
+} from "@/components/posts/opinion/opinionPostAdapter";
 import buildOpinionDetailConfig from "@/components/posts/opinion/detailPanel/opinionDetailConfig";
 import {
   avatarClasses,

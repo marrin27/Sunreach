@@ -40,7 +40,7 @@ function renderComposer(props = {}) {
   return { ...renderResult, onClose, onPublish };
 }
 
-describe("FeedComposerModal media", () => {
+describe("PostComposerModal media", () => {
   beforeEach(() => {
     if (!URL.createObjectURL) {
       Object.defineProperty(URL, "createObjectURL", {

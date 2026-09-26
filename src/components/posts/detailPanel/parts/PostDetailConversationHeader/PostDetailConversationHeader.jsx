@@ -1,5 +1,5 @@
 import { TabsNav } from "../../../../menus/TabsNav/TabsNav";
-import { COMMENT_ORDER_TABS } from "../../utils/feedDetailConstants";
+import { COMMENT_ORDER_TABS } from "../../utils/postDetailConstants";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostDetailConversationHeader.module.css";
 

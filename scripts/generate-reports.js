@@ -11,7 +11,7 @@ const path = require('path');
 const { fakerEN: F } = require('@faker-js/faker');
 
 const N = parseInt(process.argv[2] || '15', 10);
-const FEEDS_PATH = process.argv[3] || 'feeds.json';
+const FEEDS_PATH = process.argv[3] || 'posts.json';
 const USERS_PATH = process.argv[4] || 'users.json';
 
 function randomHexId(len) {
@@ -35,7 +35,7 @@ const FEED_IDS = feeds.filter((f) => !f.status || f.status === 'published').map(
 const USER_IDS = users.map((u) => u._id).filter(Boolean);
 
 if (!FEED_IDS.length || !USER_IDS.length) {
-  console.error('Need at least one published feed and one user to generate reports.');
+  console.error('Need at least one published post and one user to generate reports.');
   process.exit(1);
 }
 

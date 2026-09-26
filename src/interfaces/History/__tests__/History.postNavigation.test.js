@@ -17,6 +17,6 @@ describe("History post navigation ownership", () => {
   it("uses post adapter navigation", () => {
     const source = fs.readFileSync(logicPath, "utf8");
 
-    expect(source).toContain("createHistoryFeedBehaviorContract");
+    expect(source).toContain("createHistoryPostBehaviorContract");
   });
 });

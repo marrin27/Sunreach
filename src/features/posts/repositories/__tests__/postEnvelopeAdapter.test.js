@@ -1,6 +1,6 @@
-import { adaptFeedEnvelopeItemToNews } from "../feedEnvelopeAdapter";
+import { adaptFeedEnvelopeItemToNews } from "../postEnvelopeAdapter";
 
-describe("adaptFeedEnvelopeItemToNews", () => {
+describe("adaptPostEnvelopeItemToNews", () => {
   it("adapts a basic post item", () => {
     const item = {
       entity: {

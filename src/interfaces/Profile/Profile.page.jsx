@@ -3,7 +3,7 @@ import styles from "./Profile.module.css";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import { FeedMediaViewer } from "@/components/posts";
 import ConfirmationDialog from "@/components/uiUtils/ConfirmationDialog";
-import { FeedProfileProvider } from "@/components/posts/shared/context/FeedProfileContext";
+import { FeedProfileProvider } from "@/components/posts/shared/context/PostProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { getUserByHandle } from "@/features/user/repositories";
 import { ProfileAside, ProfileHeader, ProfileTimeline, ProfileUnavailableState } from "./parts";

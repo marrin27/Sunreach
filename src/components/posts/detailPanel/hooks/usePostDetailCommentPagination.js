@@ -3,7 +3,7 @@ import { useAutomaticPagination, mergeUniquePageItems } from "@/features/posts/p
 import {
   fetchFeedCommentRepliesPage,
   fetchFeedParentCommentsPage,
-} from "@/features/posts/repositories/feedPaginationApi";
+} from "@/features/posts/repositories/postPaginationApi";
 
 /**
  * Owns cursor-based pagination for a post detail panel's parent comments and

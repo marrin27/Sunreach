@@ -1,6 +1,6 @@
-import { computeFeedStatsFields } from "../feedStatsFields";
+import { computeFeedStatsFields } from "../postStatsFields";
 
-describe("computeFeedStatsFields", () => {
+describe("computePostStatsFields", () => {
   it("maps raw stats to shared field names", () => {
     const stats = {
       comments: 5,

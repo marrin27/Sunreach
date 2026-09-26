@@ -1,6 +1,6 @@
 import { normalizeUserHandle } from "../../../user/repositories/normalizers";
 import { toNewsTimestamp } from "@/contracts/dateContract";
-import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../repositories/feedDocument.repository.mock";
+import { listFeedDocuments, adaptFeedDocumentToUiEntity } from "../../repositories/postDocument.repository.mock";
 
 function normalizeForumToken(value) {
   return decodeURIComponent(String(value ?? "").trim().toLowerCase()).replace(/\+/g, "-");

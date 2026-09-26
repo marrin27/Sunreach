@@ -26,7 +26,7 @@ const path = require('path');
 const { fakerEN: F } = require('@faker-js/faker');
 
 const TARGET_COUNT = parseInt(process.argv[2] || '60', 10);
-const POSTS_PATH = process.argv[3] || 'feeds.json';
+const POSTS_PATH = process.argv[3] || 'posts.json';
 const USERS_PATH = process.argv[4] || 'users.json';
 
 function randomHexId(len) {

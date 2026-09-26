@@ -2,11 +2,11 @@ import { MediaCropModal } from "../MediaCropModal";
 import {
   FEED_COMPOSER_MODAL_ARIA_LABEL,
   FEED_COMPOSER_MODAL_TITLE,
-} from "./config/feedComposerConfig";
-import { isOpinionPresetFeed } from "./state/feedComposerDraft";
+} from "./config/postComposerConfig";
+import { isOpinionPresetFeed } from "./state/postComposerDraft";
 import styles from "./PostComposerModal.module.css";
-import { FeedComposerProvider } from "./context/FeedComposerContext";
-import useFeedComposerController from "./hooks/useFeedComposerController";
+import { FeedComposerProvider } from "./context/PostComposerContext";
+import useFeedComposerController from "./hooks/usePostComposerController";
 import FeedComposerEntriesList from "./parts/PostComposerEntriesList/PostComposerEntriesList";
 import FeedComposerHeaderBar from "./parts/PostComposerHeaderBar/PostComposerHeaderBar";
 import FeedComposerModalShell from "./parts/PostComposerModalShell/PostComposerModalShell";
@@ -88,7 +88,7 @@ export default function FeedComposerModal({
         refs={refs}
         data={{ availableForums }}
       >
-        <FeedComposerModalShell ariaLabel={resolvedAriaLabel} title={resolvedTitle} onClose={handleClose}>
+        <PostComposerModalShell ariaLabel={resolvedAriaLabel} title={resolvedTitle} onClose={handleClose}>
           <form className={composerClassNames.join(" ")} onSubmit={handleModalSubmit}>
             <div className={styles.composerBody}>
               <span className={styles.composerAvatar} aria-hidden="true">

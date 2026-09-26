@@ -51,7 +51,7 @@ function addRequiredLinkAndText() {
   fireEvent.click(screen.getByRole("button", { name: "Add" }));
 }
 
-describe("FeedComposerModal dropdowns", () => {
+describe("PostComposerModal dropdowns", () => {
   it("opens and closes opinion format dropdown with Escape", () => {
     renderComposer();
 

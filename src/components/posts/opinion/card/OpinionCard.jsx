@@ -1,5 +1,5 @@
-import { FeedProfileProvider, useFeedProfileAction } from "@/components/posts/shared/context/FeedProfileContext";
-import { buildOpinionFeedItem, useOpinionCardConfig } from "../opinionFeedAdapter";
+import { FeedProfileProvider, useFeedProfileAction } from "@/components/posts/shared/context/PostProfileContext";
+import { buildOpinionFeedItem, useOpinionCardConfig } from "../opinionPostAdapter";
 import PostCard from "../../postCard/PostCard";
 
 /**

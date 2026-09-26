@@ -1,7 +1,7 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { buildMockNews } from "@/features/posts/entities/news";
-import { adaptFeedEnvelopeItemToNews } from "@/features/posts/repositories/feedEnvelopeAdapter";
-import { buildFeedListPath } from "@/features/posts/repositories/feedPaginationApi";
+import { adaptFeedEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { buildFeedListPath } from "@/features/posts/repositories/postPaginationApi";
 import { getCurrentUser } from "./home.data";
 import { HOME_LIMITS } from "./home.limits";
 

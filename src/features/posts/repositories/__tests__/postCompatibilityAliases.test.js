@@ -22,23 +22,23 @@ import {
 } from "../index";
 import {
   adaptPostEnvelopeItemToNews as adapterAdaptPostEnvelopeItemToNews,
-} from "../feedEnvelopeAdapter";
+} from "../postEnvelopeAdapter";
 import {
   adaptPostDetailResponse as detailAdaptPostDetailResponse,
   buildPostDetailPath as detailBuildPostDetailPath,
   fetchPostRouteDetail,
-} from "../feedDetailApi";
+} from "../postDetailApi";
 import {
   buildPostCommentsPath,
   fetchPostParentCommentsPage,
   fetchPostCommentRepliesPage,
-} from "../feedPaginationApi";
+} from "../postPaginationApi";
 import {
   deletePostVote,
   normalizePostReactionResponse as reactionNormalizePostReactionResponse,
   repostPost,
   votePost as reactionVotePost,
-} from "../feedReactionsApi";
+} from "../postReactionsApi";
 
 describe("post compatibility aliases", () => {
   it("keeps post-oriented repository exports behaviorally identical", () => {

@@ -1,4 +1,4 @@
-import { getFeedAuthorInitials } from "@/components/posts/shared/avatar/renderFeedAvatar";
+import { getFeedAuthorInitials } from "@/components/posts/shared/avatar/renderPostAvatar";
 
 
 /**

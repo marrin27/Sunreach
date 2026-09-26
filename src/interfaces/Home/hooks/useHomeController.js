@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { useClientNavigate } from "@/application/routing/clientNavigation";
 
 import useHomeComposer from "./useHomeComposer";
-import useHomeFeedState from "./useHomeFeedState";
+import useHomeFeedState from "./useHomePostState";
 import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
 import { buildHomeFeedPath } from "@/application/routing/viewPaths";

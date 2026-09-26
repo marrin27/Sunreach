@@ -1,6 +1,6 @@
 import PostRouteService from "../postRouteService";
-import { listPostDocuments } from "@/features/posts/repositories/feedDocument.repository.mock";
-import { getPostRouteParts } from "@/features/posts/model/feedRouteParams";
+import { listPostDocuments } from "@/features/posts/repositories/postDocument.repository.mock";
+import { getPostRouteParts } from "@/features/posts/model/postRouteParams";
 
 const entity = {
   id: "news-1",

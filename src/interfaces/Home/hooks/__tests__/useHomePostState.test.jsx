@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 
-import useHomeFeedState from "../useHomeFeedState";
+import useHomeFeedState from "../useHomePostState";
 import { listNews } from "../../feature-data/home.api";
 import { listFollowingUsers } from "@/features/following/repositories/following.repository";
 
@@ -14,7 +14,7 @@ jest.mock("@/features/following/repositories/following.repository", () => ({
   listFollowingUsers: jest.fn(),
 }));
 
-describe("useHomeFeedState", () => {
+describe("useHomePostState", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     listNews.mockResolvedValue([]);

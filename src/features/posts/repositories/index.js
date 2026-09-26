@@ -5,12 +5,12 @@
  * Keep consumers importing from `@/features/posts/repositories`.
  */
 
-export * from "./feedDocument.repository.mock";
-export * from "./feedEntity.repository";
-export * from "./feedEnvelopeAdapter";
-export * from "./feedPaginationApi";
-export * from "./feedReactionsApi";
-export * from "./feedDetailApi";
+export * from "./postDocument.repository.mock";
+export * from "./postEntity.repository";
+export * from "./postEnvelopeAdapter";
+export * from "./postPaginationApi";
+export * from "./postReactionsApi";
+export * from "./postDetailApi";
 
 export {
 	adaptFeedDocumentToUiEntity as adaptPostDocumentToUiEntity,
@@ -18,23 +18,23 @@ export {
 	findFeedByRoute as findPostByRoute,
 	listFeedDocuments as listPostDocuments,
 	resolveFeedRouteEntity as resolvePostRouteEntity,
-} from "./feedDocument.repository.mock";
-export { resolveFeedEntity as resolvePostEntity } from "./feedEntity.repository";
-export { adaptFeedEnvelopeItemToNews as adaptPostEnvelopeItemToNews } from "./feedEnvelopeAdapter";
+} from "./postDocument.repository.mock";
+export { resolveFeedEntity as resolvePostEntity } from "./postEntity.repository";
+export { adaptFeedEnvelopeItemToNews as adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 export {
 	adaptFeedDetailResponse as adaptPostDetailResponse,
 	buildFeedDetailPath as buildPostDetailPath,
 	fetchFeedRouteDetail as fetchPostRouteDetail,
-} from "./feedDetailApi";
+} from "./postDetailApi";
 export {
 	buildCommentRepliesPath as buildPostCommentRepliesPath,
 	buildFeedCommentsPath as buildPostCommentsPath,
 	fetchFeedCommentRepliesPage as fetchPostCommentRepliesPage,
 	fetchFeedParentCommentsPage as fetchPostParentCommentsPage,
-} from "./feedPaginationApi";
+} from "./postPaginationApi";
 export {
 	deleteFeedItemVote as deletePostVote,
 	normalizeFeedReactionResponse as normalizePostReactionResponse,
 	repostFeedItem as repostPost,
 	voteFeedItem as votePost,
-} from "./feedReactionsApi";
+} from "./postReactionsApi";

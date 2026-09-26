@@ -14,7 +14,7 @@ import {
   sanitizeRouteSegment,
 } from "@/application/navigation/originViewPaths";
 import PostRouteService from "./postRouteService";
-import { resolvePostEntity } from "@/features/posts/repositories/feedEntity.repository";
+import { resolvePostEntity } from "@/features/posts/repositories/postEntity.repository";
 import { HOME_PATH } from "@/application/routing/paths";
 
 /**

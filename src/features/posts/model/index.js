@@ -11,4 +11,4 @@ export {
 	getFeedRouteScope as getPostRouteScope,
 	normalizeFeedType as normalizePostType,
 	normalizeRouteScope as normalizePostRouteScope,
-} from "./feedRouteParams";
+} from "./postRouteParams";

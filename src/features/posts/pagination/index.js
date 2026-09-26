@@ -7,5 +7,5 @@ export {
   normalizeCursor,
   normalizePageLimit,
   normalizePaginatedResponse,
-} from "./feedPagination";
+} from "./postPagination";
 export { default as useAutomaticPagination } from "./useAutomaticPagination";

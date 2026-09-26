@@ -1,6 +1,6 @@
 import styles from "./PostCommentAvatar.module.css";
 import { combineClassNames } from "../../hooks/threadUtils";
-import { renderFeedAvatar } from "@/components/posts/shared/avatar/renderFeedAvatar";
+import { renderFeedAvatar } from "@/components/posts/shared/avatar/renderPostAvatar";
  
 /**
  * Renders a comment avatar with repository-backed fallbacks.

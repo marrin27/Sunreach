@@ -4,7 +4,7 @@ import {
   normalizeFeedReactionResponse,
   repostFeedItem,
   voteFeedItem,
-} from "../feedReactionsApi";
+} from "../postReactionsApi";
 
 jest.mock("@/api/httpClient", () => ({
   __esModule: true,

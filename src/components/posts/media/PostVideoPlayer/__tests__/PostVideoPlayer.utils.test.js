@@ -1,6 +1,6 @@
 import { formatVideoTime } from "../PostVideoPlayer.utils";
 
-describe("FeedVideoPlayer utils", () => {
+describe("PostVideoPlayer utils", () => {
   it("formats video times in minutes and seconds", () => {
     expect(formatVideoTime(0)).toBe("0:00");
     expect(formatVideoTime(9.9)).toBe("0:09");

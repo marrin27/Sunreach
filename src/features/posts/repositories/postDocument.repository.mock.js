@@ -2,10 +2,10 @@ import postsCollection from "@collections/posts.json";
 import forumsCollection from "@collections/forums.json";
 import { normalizeNewsShape, normalizeNewsStats } from "@/contracts/normalizers";
 import { canonicalUsersById, canonicalUsersByHandle, getUserIdentity } from "@/dataSource/canonicalUsers";
-import { computeFeedStatsFields } from "@/dataSource/feedStatsFields";
+import { computeFeedStatsFields } from "@/dataSource/postStatsFields";
 import { toArray } from "@/dataSource/collectionUtils";
 import { buildNewsReputation } from "../entities/news/normalizers";
-import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../model/feedRouteParams";
+import { getFeedRouteParts, normalizeFeedType, normalizeRouteScope } from "../model/postRouteParams";
 
 const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
 const forumsBySlug = new Map(forumsCollection.map((forum) => [forum.routeSlug, forum]));

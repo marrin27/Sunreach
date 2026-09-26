@@ -2,17 +2,17 @@ import {
   FEED_INTERACTION_ACTION,
   FEED_INTERACTION_RESULT,
   resolveFeedInteraction,
-} from "@/components/posts/behavior/FeedInteractionRouter";
+} from "@/components/posts/behavior/PostInteractionRouter";
 import FeedRouteService from "@/application/navigation/bridges/post/postRouteService";
 import {
   expectFeedProfileInteraction,
   expectOpenFeedDetailCall,
-} from "@/test-utils/posts/feedAdapterContractTestUtils";
-import { createProfileFeedBehaviorContract } from "../ProfileFeedAdapter";
+} from "@/test-utils/posts/postAdapterContractTestUtils";
+import { createProfileFeedBehaviorContract } from "../ProfilePostAdapter";
 
 const routeContext = { handle: "radardeportivo", scopeType: "handle" };
 
-describe("ProfileFeedAdapter", () => {
+describe("ProfilePostAdapter", () => {
   it("news card-click resolves scoped profile detail with Profile returnTo", () => {
     const openFeedDetail = jest.fn(() => ({ opened: true }));
     const news = { id: "profile-news-1", handle: "@radardeportivo" };

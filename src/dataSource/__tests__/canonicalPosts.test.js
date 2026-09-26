@@ -60,7 +60,7 @@ describe("getCanonicalCommentById", () => {
   });
 });
 
-describe("getCanonicalFeedById", () => {
+describe("getCanonicalPostById", () => {
   it("returns null for unknown post", () => {
     expect(getCanonicalFeedById("unknown")).toBeNull();
   });
@@ -75,7 +75,7 @@ describe("getCanonicalFeedById", () => {
   });
 });
 
-describe("adaptCanonicalFeedToMockNews", () => {
+describe("adaptCanonicalPostToMockNews", () => {
   it("adapts a post to mock news format", () => {
     const post = {
       _id: "f1",

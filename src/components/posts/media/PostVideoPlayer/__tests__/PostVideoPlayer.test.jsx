@@ -57,7 +57,7 @@ function defineVideoMetadata(video, overrides = {}) {
   });
 }
 
-describe("FeedVideoPlayer", () => {
+describe("PostVideoPlayer", () => {
   beforeEach(() => {
     resizeObserverInstances = [];
     intersectionObserverInstances = [];

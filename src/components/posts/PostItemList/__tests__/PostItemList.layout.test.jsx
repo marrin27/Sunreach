@@ -13,14 +13,14 @@ jest.mock("../../opinion/card/OpinionCard", () => ({
   default: ({ opinion }) => <article data-testid="opinion-card">{opinion.id}</article>,
 }));
 
-describe("FeedItemList layout", () => {
+describe("PostItemList layout", () => {
   const renderWithI18n = (ui) => render(<I18nProvider>{ui}</I18nProvider>);
 
   test("renders a vertical container for items", () => {
     const items = [{ id: "p1" }, { id: "p2" }];
     const { container } = renderWithI18n(<FeedItemList type="news" items={items} />);
 
-    expect(container.firstChild).toHaveClass("feedItemList");
+    expect(container.firstChild).toHaveClass("postItemList");
     expect(screen.getAllByTestId("news-card")).toHaveLength(2);
   });
 
