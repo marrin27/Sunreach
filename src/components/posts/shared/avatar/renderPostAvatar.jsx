@@ -64,7 +64,3 @@ export function getPostAuthorInitials(displayName, handle) {
   const base = (displayName || handle || "").replace(/^@/, "").trim();
   return getInitials(base) || "??";
  }
-
-// Backward-compatible aliases.
-export const renderPostAvatar = renderPostAvatar;
-export const getPostAuthorInitials = getPostAuthorInitials;

@@ -7,9 +7,5 @@ export { default as OpinionCard } from "./opinion/card/OpinionCard";
 export { default as OpinionDetailPanel } from "./opinion/detailPanel/OpinionDetailPanel";
 export { default as PostMediaViewer } from "./media/PostMediaViewer";
 export { default as PostVideoPlayer } from "./media/PostVideoPlayer";
-export * from "./actions/actionsFactory";
-
-// Backward-compatible aliases.
-export { default as PostMediaViewer } from "./media/PostMediaViewer";
-export { default as PostVideoPlayer } from "./media/PostVideoPlayer";
 export { buildPostItemActions as buildPostItemActions } from "./actions/actionsFactory";
+export * from "./actions/actionsFactory";
