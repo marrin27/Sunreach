@@ -1,597 +1,597 @@
 [
   {
-    "_id": "para-ti-spotlight",
+    "_id": "for-you-spotlight",
     "tabId": "for-you",
     "order": 1,
-    "topic": "Resumen personalizado de la mañana",
-    "description": "Incluye la apertura del IBEX 35, la agenda institucional del día y la previsión meteorológica de la ciudad configurada.",
+    "topic": "Personalized morning digest",
+    "description": "Covers the markets open, today’s institutional agenda and the weather forecast for your configured city.",
     "media": "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Periodista revisando titulares en una tableta junto a gráficos financieros impresos.",
-    "mentionsCount": 18300,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
+    "mediaAlt": "Journalist checking headlines on a tablet next to printed financial charts.",
+    "mentionsCount": null,
+    "mentionsUnit": null,
+    "activityLabel": "National coverage",
     "voices": [
-      "ines-fiscal",
-      "esteban-olvera",
-      "joel-patino"
+      "esteban-cole",
+      "marina-shaw",
+      "paula-reyes"
     ]
   },
   {
-    "_id": "para-ti-1",
+    "_id": "for-you-1",
     "tabId": "for-you",
     "order": 2,
-    "topic": "Alertas de movilidad prioritarias",
-    "description": "La DGT y los servicios municipales informan sobre cortes en la M-30, la A-2 y los accesos a Chamartín.",
+    "topic": "Priority mobility alerts",
+    "description": "Transit and municipal services report closures on the main ring road, the north highway and station access.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 9400,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
+    "mentionsCount": null,
+    "mentionsUnit": null,
+    "activityLabel": "Live coverage",
     "voices": [
-      "andres-gil",
-      "esteban-olvera",
-      "marina-sola"
+      "andres-vega",
+      "sergio-cruz",
+      "ines-marsh"
     ]
   },
   {
-    "_id": "para-ti-2",
+    "_id": "for-you-2",
     "tabId": "for-you",
     "order": 3,
-    "topic": "Seguimiento de vivienda",
-    "description": "El Ministerio de Transportes detalla el calendario de ayudas al alquiler para menores de 35 años y la ampliación del bono joven.",
+    "topic": "Housing tracker",
+    "description": "The housing ministry details the rental-assistance calendar for under-35s and the expanded youth voucher.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 7100,
-    "mentionsUnit": "menciones",
+    "mentionsCount": 17737,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "ines-fiscal",
-      "paula-garrido",
-      "marina-sola"
+      "santi-duarte",
+      "ximena-ortiz",
+      "rita-hoffman"
     ]
   },
   {
-    "_id": "para-ti-3",
+    "_id": "for-you-3",
     "tabId": "for-you",
     "order": 4,
-    "topic": "Cursos de periodismo móvil",
-    "description": "La Universidad Pública de Madrid abre matrícula para talleres de verificación digital y producción multimedia.",
+    "topic": "Mobile journalism courses",
+    "description": "The local public university opens enrollment for digital verification and multimedia production workshops.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 5600,
-    "mentionsUnit": "menciones",
+    "mentionsCount": 3748,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "lina-acevedo",
-      "rita-hernandez",
-      "marco-villalba"
+      "esteban-cole",
+      "lina-abara",
+      "joel-nakamura"
     ]
   },
   {
-    "_id": "para-ti-4",
+    "_id": "for-you-4",
     "tabId": "for-you",
     "order": 5,
-    "topic": "Coberturas guardadas sobre energía",
-    "description": "Agencia Territorio y el Instituto Metropolitano publican análisis sobre autoconsumo y redes inteligentes.",
+    "topic": "Saved energy coverage",
+    "description": "Two research groups publish analysis on self-consumption and smart grids.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 8200,
-    "mentionsUnit": "menciones",
+    "mentionsCount": 20817,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "santi-nomada",
-      "gabriela-costa",
-      "esteban-olvera"
+      "marina-shaw",
+      "paula-reyes",
+      "ricardo-finch"
     ]
   },
   {
-    "_id": "para-ti-5",
+    "_id": "for-you-5",
     "tabId": "for-you",
     "order": 6,
-    "topic": "Panel financiero personalizado",
-    "description": "El Banco de España y la CNMV difunden previsiones actualizadas sobre inflación y tipos de interés.",
+    "topic": "Personalized financial panel",
+    "description": "The central bank and market regulator release updated forecasts on inflation and interest rates.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 6800,
-    "mentionsUnit": "menciones",
+    "mentionsCount": 26238,
+    "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "ines-fiscal",
-      "diego-marin",
-      "paula-garrido"
+      "gabriela-cortes",
+      "santi-duarte",
+      "andres-vega"
     ]
   },
   {
-    "_id": "internacional-spotlight",
+    "_id": "international-spotlight",
     "tabId": "international",
     "order": 7,
-    "topic": "Consejo Europeo aprueba plan de choque energético",
-    "description": "Los jefes de Estado pactan compras conjuntas de gas y una prórroga a los topes de precios industriales.",
+    "topic": "Council approves energy relief plan",
+    "description": "Heads of state agree on joint gas purchases and an extension to industrial price caps.",
     "media": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Dirigentes europeos conversan en una sala de conferencias con banderas de la Unión Europea.",
-    "mentionsCount": null,
-    "mentionsUnit": null,
-    "activityLabel": "Cobertura minuto a minuto",
+    "mediaAlt": "European leaders talking in a conference room with EU flags.",
+    "mentionsCount": 12095,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
     "voices": [
-      "gabriela-costa",
-      "ricardo-sierra",
-      "ines-fiscal"
+      "santi-duarte",
+      "marina-shaw",
+      "gabriela-cortes"
     ]
   },
   {
-    "_id": "internacional-1",
+    "_id": "international-1",
     "tabId": "international",
     "order": 8,
-    "topic": "G20 perfila acuerdo sobre impuesto digital",
-    "description": "Los ministros de Finanzas preparan un marco común para gravar a las grandes plataformas tecnológicas.",
+    "topic": "G20 nears digital tax agreement",
+    "description": "Finance ministers are drafting a common framework for taxing major tech platforms.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 18700,
-    "mentionsUnit": "menciones",
+    "mentionsCount": 26627,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "marina-sola",
-      "ricardo-sierra",
-      "joel-patino"
+      "esteban-cole",
+      "diego-lang",
+      "santi-duarte"
     ]
   },
   {
-    "_id": "internacional-2",
+    "_id": "international-2",
     "tabId": "international",
     "order": 9,
-    "topic": "Elecciones municipales en Lisboa",
-    "description": "La comisión electoral confirma una participación histórica y detalla el calendario de escrutinio.",
+    "topic": "Municipal elections in the capital",
+    "description": "The electoral commission confirms record turnout and details the vote-count schedule.",
     "media": "https://images.unsplash.com/photo-1520952527973-8b3a62ad6f27?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Cabinas de votación instaladas en un pabellón deportivo de Lisboa.",
-    "mentionsCount": 16400,
-    "mentionsUnit": "actualizaciones",
+    "mediaAlt": "Voting booths set up in a sports hall.",
+    "mentionsCount": 19414,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "ximena-cobos",
-      "gabriela-costa",
-      "ricardo-sierra"
+      "lina-abara",
+      "andres-vega",
+      "joel-nakamura"
     ]
   },
   {
-    "_id": "internacional-3",
+    "_id": "international-3",
     "tabId": "international",
     "order": 10,
-    "topic": "Programa de doble titulación en Quito",
-    "description": "El Ministerio de Educación ecuatoriano amplía las becas para escuelas bilingües en barrios periurbanos.",
+    "topic": "Dual-degree program expands",
+    "description": "The education ministry adds scholarships for bilingual schools in peri-urban neighborhoods.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 12100,
-    "mentionsUnit": "menciones",
+    "mentionsCount": 23757,
+    "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "joel-patino",
-      "ximena-cobos",
-      "paula-garrido"
+      "paula-reyes",
+      "santi-duarte",
+      "laura-bright"
     ]
   },
   {
-    "_id": "internacional-4",
+    "_id": "international-4",
     "tabId": "international",
     "order": 11,
-    "topic": "Atenas refuerza la red de acogida",
-    "description": "La oficina del Alto Comisionado y el gobierno griego habilitan 1.200 plazas temporales para familias refugiadas.",
+    "topic": "City expands refugee shelter network",
+    "description": "Local authorities and the refugee agency open 1,200 temporary spots for displaced families.",
     "media": "https://images.unsplash.com/photo-1460472178825-e5240623afd5?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Personal humanitario distribuye documentación a familias en un centro de acogida en Atenas.",
-    "mentionsCount": 9800,
-    "mentionsUnit": "menciones",
+    "mediaAlt": "Aid workers handing out paperwork to families at a reception center.",
+    "mentionsCount": 5919,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "gabriela-costa",
-      "santi-nomada",
-      "marina-sola"
+      "joel-nakamura",
+      "rita-hoffman",
+      "laura-bright"
     ]
   },
   {
-    "_id": "internacional-5",
+    "_id": "international-5",
     "tabId": "international",
     "order": 12,
-    "topic": "Berlín expande los carriles de autobús rápido",
-    "description": "La autoridad BVG anuncia la licitación para 35 kilómetros de carriles exclusivos y estaciones inteligentes.",
+    "topic": "Rapid bus corridors expand downtown",
+    "description": "Transit authority announces a tender for 35 km of dedicated lanes and smart stations.",
     "media": "https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Pasajeros suben a un autobús articulado en una parada moderna de Berlín.",
-    "mentionsCount": 8900,
-    "mentionsUnit": "menciones",
+    "mediaAlt": "Passengers boarding an articulated bus at a modern stop.",
+    "mentionsCount": 16427,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "andres-gil",
-      "esteban-olvera",
-      "paula-garrido"
+      "ximena-ortiz",
+      "esteban-cole",
+      "rita-hoffman"
     ]
   },
   {
-    "_id": "nacional-spotlight",
+    "_id": "national-spotlight",
     "tabId": "national",
     "order": 13,
-    "topic": "Protección Civil coordina la riada en Girona",
-    "description": "La Generalitat despliega 400 efectivos y drones de supervisión para monitorizar el desbordamiento del Ter.",
+    "topic": "Emergency crews coordinate river flooding",
+    "description": "Regional authorities deploy 400 responders and monitoring drones to track the overflow.",
     "media": "https://images.unsplash.com/photo-1582719478173-2cf4e7c2ed4c?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Personal de emergencias revisa mapas meteorológicos frente a un puesto de mando avanzado.",
+    "mediaAlt": "Emergency staff reviewing weather maps at a forward command post.",
     "mentionsCount": null,
     "mentionsUnit": null,
-    "activityLabel": "Cobertura en directo",
+    "activityLabel": "National coverage",
     "voices": [
-      "santi-nomada",
-      "gabriela-costa",
-      "diego-marin"
+      "marina-shaw",
+      "ines-marsh",
+      "diego-lang"
     ]
   },
   {
-    "_id": "nacional-1",
+    "_id": "national-1",
     "tabId": "national",
     "order": 14,
-    "topic": "Plan estatal de vivienda joven",
-    "description": "El Consejo de Ministros aprueba 2.000 millones para avalar hipotecas y ampliar el bono alquiler joven.",
+    "topic": "National youth housing plan",
+    "description": "The cabinet approves major funding to back mortgages and expand the youth rental voucher.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 23200,
-    "mentionsUnit": "menciones",
+    "mentionsCount": 7128,
+    "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "ines-fiscal",
-      "paula-garrido",
-      "marina-sola"
+      "ximena-ortiz",
+      "sergio-cruz",
+      "ricardo-finch"
     ]
   },
   {
-    "_id": "nacional-2",
+    "_id": "national-2",
     "tabId": "national",
     "order": 15,
-    "topic": "Temporal atlántico",
-    "description": "AEMET mantiene el aviso naranja en Galicia y Cantábrico por rachas superiores a 120 km/h.",
+    "topic": "Atlantic storm system",
+    "description": "The weather service keeps an orange alert in place for the northwest coast, with gusts above 120 km/h.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 17500,
-    "mentionsUnit": "menciones",
+    "mentionsCount": 21284,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "gabriela-costa",
-      "santi-nomada",
-      "ricardo-sierra"
+      "ines-marsh",
+      "gabriela-cortes",
+      "paula-reyes"
     ]
   },
   {
-    "_id": "nacional-3",
+    "_id": "national-3",
     "tabId": "national",
     "order": 16,
-    "topic": "Semana laboral de cuatro días",
-    "description": "Trabajo publica el balance preliminar de las 47 empresas adheridas al piloto y su impacto en productividad.",
+    "topic": "Four-day workweek pilot",
+    "description": "Labor authorities publish preliminary results from the companies enrolled and the impact on productivity.",
     "media": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Equipo de oficina revisando informes en una mesa de trabajo compartida.",
+    "mediaAlt": "Office team reviewing reports around a shared desk.",
     "mentionsCount": 14800,
-    "mentionsUnit": "menciones",
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "ines-fiscal",
-      "andres-gil",
-      "diego-marin"
+      "diego-lang",
+      "paula-reyes",
+      "joel-nakamura"
     ]
   },
   {
-    "_id": "nacional-4",
+    "_id": "national-4",
     "tabId": "national",
     "order": 17,
-    "topic": "Consultorios móviles de salud",
-    "description": "El Servicio Extremeño de Salud incorpora dos unidades móviles para cribados oncológicos en comarcas rurales.",
+    "topic": "Mobile health clinics expand",
+    "description": "Regional health services add two mobile units for cancer screenings in rural areas.",
     "media": "https://images.unsplash.com/photo-1600959907703-125ba1374a12?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Personal médico revisa equipamiento en el interior de una unidad móvil sanitaria.",
-    "mentionsCount": 10600,
-    "mentionsUnit": "menciones",
+    "mediaAlt": "Medical staff checking equipment inside a mobile health unit.",
+    "mentionsCount": 10697,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "gabriela-costa",
-      "marco-villalba",
-      "paula-garrido"
+      "gabriela-cortes",
+      "ricardo-finch",
+      "laura-bright"
     ]
   },
   {
-    "_id": "nacional-5",
+    "_id": "national-5",
     "tabId": "national",
     "order": 18,
-    "topic": "Peajes urbanos en Madrid",
-    "description": "El Ayuntamiento somete a información pública la propuesta de área de bajas emisiones en el centro.",
+    "topic": "Downtown congestion charge proposal",
+    "description": "City hall opens public comment on a low-emissions zone for the historic center.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 9900,
-    "mentionsUnit": "menciones",
+    "mentionsCount": 21392,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "andres-gil",
-      "esteban-olvera",
-      "paula-garrido"
+      "diego-lang",
+      "sergio-cruz",
+      "ricardo-finch"
     ]
   },
   {
-    "_id": "sociedad-spotlight",
+    "_id": "society-spotlight",
     "tabId": "society",
     "order": 19,
-    "topic": "Plan nacional de cuidados de larga duración",
-    "description": "Inclusión anuncia refuerzos de personal y una nueva plataforma de seguimiento para dependientes.",
+    "topic": "National long-term care plan",
+    "description": "Social services announce staffing increases and a new tracking platform for dependents.",
     "media": "https://images.unsplash.com/photo-1526662092594-e98c1e356d6a?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Personal sanitario acompaña a una persona mayor en un centro de día.",
-    "mentionsCount": 22100,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "paula-garrido",
-      "marina-sola",
-      "diego-marin"
-    ]
-  },
-  {
-    "_id": "sociedad-1",
-    "tabId": "society",
-    "order": 20,
-    "topic": "Escuelas abren patios en horario ampliado",
-    "description": "Educación firma convenios con ayuntamientos para garantizar espacios seguros tras las clases.",
-    "media": null,
-    "mediaAlt": null,
-    "mentionsCount": 17200,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "laura-ribas",
-      "marco-villalba",
-      "paula-garrido"
-    ]
-  },
-  {
-    "_id": "sociedad-2",
-    "tabId": "society",
-    "order": 21,
-    "topic": "Mercados itinerantes de alimentación",
-    "description": "El Ministerio de Agricultura impulsa ferias móviles con productos de proximidad en capitales provinciales.",
-    "media": null,
-    "mediaAlt": null,
-    "mentionsCount": 14900,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "marina-sola",
-      "gabriela-costa",
-      "santi-nomada"
-    ]
-  },
-  {
-    "_id": "sociedad-3",
-    "tabId": "society",
-    "order": 22,
-    "topic": "Bibliotecas móviles regionales",
-    "description": "Las diputaciones presentan rutas de bibliobuses con más de 50.000 volúmenes disponibles.",
-    "media": "https://images.unsplash.com/photo-1502139214982-d0ad755818d8?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Bibliotecarias organizando libros en una feria literaria al aire libre.",
-    "mentionsCount": 11400,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "laura-ribas",
-      "lina-acevedo",
-      "rita-hernandez"
-    ]
-  },
-  {
-    "_id": "sociedad-4",
-    "tabId": "society",
-    "order": 23,
-    "topic": "Salud mental en primera línea",
-    "description": "Sanidad lanza una campaña para reforzar la atención psicológica en atención primaria.",
-    "media": null,
-    "mediaAlt": null,
-    "mentionsCount": 9300,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "paula-garrido",
-      "laura-ribas",
-      "marina-sola"
-    ]
-  },
-  {
-    "_id": "cultura-spotlight",
-    "tabId": "culture",
-    "order": 24,
-    "topic": "Teatro recupera la antigua fábrica",
-    "description": "El Institut del Teatre inaugura un escenario permanente en el recinto modernista de Can Batlló.",
-    "media": "https://images.unsplash.com/photo-1529158062015-cad636e69505?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Elenco teatral saludando al público en una nave industrial rehabilitada.",
-    "mentionsCount": 4200,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "lina-acevedo",
-      "rita-hernandez",
-      "marina-sola"
-    ]
-  },
-  {
-    "_id": "cultura-1",
-    "tabId": "culture",
-    "order": 25,
-    "topic": "Festival de cine independiente",
-    "description": "El certamen Atlántida Film Fest anuncia su selección oficial con 60 estrenos internacionales.",
-    "media": null,
-    "mediaAlt": null,
-    "mentionsCount": 16500,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "lina-acevedo",
-      "rita-hernandez",
-      "marco-villalba"
-    ]
-  },
-  {
-    "_id": "cultura-2",
-    "tabId": "culture",
-    "order": 26,
-    "topic": "Club de lectura virtual",
-    "description": "La Red de Bibliotecas Públicas programa encuentros mensuales sobre narrativa latinoamericana.",
-    "media": "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Personas conectadas a una videollamada mientras leen en casa.",
-    "mentionsCount": 13400,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "laura-ribas",
-      "lina-acevedo",
-      "rita-hernandez"
-    ]
-  },
-  {
-    "_id": "cultura-3",
-    "tabId": "culture",
-    "order": 27,
-    "topic": "Ciclos de música al aire libre",
-    "description": "El Ayuntamiento de Valencia programa conciertos acústicos en terrazas emblemáticas.",
-    "media": null,
-    "mediaAlt": null,
-    "mentionsCount": 11100,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "rita-hernandez",
-      "lina-acevedo",
-      "santi-nomada"
-    ]
-  },
-  {
-    "_id": "cultura-4",
-    "tabId": "culture",
-    "order": 28,
-    "topic": "Murales de memoria democrática",
-    "description": "Málaga amplía su ruta oficial de arte urbano con diez obras que homenajean a periodistas históricos.",
-    "media": null,
-    "mediaAlt": null,
-    "mentionsCount": 8900,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "rita-hernandez",
-      "paula-garrido",
-      "marina-sola"
-    ]
-  },
-  {
-    "_id": "cultura-5",
-    "tabId": "culture",
-    "order": 29,
-    "topic": "Archivo audiovisual de barrio",
-    "description": "Sevilla digitaliza testimonios vecinales y los integra en su hemeroteca municipal.",
-    "media": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Documentalistas revisando material fotográfico en una sala de archivo.",
-    "mentionsCount": 6800,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "laura-ribas",
-      "marco-villalba",
-      "paula-garrido"
-    ]
-  },
-  {
-    "_id": "deportes-spotlight",
-    "tabId": "sports",
-    "order": 30,
-    "topic": "Liga femenina de fútbol sala",
-    "description": "La Federación retransmite íntegramente la final entre Burela y Futsi con señal HD y estadísticas en directo.",
-    "media": "https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Equipo femenino celebrando un gol frente a su afición.",
+    "mediaAlt": "Care worker accompanying an elderly resident at a day center.",
     "mentionsCount": null,
     "mentionsUnit": null,
-    "activityLabel": "Cobertura nacional",
+    "activityLabel": "Minute-by-minute coverage",
     "voices": [
-      "sergio-ruiz",
-      "andres-gil",
-      "santi-nomada"
+      "esteban-cole",
+      "joel-nakamura",
+      "marina-shaw"
     ]
   },
   {
-    "_id": "deportes-1",
-    "tabId": "sports",
-    "order": 31,
-    "topic": "Final de liga metropolitana",
-    "description": "El Atlético La Latina conquista el título con un 3-2 frente al Chamberí SC.",
+    "_id": "society-1",
+    "tabId": "society",
+    "order": 20,
+    "topic": "Schools extend playground hours",
+    "description": "Education signs agreements with municipalities to guarantee safe spaces after class.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 26800,
-    "mentionsUnit": "menciones",
+    "mentionsCount": 11011,
+    "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "sergio-ruiz",
-      "andres-gil",
-      "paula-garrido"
+      "laura-bright",
+      "joel-nakamura",
+      "paula-reyes"
     ]
   },
   {
-    "_id": "deportes-2",
-    "tabId": "sports",
-    "order": 32,
-    "topic": "Ruta ciclista solidaria",
-    "description": "Más de 2.000 ciclistas completan el reto Zaragoza-Pirineos para recaudar fondos contra el cáncer infantil.",
-    "media": "https://images.unsplash.com/photo-1525104885119-8806dd94ad58?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Pelotón de ciclistas avanzando por una carretera de montaña.",
-    "mentionsCount": 18100,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "sergio-ruiz",
-      "andres-gil",
-      "paula-garrido"
-    ]
-  },
-  {
-    "_id": "deportes-3",
-    "tabId": "sports",
-    "order": 33,
-    "topic": "Cantera femenina",
-    "description": "El Club Miraflores asciende a División de Honor juvenil tras una temporada invicta.",
-    "media": "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=400&q=80",
-    "mediaAlt": "Jugadoras juveniles reunidas en torno a su entrenadora.",
-    "mentionsCount": 14600,
-    "mentionsUnit": "menciones",
-    "activityLabel": null,
-    "voices": [
-      "sergio-ruiz",
-      "rita-hernandez",
-      "lina-acevedo"
-    ]
-  },
-  {
-    "_id": "deportes-4",
-    "tabId": "sports",
-    "order": 34,
-    "topic": "Horarios de pabellones",
-    "description": "La Comunidad de Madrid amplía el uso nocturno para clubes escolares y ligas municipales.",
+    "_id": "society-2",
+    "tabId": "society",
+    "order": 21,
+    "topic": "Mobile food markets roll out",
+    "description": "Agriculture ministry backs traveling markets with locally sourced goods in provincial capitals.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 9800,
-    "mentionsUnit": "menciones",
+    "mentionsCount": 3925,
+    "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "sergio-ruiz",
-      "paula-garrido",
+      "lina-abara",
+      "gabriela-cortes",
+      "esteban-cole"
+    ]
+  },
+  {
+    "_id": "society-3",
+    "tabId": "society",
+    "order": 22,
+    "topic": "Regional bookmobiles launch routes",
+    "description": "Local governments unveil bookmobile routes carrying more than 50,000 titles.",
+    "media": "https://images.unsplash.com/photo-1502139214982-d0ad755818d8?auto=format&fit=crop&w=400&q=80",
+    "mediaAlt": "Librarians organizing books at an outdoor book fair.",
+    "mentionsCount": 5633,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
+    "voices": [
+      "gabriela-cortes",
+      "santi-duarte",
+      "lina-abara"
+    ]
+  },
+  {
+    "_id": "society-4",
+    "tabId": "society",
+    "order": 23,
+    "topic": "Mental health moves to primary care",
+    "description": "Health authorities launch a campaign to strengthen psychological support at general clinics.",
+    "media": null,
+    "mediaAlt": null,
+    "mentionsCount": 6836,
+    "mentionsUnit": "updates",
+    "activityLabel": null,
+    "voices": [
+      "joel-nakamura",
+      "santi-duarte",
+      "laura-bright"
+    ]
+  },
+  {
+    "_id": "culture-spotlight",
+    "tabId": "culture",
+    "order": 24,
+    "topic": "Theater revives former factory space",
+    "description": "A leading performing-arts institute opens a permanent stage inside a restored industrial building.",
+    "media": "https://images.unsplash.com/photo-1529158062015-cad636e69505?auto=format&fit=crop&w=400&q=80",
+    "mediaAlt": "A cast bowing to the audience inside a converted industrial hall.",
+    "mentionsCount": null,
+    "mentionsUnit": null,
+    "activityLabel": "National coverage",
+    "voices": [
+      "lina-abara",
+      "ximena-ortiz",
+      "ines-marsh"
+    ]
+  },
+  {
+    "_id": "culture-1",
+    "tabId": "culture",
+    "order": 25,
+    "topic": "Independent film festival lineup",
+    "description": "The festival announces its official selection with 60 international premieres.",
+    "media": null,
+    "mediaAlt": null,
+    "mentionsCount": null,
+    "mentionsUnit": null,
+    "activityLabel": "National coverage",
+    "voices": [
+      "laura-bright",
+      "joel-nakamura",
+      "rita-hoffman"
+    ]
+  },
+  {
+    "_id": "culture-2",
+    "tabId": "culture",
+    "order": 26,
+    "topic": "Virtual book club launches",
+    "description": "The public library network schedules monthly sessions on Latin American fiction.",
+    "media": "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=400&q=80",
+    "mediaAlt": "People on a video call together while reading at home.",
+    "mentionsCount": 8367,
+    "mentionsUnit": "updates",
+    "activityLabel": null,
+    "voices": [
+      "joel-nakamura",
+      "diego-lang",
+      "gabriela-cortes"
+    ]
+  },
+  {
+    "_id": "culture-3",
+    "tabId": "culture",
+    "order": 27,
+    "topic": "Outdoor music series returns",
+    "description": "The city books acoustic sets on landmark rooftop terraces through the season.",
+    "media": null,
+    "mediaAlt": null,
+    "mentionsCount": 5217,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
+    "voices": [
+      "diego-lang",
+      "laura-bright",
+      "ximena-ortiz"
+    ]
+  },
+  {
+    "_id": "culture-4",
+    "tabId": "culture",
+    "order": 28,
+    "topic": "New memorial murals unveiled",
+    "description": "The city adds ten pieces to its street-art route honoring historic journalists.",
+    "media": null,
+    "mediaAlt": null,
+    "mentionsCount": 4272,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
+    "voices": [
+      "joel-nakamura",
+      "laura-bright",
+      "rita-hoffman"
+    ]
+  },
+  {
+    "_id": "culture-5",
+    "tabId": "culture",
+    "order": 29,
+    "topic": "Neighborhood audiovisual archive",
+    "description": "A local archive digitizes resident interviews and folds them into the municipal collection.",
+    "media": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=400&q=80",
+    "mediaAlt": "Archivists reviewing photographic material in an archive room.",
+    "mentionsCount": 7992,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
+    "voices": [
+      "ricardo-finch",
+      "ines-marsh",
+      "sergio-cruz"
+    ]
+  },
+  {
+    "_id": "sports-spotlight",
+    "tabId": "sports",
+    "order": 30,
+    "topic": "Women’s futsal league final",
+    "description": "The federation streams the final in full HD with live stats and commentary.",
+    "media": "https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=400&q=80",
+    "mediaAlt": "A women’s team celebrating a goal in front of their fans.",
+    "mentionsCount": 10230,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
+    "voices": [
+      "diego-lang",
+      "ricardo-finch",
       "marco-villalba"
     ]
   },
   {
-    "_id": "deportes-5",
+    "_id": "sports-1",
     "tabId": "sports",
-    "order": 35,
-    "topic": "Liga fantasy profesional",
-    "description": "Los usuarios de la LNFS comparten estadísticas colaborativas y proyecciones jornada a jornada.",
+    "order": 31,
+    "topic": "Metropolitan league final",
+    "description": "The home club claims the title with a 3-2 win in a closely fought final.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 8200,
-    "mentionsUnit": "menciones",
+    "mentionsCount": 6014,
+    "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "sergio-ruiz",
-      "joel-patino",
-      "andres-gil"
+      "sergio-cruz",
+      "laura-bright",
+      "joel-nakamura"
+    ]
+  },
+  {
+    "_id": "sports-2",
+    "tabId": "sports",
+    "order": 32,
+    "topic": "Charity cycling route",
+    "description": "More than 2,000 riders complete the mountain route to raise funds for pediatric cancer research.",
+    "media": "https://images.unsplash.com/photo-1525104885119-8806dd94ad58?auto=format&fit=crop&w=400&q=80",
+    "mediaAlt": "A pack of cyclists riding along a mountain road.",
+    "mentionsCount": 14204,
+    "mentionsUnit": "updates",
+    "activityLabel": null,
+    "voices": [
+      "joel-nakamura",
+      "marco-villalba",
+      "sergio-cruz"
+    ]
+  },
+  {
+    "_id": "sports-3",
+    "tabId": "sports",
+    "order": 33,
+    "topic": "Youth academy promotion",
+    "description": "The women’s youth squad moves up a division after an unbeaten season.",
+    "media": "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=400&q=80",
+    "mediaAlt": "Young players gathered around their coach.",
+    "mentionsCount": null,
+    "mentionsUnit": null,
+    "activityLabel": "National coverage",
+    "voices": [
+      "diego-lang",
+      "sergio-cruz",
+      "lina-abara"
+    ]
+  },
+  {
+    "_id": "sports-4",
+    "tabId": "sports",
+    "order": 34,
+    "topic": "Gym scheduling expands",
+    "description": "The regional authority extends evening access for school clubs and municipal leagues.",
+    "media": null,
+    "mediaAlt": null,
+    "mentionsCount": 11623,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
+    "voices": [
+      "gabriela-cortes",
+      "santi-duarte",
+      "andres-vega"
+    ]
+  },
+  {
+    "_id": "sports-5",
+    "tabId": "sports",
+    "order": 35,
+    "topic": "Fantasy league goes collaborative",
+    "description": "League users are sharing crowd-sourced stats and matchday projections.",
+    "media": null,
+    "mediaAlt": null,
+    "mentionsCount": 26679,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
+    "voices": [
+      "sergio-cruz",
+      "ximena-ortiz",
+      "ricardo-finch"
     ]
   }
 ]
