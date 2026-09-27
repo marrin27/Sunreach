@@ -1,193 +1,498 @@
 [
   {
-    "_id": "847dbd5bd4ffc136fea0e2e2",
-    "displayName": "Alertcreator Live",
-    "handle": "@Alertcreator",
-    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/04/055c5bbf67d11c2cc56a7bf13d52eca0.jpg",
+    "_id": "796c93fbe5e92a9c963d8a26",
+    "displayName": "Dailyobject",
+    "handle": "@Dailyobject",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/10/9bc376f65f83ad6a82b5a902905c57b4.jpg",
     "isVerified": false,
-    "coverImage": "http://localhost:8000/simulated-media/images/2026/08/2eca143dd0c10c5fc46f31852b0af2af.jpg",
-    "coverAlt": "Concert stage lit up at dusk in an urban setting.",
-    "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
-    "location": "London · Hackney",
-    "website": null,
-    "joined": { "month": "September", "year": 2019 },
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/05/a0c973b92e4f27b7de7da0ff6a4819ec.jpg",
+    "coverAlt": "Panoramic city skyline under a cloudy sky.",
+    "bio": "Community-run station linking coastal neighborhoods through weather and cultural alerts.",
+    "location": "Sydney · Newtown",
+    "website": "dailyobject.net",
+    "joined": "",
     "stats": {
-      "following": 168,
-      "followers": 41938,
-      "news": 2454,
-      "highlights": 33
+      "following": 495,
+      "followers": 226094,
+      "news": 3747,
+      "highlights": 43
     },
-    "reputation": 64,
-    "highlights": [],
-    "tags": [
-      "Global coverage"
+    "reputation": 82,
+    "highlights": [
+      "Open-data energy consumption dashboard",
+      "Live coverage desk for regional emergencies"
     ],
-    "handleNormalized": "alertcreator",
-    "email": "alertcreator@news-social.local",
-    "emailNormalized": "alertcreator@news-social.local",
-    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "tags": [
+      "Open data",
+      "Climate alerts",
+      "Public transit",
+      "Wildlife & nature"
+    ],
+    "handleNormalized": "dailyobject",
+    "email": "dailyobject@news-social.local",
+    "emailNormalized": "dailyobject@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
     "isActive": true
   },
   {
-    "_id": "536ef68d6d6751de5b051561",
-    "displayName": "Livesailor Network",
-    "handle": "@Livesailor",
-    "avatarUrl": null,
+    "_id": "2288170b87742cac71f4b405",
+    "displayName": "Monitortackle Collective",
+    "handle": "@Monitortackle",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/10/2264d6ac610fccdc1bf017f0cb2b294f.jpg",
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Collaborative, real-time journalism covering summits, urban alerts and live fact-checks.",
+    "location": "",
+    "website": null,
+    "joined": "Member since June 2017",
+    "stats": {
+      "following": 39,
+      "followers": 90,
+      "news": 32,
+      "highlights": 0
+    },
+    "reputation": 7,
+    "highlights": [
+      "Open-data energy consumption dashboard",
+      "Flagship investigative series on housing costs",
+      "Cross-agency alert system integrated with city transit",
+      "Award-winning accessible transit dashboard"
+    ],
+    "tags": [
+      "Community networks",
+      "Citizen science"
+    ],
+    "handleNormalized": "monitortackle",
+    "email": "monitortackle@news-social.local",
+    "emailNormalized": "monitortackle@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "652b340ac02306825b139245",
+    "displayName": "Gridprinter Network",
+    "handle": "@Gridprinter",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/03/ac2f9d4617413352da4ead3825cba5d1.jpg",
     "isVerified": true,
     "coverImage": null,
     "coverAlt": "",
     "bio": "Cultural collective spotlighting independent music, art and pop-up events citywide.",
-    "location": "Boston · Jamaica Plain",
-    "website": "livesailor.net",
-    "joined": { "month": "May", "year": 2016 },
+    "location": "Dublin · Temple Bar",
+    "website": "gridprinter.media",
+    "joined": "Joined September 2024",
     "stats": {
-      "following": 18,
-      "followers": 153,
-      "news": 6,
-      "highlights": 2
-    },
-    "reputation": 44,
-    "highlights": [],
-    "tags": [
-      "Street culture",
-      "Public transit"
-    ],
-    "handleNormalized": "livesailor",
-    "email": "livesailor@news-social.local",
-    "emailNormalized": "livesailor@news-social.local",
-    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
-    "isActive": true
-  },
-  {
-    "_id": "6be11f62ccfb1a1c256b23a8",
-    "displayName": "Watchnewsstand Collective",
-    "handle": "@Watchnewsstand",
-    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/10/1a67a63bb955b2d3e3ca3c574ac8ef98.jpg",
-    "isVerified": false,
-    "coverImage": "http://localhost:8000/simulated-media/images/2026/04/f42c11dcb74538aae7e1d6dfcaab1330.jpg",
-    "coverAlt": "Radio studio with microphones facing a city-view window.",
-    "bio": "Independent outlet covering local politics, housing and everyday city life.",
-    "location": "Manchester · Northern Quarter",
-    "website": null,
-    "joined": { "month": "November", "year": 2022 },
-    "stats": {
-      "following": 25,
-      "followers": 24,
-      "news": 3,
+      "following": 26,
+      "followers": 101,
+      "news": 17,
       "highlights": 1
     },
-    "reputation": 113,
+    "reputation": 34,
+    "highlights": [],
+    "tags": [
+      "Collaborative networks"
+    ],
+    "handleNormalized": "gridprinter",
+    "email": "gridprinter@news-social.local",
+    "emailNormalized": "gridprinter@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "90149d4c005865ee495922f9",
+    "displayName": "Forumskeleton Collective",
+    "handle": "@Forumskeleton",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/09/6121b0c6d789e67cfffbf3256e6f9d85.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/05/ccfb88434cc6f4b3debb8d80f517acc3.jpg",
+    "coverAlt": "Community assembly inside a neighborhood center.",
+    "bio": "Neighborhood collective coordinating block-level alerts and tracking public services.",
+    "location": "Dublin · Temple Bar",
+    "website": "forumskeleton.org",
+    "joined": "Member since August 2022",
+    "stats": {
+      "following": 379,
+      "followers": 71764,
+      "news": 1128,
+      "highlights": 20
+    },
+    "reputation": 32,
     "highlights": [
-      "Flagship investigative series on housing costs",
-      "Weekly open community assemblies",
-      "Cross-agency alert system integrated with city transit",
-      "Live coverage desk for regional emergencies"
+      "Cross-agency alert system integrated with city transit"
+    ],
+    "tags": [],
+    "handleNormalized": "forumskeleton",
+    "email": "forumskeleton@news-social.local",
+    "emailNormalized": "forumskeleton@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": false
+  },
+  {
+    "_id": "a8952a4ac120597e2e7220e6",
+    "displayName": "Signalbasket Community",
+    "handle": "@Signalbasket",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/06/4f579d22ec758174111ea3d2f4c732d7.jpg",
+    "coverAlt": "Radio studio with microphones facing a city-view window.",
+    "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
+    "location": "Denver · RiNo",
+    "website": null,
+    "joined": "Member since October 2015",
+    "stats": {
+      "following": 954,
+      "followers": 183573,
+      "news": 5593,
+      "highlights": 25
+    },
+    "reputation": 58,
+    "highlights": [
+      "Citizen reporter network spanning a dozen districts",
+      "Interactive map of community climate shelters"
     ],
     "tags": [
-      "Emergency response",
-      "Global coverage",
-      "Maritime alerts"
+      "Climate alerts"
     ],
-    "handleNormalized": "watchnewsstand",
-    "email": "watchnewsstand@news-social.local",
-    "emailNormalized": "watchnewsstand@news-social.local",
-    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "handleNormalized": "signalbasket",
+    "email": "signalbasket@news-social.local",
+    "emailNormalized": "signalbasket@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
     "isActive": true
   },
   {
-    "_id": "7dbac23a6f669340a1d09104",
-    "displayName": "Forumhyena Community",
-    "handle": "@Forumhyena",
-    "avatarUrl": null,
+    "_id": "1b0d5d95216687e6d6d32ad6",
+    "displayName": "Mobilityrequest Community",
+    "handle": "@Mobilityrequest",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/08/5aff465d98ee469b985020e191159d44.jpg",
     "isVerified": false,
-    "coverImage": "http://localhost:8000/simulated-media/images/2026/05/71ed075374554222dc2c88833dde5e4b.jpg",
-    "coverAlt": "Radio studio with microphones facing a city-view window.",
-    "bio": "Collaborative, real-time journalism covering summits, urban alerts and live fact-checks.",
-    "location": "Manchester · Northern Quarter",
-    "website": "forumhyena.com",
-    "joined": { "month": "April", "year": 2015 },
-    "stats": {
-      "following": 249,
-      "followers": 3500,
-      "news": 529,
-      "highlights": 14
-    },
-    "reputation": 44,
-    "highlights": [
-      "Weekly open community assemblies",
-      "Citizen reporter network spanning a dozen districts",
-      "Flagship investigative series on housing costs"
-    ],
-    "tags": [],
-    "handleNormalized": "forumhyena",
-    "email": "forumhyena@news-social.local",
-    "emailNormalized": "forumhyena@news-social.local",
-    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
-    "isActive": true
-  },
-  {
-    "_id": "573f0938f50513a51aa82288",
-    "displayName": "Alertmortise",
-    "handle": "@Alertmortise",
-    "avatarUrl": null,
-    "isVerified": false,
-    "coverImage": null,
-    "coverAlt": "",
-    "bio": "",
-    "location": "",
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/08/8cc35914b99e97420d0ca6c531568f0e.jpg",
+    "coverAlt": "Panoramic city skyline under a cloudy sky.",
+    "bio": "Cultural collective spotlighting independent music, art and pop-up events citywide.",
+    "location": "London · Hackney",
     "website": null,
-    "joined": "",
-    "stats": {
-      "following": 0,
-      "followers": 0,
-      "news": 0,
-      "highlights": 0
-    },
-    "reputation": 0,
-    "highlights": [],
-    "tags": [],
-    "handleNormalized": "alertmortise",
-    "email": "alertmortise@news-social.local",
-    "emailNormalized": "alertmortise@news-social.local",
-    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
-    "isActive": true
-  },
-  {
-    "_id": "73524899bc37bf5d51ba67b5",
-    "displayName": "Mobilitydress Network",
-    "handle": "@Mobilitydress",
-    "avatarUrl": null,
-    "isVerified": false,
-    "coverImage": "http://localhost:8000/simulated-media/images/2026/06/b3891f3dfc16fade30918b327b172664.jpg",
-    "coverAlt": "Flooded street with volunteers directing traffic.",
-    "bio": "Collaborative, real-time journalism covering summits, urban alerts and live fact-checks.",
-    "location": "Vancouver · Mount Pleasant",
-    "website": "mobilitydress.io",
-    "joined": "",
+    "joined": "Member since December 2023",
     "stats": {
       "following": 39,
-      "followers": 115,
-      "news": 49,
-      "highlights": 3
+      "followers": 98,
+      "news": 24,
+      "highlights": 1
     },
-    "reputation": 69,
+    "reputation": 79,
     "highlights": [],
     "tags": [
+      "Citizen science",
       "Emergency response",
-      "Collaborative networks",
-      "Fact-checking",
       "Accessibility"
     ],
-    "handleNormalized": "mobilitydress",
-    "email": "mobilitydress@news-social.local",
-    "emailNormalized": "mobilitydress@news-social.local",
-    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "handleNormalized": "mobilityrequest",
+    "email": "mobilityrequest@news-social.local",
+    "emailNormalized": "mobilityrequest@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
     "isActive": true
   },
   {
-    "_id": "009389d6b1336d7e6ae41843",
-    "displayName": "Gridbathrobe",
-    "handle": "@Gridbathrobe",
+    "_id": "b2f82e67447f2a6a36da5f43",
+    "displayName": "Climateslide Collective",
+    "handle": "@Climateslide",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/10/7dfeb3a3b3ce6f82d364c464423c933f.jpg",
+    "isVerified": true,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Grassroots climate watch tracking flooding, heatwaves and storm response across boroughs.",
+    "location": "New York · Brooklyn",
+    "website": "climateslide.net",
+    "joined": "Member since May 2014",
+    "stats": {
+      "following": 91,
+      "followers": 9402,
+      "news": 267,
+      "highlights": 7
+    },
+    "reputation": 70,
+    "highlights": [
+      "Interactive map of community climate shelters",
+      "Citizen reporter network spanning a dozen districts",
+      "Verified breaking alerts in under 8 minutes"
+    ],
+    "tags": [
+      "Accessibility",
+      "Street culture",
+      "Community networks",
+      "Public health"
+    ],
+    "handleNormalized": "climateslide",
+    "email": "climateslide@news-social.local",
+    "emailNormalized": "climateslide@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "f2bba62c6982c775e067e427",
+    "displayName": "Relieffinding",
+    "handle": "@Relieffinding",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/10/544de8fcc0a62b10e3d52c92726a4e03.jpg",
+    "isVerified": true,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/10/4d29f7056c2ae473d1a590b4108f46ba.jpg",
+    "coverAlt": "Newsroom with monitors showing live charts and maps.",
+    "bio": "Open-data collective visualizing energy, transit and air-quality trends for the region.",
+    "location": "Melbourne · Fitzroy",
+    "website": "relieffinding.com",
+    "joined": "Member since May 2020",
+    "stats": {
+      "following": 138,
+      "followers": 7724,
+      "news": 103,
+      "highlights": 7
+    },
+    "reputation": 83,
+    "highlights": [
+      "Award-winning accessible transit dashboard",
+      "Live coverage desk for regional emergencies",
+      "Volunteer emergency channel with a 6-minute average response"
+    ],
+    "tags": [
+      "Street culture",
+      "Citizen science",
+      "Public health"
+    ],
+    "handleNormalized": "relieffinding",
+    "email": "relieffinding@news-social.local",
+    "emailNormalized": "relieffinding@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "669134063c8da05702879d27",
+    "displayName": "Communitymidwife",
+    "handle": "@Communitymidwife",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Neighborhood collective coordinating block-level alerts and tracking public services.",
+    "location": "Seattle · Capitol Hill",
+    "website": "communitymidwife.io",
+    "joined": "Joined October 2022",
+    "stats": {
+      "following": 18,
+      "followers": 216,
+      "news": 41,
+      "highlights": 1
+    },
+    "reputation": 82,
+    "highlights": [
+      "Award-winning accessible transit dashboard",
+      "Interactive map of community climate shelters",
+      "Cross-agency alert system integrated with city transit"
+    ],
+    "tags": [
+      "Accessibility",
+      "Urban mobility",
+      "Coastal volunteering"
+    ],
+    "handleNormalized": "communitymidwife",
+    "email": "communitymidwife@news-social.local",
+    "emailNormalized": "communitymidwife@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "7afe1658711c79b51d8038d0",
+    "displayName": "Culturegallery",
+    "handle": "@Culturegallery",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/12/901345d86cff7beab18596d99137a998.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/03/1b613a9d5e5ac0c429c72f4b1c549323.jpg",
+    "coverAlt": "Radio studio with microphones facing a city-view window.",
+    "bio": "Independent outlet covering local politics, housing and everyday city life.",
+    "location": "Berlin · Kreuzberg",
+    "website": "culturegallery.com",
+    "joined": "Member since September 2021",
+    "stats": {
+      "following": 197,
+      "followers": 17297,
+      "news": 2325,
+      "highlights": 31
+    },
+    "reputation": 19,
+    "highlights": [
+      "Volunteer emergency channel with a 6-minute average response"
+    ],
+    "tags": [
+      "Street culture",
+      "Housing",
+      "Maritime alerts"
+    ],
+    "handleNormalized": "culturegallery",
+    "email": "culturegallery@news-social.local",
+    "emailNormalized": "culturegallery@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "a37ac754df27b9e90badaa04",
+    "displayName": "Climateplastic Collective",
+    "handle": "@Climateplastic",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/06/ff6b62c02baf58651a34cba3573e2d04.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/02/4cddc0256fe9faee4a20242fd793d0a2.jpg",
+    "coverAlt": "Panoramic city skyline under a cloudy sky.",
+    "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
+    "location": "London · Hackney",
+    "website": "climateplastic.net",
+    "joined": "Member since September 2016",
+    "stats": {
+      "following": 239,
+      "followers": 10016,
+      "news": 449,
+      "highlights": 15
+    },
+    "reputation": 21,
+    "highlights": [
+      "Live coverage desk for regional emergencies",
+      "Cross-agency alert system integrated with city transit",
+      "Flagship investigative series on housing costs",
+      "Citizen reporter network spanning a dozen districts"
+    ],
+    "tags": [],
+    "handleNormalized": "climateplastic",
+    "email": "climateplastic@news-social.local",
+    "emailNormalized": "climateplastic@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "e140cff5742d034fc9b2e8ca",
+    "displayName": "Climatehabit Collective",
+    "handle": "@Climatehabit",
+    "avatarUrl": null,
+    "isVerified": true,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/10/b8545f49912c5c1e0d2de5b86d654c45.jpg",
+    "coverAlt": "Community assembly inside a neighborhood center.",
+    "bio": "Neighborhood collective coordinating block-level alerts and tracking public services.",
+    "location": "",
+    "website": "climatehabit.com",
+    "joined": "Member since August 2017",
+    "stats": {
+      "following": 61,
+      "followers": 2192,
+      "news": 87,
+      "highlights": 4
+    },
+    "reputation": 34,
+    "highlights": [],
+    "tags": [
+      "Citizen science"
+    ],
+    "handleNormalized": "climatehabit",
+    "email": "climatehabit@news-social.local",
+    "emailNormalized": "climatehabit@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": false
+  },
+  {
+    "_id": "90078f1c4ca33c80e6d1c3fc",
+    "displayName": "Dailymiddle Live",
+    "handle": "@Dailymiddle",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/09/71a9e05e6944091c15caa683a03ff268.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/09/694398ba3f53fd9bafe0cd0f83194475.jpg",
+    "coverAlt": "Radio studio with microphones facing a city-view window.",
+    "bio": "Neighborhood collective coordinating block-level alerts and tracking public services.",
+    "location": "",
+    "website": "dailymiddle.com",
+    "joined": "Member since June 2022",
+    "stats": {
+      "following": 247,
+      "followers": 14609,
+      "news": 323,
+      "highlights": 13
+    },
+    "reputation": 66,
+    "highlights": [
+      "Verified breaking alerts in under 8 minutes"
+    ],
+    "tags": [
+      "Climate alerts"
+    ],
+    "handleNormalized": "dailymiddle",
+    "email": "dailymiddle@news-social.local",
+    "emailNormalized": "dailymiddle@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "dd7254fb3a63730d7ecd0434",
+    "displayName": "Dataeffector",
+    "handle": "@Dataeffector",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Independent outlet covering local politics, housing and everyday city life.",
+    "location": "Toronto · Kensington Market",
+    "website": null,
+    "joined": "Member since November 2013",
+    "stats": {
+      "following": 155,
+      "followers": 3938,
+      "news": 131,
+      "highlights": 5
+    },
+    "reputation": 31,
+    "highlights": [
+      "Interactive map of community climate shelters",
+      "Award-winning accessible transit dashboard",
+      "Weekly open community assemblies",
+      "Cross-agency alert system integrated with city transit"
+    ],
+    "tags": [
+      "Climate alerts"
+    ],
+    "handleNormalized": "dataeffector",
+    "email": "dataeffector@news-social.local",
+    "emailNormalized": "dataeffector@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "8f7fdadc69bdce941b1dc8fc",
+    "displayName": "Reliefairline Community",
+    "handle": "@Reliefairline",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/06/8a7edb26d359cf45d30bff316345e3ce.jpg",
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
+    "location": "Melbourne · Fitzroy",
+    "website": "reliefairline.media",
+    "joined": "Member since October 2020",
+    "stats": {
+      "following": 187,
+      "followers": 13987,
+      "news": 413,
+      "highlights": 12
+    },
+    "reputation": 4,
+    "highlights": [
+      "Volunteer emergency channel with a 6-minute average response",
+      "Open-data energy consumption dashboard",
+      "Award-winning accessible transit dashboard",
+      "Citizen reporter network spanning a dozen districts"
+    ],
+    "tags": [
+      "Community networks"
+    ],
+    "handleNormalized": "reliefairline",
+    "email": "reliefairline@news-social.local",
+    "emailNormalized": "reliefairline@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "0bcba3ff044d81e9270e2fca",
+    "displayName": "Cultureethyl",
+    "handle": "@Cultureethyl",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -205,139 +510,1408 @@
     "reputation": 0,
     "highlights": [],
     "tags": [],
-    "handleNormalized": "gridbathrobe",
-    "email": "gridbathrobe@news-social.local",
-    "emailNormalized": "gridbathrobe@news-social.local",
-    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "handleNormalized": "cultureethyl",
+    "email": "cultureethyl@news-social.local",
+    "emailNormalized": "cultureethyl@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
     "isActive": true
   },
   {
-    "_id": "24eff07b0fdc3d13968d0abf",
-    "displayName": "Mobilitydividend",
-    "handle": "@Mobilitydividend",
-    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/02/d4498d040c8eb6e85e9be19280439694.jpg",
+    "_id": "6b868d50def03526f4ee9c1a",
+    "displayName": "Datatshirt Community",
+    "handle": "@Datatshirt",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/08/37b9d7f995b133b16ae2b8f446d18377.jpg",
     "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/07/fc0ef226cda3b4612af1742305e456d7.jpg",
+    "coverAlt": "Newsroom with monitors showing live charts and maps.",
+    "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
+    "location": "Sydney · Newtown",
+    "website": "datatshirt.net",
+    "joined": "Member since October 2013",
+    "stats": {
+      "following": 31,
+      "followers": 148,
+      "news": 38,
+      "highlights": 2
+    },
+    "reputation": 98,
+    "highlights": [],
+    "tags": [
+      "Emergency response"
+    ],
+    "handleNormalized": "datatshirt",
+    "email": "datatshirt@news-social.local",
+    "emailNormalized": "datatshirt@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "888621861dd5bbbbce3934e2",
+    "displayName": "Frontlineadrenalin Network",
+    "handle": "@Frontlineadrenalin",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/09/8950374cb32c8e0381a2f148275db2fe.jpg",
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Grassroots climate watch tracking flooding, heatwaves and storm response across boroughs.",
+    "location": "Dublin · Temple Bar",
+    "website": "frontlineadrenalin.io",
+    "joined": "Member since January 2019",
+    "stats": {
+      "following": 214,
+      "followers": 9439,
+      "news": 786,
+      "highlights": 15
+    },
+    "reputation": 54,
+    "highlights": [],
+    "tags": [
+      "Local journalism",
+      "Accessibility"
+    ],
+    "handleNormalized": "frontlineadrenalin",
+    "email": "frontlineadrenalin@news-social.local",
+    "emailNormalized": "frontlineadrenalin@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "b30a63e526950b219f582fbe",
+    "displayName": "Gridsandbar Collective",
+    "handle": "@Gridsandbar",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/0d301f25c2510ea6a8541fda5b7ccfce.jpg",
+    "isVerified": true,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/12/540039bd1ef81f337ef49d72fd883313.jpg",
+    "coverAlt": "Panoramic city skyline under a cloudy sky.",
+    "bio": "Community-run station linking coastal neighborhoods through weather and cultural alerts.",
+    "location": "Sydney · Newtown",
+    "website": "gridsandbar.io",
+    "joined": "Member since December 2020",
+    "stats": {
+      "following": 209,
+      "followers": 40657,
+      "news": 520,
+      "highlights": 17
+    },
+    "reputation": 115,
+    "highlights": [
+      "Cross-agency alert system integrated with city transit",
+      "Weekly open community assemblies"
+    ],
+    "tags": [
+      "Community networks",
+      "Housing",
+      "Neighborhood safety",
+      "Street culture"
+    ],
+    "handleNormalized": "gridsandbar",
+    "email": "gridsandbar@news-social.local",
+    "emailNormalized": "gridsandbar@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "9f0666a344456d330bec14c1",
+    "displayName": "Signalcreator Collective",
+    "handle": "@Signalcreator",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/02/30ce7d5b7b69db7700957f429724063c.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/02/2d9032ef6f6563d3ad42d8f82cfa2dc0.jpg",
+    "coverAlt": "Community assembly inside a neighborhood center.",
+    "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
+    "location": "Denver · RiNo",
+    "website": "signalcreator.org",
+    "joined": "Member since July 2016",
+    "stats": {
+      "following": 447,
+      "followers": 213196,
+      "news": 3618,
+      "highlights": 55
+    },
+    "reputation": 26,
+    "highlights": [],
+    "tags": [
+      "Neighborhood safety",
+      "Global coverage",
+      "Wildlife & nature",
+      "Fact-checking"
+    ],
+    "handleNormalized": "signalcreator",
+    "email": "signalcreator@news-social.local",
+    "emailNormalized": "signalcreator@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "49a1a1ceba4fdc0fe59b55cb",
+    "displayName": "Hubcoin",
+    "handle": "@Hubcoin",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/9c4407cbd1f8456a7ad1090f0af1fcda.jpg",
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Citizen team cross-referencing transit, bike and pedestrian data to flag incidents early.",
+    "location": "",
+    "website": "hubcoin.media",
+    "joined": "Member since July 2022",
+    "stats": {
+      "following": 383,
+      "followers": 47636,
+      "news": 763,
+      "highlights": 33
+    },
+    "reputation": 72,
+    "highlights": [
+      "Cross-agency alert system integrated with city transit",
+      "Interactive map of community climate shelters",
+      "Award-winning accessible transit dashboard"
+    ],
+    "tags": [
+      "Public health",
+      "Wildlife & nature"
+    ],
+    "handleNormalized": "hubcoin",
+    "email": "hubcoin@news-social.local",
+    "emailNormalized": "hubcoin@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "41bb33b5a56a586d75d81503",
+    "displayName": "Livewhale Community",
+    "handle": "@Livewhale",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/05/38a927bc01725c7800c1ec7926336301.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/11/bbac85c53b221aa396c262f11f356049.jpg",
+    "coverAlt": "Flooded street with volunteers directing traffic.",
+    "bio": "Open-data collective visualizing energy, transit and air-quality trends for the region.",
+    "location": "Toronto · Kensington Market",
+    "website": null,
+    "joined": "Member since April 2019",
+    "stats": {
+      "following": 14,
+      "followers": 53,
+      "news": 9,
+      "highlights": 0
+    },
+    "reputation": 68,
+    "highlights": [
+      "Cross-agency alert system integrated with city transit",
+      "Weekly open community assemblies"
+    ],
+    "tags": [
+      "Community networks",
+      "Citizen science",
+      "Fact-checking",
+      "Wildlife & nature"
+    ],
+    "handleNormalized": "livewhale",
+    "email": "livewhale@news-social.local",
+    "emailNormalized": "livewhale@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "871522c6c2a4108a3ded8618",
+    "displayName": "Forumfarmer Live",
+    "handle": "@Forumfarmer",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Citizen team cross-referencing transit, bike and pedestrian data to flag incidents early.",
+    "location": "Toronto · Kensington Market",
+    "website": "forumfarmer.media",
+    "joined": "",
+    "stats": {
+      "following": 226,
+      "followers": 11182,
+      "news": 249,
+      "highlights": 4
+    },
+    "reputation": 70,
+    "highlights": [
+      "Interactive map of community climate shelters",
+      "Verified breaking alerts in under 8 minutes",
+      "Weekly open community assemblies",
+      "Volunteer emergency channel with a 6-minute average response"
+    ],
+    "tags": [],
+    "handleNormalized": "forumfarmer",
+    "email": "forumfarmer@news-social.local",
+    "emailNormalized": "forumfarmer@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "8b04db526644ff37fa05ad4b",
+    "displayName": "Climateshipper Collective",
+    "handle": "@Climateshipper",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/09/7d710cf8659c8441f8186c0dc2fe394d.jpg",
+    "coverAlt": "Concert stage lit up at dusk in an urban setting.",
+    "bio": "Citizen team cross-referencing transit, bike and pedestrian data to flag incidents early.",
+    "location": "Amsterdam · De Pijp",
+    "website": null,
+    "joined": "Member since June 2014",
+    "stats": {
+      "following": 315,
+      "followers": 54334,
+      "news": 1397,
+      "highlights": 25
+    },
+    "reputation": 117,
+    "highlights": [
+      "Citizen reporter network spanning a dozen districts",
+      "Open-data energy consumption dashboard",
+      "Weekly open community assemblies"
+    ],
+    "tags": [
+      "Energy"
+    ],
+    "handleNormalized": "climateshipper",
+    "email": "climateshipper@news-social.local",
+    "emailNormalized": "climateshipper@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "21d8254169f092a89b5bd114",
+    "displayName": "Watchbirth Community",
+    "handle": "@Watchbirth",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Grassroots climate watch tracking flooding, heatwaves and storm response across boroughs.",
+    "location": "New York · Brooklyn",
+    "website": "watchbirth.media",
+    "joined": "Member since October 2022",
+    "stats": {
+      "following": 34,
+      "followers": 216,
+      "news": 23,
+      "highlights": 4
+    },
+    "reputation": 33,
+    "highlights": [
+      "Verified breaking alerts in under 8 minutes",
+      "Flagship investigative series on housing costs",
+      "Cross-agency alert system integrated with city transit"
+    ],
+    "tags": [],
+    "handleNormalized": "watchbirth",
+    "email": "watchbirth@news-social.local",
+    "emailNormalized": "watchbirth@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "90f25cc1a968c00723bb4d0c",
+    "displayName": "Reliefgradient Live",
+    "handle": "@Reliefgradient",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
+    "location": "Sydney · Newtown",
+    "website": "reliefgradient.io",
+    "joined": "Member since July 2018",
+    "stats": {
+      "following": 176,
+      "followers": 75357,
+      "news": 1627,
+      "highlights": 28
+    },
+    "reputation": 65,
+    "highlights": [],
+    "tags": [
+      "Maritime alerts",
+      "Climate alerts"
+    ],
+    "handleNormalized": "reliefgradient",
+    "email": "reliefgradient@news-social.local",
+    "emailNormalized": "reliefgradient@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "a441f7828a87daefce1afa62",
+    "displayName": "Radiomilestone",
+    "handle": "@Radiomilestone",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/04/04c870d8a795a9e04e7bf255534ffbf5.jpg",
+    "coverAlt": "Newsroom with monitors showing live charts and maps.",
+    "bio": "Open-data collective visualizing energy, transit and air-quality trends for the region.",
+    "location": "Berlin · Kreuzberg",
+    "website": "radiomilestone.media",
+    "joined": "Member since May 2016",
+    "stats": {
+      "following": 167,
+      "followers": 32160,
+      "news": 1033,
+      "highlights": 15
+    },
+    "reputation": 85,
+    "highlights": [
+      "Cross-agency alert system integrated with city transit",
+      "Volunteer emergency channel with a 6-minute average response",
+      "Interactive map of community climate shelters"
+    ],
+    "tags": [
+      "Local journalism",
+      "Coastal volunteering",
+      "Collaborative networks",
+      "Maritime alerts"
+    ],
+    "handleNormalized": "radiomilestone",
+    "email": "radiomilestone@news-social.local",
+    "emailNormalized": "radiomilestone@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "6faf7bb68a228e0accbd2a3f",
+    "displayName": "Reliefcoliseum Collective",
+    "handle": "@Reliefcoliseum",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/02/00963b4b16d3bd20f538cc042cece930.jpg",
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
+    "location": "Seattle · Capitol Hill",
+    "website": null,
+    "joined": "Joined August 2019",
+    "stats": {
+      "following": 379,
+      "followers": 77073,
+      "news": 1538,
+      "highlights": 10
+    },
+    "reputation": 32,
+    "highlights": [],
+    "tags": [
+      "Accessibility",
+      "Energy",
+      "Maritime alerts",
+      "Housing"
+    ],
+    "handleNormalized": "reliefcoliseum",
+    "email": "reliefcoliseum@news-social.local",
+    "emailNormalized": "reliefcoliseum@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "e5f452742f1fdef7326a7729",
+    "displayName": "Radiostep Live",
+    "handle": "@Radiostep",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/04/37a8d3e7c9e7d8f003825b87365557a0.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/07/ec19be00da246901cf386b86b20304e6.jpg",
+    "coverAlt": "Radio studio with microphones facing a city-view window.",
+    "bio": "Cultural collective spotlighting independent music, art and pop-up events citywide.",
+    "location": "Melbourne · Fitzroy",
+    "website": null,
+    "joined": "",
+    "stats": {
+      "following": 880,
+      "followers": 271280,
+      "news": 2061,
+      "highlights": 43
+    },
+    "reputation": 60,
+    "highlights": [
+      "Award-winning accessible transit dashboard",
+      "Volunteer emergency channel with a 6-minute average response"
+    ],
+    "tags": [],
+    "handleNormalized": "radiostep",
+    "email": "radiostep@news-social.local",
+    "emailNormalized": "radiostep@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "899b95397c915b796a8448ac",
+    "displayName": "Reliefomelet Collective",
+    "handle": "@Reliefomelet",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/70c946c76b95832594fae58d443534a5.jpg",
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Independent outlet covering local politics, housing and everyday city life.",
+    "location": "Dublin · Temple Bar",
+    "website": "reliefomelet.org",
+    "joined": "Member since February 2018",
+    "stats": {
+      "following": 212,
+      "followers": 7226,
+      "news": 474,
+      "highlights": 5
+    },
+    "reputation": 91,
+    "highlights": [],
+    "tags": [
+      "Public transit",
+      "Public health"
+    ],
+    "handleNormalized": "reliefomelet",
+    "email": "reliefomelet@news-social.local",
+    "emailNormalized": "reliefomelet@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "afc3c526022b4be8b0e47e82",
+    "displayName": "Monitororder Collective",
+    "handle": "@Monitororder",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/08/d7d090425a9cb4e2201c704bcb4f2d83.jpg",
+    "isVerified": true,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/12/806d83d8c96bc732a10faa7121db88b4.jpg",
+    "coverAlt": "Community assembly inside a neighborhood center.",
+    "bio": "Citizen team cross-referencing transit, bike and pedestrian data to flag incidents early.",
+    "location": "Austin · East Side",
+    "website": null,
+    "joined": "Member since April 2023",
+    "stats": {
+      "following": 79,
+      "followers": 7188,
+      "news": 97,
+      "highlights": 8
+    },
+    "reputation": 100,
+    "highlights": [
+      "Volunteer emergency channel with a 6-minute average response",
+      "Interactive map of community climate shelters"
+    ],
+    "tags": [
+      "Open data"
+    ],
+    "handleNormalized": "monitororder",
+    "email": "monitororder@news-social.local",
+    "emailNormalized": "monitororder@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "d66a2ef918f32c2f58bfa3a5",
+    "displayName": "Climatebathrobe",
+    "handle": "@Climatebathrobe",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/05/69c2eea6b7b82f4ba9c02f56db9d74c6.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/10/a291d6655c79245d1dfc78190f2336dd.jpg",
+    "coverAlt": "Flooded street with volunteers directing traffic.",
+    "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
+    "location": "",
+    "website": "climatebathrobe.org",
+    "joined": "Member since March 2014",
+    "stats": {
+      "following": 766,
+      "followers": 94692,
+      "news": 3395,
+      "highlights": 76
+    },
+    "reputation": 73,
+    "highlights": [
+      "Live coverage desk for regional emergencies"
+    ],
+    "tags": [],
+    "handleNormalized": "climatebathrobe",
+    "email": "climatebathrobe@news-social.local",
+    "emailNormalized": "climatebathrobe@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "e46b037efda709f46be9f1e8",
+    "displayName": "Hubstranger Live",
+    "handle": "@Hubstranger",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/10/2d40613ba07f8bb66c2455e413136cbc.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/09/727d700e9adb0068b8106a46d24f896a.jpg",
+    "coverAlt": "Radio studio with microphones facing a city-view window.",
+    "bio": "Independent outlet covering local politics, housing and everyday city life.",
+    "location": "",
+    "website": null,
+    "joined": "Member since August 2014",
+    "stats": {
+      "following": 49,
+      "followers": 7581,
+      "news": 608,
+      "highlights": 11
+    },
+    "reputation": 27,
+    "highlights": [
+      "Open-data energy consumption dashboard",
+      "Citizen reporter network spanning a dozen districts"
+    ],
+    "tags": [
+      "Street culture",
+      "Energy",
+      "Maritime alerts",
+      "Wildlife & nature"
+    ],
+    "handleNormalized": "hubstranger",
+    "email": "hubstranger@news-social.local",
+    "emailNormalized": "hubstranger@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": false
+  },
+  {
+    "_id": "9ac64a3c57d13925939054f0",
+    "displayName": "Climatenudge Community",
+    "handle": "@Climatenudge",
+    "avatarUrl": null,
+    "isVerified": true,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "",
+    "location": "Denver · RiNo",
+    "website": "climatenudge.org",
+    "joined": "Member since October 2022",
+    "stats": {
+      "following": 810,
+      "followers": 257091,
+      "news": 3523,
+      "highlights": 36
+    },
+    "reputation": 94,
+    "highlights": [
+      "Citizen reporter network spanning a dozen districts",
+      "Interactive map of community climate shelters"
+    ],
+    "tags": [
+      "Maritime alerts",
+      "Collaborative networks",
+      "Community networks",
+      "Fact-checking"
+    ],
+    "handleNormalized": "climatenudge",
+    "email": "climatenudge@news-social.local",
+    "emailNormalized": "climatenudge@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "5ab17945f5a24d51cbe5b81d",
+    "displayName": "Monitorarcade Network",
+    "handle": "@Monitorarcade",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/01/72ee8f701c1068dc4d42bd9d4c3ef292.jpg",
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
+    "location": "Berlin · Kreuzberg",
+    "website": "monitorarcade.coop",
+    "joined": "Member since March 2017",
+    "stats": {
+      "following": 290,
+      "followers": 22181,
+      "news": 2074,
+      "highlights": 29
+    },
+    "reputation": 31,
+    "highlights": [
+      "Live coverage desk for regional emergencies"
+    ],
+    "tags": [],
+    "handleNormalized": "monitorarcade",
+    "email": "monitorarcade@news-social.local",
+    "emailNormalized": "monitorarcade@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "e7d380b01621deb4966eb11d",
+    "displayName": "Dataravioli Collective",
+    "handle": "@Dataravioli",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/04/05415511f44f9fc0f291b73ad80ad1e2.jpg",
+    "isVerified": true,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Neighborhood collective coordinating block-level alerts and tracking public services.",
+    "location": "New York · Brooklyn",
+    "website": null,
+    "joined": "Member since April 2017",
+    "stats": {
+      "following": 230,
+      "followers": 177533,
+      "news": 4462,
+      "highlights": 40
+    },
+    "reputation": 97,
+    "highlights": [
+      "Open-data energy consumption dashboard"
+    ],
+    "tags": [
+      "Global coverage",
+      "Wildlife & nature"
+    ],
+    "handleNormalized": "dataravioli",
+    "email": "dataravioli@news-social.local",
+    "emailNormalized": "dataravioli@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "4567ff8b5a78b9b8461c4e19",
+    "displayName": "Gridmechanic",
+    "handle": "@Gridmechanic",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/12980d0427dd0e5ce2a2ce3f12a77143.jpg",
+    "isVerified": true,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/12/1117ecbcc5fd208f57705dacc919e4cc.jpg",
+    "coverAlt": "Newsroom with monitors showing live charts and maps.",
+    "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
+    "location": "London · Hackney",
+    "website": null,
+    "joined": "Member since December 2017",
+    "stats": {
+      "following": 841,
+      "followers": 287063,
+      "news": 5524,
+      "highlights": 59
+    },
+    "reputation": 77,
+    "highlights": [],
+    "tags": [
+      "Fact-checking",
+      "Wildlife & nature",
+      "Housing"
+    ],
+    "handleNormalized": "gridmechanic",
+    "email": "gridmechanic@news-social.local",
+    "emailNormalized": "gridmechanic@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "d135b8f50903d2eaf281a479",
+    "displayName": "Mobilitystrait Collective",
+    "handle": "@Mobilitystrait",
+    "avatarUrl": null,
+    "isVerified": true,
     "coverImage": null,
     "coverAlt": "",
     "bio": "Cultural collective spotlighting independent music, art and pop-up events citywide.",
     "location": "Chicago · Wicker Park",
-    "website": "mobilitydividend.com",
-    "joined": { "month": "October", "year": 2013 },
+    "website": "mobilitystrait.net",
+    "joined": "Member since August 2013",
     "stats": {
-      "following": 18,
-      "followers": 205,
+      "following": 297,
+      "followers": 70376,
+      "news": 723,
+      "highlights": 32
+    },
+    "reputation": 59,
+    "highlights": [
+      "Open-data energy consumption dashboard",
+      "Interactive map of community climate shelters",
+      "Verified breaking alerts in under 8 minutes",
+      "Award-winning accessible transit dashboard"
+    ],
+    "tags": [
+      "Accessibility",
+      "Energy",
+      "Citizen science",
+      "Global coverage"
+    ],
+    "handleNormalized": "mobilitystrait",
+    "email": "mobilitystrait@news-social.local",
+    "emailNormalized": "mobilitystrait@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "a39a293d6821e672ab220db2",
+    "displayName": "Livepassport Community",
+    "handle": "@Livepassport",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/09/1e9d0df2be94e7d123a9c75c0836616b.jpg",
+    "coverAlt": "Newsroom with monitors showing live charts and maps.",
+    "bio": "Citizen team cross-referencing transit, bike and pedestrian data to flag incidents early.",
+    "location": "New York · Brooklyn",
+    "website": null,
+    "joined": "Member since June 2015",
+    "stats": {
+      "following": 107,
+      "followers": 10164,
+      "news": 426,
+      "highlights": 7
+    },
+    "reputation": 82,
+    "highlights": [
+      "Cross-agency alert system integrated with city transit"
+    ],
+    "tags": [
+      "Energy",
+      "Public transit",
+      "Community networks"
+    ],
+    "handleNormalized": "livepassport",
+    "email": "livepassport@news-social.local",
+    "emailNormalized": "livepassport@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "398fb6449bd993316ecd4eeb",
+    "displayName": "Watchbackburn Collective",
+    "handle": "@Watchbackburn",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/12/2700b25039e4e6470e738825fd2bb1cf.jpg",
+    "isVerified": true,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
+    "location": "",
+    "website": "watchbackburn.net",
+    "joined": "Member since September 2017",
+    "stats": {
+      "following": 66,
+      "followers": 8005,
+      "news": 372,
+      "highlights": 11
+    },
+    "reputation": 87,
+    "highlights": [
+      "Cross-agency alert system integrated with city transit",
+      "Award-winning accessible transit dashboard",
+      "Interactive map of community climate shelters",
+      "Weekly open community assemblies"
+    ],
+    "tags": [
+      "Fact-checking",
+      "Urban mobility"
+    ],
+    "handleNormalized": "watchbackburn",
+    "email": "watchbackburn@news-social.local",
+    "emailNormalized": "watchbackburn@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "77b1657852b9bf0332615e3c",
+    "displayName": "Climateinterior",
+    "handle": "@Climateinterior",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "",
+    "location": "",
+    "website": null,
+    "joined": "",
+    "stats": {
+      "following": 0,
+      "followers": 0,
       "news": 0,
       "highlights": 0
     },
-    "reputation": 54,
-    "highlights": [
-      "Cross-agency alert system integrated with city transit",
-      "Volunteer emergency channel with a 6-minute average response",
-      "Live coverage desk for regional emergencies"
-    ],
-    "tags": [
-      "Community networks",
-      "Maritime alerts"
-    ],
-    "handleNormalized": "mobilitydividend",
-    "email": "mobilitydividend@news-social.local",
-    "emailNormalized": "mobilitydividend@news-social.local",
-    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
-    "isActive": true
-  },
-  {
-    "_id": "12601d97db5cdab514e44e5b",
-    "displayName": "Watchairmail Community",
-    "handle": "@Watchairmail",
-    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/03/b21868ceb35beeba7171b4423e05576f.jpg",
-    "isVerified": false,
-    "coverImage": "http://localhost:8000/simulated-media/images/2026/10/19bc9c716778f20ed2ae950ce67059e1.jpg",
-    "coverAlt": "Flooded street with volunteers directing traffic.",
-    "bio": "Independent outlet covering local politics, housing and everyday city life.",
-    "location": "Dublin · Temple Bar",
-    "website": "watchairmail.net",
-    "joined": "",
-    "stats": {
-      "following": 13,
-      "followers": 297,
-      "news": 37,
-      "highlights": 1
-    },
-    "reputation": 39,
+    "reputation": 0,
     "highlights": [],
-    "tags": [
-      "Emergency response",
-      "Global coverage",
-      "Collaborative networks",
-      "Climate alerts"
-    ],
-    "handleNormalized": "watchairmail",
-    "email": "watchairmail@news-social.local",
-    "emailNormalized": "watchairmail@news-social.local",
-    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "tags": [],
+    "handleNormalized": "climateinterior",
+    "email": "climateinterior@news-social.local",
+    "emailNormalized": "climateinterior@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
     "isActive": true
   },
   {
-    "_id": "3c22e7ea14d341badc70a573",
-    "displayName": "Radiomarten Live",
-    "handle": "@Radiomarten",
+    "_id": "50146ebb4f573751f1cdc911",
+    "displayName": "Forumeggplant Community",
+    "handle": "@Forumeggplant",
     "avatarUrl": null,
-    "isVerified": true,
-    "coverImage": "http://localhost:8000/simulated-media/images/2026/03/ef101705e0f0b7b4e860a14f20b00523.jpg",
-    "coverAlt": "Panoramic city skyline under a cloudy sky.",
-    "bio": "Community-run station linking coastal neighborhoods through weather and cultural alerts.",
-    "location": "New York · Brooklyn",
-    "website": null,
-    "joined": { "month": "November", "year": 2019 },
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/09/d6d95ed19d86f404e26f51141e89fc41.jpg",
+    "coverAlt": "Flooded street with volunteers directing traffic.",
+    "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
+    "location": "London · Hackney",
+    "website": "forumeggplant.com",
+    "joined": "Member since October 2022",
     "stats": {
-      "following": 479,
-      "followers": 28335,
-      "news": 601,
-      "highlights": 15
+      "following": 389,
+      "followers": 47528,
+      "news": 1684,
+      "highlights": 18
     },
-    "reputation": 58,
+    "reputation": 100,
     "highlights": [
-      "Award-winning accessible transit dashboard",
+      "Open-data energy consumption dashboard",
       "Verified breaking alerts in under 8 minutes"
     ],
     "tags": [
       "Climate alerts",
-      "Emergency response"
+      "Collaborative networks",
+      "Wildlife & nature",
+      "Community networks"
     ],
-    "handleNormalized": "radiomarten",
-    "email": "radiomarten@news-social.local",
-    "emailNormalized": "radiomarten@news-social.local",
-    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "handleNormalized": "forumeggplant",
+    "email": "forumeggplant@news-social.local",
+    "emailNormalized": "forumeggplant@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
     "isActive": true
   },
   {
-    "_id": "58200d53f0a116b48d737f32",
-    "displayName": "Climateversion Network",
-    "handle": "@Climateversion",
+    "_id": "fe4e81e2c3703c637e23a4e4",
+    "displayName": "Monitorpuppet Network",
+    "handle": "@Monitorpuppet",
     "avatarUrl": null,
-    "isVerified": true,
-    "coverImage": "http://localhost:8000/simulated-media/images/2026/02/bd5b2f10d8a366a929087e96fe3e942b.jpg",
-    "coverAlt": "Radio studio with microphones facing a city-view window.",
-    "bio": "Community-run station linking coastal neighborhoods through weather and cultural alerts.",
-    "location": "Toronto · Kensington Market",
-    "website": "climateversion.coop",
-    "joined": { "month": "December", "year": 2022 },
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Collaborative, real-time journalism covering summits, urban alerts and live fact-checks.",
+    "location": "London · Hackney",
+    "website": null,
+    "joined": "Member since May 2017",
     "stats": {
-      "following": 31,
-      "followers": 106,
-      "news": 27,
-      "highlights": 2
+      "following": 453,
+      "followers": 62085,
+      "news": 1547,
+      "highlights": 32
     },
-    "reputation": 40,
-    "highlights": [],
-    "tags": [
-      "Open data",
-      "Maritime alerts"
+    "reputation": 51,
+    "highlights": [
+      "Weekly open community assemblies"
     ],
-    "handleNormalized": "climateversion",
-    "email": "climateversion@news-social.local",
-    "emailNormalized": "climateversion@news-social.local",
-    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ",
+    "tags": [],
+    "handleNormalized": "monitorpuppet",
+    "email": "monitorpuppet@news-social.local",
+    "emailNormalized": "monitorpuppet@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "bc8f5bb42a18f667ad4c2f08",
+    "displayName": "Alerthoof Community",
+    "handle": "@Alerthoof",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/366314dc0c5d44e0b70e1368a05e1bda.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/03/bd53f2876503122ed0e27383ad2dd247.jpg",
+    "coverAlt": "Community assembly inside a neighborhood center.",
+    "bio": "Collaborative, real-time journalism covering summits, urban alerts and live fact-checks.",
+    "location": "Amsterdam · De Pijp",
+    "website": "alerthoof.coop",
+    "joined": "",
+    "stats": {
+      "following": 916,
+      "followers": 168445,
+      "news": 5418,
+      "highlights": 36
+    },
+    "reputation": 75,
+    "highlights": [
+      "Interactive map of community climate shelters",
+      "Weekly open community assemblies"
+    ],
+    "tags": [
+      "Public transit",
+      "Urban mobility",
+      "Citizen science",
+      "Climate alerts"
+    ],
+    "handleNormalized": "alerthoof",
+    "email": "alerthoof@news-social.local",
+    "emailNormalized": "alerthoof@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "4db947961b01f7730c008df8",
+    "displayName": "Communitytarragon Collective",
+    "handle": "@Communitytarragon",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/08/cae67f69ccc7be72b63f029c8dd4e743.jpg",
+    "coverAlt": "Radio studio with microphones facing a city-view window.",
+    "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
+    "location": "New York · Brooklyn",
+    "website": "communitytarragon.org",
+    "joined": "Member since July 2019",
+    "stats": {
+      "following": 417,
+      "followers": 59237,
+      "news": 1862,
+      "highlights": 32
+    },
+    "reputation": 8,
+    "highlights": [
+      "Citizen reporter network spanning a dozen districts",
+      "Cross-agency alert system integrated with city transit",
+      "Open-data energy consumption dashboard"
+    ],
+    "tags": [
+      "Street culture",
+      "Urban mobility"
+    ],
+    "handleNormalized": "communitytarragon",
+    "email": "communitytarragon@news-social.local",
+    "emailNormalized": "communitytarragon@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "4d05ed4baee82bc1ddcbcc0d",
+    "displayName": "Frontlineboyfriend Network",
+    "handle": "@Frontlineboyfriend",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/06/6775999dd6dcc15cdb1001a120aa431f.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/04/3e7dd0bd149fc4d5edd5af8a2c32c1ad.jpg",
+    "coverAlt": "Panoramic city skyline under a cloudy sky.",
+    "bio": "",
+    "location": "Boston · Jamaica Plain",
+    "website": "frontlineboyfriend.media",
+    "joined": "Member since October 2023",
+    "stats": {
+      "following": 280,
+      "followers": 26043,
+      "news": 2483,
+      "highlights": 34
+    },
+    "reputation": 39,
+    "highlights": [
+      "Citizen reporter network spanning a dozen districts",
+      "Interactive map of community climate shelters",
+      "Verified breaking alerts in under 8 minutes"
+    ],
+    "tags": [
+      "Local journalism",
+      "Citizen science",
+      "Housing",
+      "Wildlife & nature"
+    ],
+    "handleNormalized": "frontlineboyfriend",
+    "email": "frontlineboyfriend@news-social.local",
+    "emailNormalized": "frontlineboyfriend@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "f12398ff8128b2a6b0332704",
+    "displayName": "Signalshore Live",
+    "handle": "@Signalshore",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "",
+    "location": "Berlin · Kreuzberg",
+    "website": "signalshore.net",
+    "joined": "",
+    "stats": {
+      "following": 210,
+      "followers": 6862,
+      "news": 621,
+      "highlights": 15
+    },
+    "reputation": 25,
+    "highlights": [
+      "Flagship investigative series on housing costs",
+      "Award-winning accessible transit dashboard"
+    ],
+    "tags": [
+      "Emergency response",
+      "Collaborative networks"
+    ],
+    "handleNormalized": "signalshore",
+    "email": "signalshore@news-social.local",
+    "emailNormalized": "signalshore@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "6aee944cfedf422de2df2fb0",
+    "displayName": "Frontlinepile",
+    "handle": "@Frontlinepile",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "",
+    "location": "",
+    "website": null,
+    "joined": "",
+    "stats": {
+      "following": 0,
+      "followers": 0,
+      "news": 0,
+      "highlights": 0
+    },
+    "reputation": 0,
+    "highlights": [],
+    "tags": [],
+    "handleNormalized": "frontlinepile",
+    "email": "frontlinepile@news-social.local",
+    "emailNormalized": "frontlinepile@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "066a9c36854f66f3158cbc20",
+    "displayName": "Culturemortise Collective",
+    "handle": "@Culturemortise",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/88fb85d4493bdb5cad6d831f717da342.jpg",
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
+    "location": "Amsterdam · De Pijp",
+    "website": "culturemortise.org",
+    "joined": "Member since June 2016",
+    "stats": {
+      "following": 471,
+      "followers": 22264,
+      "news": 2304,
+      "highlights": 16
+    },
+    "reputation": 65,
+    "highlights": [
+      "Live coverage desk for regional emergencies"
+    ],
+    "tags": [
+      "Street culture",
+      "Coastal volunteering"
+    ],
+    "handleNormalized": "culturemortise",
+    "email": "culturemortise@news-social.local",
+    "emailNormalized": "culturemortise@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "84f6e5f0ab5fe58ccb11f249",
+    "displayName": "Radiocelsius Community",
+    "handle": "@Radiocelsius",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/07/24e7b577c01d7ceb122a0038e53c2197.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/07/d2a67c04f7e7c81cf1a11353c91fb782.jpg",
+    "coverAlt": "Radio studio with microphones facing a city-view window.",
+    "bio": "Cultural collective spotlighting independent music, art and pop-up events citywide.",
+    "location": "London · Hackney",
+    "website": "radiocelsius.net",
+    "joined": "Member since July 2019",
+    "stats": {
+      "following": 898,
+      "followers": 149592,
+      "news": 5105,
+      "highlights": 40
+    },
+    "reputation": 102,
+    "highlights": [
+      "Flagship investigative series on housing costs",
+      "Weekly open community assemblies"
+    ],
+    "tags": [],
+    "handleNormalized": "radiocelsius",
+    "email": "radiocelsius@news-social.local",
+    "emailNormalized": "radiocelsius@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": false
+  },
+  {
+    "_id": "29ca7f98385c884c633a5f59",
+    "displayName": "Monitorscrap Collective",
+    "handle": "@Monitorscrap",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Grassroots climate watch tracking flooding, heatwaves and storm response across boroughs.",
+    "location": "London · Hackney",
+    "website": "monitorscrap.org",
+    "joined": "Member since March 2015",
+    "stats": {
+      "following": 868,
+      "followers": 199229,
+      "news": 1921,
+      "highlights": 49
+    },
+    "reputation": 104,
+    "highlights": [
+      "Flagship investigative series on housing costs"
+    ],
+    "tags": [
+      "Housing",
+      "Emergency response"
+    ],
+    "handleNormalized": "monitorscrap",
+    "email": "monitorscrap@news-social.local",
+    "emailNormalized": "monitorscrap@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "b8219cdd90b0823c1cf22262",
+    "displayName": "Communitylegging Collective",
+    "handle": "@Communitylegging",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/05/4b25623f410776e513c9f911cc8f908c.jpg",
+    "coverAlt": "Community assembly inside a neighborhood center.",
+    "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
+    "location": "Berlin · Kreuzberg",
+    "website": null,
+    "joined": "Member since March 2018",
+    "stats": {
+      "following": 280,
+      "followers": 285072,
+      "news": 5331,
+      "highlights": 50
+    },
+    "reputation": 85,
+    "highlights": [
+      "Open-data energy consumption dashboard",
+      "Flagship investigative series on housing costs",
+      "Weekly open community assemblies",
+      "Volunteer emergency channel with a 6-minute average response"
+    ],
+    "tags": [
+      "Accessibility"
+    ],
+    "handleNormalized": "communitylegging",
+    "email": "communitylegging@news-social.local",
+    "emailNormalized": "communitylegging@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "45c70ec2a0ebe2584c0454e8",
+    "displayName": "Signaltesting Community",
+    "handle": "@Signaltesting",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/8e1c855d00953c7e8226b167ac4c5c50.jpg",
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/02/e1ee3d0eb0470cccaa8dc9e72cffd46b.jpg",
+    "coverAlt": "Concert stage lit up at dusk in an urban setting.",
+    "bio": "Cultural collective spotlighting independent music, art and pop-up events citywide.",
+    "location": "Sydney · Newtown",
+    "website": "signaltesting.com",
+    "joined": "Member since September 2019",
+    "stats": {
+      "following": 341,
+      "followers": 123653,
+      "news": 2777,
+      "highlights": 39
+    },
+    "reputation": 18,
+    "highlights": [
+      "Cross-agency alert system integrated with city transit"
+    ],
+    "tags": [],
+    "handleNormalized": "signaltesting",
+    "email": "signaltesting@news-social.local",
+    "emailNormalized": "signaltesting@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "090a3ab2389976bf167eecc3",
+    "displayName": "Forumbarracks",
+    "handle": "@Forumbarracks",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/06/a423e440bc6f1d2dc42ff0c3172c4770.jpg",
+    "isVerified": true,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/02/0a7091538f2913a7da6da3cc9713f29b.jpg",
+    "coverAlt": "Newsroom with monitors showing live charts and maps.",
+    "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
+    "location": "",
+    "website": null,
+    "joined": "",
+    "stats": {
+      "following": 710,
+      "followers": 221760,
+      "news": 5380,
+      "highlights": 25
+    },
+    "reputation": 65,
+    "highlights": [
+      "Cross-agency alert system integrated with city transit"
+    ],
+    "tags": [
+      "Public transit"
+    ],
+    "handleNormalized": "forumbarracks",
+    "email": "forumbarracks@news-social.local",
+    "emailNormalized": "forumbarracks@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "b775655c69dcb8c3f110dfd5",
+    "displayName": "Mobilityorder",
+    "handle": "@Mobilityorder",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "",
+    "location": "",
+    "website": null,
+    "joined": "",
+    "stats": {
+      "following": 0,
+      "followers": 0,
+      "news": 0,
+      "highlights": 0
+    },
+    "reputation": 0,
+    "highlights": [],
+    "tags": [],
+    "handleNormalized": "mobilityorder",
+    "email": "mobilityorder@news-social.local",
+    "emailNormalized": "mobilityorder@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "1341e222f61daacc79b446ac",
+    "displayName": "Hubduster",
+    "handle": "@Hubduster",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "",
+    "location": "",
+    "website": null,
+    "joined": "",
+    "stats": {
+      "following": 0,
+      "followers": 0,
+      "news": 0,
+      "highlights": 0
+    },
+    "reputation": 0,
+    "highlights": [],
+    "tags": [],
+    "handleNormalized": "hubduster",
+    "email": "hubduster@news-social.local",
+    "emailNormalized": "hubduster@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "696cad1ee87e57438e0ef164",
+    "displayName": "Forumheartbeat Live",
+    "handle": "@Forumheartbeat",
+    "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/297799b7617a2d465f29b81f98a8b94e.jpg",
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "Open-data collective visualizing energy, transit and air-quality trends for the region.",
+    "location": "",
+    "website": "forumheartbeat.media",
+    "joined": "Member since August 2023",
+    "stats": {
+      "following": 37,
+      "followers": 280,
+      "news": 29,
+      "highlights": 1
+    },
+    "reputation": 96,
+    "highlights": [
+      "Cross-agency alert system integrated with city transit"
+    ],
+    "tags": [
+      "Accessibility",
+      "Housing",
+      "Fact-checking",
+      "Energy"
+    ],
+    "handleNormalized": "forumheartbeat",
+    "email": "forumheartbeat@news-social.local",
+    "emailNormalized": "forumheartbeat@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": false
+  },
+  {
+    "_id": "280fdf2521c13ee9e53eb429",
+    "displayName": "Watchbarge",
+    "handle": "@Watchbarge",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "",
+    "location": "",
+    "website": null,
+    "joined": "",
+    "stats": {
+      "following": 0,
+      "followers": 0,
+      "news": 0,
+      "highlights": 0
+    },
+    "reputation": 0,
+    "highlights": [],
+    "tags": [],
+    "handleNormalized": "watchbarge",
+    "email": "watchbarge@news-social.local",
+    "emailNormalized": "watchbarge@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "db744d81ceb43fe4242c8195",
+    "displayName": "Hubcarboxyl",
+    "handle": "@Hubcarboxyl",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": null,
+    "coverAlt": "",
+    "bio": "",
+    "location": "",
+    "website": null,
+    "joined": "",
+    "stats": {
+      "following": 0,
+      "followers": 0,
+      "news": 0,
+      "highlights": 0
+    },
+    "reputation": 0,
+    "highlights": [],
+    "tags": [],
+    "handleNormalized": "hubcarboxyl",
+    "email": "hubcarboxyl@news-social.local",
+    "emailNormalized": "hubcarboxyl@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
+    "isActive": true
+  },
+  {
+    "_id": "89b4590e34d24a15b05d5bba",
+    "displayName": "Cultureviolin Community",
+    "handle": "@Cultureviolin",
+    "avatarUrl": null,
+    "isVerified": false,
+    "coverImage": "http://localhost:8000/simulated-media/images/2026/08/4eb9be8687b1d3bcab790ec6363119ff.jpg",
+    "coverAlt": "Community assembly inside a neighborhood center.",
+    "bio": "",
+    "location": "New York · Brooklyn",
+    "website": null,
+    "joined": "Member since November 2019",
+    "stats": {
+      "following": 27,
+      "followers": 140,
+      "news": 1,
+      "highlights": 3
+    },
+    "reputation": 44,
+    "highlights": [
+      "Live coverage desk for regional emergencies",
+      "Volunteer emergency channel with a 6-minute average response",
+      "Flagship investigative series on housing costs"
+    ],
+    "tags": [
+      "Local journalism",
+      "Energy",
+      "Public health"
+    ],
+    "handleNormalized": "cultureviolin",
+    "email": "cultureviolin@news-social.local",
+    "emailNormalized": "cultureviolin@news-social.local",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
     "isActive": true
   }
 ]

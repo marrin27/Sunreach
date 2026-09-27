@@ -11,18 +11,33 @@
 //   neither, missing website, missing joined date, empty highlights/tags
 //   despite being otherwise rich, inactive accounts, long vs short bios,
 //   extreme follower counts, etc.
+// - passwordHash is now a REAL Argon2id hash (see password-hash.js),
+//   compatible with the backend's PasswordHash.recommended(). Every
+//   generated user shares the same dev password by default, so you can log
+//   in as any of them without hunting for credentials — pass a different
+//   password as the 2nd argument if you want, or --per-user for a random
+//   one per account (in which case check the printed credentials list).
 //
 // Usage:
-//   node generate-users.js [count] > output.json
-//   node generate-users.js 60 > users.json
+//   node generate-users.js [count] [password] > output.json
+//   node generate-users.js 60 "DevPassword123!" > users.json
+//   node generate-users.js 60 --per-user > users.json 2> credentials.json
 
-import { fakerEN as F } from '@faker-js/faker';
+const { fakerEN: F } = require('@faker-js/faker');
+const { hashPassword } = require('./password-hash');
+const crypto = require('crypto');
 
 const N = parseInt(process.argv[2] || '30', 10);
+const rawPasswordArg = process.argv[3];
+const PER_USER = rawPasswordArg === '--per-user';
+const SHARED_PASSWORD = !PER_USER ? (rawPasswordArg || 'DevPassword123!') : null;
 
-// Same placeholder hash style as the real seed dataset.
-const PLACEHOLDER_HASH =
-  '$argon2id$v=19$m=65536,t=3,p=4$G+RwKsqtlxVtVsKQQ3oEAw$brTvQbuc1ra/T361Uy6Pw6z3cA/Y2uc+HfGX/BqfvwQ';
+function randomDevPassword() {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  let body = '';
+  for (let i = 0; i < 10; i++) body += alphabet[crypto.randomInt(alphabet.length)];
+  return `Dev-${body}!`;
+}
 
 const TOPICS = [
   'Urban mobility', 'Climate alerts', 'Community networks', 'Open data',
@@ -92,7 +107,9 @@ function joinedDate() {
   ];
   const year = F.number.int({ min: 2013, max: 2024 });
   const month = F.helpers.arrayElement(months);
-  return { month, year };
+  return F.datatype.boolean(0.1)
+    ? `Joined ${month} ${year}`
+    : `Member since ${month} ${year}`;
 }
 
 function makeHandle() {
@@ -200,12 +217,32 @@ function makeUser() {
     handleNormalized,
     email: `${handleNormalized}@news-social.local`,
     emailNormalized: `${handleNormalized}@news-social.local`,
-    passwordHash: PLACEHOLDER_HASH,
+    passwordHash: null, // filled in below, after hashing
     isActive,
   };
 
   return record;
 }
 
-const users = Array.from({ length: N }, makeUser);
-process.stdout.write(JSON.stringify(users, null, 2));
+async function main() {
+  const users = Array.from({ length: N }, makeUser);
+
+  if (PER_USER) {
+    const credentials = [];
+    for (const user of users) {
+      const plain = randomDevPassword();
+      user.passwordHash = await hashPassword(plain);
+      credentials.push({ email: user.email, password: plain });
+    }
+    process.stdout.write(JSON.stringify(users, null, 2));
+    process.stderr.write(`\n${users.length} users generated with per-user random passwords.\n`);
+    process.stderr.write(`Credentials:\n${JSON.stringify(credentials, null, 2)}\n`);
+  } else {
+    const sharedHash = await hashPassword(SHARED_PASSWORD);
+    for (const user of users) user.passwordHash = sharedHash;
+    process.stdout.write(JSON.stringify(users, null, 2));
+    process.stderr.write(`\n${users.length} users generated. Shared dev password: "${SHARED_PASSWORD}"\n`);
+  }
+}
+
+main();
