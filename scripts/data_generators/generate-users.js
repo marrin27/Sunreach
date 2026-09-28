@@ -107,9 +107,7 @@ function joinedDate() {
   ];
   const year = F.number.int({ min: 2013, max: 2024 });
   const month = F.helpers.arrayElement(months);
-  return F.datatype.boolean(0.1)
-    ? `Joined ${month} ${year}`
-    : `Member since ${month} ${year}`;
+  return { month, year };
 }
 
 function makeHandle() {
@@ -209,7 +207,7 @@ function makeUser() {
     website: hasWebsite
       ? `${handleNormalized}.${F.helpers.arrayElement(['org', 'coop', 'media', 'com', 'net', 'io'])}`
       : null,
-    joined: hasJoined ? joinedDate() : '',
+    joined: hasJoined ? joinedDate() : null,
     stats: statsByTier[statsTier],
     reputation: rich ? F.number.int({ min: 0, max: 120 }) : 0,
     highlights: F.helpers.arrayElements(HIGHLIGHT_POOL, highlightsCount),

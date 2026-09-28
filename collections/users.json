@@ -10,7 +10,7 @@
     "bio": "Community-run station linking coastal neighborhoods through weather and cultural alerts.",
     "location": "Sydney · Newtown",
     "website": "dailyobject.net",
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 495,
       "followers": 226094,
@@ -45,7 +45,10 @@
     "bio": "Collaborative, real-time journalism covering summits, urban alerts and live fact-checks.",
     "location": "",
     "website": null,
-    "joined": "Member since June 2017",
+    "joined": {
+      "month": "June",
+      "year": 2017
+    },
     "stats": {
       "following": 39,
       "followers": 90,
@@ -80,7 +83,10 @@
     "bio": "Cultural collective spotlighting independent music, art and pop-up events citywide.",
     "location": "Dublin · Temple Bar",
     "website": "gridprinter.media",
-    "joined": "Joined September 2024",
+    "joined": {
+      "month": "September",
+      "year": 2024
+    },
     "stats": {
       "following": 26,
       "followers": 101,
@@ -109,7 +115,10 @@
     "bio": "Neighborhood collective coordinating block-level alerts and tracking public services.",
     "location": "Dublin · Temple Bar",
     "website": "forumskeleton.org",
-    "joined": "Member since August 2022",
+    "joined": {
+      "month": "August",
+      "year": 2022
+    },
     "stats": {
       "following": 379,
       "followers": 71764,
@@ -138,7 +147,10 @@
     "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
     "location": "Denver · RiNo",
     "website": null,
-    "joined": "Member since October 2015",
+    "joined": {
+      "month": "October",
+      "year": 2015
+    },
     "stats": {
       "following": 954,
       "followers": 183573,
@@ -170,7 +182,10 @@
     "bio": "Cultural collective spotlighting independent music, art and pop-up events citywide.",
     "location": "London · Hackney",
     "website": null,
-    "joined": "Member since December 2023",
+    "joined": {
+      "month": "December",
+      "year": 2023
+    },
     "stats": {
       "following": 39,
       "followers": 98,
@@ -201,7 +216,10 @@
     "bio": "Grassroots climate watch tracking flooding, heatwaves and storm response across boroughs.",
     "location": "New York · Brooklyn",
     "website": "climateslide.net",
-    "joined": "Member since May 2014",
+    "joined": {
+      "month": "May",
+      "year": 2014
+    },
     "stats": {
       "following": 91,
       "followers": 9402,
@@ -237,7 +255,10 @@
     "bio": "Open-data collective visualizing energy, transit and air-quality trends for the region.",
     "location": "Melbourne · Fitzroy",
     "website": "relieffinding.com",
-    "joined": "Member since May 2020",
+    "joined": {
+      "month": "May",
+      "year": 2020
+    },
     "stats": {
       "following": 138,
       "followers": 7724,
@@ -272,7 +293,10 @@
     "bio": "Neighborhood collective coordinating block-level alerts and tracking public services.",
     "location": "Seattle · Capitol Hill",
     "website": "communitymidwife.io",
-    "joined": "Joined October 2022",
+    "joined": {
+      "month": "October",
+      "year": 2022
+    },
     "stats": {
       "following": 18,
       "followers": 216,
@@ -307,7 +331,10 @@
     "bio": "Independent outlet covering local politics, housing and everyday city life.",
     "location": "Berlin · Kreuzberg",
     "website": "culturegallery.com",
-    "joined": "Member since September 2021",
+    "joined": {
+      "month": "September",
+      "year": 2021
+    },
     "stats": {
       "following": 197,
       "followers": 17297,
@@ -340,7 +367,10 @@
     "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
     "location": "London · Hackney",
     "website": "climateplastic.net",
-    "joined": "Member since September 2016",
+    "joined": {
+      "month": "September",
+      "year": 2016
+    },
     "stats": {
       "following": 239,
       "followers": 10016,
@@ -372,7 +402,10 @@
     "bio": "Neighborhood collective coordinating block-level alerts and tracking public services.",
     "location": "",
     "website": "climatehabit.com",
-    "joined": "Member since August 2017",
+    "joined": {
+      "month": "August",
+      "year": 2017
+    },
     "stats": {
       "following": 61,
       "followers": 2192,
@@ -401,7 +434,10 @@
     "bio": "Neighborhood collective coordinating block-level alerts and tracking public services.",
     "location": "",
     "website": "dailymiddle.com",
-    "joined": "Member since June 2022",
+    "joined": {
+      "month": "June",
+      "year": 2022
+    },
     "stats": {
       "following": 247,
       "followers": 14609,
@@ -432,7 +468,10 @@
     "bio": "Independent outlet covering local politics, housing and everyday city life.",
     "location": "Toronto · Kensington Market",
     "website": null,
-    "joined": "Member since November 2013",
+    "joined": {
+      "month": "November",
+      "year": 2013
+    },
     "stats": {
       "following": 155,
       "followers": 3938,
@@ -466,7 +505,10 @@
     "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
     "location": "Melbourne · Fitzroy",
     "website": "reliefairline.media",
-    "joined": "Member since October 2020",
+    "joined": {
+      "month": "October",
+      "year": 2020
+    },
     "stats": {
       "following": 187,
       "followers": 13987,
@@ -500,7 +542,7 @@
     "bio": "",
     "location": "",
     "website": null,
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 0,
       "followers": 0,
@@ -527,7 +569,10 @@
     "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
     "location": "Sydney · Newtown",
     "website": "datatshirt.net",
-    "joined": "Member since October 2013",
+    "joined": {
+      "month": "October",
+      "year": 2013
+    },
     "stats": {
       "following": 31,
       "followers": 148,
@@ -556,7 +601,10 @@
     "bio": "Grassroots climate watch tracking flooding, heatwaves and storm response across boroughs.",
     "location": "Dublin · Temple Bar",
     "website": "frontlineadrenalin.io",
-    "joined": "Member since January 2019",
+    "joined": {
+      "month": "January",
+      "year": 2019
+    },
     "stats": {
       "following": 214,
       "followers": 9439,
@@ -586,7 +634,10 @@
     "bio": "Community-run station linking coastal neighborhoods through weather and cultural alerts.",
     "location": "Sydney · Newtown",
     "website": "gridsandbar.io",
-    "joined": "Member since December 2020",
+    "joined": {
+      "month": "December",
+      "year": 2020
+    },
     "stats": {
       "following": 209,
       "followers": 40657,
@@ -621,7 +672,10 @@
     "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
     "location": "Denver · RiNo",
     "website": "signalcreator.org",
-    "joined": "Member since July 2016",
+    "joined": {
+      "month": "July",
+      "year": 2016
+    },
     "stats": {
       "following": 447,
       "followers": 213196,
@@ -653,7 +707,10 @@
     "bio": "Citizen team cross-referencing transit, bike and pedestrian data to flag incidents early.",
     "location": "",
     "website": "hubcoin.media",
-    "joined": "Member since July 2022",
+    "joined": {
+      "month": "July",
+      "year": 2022
+    },
     "stats": {
       "following": 383,
       "followers": 47636,
@@ -687,7 +744,10 @@
     "bio": "Open-data collective visualizing energy, transit and air-quality trends for the region.",
     "location": "Toronto · Kensington Market",
     "website": null,
-    "joined": "Member since April 2019",
+    "joined": {
+      "month": "April",
+      "year": 2019
+    },
     "stats": {
       "following": 14,
       "followers": 53,
@@ -722,7 +782,7 @@
     "bio": "Citizen team cross-referencing transit, bike and pedestrian data to flag incidents early.",
     "location": "Toronto · Kensington Market",
     "website": "forumfarmer.media",
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 226,
       "followers": 11182,
@@ -754,7 +814,10 @@
     "bio": "Citizen team cross-referencing transit, bike and pedestrian data to flag incidents early.",
     "location": "Amsterdam · De Pijp",
     "website": null,
-    "joined": "Member since June 2014",
+    "joined": {
+      "month": "June",
+      "year": 2014
+    },
     "stats": {
       "following": 315,
       "followers": 54334,
@@ -787,7 +850,10 @@
     "bio": "Grassroots climate watch tracking flooding, heatwaves and storm response across boroughs.",
     "location": "New York · Brooklyn",
     "website": "watchbirth.media",
-    "joined": "Member since October 2022",
+    "joined": {
+      "month": "October",
+      "year": 2022
+    },
     "stats": {
       "following": 34,
       "followers": 216,
@@ -818,7 +884,10 @@
     "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
     "location": "Sydney · Newtown",
     "website": "reliefgradient.io",
-    "joined": "Member since July 2018",
+    "joined": {
+      "month": "July",
+      "year": 2018
+    },
     "stats": {
       "following": 176,
       "followers": 75357,
@@ -848,7 +917,10 @@
     "bio": "Open-data collective visualizing energy, transit and air-quality trends for the region.",
     "location": "Berlin · Kreuzberg",
     "website": "radiomilestone.media",
-    "joined": "Member since May 2016",
+    "joined": {
+      "month": "May",
+      "year": 2016
+    },
     "stats": {
       "following": 167,
       "followers": 32160,
@@ -884,7 +956,10 @@
     "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
     "location": "Seattle · Capitol Hill",
     "website": null,
-    "joined": "Joined August 2019",
+    "joined": {
+      "month": "August",
+      "year": 2019
+    },
     "stats": {
       "following": 379,
       "followers": 77073,
@@ -916,7 +991,7 @@
     "bio": "Cultural collective spotlighting independent music, art and pop-up events citywide.",
     "location": "Melbourne · Fitzroy",
     "website": null,
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 880,
       "followers": 271280,
@@ -946,7 +1021,10 @@
     "bio": "Independent outlet covering local politics, housing and everyday city life.",
     "location": "Dublin · Temple Bar",
     "website": "reliefomelet.org",
-    "joined": "Member since February 2018",
+    "joined": {
+      "month": "February",
+      "year": 2018
+    },
     "stats": {
       "following": 212,
       "followers": 7226,
@@ -976,7 +1054,10 @@
     "bio": "Citizen team cross-referencing transit, bike and pedestrian data to flag incidents early.",
     "location": "Austin · East Side",
     "website": null,
-    "joined": "Member since April 2023",
+    "joined": {
+      "month": "April",
+      "year": 2023
+    },
     "stats": {
       "following": 79,
       "followers": 7188,
@@ -1008,7 +1089,10 @@
     "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
     "location": "",
     "website": "climatebathrobe.org",
-    "joined": "Member since March 2014",
+    "joined": {
+      "month": "March",
+      "year": 2014
+    },
     "stats": {
       "following": 766,
       "followers": 94692,
@@ -1037,7 +1121,10 @@
     "bio": "Independent outlet covering local politics, housing and everyday city life.",
     "location": "",
     "website": null,
-    "joined": "Member since August 2014",
+    "joined": {
+      "month": "August",
+      "year": 2014
+    },
     "stats": {
       "following": 49,
       "followers": 7581,
@@ -1072,7 +1159,10 @@
     "bio": "",
     "location": "Denver · RiNo",
     "website": "climatenudge.org",
-    "joined": "Member since October 2022",
+    "joined": {
+      "month": "October",
+      "year": 2022
+    },
     "stats": {
       "following": 810,
       "followers": 257091,
@@ -1107,7 +1197,10 @@
     "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
     "location": "Berlin · Kreuzberg",
     "website": "monitorarcade.coop",
-    "joined": "Member since March 2017",
+    "joined": {
+      "month": "March",
+      "year": 2017
+    },
     "stats": {
       "following": 290,
       "followers": 22181,
@@ -1136,7 +1229,10 @@
     "bio": "Neighborhood collective coordinating block-level alerts and tracking public services.",
     "location": "New York · Brooklyn",
     "website": null,
-    "joined": "Member since April 2017",
+    "joined": {
+      "month": "April",
+      "year": 2017
+    },
     "stats": {
       "following": 230,
       "followers": 177533,
@@ -1168,7 +1264,10 @@
     "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
     "location": "London · Hackney",
     "website": null,
-    "joined": "Member since December 2017",
+    "joined": {
+      "month": "December",
+      "year": 2017
+    },
     "stats": {
       "following": 841,
       "followers": 287063,
@@ -1199,7 +1298,10 @@
     "bio": "Cultural collective spotlighting independent music, art and pop-up events citywide.",
     "location": "Chicago · Wicker Park",
     "website": "mobilitystrait.net",
-    "joined": "Member since August 2013",
+    "joined": {
+      "month": "August",
+      "year": 2013
+    },
     "stats": {
       "following": 297,
       "followers": 70376,
@@ -1236,7 +1338,10 @@
     "bio": "Citizen team cross-referencing transit, bike and pedestrian data to flag incidents early.",
     "location": "New York · Brooklyn",
     "website": null,
-    "joined": "Member since June 2015",
+    "joined": {
+      "month": "June",
+      "year": 2015
+    },
     "stats": {
       "following": 107,
       "followers": 10164,
@@ -1269,7 +1374,10 @@
     "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
     "location": "",
     "website": "watchbackburn.net",
-    "joined": "Member since September 2017",
+    "joined": {
+      "month": "September",
+      "year": 2017
+    },
     "stats": {
       "following": 66,
       "followers": 8005,
@@ -1304,7 +1412,7 @@
     "bio": "",
     "location": "",
     "website": null,
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 0,
       "followers": 0,
@@ -1331,7 +1439,10 @@
     "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
     "location": "London · Hackney",
     "website": "forumeggplant.com",
-    "joined": "Member since October 2022",
+    "joined": {
+      "month": "October",
+      "year": 2022
+    },
     "stats": {
       "following": 389,
       "followers": 47528,
@@ -1366,7 +1477,10 @@
     "bio": "Collaborative, real-time journalism covering summits, urban alerts and live fact-checks.",
     "location": "London · Hackney",
     "website": null,
-    "joined": "Member since May 2017",
+    "joined": {
+      "month": "May",
+      "year": 2017
+    },
     "stats": {
       "following": 453,
       "followers": 62085,
@@ -1395,7 +1509,7 @@
     "bio": "Collaborative, real-time journalism covering summits, urban alerts and live fact-checks.",
     "location": "Amsterdam · De Pijp",
     "website": "alerthoof.coop",
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 916,
       "followers": 168445,
@@ -1430,7 +1544,10 @@
     "bio": "Volunteer-run emergency dispatch relaying verified alerts in under ten minutes.",
     "location": "New York · Brooklyn",
     "website": "communitytarragon.org",
-    "joined": "Member since July 2019",
+    "joined": {
+      "month": "July",
+      "year": 2019
+    },
     "stats": {
       "following": 417,
       "followers": 59237,
@@ -1464,7 +1581,10 @@
     "bio": "",
     "location": "Boston · Jamaica Plain",
     "website": "frontlineboyfriend.media",
-    "joined": "Member since October 2023",
+    "joined": {
+      "month": "October",
+      "year": 2023
+    },
     "stats": {
       "following": 280,
       "followers": 26043,
@@ -1500,7 +1620,7 @@
     "bio": "",
     "location": "Berlin · Kreuzberg",
     "website": "signalshore.net",
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 210,
       "followers": 6862,
@@ -1533,7 +1653,7 @@
     "bio": "",
     "location": "",
     "website": null,
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 0,
       "followers": 0,
@@ -1560,7 +1680,10 @@
     "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
     "location": "Amsterdam · De Pijp",
     "website": "culturemortise.org",
-    "joined": "Member since June 2016",
+    "joined": {
+      "month": "June",
+      "year": 2016
+    },
     "stats": {
       "following": 471,
       "followers": 22264,
@@ -1592,7 +1715,10 @@
     "bio": "Cultural collective spotlighting independent music, art and pop-up events citywide.",
     "location": "London · Hackney",
     "website": "radiocelsius.net",
-    "joined": "Member since July 2019",
+    "joined": {
+      "month": "July",
+      "year": 2019
+    },
     "stats": {
       "following": 898,
       "followers": 149592,
@@ -1622,7 +1748,10 @@
     "bio": "Grassroots climate watch tracking flooding, heatwaves and storm response across boroughs.",
     "location": "London · Hackney",
     "website": "monitorscrap.org",
-    "joined": "Member since March 2015",
+    "joined": {
+      "month": "March",
+      "year": 2015
+    },
     "stats": {
       "following": 868,
       "followers": 199229,
@@ -1654,7 +1783,10 @@
     "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
     "location": "Berlin · Kreuzberg",
     "website": null,
-    "joined": "Member since March 2018",
+    "joined": {
+      "month": "March",
+      "year": 2018
+    },
     "stats": {
       "following": 280,
       "followers": 285072,
@@ -1688,7 +1820,10 @@
     "bio": "Cultural collective spotlighting independent music, art and pop-up events citywide.",
     "location": "Sydney · Newtown",
     "website": "signaltesting.com",
-    "joined": "Member since September 2019",
+    "joined": {
+      "month": "September",
+      "year": 2019
+    },
     "stats": {
       "following": 341,
       "followers": 123653,
@@ -1717,7 +1852,7 @@
     "bio": "Neighborhood network coordinating safety, weather and mobility reports across the city.",
     "location": "",
     "website": null,
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 710,
       "followers": 221760,
@@ -1748,7 +1883,7 @@
     "bio": "",
     "location": "",
     "website": null,
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 0,
       "followers": 0,
@@ -1775,7 +1910,7 @@
     "bio": "",
     "location": "",
     "website": null,
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 0,
       "followers": 0,
@@ -1802,7 +1937,10 @@
     "bio": "Open-data collective visualizing energy, transit and air-quality trends for the region.",
     "location": "",
     "website": "forumheartbeat.media",
-    "joined": "Member since August 2023",
+    "joined": {
+      "month": "August",
+      "year": 2023
+    },
     "stats": {
       "following": 37,
       "followers": 280,
@@ -1836,7 +1974,7 @@
     "bio": "",
     "location": "",
     "website": null,
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 0,
       "followers": 0,
@@ -1863,7 +2001,7 @@
     "bio": "",
     "location": "",
     "website": null,
-    "joined": "",
+    "joined": null,
     "stats": {
       "following": 0,
       "followers": 0,
@@ -1890,7 +2028,10 @@
     "bio": "",
     "location": "New York · Brooklyn",
     "website": null,
-    "joined": "Member since November 2019",
+    "joined": {
+      "month": "November",
+      "year": 2019
+    },
     "stats": {
       "following": 27,
       "followers": 140,
