@@ -1,5 +1,5 @@
 // generate-forum-memberships.js
-// Generates plausible forum-membership records for app_noticias / Sunreach,
+// Generates plausible forum-membership records for Sunreach,
 // matching the schema observed in the sample JSON (role, memberSince,
 // status, forumId, userId).
 //

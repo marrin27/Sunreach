@@ -1,5 +1,5 @@
 // generate-user-settings.js
-// Generates plausible per-user settings records for app_noticias / Sunreach,
+// Generates plausible per-user settings records for Sunreach,
 // matching the schema observed in the sample (locale, theme,
 // notificationDelivery, userId).
 //

@@ -1,6 +1,6 @@
 // generate-explore-spotlights.js
 // Generates plausible "Explore" tab spotlight/topic-card records for
-// app_noticias / Sunreach, matching the schema observed in the sample
+// Sunreach, matching the schema observed in the sample
 // (_id as a slug, tabId, order, topic, description, media, mediaAlt,
 // mentionsCount, mentionsUnit, activityLabel, voices).
 //

@@ -1,5 +1,5 @@
 // generate-reports.js
-// Generates plausible content-report records for app_noticias / Sunreach,
+// Generates plausible content-report records for Sunreach,
 // matching the schema observed in the sample (userId, reason, details,
 // status, timestamps, postId).
 //

@@ -1,5 +1,5 @@
 // generate-comments.js
-// Generates plausible comment records for app_noticias / Sunreach, matching
+// Generates plausible comment records for Sunreach, matching
 // the exact schema observed in the sample JSON (parentComment, text, likes,
 // dislikes, optional isVerified, timestamps, postId, authorId).
 //

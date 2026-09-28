@@ -1,6 +1,6 @@
 // generate-post-interactions.js
 // Generates plausible interaction records (votes/reposts) for
-// app_noticias / Sunreach, matching the schema observed in the sample JSON
+// Sunreach, matching the schema observed in the sample JSON
 // (userId, kind, value, timestamps, postId).
 //
 // Design notes:

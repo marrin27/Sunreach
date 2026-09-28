@@ -1,5 +1,5 @@
 // generate-users.js
-// Generates plausible user/account records for app_noticias / Sunreach,
+// Generates plausible user/account records for Sunreach,
 // matching the exact schema observed in the sample JSON.
 //
 // Design goals for this version:

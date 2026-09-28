@@ -1,5 +1,5 @@
 // generate-user-lists.js
-// Generates plausible saved-list records for app_noticias / Sunreach,
+// Generates plausible saved-list records for Sunreach,
 // matching the schema observed in the sample (name, description,
 // visibility, createdByUserId).
 //

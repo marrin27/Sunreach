@@ -1,5 +1,5 @@
 // generate-posts.js
-// Generates plausible post ("news") records for app_noticias / Sunreach,
+// Generates plausible post ("news") records for Sunreach,
 // matching the exact schema observed in the sample JSON (publicId, type,
 // authorId, container, text, attachments, stats, visibility, status,
 // timestamps, newsData.pages, opinionData, optional reputation).

@@ -1,5 +1,5 @@
 // generate-list-posts.js
-// Generates plausible list-item records for app_noticias / Sunreach,
+// Generates plausible list-item records for Sunreach,
 // matching the schema observed in the sample (position, addedAt, postId,
 // listId, addedByUserId).
 //

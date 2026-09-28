@@ -1,5 +1,5 @@
 // generate-forums.js
-// Generates plausible forum/community records for app_noticias / Sunreach,
+// Generates plausible forum/community records for Sunreach,
 // matching the exact schema observed in the sample JSON (title, description,
 // routeSlug, banner, createdAt, memberCount, discussionCount, tabs, rules,
 // bannedProfiles, createdByUserId).

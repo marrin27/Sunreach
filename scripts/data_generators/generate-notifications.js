@@ -1,5 +1,5 @@
 // generate-notifications.js
-// Generates plausible notification records for app_noticias / Sunreach,
+// Generates plausible notification records for Sunreach,
 // matching the schema observed in the sample (source, type, eventText,
 // recipientId, actorId).
 //
