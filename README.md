@@ -1,7 +1,7 @@
 # 📰 Sunreach (Frontend)
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/status-early%20alpha-orange)]()
+[![Status](https://img.shields.io/badge/status-early%20alpha-orange)](https://github.com/marrin27/Sunreach)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 **Sunreach** is a modern social news web application built with **Vite, React 19, and React Router**. The project curates an interactive community experience, organizing modules for user posts, profiles, forums, customized lists, real-time notifications, activity history, and deep search/exploration.
