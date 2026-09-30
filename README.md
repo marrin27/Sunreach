@@ -36,7 +36,7 @@ To accelerate development and separate concerns cleanly, the ecosystem is decoup
 * **Build Engine:** Vite.
 * **Routing:** React Router (`src/application`).
 * **Styling:** Hybrid CSS architecture (Global CSS, CSS Modules, and isolated interface stylesheets).
-* **Mock Repositories:** Isolated data providers (`src/repositories/`, `src/features/`, and `src/mockData/`).
+* **Mock Repositories:** Isolated data providers (`src/dataSource/`, `src/features/`, and `collections/`).
 * **Internationalization:** Custom localized context provider (`src/i18n/`).
 * **Testing Suite:** Jest + `jest-environment-jsdom` + React Testing Library.
 * **Package Manager:** npm.
@@ -98,20 +98,21 @@ Vite will serve the local instance, usually pointing to: `http://localhost:5173`
 ## 📂 Repository Structure
 
 ```txt
-docs/                        Architecture blueprints, accessibility matrix, i18n workflows, and mock contracts.
+docs/                        Architecture blueprints, accessibility matrix, and mock contracts.
 public/                      Static asset binaries directly served by Vite.
-scripts/                     Internal repository validation, guarding, and cleanup utilities.
+scripts/                     Data generators, collection migrations, contract tooling, and validation utilities.
 src/application/             Global routers, view states, boundary providers, and core application shell.
+src/contracts/               Unified entity contracts, timestamp resolution, and normalizers.
 src/components/              Highly reusable components and complex modal systems.
-src/features/                Domain-driven workflows and isolated features.
-src/hooks/                   Cross-cutting structural custom React hooks.
-src/i18n/                    Translation engines, schemas, context, and interpolation helpers.
-src/interfaces/              Core application layout views.
-src/layout/                  Shared global viewport viewport wrappers.
-src/mockData/                Transversal structured data mocking arrays.
-src/repositories/            Mock database abstraction layers and local API data selectors.
-src/styles/                  Shared tokens, variable tables, and base CSS variables.
-src/utils/                   Pure helper utility matrices.
+src/dataSource/              Canonical data adapters, collection utilities, and schema governance.
+src/features/                 Domain-driven workflows and isolated feature repositories.
+src/hooks/                    Cross-cutting structural custom React hooks.
+src/i18n/                     Translation engines, schemas, context, and interpolation helpers.
+src/interfaces/               Core application layout views.
+src/layout/                   Shared global viewport wrappers.
+src/styles/                   Shared tokens, variable tables, and base CSS variables.
+src/test-utils/               Shared test mocks, providers, and assertion helpers.
+src/utils/                    Pure helper utility matrices.
 ```
 
 ---
@@ -120,12 +121,12 @@ src/utils/                   Pure helper utility matrices.
 
 Because this is a frontend-isolated instance, all operational metrics query a local mock engine. **Do not wire ad-hoc remote APIs inside individual views**.
 
-* **Profiles:** Sourced from `src/repositories/profile/`.
-* **Feeds / Fora / Search:** Contained within `src/features/`.
-* **Core Matrix:** Found across `src/mockData/`.
+* **Canonical data:** Sourced from `src/dataSource/` (posts, comments, notifications, users, lists, follows, trends).
+* **Feature repositories:** Contained within `src/features/*/repositories/`.
+* **Seed collections:** JSON fixtures under `collections/` (posts, post_comments, notifications, users, forums, and more).
 * More details: See `docs/MOCK_DATA.md`.
 
-**The Migration Blueprint:** Once the production REST API backend goes live, local adapters in `src/repositories/` will be cleanly replaced with network clients without forcing a rewrite of the visual `src/interfaces/` layouts.
+**The Migration Blueprint:** Once the production REST API backend goes live, local adapters in `src/dataSource/` and `src/features/*/repositories/` will be cleanly replaced with network clients without forcing a rewrite of the visual `src/interfaces/` layouts.
 
 ---
 
@@ -133,7 +134,7 @@ Because this is a frontend-isolated instance, all operational metrics query a lo
 
 All client-facing copy must use the `t(...)` hook engine provided in `src/i18n/`. **Hardcoded UI string tokens in components are strictly prohibited**. Raw backend mockup data text fields are excluded from this client translation layer.
 
-* More details: See `docs/I18N.md`.
+* Translation keys and locale resources live under `src/i18n/locales/`.
 
 ---
 
@@ -141,7 +142,7 @@ All client-facing copy must use the `t(...)` hook engine provided in `src/i18n/`
 
 Accessibility is a fundamental design principle of SunReach, not an optional enhancement.
 
-The project aims to conform to **WCAG 2.2 Level AA** wherever applicable and incorporates accessibility considerations throughout the entire application, including navigation, media, forms, reusable components and user preferences. :contentReference[oaicite:1]{index=1}
+The project aims to conform to **WCAG 2.2 Level AA** wherever applicable and incorporates accessibility considerations throughout the entire application, including navigation, media, forms, reusable components and user preferences.
 
 Current accessibility goals include:
 
