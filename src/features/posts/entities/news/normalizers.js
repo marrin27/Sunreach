@@ -1,4 +1,4 @@
-import { resolveNewsedAt } from "@/contracts/dateResolution";
+import { resolvePublishedAt } from "@/contracts/dateResolution";
 import {
   DEFAULT_NEWS_REPUTATION_STATUS,
   isCompletedReputationStatus,
@@ -92,13 +92,13 @@ function shiftIsoDate(value, offsetMs) {
  *
  * @param {Object} [comment={}] - Raw comment.
  * @param {number} [offsetMs=0] - Millisecond offset.
- * @returns {Object} Comment with shifted `newsedAt` values.
+ * @returns {Object} Comment with shifted `publishedAt` values.
  */
 function shiftComment(comment = {}, offsetMs = 0) {
-  const shiftedDate = shiftIsoDate(resolveNewsedAt(comment), offsetMs);
+  const shiftedDate = shiftIsoDate(resolvePublishedAt(comment), offsetMs);
   return {
     ...comment,
-    newsedAt: shiftedDate,
+    publishedAt: shiftedDate,
     // Nested replies keep the same offset so thread chronology remains intact.
     replies: Array.isArray(comment.replies)
       ? comment.replies.map((reply) => shiftComment(reply, offsetMs))
@@ -111,13 +111,13 @@ function shiftComment(comment = {}, offsetMs = 0) {
  *
  * @param {Object} [page={}] - Raw page entry.
  * @param {number} [offsetMs=0] - Millisecond offset.
- * @returns {Object} Page with shifted `newsedAt` values.
+ * @returns {Object} Page with shifted `publishedAt` values.
  */
 function shiftPage(page = {}, offsetMs = 0) {
-  const shiftedDate = shiftIsoDate(resolveNewsedAt(page), offsetMs);
+  const shiftedDate = shiftIsoDate(resolvePublishedAt(page), offsetMs);
   return {
     ...page,
-    newsedAt: shiftedDate,
+    publishedAt: shiftedDate,
     comments: Array.isArray(page.comments)
       ? page.comments.map((comment) => shiftComment(comment, offsetMs))
       : [],
@@ -127,20 +127,20 @@ function shiftPage(page = {}, offsetMs = 0) {
 /**
  * Shifts a news item, comments, replies, and pages by a date offset.
  *
- * This function recursively shifts all `newsedAt` timestamps in the news hierarchy:
+ * This function recursively shifts all `publishedAt` timestamps in the news hierarchy:
  * news → comments → replies, and news → pages → page comments → replies.
  * Null dates are preserved as null to avoid introducing invalid timestamps.
  * Used for creating varied mock data with relative time differences.
  *
  * @param {Object} [news={}] - Raw news item.
  * @param {number} [offsetMs=0] - Millisecond offset.
- * @returns {Object} News item with shifted `newsedAt` values.
+ * @returns {Object} News item with shifted `publishedAt` values.
  */
 export function shiftNewsDates(news = {}, offsetMs = 0) {
-  const shiftedDate = shiftIsoDate(resolveNewsedAt(news), offsetMs);
+  const shiftedDate = shiftIsoDate(resolvePublishedAt(news), offsetMs);
   return {
     ...news,
-    newsedAt: shiftedDate,
+    publishedAt: shiftedDate,
     // Comments and pages shift together so relative ordering stays realistic.
     comments: Array.isArray(news.comments)
       ? news.comments.map((comment) => shiftComment(comment, offsetMs))

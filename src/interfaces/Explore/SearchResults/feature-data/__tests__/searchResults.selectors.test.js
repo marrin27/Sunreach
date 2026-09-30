@@ -8,15 +8,15 @@ import {
 describe("SearchResults.selectors", () => {
   it("returns dataset by tab for top, recent and people", () => {
     const people = [
-      { id: "person-1", newsedAt: "2025-01-01T10:00:00.000Z" },
-      { id: "person-2", newsedAt: "2025-01-01T11:00:00.000Z" },
-      { id: "person-3", newsedAt: "2025-01-01T12:00:00.000Z" },
-      { id: "person-4", newsedAt: "2025-01-01T13:00:00.000Z" },
+      { id: "person-1", publishedAt: "2025-01-01T10:00:00.000Z" },
+      { id: "person-2", publishedAt: "2025-01-01T11:00:00.000Z" },
+      { id: "person-3", publishedAt: "2025-01-01T12:00:00.000Z" },
+      { id: "person-4", publishedAt: "2025-01-01T13:00:00.000Z" },
     ];
     const news = [
-      { id: "news-1", newsedAt: "2025-01-01T11:00:00.000Z" },
-      { id: "news-2", newsedAt: "2025-01-01T09:00:00.000Z" },
-      { id: "news-3", newsedAt: "2025-01-01T12:00:00.000Z" },
+      { id: "news-1", publishedAt: "2025-01-01T11:00:00.000Z" },
+      { id: "news-2", publishedAt: "2025-01-01T09:00:00.000Z" },
+      { id: "news-3", publishedAt: "2025-01-01T12:00:00.000Z" },
     ];
 
     const dataset = buildSearchResultDataset({ people, news });

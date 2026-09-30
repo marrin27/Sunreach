@@ -22,7 +22,7 @@ describe("buildMockNews", () => {
     const shifted = buildMockNews("2024-10-19T12:00:00.000Z");
 
     if (original.length > 0 && shifted.length > 0) {
-      expect(original[0].newsedAt).not.toBe(shifted[0].newsedAt);
+      expect(original[0].publishedAt).not.toBe(shifted[0].publishedAt);
     }
   });
 

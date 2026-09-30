@@ -1,5 +1,5 @@
 import { formatRelativeTime } from "@/utils/date";
-import { resolveNewsedAt, toNewsTimestamp } from "@/contracts/dateResolution";
+import { resolvePublishedAt, toPublishedTimestamp } from "@/contracts/dateResolution";
 import { getForumsByMemberHandle } from "./forums.selectors";
 import { getForumPublications } from "./forums.content";
 import { getInitials } from "@/utils/text";
@@ -7,7 +7,7 @@ import { getInitials } from "@/utils/text";
  * Adds relative time labels to a forum post comment and its direct replies.
  *
  * Home post consumers still expect the legacy `time` display field, while the
- * canonical data source stores dates under the `newsedAt` contract.
+ * canonical data source stores dates under the `publishedAt` contract.
  *
  * @param {Object} comment - Comment record following the global comment model.
  * @param {number|Date} nowRef - Reference time used for deterministic formatting.
@@ -15,10 +15,10 @@ import { getInitials } from "@/utils/text";
  */
 export const decorateForumComment = (comment, nowRef) => ({
   ...comment,
-  time: formatRelativeTime(resolveNewsedAt(comment), { now: nowRef }),
+  time: formatRelativeTime(resolvePublishedAt(comment), { now: nowRef }),
   replies: (comment.replies ?? []).map((reply) => ({
     ...reply,
-    time: formatRelativeTime(resolveNewsedAt(reply), { now: nowRef }),
+    time: formatRelativeTime(resolvePublishedAt(reply), { now: nowRef }),
   })),
 });
 
@@ -31,7 +31,7 @@ export const decorateForumComment = (comment, nowRef) => ({
  */
 export const decorateForumNewsForPost = (news, nowRef) => ({
   ...news,
-  time: formatRelativeTime(resolveNewsedAt(news), { now: nowRef }),
+  time: formatRelativeTime(resolvePublishedAt(news), { now: nowRef }),
   comments: (news.comments ?? []).map((comment) => decorateForumComment(comment, nowRef)),
 });
 
@@ -78,7 +78,7 @@ export function buildForumHomePostData({ currentUserHandle, activeForumPostId = 
     });
   });
 
-  const homePostNews = Array.from(index.values()).sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
+  const homePostNews = Array.from(index.values()).sort((a, b) => toPublishedTimestamp(b) - toPublishedTimestamp(a));
 
   return {
     forumsHomeForums,

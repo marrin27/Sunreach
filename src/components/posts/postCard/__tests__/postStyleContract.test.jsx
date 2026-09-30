@@ -24,7 +24,7 @@ const news = {
     handle: "@news-author",
     avatarUrl: "",
   },
-  newsedAt: "2026-09-11T10:00:00.000Z",
+  publishedAt: "2026-09-11T10:00:00.000Z",
   text: "News text",
   media: [],
   attachments: { media: [], links: [] },
@@ -36,7 +36,7 @@ const opinion = {
   status: "open",
   participantCount: 1,
   format: "text",
-  newsedAt: "2026-09-11T10:00:00.000Z",
+  publishedAt: "2026-09-11T10:00:00.000Z",
   context: "Opinion text",
   createdBy: {
     id: "author-1",

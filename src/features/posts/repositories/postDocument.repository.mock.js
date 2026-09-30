@@ -27,8 +27,8 @@ function normalizePage(page = {}, post = {}) {
     ...identity,
     authorId: post.authorId ?? "",
     text: page.text ?? "",
-    newsedAt: page.publishedAt ?? page.createdAt ?? null,
-    publishedAt: page.publishedAt ?? page.createdAt ?? null,
+    publishedAt: page.publishedAt ?? null,
+    updatedAt: page.updatedAt ?? null,
     media: page.attachments?.media?.[0]?.url ?? null,
     stats: normalizeStats(post.stats),
     attachments: {
@@ -102,8 +102,8 @@ export function adaptPostDocumentToUiEntity(post = {}) {
           userId: author._id,
         }
       : null,
-    newsedAt: post.publishedAt,
-    publishedAt: post.publishedAt,
+    publishedAt: post.publishedAt ?? null,
+    updatedAt: post.updatedAt ?? null,
     text: post.text ?? "",
     stats: normalizeStats(post.stats),
     attachments: {

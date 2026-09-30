@@ -2,7 +2,7 @@ import { formatRelativeTime } from "@/utils/date";
 import { getUserByHandle } from "../../user/repositories/selectors";
 import { normalizeUserHandle } from "../../user/repositories/normalizers";
 import { buildRouteTextToken } from "@/application/routing/textTokens";
-import { resolveNewsedAt, toNewsTimestamp } from "@/contracts/dateResolution";
+import { resolvePublishedAt, toPublishedTimestamp } from "@/contracts/dateResolution";
 
 /**
  * Returns the current timestamp in the backend date contract format.
@@ -131,16 +131,16 @@ export const annotateOpinionWithRole = (opinion, roleMap) => {
  * @returns {number} Comparator value for descending date order.
  */
 export const sortByPostedAtDesc = (a, b) =>
-  toNewsTimestamp(b) - toNewsTimestamp(a);
+  toPublishedTimestamp(b) - toPublishedTimestamp(a);
 
 /**
  * Formats an entity or date value as a relative date label.
  *
- * @param {Object|string|number|Date} entryOrDate - Entity with `newsedAt` or a raw date value.
+ * @param {Object|string|number|Date} entryOrDate - Entity with `publishedAt` or a raw date value.
  * @returns {string} Human-readable relative date, or an empty string.
  */
 export const annotateRelativeDate = (entryOrDate) =>
-  formatRelativeTime(resolveNewsedAt(entryOrDate) ?? entryOrDate) || "";
+  formatRelativeTime(resolvePublishedAt(entryOrDate) ?? entryOrDate) || "";
 
 /**
  * Builds the public route token for a forum title.

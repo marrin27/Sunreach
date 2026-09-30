@@ -33,7 +33,7 @@ describe("fetchProfilePage", () => {
         {
           entityType: "news",
           entityId: "news-1",
-          newsedAt: "2026-05-22T10:00:00.000Z",
+          publishedAt: "2026-05-22T10:00:00.000Z",
           entity: {
             text: "Recent news",
           },

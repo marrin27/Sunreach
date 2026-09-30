@@ -1,7 +1,7 @@
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { buildMockNews } from "@/features/posts/entities/news";
 import { hydrateUserEntry } from "@/features/user/repositories";
-import { toNewsTimestamp } from "@/contracts/dateResolution";
+import { toPublishedTimestamp } from "@/contracts/dateResolution";
 import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
 
 /**
@@ -50,13 +50,13 @@ const hydrateNewsEntry = (news) => ({
 });
 
 /**
- * Sorts news by the global `newsedAt` date contract.
+ * Sorts news by the global `publishedAt` date contract.
  *
  * @param {Array<Object>} news - News entries to sort.
  * @returns {Array<Object>} Sorted copy by recency.
  */
 function sortByRecency(news) {
-  return [...news].sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
+  return [...news].sort((a, b) => toPublishedTimestamp(b) - toPublishedTimestamp(a));
 }
 
 /**

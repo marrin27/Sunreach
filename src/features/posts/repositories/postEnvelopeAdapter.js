@@ -57,7 +57,7 @@ function normalizePostStats(stats = {}) {
 export function adaptPostEnvelopeItemToNews(item = {}) {
   const { initials: _legacyInitials, ...entity } = toObject(item?.entity);
   const author = normalizePostAuthor(item?.author);
-  const publishedAt = entity.publishedAt ?? item.publishedAt ?? entity.newsedAt ?? item.newsedAt ?? null;
+  const publishedAt = entity.publishedAt ?? item.publishedAt ?? null;
   const entityId = String(entity.id ?? entity._id ?? item.entityId ?? "");
   const publicId = String(entity.publicId ?? item.publicId ?? "");
 
@@ -68,7 +68,6 @@ export function adaptPostEnvelopeItemToNews(item = {}) {
     entityId,
     publicId,
     type: entity.type ?? item.entityType ?? "news",
-    newsedAt: publishedAt,
     publishedAt,
     displayName: entity.displayName ?? author?.displayName ?? "",
     handle: entity.handle ?? author?.handle ?? "",

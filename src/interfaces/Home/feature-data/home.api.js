@@ -62,7 +62,7 @@ export async function listNews(options = {}) {
  * Creates a news item through the configured API, or through local data only
  * when mock mode is explicitly enabled.
  *
- * Mock creation preserves the global news shape, including `newsedAt`,
+ * Mock creation preserves the global news shape, including `publishedAt`,
  * attachment buckets, stats, and optional multi-page composer payloads.
  *
  * @param {Object} payload Composer payload.
@@ -74,7 +74,7 @@ export async function createNews(payload) {
   }
 
   const currentUser = getCurrentUser();
-  const newsedAt = new Date().toISOString();
+  const publishedAt = new Date().toISOString();
   // Keep mock-created records aligned with the repository contract so they can
   // be rendered by any post surface without adapter-specific branches.
   const mockNews = {
@@ -85,7 +85,8 @@ export async function createNews(payload) {
     avatarUrl: currentUser.avatarUrl,
     tone: payload?.topic ?? null,
     text: payload?.text ?? "",
-    newsedAt,
+    publishedAt,
+    updatedAt: publishedAt,
     media: null,
     stats: {
       replies: 0,
@@ -108,7 +109,8 @@ export async function createNews(payload) {
           avatarUrl: currentUser.avatarUrl,
           tone: page?.topic ?? null,
           text: page?.text ?? "",
-          newsedAt,
+          publishedAt,
+          updatedAt: publishedAt,
           media: null,
           stats: {
             replies: 0,
@@ -142,7 +144,7 @@ export async function createNewsComment(newsId, payload) {
   }
 
   const currentUser = getCurrentUser();
-  const newsedAt = new Date().toISOString();
+  const publishedAt = new Date().toISOString();
   const mockComment = {
     id: `mock-comment-${Date.now()}`,
     displayName: currentUser.displayName,
@@ -150,7 +152,8 @@ export async function createNewsComment(newsId, payload) {
     initials: currentUser.initials,
     avatarUrl: currentUser.avatarUrl,
     text: payload?.text ?? "",
-    newsedAt,
+    publishedAt,
+    updatedAt: publishedAt,
     intent: payload?.intent,
     mode: payload?.mode ?? "comments",
     likes: 0,

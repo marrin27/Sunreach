@@ -7,7 +7,7 @@ import { useListDetailContext } from "../contexts/ListDetailContext";
 import { buildListMetaLabel, getListPermissions } from "../model/listPermissionsModel";
 import ListDetailHeader from "./parts/ListDetailHeader/ListDetailHeader";
 import ListDetailNews from "./parts/ListDetailNews/ListDetailNews";
-import { toNewsTimestamp } from "@/contracts/dateResolution";
+import { toPublishedTimestamp } from "@/contracts/dateResolution";
 
 /**
  * Renders the detailed view for one list.
@@ -64,9 +64,9 @@ export default function ListDetail({ list }) {
     // canonical saved order unchanged for manual and add-news flows.
     switch (sortMode) {
       case "recent":
-        return base.sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
+        return base.sort((a, b) => toPublishedTimestamp(b) - toPublishedTimestamp(a));
       case "oldest":
-        return base.sort((a, b) => toNewsTimestamp(a) - toNewsTimestamp(b));
+        return base.sort((a, b) => toPublishedTimestamp(a) - toPublishedTimestamp(b));
       case "added-asc":
         return base;
       case "added-desc":

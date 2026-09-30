@@ -1,4 +1,4 @@
-import { withNewsedAt } from "./dateResolution";
+import { withPublishedAt } from "./dateResolution";
 import { getInitials } from "@/utils/text";
 
 /**
@@ -63,11 +63,11 @@ function normalizeAttachments(attachments = {}) {
  * Normalizes a comment into the global comment contract.
  *
  * @param {Object} [comment={}] - Raw comment-like record.
- * @returns {Object} Comment with identity fields, `newsedAt`, counters, and normalized replies.
+ * @returns {Object} Comment with identity fields, `publishedAt`, counters, and normalized replies.
  */
 export function normalizeCommentShape(comment = {}) {
   const { initials: _legacyInitials, ...safeComment } = toObject(comment);
-  const normalized = withNewsedAt({
+  const normalized = withPublishedAt({
     ...safeComment,
     id: String(safeComment.id ?? ""),
     displayName: safeComment.displayName ?? "",
@@ -93,11 +93,11 @@ export function normalizeCommentShape(comment = {}) {
  * Normalizes a news item into the global news contract.
  *
  * @param {Object} [news={}] - Raw news-like record.
- * @returns {Object} News item with identity fields, `newsedAt`, stats, comments, and attachments.
+ * @returns {Object} News item with identity fields, `publishedAt`, stats, comments, and attachments.
  */
 export function normalizeNewsShape(news = {}) {
   const { initials: _legacyInitials, ...safeNews } = toObject(news);
-  return withNewsedAt({
+  return withPublishedAt({
     ...safeNews,
     id: String(safeNews.id ?? ""),
     displayName: safeNews.displayName ?? "",
@@ -174,11 +174,11 @@ export function normalizeListShape(list = {}) {
  * Normalizes a notification into the shared notification contract.
  *
  * @param {Object} [notification={}] - Raw notification-like record.
- * @returns {Object} Notification with identity, target ids, content text, and `newsedAt`.
+ * @returns {Object} Notification with identity, target ids, content text, and `publishedAt`.
  */
 export function normalizeNotificationShape(notification = {}) {
   const safeNotification = toObject(notification);
-  return withNewsedAt({
+  return withPublishedAt({
     ...safeNotification,
     id: String(safeNotification.id ?? ""),
     type: safeNotification.type ?? "all",

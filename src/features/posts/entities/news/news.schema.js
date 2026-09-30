@@ -6,7 +6,7 @@
  * @property {string} avatarUrl - Author avatar URL
  * @property {string} tone - Tone of the news (e.g., "positive", "negative", "neutral")
  * @property {string} text - News content text
- * @property {string} newsedAt - ISO 8601 timestamp
+ * @property {string} publishedAt - ISO 8601 timestamp
  * @property {Array<Object>} [media] - Attached media (images, videos)
  * @property {Object} stats - News statistics
  * @property {number} stats.replies - Reply count
@@ -33,7 +33,7 @@ export function isValidNews(obj) {
     typeof obj.displayName === "string" &&
     typeof obj.handle === "string" &&
     typeof obj.text === "string" &&
-    typeof obj.newsedAt === "string" &&
+    typeof obj.publishedAt === "string" &&
     typeof obj.stats === "object"
   );
 }

@@ -7,14 +7,14 @@ import { avatarClasses, headerClasses, secondaryMetaClasses } from "../postCard/
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import { renderPostAvatar } from "../shared/avatar/renderPostAvatar";
 import { getReputationState } from "./reputationState";
-import { resolveNewsedAt } from "@/contracts/dateResolution";
+import { resolvePublishedAt } from "@/contracts/dateResolution";
 
 /**
  * Converts a domain news entity into the normalized post-card item shape.
  *
  * The card renderer consumes a shared post item contract across news and
  * opinions, so this adapter flattens author, media, links, stats, and canonical
- * `newsedAt` data without mutating the source entity.
+ * `publishedAt` data without mutating the source entity.
  *
  * @param {object} [news={}] Domain news entity.
  * @returns {object} Post-card data derived from the news entity.
@@ -39,7 +39,7 @@ export function buildNewsPostItem(news = {}) {
       handle: news.handle,
       avatarUrl: news.avatarUrl ?? news.avatar,
     },
-    newsedAt: resolveNewsedAt(news),
+    publishedAt: resolvePublishedAt(news),
     text: news.text,
     media: [...rootMediaItems, ...attachmentMediaItems],
     links: news.attachments?.links ?? [],
@@ -86,7 +86,7 @@ export function createNewsCardConfig(t) {
       },
     },
     buildHeader: ({ item, postItem }) => {
-    const relativeTimeLabel = formatNewsRelativeTimeLabel(postItem.newsedAt);
+    const relativeTimeLabel = formatNewsRelativeTimeLabel(postItem.publishedAt);
     const reputationState = getReputationState(item, { t });
 
     return {

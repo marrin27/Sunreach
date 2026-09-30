@@ -23,14 +23,15 @@ export async function publishHomeComposerDraft(payload, deps = {}) {
   const forumOnly = forumVisibility?.onlyInForum === true;
 
   if (payload?.mode === "opinion") {
-    const newsedAt = new Date().toISOString();
+    const publishedAt = new Date().toISOString();
     const createdOpinion = {
       id: `draft-opinion-${Date.now()}`,
       displayName: currentUser.displayName,
       handle: currentUser.handle,
       avatarUrl: currentUser.avatarUrl,
       context: payload?.text ?? "",
-      newsedAt,
+      publishedAt,
+      updatedAt: publishedAt,
       format: payload?.opinion?.type ?? "default",
       status: "active",
       participantCount: 0,

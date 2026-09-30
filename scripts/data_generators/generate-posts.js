@@ -253,9 +253,8 @@ function makePost() {
     stats: statsForTier(tier),
     visibility: { scope: 'global' },
     status,
-    createdAt: baseDate.toISOString(),
-    updatedAt: baseDate.toISOString(),
     publishedAt: status === 'draft' ? null : baseDate.toISOString(),
+    updatedAt: baseDate.toISOString(),
     newsData: {
       tone,
       pages: randomPages(baseDate),

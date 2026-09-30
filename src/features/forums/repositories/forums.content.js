@@ -361,7 +361,8 @@ export const publishForumCommunication = ({ forumId, actorHandle = getCurrentUse
   const entry = {
     id: `${forumId}-communication-${Date.now()}`,
     context: context?.trim() || `Official communication from ${forum.title}.`,
-    newsedAt: nowIso(),
+    publishedAt: nowIso(),
+    updatedAt: nowIso(),
     status: "active",
     format: "default",
     createdBy: author,

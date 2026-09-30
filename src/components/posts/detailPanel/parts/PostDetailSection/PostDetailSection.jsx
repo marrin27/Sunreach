@@ -10,7 +10,7 @@ import { renderPostAvatar } from "../../../shared/avatar/renderPostAvatar";
 import { formatAbsoluteTime, formatRelativeTime } from "@/utils/date";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { getReputationState } from "../../../news/reputationState";
-import { resolveNewsedAt } from "@/contracts/dateResolution";
+import { resolvePublishedAt } from "@/contracts/dateResolution";
 import NewsReputationBadge from "../../../news/NewsReputationBadge";
 import PostCommunityNote from "../../../shared/PostCommunityNote/PostCommunityNote";
 import { secondaryMetaClasses } from "../../../postCard/postStyleContract";
@@ -63,9 +63,9 @@ export default function PostDetailSection({
   const handle = news.handle ?? news.author?.handle ?? news.createdBy?.handle ?? "";
   const avatarUrl = news.avatarUrl ?? news.avatar ?? news.author?.avatarUrl ?? news.author?.avatar ?? news.createdBy?.avatarUrl ?? news.createdBy?.avatar ?? "";
   const resolvedUser = getUserByHandle(handle, news);
-  const newsedAt = resolveNewsedAt(news);
-  const timestampLabel = newsedAt ? formatRelativeTime(newsedAt) : "";
-  const absoluteTimestampLabel = newsedAt ? formatAbsoluteTime(newsedAt) : "";
+  const publishedAt = resolvePublishedAt(news);
+  const timestampLabel = publishedAt ? formatRelativeTime(publishedAt) : "";
+  const absoluteTimestampLabel = publishedAt ? formatAbsoluteTime(publishedAt) : "";
   const mediaItems = buildInlineMediaItems(news, entryIndex);
   const links = Array.isArray(news?.attachments?.links) ? news.attachments.links : [];
   // pageCount = number of EXTRA pages (never includes the main one, see
@@ -143,7 +143,7 @@ export default function PostDetailSection({
         onOpenContribution={onOpenContributionSection}
       />
       {absoluteTimestampLabel ? (
-        <time className={styles.miniAbsoluteTime} dateTime={newsedAt ?? undefined}>{absoluteTimestampLabel}</time>
+        <time className={styles.miniAbsoluteTime} dateTime={publishedAt ?? undefined}>{absoluteTimestampLabel}</time>
       ) : null}
 
       {showActions ? (

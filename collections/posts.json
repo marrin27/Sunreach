@@ -43,7 +43,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-20T19:30:36.679Z",
     "updatedAt": "2024-09-20T19:30:36.679Z",
     "publishedAt": "2024-09-20T19:30:36.679Z",
     "newsData": {
@@ -83,7 +82,6 @@
       "scope": "global"
     },
     "status": "draft",
-    "createdAt": "2024-09-09T22:17:17.836Z",
     "updatedAt": "2024-09-09T22:17:17.836Z",
     "publishedAt": null,
     "newsData": {
@@ -135,7 +133,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-10-13T04:41:34.328Z",
     "updatedAt": "2024-10-13T04:41:34.328Z",
     "publishedAt": "2024-10-13T04:41:34.328Z",
     "newsData": {
@@ -175,7 +172,6 @@
       "scope": "global"
     },
     "status": "removed",
-    "createdAt": "2024-09-29T02:23:10.410Z",
     "updatedAt": "2024-09-29T02:23:10.410Z",
     "publishedAt": "2024-09-29T02:23:10.410Z",
     "newsData": {
@@ -265,7 +261,6 @@
       "scope": "global"
     },
     "status": "removed",
-    "createdAt": "2024-09-07T02:31:12.465Z",
     "updatedAt": "2024-09-07T02:31:12.465Z",
     "publishedAt": "2024-09-07T02:31:12.465Z",
     "newsData": {
@@ -347,7 +342,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-10-21T05:49:58.504Z",
     "updatedAt": "2024-10-21T05:49:58.504Z",
     "publishedAt": "2024-10-21T05:49:58.504Z",
     "newsData": {
@@ -386,7 +380,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-13T23:50:45.669Z",
     "updatedAt": "2024-09-13T23:50:45.669Z",
     "publishedAt": "2024-09-13T23:50:45.669Z",
     "newsData": {
@@ -425,7 +418,6 @@
       "scope": "global"
     },
     "status": "removed",
-    "createdAt": "2024-09-23T23:50:24.527Z",
     "updatedAt": "2024-09-23T23:50:24.527Z",
     "publishedAt": "2024-09-23T23:50:24.527Z",
     "newsData": {
@@ -464,7 +456,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-10-06T06:17:14.115Z",
     "updatedAt": "2024-10-06T06:17:14.115Z",
     "publishedAt": "2024-10-06T06:17:14.115Z",
     "newsData": {
@@ -540,7 +531,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-21T10:05:39.060Z",
     "updatedAt": "2024-09-21T10:05:39.060Z",
     "publishedAt": "2024-09-21T10:05:39.060Z",
     "newsData": {
@@ -611,7 +601,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-10-09T09:59:23.509Z",
     "updatedAt": "2024-10-09T09:59:23.509Z",
     "publishedAt": "2024-10-09T09:59:23.509Z",
     "newsData": {
@@ -701,7 +690,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-10-22T13:23:51.409Z",
     "updatedAt": "2024-10-22T13:23:51.409Z",
     "publishedAt": "2024-10-22T13:23:51.409Z",
     "newsData": {
@@ -748,7 +736,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-01T13:27:25.996Z",
     "updatedAt": "2024-09-01T13:27:25.996Z",
     "publishedAt": "2024-09-01T13:27:25.996Z",
     "newsData": {
@@ -787,7 +774,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-10-19T01:41:06.257Z",
     "updatedAt": "2024-10-19T01:41:06.257Z",
     "publishedAt": "2024-10-19T01:41:06.257Z",
     "newsData": {
@@ -827,7 +813,6 @@
       "scope": "global"
     },
     "status": "draft",
-    "createdAt": "2024-10-04T10:19:42.764Z",
     "updatedAt": "2024-10-04T10:19:42.764Z",
     "publishedAt": null,
     "newsData": {
@@ -880,7 +865,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-10-03T13:27:40.505Z",
     "updatedAt": "2024-10-03T13:27:40.505Z",
     "publishedAt": "2024-10-03T13:27:40.505Z",
     "newsData": {
@@ -957,7 +941,6 @@
       "scope": "global"
     },
     "status": "draft",
-    "createdAt": "2024-10-14T18:07:12.570Z",
     "updatedAt": "2024-10-14T18:07:12.570Z",
     "publishedAt": null,
     "newsData": {
@@ -996,7 +979,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-15T05:45:19.145Z",
     "updatedAt": "2024-09-15T05:45:19.145Z",
     "publishedAt": "2024-09-15T05:45:19.145Z",
     "newsData": {
@@ -1043,7 +1025,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-08T19:23:23.361Z",
     "updatedAt": "2024-09-08T19:23:23.361Z",
     "publishedAt": "2024-09-08T19:23:23.361Z",
     "newsData": {
@@ -1090,7 +1071,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-30T03:52:48.918Z",
     "updatedAt": "2024-09-30T03:52:48.918Z",
     "publishedAt": "2024-09-30T03:52:48.918Z",
     "newsData": {
@@ -1141,7 +1121,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-21T06:54:11.161Z",
     "updatedAt": "2024-09-21T06:54:11.161Z",
     "publishedAt": "2024-09-21T06:54:11.161Z",
     "newsData": {
@@ -1175,7 +1154,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-17T14:40:10.268Z",
     "updatedAt": "2024-09-17T14:40:10.268Z",
     "publishedAt": "2024-09-17T14:40:10.268Z",
     "newsData": {
@@ -1240,7 +1218,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-10-26T18:23:17.881Z",
     "updatedAt": "2024-10-26T18:23:17.881Z",
     "publishedAt": "2024-10-26T18:23:17.881Z",
     "newsData": {
@@ -1287,7 +1264,6 @@
       "scope": "global"
     },
     "status": "draft",
-    "createdAt": "2024-09-08T07:08:51.497Z",
     "updatedAt": "2024-09-08T07:08:51.497Z",
     "publishedAt": null,
     "newsData": {
@@ -1344,7 +1320,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-24T08:09:16.796Z",
     "updatedAt": "2024-09-24T08:09:16.796Z",
     "publishedAt": "2024-09-24T08:09:16.796Z",
     "newsData": {
@@ -1389,7 +1364,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-18T00:23:53.845Z",
     "updatedAt": "2024-09-18T00:23:53.845Z",
     "publishedAt": "2024-09-18T00:23:53.845Z",
     "newsData": {
@@ -1441,7 +1415,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-24T16:09:04.641Z",
     "updatedAt": "2024-09-24T16:09:04.641Z",
     "publishedAt": "2024-09-24T16:09:04.641Z",
     "newsData": {
@@ -1488,7 +1461,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-10-31T02:18:19.210Z",
     "updatedAt": "2024-10-31T02:18:19.210Z",
     "publishedAt": "2024-10-31T02:18:19.210Z",
     "newsData": {
@@ -1536,7 +1508,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-03T02:40:28.026Z",
     "updatedAt": "2024-09-03T02:40:28.026Z",
     "publishedAt": "2024-09-03T02:40:28.026Z",
     "newsData": {
@@ -1606,7 +1577,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-10-09T03:12:23.584Z",
     "updatedAt": "2024-10-09T03:12:23.584Z",
     "publishedAt": "2024-10-09T03:12:23.584Z",
     "newsData": {
@@ -1652,7 +1622,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-09-02T22:18:11.930Z",
     "updatedAt": "2024-09-02T22:18:11.930Z",
     "publishedAt": "2024-09-02T22:18:11.930Z",
     "newsData": {
@@ -1695,7 +1664,6 @@
       "scope": "global"
     },
     "status": "removed",
-    "createdAt": "2024-09-03T09:20:04.794Z",
     "updatedAt": "2024-09-03T09:20:04.794Z",
     "publishedAt": "2024-09-03T09:20:04.794Z",
     "newsData": {
@@ -1789,7 +1757,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-10-15T00:53:56.384Z",
     "updatedAt": "2024-10-15T00:53:56.384Z",
     "publishedAt": "2024-10-15T00:53:56.384Z",
     "newsData": {
@@ -1823,7 +1790,6 @@
       "scope": "global"
     },
     "status": "published",
-    "createdAt": "2024-10-29T18:29:00.140Z",
     "updatedAt": "2024-10-29T18:29:00.140Z",
     "publishedAt": "2024-10-29T18:29:00.140Z",
     "newsData": {
@@ -1875,7 +1841,6 @@
       "scope": "global"
     },
     "status": "draft",
-    "createdAt": "2024-09-26T06:50:19.719Z",
     "updatedAt": "2024-09-26T06:50:19.719Z",
     "publishedAt": null,
     "newsData": {

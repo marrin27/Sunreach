@@ -16,7 +16,7 @@ const mockRenderPostAvatar = jest.fn(() => null);
 const mockGetUserByHandle = jest.fn(() => null);
 const mockFormatAbsoluteTime = jest.fn(() => "absolute");
 const mockFormatRelativeTime = jest.fn(() => "relative");
-const mockResolveNewsedAt = jest.fn((news) => news.newsedAt);
+const mockResolveNewsedAt = jest.fn((news) => news.publishedAt);
 const mockNewsReputationBadge = jest.fn(() => null);
 
 jest.mock("@/components/posts/postCard/parts/PostItemMediaGrid/PostItemMediaGrid", () => ({
@@ -93,7 +93,7 @@ jest.mock("@/utils/date", () => ({
 }));
 
 jest.mock("@/contracts/dateContract", () => ({
-  resolveNewsedAt: (...args) => mockResolveNewsedAt(...args),
+  resolvePublishedAt: (...args) => mockResolveNewsedAt(...args),
 }));
 
 jest.mock("@/components/posts/news/NewsReputationBadge", () => ({
@@ -201,7 +201,7 @@ describe("shared media grid caller propagation", () => {
           id: "detail-news",
           displayName: "Detail Author",
           handle: "@detail",
-          newsedAt: "2026-01-20T10:00:00.000Z",
+          publishedAt: "2026-01-20T10:00:00.000Z",
           text: "Detail text",
           pageCount: 0,
           stats: {},

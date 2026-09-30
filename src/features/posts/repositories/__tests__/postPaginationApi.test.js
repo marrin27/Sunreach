@@ -74,7 +74,7 @@ describe("post pagination api", () => {
           _id: "comment-1",
           text: "paginated comment",
           likes: 2,
-          createdAt: "2026-05-31T08:00:00.000Z",
+          publishedAt: "2026-05-31T08:00:00.000Z",
         },
       ],
       nextCursor: "next-comments",
@@ -101,7 +101,7 @@ describe("post pagination api", () => {
       items: [
         expect.objectContaining({
           id: "comment-1",
-          newsedAt: "2026-05-31T08:00:00.000Z",
+          publishedAt: "2026-05-31T08:00:00.000Z",
           text: "paginated comment",
           likes: 2,
         }),
@@ -134,7 +134,7 @@ describe("post pagination api", () => {
     expect(page.hasMore).toBe(false);
     expect(page.items[0]).toMatchObject({
       id: "reply-1",
-      newsedAt: "2026-05-31T08:05:00.000Z",
+      publishedAt: "2026-05-31T08:05:00.000Z",
     });
   });
 });

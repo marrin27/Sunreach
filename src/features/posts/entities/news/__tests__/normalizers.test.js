@@ -177,31 +177,31 @@ describe("shiftNewsDates", () => {
     expect(result.pages).toEqual([]);
   });
 
-  it("preserves null newsedAt when offset is 0", () => {
-    const result = shiftNewsDates({ newsedAt: null }, 0);
-    expect(result.newsedAt).toBeNull();
+  it("preserves null publishedAt when offset is 0", () => {
+    const result = shiftNewsDates({ publishedAt: null }, 0);
+    expect(result.publishedAt).toBeNull();
   });
 
-  it("shifts newsedAt by the given offset", () => {
+  it("shifts publishedAt by the given offset", () => {
     const original = "2024-10-18T12:00:00.000Z";
     const offset = HOUR_MS;
-    const result = shiftNewsDates({ newsedAt: original }, offset);
-    expect(result.newsedAt).toBe(
+    const result = shiftNewsDates({ publishedAt: original }, offset);
+    expect(result.publishedAt).toBe(
       new Date(new Date(original).getTime() + offset).toISOString()
     );
   });
 
   it("shifts comment dates recursively", () => {
     const news = {
-      newsedAt: "2024-10-18T12:00:00.000Z",
+      publishedAt: "2024-10-18T12:00:00.000Z",
       comments: [
         {
           id: "c1",
-          newsedAt: "2024-10-18T11:00:00.000Z",
+          publishedAt: "2024-10-18T11:00:00.000Z",
           replies: [
             {
               id: "r1",
-              newsedAt: "2024-10-18T10:00:00.000Z",
+              publishedAt: "2024-10-18T10:00:00.000Z",
               replies: [],
             },
           ],
@@ -211,25 +211,25 @@ describe("shiftNewsDates", () => {
     const offset = HOUR_MS;
     const result = shiftNewsDates(news, offset);
 
-    expect(result.comments[0].newsedAt).toBe(
+    expect(result.comments[0].publishedAt).toBe(
       new Date(new Date("2024-10-18T11:00:00.000Z").getTime() + offset).toISOString()
     );
-    expect(result.comments[0].replies[0].newsedAt).toBe(
+    expect(result.comments[0].replies[0].publishedAt).toBe(
       new Date(new Date("2024-10-18T10:00:00.000Z").getTime() + offset).toISOString()
     );
   });
 
   it("shifts page dates and their comments", () => {
     const news = {
-      newsedAt: "2024-10-18T12:00:00.000Z",
+      publishedAt: "2024-10-18T12:00:00.000Z",
       pages: [
         {
           id: "p1",
-          newsedAt: "2024-10-18T11:00:00.000Z",
+          publishedAt: "2024-10-18T11:00:00.000Z",
           comments: [
             {
               id: "pc1",
-              newsedAt: "2024-10-18T10:00:00.000Z",
+              publishedAt: "2024-10-18T10:00:00.000Z",
               replies: [],
             },
           ],
@@ -239,25 +239,25 @@ describe("shiftNewsDates", () => {
     const offset = HOUR_MS;
     const result = shiftNewsDates(news, offset);
 
-    expect(result.pages[0].newsedAt).toBe(
+    expect(result.pages[0].publishedAt).toBe(
       new Date(new Date("2024-10-18T11:00:00.000Z").getTime() + offset).toISOString()
     );
-    expect(result.pages[0].comments[0].newsedAt).toBe(
+    expect(result.pages[0].comments[0].publishedAt).toBe(
       new Date(new Date("2024-10-18T10:00:00.000Z").getTime() + offset).toISOString()
     );
   });
 
   it("preserves null dates in comments as null", () => {
     const news = {
-      newsedAt: "2024-10-18T12:00:00.000Z",
-      comments: [{ id: "c1", newsedAt: null, replies: [] }],
+      publishedAt: "2024-10-18T12:00:00.000Z",
+      comments: [{ id: "c1", publishedAt: null, replies: [] }],
     };
     const result = shiftNewsDates(news, HOUR_MS);
-    expect(result.comments[0].newsedAt).toBeNull();
+    expect(result.comments[0].publishedAt).toBeNull();
   });
 
   it("handles news with no comments or pages", () => {
-    const news = { id: "n1", newsedAt: "2024-10-18T12:00:00.000Z" };
+    const news = { id: "n1", publishedAt: "2024-10-18T12:00:00.000Z" };
     const result = shiftNewsDates(news, HOUR_MS);
     expect(result.comments).toEqual([]);
     expect(result.pages).toEqual([]);

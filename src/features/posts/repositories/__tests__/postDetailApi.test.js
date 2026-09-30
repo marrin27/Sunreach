@@ -58,7 +58,7 @@ describe("post detail api compatibility", () => {
           text: "comment",
           likes: 1,
           dislikes: 0,
-          createdAt: "2026-05-31T08:00:00.000Z",
+          publishedAt: "2026-05-31T08:00:00.000Z",
           updatedAt: "2026-05-31T08:00:00.000Z",
         },
       ],
@@ -89,7 +89,6 @@ describe("post detail api compatibility", () => {
           postType: "news",
           publicId: "A7x92LpQ",
         },
-        newsedAt: "2026-05-31T07:41:16.147Z",
         publishedAt: "2026-05-31T07:41:16.147Z",
         text: "Post detail",
         stats: expect.objectContaining({
@@ -101,7 +100,6 @@ describe("post detail api compatibility", () => {
         comments: [
           expect.objectContaining({
             id: "comment-1",
-            newsedAt: "2026-05-31T08:00:00.000Z",
             text: "comment",
           }),
         ],

@@ -88,7 +88,7 @@ describe("useHomePostState", () => {
         displayName: "Fuente Seguida",
         handle: "@FuenteSeguida",
         text: "News from a followed source",
-        newsedAt: "2026-05-20T10:00:00.000Z",
+        publishedAt: "2026-05-20T10:00:00.000Z",
         comments: [],
       },
       {
@@ -97,7 +97,7 @@ describe("useHomePostState", () => {
         displayName: "Unfollowed Source",
         handle: "@unfollowedSource",
         text: "News from an unfollowed source",
-        newsedAt: "2026-05-20T10:00:00.000Z",
+        publishedAt: "2026-05-20T10:00:00.000Z",
         comments: [],
       },
     ]);

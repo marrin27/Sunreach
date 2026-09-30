@@ -69,10 +69,14 @@ const EVENT_TEXT = {
   forums: ['New update in your forum', 'New notice in your forum', 'New thread in your forum'],
 };
 
+const postsById = Object.fromEntries(posts.map((p) => [p._id, p]));
+const postPublishedAt = (id) => (id && postsById[id] ? postsById[id].publishedAt ?? null : null);
+
 function makeReplyNotification() {
   const reply = F.helpers.arrayElement(REPLY_COMMENTS);
   const parent = commentsById[reply.parentComment];
   if (!parent || parent.authorId === reply.authorId) return null; // skip self-replies
+  const publishedAt = postPublishedAt(reply.postId) ?? null;
   return {
     _id: randomHexId(24),
     source: {
@@ -85,11 +89,14 @@ function makeReplyNotification() {
     eventText: F.helpers.arrayElement(EVENT_TEXT.replies),
     recipientId: parent.authorId,
     actorId: null,
+    publishedAt,
+    updatedAt: publishedAt,
   };
 }
 
 function makePostNotification(type) {
   const postId = F.helpers.arrayElement(PUBLISHED_POST_IDS);
+  const publishedAt = postPublishedAt(postId) ?? null;
   return {
     _id: randomHexId(24),
     source: { kind: 'post', postId },
@@ -97,6 +104,8 @@ function makePostNotification(type) {
     eventText: F.helpers.arrayElement(EVENT_TEXT[type]),
     recipientId: F.helpers.arrayElement(USER_IDS),
     actorId: null,
+    publishedAt,
+    updatedAt: publishedAt,
   };
 }
 
@@ -112,6 +121,7 @@ function makeForumNotification() {
     ? F.helpers.arrayElement(forumMembers.filter((id) => id !== recipientId))
     : F.helpers.arrayElement(USER_IDS.filter((id) => id !== recipientId));
   if (!actorId) actorId = F.helpers.arrayElement(USER_IDS);
+  const publishedAt = postPublishedAt(post._id) ?? null;
 
   return {
     _id: randomHexId(24),
@@ -120,6 +130,8 @@ function makeForumNotification() {
     eventText: F.helpers.arrayElement(EVENT_TEXT.forums),
     recipientId,
     actorId,
+    publishedAt,
+    updatedAt: publishedAt,
   };
 }
 

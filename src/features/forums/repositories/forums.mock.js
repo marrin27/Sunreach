@@ -413,8 +413,9 @@ export const FORUM_DRAFT_COMMUNICATIONS = [
   {
     id: "alertas-urbanas-en-tiempo-real-communication-seed-1",
 context:
-       "Moderation notice: during the traffic alert we will prioritize verified incidents with exact location to avoid duplicates.",
-    newsedAt: "2026-01-12T08:30:00.000Z",
+        "Moderation notice: during the traffic alert we will prioritize verified incidents with exact location to avoid duplicates.",
+    publishedAt: "2026-01-12T08:30:00.000Z",
+    updatedAt: "2026-01-12T08:30:00.000Z",
     status: "active",
     format: "default",
     createdBy: getUserByHandle("@BilbaoVigilante"),
@@ -430,7 +431,8 @@ context:
     id: "economia-cotidiana-y-consumo-communication-seed-1",
 context:
        "Official notice: the energy rates thread is centralized in a single post to consolidate sources and schedule updates.",
-    newsedAt: "2026-01-11T16:10:00.000Z",
+    publishedAt: "2026-01-11T16:10:00.000Z",
+    updatedAt: "2026-01-11T16:10:00.000Z",
     status: "active",
     format: "default",
     createdBy: getUserByHandle("@agenciaglobal"),
@@ -446,7 +448,8 @@ context:
     id: "clima-extremo-y-emergencias-communication-seed-1",
 context:
        "Moderation communication: in strong wind episodes mark whether the road is closed or only partially affected to improve the shared map.",
-    newsedAt: "2026-01-10T11:45:00.000Z",
+    publishedAt: "2026-01-10T11:45:00.000Z",
+    updatedAt: "2026-01-10T11:45:00.000Z",
     status: "active",
     format: "default",
     createdBy: getUserByHandle("@tu_redaccion"),

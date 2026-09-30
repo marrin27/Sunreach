@@ -1,5 +1,5 @@
 import { normalizeUserHandle } from "../../../user/repositories/normalizers";
-import { toNewsTimestamp } from "@/contracts/dateResolution";
+import { toPublishedTimestamp } from "@/contracts/dateResolution";
 import { listPostDocuments, adaptPostDocumentToUiEntity } from "../../repositories/postDocument.repository.mock";
 
 function normalizeForumToken(value) {
@@ -42,7 +42,7 @@ export function getOpinionsByForumId(forumId) {
       if (opinion.forumId === forumId) return true;
       return normalizeForumToken(opinion.forum?.routeSlug ?? opinion.forum?.routeId) === normalizeForumToken(forumId);
     })
-    .sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
+    .sort((a, b) => toPublishedTimestamp(b) - toPublishedTimestamp(a));
 }
 
 /**
@@ -66,7 +66,7 @@ export function getOpinionsByUserHandle(userHandle) {
       );
       return opinionHandle === normalizedHandle;
     })
-    .sort((a, b) => toNewsTimestamp(b) - toNewsTimestamp(a));
+    .sort((a, b) => toPublishedTimestamp(b) - toPublishedTimestamp(a));
 }
 
 /**

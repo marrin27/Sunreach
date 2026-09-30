@@ -1,6 +1,6 @@
 import { formatRelativeTime } from "@/utils/date";
 import { normalizeUserHandle as normalizeUserHandleFromDataset } from "@/features/user/repositories";
-import { resolveNewsedAt } from "@/contracts/dateResolution";
+import { resolvePublishedAt } from "@/contracts/dateResolution";
 
 /**
  * Adds relative-time labels to a comment and its direct replies.
@@ -12,10 +12,10 @@ import { resolveNewsedAt } from "@/contracts/dateResolution";
 export function decorateComment(comment, currentNow) {
   return {
     ...comment,
-    time: formatRelativeTime(resolveNewsedAt(comment), { now: currentNow }),
+    time: formatRelativeTime(resolvePublishedAt(comment), { now: currentNow }),
     replies: (comment.replies ?? []).map((reply) => ({
       ...reply,
-      time: formatRelativeTime(resolveNewsedAt(reply), { now: currentNow }),
+      time: formatRelativeTime(resolvePublishedAt(reply), { now: currentNow }),
     })),
   };
 }
@@ -30,7 +30,7 @@ export function decorateComment(comment, currentNow) {
 export function decorateNews(news, currentNow) {
   return {
     ...news,
-    time: formatRelativeTime(resolveNewsedAt(news), { now: currentNow }),
+    time: formatRelativeTime(resolvePublishedAt(news), { now: currentNow }),
     comments: (news.comments ?? []).map((comment) =>
       decorateComment(comment, currentNow)
     ),

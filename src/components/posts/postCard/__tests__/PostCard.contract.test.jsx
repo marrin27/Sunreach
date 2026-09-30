@@ -12,7 +12,7 @@ const baseNews = {
   handle: "@anaperez",
   initials: "AP",
   avatarUrl: "",
-  newsedAt: "2026-01-20T10:00:00.000Z",
+  publishedAt: "2026-01-20T10:00:00.000Z",
   text: "Test news for style contract",
   media: null,
   attachments: {
@@ -30,7 +30,7 @@ const baseNews = {
 
 const baseOpinion = {
   id: "opinion-contract-1",
-  newsedAt: "2026-01-20T10:00:00.000Z",
+  publishedAt: "2026-01-20T10:00:00.000Z",
   context: "Test opinion to validate header and card",
   status: "active",
   participantCount: 12,
@@ -109,7 +109,7 @@ describe("Post styles contract", () => {
           initials: "MR",
           avatarUrl: "",
           text: "There is additional context validated by readers.",
-          newsedAt: "2026-01-20T11:00:00.000Z",
+          publishedAt: "2026-01-20T11:00:00.000Z",
           likes: 10,
           dislikes: 1,
           mode: "contribution",

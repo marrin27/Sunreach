@@ -13,7 +13,7 @@ const baseNews = {
   handle: "@anaperez",
   initials: "AP",
   avatarUrl: "",
-  newsedAt: "2026-01-20T10:00:00.000Z",
+  publishedAt: "2026-01-20T10:00:00.000Z",
   text: "Test news for media contract",
   media: null,
   attachments: {

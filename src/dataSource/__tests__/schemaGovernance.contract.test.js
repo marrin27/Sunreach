@@ -14,7 +14,7 @@ import forumMembershipsCollection from "@collections/forum_memberships.json";
 import followsCollection from "@collections/follows.json";
 import userSettingsCollection from "@collections/user_settings.json";
 
-const FORBIDDEN_LEGACY_FIELDS = new Set(["time", "minutesAgo", "postedAt", "newsedAt", "retweets", "replies", "forumOnly", "scope", "author"]);
+const FORBIDDEN_LEGACY_FIELDS = new Set(["time", "minutesAgo", "postedAt", "newsedAt", "retweets", "replies", "forumOnly", "scope", "author", "createdAt"]);
 const FORBIDDEN_DEPENDENT_COLLECTION_FIELDS = new Set([
   "targetType",
   "target",
@@ -92,7 +92,7 @@ function expectCommentContract(comment, path, options = {}) {
     expect(typeof comment.initials === "undefined" || typeof comment.initials === "string").toBe(true);
   }
   expectStringField(comment, "text", path);
-  expectStringField(comment, "newsedAt", path);
+  expectStringField(comment, "publishedAt", path);
   expectNumberField(comment, "likes", path);
   expectNumberField(comment, "dislikes", path);
   expect(Array.isArray(comment.replies)).toBe(true);
@@ -109,7 +109,7 @@ function expectNewsContract(news, path, options = {}) {
   expect(typeof news.displayName).toBe("string");
   expect(typeof news.handle).toBe("string");
   expectStringField(news, "text", path);
-  expectStringField(news, "newsedAt", path);
+  expectStringField(news, "publishedAt", path);
   expect(typeof news.tone).toBe("string");
   expect(isObject(news.stats)).toBe(true);
 
@@ -314,7 +314,7 @@ describe("schema governance contract", () => {
       if (comment.parentComment !== null) {
         expect(commentIds.has(comment.parentComment)).toBe(true);
       }
-      expect(typeof comment.newsedAt).toBe("undefined");
+      expect(typeof comment.publishedAt).toBe("undefined");
       expectStringField(comment, "createdAt", `comments[${index}]`);
       expectStringField(comment, "updatedAt", `comments[${index}]`);
     });

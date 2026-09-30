@@ -72,11 +72,12 @@ function buildPostCommentRepliesPath(routeParams = {}, commentId, options = {}) 
 }
 
 function adaptComment(comment = {}) {
-  const createdAt = comment.createdAt ?? comment.updatedAt ?? comment.newsedAt ?? null;
+  const { createdAt: _createdAt, publishedAt: _publishedAt, ...safeComment } = comment;
   return {
-    ...comment,
+    ...safeComment,
     id: String(comment.id ?? comment._id ?? ""),
-    newsedAt: createdAt,
+    publishedAt: comment.publishedAt ?? null,
+    updatedAt: comment.updatedAt ?? null,
     displayName: comment.displayName ?? "",
     handle: comment.handle ?? "",
     avatarUrl: comment.avatarUrl ?? null,

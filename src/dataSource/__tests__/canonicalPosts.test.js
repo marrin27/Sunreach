@@ -23,7 +23,7 @@ describe("adaptCanonicalCommentToMockComment", () => {
     expect(result.text).toBe("Test comment");
     expect(result.likes).toBe(5);
     expect(result.dislikes).toBe(1);
-    expect(result.newsedAt).toBe("2026-05-20T10:00:00.000Z");
+    expect(result.publishedAt).toBe("2026-05-20T10:00:00.000Z");
   });
 
   it("returns defaults for empty input", () => {

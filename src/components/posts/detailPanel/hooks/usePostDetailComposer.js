@@ -141,7 +141,8 @@ export function usePostDetailComposer({
         newComment = {
           id: `local-comment-${Date.now()}`,
           text: trimmedValue,
-          newsedAt: nowIso,
+          publishedAt: nowIso,
+          updatedAt: nowIso,
           mode: nextMode,
           intent: isContribution ? intentPayload : undefined,
           attachments: isContribution ? attachmentPayload : undefined,

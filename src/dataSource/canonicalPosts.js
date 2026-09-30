@@ -16,11 +16,13 @@ function getCommentsByParent(parentComment) {
 }
 
 export function adaptCanonicalCommentToMockComment(comment = {}) {
+  const { createdAt: _createdAt, publishedAt: _publishedAt, ...safeComment } = comment;
   return {
-    ...comment,
+    ...safeComment,
     id: comment._id ?? "",
     ...getUserIdentity(comment.authorId),
-    newsedAt: comment.createdAt ?? comment.updatedAt ?? null,
+    publishedAt: comment.publishedAt ?? null,
+    updatedAt: comment.updatedAt ?? null,
     text: comment.text ?? "",
     likes: Number(comment.likes ?? 0),
     dislikes: Number(comment.dislikes ?? 0),
@@ -53,8 +55,8 @@ export function adaptCanonicalPostToMockNews(post = {}) {
     type: post.type,
     ...getUserIdentity(post.authorId),
     authorId: post.authorId ?? "",
-    newsedAt: post.publishedAt ?? post.createdAt ?? null,
-    publishedAt: post.publishedAt ?? post.createdAt ?? null,
+    publishedAt: post.publishedAt ?? null,
+    updatedAt: post.updatedAt ?? null,
     tone: post.newsData?.tone ?? "",
     text: post.text ?? "",
     media: attachments.media[0]?.url ?? null,

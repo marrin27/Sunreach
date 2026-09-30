@@ -83,7 +83,6 @@ describe("home post api", () => {
         avatarUrl: "avatar.jpg",
         isVerified: true,
         text: "Citizen notice",
-        newsedAt: "2026-05-20T10:00:00.000Z",
         publishedAt: "2026-05-20T10:00:00.000Z",
         stats: expect.objectContaining({
           likes: 3,
@@ -126,7 +125,6 @@ describe("home post api", () => {
       id: "K29mLp8",
       entityId: "news-2",
       publicId: "K29mLp8",
-      newsedAt: "2026-05-20T11:00:00.000Z",
       text: "Published in forum",
       forum: {
         id: "forum-1",

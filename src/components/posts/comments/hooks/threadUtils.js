@@ -11,7 +11,7 @@
 
 import { formatRelativeTime } from "@/utils/date";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
-import { resolveNewsedAt } from "@/contracts/dateResolution";
+import { resolvePublishedAt } from "@/contracts/dateResolution";
 
 /**
  * Initials for current/authenticated user in threads.
@@ -138,11 +138,11 @@ export function formatMention(handle, displayName) {
 
 /**
  * Resolves relative timestamp string for a comment/entry.
- * 
- * Computes relative time from newsedAt field using formatRelativeTime,
+ *
+ * Computes relative time from `publishedAt` field using formatRelativeTime,
  * falls back to entry's relativeTime property if available.
- * 
- * @param {Object} [entry] - Entry with newsedAt or relativeTime field
+ *
+ * @param {Object} [entry] - Entry with publishedAt or relativeTime field
  * @returns {Object} { relativeTime: string, time: string }
  */
 export function resolveRelativeTimestamp(entry) {
@@ -150,7 +150,7 @@ export function resolveRelativeTimestamp(entry) {
     return { relativeTime: "", time: "" };
   }
 
-  const sourceDate = resolveNewsedAt(entry);
+  const sourceDate = resolvePublishedAt(entry);
   const computedRelative = sourceDate ? formatRelativeTime(sourceDate) : "";
   const normalizedRelative = computedRelative || entry.relativeTime || "";
   const normalizedTime = normalizedRelative || entry.relativeTime || "";

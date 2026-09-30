@@ -1,5 +1,5 @@
 import { translateStatic } from "@/i18n/translation";
-import { toNewsTimestamp } from "@/contracts/dateResolution";
+import { toPublishedTimestamp } from "@/contracts/dateResolution";
 
 export const SEARCH_RESULT_TABS = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },
@@ -18,7 +18,7 @@ export const SEARCH_RESULT_TABS = [
  */
 export function buildSearchResultDataset({ people, news }) {
   const recentNews = [...news].sort(
-    (firstNews, secondNews) => toNewsTimestamp(secondNews) - toNewsTimestamp(firstNews)
+    (firstNews, secondNews) => toPublishedTimestamp(secondNews) - toPublishedTimestamp(firstNews)
   );
 
   return {

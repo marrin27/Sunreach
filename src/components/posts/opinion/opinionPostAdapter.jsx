@@ -18,7 +18,7 @@ import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
 import { getOpinionIntegrityState } from "./opinionIntegrityState";
 import { getOpinionIntegritySeverity } from "@/features/posts/entities/opinion/opinionIntegrityStatus";import { useOpinionPollState } from "../postCard/hooks/useOpinionPollState";
 import { useI18n } from "@/i18n/I18nContext";
-import { resolveNewsedAt } from "@/contracts/dateResolution";
+import { resolvePublishedAt } from "@/contracts/dateResolution";
 
 
 /**
@@ -36,7 +36,7 @@ export function buildOpinionPostItem(opinion = {}) {
       handle: createdByUser.handle ?? opinion.handle,
       avatarUrl: createdByUser.avatarUrl ?? opinion.avatarUrl,
     },
-    newsedAt: resolveNewsedAt(opinion),
+    publishedAt: resolvePublishedAt(opinion),
     text: opinion.context,
     media: normalizeMediaCollection(opinion.media ?? [], {
       idFactory: (_, index) =>
@@ -129,7 +129,7 @@ export function useOpinionCardConfig(opinion) {
         displayName: postItem.author?.displayName,
         handle: postItem.author?.handle,
         forumRole: opinion?.authorForumRole ?? null,
-        timeLabel: formatNewsRelativeTimeLabel(postItem.newsedAt),
+        timeLabel: formatNewsRelativeTimeLabel(postItem.publishedAt),
         renderSecondary: () => (
           <span className={secondaryMetaClasses.statusGroup}>
             <span className={`${styles.metaBadge} ${opinion?.status === "active" ? styles.statusActive : styles.statusInactive}`.trim()}>

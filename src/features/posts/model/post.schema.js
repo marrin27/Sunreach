@@ -41,9 +41,9 @@
  * @property {string|null} avatarUrl
  * @property {boolean} isVerified
  * @property {string} authorId
- * @property {string|null} newsedAt
- * @property {string|null} publishedAt
- * @property {string} text
+* @property {string|null} publishedAt
+  * @property {string|null} updatedAt
+  * @property {string} text
  * @property {PostStats} stats
  * @property {PostAttachment} attachments
  * @property {string|null} media

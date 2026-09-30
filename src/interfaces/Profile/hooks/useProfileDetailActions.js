@@ -115,7 +115,7 @@ export default function useProfileDetailActions({
       handle: profile.handle ?? "",
       avatarUrl: profile.avatarUrl ?? null,
       text: "",
-      newsedAt: profile.joined ?? "",
+      publishedAt: profile.joined ?? null,
       media: null,
       attachments: { media: [], links: [] },
       comments: [],

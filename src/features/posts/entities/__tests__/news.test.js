@@ -53,30 +53,30 @@ describe("buildNewsReputation", () => {
 
 describe("shiftNewsDates", () => {
   it("shifts news date by offset", () => {
-    const news = { newsedAt: "2026-05-20T10:00:00.000Z" };
+    const news = { publishedAt: "2026-05-20T10:00:00.000Z" };
     const result = shiftNewsDates(news, 3600000);
-    expect(result.newsedAt).not.toBe(news.newsedAt);
+    expect(result.publishedAt).not.toBe(news.publishedAt);
   });
 
   it("shifts comments recursively", () => {
     const news = {
-      newsedAt: "2026-05-20T10:00:00.000Z",
-      comments: [{ newsedAt: "2026-05-20T10:00:00.000Z", replies: [] }],
+      publishedAt: "2026-05-20T10:00:00.000Z",
+      comments: [{ publishedAt: "2026-05-20T10:00:00.000Z", replies: [] }],
     };
     const result = shiftNewsDates(news, 3600000);
-    expect(result.comments[0].newsedAt).not.toBe(news.comments[0].newsedAt);
+    expect(result.comments[0].publishedAt).not.toBe(news.comments[0].publishedAt);
   });
 
   it("preserves null dates", () => {
-    const news = { newsedAt: null };
+    const news = { publishedAt: null };
     const result = shiftNewsDates(news, 3600000);
-    expect(result.newsedAt).toBeNull();
+    expect(result.publishedAt).toBeNull();
   });
 
   it("handles zero offset", () => {
-    const news = { newsedAt: "2026-05-20T10:00:00.000Z" };
+    const news = { publishedAt: "2026-05-20T10:00:00.000Z" };
     const result = shiftNewsDates(news, 0);
-    expect(result.newsedAt).toBe(news.newsedAt);
+    expect(result.publishedAt).toBe(news.publishedAt);
   });
 });
 

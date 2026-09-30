@@ -11,7 +11,7 @@ describe("home.selectors", () => {
       {
         id: "news-1",
         displayName: "Central Channel",
-        newsedAt: "2026-01-15T10:00:00.000Z",
+        publishedAt: "2026-01-15T10:00:00.000Z",
       },
     ];
 
