@@ -26,11 +26,10 @@ function isObject(value) {
 }
 
 /**
- * Extracts the `publishedAt` timestamp from an entry object.
- * Used by all entities (news, opinions, comments, notifications) to track
+ * Extracts the `publishedAt` timestamp from a content entry object.
+ * Used by all entities (news, opinions, comments) to track
  * when content was published. Returns `null` when the attribute is absent —
- * it never falls back to `createdAt`, `updatedAt`, or any other parallel
- * timestamp attribute.
+ * 
  * @param {Object} [entry] - Entry object to extract timestamp from
  * @returns {string|null} The publishedAt value or null if not found
  * @example
@@ -44,7 +43,22 @@ export function resolvePublishedAt(entry) {
 }
 
 /**
- * Normalizes an entry object to ensure it has a `publishedAt` property.
+ * Extracts the `occurredAt` timestamp from a notification entry object.
+ *
+ *
+ * Returns `null` when the attribute is absent — no fallback chain.
+ * @param {Object} [entry] - Notification entry to extract timestamp from
+ * @returns {string|null} The occurredAt value or null if not found
+ * @example
+ * resolveOccurredAt({ occurredAt: '2024-01-15' }) // => '2024-01-15'
+ * resolveOccurredAt({}) // => null
+ */
+export function resolveOccurredAt(entry) {
+  if (!isObject(entry)) return null;
+  return entry.occurredAt ?? null;
+}
+
+/**
  * Creates a new object with the timestamp extracted and included.
  * @param {Object} entry - Entry object to normalize
  * @returns {Object} Entry with explicit publishedAt property

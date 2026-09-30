@@ -9,8 +9,7 @@
     "eventText": "New update in your forum",
     "recipientId": "40ad8ea157f482857357112b",
     "actorId": "573f0938f50513a51aa82288",
-    "publishedAt": "2024-09-21T06:54:11.161Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-21T06:54:11.161Z"
   },
   {
     "_id": "63d7933c627f879678fd9b53",
@@ -22,8 +21,7 @@
     "eventText": "New thread in your forum",
     "recipientId": "4077b20dc271978056d10fde",
     "actorId": "3c22e7ea14d341badc70a573",
-    "publishedAt": "2024-10-22T13:23:51.409Z",
-    "updatedAt": null
+    "occurredAt": "2024-10-22T13:23:51.409Z"
   },
   {
     "_id": "45853f5a6e71cdfc4cb845b2",
@@ -35,8 +33,7 @@
     "eventText": "Mentioned you in a post",
     "recipientId": "c2b96c1973097884f8015ac8",
     "actorId": null,
-    "publishedAt": "2024-09-02T22:18:11.930Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-02T22:18:11.930Z"
   },
   {
     "_id": "9a8678a3ee0a97b52b59ed15",
@@ -48,8 +45,7 @@
     "eventText": "New post in your list",
     "recipientId": "b18e49de13d449a66b3038f5",
     "actorId": null,
-    "publishedAt": "2024-09-21T06:54:11.161Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-21T06:54:11.161Z"
   },
   {
     "_id": "f78176249c229c0a67c4bc06",
@@ -61,8 +57,7 @@
     "eventText": "Mentioned you in a post",
     "recipientId": "e4b6beda450f2836696e0c38",
     "actorId": null,
-    "publishedAt": "2024-09-13T23:50:45.669Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-13T23:50:45.669Z"
   },
   {
     "_id": "084c9b94a04dffb4eac5d321",
@@ -76,8 +71,7 @@
     "eventText": "Replied to your comment",
     "recipientId": "7dbac23a6f669340a1d09104",
     "actorId": null,
-    "publishedAt": null,
-    "updatedAt": null
+    "occurredAt": null
   },
   {
     "_id": "e4c2d004d3382f159cf73901",
@@ -89,8 +83,7 @@
     "eventText": "New post in your list",
     "recipientId": "40ad8ea157f482857357112b",
     "actorId": null,
-    "publishedAt": "2024-10-26T18:23:17.881Z",
-    "updatedAt": null
+    "occurredAt": "2024-10-26T18:23:17.881Z"
   },
   {
     "_id": "a049ec31ff1d2eaaabefc21e",
@@ -102,8 +95,7 @@
     "eventText": "New thread in your forum",
     "recipientId": "c2b96c1973097884f8015ac8",
     "actorId": "009389d6b1336d7e6ae41843",
-    "publishedAt": "2024-09-03T02:40:28.026Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-03T02:40:28.026Z"
   },
   {
     "_id": "bcb0955ceaa3a1ce3d729bdb",
@@ -115,8 +107,7 @@
     "eventText": "New post in your list",
     "recipientId": "44cafb2a525c1507b163db3f",
     "actorId": null,
-    "publishedAt": "2024-09-24T16:09:04.641Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-24T16:09:04.641Z"
   },
   {
     "_id": "d55a761a0d1222ca257e4572",
@@ -128,8 +119,7 @@
     "eventText": "New thread in your forum",
     "recipientId": "a723314472ea28e557dc25bf",
     "actorId": "877f89470cde10985f894b89",
-    "publishedAt": "2024-10-29T18:29:00.140Z",
-    "updatedAt": null
+    "occurredAt": "2024-10-29T18:29:00.140Z"
   },
   {
     "_id": "83b9757f6e262f8392ed65b8",
@@ -143,8 +133,7 @@
     "eventText": "Replied to your comment",
     "recipientId": "7dbac23a6f669340a1d09104",
     "actorId": null,
-    "publishedAt": null,
-    "updatedAt": null
+    "occurredAt": null
   },
   {
     "_id": "dc36b222cb237013331c2823",
@@ -158,8 +147,7 @@
     "eventText": "Replied to your comment",
     "recipientId": "58200d53f0a116b48d737f32",
     "actorId": null,
-    "publishedAt": null,
-    "updatedAt": null
+    "occurredAt": null
   },
   {
     "_id": "5445b4b44be8563a9d4dfde4",
@@ -171,8 +159,7 @@
     "eventText": "New post",
     "recipientId": "0bfac37a4f04d0cb4f3369b6",
     "actorId": null,
-    "publishedAt": "2024-09-21T10:05:39.060Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-21T10:05:39.060Z"
   },
   {
     "_id": "67d60c7da345ee740ec4e335",
@@ -184,8 +171,7 @@
     "eventText": "New post",
     "recipientId": "ea72dade0be56879cea396af",
     "actorId": null,
-    "publishedAt": "2024-09-21T10:05:39.060Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-21T10:05:39.060Z"
   },
   {
     "_id": "83876c445b5d80b05ee1ca15",
@@ -199,8 +185,7 @@
     "eventText": "Replied to your comment",
     "recipientId": "b14b795c8b2124cbb8cdc8dc",
     "actorId": null,
-    "publishedAt": null,
-    "updatedAt": null
+    "occurredAt": null
   },
   {
     "_id": "53f5d68f0710d00925c1a909",
@@ -212,8 +197,7 @@
     "eventText": "New post in your list",
     "recipientId": "51bd13bdbe8034ad87729743",
     "actorId": null,
-    "publishedAt": "2024-10-31T02:18:19.210Z",
-    "updatedAt": null
+    "occurredAt": "2024-10-31T02:18:19.210Z"
   },
   {
     "_id": "b01d06e1816c32a6ad91ec51",
@@ -225,8 +209,7 @@
     "eventText": "New thread in your forum",
     "recipientId": "666d92938ab3d9d4fb9101a5",
     "actorId": "fdf9bf124974444410254eed",
-    "publishedAt": "2024-10-26T18:23:17.881Z",
-    "updatedAt": null
+    "occurredAt": "2024-10-26T18:23:17.881Z"
   },
   {
     "_id": "9ccd4fcc88ca48c416e7d706",
@@ -238,8 +221,7 @@
     "eventText": "New post",
     "recipientId": "b1fd84799a3ec9f0c13e300e",
     "actorId": null,
-    "publishedAt": "2024-09-30T03:52:48.918Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-30T03:52:48.918Z"
   },
   {
     "_id": "34e3bf7da6ce0a3b3b25de31",
@@ -251,8 +233,7 @@
     "eventText": "New post in your list",
     "recipientId": "fdf9bf124974444410254eed",
     "actorId": null,
-    "publishedAt": "2024-09-03T02:40:28.026Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-03T02:40:28.026Z"
   },
   {
     "_id": "148eb9ca3f203234ac579411",
@@ -264,8 +245,7 @@
     "eventText": "New post in your list",
     "recipientId": "3102e7fd655b8f9a4da15136",
     "actorId": null,
-    "publishedAt": "2024-10-26T18:23:17.881Z",
-    "updatedAt": null
+    "occurredAt": "2024-10-26T18:23:17.881Z"
   },
   {
     "_id": "cfa18aff62eb30a465821be0",
@@ -277,8 +257,7 @@
     "eventText": "Mentioned you in a post",
     "recipientId": "12601d97db5cdab514e44e5b",
     "actorId": null,
-    "publishedAt": "2024-10-29T18:29:00.140Z",
-    "updatedAt": null
+    "occurredAt": "2024-10-29T18:29:00.140Z"
   },
   {
     "_id": "891738b87074d0662506bbe4",
@@ -290,8 +269,7 @@
     "eventText": "Mentioned you in a post",
     "recipientId": "573f0938f50513a51aa82288",
     "actorId": null,
-    "publishedAt": "2024-10-19T01:41:06.257Z",
-    "updatedAt": null
+    "occurredAt": "2024-10-19T01:41:06.257Z"
   },
   {
     "_id": "2bb867057e940e30397bca4f",
@@ -303,8 +281,7 @@
     "eventText": "New post",
     "recipientId": "5e6748e46a7d4804480877f8",
     "actorId": null,
-    "publishedAt": "2024-09-21T10:05:39.060Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-21T10:05:39.060Z"
   },
   {
     "_id": "4eb9e896067dc4140c206b94",
@@ -318,8 +295,7 @@
     "eventText": "Replied to your comment",
     "recipientId": "847dbd5bd4ffc136fea0e2e2",
     "actorId": null,
-    "publishedAt": null,
-    "updatedAt": null
+    "occurredAt": null
   },
   {
     "_id": "de4350e503b6c25f6d485964",
@@ -331,8 +307,7 @@
     "eventText": "New post",
     "recipientId": "b721ef74c67719dff7085354",
     "actorId": null,
-    "publishedAt": "2024-09-01T13:27:25.996Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-01T13:27:25.996Z"
   },
   {
     "_id": "1a4ca12245b8ea7e882d7eb1",
@@ -344,8 +319,7 @@
     "eventText": "New post in your list",
     "recipientId": "4c00d8846b9e57bf459f0983",
     "actorId": null,
-    "publishedAt": "2024-09-24T16:09:04.641Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-24T16:09:04.641Z"
   },
   {
     "_id": "e68719dd616ca6333493f0d3",
@@ -357,8 +331,7 @@
     "eventText": "Mentioned you in a post",
     "recipientId": "bd84a2225456480ceaaeac3a",
     "actorId": null,
-    "publishedAt": "2024-10-15T00:53:56.384Z",
-    "updatedAt": null
+    "occurredAt": "2024-10-15T00:53:56.384Z"
   },
   {
     "_id": "aba42fb9bec4851d92274990",
@@ -370,8 +343,7 @@
     "eventText": "New post",
     "recipientId": "04e31d44092e1dac1d5a7c07",
     "actorId": null,
-    "publishedAt": "2024-09-18T00:23:53.845Z",
-    "updatedAt": null
+    "occurredAt": "2024-09-18T00:23:53.845Z"
   },
   {
     "_id": "0919213af8a07736a39f1f14",
@@ -385,8 +357,7 @@
     "eventText": "Replied to your comment",
     "recipientId": "93f595ecc2f496c929a7eb55",
     "actorId": null,
-    "publishedAt": null,
-    "updatedAt": null
+    "occurredAt": null
   },
   {
     "_id": "b903a11b49caf4346fe9c591",
@@ -400,7 +371,6 @@
     "eventText": "Replied to your comment",
     "recipientId": "85ff1829ed657da385350426",
     "actorId": null,
-    "publishedAt": null,
-    "updatedAt": null
+    "occurredAt": null
   }
 ]

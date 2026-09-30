@@ -2,7 +2,7 @@
  * Pure transformation helpers for the Notifications interface.
  */
 import { formatRelativeTime } from "@/utils/date";
-import { resolvePublishedAt } from "@/contracts/dateResolution";
+import { resolveOccurredAt } from "@/contracts/dateResolution";
 
 const MAX_PREVIEW_LENGTH = 160;
 
@@ -68,7 +68,7 @@ export function getPreviewText(value) {
 export function buildNotifications(items, now) {
   return items.map((notification) => ({
     ...notification,
-    time: formatRelativeTime(resolvePublishedAt(notification), { now }),
+    time: formatRelativeTime(resolveOccurredAt(notification), { now }),
     previewText: getPreviewText(notification.contentText),
   }));
 }

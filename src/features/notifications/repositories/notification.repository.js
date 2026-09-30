@@ -19,7 +19,7 @@ import { hydrateUserCollection } from "@/contracts/hydration";
 import { normalizeNotificationShape } from "@/contracts/normalizers";
 import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
 import { getUserByHandle, hydrateUserEntry } from "../../user/repositories/selectors";
-import { resolvePublishedAt } from "@/contracts/dateResolution";
+import { resolveOccurredAt } from "@/contracts/dateResolution";
 
 /**
  * Finds a news item by id in a provided collection.
@@ -94,7 +94,7 @@ function resolveNotificationPayload(template, news) {
       id: template.id,
       type: template.type,
       handle: sourceReply?.handle,
-      publishedAt: resolvePublishedAt(sourceReply),
+      occurredAt: resolveOccurredAt(template),
       eventText: template.eventText,
       contentText: sourceReply?.text,
       targetNewsId: sourceNews?.id,
@@ -109,7 +109,7 @@ function resolveNotificationPayload(template, news) {
       id: template.id,
       type: template.type,
       handle: actor?.handle,
-      publishedAt: resolvePublishedAt(sourceNews),
+      occurredAt: resolveOccurredAt(template),
       eventText: template.eventText,
       contentText: sourceNews?.text,
       targetNewsId: null,
@@ -120,7 +120,7 @@ function resolveNotificationPayload(template, news) {
     id: template.id,
     type: template.type,
     handle: sourceNews?.handle,
-    publishedAt: resolvePublishedAt(sourceNews),
+    occurredAt: resolveOccurredAt(template),
     eventText: template.eventText,
     contentText: sourceNews?.text,
     targetNewsId: sourceNews?.id,

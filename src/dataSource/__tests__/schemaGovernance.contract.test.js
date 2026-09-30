@@ -314,9 +314,9 @@ describe("schema governance contract", () => {
       if (comment.parentComment !== null) {
         expect(commentIds.has(comment.parentComment)).toBe(true);
       }
-      expect(typeof comment.publishedAt).toBe("undefined");
-      expectStringField(comment, "createdAt", `comments[${index}]`);
+      expectStringField(comment, "publishedAt", `comments[${index}]`);
       expectStringField(comment, "updatedAt", `comments[${index}]`);
+      expect(comment.createdAt).toBeUndefined();
     });
 
     reactionsCollection.forEach((reaction) => {
@@ -355,6 +355,12 @@ describe("schema governance contract", () => {
           expect(commentIds.has(notification.source.replyId)).toBe(true);
         }
       }
+      
+      expect(typeof notification.occurredAt).toBe("string");
+      expect(notification.occurredAt.trim().length).toBeGreaterThan(0);
+      expect(notification.updatedAt).toBeUndefined();
+      expect(notification.publishedAt).toBeUndefined();
+      expect(notification.createdAt).toBeUndefined();
     });
 
     forumsCollection.forEach((forum) => {

@@ -174,12 +174,14 @@ export function normalizeListShape(list = {}) {
  * Normalizes a notification into the shared notification contract.
  *
  * @param {Object} [notification={}] - Raw notification-like record.
- * @returns {Object} Notification with identity, target ids, content text, and `publishedAt`.
+ * @returns {Object} Notification with identity, target ids, content text, and `occurredAt`.
  */
 export function normalizeNotificationShape(notification = {}) {
   const safeNotification = toObject(notification);
-  return withPublishedAt({
-    ...safeNotification,
+  const { publishedAt: _legacyPublishedAt, updatedAt: _legacyUpdatedAt, ...rest } = safeNotification;
+  const occurredAt = safeNotification.occurredAt ?? safeNotification.publishedAt ?? null;
+  return {
+    ...rest,
     id: String(safeNotification.id ?? ""),
     type: safeNotification.type ?? "all",
     handle: normalizeHandleValue(safeNotification.handle),
@@ -187,5 +189,6 @@ export function normalizeNotificationShape(notification = {}) {
     contentText: safeNotification.contentText ?? "",
     targetNewsId: safeNotification.targetNewsId ?? null,
     targetCommentId: safeNotification.targetCommentId ?? null,
-  });
+    occurredAt,
+  };
 }
