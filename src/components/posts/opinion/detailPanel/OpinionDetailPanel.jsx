@@ -11,7 +11,7 @@ import ReputationBadge from "../../shared/ReputationBadge/ReputationBadge";
 import { getOpinionIntegrityState } from "../opinionIntegrityState";
 import { getOpinionIntegritySeverity } from "@/features/posts/entities/opinion/opinionIntegrityStatus";import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
 import { buildOpinionAfterNews, buildPollOptionToggler } from "../parts/buildOpinionAfterNews";
-import { resolveNewsedAt } from "@/contracts/dateContract";
+import { resolveNewsedAt } from "@/contracts/dateResolution";
 
 /**
  * Adapts an opinion entity into the shared post detail panel.

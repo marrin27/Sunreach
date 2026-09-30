@@ -1,5 +1,5 @@
 import { normalizeUserHandle } from "../../../user/repositories/normalizers";
-import { toNewsTimestamp } from "@/contracts/dateContract";
+import { toNewsTimestamp } from "@/contracts/dateResolution";
 import { listPostDocuments, adaptPostDocumentToUiEntity } from "../../repositories/postDocument.repository.mock";
 
 function normalizeForumToken(value) {

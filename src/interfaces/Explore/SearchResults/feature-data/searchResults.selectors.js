@@ -1,5 +1,5 @@
 import { translateStatic } from "@/i18n/translation";
-import { toNewsTimestamp } from "@/contracts/dateContract";
+import { toNewsTimestamp } from "@/contracts/dateResolution";
 
 export const SEARCH_RESULT_TABS = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },

@@ -1,4 +1,4 @@
-import { withNewsedAt } from "./dateContract";
+import { withNewsedAt } from "./dateResolution";
 import { getInitials } from "@/utils/text";
 
 /**

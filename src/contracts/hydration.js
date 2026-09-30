@@ -30,10 +30,10 @@ export function hydrateUserCollection(entries = [], hydrateUserEntry) {
  * @returns {Array<Object>} Hydrated comments with recursively hydrated replies.
  */
 export function hydrateCommentThread(comments = [], hydrateUserEntry) {
-  return toArray(comments).map((comment) => ({
-    ...comment,
-    ...hydrateUserEntry(comment),
-    replies: hydrateCommentThread(comment.replies, hydrateUserEntry),
+  return toArray(comments).map((commentItem) => ({
+    ...commentItem,
+    ...hydrateUserEntry(commentItem),
+    replies: hydrateCommentThread(commentItem.replies, hydrateUserEntry),
   }));
 }
 
@@ -49,10 +49,10 @@ export function hydrateCommentThread(comments = [], hydrateUserEntry) {
 export function hydrateNewsCollection(news = [], hydrateUserEntry, options = {}) {
   const { withRouteId = true } = options;
 
-  return toArray(news).map((news) => ({
-    ...news,
-    ...(withRouteId ? { routeId: String(news.routeId ?? news.id ?? "") } : {}),
-    ...hydrateUserEntry(news),
-    comments: hydrateCommentThread(news.comments, hydrateUserEntry),
+  return toArray(news).map((newsItem) => ({
+    ...newsItem,
+    ...(withRouteId ? { routeId: String(newsItem.routeId ?? newsItem.id ?? "") } : {}),
+    ...hydrateUserEntry(newsItem),
+    comments: hydrateCommentThread(newsItem.comments, hydrateUserEntry),
   }));
 }

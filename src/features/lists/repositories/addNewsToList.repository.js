@@ -1,7 +1,7 @@
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { buildMockNews } from "@/features/posts/entities/news";
 import { hydrateUserEntry } from "@/features/user/repositories";
-import { toNewsTimestamp } from "@/contracts/dateContract";
+import { toNewsTimestamp } from "@/contracts/dateResolution";
 import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
 
 /**

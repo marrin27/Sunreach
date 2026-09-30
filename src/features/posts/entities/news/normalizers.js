@@ -1,4 +1,4 @@
-import { resolveNewsedAt } from "@/contracts/dateContract";
+import { resolveNewsedAt } from "@/contracts/dateResolution";
 import {
   DEFAULT_NEWS_REPUTATION_STATUS,
   isCompletedReputationStatus,

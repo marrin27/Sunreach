@@ -10,7 +10,7 @@ import { renderPostAvatar } from "../../../shared/avatar/renderPostAvatar";
 import { formatAbsoluteTime, formatRelativeTime } from "@/utils/date";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { getReputationState } from "../../../news/reputationState";
-import { resolveNewsedAt } from "@/contracts/dateContract";
+import { resolveNewsedAt } from "@/contracts/dateResolution";
 import NewsReputationBadge from "../../../news/NewsReputationBadge";
 import PostCommunityNote from "../../../shared/PostCommunityNote/PostCommunityNote";
 import { secondaryMetaClasses } from "../../../postCard/postStyleContract";

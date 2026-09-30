@@ -19,7 +19,7 @@ import { hydrateUserCollection } from "@/contracts/hydration";
 import { normalizeNotificationShape } from "@/contracts/normalizers";
 import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
 import { getUserByHandle, hydrateUserEntry } from "../../user/repositories/selectors";
-import { resolveNewsedAt } from "@/contracts/dateContract";
+import { resolveNewsedAt } from "@/contracts/dateResolution";
 
 /**
  * Finds a news item by id in a provided collection.

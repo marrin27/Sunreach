@@ -6,7 +6,7 @@ import { formatRelativeTime } from "@/utils/date";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { usePostProfileAction } from "@/components/posts/shared/context/PostProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
-import { resolveNewsedAt } from "@/contracts/dateContract";
+import { resolveNewsedAt } from "@/contracts/dateResolution";
 
 const CURRENT_USER_INITIALS = "TU";
 const CURRENT_USER_AVATAR_URL = "";

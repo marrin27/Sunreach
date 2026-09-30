@@ -1,4 +1,4 @@
-import { resolveNewsedAt, withNewsedAt, toNewsTimestamp } from "../dateContract";
+import { resolveNewsedAt, withNewsedAt, toNewsTimestamp } from "../dateResolution";
 
 describe("resolveNewsedAt", () => {
   it("returns newsedAt when present", () => {

@@ -7,7 +7,7 @@ import { avatarClasses, headerClasses, secondaryMetaClasses } from "../postCard/
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import { renderPostAvatar } from "../shared/avatar/renderPostAvatar";
 import { getReputationState } from "./reputationState";
-import { resolveNewsedAt } from "@/contracts/dateContract";
+import { resolveNewsedAt } from "@/contracts/dateResolution";
 
 /**
  * Converts a domain news entity into the normalized post-card item shape.
