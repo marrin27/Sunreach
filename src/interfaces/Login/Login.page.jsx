@@ -110,7 +110,7 @@ export default function LoginPage({ onLogin } = {}) {
                   }
                 >
                   <i
-                    className={form.showPassword ? "fa-regular fa-eye-slash" : "fa-regular fa-eye"}
+                    className={form.showPassword ? "fa-regular fa-eye" : "fa-regular fa-eye-slash"}
                     aria-hidden="true"
                   />
                 </button>

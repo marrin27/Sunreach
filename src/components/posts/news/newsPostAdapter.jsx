@@ -2,9 +2,9 @@ import { formatNewsRelativeTimeLabel } from "@/utils/date";
 import NewsDetailPanel from "./NewsDetailPanel";
 import NewsReputationBadge from "./NewsReputationBadge";
 import TagChip from "../../uiUtils/TagChip";
-import styles from "../postCard/PostCard.module.css";
-import { avatarClasses, headerClasses, secondaryMetaClasses } from "../postCard/postStyleContract";
-import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
+import { secondaryMetaClasses } from "../postCard/postStyleContract";
+import { POST_VIEW_VARIANT, resolvePostViewStyles } from "../shared/postViewStyles";
+import { normalizeMediaCollection, applyPostEntityMediaContract } from "../shared/media/normalizeMediaItem";
 import { renderPostAvatar } from "../shared/avatar/renderPostAvatar";
 import { getReputationState } from "./reputationState";
 import { resolvePublishedAt } from "@/contracts/dateResolution";
@@ -16,18 +16,22 @@ import { resolvePublishedAt } from "@/contracts/dateResolution";
  * opinions, so this adapter flattens author, media, links, stats, and canonical
  * `publishedAt` data without mutating the source entity.
  *
+ * Media is normalized through the shared post-detail media contract so the
+ * card grid and the detail panel read the same primary/attachment split.
+ *
  * @param {object} [news={}] Domain news entity.
  * @returns {object} Post-card data derived from the news entity.
  */
 export function buildNewsPostItem(news = {}) {
-  const rootMediaItems = normalizeMediaCollection(news.media, {
+  const normalized = applyPostEntityMediaContract(news);
+  const rootMediaItems = normalizeMediaCollection(normalized.media, {
     idFactory: (_, index) =>
       index === 0
         ? `${news.id ?? "news"}-media-main`
         : `${news.id ?? "news"}-media-${index}`,
     defaultAlt: "Contenido adjunto",
   });
-  const attachmentMediaItems = normalizeMediaCollection(news.attachments?.media ?? [], {
+  const attachmentMediaItems = normalizeMediaCollection(normalized.attachments?.media ?? [], {
     idFactory: (_, index) => `${news.id ?? "news"}-attachment-${index}`,
     defaultAlt: "Contenido adjunto",
   });
@@ -51,6 +55,11 @@ export function buildNewsPostItem(news = {}) {
 }
 
 /**
+ * Shared card class contract for every post adapter.
+ */
+const CARD_STYLES = resolvePostViewStyles(POST_VIEW_VARIANT.CARD);
+
+/**
  * Builds the configuration object used by the generic post card for news.
  *
  * The config supplies styles, header rendering, avatar rendering, detail panel
@@ -64,27 +73,7 @@ export function createNewsCardConfig(t) {
   const tx = (key, params, fallback) => (typeof t === "function" ? t(key, params, fallback) : fallback);
   return {
     type: "news",
-    styles: {
-      card: styles.card,
-      cardInteractive: styles.cardInteractive,
-      menuWrapper: styles.menuWrapper,
-      body: styles.body,
-      bodyText: styles.bodyText,
-      actionsRow: styles.actionsRow,
-          pageCountText: secondaryMetaClasses.pages,
-      headerClasses,
-      avatarClasses,
-      mediaClasses: {
-        container: styles.media,
-        containerGrid: styles.mediaGridContainer,
-        singleMedia: `${styles.mediaButton} ${styles.singleMedia}`.trim(),
-        singleMediaButton: `${styles.mediaButton} ${styles.singleMedia}`.trim(),
-        mediaGrid: styles.mediaGrid,
-        mediaGridItem: styles.mediaGridItem,
-        mediaGridButton: `${styles.mediaButton} ${styles.mediaGridButton}`.trim(),
-        mediaGridCountClass: (count) => styles[`mediaGridCount${count}`],
-      },
-    },
+    styles: CARD_STYLES,
     buildHeader: ({ item, postItem }) => {
     const relativeTimeLabel = formatNewsRelativeTimeLabel(postItem.publishedAt);
     const reputationState = getReputationState(item, { t });
@@ -108,7 +97,7 @@ export function createNewsCardConfig(t) {
       avatarUrl: postItem.author?.avatarUrl,
       displayName: postItem.author?.displayName,
       handle: postItem.author?.handle,
-      ...avatarClasses,
+      ...CARD_STYLES.avatarClasses,
     });
   },
 

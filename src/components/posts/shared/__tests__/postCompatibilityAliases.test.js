@@ -1,6 +1,5 @@
 import {
   applyPostEntityMediaContract,
-  applyPostEntityMediaContract,
   normalizeMediaCollection,
   normalizeMediaItem,
   normalizePostMediaCollection,
@@ -8,17 +7,18 @@ import {
 } from "../media/normalizeMediaItem";
 import {
   getPostAuthorInitials,
-  getPostAuthorInitials,
-  renderPostAvatar,
   renderPostAvatar,
 } from "../avatar/renderPostAvatar";
 
 describe("post shared helper compatibility aliases", () => {
-  it("preserves shared media and avatar behavior under post names", () => {
-    expect(applyPostEntityMediaContract).toBe(applyPostEntityMediaContract);
+  it("exposes the shared media contract under post-prefixed names", () => {
     expect(normalizePostMediaCollection).toBe(normalizeMediaCollection);
     expect(normalizePostMediaItem).toBe(normalizeMediaItem);
-    expect(getPostAuthorInitials).toBe(getPostAuthorInitials);
-    expect(renderPostAvatar).toBe(renderPostAvatar);
+    expect(applyPostEntityMediaContract).toEqual(expect.any(Function));
+  });
+
+  it("exposes the shared avatar helpers", () => {
+    expect(getPostAuthorInitials).toEqual(expect.any(Function));
+    expect(renderPostAvatar).toEqual(expect.any(Function));
   });
 });

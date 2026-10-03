@@ -7,16 +7,17 @@ import {
   getPollPercentages,
   getPollTimeStatus,
   getPollTotalVotes,
-} from "./pollState";
+} from "../shared/pollState/pollState";
 import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
-import postCardStyles from "../postCard/PostCard.module.css";
-import { avatarClasses, headerClasses, secondaryMetaClasses } from "../postCard/postStyleContract";
+import { secondaryMetaClasses } from "../postCard/postStyleContract";
+import { POST_VIEW_VARIANT, resolvePostViewStyles } from "../shared/postViewStyles";
 import { renderPostAvatar } from "../shared/avatar/renderPostAvatar";
 import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
 import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
 import { getOpinionIntegrityState } from "./opinionIntegrityState";
-import { getOpinionIntegritySeverity } from "@/features/posts/entities/opinion/opinionIntegrityStatus";import { useOpinionPollState } from "../postCard/hooks/useOpinionPollState";
+import { getOpinionIntegritySeverity } from "@/features/posts/entities/opinion/opinionIntegrityStatus";
+import { useOpinionPollState } from "../shared/pollState/useOpinionPollState";
 import { useI18n } from "@/i18n/I18nContext";
 import { resolvePublishedAt } from "@/contracts/dateResolution";
 
@@ -104,27 +105,7 @@ export function useOpinionCardConfig(opinion) {
 
     return {
       type: "opinion",
-      styles: {
-        card: postCardStyles.card,
-        cardInteractive: postCardStyles.cardInteractive,
-        menuWrapper: postCardStyles.menuWrapper,
-        body: postCardStyles.body,
-        bodyText: postCardStyles.bodyText,
-        actionsRow: postCardStyles.actionsRow,
-        pageCountText: secondaryMetaClasses.pages,
-        headerClasses,
-        avatarClasses,
-        mediaClasses: {
-          container: postCardStyles.media,
-          containerGrid: postCardStyles.mediaGridContainer,
-          singleMedia: `${postCardStyles.mediaButton} ${postCardStyles.singleMedia}`.trim(),
-          singleMediaButton: `${postCardStyles.mediaButton} ${postCardStyles.singleMedia}`.trim(),
-          mediaGrid: postCardStyles.mediaGrid,
-          mediaGridItem: postCardStyles.mediaGridItem,
-          mediaGridButton: `${postCardStyles.mediaButton} ${postCardStyles.mediaGridButton}`.trim(),
-          mediaGridCountClass: (count) => postCardStyles[`mediaGridCount${count}`],
-        },
-      },
+      styles: resolvePostViewStyles(POST_VIEW_VARIANT.CARD),
       buildHeader: ({ postItem }) => ({
         displayName: postItem.author?.displayName,
         handle: postItem.author?.handle,
@@ -151,7 +132,7 @@ export function useOpinionCardConfig(opinion) {
           avatarUrl: postItem.author?.avatarUrl,
           displayName: postItem.author?.displayName,
           handle: postItem.author?.handle,
-          ...avatarClasses,
+          ...resolvePostViewStyles(POST_VIEW_VARIANT.CARD).avatarClasses,
         }),
 
       mapToActionsItem: (mappedOpinion) => mappedOpinion,

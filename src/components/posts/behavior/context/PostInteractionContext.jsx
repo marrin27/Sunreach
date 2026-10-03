@@ -56,6 +56,11 @@ export function PostInteractionProvider({
   /**
    * Opens media through the media-specific handler when available, otherwise
    * falls back to the generic detail handler used by routed post surfaces.
+   *
+   * The fallback normalizes the raw payload into the structured detail contract
+   * (`{ entityType, entity, options }`) so the route can resolve the entity —
+   * passing the payload through unchanged would break lookup and surface a
+   * "not found" for media items opened without a dedicated media handler.
    */
   const handleOpenPostMedia = useCallback((payload = {}) => {
     if (typeof openPostMedia === "function") {
@@ -63,7 +68,11 @@ export function PostInteractionProvider({
     }
 
     if (typeof openPostDetail === "function") {
-      return openPostDetail(payload);
+      return openPostDetail({
+        entityType: payload.entityType ?? "news",
+        entity: payload.entity,
+        options: payload.options ?? {},
+      });
     }
 
     return null;

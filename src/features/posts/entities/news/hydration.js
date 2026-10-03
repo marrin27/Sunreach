@@ -1,6 +1,29 @@
 import { hydrateCommentThread, hydrateNewsCollection } from "@/contracts/hydration";
 import { normalizeNewsShape } from "@/contracts/normalizers";
 import { hydrateUserEntry } from "../../../user/repositories/selectors";
+import { getUserIdentity } from "@/dataSource/canonicalUsers";
+
+/**
+ * Resolves display identity for a news record from its canonical author id.
+ *
+ * Post documents reference authors by `authorId`, not by `handle`, so the
+ * generic `hydrateUserEntry` (which keys off `entry.handle`) returns empty
+ * identity for posts. This resolves through the canonical user map instead,
+ * keeping the post card and the post detail panel on the same author data.
+ *
+ * When no author id is present the record's own identity fields are preserved
+ * untouched, so fixtures that carry identity inline still render correctly.
+ *
+ * @param {Object} news - Raw or normalized news record.
+ * @returns {Object} Identity fields for the post author.
+ */
+function resolvePostAuthorIdentity(news) {
+  const authorId = news?.authorId;
+  if (!authorId) {
+    return {};
+  }
+  return getUserIdentity(authorId);
+}
 
 /**
  * Hydrates one news record into the canonical post shape.
@@ -18,7 +41,7 @@ export function hydrateNews(news) {
   return {
     ...normalizeNewsShape(news),
     routeId: String(news.routeId ?? news.id),
-    ...hydrateUserEntry(news),
+    ...resolvePostAuthorIdentity(news),
     comments: hydrateCommentThread(news.comments, hydrateUserEntry),
     pages: Array.isArray(news.pages)
       ? hydrateNewsCollection(news.pages, hydrateUserEntry).map((page) => ({

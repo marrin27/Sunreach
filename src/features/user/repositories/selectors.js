@@ -61,6 +61,30 @@ export function hydrateUserEntry(entry = {}) {
 }
 
 /**
+ * Resolves a user by canonical id, falling back to handle when no id is
+ * present. Post documents reference authors by `authorId`, so this is the
+ * single entry point both the post card and the post detail panel use to
+ * resolve author identity — it never keys off `handle` alone.
+ *
+ * @param {string|number|null} [authorId] - Canonical user id.
+ * @param {Object} [fallback={}] - Fallback fields when no id is present.
+ * @returns {Object|null} Canonical or fallback user, or null for invalid input.
+ */
+export function getUserByIdOrHandle(authorId, fallback = {}) {
+  if (authorId) {
+    const byId = findUserById(authorId);
+    if (byId) return byId;
+  }
+
+  const handle = fallback?.handle ?? fallback?.author?.handle ?? fallback?.createdBy?.handle;
+  if (handle) {
+    return getUserByHandle(handle, fallback);
+  }
+
+  return null;
+}
+
+/**
  * Alias for user lookup by handle.
  *
  * @param {string} handle - User handle candidate.

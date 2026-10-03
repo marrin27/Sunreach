@@ -2,14 +2,14 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import AppProviders from "@/application/AppProviders";
-import AppRouter from "@/application/AppRouter";
+import AuthSessionRouter from "@/application/auth/AuthSessionRouter";
 import "@/styles/globals.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
       <AppProviders>
-        <AppRouter />
+        <AuthSessionRouter />
       </AppProviders>
     </BrowserRouter>
   </React.StrictMode>

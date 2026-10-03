@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import styles from "./PostDetailPanel.module.css";
 import PostCommentActionButton from "../comments/parts/PostCommentActionButton/PostCommentActionButton";
 import PostDetailHeader from "./parts/PostDetailHeader/PostDetailHeader";
@@ -10,7 +10,9 @@ import { PostMediaViewer } from "../media/PostMediaViewer";
 import { usePostProfileAction, PostProfileProvider, } from "@/components/posts/shared/context/PostProfileContext";
 import { PostThreadProvider } from "@/components/posts/comments/context/PostThreadContext";
 import { createNewsCardConfig } from "../news/newsPostAdapter";
+import { deletePostVote, repostPost, votePost } from "@/features/posts/repositories";
 import { usePostDetailController } from "./hooks/usePostDetailController";
+import { resolveDetailPanelProps } from "./resolveDetailPanelProps";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
 import PostDetailAside from "./parts/PostDetailAside/PostDetailAside";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
@@ -67,34 +69,53 @@ export function PostDetailPanel({
   showReputation = true,
   hideConversation = false,
   showPageLabel = true,
+  entityType,
   disableInlineMediaViewer = false,
   disableRouteShell = false
 }) {
   const { t } = useI18n();
   const defaultNewsConfig = useMemo(() => createNewsCardConfig(t), [t]);
   const resolvedConfig = config ?? defaultNewsConfig;
-const resolvedNews = useMemo(
-  () => applyPostEntityMediaContract(resolvedConfig.mapItemToNews?.(item) ?? item),
-  [resolvedConfig, item]
-);
-  const panelProps = resolvedConfig.getPanelProps?.({ item: resolvedNews, news: resolvedNews }) ?? {};
-  // Adapter panel props are resolved once here so downstream parts receive a
-  // simple normalized contract instead of repeating config precedence checks.
-  const resolvedTitle = panelProps.title ?? title ?? t("explore.newsTitle", {}, "Noticia");
-  const resolvedBackButtonAriaLabel = panelProps.backButtonAriaLabel
-    ?? backButtonAriaLabel
-    ?? t("aria.backButton", {}, "Back to previous view");
-  const resolvedAllowContribution = panelProps.allowContribution ?? allowContribution;
-  const resolvedShowReputation = panelProps.showReputation ?? showReputation;
-  const resolvedHideConversation = panelProps.hideConversation ?? hideConversation;
-  const resolvedShowPageLabel = panelProps.showPageLabel ?? showPageLabel;
-  const resolvedCommentComposerExtras = panelProps.commentComposerExtras ?? commentComposerExtras;
-  const resolvedReplyModalProps = panelProps.replyModalProps ?? replyModalProps;
-  const resolvedRenderAfterNews = panelProps.renderAfterNews ?? renderAfterNews;
-  const resolvedContentComponentProps = {
-    ...contentComponentProps,
-    ...(panelProps.contentComponentProps ?? {}),
-  };
+  const resolvedNews = useMemo(
+    () => applyPostEntityMediaContract(resolvedConfig.mapItemToNews?.(item) ?? item),
+    [resolvedConfig, item]
+  );
+  const panelProps = resolvedConfig.getPanelProps?.({ item: resolvedNews, news: resolvedNews }) ?? null;
+
+  // Precedence is declared once in `resolveDetailPanelProps` rather than repeated
+  // as a `panelProps.X ?? propX ?? defaultX` chain per option.
+  const effectivePanelProps = resolveDetailPanelProps({
+    panelProps,
+    configType: resolvedConfig.type,
+    t,
+    props: {
+      title,
+      backButtonAriaLabel,
+      allowContribution,
+      showReputation,
+      hideConversation,
+      showPageLabel,
+      entityType,
+      commentComposerExtras,
+      replyModalProps,
+      renderAfterNews,
+      contentComponentProps,
+    },
+  });
+  const {
+    title: resolvedTitle,
+    backButtonAriaLabel: resolvedBackButtonAriaLabel,
+    allowContribution: resolvedAllowContribution,
+    showReputation: resolvedShowReputation,
+    hideConversation: resolvedHideConversation,
+    showPageLabel: resolvedShowPageLabel,
+    entityType: resolvedEntityType,
+    commentComposerExtras: resolvedCommentComposerExtras,
+    replyModalProps: resolvedReplyModalProps,
+    renderAfterNews: resolvedRenderAfterNews,
+    contentComponentProps: resolvedContentComponentProps,
+  } = effectivePanelProps;
+
   const isCompact = variant === "compact";
 
   const activeMediaKey = useMemo(() => {
@@ -125,10 +146,48 @@ const resolvedNews = useMemo(
   });
 
   const { state, actions, derived, refs } = controller;
-const contextOpenProfile = usePostProfileAction();
+  const contextOpenProfile = usePostProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
   const asideRef = useRef(null);
   const scrollContainerRef = useRef(null);
+
+  // The detail row used to hardcode the news action list and receive no
+  // mutation handlers, so an opinion opened in the panel offered news actions
+  // and its optimistic reactions were never persisted. `entityType` is resolved
+  // through the adapter config and the reactions are owned here.
+  const reactionPostId = state.currentNews?.id ?? resolvedNews?.id ?? resolvedNews?._id;
+
+  const handleVotePostItem = useCallback(
+    ({ value }) =>
+      votePost({
+        entity: state.currentNews ?? resolvedNews,
+        entityType: resolvedEntityType,
+        postId: reactionPostId,
+        value,
+      }),
+    [resolvedEntityType, reactionPostId, resolvedNews, state.currentNews]
+  );
+
+  const handleDeletePostItemVote = useCallback(
+    () =>
+      deletePostVote({
+        entity: state.currentNews ?? resolvedNews,
+        entityType: resolvedEntityType,
+        postId: reactionPostId,
+      }),
+    [resolvedEntityType, reactionPostId, resolvedNews, state.currentNews]
+  );
+
+  const handleRepostPostItem = useCallback(
+    () =>
+      repostPost({
+        entity: state.currentNews ?? resolvedNews,
+        entityType: resolvedEntityType,
+        postId: reactionPostId,
+      }),
+    [resolvedEntityType, reactionPostId, resolvedNews, state.currentNews]
+  );
+
   const {
     onNavigateSection,
     onLogout,
@@ -254,8 +313,7 @@ const contextOpenProfile = usePostProfileAction();
             mergedContentComponentProps={mergedContentComponentProps}
             resolvedShowReputation={resolvedShowReputation}
             resolvedShowPageLabel={resolvedShowPageLabel}
-            headerClasses={resolvedConfig.styles.headerClasses}
-            avatarClasses={resolvedConfig.styles.avatarClasses}
+            entityType={resolvedEntityType}
             resolvedAllowContribution={resolvedAllowContribution}
             resolvedHideConversation={resolvedHideConversation}
             resolvedCommentComposerExtras={resolvedCommentComposerExtras}
@@ -295,6 +353,9 @@ const contextOpenProfile = usePostProfileAction();
             onConversationModeToggle={actions.handleConversationModeToggle}
             onCommentOrderChange={actions.handleCommentOrderChange}
             onOpenContributionSection={actions.handleOpenContributionSection}
+            onVotePostItem={handleVotePostItem}
+            onDeletePostItemVote={handleDeletePostItemVote}
+            onRepostPostItem={handleRepostPostItem}
           />
           <PostDetailFooter
             hideConversation={resolvedHideConversation}

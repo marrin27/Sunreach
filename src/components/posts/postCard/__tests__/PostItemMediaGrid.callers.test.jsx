@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import PostItemBody from "../parts/PostItemBody/PostItemBody";
-import PostDetailSection from "../../detailPanel/parts/PostDetailSection/PostDetailSection";
+import PostDetailRow from "../../detailPanel/parts/PostDetailRow/PostDetailRow";
 
 const mockPostItemMediaGrid = jest.fn(() => null);
 const mockPostItemActions = jest.fn(() => null);
@@ -14,12 +14,13 @@ const mockPostItemHeader = jest.fn(() => null);
 const mockPostItemSecondaryMenu = jest.fn(() => null);
 const mockRenderPostAvatar = jest.fn(() => null);
 const mockGetUserByHandle = jest.fn(() => null);
+const mockGetUserByIdOrHandle = jest.fn(() => null);
 const mockFormatAbsoluteTime = jest.fn(() => "absolute");
 const mockFormatRelativeTime = jest.fn(() => "relative");
 const mockResolveNewsedAt = jest.fn((news) => news.publishedAt);
 const mockNewsReputationBadge = jest.fn(() => null);
 
-jest.mock("@/components/posts/postCard/parts/PostItemMediaGrid/PostItemMediaGrid", () => ({
+jest.mock("@/components/posts/shared/PostItemMediaGrid/PostItemMediaGrid", () => ({
   __esModule: true,
   default: (props) => {
     mockPostItemMediaGrid(props);
@@ -39,7 +40,7 @@ jest.mock("@/components/posts/actions/actionsFactory", () => ({
   buildPostItemActions: (...args) => mockBuildPostItemActions(...args),
 }));
 
-jest.mock("@/components/posts/postCard/parts/PostItemLinkPreviews/PostItemLinkPreviews", () => ({
+jest.mock("@/components/posts/shared/PostItemLinkPreviews/PostItemLinkPreviews", () => ({
   __esModule: true,
   default: (props) => {
     mockPostItemLinkPreviews(props);
@@ -47,7 +48,7 @@ jest.mock("@/components/posts/postCard/parts/PostItemLinkPreviews/PostItemLinkPr
   },
 }));
 
-jest.mock("@/components/posts/shared/PostCommunityNote", () => ({
+jest.mock("@/components/posts/shared/PostCommunityNote/PostCommunityNote", () => ({
   __esModule: true,
   default: (props) => {
     mockPostCommunityNote(props);
@@ -63,7 +64,7 @@ jest.mock("@/components/posts/news/reputationState", () => ({
   getReputationState: (...args) => mockGetReputationState(...args),
 }));
 
-jest.mock("@/components/posts/postCard/parts/PostItemHeader/PostItemHeader", () => ({
+jest.mock("@/components/posts/shared/PostItemHeader/PostItemHeader", () => ({
   __esModule: true,
   default: (props) => {
     mockPostItemHeader(props);
@@ -71,7 +72,7 @@ jest.mock("@/components/posts/postCard/parts/PostItemHeader/PostItemHeader", () 
   },
 }));
 
-jest.mock("@/components/posts/postCard/parts/PostItemSecondaryMenu/PostItemSecondaryMenu", () => ({
+jest.mock("@/components/posts/shared/PostItemSecondaryMenu/PostItemSecondaryMenu", () => ({
   __esModule: true,
   default: (props) => {
     mockPostItemSecondaryMenu(props);
@@ -85,14 +86,16 @@ jest.mock("@/components/posts/shared/avatar/renderPostAvatar", () => ({
 
 jest.mock("@/features/user/repositories/selectors", () => ({
   getUserByHandle: (...args) => mockGetUserByHandle(...args),
+  getUserByIdOrHandle: (...args) => mockGetUserByIdOrHandle(...args),
 }));
 
 jest.mock("@/utils/date", () => ({
   formatAbsoluteTime: (...args) => mockFormatAbsoluteTime(...args),
   formatRelativeTime: (...args) => mockFormatRelativeTime(...args),
+  formatNewsRelativeTimeLabel: (value) => String(value ?? ""),
 }));
 
-jest.mock("@/contracts/dateContract", () => ({
+jest.mock("@/contracts/dateResolution", () => ({
   resolvePublishedAt: (...args) => mockResolveNewsedAt(...args),
 }));
 
@@ -192,11 +195,9 @@ describe("shared media grid caller propagation", () => {
     ];
     const onMediaSelect = jest.fn();
     const onMediaPlaybackStateChange = jest.fn();
-    const headerClasses = { container: "detailHeader" };
-    const avatarClasses = { avatarClassName: "detailAvatar" };
 
     renderWithI18n(
-      <PostDetailSection
+      <PostDetailRow
         news={{
           id: "detail-news",
           displayName: "Detail Author",
@@ -213,15 +214,13 @@ describe("shared media grid caller propagation", () => {
         onMediaPlaybackStateChange={onMediaPlaybackStateChange}
         isCompact
         contributionShortcutProps={{}}
-        mergedContentComponentProps={{}}
+        contentComponentProps={{}}
         handleOpenReplyModal={jest.fn()}
         onOpenContributionSection={jest.fn()}
         onOpenProfile={jest.fn()}
         showActions={false}
         showReputation={false}
         showMenu={false}
-        headerClasses={headerClasses}
-        avatarClasses={avatarClasses}
       />
     );
 
@@ -237,8 +236,7 @@ describe("shared media grid caller propagation", () => {
           mediaGrid: "miniMediaGrid",
           mediaGridItem: "miniMediaItem",
           mediaGridButton: "miniMediaButton",
-        }),
-        mediaPlaybackState,
+        }),        mediaPlaybackState,
         onMediaPlaybackStateChange,
         controlsVariant: "label",
       })

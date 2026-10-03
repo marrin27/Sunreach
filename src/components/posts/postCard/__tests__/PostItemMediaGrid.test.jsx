@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
-import PostItemMediaGrid from "../parts/PostItemMediaGrid/PostItemMediaGrid";
+import PostItemMediaGrid from "../../shared/PostItemMediaGrid/PostItemMediaGrid";
 
 const mockPostVideoPlayer = jest.fn(() => <div data-testid="post-video-player" />);
 

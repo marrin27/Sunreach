@@ -1,6 +1,6 @@
 import PostDetailBody from "../PostDetailBody/PostDetailBody";
 import PostDetailConversationHeader from "../PostDetailConversationHeader/PostDetailConversationHeader";
-import PostDetailSection from "../PostDetailSection/PostDetailSection";
+import PostDetailRow from "../PostDetailRow/PostDetailRow";
 import PostDetailCommentComposer from "../PostDetailCommentComposer/PostDetailCommentComposer";
 import PostDetailContentBlock from "../PostDetailContentBlock/PostDetailContentBlock";
 import PostDetailPagesList from "../PostDetailPagesList/PostDetailPagesList";
@@ -9,7 +9,11 @@ import PostDetailPagesList from "../PostDetailPagesList/PostDetailPagesList";
  * Composes the major content sections of a post detail panel.
  *
  * This part converts controller state into concrete JSX blocks for the body:
- * primary news, optional pages, conversation header, and inline composer.
+ * primary post, optional pages, conversation header, and inline composer.
+ *
+ * Page ordinals are not derived here. Each row is told which page it is via
+ * `ordinal`, and `PostDetailRow` owns the label rule, so the primary row and the
+ * page rows cannot disagree about the page total or their own position.
  *
  * @param {Object} props
  * @returns {JSX.Element}
@@ -22,8 +26,7 @@ export default function PostDetailContentComposer({
   mergedContentComponentProps,
   resolvedShowReputation,
   resolvedShowPageLabel,
-  headerClasses,
-  avatarClasses,
+  entityType,
   resolvedAllowContribution,
   resolvedHideConversation,
   resolvedCommentComposerExtras,
@@ -63,28 +66,35 @@ export default function PostDetailContentComposer({
   onConversationModeToggle,
   onCommentOrderChange,
   onOpenContributionSection,
+  onVotePostItem,
+  onDeletePostItemVote,
+  onRepostPostItem,
 }) {
   const renderMiniHeader = (targetNews, options = {}) => (
-    <PostDetailSection
+    <PostDetailRow
       news={targetNews ?? currentNews ?? resolvedNews}
-      headerClasses={headerClasses}
-      avatarClasses={avatarClasses}
-      pageLabel={options.pageLabel ?? null}
-      showActions={options.showActions ?? mergedContentComponentProps?.showActions}
+      entityType={options.entityType ?? entityType}
+      ordinal={options.ordinal ?? 1}
+      showPageLabel={options.showPageLabel ?? true}
       entryIndex={options.entryIndex ?? 0}
-      hideTimestampDivider={options.hideTimestampDivider ?? false}
-      showReputation={options.resolvedShowReputationRow ?? resolvedShowReputation}
+      showActions={options.showActions ?? mergedContentComponentProps?.showActions}
+      showReputation={options.showReputation ?? resolvedShowReputation}
+      showMenu={options.showMenu ?? true}
       onOpenProfile={onOpenProfile}
-      onMediaSelect={(payload) => onMiniMediaSelect(targetNews, options.entryIndex ?? 0, payload)}
+      onMediaSelect={(payload) =>
+        onMiniMediaSelect(targetNews, options.entryIndex ?? 0, payload)
+      }
       buildInlineMediaItems={buildInlineMediaItems}
       mediaPlaybackState={mediaPlaybackState}
       onMediaPlaybackStateChange={onMediaPlaybackStateChange}
       isCompact={isCompact}
       contributionShortcutProps={contributionShortcutProps}
-      mergedContentComponentProps={mergedContentComponentProps}
+      contentComponentProps={mergedContentComponentProps}
       handleOpenReplyModal={handleOpenReplyModal}
       onOpenContributionSection={onOpenContributionSection}
-      showMenu={options.showMenu ?? true}
+      onVotePostItem={onVotePostItem}
+      onDeletePostItemVote={onDeletePostItemVote}
+      onRepostPostItem={onRepostPostItem}
     />
   );
 

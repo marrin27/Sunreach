@@ -1,0 +1,17 @@
+.metaWrapper {
+  min-width: 0;
+}
+
+.secondaryRow {
+  composes: row from "../PostSecondaryMeta.module.css";
+}
+
+.authorButton:hover .displayName,
+.authorButton:focus-visible .displayName {
+  text-decoration: underline;
+}
+
+.authorButton:hover .handle,
+.authorButton:focus-visible .handle {
+  text-decoration: underline;
+}

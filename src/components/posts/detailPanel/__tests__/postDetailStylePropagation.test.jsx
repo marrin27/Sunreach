@@ -4,13 +4,9 @@ import PostDetailPanel from "../PostDetailPanel";
 import PostDetailContentComposer from "../parts/PostDetailContentComposer/PostDetailContentComposer";
 import { buildOpinionPostItem } from "@/components/posts/opinion/opinionPostAdapter";
 import buildOpinionDetailConfig from "@/components/posts/opinion/detailPanel/opinionDetailConfig";
-import {
-  avatarClasses,
-  headerClasses,
-} from "@/components/posts/postCard/postStyleContract";
 
 const mockPostDetailContentComposer = jest.fn(() => null);
-const mockPostDetailSection = jest.fn(() => null);
+const mockPostDetailRow = jest.fn(() => null);
 
 jest.mock("../parts/PostDetailContentComposer/PostDetailContentComposer", () => {
   const actual = jest.requireActual("../parts/PostDetailContentComposer/PostDetailContentComposer");
@@ -24,9 +20,9 @@ jest.mock("../parts/PostDetailContentComposer/PostDetailContentComposer", () => 
   };
 });
 
-jest.mock("../parts/PostDetailSection/PostDetailSection", () => ({
+jest.mock("../parts/PostDetailRow/PostDetailRow", () => ({
   __esModule: true,
-  default: (props) => mockPostDetailSection(props),
+  default: (props) => mockPostDetailRow(props),
 }));
 
 jest.mock("../parts/PostDetailContentBlock/PostDetailContentBlock", () => ({
@@ -131,9 +127,10 @@ jest.mock("@/application/appShell/context/AppShellContext", () => ({
   }),
 }));
 
-jest.mock("@/components/posts/profileActions/NewsProfileContext", () => ({
-  NewsProfileProvider: ({ children }) => children,
-  useNewsProfileAction: () => jest.fn(),
+jest.mock("@/components/posts/shared/context/PostProfileContext", () => ({
+  __esModule: true,
+  PostProfileProvider: ({ children }) => children,
+  usePostProfileAction: () => jest.fn(),
 }));
 
 jest.mock("@/components/posts/comments/context/PostThreadContext", () => ({
@@ -142,6 +139,8 @@ jest.mock("@/components/posts/comments/context/PostThreadContext", () => ({
 
 jest.mock("@/features/user/repositories", () => ({
   getCurrentUser: () => null,
+  getUserByHandle: () => ({ id: "user-1", displayName: "Mock User", handle: "mockuser" }),
+  getUserByIdOrHandle: () => null,
 }));
 
 jest.mock("../../comments/parts/PostCommentActionButton/PostCommentActionButton", () => ({
@@ -231,8 +230,7 @@ const composerProps = {
   mergedContentComponentProps: { showActions: false },
   resolvedShowReputation: false,
   resolvedShowPageLabel: false,
-  headerClasses,
-  avatarClasses,
+  entityType: "opinion",
   resolvedAllowContribution: false,
   resolvedHideConversation: true,
   resolvedCommentComposerExtras: null,
@@ -277,7 +275,7 @@ const composerProps = {
 describe("opinion detail style propagation", () => {
   beforeEach(() => {
     mockPostDetailContentComposer.mockClear();
-    mockPostDetailSection.mockClear();
+    mockPostDetailRow.mockClear();
   });
 
   it("passes the shared classes from PostDetailPanel to PostDetailContentComposer", () => {
@@ -298,19 +296,33 @@ describe("opinion detail style propagation", () => {
     );
 
     const props = mockPostDetailContentComposer.mock.calls[0][0];
-    expect(props.headerClasses).toBe(headerClasses);
-    expect(props.avatarClasses).toBe(avatarClasses);
+    expect(props.entityType).toBe("opinion");
   });
 
-  it("passes the shared classes from PostDetailContentComposer to PostDetailSection", () => {
+  it("forwards the resolved entity type so the row picks the right action list", () => {
+    render(
+      <I18nProvider>
+        <PostDetailContentComposer {...composerProps} entityType="opinion" />
+      </I18nProvider>
+    );
+
+    const props = mockPostDetailRow.mock.calls[0][0];
+
+    expect(props.entityType).toBe("opinion");
+  });
+
+  it("no longer threads header/avatar classes through the composer", () => {
     render(
       <I18nProvider>
         <PostDetailContentComposer {...composerProps} />
       </I18nProvider>
     );
 
-    const props = mockPostDetailSection.mock.calls[0][0];
-    expect(props.headerClasses).toBe(headerClasses);
-    expect(props.avatarClasses).toBe(avatarClasses);
+    const props = mockPostDetailRow.mock.calls[0][0];
+
+    // The row resolves its own class contract from `postViewStyles`, so the
+    // composer must not carry CSS down the tree any more.
+    expect(props).not.toHaveProperty("headerClasses");
+    expect(props).not.toHaveProperty("avatarClasses");
   });
 });

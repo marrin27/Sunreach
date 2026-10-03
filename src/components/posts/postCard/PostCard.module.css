@@ -169,7 +169,7 @@
 }
 
 .card {
-  composes: surface from "../shared/PostItemSurface.module.css";
+  composes: surface from "../shared/PostView.module.css";
   position: relative;
   display: flex;
   flex-direction: column;
@@ -204,7 +204,7 @@
 }
 
 .headerContainer {
-  composes: header from "../shared/PostItemSurface.module.css";
+  composes: header from "../shared/PostView.module.css";
   composes: compactHeader from "@/styles/NewsOpinionHeaderBody.module.css";
   display: flex;
   align-items: flex-start;
@@ -212,7 +212,7 @@
 }
 
 .headerMetaWrapper {
-  composes: meta from "../shared/PostItemSurface.module.css";
+  composes: meta from "../shared/PostView.module.css";
   composes: compactContent from "@/styles/NewsOpinionHeaderBody.module.css";
   min-width: 0;
   flex: 1;
@@ -241,7 +241,7 @@
 }
 
 .bodyText {
-  composes: text from "../shared/PostItemSurface.module.css";
+  composes: text from "../shared/PostView.module.css";
   composes: bodyText from "@/styles/NewsOpinionHeaderBody.module.css";
 }
 

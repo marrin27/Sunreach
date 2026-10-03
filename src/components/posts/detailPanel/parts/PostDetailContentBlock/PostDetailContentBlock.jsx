@@ -1,5 +1,4 @@
 import styles from "./PostDetailContentBlock.module.css";
-import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders the primary content block inside the detail panel.
@@ -19,7 +18,6 @@ export default function PostDetailContentBlock({
   resolvedShowPageLabel,
   mergedContentComponentProps,
 }) {
-  const { t } = useI18n();
   return (
     <div
       className={[
@@ -31,7 +29,8 @@ export default function PostDetailContentBlock({
       ref={isActiveNews ? setActiveItemRef : null}
     >
       {renderMiniHeader(currentNews ?? resolvedNews, {
-        pageLabel: resolvedShowPageLabel ? t("post.pageNumber", { number: 1 }, "Page {{number}}") : null,
+        ordinal: 1,
+        showPageLabel: resolvedShowPageLabel,
         showActions: mergedContentComponentProps?.showActions,
       })}
     </div>

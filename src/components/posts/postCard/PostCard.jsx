@@ -7,14 +7,19 @@ import {
   repostPost,
   votePost,
 } from "@/features/posts/repositories";
-import { getUserByHandle } from "@/features/user/repositories/selectors";
+import { getUserByIdOrHandle } from "@/features/user/repositories/selectors";
 import { PostMediaViewer } from "../media/PostMediaViewer";
-import PostItemHeader from "./parts/PostItemHeader/PostItemHeader";
+import PostView from "../shared/PostView/PostView";
 import PostItemBody from "./parts/PostItemBody/PostItemBody";
-import PostItemSecondaryMenu from "./parts/PostItemSecondaryMenu/PostItemSecondaryMenu";
+import PostItemSecondaryMenu from "../shared/PostItemSecondaryMenu/PostItemSecondaryMenu";
 import ReplyModal from "../replyModal/ReplyModal";
 import { usePostItemMediaViewer } from "./hooks/usePostItemMediaViewer";
-import { normalizeMediaCollection, normalizeMediaItem } from "../shared/media/normalizeMediaItem";
+import {
+  normalizeMediaCollection,
+  normalizeMediaItem,
+  applyPostEntityMediaContract,
+} from "../shared/media/normalizeMediaItem";
+import { resolvePageMeta } from "../shared/pageMeta";
 import {
   POST_INTERACTION_ACTION,
   POST_INTERACTION_RESULT,
@@ -22,81 +27,6 @@ import {
 } from "../behavior/PostInteractionRouter";
 import { createPostBehaviorContract } from "../behavior/PostBehaviorContract";
 import { useI18n } from "@/i18n/I18nContext";
-
-
-
-const REQUIRED_AVATAR_CLASS_KEYS = [
-  "avatarClassName",
-  "avatarImageClassName",
-  "avatarInitialsClassName",
-];
-
-const REQUIRED_HEADER_CLASS_KEYS = [
-  "container",
-  "avatarButton",
-  "metaWrapper",
-  "primaryRow",
-  "secondaryRow",
-  "authorButton",
-  "displayName",
-  "handle",
-  "time",
-];
-
-/**
- * Validates the CSS class contract required by the generic post card.
- *
- * Adapter configs own the visual classes for each post type. In
- * development this guard reports incomplete configs without throwing during
- * render, which keeps concurrent rendering recoverable while still surfacing the
- * contract issue.
- *
- * @param {object} styles Adapter style contract.
- * @param {string} itemType Post type being rendered.
- * @returns {void}
- */
-function validatePostStylesContract(styles, itemType) {
-  if (process.env.NODE_ENV === "production") {
-    return;
-  }
-
-  const missingKeys = [];
-
-  if (!styles?.card) {
-    missingKeys.push("styles.card");
-  }
-
-  if (!styles?.menuWrapper) {
-    missingKeys.push("styles.menuWrapper");
-  }
-
-  if (!styles?.headerClasses?.container) {
-    missingKeys.push("styles.headerClasses.container");
-  }
-
-  REQUIRED_HEADER_CLASS_KEYS.forEach((key) => {
-    if (!styles?.headerClasses?.[key]) {
-      missingKeys.push(`styles.headerClasses.${key}`);
-    }
-  });
-
-  REQUIRED_AVATAR_CLASS_KEYS.forEach((key) => {
-    if (!styles?.avatarClasses?.[key]) {
-      missingKeys.push(`styles.avatarClasses.${key}`);
-    }
-  });
-
-  if (missingKeys.length) {
-    // Avoid throwing during render so React concurrent mode does not fall back
-    // to a synchronous recovery path. The visible console diagnostic is enough
-    // to correct the adapter contract during development.
-    // eslint-disable-next-line no-console
-    console.error(
-      `Invalid post styles contract for type ${itemType}. Missing: ${missingKeys.join(", ")}`
-    );
-    return;
-  }
-}
 
 const ITEM_TYPE = {
   news: "news",
@@ -121,6 +51,8 @@ const ITEM_TYPE = {
  * @param {Function} props.onEditNews Edit callback.
  * @param {object|null} [props.postBehaviorContract=null] Compatibility behavior
  * contract overriding default post interactions.
+ * @param {boolean} [props.showMenu=true] Whether to render the options menu.
+ * Controlled by the parent so surfaces that embed a card can suppress it.
  * @returns {import("react").ReactElement|null} Post card or null.
  */
 export default function PostCard({
@@ -133,6 +65,7 @@ export default function PostCard({
   className = "",
   onEditNews,
   postBehaviorContract = null,
+  showMenu = true,
 }) {
   if (!item || !config || !postItem) {
     return null;
@@ -149,6 +82,7 @@ export default function PostCard({
       className={className}
       onEditNews={onEditNews}
       postBehaviorContract={postBehaviorContract}
+      showMenu={showMenu}
     />
   );
 }
@@ -173,16 +107,28 @@ function PostCardContent({
   className,
   onEditNews,
   postBehaviorContract,
+  showMenu,
 }) {
   const styles = config.styles;
   const itemType = config.type ?? "news";
   const reactionPostId = postItem?.id ?? item?.id ?? item?._id;
   const { t } = useI18n();
 
-  validatePostStylesContract(styles, itemType)
+  // Normalize through the shared post-detail media contract so the card grid
+  // and the detail panel read the same primary/attachment split. The card
+  // flattens that contract back into a grid for display; it never re-derives
+  // page media on its own.
+  const unifiedItem = useMemo(
+    () => applyPostEntityMediaContract(item ?? {}),
+    [item]
+  );
+
   const mediaItems = useMemo(
-    () => (Array.isArray(postItem.media) ? postItem.media : []),
-    [postItem.media]
+    () => [
+      ...(unifiedItem.media ? [unifiedItem.media] : []),
+      ...(Array.isArray(unifiedItem.attachments?.media) ? unifiedItem.attachments.media : []),
+    ],
+    [unifiedItem]
   );
   const links = Array.isArray(postItem.links) ? postItem.links : [];
   const normalizedMediaItems = useMemo(
@@ -202,7 +148,7 @@ function PostCardContent({
       localIndex: index,
     }));
 
-    const pages = Array.isArray(item?.pages) ? item.pages : [];
+    const pages = Array.isArray(unifiedItem?.pages) ? unifiedItem.pages : [];
     if (!pages.length) {
       return baseItems;
     }
@@ -210,29 +156,16 @@ function PostCardContent({
     const pageItems = pages.flatMap((page, pageIndex) => {
       if (!page) return [];
 
-      let localIndex = 0;
       const pageMediaItems = [];
+      let localIndex = 0;
       const pageIdentifier = page.id ?? `${item?.id ?? itemType}-page-${pageIndex}`;
 
-      if (page.media) {
-        const normalizedPageMainMedia = normalizeMediaItem(page.media, {
-          idFallback: `${pageIdentifier}-media-main`,
-          defaultAlt: page.mediaAlt ?? "Content related to the post",
-        });
+      const pageRoot = page.media ? [page.media] : [];
+      const pageAttachments = Array.isArray(page.attachments?.media)
+        ? page.attachments.media
+        : [];
 
-        if (normalizedPageMainMedia) {
-          pageMediaItems.push({
-            ...normalizedPageMainMedia,
-            origin: "page",
-            pageId: page.id ?? null,
-            pageIndex,
-            localIndex,
-          });
-          localIndex += 1;
-        }
-      }
-
-      (page.attachments?.media ?? []).forEach((pageMedia) => {
+      [...pageRoot, ...pageAttachments].forEach((pageMedia) => {
         const normalizedPageMedia = normalizeMediaItem(pageMedia, {
           idFallback: `${pageIdentifier}-attachment-${localIndex}`,
           defaultAlt: page.mediaAlt ?? "Content related to the post",
@@ -255,7 +188,7 @@ function PostCardContent({
     });
 
     return [...baseItems, ...pageItems];
-  }, [item?.id, item?.pages, itemType, normalizedMediaItems]);
+  }, [item?.id, unifiedItem?.pages, itemType, normalizedMediaItems]);
 
   const { openPostDetail, openPostMedia, openNewsDetail, openOpinionDetail } = usePostInteraction();
 const contextOpenProfile = usePostProfileAction();
@@ -306,8 +239,8 @@ const contextOpenProfile = usePostProfileAction();
   );
 
   const cardClassName = [
-    styles.card,
-    isInteractive ? styles.cardInteractive : "",
+    styles.root,
+    isInteractive ? styles.rootInteractive : "",
     className,
   ]
     .filter(Boolean)
@@ -353,7 +286,10 @@ const contextOpenProfile = usePostProfileAction();
 
     const profileSource =
       maybeProfile ?? (hasEventShape ? item.createdBy ?? item : eventOrProfile) ?? item.createdBy ?? item;
-    const resolvedUser = getUserByHandle(profileSource?.handle, profileSource);
+    const resolvedUser = getUserByIdOrHandle(
+      profileSource?.authorId ?? profileSource?._id ?? item?.authorId,
+      profileSource
+    );
     const sourceUserId =
       profileSource?.userId ??
       profileSource?.authorId ??
@@ -462,17 +398,15 @@ const contextOpenProfile = usePostProfileAction();
   const detailPanelProps = config.buildDetailPanelProps?.(item) ?? {};
 
   // pageCount is a generic post concept, shared by news and opinion (see
-  // post_mapper.py _prepare_post_pages) — computed and rendered once here
-  // instead of duplicated per type adapter. pageCount = extra pages only;
-  // the main page always adds 1 to the displayed total.
-  const totalPages = typeof item?.pageCount === "number" ? item.pageCount + 1 : 1;
+  // post_mapper.py _prepare_post_pages). `resolvePageMeta` owns the "+1" rule
+  // and the single-page suppression so this renderer and the detail rows can
+  // never disagree about the total.
+  const pageMeta = resolvePageMeta({ entity: item, t });
   const renderSecondaryWithPageCount = () => (
     <>
       {header.renderSecondary?.()}
-      {styles.pageCountText ? (
-        <span className={styles.pageCountText}>
-          {t("post.pagesCount", { count: totalPages }, `${totalPages} pages`)}
-        </span>
+      {styles.pageCountText && pageMeta.showTotalLabel ? (
+        <span className={styles.pageCountText}>{pageMeta.totalLabel}</span>
       ) : null}
     </>
   );
@@ -485,52 +419,50 @@ const contextOpenProfile = usePostProfileAction();
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
     >
-      <div className={styles.menuWrapper}>
-        <PostItemSecondaryMenu
-          type={itemType}
-          item={postItem.author}
-          onReportToForum={onReportToForum ? () => onReportToForum(item) : null}
-          canModerateForumContent={canModerateForumContent}
-        />
-      </div>
+      {showMenu ? (
+        <div className={styles.menuWrapper}>
+          <PostItemSecondaryMenu
+            type={itemType}
+            item={postItem.author}
+            onReportToForum={onReportToForum ? () => onReportToForum(item) : null}
+            canModerateForumContent={canModerateForumContent}
+          />
+        </div>
+      ) : null}
 
-      <header>
-        <PostItemHeader
-          classes={styles.headerClasses}
-          onOpenProfile={handleOpenProfile}
-          profile={item.createdBy ?? item}
-          profileAriaLabel={`Open profile of ${header.displayName ?? ""}`.trim()}
-          displayName={header.displayName}
-          handle={header.handle}
-          timeLabel={header.timeLabel}
-          showTime={header.showTime ?? true}
-          clickableAuthor
-          renderAvatar={() => config.renderAvatar?.({ item, postItem })}
-          renderSecondary={renderSecondaryWithPageCount}
-          renderPrimaryExtra={header.renderPrimaryExtra}
-        />
-      </header>
-
-      <PostItemBody
-        item={item}
-        postItem={postItem}
-        bodyText={bodyText}
-        links={links}
-        normalizedMediaItems={normalizedMediaItems}
-        styles={styles}
-        config={config}
-        mappedItem={mappedItem}
-        isInteractive={isInteractive}
-        handlePrimarySelect={handlePrimarySelect}
-        handleMediaClick={handleMediaClick}
-        handleContributionShortcut={handleOpenReplyModal}
-        mediaPlaybackState={mediaViewer.mediaPlaybackState}
-        onMediaPlaybackStateChange={handleMediaPlaybackStateChange}
-        onOpenCommunityContribution={handleOpenCommunityContribution}
-        onEditNews={onEditNews}
-        onVotePostItem={handleVotePostItem}
-        onDeletePostItemVote={handleDeletePostItemVote}
-        onRepostPostItem={handleRepostPostItem}
+      <PostView
+        headerClasses={styles.headerClasses}
+        headerRowClassName={styles.headerRow}
+        identity={header}
+        timeLabel={header.timeLabel}
+        showTime={header.showTime ?? true}
+        onOpenProfile={handleOpenProfile}
+        renderAvatar={() => config.renderAvatar?.({ item, postItem })}
+        renderSecondary={renderSecondaryWithPageCount}
+        renderPrimaryExtra={header.renderPrimaryExtra}
+        body={
+          <PostItemBody
+            item={item}
+            postItem={postItem}
+            bodyText={bodyText}
+            links={links}
+            normalizedMediaItems={normalizedMediaItems}
+            styles={styles}
+            config={config}
+            mappedItem={mappedItem}
+            isInteractive={isInteractive}
+            handlePrimarySelect={handlePrimarySelect}
+            handleMediaClick={handleMediaClick}
+            handleContributionShortcut={handleOpenReplyModal}
+            mediaPlaybackState={mediaViewer.mediaPlaybackState}
+            onMediaPlaybackStateChange={handleMediaPlaybackStateChange}
+            onOpenCommunityContribution={handleOpenCommunityContribution}
+            onEditNews={onEditNews}
+            onVotePostItem={handleVotePostItem}
+            onDeletePostItemVote={handleDeletePostItemVote}
+            onRepostPostItem={handleRepostPostItem}
+          />
+        }
       />
 
       {mediaViewer.isMediaViewerOpen && config.DetailPanelComponent ? (

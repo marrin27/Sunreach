@@ -119,6 +119,7 @@ describe("PostInteractionContext", () => {
     expect(openPostDetail).toHaveBeenCalledWith({
       entityType: "news",
       entity: { id: "news-media-fallback" },
+      options: {},
     });
   });
 });

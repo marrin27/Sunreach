@@ -1,11 +1,11 @@
 import styles from "./PostDetailPagesList.module.css";
-import { useI18n } from "@/i18n/I18nContext";
 
 /**
- * Renders additional pages for multi-page news inside the detail panel.
+ * Renders additional pages for multi-page posts inside the detail panel.
  *
- * Each page is rendered through the same compact header factory as the primary
- * news so media selection and profile behavior stay consistent.
+ * Each row is composed by the caller's `renderMiniHeader`, which owns the page
+ * ordinal rule through `resolvePageMeta`. Page rows deliberately suppress the
+ * options menu: the menu acts on the whole post, not on one page of it.
  *
  * @param {Object} props
  * @returns {JSX.Element|null}
@@ -18,7 +18,6 @@ export default function PostDetailPagesList({
   renderMiniHeader,
   resolvedShowPageLabel,
 }) {
-  const { t } = useI18n();
   if (!newsPages.length) {
     return null;
   }
@@ -43,11 +42,12 @@ export default function PostDetailPagesList({
             ref={isPageActive ? setActiveItemRef : null}
           >
             {renderMiniHeader(page, {
-              pageLabel: resolvedShowPageLabel ? t("post.pageNumber", { number: index + 2 }, "Page {{number}}") : null,
-              showActions: false,
+              // Extra pages are numbered from 2: the primary row is page 1.
+              ordinal: index + 2,
               entryIndex: index,
-              hideTimestampDivider: true,
-              resolvedShowReputationRow: false,
+              showPageLabel: resolvedShowPageLabel,
+              showActions: false,
+              showReputation: false,
               showMenu: false,
             })}
           </div>
