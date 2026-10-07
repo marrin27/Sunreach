@@ -1,26 +1,25 @@
 import { useMemo } from "react";
 
 import { useI18n } from "@/i18n/I18nContext";
-import PostView from "../../../shared/PostView/PostView";
-import usePostViewModel from "../../../shared/usePostViewModel";
-import { POST_VIEW_VARIANT, resolvePostViewStyles } from "../../../shared/postViewStyles";
-import { resolvePageMeta } from "../../../shared/pageMeta";
+import PostPage from "../../../postPage/PostPage";
+import usePostPageModel from "../../../postPage/hooks/usePostPageModel";
+import { POST_PAGE_VARIANT, resolvePostPageStyles } from "../../../postPage/styles/postPageStyles";
+import { resolvePageMeta } from "../../../postPage/pageMeta";
 import PostItemActions from "../../../actions/PostItemActionsBar";
 import { buildPostItemActions } from "../../../actions/actionsFactory";
-import PostItemMediaGrid from "../../../shared/PostItemMediaGrid/PostItemMediaGrid";
-import PostItemLinkPreviews from "../../../shared/PostItemLinkPreviews/PostItemLinkPreviews";
-import PostItemSecondaryMenu from "../../../shared/PostItemSecondaryMenu/PostItemSecondaryMenu";
-import PostCommunityNote from "../../../shared/PostCommunityNote/PostCommunityNote";
-import { renderPostAvatar } from "../../../shared/avatar/renderPostAvatar";
+import PostItemSecondaryMenu from "../../../postPage/parts/PostItemSecondaryMenu/PostItemSecondaryMenu";
+import { renderPostAvatar } from "../../../postPage/avatar/renderPostAvatar";
+import { getReputationState } from "../../../news/reputationState";
+import { NEGATIVE_NEWS_REPUTATION_STATUSES } from "@/features/posts/entities/news/reputationStatus";
 import NewsReputationBadge from "../../../news/NewsReputationBadge";
-import { secondaryMetaClasses } from "../../../postCard/postStyleContract";
+import { secondaryMetaClasses } from "../../../postPage/styles/postStyleContract";
 
 /**
  * Renders one post row inside the post detail panel.
  *
- * This is the compact sibling of the post card. It composes the same three
- * layers — `PostView` for structure, `usePostViewModel` for derivation,
- * `postViewStyles` for the class contract — which is what stops the detail panel
+* This is the compact sibling of the post card. It composes the same three
+* layers — `PostPage` for structure, `usePostPageModel` for derivation,
+* `postPageStyles` for the class contract — which is what stops the detail panel
  * from drifting away from the feed.
  *
  * It previously duplicated that structure inline. The duplicates were not
@@ -87,17 +86,18 @@ export default function PostDetailRow({
 }) {
   const { t } = useI18n();
   const styles = useMemo(
-    () => resolvePostViewStyles(POST_VIEW_VARIANT.DETAIL_ROW),
+    () => resolvePostPageStyles(POST_PAGE_VARIANT.DETAIL_ROW),
     []
   );
 
   // A page row must not recalculate reputation: only the primary row owns the
   // post's reputation status, so repeating it on every page would contradict it.
   const isPageRow = Boolean(news?.isPage);
-  const model = usePostViewModel({
+  const model = usePostPageModel({
     entity: news,
     entityType,
-    showReputation: Boolean(showReputation) && !isPageRow,
+    resolveReputation:
+      Boolean(showReputation) && !isPageRow ? getReputationState : null,
     buildMediaItems: buildInlineMediaItems,
     entryIndex,
   });
@@ -150,39 +150,6 @@ export default function PostDetailRow({
     return null;
   }
 
-  const body = (
-    <>
-      {model.bodyText ? <p className={styles.bodyText}>{model.bodyText}</p> : null}
-      {model.mediaItems.length ? (
-        <PostItemMediaGrid
-          mediaItems={model.mediaItems}
-          classes={styles.mediaClasses}
-          onMediaSelect={(event, index) => onMediaSelect?.(model.mediaItems[index])}
-          mediaPlaybackState={mediaPlaybackState}
-          onMediaPlaybackStateChange={onMediaPlaybackStateChange}
-          controlsVariant={isCompact ? "label" : "full"}
-        />
-      ) : null}
-      {model.links.length ? (
-        <PostItemLinkPreviews
-          links={model.links}
-          onLinkClick={(event) => event.stopPropagation()}
-          maxItems={1}
-        />
-      ) : null}
-      <PostCommunityNote
-        news={news}
-        onClick={(event) => event.stopPropagation()}
-        onOpenContribution={onOpenContributionSection}
-      />
-      {model.absoluteTimeLabel ? (
-        <time className={styles.absoluteTimeLabel} dateTime={model.publishedAt ?? undefined}>
-          {model.absoluteTimeLabel}
-        </time>
-      ) : null}
-    </>
-  );
-
   const actions = showActions ? (
     <div className={styles.actionsRow}>
       <PostItemActions
@@ -215,7 +182,7 @@ export default function PostDetailRow({
       className={styles.root}
       aria-label={t("post.newsContentAria", {}, "Contenido de la noticia")}
     >
-      <PostView
+      <PostPage
         headerClasses={styles.headerClasses}
         headerRowClassName={styles.headerRow}
         headerExtra={headerExtra}
@@ -237,7 +204,25 @@ export default function PostDetailRow({
           })
         }
         renderSecondary={renderSecondary}
-        body={body}
+        entity={news}
+        bodyText={model.bodyText}
+        bodyTextClassName={styles.bodyText}
+        mediaItems={model.mediaItems}
+        mediaClasses={styles.mediaClasses}
+        onMediaSelect={(event, index) => onMediaSelect?.(model.mediaItems[index])}
+        mediaPlaybackState={mediaPlaybackState}
+        onMediaPlaybackStateChange={onMediaPlaybackStateChange}
+        mediaControlsVariant={isCompact ? "label" : "full"}
+        links={model.links}
+        onLinkClick={(event) => event.stopPropagation()}
+        communityNoteProps={{
+          onClick: (event) => event.stopPropagation(),
+          onOpenContribution: onOpenContributionSection,
+          reputationState: getReputationState(news),
+          negativeStatuses: NEGATIVE_NEWS_REPUTATION_STATUSES,
+        }}
+        absoluteTimeLabel={model.absoluteTimeLabel}
+        absoluteTimeClassName={styles.absoluteTimeLabel}
         actions={actions}
       />
     </section>

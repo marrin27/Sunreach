@@ -2,10 +2,11 @@ import { formatNewsRelativeTimeLabel } from "@/utils/date";
 import NewsDetailPanel from "./NewsDetailPanel";
 import NewsReputationBadge from "./NewsReputationBadge";
 import TagChip from "../../uiUtils/TagChip";
-import { secondaryMetaClasses } from "../postCard/postStyleContract";
-import { POST_VIEW_VARIANT, resolvePostViewStyles } from "../shared/postViewStyles";
-import { normalizeMediaCollection, applyPostEntityMediaContract } from "../shared/media/normalizeMediaItem";
-import { renderPostAvatar } from "../shared/avatar/renderPostAvatar";
+import { secondaryMetaClasses } from "../postPage/styles/postStyleContract";
+import { POST_PAGE_VARIANT, resolvePostPageStyles } from "../postPage/styles/postPageStyles";
+import { normalizeMediaCollection, applyPostEntityMediaContract } from "../postPage/media/normalizeMediaItem";
+import { renderPostAvatar } from "../postPage/avatar/renderPostAvatar";
+import { NEGATIVE_NEWS_REPUTATION_STATUSES } from "@/features/posts/entities/news/reputationStatus";
 import { getReputationState } from "./reputationState";
 import { resolvePublishedAt } from "@/contracts/dateResolution";
 
@@ -57,7 +58,7 @@ export function buildNewsPostItem(news = {}) {
 /**
  * Shared card class contract for every post adapter.
  */
-const CARD_STYLES = resolvePostViewStyles(POST_VIEW_VARIANT.CARD);
+const CARD_STYLES = resolvePostPageStyles(POST_PAGE_VARIANT.CARD);
 
 /**
  * Builds the configuration object used by the generic post card for news.
@@ -105,6 +106,12 @@ export function createNewsCardConfig(t) {
   DetailPanelComponent: NewsDetailPanel,
   buildDetailPanelProps: (news) => ({ news }),
   mapItemToNews: (item) => item,
+  // Community-note visibility is news-domain policy: the shared note
+  // part stays entity-agnostic and receives the state to check.
+  buildCommunityNoteProps: ({ item }) => ({
+    reputationState: getReputationState(item),
+    negativeStatuses: NEGATIVE_NEWS_REPUTATION_STATUSES,
+  }),
     getPanelProps: () => ({
       entityType: "news",
       title: tx("post.newsTitle", {}, "Noticia"),

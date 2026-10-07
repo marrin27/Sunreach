@@ -11,7 +11,7 @@
  * detail-panel page list. Centralizing it keeps the `+1` and the "hide when
  * single-page" gate identical everywhere.
  *
- * @module posts/shared/pageMeta
+ * @module posts/postPage/pageMeta
  */
 
 /**

@@ -5,7 +5,8 @@ import { TabsNav } from "@/components/menus/TabsNav";
 import { POST_ITEM_TYPE, PostItemList, NewsDetailPanel } from "@/components/posts";
 import IconButton from "@/components/uiUtils/IconButton";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { PostProfileProvider } from "@/components/posts/shared/context/PostProfileContext";import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
+import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
+import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
 import useTrendDetailController, { TREND_DETAIL_CONVERSATION_TABS } from "./hooks/useTrendDetailController";
 

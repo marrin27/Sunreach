@@ -7,17 +7,17 @@ import {
   getPollPercentages,
   getPollTimeStatus,
   getPollTotalVotes,
-} from "../shared/pollState/pollState";
+} from "./polling/pollState";
 import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
-import { secondaryMetaClasses } from "../postCard/postStyleContract";
-import { POST_VIEW_VARIANT, resolvePostViewStyles } from "../shared/postViewStyles";
-import { renderPostAvatar } from "../shared/avatar/renderPostAvatar";
-import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
-import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
+import { secondaryMetaClasses } from "../postPage/styles/postStyleContract";
+import { POST_PAGE_VARIANT, resolvePostPageStyles } from "../postPage/styles/postPageStyles";
+import { renderPostAvatar } from "../postPage/avatar/renderPostAvatar";
+import { normalizeMediaCollection } from "../postPage/media/normalizeMediaItem";
+import ReputationBadge from "../postPage/parts/ReputationBadge/ReputationBadge";
 import { getOpinionIntegrityState } from "./opinionIntegrityState";
 import { getOpinionIntegritySeverity } from "@/features/posts/entities/opinion/opinionIntegrityStatus";
-import { useOpinionPollState } from "../shared/pollState/useOpinionPollState";
+import { useOpinionPollState } from "./polling/useOpinionPollState";
 import { useI18n } from "@/i18n/I18nContext";
 import { resolvePublishedAt } from "@/contracts/dateResolution";
 
@@ -105,7 +105,7 @@ export function useOpinionCardConfig(opinion) {
 
     return {
       type: "opinion",
-      styles: resolvePostViewStyles(POST_VIEW_VARIANT.CARD),
+      styles: resolvePostPageStyles(POST_PAGE_VARIANT.CARD),
       buildHeader: ({ postItem }) => ({
         displayName: postItem.author?.displayName,
         handle: postItem.author?.handle,
@@ -132,7 +132,7 @@ export function useOpinionCardConfig(opinion) {
           avatarUrl: postItem.author?.avatarUrl,
           displayName: postItem.author?.displayName,
           handle: postItem.author?.handle,
-          ...resolvePostViewStyles(POST_VIEW_VARIANT.CARD).avatarClasses,
+          ...resolvePostPageStyles(POST_PAGE_VARIANT.CARD).avatarClasses,
         }),
 
       mapToActionsItem: (mappedOpinion) => mappedOpinion,

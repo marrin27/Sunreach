@@ -8,7 +8,7 @@ import ContextNoticeBar from "@/components/bars/ContextNoticeBar";
 import { TabsNav } from "@/components/menus/TabsNav";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
-import { PostProfileProvider } from "@/components/posts/shared/context/PostProfileContext";
+import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import HomeAside from "./parts/HomeAside/HomeAside";import { useI18n } from "@/i18n/I18nContext";

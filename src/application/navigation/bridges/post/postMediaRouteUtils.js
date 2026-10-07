@@ -1,5 +1,5 @@
 import { buildAggregatedViewerMediaItems } from "@/components/posts/detailPanel/utils/inlineMediaViewer";
-import { normalizeMediaCollection } from "@/components/posts/shared/media/normalizeMediaItem";
+import { normalizeMediaCollection } from "@/components/posts/postPage/media/normalizeMediaItem";
 
 /**
  * Builds viewer media items for opinion media arrays.

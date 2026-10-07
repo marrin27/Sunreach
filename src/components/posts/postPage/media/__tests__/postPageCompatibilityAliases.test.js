@@ -4,13 +4,13 @@ import {
   normalizeMediaItem,
   normalizePostMediaCollection,
   normalizePostMediaItem,
-} from "../media/normalizeMediaItem";
+} from "../normalizeMediaItem";
 import {
   getPostAuthorInitials,
   renderPostAvatar,
-} from "../avatar/renderPostAvatar";
+} from "../../avatar/renderPostAvatar";
 
-describe("post shared helper compatibility aliases", () => {
+describe("post presentation helper compatibility aliases", () => {
   it("exposes the shared media contract under post-prefixed names", () => {
     expect(normalizePostMediaCollection).toBe(normalizeMediaCollection);
     expect(normalizePostMediaItem).toBe(normalizeMediaItem);

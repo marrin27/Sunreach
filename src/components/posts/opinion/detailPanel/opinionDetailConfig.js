@@ -1,4 +1,4 @@
-import { avatarClasses, headerClasses } from "../../postCard/postStyleContract";
+import { avatarClasses, headerClasses } from "../../postPage/styles/postStyleContract";
 
 /**
  * Builds the detail-panel adapter config used by opinion detail views.

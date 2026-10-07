@@ -1,10 +1,13 @@
-import PostItemHeader from "../PostItemHeader/PostItemHeader";
+import PostItemHeader from "./parts/PostItemHeader/PostItemHeader";
+import PostItemMediaGrid from "./parts/PostItemMediaGrid/PostItemMediaGrid";
+import PostItemLinkPreviews from "./parts/PostItemLinkPreviews/PostItemLinkPreviews";
+import PostCommunityNote from "./parts/PostCommunityNote/PostCommunityNote";
 
 /**
- * Layer 1 of the post-view contract: the shared layout shell.
+ * Layer 1 of the post-page contract: the shared layout shell.
  *
  * A post is one entity rendered at different densities: a feed row, a detail
- * primary block, or a detail page row. `PostView` is the arrangement those
+ * primary block, or a detail page row. `PostPage` is the arrangement those
  * three share — header, body, actions — and nothing more.
  *
  * This component is deliberately hook-free, store-free and entity-agnostic:
@@ -24,28 +27,10 @@ import PostItemHeader from "../PostItemHeader/PostItemHeader";
  * header row in the detail panel. Deciding where it goes is a layout choice, so
  * the parent owns it and this shell only reserves the slot.
  *
- * Derivation lives in `usePostViewModel`; the class contract lives in
- * `postViewStyles`.
- *
- * @param {object} props
- * @param {object} props.headerClasses Required header class contract.
- * @param {string} [props.headerRowClassName] Class for the header row wrapper.
- * @param {import("react").ReactNode} [props.headerExtra] Slot rendered at the
- * end of the header row, used by the detail panel for the options menu.
- * @param {object} [props.identity={}] Author identity fields.
- * @param {string} [props.timeLabel] Relative time label.
- * @param {boolean} [props.showTime] Whether to render the timestamp.
- * @param {Function} [props.onOpenProfile] Profile click handler.
- * @param {Function} [props.renderAvatar] Avatar renderer.
- * @param {Function} [props.renderSecondary] Secondary meta row renderer.
- * @param {Function} [props.renderPrimaryExtra] Primary row extras renderer.
- * @param {import("react").ReactNode} props.body Body content slot.
- * @param {import("react").ReactNode} [props.actions] Action bar slot.
- * @param {string} [props.className] Extra class name for the shell.
- * @param {string} [props.profileAriaLabel] Overrides the derived profile label.
- * @returns {import("react").ReactElement|null} Shell, or null without a body.
+ * Derivation lives in `usePostPageModel`; the class contract lives in
+ * `postPageStyles`.
  */
-export default function PostView({
+export default function PostPage({
   headerClasses,
   headerRowClassName = "",
   headerExtra = null,
@@ -56,12 +41,31 @@ export default function PostView({
   renderAvatar,
   renderSecondary,
   renderPrimaryExtra,
-  body,
+  entity,
+  bodyText = "",
+  bodyClassName = "",
+  bodyTextClassName = "",
+  bodyExtra = null,
+  mediaItems = [],
+  mediaClasses = {},
+  onMediaSelect,
+  mediaPlaybackState,
+  onMediaPlaybackStateChange,
+  mediaControlsVariant = "full",
+  imageAriaLabel,
+  getMediaItemKey,
+  links = [],
+  hideLinkPreviewsWhenMedia = false,
+  onLinkClick,
+  communityNoteProps = {},
+  absoluteTimeLabel,
+  absoluteTimeClassName = "",
   actions,
   className = "",
   profileAriaLabel,
 }) {
-  if (!body) {
+  const hasMedia = Array.isArray(mediaItems) && mediaItems.length > 0;
+  if (!(bodyText || bodyExtra || hasMedia || links?.length || entity)) {
     return null;
   }
 
@@ -91,7 +95,27 @@ export default function PostView({
         {headerExtra}
       </div>
 
-      {body}
+      <div className={bodyClassName || undefined}>
+        {bodyText ? <p className={bodyTextClassName || undefined}>{bodyText}</p> : null}
+        {bodyExtra}
+        <PostItemMediaGrid
+          mediaItems={mediaItems}
+          onMediaSelect={onMediaSelect}
+          classes={mediaClasses}
+          imageAriaLabel={imageAriaLabel}
+          getItemKey={getMediaItemKey}
+          mediaPlaybackState={mediaPlaybackState}
+          onMediaPlaybackStateChange={onMediaPlaybackStateChange}
+          controlsVariant={mediaControlsVariant}
+        />
+        {!hideLinkPreviewsWhenMedia || !hasMedia ? (
+          <PostItemLinkPreviews links={links} onLinkClick={onLinkClick} maxItems={1} />
+        ) : null}
+        {entity ? <PostCommunityNote news={entity} {...communityNoteProps} /> : null}
+        {absoluteTimeLabel ? (
+          <time className={absoluteTimeClassName || undefined}>{absoluteTimeLabel}</time>
+        ) : null}
+      </div>
 
       {actions}
     </div>

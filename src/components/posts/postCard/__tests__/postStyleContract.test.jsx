@@ -13,7 +13,7 @@ import {
   avatarClasses,
   postStyleContract,
   headerClasses,
-} from "@/components/posts/postCard/postStyleContract";
+} from "@/components/posts/postPage/styles/postStyleContract";
 
 const translate = (_key, _vars, fallback) => fallback ?? "translated";
 

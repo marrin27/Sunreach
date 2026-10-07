@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
-import PostItemBody from "../parts/PostItemBody/PostItemBody";
+import PostPage from "../../postPage/PostPage";
 import PostDetailRow from "../../detailPanel/parts/PostDetailRow/PostDetailRow";
 
 const mockPostItemMediaGrid = jest.fn(() => null);
@@ -20,7 +20,7 @@ const mockFormatRelativeTime = jest.fn(() => "relative");
 const mockResolveNewsedAt = jest.fn((news) => news.publishedAt);
 const mockNewsReputationBadge = jest.fn(() => null);
 
-jest.mock("@/components/posts/shared/PostItemMediaGrid/PostItemMediaGrid", () => ({
+jest.mock("@/components/posts/postPage/parts/PostItemMediaGrid/PostItemMediaGrid", () => ({
   __esModule: true,
   default: (props) => {
     mockPostItemMediaGrid(props);
@@ -40,7 +40,7 @@ jest.mock("@/components/posts/actions/actionsFactory", () => ({
   buildPostItemActions: (...args) => mockBuildPostItemActions(...args),
 }));
 
-jest.mock("@/components/posts/shared/PostItemLinkPreviews/PostItemLinkPreviews", () => ({
+jest.mock("@/components/posts/postPage/parts/PostItemLinkPreviews/PostItemLinkPreviews", () => ({
   __esModule: true,
   default: (props) => {
     mockPostItemLinkPreviews(props);
@@ -48,7 +48,7 @@ jest.mock("@/components/posts/shared/PostItemLinkPreviews/PostItemLinkPreviews",
   },
 }));
 
-jest.mock("@/components/posts/shared/PostCommunityNote/PostCommunityNote", () => ({
+jest.mock("@/components/posts/postPage/parts/PostCommunityNote/PostCommunityNote", () => ({
   __esModule: true,
   default: (props) => {
     mockPostCommunityNote(props);
@@ -64,7 +64,7 @@ jest.mock("@/components/posts/news/reputationState", () => ({
   getReputationState: (...args) => mockGetReputationState(...args),
 }));
 
-jest.mock("@/components/posts/shared/PostItemHeader/PostItemHeader", () => ({
+jest.mock("@/components/posts/postPage/parts/PostItemHeader/PostItemHeader", () => ({
   __esModule: true,
   default: (props) => {
     mockPostItemHeader(props);
@@ -72,7 +72,7 @@ jest.mock("@/components/posts/shared/PostItemHeader/PostItemHeader", () => ({
   },
 }));
 
-jest.mock("@/components/posts/shared/PostItemSecondaryMenu/PostItemSecondaryMenu", () => ({
+jest.mock("@/components/posts/postPage/parts/PostItemSecondaryMenu/PostItemSecondaryMenu", () => ({
   __esModule: true,
   default: (props) => {
     mockPostItemSecondaryMenu(props);
@@ -80,7 +80,7 @@ jest.mock("@/components/posts/shared/PostItemSecondaryMenu/PostItemSecondaryMenu
   },
 }));
 
-jest.mock("@/components/posts/shared/avatar/renderPostAvatar", () => ({
+jest.mock("@/components/posts/postPage/avatar/renderPostAvatar", () => ({
   renderPostAvatar: (...args) => mockRenderPostAvatar(...args),
 }));
 
@@ -138,7 +138,7 @@ describe("shared media grid caller propagation", () => {
     jest.clearAllMocks();
   });
 
-  it("passes playback state and callbacks from PostItemBody to the shared grid", () => {
+  it("passes playback state and callbacks from PostCard to the shared grid", () => {
     const handleMediaClick = jest.fn();
     const onMediaPlaybackStateChange = jest.fn();
     const styles = {
@@ -149,25 +149,17 @@ describe("shared media grid caller propagation", () => {
     };
 
     renderWithI18n(
-      <PostItemBody
-        item={{ id: "news-1", stats: {} }}
-        postItem={{ id: "news-1", author: { handle: "@author" } }}
+      <PostPage
+        entity={{ id: "news-1", stats: {} }}
         bodyText="Body"
         links={[]}
-        normalizedMediaItems={normalizedMediaItems}
-        styles={styles}
-        config={{ renderBodyExtras: () => null }}
-        mappedItem={{ id: "news-1", stats: {} }}
-        isInteractive
-        handleMediaClick={handleMediaClick}
-        handleContributionShortcut={jest.fn()}
+        mediaItems={normalizedMediaItems}
+        mediaClasses={mediaClasses}
+        onMediaSelect={handleMediaClick}
         mediaPlaybackState={mediaPlaybackState}
         onMediaPlaybackStateChange={onMediaPlaybackStateChange}
-        onOpenCommunityContribution={jest.fn()}
-        onEditNews={jest.fn()}
-        onVotePostItem={jest.fn()}
-        onDeletePostItemVote={jest.fn()}
-        onRepostPostItem={jest.fn()}
+        imageAriaLabel="Open enlarged image"
+        getMediaItemKey={(mediaItem) => mediaItem.id}
       />
     );
 

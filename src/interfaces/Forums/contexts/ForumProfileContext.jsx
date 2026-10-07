@@ -1,4 +1,4 @@
-import { createProfileOpenContext } from "@/components/posts/shared/context/createProfileOpenContext";
+import { createProfileOpenContext } from "@/components/posts/context/createProfileOpenContext";
 
 /**
  * Profile-open context scoped to Forums.

@@ -1,25 +1,27 @@
 import { useMemo, useState } from "react";
 
 import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
-import { usePostProfileAction } from "@/components/posts/shared/context/PostProfileContext";
+import { usePostProfileAction } from "@/components/posts/context/PostProfileContext";
 import {
   deletePostVote,
   repostPost,
   votePost,
 } from "@/features/posts/repositories";
 import { getUserByIdOrHandle } from "@/features/user/repositories/selectors";
+import { getCurrentUser } from "@/features/user/repositories";
 import { PostMediaViewer } from "../media/PostMediaViewer";
-import PostView from "../shared/PostView/PostView";
-import PostItemBody from "./parts/PostItemBody/PostItemBody";
-import PostItemSecondaryMenu from "../shared/PostItemSecondaryMenu/PostItemSecondaryMenu";
+import PostPage from "../postPage/PostPage";
+import PostItemActions from "../actions/PostItemActionsBar";
+import { buildPostItemActions } from "../actions/actionsFactory";
+import PostItemSecondaryMenu from "../postPage/parts/PostItemSecondaryMenu/PostItemSecondaryMenu";
 import ReplyModal from "../replyModal/ReplyModal";
 import { usePostItemMediaViewer } from "./hooks/usePostItemMediaViewer";
 import {
   normalizeMediaCollection,
   normalizeMediaItem,
   applyPostEntityMediaContract,
-} from "../shared/media/normalizeMediaItem";
-import { resolvePageMeta } from "../shared/pageMeta";
+} from "../postPage/media/normalizeMediaItem";
+import { resolvePageMeta } from "../postPage/pageMeta";
 import {
   POST_INTERACTION_ACTION,
   POST_INTERACTION_RESULT,
@@ -396,6 +398,11 @@ const contextOpenProfile = usePostProfileAction();
   const header = config.buildHeader?.({ item, postItem }) ?? {};
   const bodyText = config.getBodyText?.({ item, postItem }) ?? postItem.text;
   const detailPanelProps = config.buildDetailPanelProps?.(item) ?? {};
+  const authorHandle = (postItem?.author?.handle ?? item?.createdBy?.handle ?? item?.handle ?? "")
+    .toString()
+    .toLowerCase();
+  const isCurrentUserItem =
+    Boolean(authorHandle) && authorHandle === (getCurrentUser()?.handle ?? "").toLowerCase();
 
   // pageCount is a generic post concept, shared by news and opinion (see
   // post_mapper.py _prepare_post_pages). `resolvePageMeta` owns the "+1" rule
@@ -409,6 +416,23 @@ const contextOpenProfile = usePostProfileAction();
         <span className={styles.pageCountText}>{pageMeta.totalLabel}</span>
       ) : null}
     </>
+  );
+  const actions = (
+    <div className={styles.actionsRow}>
+      <PostItemActions
+        item={mappedItem}
+        actionItems={buildPostItemActions(config.type ?? "news")}
+        stats={mappedItem.stats}
+        onReply={isInteractive ? () => handleOpenReplyModal("comments") : undefined}
+        showContributionShortcut={isInteractive}
+        onOpenContribution={isInteractive ? handleOpenCommunityContribution : undefined}
+        showEditShortcut={isInteractive && isCurrentUserItem}
+        onEditNews={isInteractive ? onEditNews : undefined}
+        onVotePostItem={handleVotePostItem}
+        onDeletePostItemVote={handleDeletePostItemVote}
+        onRepostPostItem={handleRepostPostItem}
+      />
+    </div>
   );
 
   return (
@@ -430,7 +454,7 @@ const contextOpenProfile = usePostProfileAction();
         </div>
       ) : null}
 
-      <PostView
+<PostPage
         headerClasses={styles.headerClasses}
         headerRowClassName={styles.headerRow}
         identity={header}
@@ -440,29 +464,27 @@ const contextOpenProfile = usePostProfileAction();
         renderAvatar={() => config.renderAvatar?.({ item, postItem })}
         renderSecondary={renderSecondaryWithPageCount}
         renderPrimaryExtra={header.renderPrimaryExtra}
-        body={
-          <PostItemBody
-            item={item}
-            postItem={postItem}
-            bodyText={bodyText}
-            links={links}
-            normalizedMediaItems={normalizedMediaItems}
-            styles={styles}
-            config={config}
-            mappedItem={mappedItem}
-            isInteractive={isInteractive}
-            handlePrimarySelect={handlePrimarySelect}
-            handleMediaClick={handleMediaClick}
-            handleContributionShortcut={handleOpenReplyModal}
-            mediaPlaybackState={mediaViewer.mediaPlaybackState}
-            onMediaPlaybackStateChange={handleMediaPlaybackStateChange}
-            onOpenCommunityContribution={handleOpenCommunityContribution}
-            onEditNews={onEditNews}
-            onVotePostItem={handleVotePostItem}
-            onDeletePostItemVote={handleDeletePostItemVote}
-            onRepostPostItem={handleRepostPostItem}
-          />
-        }
+        entity={item}
+        bodyClassName={styles.body}
+        bodyText={bodyText}
+        bodyTextClassName={styles.bodyText}
+        bodyExtra={config.renderBodyExtras?.({ item, postItem })}
+        mediaItems={normalizedMediaItems}
+        mediaClasses={styles.mediaClasses}
+        onMediaSelect={handleMediaClick}
+        mediaPlaybackState={mediaViewer.mediaPlaybackState}
+        onMediaPlaybackStateChange={handleMediaPlaybackStateChange}
+        imageAriaLabel={t("media.openImageLabel", {}, "Open enlarged image")}
+        getMediaItemKey={(mediaItem, index) => mediaItem.id ?? `${postItem.id}-media-${index}`}
+        links={links}
+        hideLinkPreviewsWhenMedia
+        onLinkClick={(event) => event?.stopPropagation?.()}
+        communityNoteProps={{
+          onClick: (event) => event.stopPropagation(),
+          onOpenContribution: handleOpenCommunityContribution,
+          ...(config.buildCommunityNoteProps?.({ item, postItem }) ?? {}),
+        }}
+        actions={actions}
       />
 
       {mediaViewer.isMediaViewerOpen && config.DetailPanelComponent ? (

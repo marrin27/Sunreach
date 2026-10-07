@@ -9,7 +9,7 @@ import {
   getPollState,
   updatePollState,
   subscribeToPollState,
-} from "../../shared/pollState/pollState";
+} from "../polling/pollState";
 
 describe("buildPollVoteState", () => {
   it("returns empty object for empty options", () => {

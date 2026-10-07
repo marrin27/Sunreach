@@ -5,7 +5,7 @@ jest.mock("@/components/posts/detailPanel/utils/inlineMediaViewer", () => ({
     (entity?.media ?? []).map((item, index) => ({ ...item, origin: "news", localIndex: index })),
 }));
 
-jest.mock("@/components/posts/shared/media/normalizeMediaItem", () => ({
+jest.mock("@/components/posts/postPage/media/normalizeMediaItem", () => ({
   normalizeMediaCollection: (media) => media ?? [],
 }));
 

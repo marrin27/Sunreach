@@ -1,7 +1,5 @@
-import { getReputationState } from "../../news/reputationState";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostCommunityNote.module.css";
-import { NEWS_REPUTATION_STATUS } from "@/features/posts/entities/news/reputationStatus";
 
 /**
  * Resolves a display label for a community-note source link.
@@ -102,15 +100,19 @@ function normalizeCommunityMediaItems(highlightedContribution) {
 /**
  * Renders the highlighted community contribution for questionable news.
  *
- * The note appears only when reputation is negative and a contribution comment
- * with text exists. This keeps neutral/verified news visually clean while still
- * surfacing reader context for disputed items.
+ * The note appears only when the caller-supplied reputation state is
+ * negative (a member of `negativeStatuses`) and a contribution comment
+ * with text exists. Reputation policy belongs to the caller: this part
+ * compares status ids, it never imports a domain reputation pipeline.
  *
  * @param {Object} props
  * @param {Object} props.news News entity being rendered.
  * @param {Function} [props.onClick] Link click handler.
  * @param {Function} [props.onOpenContribution] Opens the full contribution thread.
- * @param {Object|null} [props.reputationState] Optional precomputed reputation state.
+ * @param {Object|null} [props.reputationState=null] Reputation state
+ * resolved by the caller.
+ * @param {Array<string>|null} [props.negativeStatuses=null] Status ids
+ * that mark the item as questionable.
  * @returns {JSX.Element|null}
  */
 export default function PostCommunityNote({
@@ -118,12 +120,12 @@ export default function PostCommunityNote({
   onClick,
   onOpenContribution,
   reputationState: reputationStateProp = null,
+  negativeStatuses = null,
 }) {
   const { t } = useI18n();
-  const reputationState = reputationStateProp ?? getReputationState(news);
-  const hasNegativeReputation =
-    reputationState?.status === NEWS_REPUTATION_STATUS.DISPUTED ||
-    reputationState?.status === NEWS_REPUTATION_STATUS.FALSE;
+  const hasNegativeReputation = Boolean(
+    reputationStateProp && negativeStatuses?.includes(reputationStateProp.status)
+  );
   const communityContributions = Array.isArray(news?.comments)
     ? news.comments.filter(
         (comment) =>

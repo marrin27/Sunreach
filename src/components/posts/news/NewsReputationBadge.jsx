@@ -1,5 +1,5 @@
 import { useState } from "react";
-import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
+import ReputationBadge from "../postPage/parts/ReputationBadge/ReputationBadge";
 import NewsReputationDialog from "./NewsReputationDialog";
 import { getReputationState } from "./reputationState";
 import { getNewsReputationSeverity } from "@/features/posts/entities/news/reputationStatus";

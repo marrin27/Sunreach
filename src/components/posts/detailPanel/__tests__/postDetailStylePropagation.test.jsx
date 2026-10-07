@@ -127,7 +127,7 @@ jest.mock("@/application/appShell/context/AppShellContext", () => ({
   }),
 }));
 
-jest.mock("@/components/posts/shared/context/PostProfileContext", () => ({
+jest.mock("@/components/posts/context/PostProfileContext", () => ({
   __esModule: true,
   PostProfileProvider: ({ children }) => children,
   usePostProfileAction: () => jest.fn(),
@@ -143,7 +143,7 @@ jest.mock("@/features/user/repositories", () => ({
   getUserByIdOrHandle: () => null,
 }));
 
-jest.mock("../../comments/parts/PostCommentActionButton/PostCommentActionButton", () => ({
+jest.mock("../../postPage/parts/PostCommentActionButton/PostCommentActionButton", () => ({
   __esModule: true,
   default: () => null,
 }));
@@ -320,7 +320,7 @@ describe("opinion detail style propagation", () => {
 
     const props = mockPostDetailRow.mock.calls[0][0];
 
-    // The row resolves its own class contract from `postViewStyles`, so the
+    // The row resolves its own class contract from `postPageStyles`, so the
     // composer must not carry CSS down the tree any more.
     expect(props).not.toHaveProperty("headerClasses");
     expect(props).not.toHaveProperty("avatarClasses");

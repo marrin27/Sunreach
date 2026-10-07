@@ -1,5 +1,5 @@
 /**
- * Layer 3 of the post-view contract: the purely visual class contract.
+ * Layer 3 of the post-page contract: the purely visual class contract.
  *
  * This module owns CSS class maps and nothing else. Per the project's layering
  * rule, configuration carries classes, composition carries JSX, and hooks carry
@@ -16,22 +16,22 @@
  * the detail row drifted into hardcoding the media grid classes and the action
  * list type. Assembling them once here keeps the variants symmetric.
  *
- * @module posts/shared/postViewStyles
+ * @module posts/postPage/styles/postPageStyles
  */
 
-import cardStyles from "../postCard/PostCard.module.css";
-import detailRowStyles from "../detailPanel/parts/PostDetailRow/PostDetailRow.module.css";
+import cardStyles from "./variants/postPageCard.module.css";
+import detailRowStyles from "./variants/postPageDetailRow.module.css";
 import {
   avatarClasses,
   headerClasses,
   secondaryMetaClasses,
-} from "../postCard/postStyleContract";
+} from "./postStyleContract";
 
 /**
- * Supported post view variants.
+ * Supported post page variants.
  * @type {Readonly<{CARD: string, DETAIL_ROW: string}>}
  */
-export const POST_VIEW_VARIANT = Object.freeze({
+export const POST_PAGE_VARIANT = Object.freeze({
   CARD: "card",
   DETAIL_ROW: "detailRow",
 });
@@ -83,7 +83,7 @@ function buildDetailRowMediaClasses() {
  * makes a single renderer able to serve both.
  */
 const VARIANT_STYLES = {
-  [POST_VIEW_VARIANT.CARD]: {
+  [POST_PAGE_VARIANT.CARD]: {
     root: cardStyles.card,
     rootInteractive: cardStyles.cardInteractive,
     headerRow: "",
@@ -97,7 +97,7 @@ const VARIANT_STYLES = {
     avatarClasses,
     mediaClasses: buildCardMediaClasses(),
   },
-  [POST_VIEW_VARIANT.DETAIL_ROW]: {
+  [POST_PAGE_VARIANT.DETAIL_ROW]: {
     root: detailRowStyles.miniBlock,
     rootInteractive: "",
     headerRow: detailRowStyles.miniHeaderRow,
@@ -164,10 +164,10 @@ function readPath(source, path) {
  * Exported so a style contract can be asserted in tests instead of being
  * reported through a development-only console warning during render.
  *
- * @param {string} variant Post view variant.
+ * @param {string} variant Post page variant.
  * @returns {Array<string>} Missing dotted key paths.
  */
-export function listMissingPostViewStyleKeys(variant = POST_VIEW_VARIANT.CARD) {
+export function listMissingPostPageStyleKeys(variant = POST_PAGE_VARIANT.CARD) {
   const styles = VARIANT_STYLES[variant];
   if (!styles) {
     return [...REQUIRED_KEYS];
@@ -183,11 +183,11 @@ export function listMissingPostViewStyleKeys(variant = POST_VIEW_VARIANT.CARD) {
  * contract is assembled once at module scope, so an incomplete variant is a
  * test-detectable defect instead of a runtime warning.
  *
- * @param {string} [variant=POST_VIEW_VARIANT.CARD] Post view variant.
+ * @param {string} [variant=POST_PAGE_VARIANT.CARD] Post page variant.
  * @returns {object} Normalized class contract.
  */
-export function resolvePostViewStyles(variant = POST_VIEW_VARIANT.CARD) {
-  return VARIANT_STYLES[variant] ?? VARIANT_STYLES[POST_VIEW_VARIANT.CARD];
+export function resolvePostPageStyles(variant = POST_PAGE_VARIANT.CARD) {
+  return VARIANT_STYLES[variant] ?? VARIANT_STYLES[POST_PAGE_VARIANT.CARD];
 }
 
 /**
@@ -195,13 +195,13 @@ export function resolvePostViewStyles(variant = POST_VIEW_VARIANT.CARD) {
  *
  * @returns {Array<{variant: string, missing: Array<string>}>} Per-variant gaps.
  */
-export function listPostViewStyleGaps() {
-  return Object.values(POST_VIEW_VARIANT)
+export function listPostPageStyleGaps() {
+  return Object.values(POST_PAGE_VARIANT)
     .map((variant) => ({
       variant,
-      missing: listMissingPostViewStyleKeys(variant),
+      missing: listMissingPostPageStyleKeys(variant),
     }))
     .filter(({ missing }) => missing.length > 0);
 }
 
-export default resolvePostViewStyles;
+export default resolvePostPageStyles;

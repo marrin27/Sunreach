@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useI18n } from "@/i18n/I18nContext";
-import { usePostProfileAction } from "@/components/posts/shared/context/PostProfileContext";
+import { usePostProfileAction } from "@/components/posts/context/PostProfileContext";
 import { PostThreadProvider, usePostThread } from "@/components/posts/comments/context/PostThreadContext";
 import ContextNoticeBar from "../../bars/ContextNoticeBar";
 import PostCommentComposer from "./parts/PostCommentComposer/PostCommentComposer";

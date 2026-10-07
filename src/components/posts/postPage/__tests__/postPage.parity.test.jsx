@@ -3,9 +3,9 @@ import { render } from "@testing-library/react";
 import { FeedbackProvider } from "@/components/feedback/context/FeedbackContext";
 import { I18nProvider } from "@/i18n/I18nContext";
 import { UserListsProvider } from "@/features/lists/contexts/ListsUserContext";
-import PostView from "../PostView/PostView";
-import usePostViewModel from "../usePostViewModel";
-import { POST_VIEW_VARIANT, resolvePostViewStyles } from "../postViewStyles";
+import PostPage from "../PostPage";
+import usePostPageModel from "../hooks/usePostPageModel";
+import { POST_PAGE_VARIANT, resolvePostPageStyles } from "../styles/postPageStyles";
 import { resolvePageMeta } from "../pageMeta";
 
 const t = (key, params, fallback) => fallback;
@@ -29,14 +29,14 @@ const entity = {
  * exactly the drift the shared layer is supposed to prevent.
  */
 function renderVariant(variant) {
-  const styles = resolvePostViewStyles(variant);
+  const styles = resolvePostPageStyles(variant);
 
   function Probe() {
-    const model = usePostViewModel({ entity, entityType: "news" });
+    const model = usePostPageModel({ entity, entityType: "news" });
     const pageMeta = resolvePageMeta({ entity, t });
 
     return (
-      <PostView
+      <PostPage
         headerClasses={styles.headerClasses}
         headerRowClassName={styles.headerRow}
         identity={model.identity}
@@ -44,7 +44,8 @@ function renderVariant(variant) {
         showTime={Boolean(model.relativeTimeLabel)}
         onOpenProfile={() => {}}
         renderSecondary={() => <span data-testid="total">{pageMeta.totalLabel}</span>}
-        body={<p>{model.bodyText}</p>}
+        entity={entity}
+        bodyText={model.bodyText}
       />
     );
   }
@@ -62,41 +63,41 @@ function renderVariant(variant) {
 
 describe("post view parity across variants", () => {
   it("renders the same identity, timestamp and body text in both variants", () => {
-    const card = renderVariant(POST_VIEW_VARIANT.CARD);
+    const card = renderVariant(POST_PAGE_VARIANT.CARD);
     const cardText = card.container.textContent;
 
     card.unmount();
 
-    const detail = renderVariant(POST_VIEW_VARIANT.DETAIL_ROW);
+    const detail = renderVariant(POST_PAGE_VARIANT.DETAIL_ROW);
 
     expect(detail.container.textContent).toBe(cardText);
   });
 
   it("renders the same author handle in both variants", () => {
-    const card = renderVariant(POST_VIEW_VARIANT.CARD);
+    const card = renderVariant(POST_PAGE_VARIANT.CARD);
     const cardHandle = card.getByText("@anaperez");
 
     card.unmount();
 
-    const detail = renderVariant(POST_VIEW_VARIANT.DETAIL_ROW);
+    const detail = renderVariant(POST_PAGE_VARIANT.DETAIL_ROW);
 
     expect(detail.getByText("@anaperez")).toBeTruthy();
     expect(cardHandle).toBeTruthy();
   });
 
   it("agrees on the page total in both variants", () => {
-    const card = renderVariant(POST_VIEW_VARIANT.CARD);
+    const card = renderVariant(POST_PAGE_VARIANT.CARD);
     const cardTotal = card.getByTestId("total").textContent;
 
     card.unmount();
 
-    const detail = renderVariant(POST_VIEW_VARIANT.DETAIL_ROW);
+    const detail = renderVariant(POST_PAGE_VARIANT.DETAIL_ROW);
 
     expect(detail.getByTestId("total").textContent).toBe(cardTotal);
   });
 
   it("renders a header container in both variants", () => {
-    const card = renderVariant(POST_VIEW_VARIANT.CARD);
+    const card = renderVariant(POST_PAGE_VARIANT.CARD);
 
     expect(card.container.querySelector(".headerContainer")).toBeTruthy();
     expect(card.container.querySelector(".headerPrimaryRow")).toBeTruthy();
@@ -104,7 +105,7 @@ describe("post view parity across variants", () => {
 
     card.unmount();
 
-    const detail = renderVariant(POST_VIEW_VARIANT.DETAIL_ROW);
+    const detail = renderVariant(POST_PAGE_VARIANT.DETAIL_ROW);
 
     expect(detail.container.querySelector(".headerContainer")).toBeTruthy();
     expect(detail.container.querySelector(".headerPrimaryRow")).toBeTruthy();
@@ -112,24 +113,25 @@ describe("post view parity across variants", () => {
   });
 });
 
-describe("PostView slot contract", () => {
-  const styles = resolvePostViewStyles(POST_VIEW_VARIANT.CARD);
+describe("PostPage composition contract", () => {
+  const styles = resolvePostPageStyles(POST_PAGE_VARIANT.CARD);
 
   const renderView = (props) =>
     render(
       <I18nProvider>
-        <PostView
+        <PostPage
           headerClasses={styles.headerClasses}
           identity={entity}
           onOpenProfile={() => {}}
-          body={<p data-testid="body">body</p>}
+          entity={entity}
+          bodyExtra={<p data-testid="body">body</p>}
           {...props}
         />
       </I18nProvider>
     );
 
-  it("renders nothing without a body slot", () => {
-    const { container } = renderView({ body: null });
+  it("renders nothing without page content", () => {
+    const { container } = renderView({ entity: null, bodyExtra: null });
 
     expect(container).toBeEmptyDOMElement();
   });

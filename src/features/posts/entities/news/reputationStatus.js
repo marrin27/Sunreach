@@ -53,6 +53,17 @@ export const COMPLETED_NEWS_REPUTATION_STATUSES = Object.freeze([
 ]);
 
 /**
+ * Statuses whose verification outcome is negative: the item is actively
+ * disputed or debunked. Surfaces that highlight reader context for
+ * questionable items (community notes) check membership in this set
+ * instead of importing news vocabulary themselves.
+ */
+export const NEGATIVE_NEWS_REPUTATION_STATUSES = Object.freeze([
+  NEWS_REPUTATION_STATUS.DISPUTED,
+  NEWS_REPUTATION_STATUS.FALSE,
+]);
+
+/**
  * @param {string} status
  * @returns {boolean} Whether the status represents a finished check.
  */

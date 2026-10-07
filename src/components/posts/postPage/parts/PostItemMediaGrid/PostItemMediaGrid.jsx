@@ -1,5 +1,5 @@
 import { useI18n } from "@/i18n/I18nContext";
-import PostVideoPlayer from "../../media/PostVideoPlayer";
+import PostVideoPlayer from "../../../media/PostVideoPlayer";
 
 /**
  * Renders the shared compact media grid used by post cards and detail sections.

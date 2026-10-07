@@ -3,14 +3,13 @@ import { useMemo } from "react";
 import { formatAbsoluteTime, formatRelativeTime } from "@/utils/date";
 import { getUserByIdOrHandle } from "@/features/user/repositories/selectors";
 import { resolvePublishedAt } from "@/contracts/dateResolution";
-import { getReputationState } from "../news/reputationState";
 import {
   applyPostEntityMediaContract,
   normalizeMediaCollection,
-} from "./media/normalizeMediaItem";
+} from "../media/normalizeMediaItem";
 
 /**
- * Layer 2 of the post-view contract: entity to render-model derivation.
+ * Layer 2 of the post-page contract: entity to render-model derivation.
  *
  * The post card and the detail panel both need the same answers from a post:
  * who wrote it, what it says, which media it carries, which links it has, and
@@ -23,9 +22,9 @@ import {
  * inputs: same entity plus same options yields the same model, so both
  * renderers observe the same identity, media and page metadata.
  *
- * Reputation is passed through rather than enabled/disabled here. Whether a row
- * shows reputation is a parent policy — a detail page row must not recalculate
- * it, because only the primary row owns that status.
+ * Reputation is injected by the caller. Whether a row shows
+ * reputation is a parent policy — a detail page row must not
+ * resolve it, because only the primary row owns that status.
  *
  * Media has two legitimate shapes, so the builder is injectable rather than
  * hardcoded. The feed card needs a plain normalized grid; the detail panel needs
@@ -37,7 +36,9 @@ import {
  * @param {object} params
  * @param {object|null|undefined} params.entity Post entity being rendered.
  * @param {string} [params.entityType="news"] Entity type, used in media ids.
- * @param {boolean} [params.showReputation=false] Whether to derive reputation.
+ * @param {Function|null} [params.resolveReputation=null] Reputation
+ * resolver supplied by the caller. The shared layer never derives
+ * reputation itself; each surface owns its reputation pipeline.
  * @param {object|null} [params.authorOverride=null] Pre-resolved author
  * profile. When provided, user lookup is skipped.
  * @param {Function|null} [params.buildMediaItems=null] Optional
@@ -46,10 +47,10 @@ import {
  * @param {number} [params.entryIndex=0] Page index passed to `buildMediaItems`.
  * @returns {object} Render model for one post surface.
  */
-export default function usePostViewModel({
+export default function usePostPageModel({
   entity,
   entityType = "news",
-  showReputation = false,
+  resolveReputation = null,
   authorOverride = null,
   buildMediaItems = null,
   entryIndex = 0,
@@ -127,9 +128,11 @@ export default function usePostViewModel({
     [entity]
   );
 
+  // Reputation is injected by the caller: the shared derivation layer
+  // stays entity-agnostic and never imports a domain reputation pipeline.
   const reputationState = useMemo(
-    () => (showReputation && entity ? getReputationState(entity) : null),
-    [entity, showReputation]
+    () => (resolveReputation && entity ? resolveReputation(entity) : null),
+    [entity, resolveReputation]
   );
 
   return {

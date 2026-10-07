@@ -1,6 +1,6 @@
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { getUserByHandle } from "@/features/user/repositories/selectors";
-import { getPostAuthorInitials } from "@/components/posts/shared/avatar/renderPostAvatar";
+import { getPostAuthorInitials } from "@/components/posts/postPage/avatar/renderPostAvatar";
 
 const FEATURED_SOURCE_HANDLES = ["@BilbaoVigilante", "@SevillaMueve", "@RadioCosta"];
 

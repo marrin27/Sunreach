@@ -1,12 +1,12 @@
 .miniBlock { 
-    composes: surface from "../../../shared/PostView.module.css";
+    composes: surface from "../../PostPage.module.css";
     --post-item-text-margin: var(--post-item-header-body-gap) 0 0;
     padding: 12px 16px 10px; 
     border-bottom:1px solid var(--color-border-soft); 
 }
 
 .miniHeaderRow { 
-    composes: header from "../../../shared/PostView.module.css";
+    composes: header from "../../PostPage.module.css";
     display:flex; 
     align-items:center; 
 }
@@ -17,7 +17,7 @@
 }
 
 .miniText { 
-    composes: text from "../../../shared/PostView.module.css";
+    composes: text from "../../PostPage.module.css";
 }
 
 .miniActionsRow{

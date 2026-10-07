@@ -1,7 +1,6 @@
 import ReplyModal from "../../replyModal/ReplyModal";
 
 export { default as ContributionList } from "./ContributionList";
-export { default as ContributionIntentToolbar } from "./parts/ContributionIntentToolbar";
 export { useContributionIntent } from "./hooks/useContributionIntent";
 
 /**

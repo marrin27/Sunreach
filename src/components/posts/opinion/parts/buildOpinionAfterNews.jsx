@@ -1,4 +1,4 @@
-import { updatePollState } from "../../shared/pollState/pollState";
+import { updatePollState } from "../polling/pollState";
 
 /**
  * Builds the renderer displayed after the main opinion content.

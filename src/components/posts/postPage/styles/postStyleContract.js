@@ -1,5 +1,5 @@
-import styles from "./PostCard.module.css";
-import secondaryMetaStyles from "../shared/PostSecondaryMeta.module.css";
+import styles from "./PostPageHeader.module.css";
+import secondaryMetaStyles from "./PostSecondaryMeta.module.css";
 
 export const headerClasses = {
   container: styles.headerContainer,
