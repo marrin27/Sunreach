@@ -4,32 +4,26 @@ import { resolvePostMediaOptions } from "@/components/posts/behavior/postBehavio
 /**
  * Creates the Home post behavior contract.
  *
- * Home remembers its current state before opening detail, attempts routed post
- * navigation first, and falls back to local detail state for legacy embedded
- * flows. Contribution opens are preserved through `conversationMode` options.
+ * Home attempts routed post navigation via openPostDetailIfAvailable.
+ * No local fallback state — routed-only detail opens.
  *
  * @param {Object} config - Home post adapter dependencies.
  * @param {string} [config.entityType="news"] - Post entity type.
  * @param {Function} config.openPostDetail - Routed post detail opener.
  * @param {Function} config.rememberHomeState - Home state persistence callback.
- * @param {Function} config.captureDetailReturnSnapshot - Return snapshot callback.
- * @param {Function} config.setSelectedNewsId - Local detail selection setter.
-   * @param {Function} config.openContribution - Local contribution opener.
+ * @param {Function} config.updateNewsInCollection - News update callback.
  * @returns {Object} Post behavior contract for Home post items.
  */
 export function createHomePostBehaviorContract({
   entityType = "news",
   openPostDetail,
   rememberHomeState,
-  captureDetailReturnSnapshot,
-  setSelectedNewsId,
-  openContribution,
+  updateNewsInCollection,
 } = {}) {
   const openDetail = (entity, options = {}) => {
     if (!entity?.id) return null;
 
     rememberHomeState?.();
-    captureDetailReturnSnapshot?.(entity);
 
     const openedOnRoute = openPostDetailIfAvailable({
       openPostDetail,
@@ -38,13 +32,7 @@ export function createHomePostBehaviorContract({
       options,
     });
 
-    if (openedOnRoute) return openedOnRoute;
-
-    setSelectedNewsId?.(entity.id);
-    if (options?.conversationMode === "contribution") {
-      openContribution?.(entity.id);
-    }
-    return null;
+    return openedOnRoute;
   };
 
   return {

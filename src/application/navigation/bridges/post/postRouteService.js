@@ -4,6 +4,8 @@
  * This module owns the URL contract for news/opinion detail and media routes.
  * Post adapters call into it instead of composing paths locally, which keeps
  * user-owned and forum-owned post URLs consistent.
+ *
+ * Single strategy per path type - no fallback chains.
  */
 import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/routing/query";
 import { buildRouteTextToken } from "@/application/routing/textTokens";
@@ -22,91 +24,6 @@ function normalizeMediaType(value) {
   return String(value).toLowerCase() === "video" ? "video" : "photo";
 }
 
-function buildUnifiedEntityPath(entity = null) {
-  const routeParts = getPostRouteParts(entity ?? {});
-  if (!routeParts) return null;
-
-  return ROUTE_PATHS.postDetail(
-    routeParts.scope,
-    routeParts.ownerSlug,
-    routeParts.postType,
-    normalizeScopedSegment(routeParts.publicId)
-  );
-}
-
-function buildUnifiedMediaPath(entity = null, mediaId, mediaType = "photo") {
-  const routeParts = getPostRouteParts(entity ?? {});
-  if (!routeParts || !mediaId) return null;
-
-  return ROUTE_PATHS.postMedia(
-    routeParts.scope,
-    routeParts.ownerSlug,
-    routeParts.postType,
-    normalizeScopedSegment(routeParts.publicId),
-    normalizeMediaType(mediaType),
-    normalizeScopedSegment(mediaId)
-  );
-}
-
-function normalizeCanonicalOwnerSlugFromScope(base = {}) {
-  if (base?.scopeType === "forum") {
-    return {
-      scope: "f",
-      ownerSlug: base?.forum ? normalizeForumScope(base.forum) : null,
-    };
-  }
-
-  const normalizedHandle = normalizeHandleSegment(base?.handle);
-  if (normalizedHandle) {
-    return {
-      scope: "u",
-      ownerSlug: normalizedHandle.replace(/^@+/, "").toLowerCase(),
-    };
-  }
-
-  const normalizedForum = base?.forum ? normalizeForumScope(base.forum) : null;
-  if (normalizedForum) {
-    return {
-      scope: "f",
-      ownerSlug: normalizedForum,
-    };
-  }
-
-  return null;
-}
-
-function buildCanonicalScopedEntityPath(base = {}, entityType, entityId) {
-  const scopeParts = normalizeCanonicalOwnerSlugFromScope(base);
-  const postType = normalizePostType(entityType);
-  const publicId = normalizeScopedSegment(entityId);
-
-  if (!scopeParts?.scope || !scopeParts?.ownerSlug || !postType || !publicId) {
-    return null;
-  }
-
-  return ROUTE_PATHS.postDetail(scopeParts.scope, scopeParts.ownerSlug, postType, publicId);
-}
-
-function buildCanonicalScopedMediaPath(base = {}, entityType, entityId, mediaId, mediaType = "photo") {
-  const scopeParts = normalizeCanonicalOwnerSlugFromScope(base);
-  const postType = normalizePostType(entityType);
-  const publicId = normalizeScopedSegment(entityId);
-  const safeMediaId = normalizeScopedSegment(mediaId);
-
-  if (!scopeParts?.scope || !scopeParts?.ownerSlug || !postType || !publicId || !safeMediaId) {
-    return null;
-  }
-
-  return ROUTE_PATHS.postMedia(
-    scopeParts.scope,
-    scopeParts.ownerSlug,
-    postType,
-    publicId,
-    normalizeMediaType(mediaType),
-    safeMediaId
-  );
-}
-
 /**
  * Converts a raw value into a route-safe segment.
  *
@@ -117,8 +34,6 @@ function buildCanonicalScopedMediaPath(base = {}, entityType, entityId, mediaId,
  * @returns {string|null} Route-safe segment or null when empty.
  */
 function collapseToRouteSegment(value) {
-  // Post routes reuse the shared token contract and only add scope-specific
-  // handling around it; changing these options changes generated URLs.
   const normalizedValue = buildRouteTextToken(value, {
     lowercase: false,
     normalizeDiacritics: false,
@@ -129,7 +44,6 @@ function collapseToRouteSegment(value) {
     return null;
   }
 
-  // Handles are the only scope segment allowed to keep an `@` prefix.
   return normalizedValue.replace(/^%40/g, "@");
 }
 
@@ -164,112 +78,102 @@ function normalizeHandleSegment(value) {
 }
 
 /**
- * Resolves forum scope data from the supported post entity shapes.
- *
- * @param {Object} [entity={}] - Post entity that may include forum metadata.
- * @returns {string|null} Forum id, route id, or title candidate.
- */
-function resolveEntityForum(entity = {}) {
-  return (
-    entity?.forum?.routeId ??
-    entity?.forumId ??
-    entity?.forum?.id ??
-    entity?.forumName ??
-    entity?.forumTitle ??
-    entity?.forum?.title ??
-    null
-  );
-}
-
-/**
- * Resolves a canonical profile handle from an entity when it exists.
- *
- * @param {Object} [entity={}] - Post entity with author identity fields.
- * @returns {string|null} Existing profile handle or null.
- */
-function resolveEntityHandle(entity = {}) {
-  const handle = entity?.handle ?? entity?.createdBy?.handle ?? null;
-  return hasUserHandle(handle) ? handle : null;
-}
-
-/**
- * Resolves the raw author handle without validating it against profiles.
- *
- * Forum-only entities keep this handle as metadata even when routing must use
- * forum scope instead of author scope.
- *
- * @param {Object} [entity={}] - Post entity with author identity fields.
- * @returns {string|null} Raw handle candidate.
- */
-function resolveRawEntityHandle(entity = {}) {
-  return entity?.handle ?? entity?.createdBy?.handle ?? null;
-}
-
-/**
- * Normalizes an explicit route context into the scope contract.
- *
- * @param {Object|null} [routeContext=null] - Explicit route context.
- * @returns {Object|null} Scope object or null.
- */
-function normalizeExplicitScope(routeContext = null) {
-  if (!routeContext) return null;
-
-  return {
-    handle: routeContext.handle ?? null,
-    forum: routeContext.forum ?? null,
-    scopeType: routeContext.scopeType ?? null,
-  };
-}
-
-/**
  * Derives the route scope for a post entity.
  *
- * Explicit route context wins. Forum-only news always uses forum scope before
- * author handle scope, preserving the forum URL contract for forum-exclusive
- * publications.
+ * Explicit routeContext wins. If entity has container info, use it directly.
+ * No fallback guessing - callers must provide complete context.
  *
  * @param {Object} config - Scope derivation config.
  * @param {string} config.entityType - Post entity type.
- * @param {Object|null} [config.entity=null] - Entity used to infer scope.
+ * @param {Object|null} [config.entity=null] - Entity with container info.
  * @param {Object|null} [config.routeContext=null] - Explicit scope override.
  * @returns {Object|null} Scope with handle/forum and `scopeType`, or null.
  */
 export function deriveScope({ entityType, entity = null, routeContext = null } = {}) {
-  // Caller-provided context represents the current route/deep link, so it wins
-  // over inferred entity data that may have been projected for another surface.
-  const explicitScope = normalizeExplicitScope(routeContext);
-  if (explicitScope) return explicitScope;
+  if (routeContext) {
+    if (routeContext.scopeType === "forum") {
+      const forum = normalizeForumScope(routeContext.forum);
+      if (!forum) return null;
+      return {
+        forum,
+        handle: routeContext.handle ?? null,
+        scopeType: "forum",
+        ownerSlug: forum,
+      };
+    }
+    if (routeContext.scopeType === "handle") {
+      const handle = normalizeHandleSegment(routeContext.handle);
+      if (!handle) return null;
+      return {
+        handle,
+        forum: routeContext.forum ?? null,
+        scopeType: "handle",
+        ownerSlug: handle.replace(/^@/, ""),
+      };
+    }
+    return null;
+  }
 
   if (entityType !== "news" && entityType !== "opinion") {
     return null;
   }
 
-  const forum = resolveEntityForum(entity ?? {});
-  const handle = resolveEntityHandle(entity ?? {});
-
-  // Forum-only publications must keep forum URLs even when they expose author
-  // metadata; otherwise back/close flows would jump to a profile-scoped detail.
-  if (entity?.forumOnly === true && forum) {
-    return {
-      forum,
-      handle: resolveRawEntityHandle(entity ?? {}),
-      scopeType: "forum",
-    };
+  if (entity?.container) {
+    if (entity.container.type === "forum") {
+      const forumId = normalizeForumScope(entity.container.id);
+      if (!forumId) return null;
+      return {
+        forum: forumId,
+        handle: entity.handle ?? entity.createdBy?.handle ?? null,
+        scopeType: "forum",
+        ownerSlug: forumId,
+      };
+    }
+    if (entity.container.type === "user") {
+      const handle = normalizeHandleSegment(entity.handle ?? entity.createdBy?.handle);
+      if (handle && hasUserHandle(handle)) {
+        return {
+          handle,
+          forum: null,
+          scopeType: "handle",
+          ownerSlug: handle.replace(/^@/, ""),
+        };
+      }
+    }
   }
 
-  if (handle) {
+  if (entity?.forumOnly === true) {
+    const forum = entity.forum?.routeId ?? entity.forumId ?? entity.forum?.id ?? entity.forum?.routeSlug;
+    const normalizedForum = normalizeForumScope(forum);
+    if (normalizedForum) {
+      return {
+        forum: normalizedForum,
+        handle: entity.handle ?? entity.createdBy?.handle ?? null,
+        scopeType: "forum",
+        ownerSlug: normalizedForum,
+      };
+    }
+  }
+
+  const handle = entity?.handle ?? entity?.createdBy?.handle ?? null;
+  const normalizedHandle = normalizeHandleSegment(handle);
+  if (normalizedHandle && hasUserHandle(normalizedHandle)) {
     return {
-      handle,
-      forum,
+      handle: normalizedHandle,
+      forum: null,
       scopeType: "handle",
+      ownerSlug: normalizedHandle.replace(/^@/, ""),
     };
   }
 
-  if (forum) {
+  const forum = entity?.forum?.routeId ?? entity?.forumId ?? entity?.forum?.id ?? entity?.forum?.routeSlug;
+  const normalizedForum = normalizeForumScope(forum);
+  if (normalizedForum) {
     return {
-      forum,
-      handle,
+      forum: normalizedForum,
+      handle: normalizedHandle,
       scopeType: "forum",
+      ownerSlug: normalizedForum,
     };
   }
 
@@ -277,62 +181,45 @@ export function deriveScope({ entityType, entity = null, routeContext = null } =
 }
 
 /**
- * Builds a scoped detail path for supported post entity types.
- *
- * @param {Object} [base={}] - Scope object.
- * @param {string} entityType - Post entity type.
- * @param {string|number} entityId - Post entity id.
- * @returns {string|null} Scoped detail path or null.
- */
-/**
  * Builds the canonical detail route for a post entity.
  *
- * New navigation only emits unified `/u|f/{ownerSlug}/{news|opinion}/{publicId}`
- * paths. Older post detail URL shapes are not generated or parsed here.
+ * Requires either:
+ * - routeContext (explicit scope from caller), OR
+ * - entity with container info (for O(1) scope derivation)
  *
  * @param {Object} config - Detail path config.
  * @param {string} config.entityType - Post entity type.
  * @param {string|number} config.entityId - Post entity id.
  * @param {Object|null} [config.routeContext=null] - Explicit route context.
- * @param {Object|null} [config.entity=null] - Entity used to infer scope.
+ * @param {Object|null} [config.entity=null] - Entity with container info.
+ * @param {string|null} [config.commentId=null] - Optional comment id for deep-linking.
  * @returns {string|null} Detail route path or null.
  */
-export function buildDetailPath({ entityType, entityId, routeContext = null, entity = null } = {}) {
+export function buildDetailPath({ entityType, entityId, routeContext = null, entity = null, commentId = null } = {}) {
   if (!entityType || !entityId) return null;
 
-  // An explicit routeContext (deep link, forum override, etc.) 
-  // always takes precedence, as documented by deriveScope.
-  if (routeContext) {
-    const explicitScoped = buildCanonicalScopedEntityPath(
-      deriveScope({ entityType, entity, routeContext }),
-      entityType,
-      entityId
-    );
-    if (explicitScoped) return explicitScoped;
+  const scope = deriveScope({ entityType, entity, routeContext });
+  if (!scope?.scopeType || !scope?.ownerSlug) {
+    return null;
   }
 
-  const unified = buildUnifiedEntityPath(entity);
-  if (unified) return unified;
+  const postType = normalizePostType(entityType);
+  const publicId = normalizeScopedSegment(entityId);
 
-  const scope = deriveScope({ entityType, entity, routeContext });
-  return buildCanonicalScopedEntityPath(scope, entityType, entityId);
+  if (!postType || !publicId) {
+    return null;
+  }
+
+  const path = ROUTE_PATHS.postDetail(scope.scopeType === "forum" ? "f" : "u", scope.ownerSlug, postType, publicId);
+  return commentId ? `${path}?comment=${commentId}` : path;
 }
 
 /**
- * Builds a scoped media route for supported post entity types.
- *
- * @param {Object} [base={}] - Scope object.
- * @param {string} entityType - Post entity type.
- * @param {string|number} entityId - Post entity id.
- * @param {string|number} mediaId - Media id to open.
- * @param {string} [mediaType="photo"] - Media route type.
- * @returns {string|null} Scoped media path or null.
- */
-/**
  * Builds the canonical media route for a post entity.
  *
- * When `basePath` is provided, the media path is appended from that detail route
- * so existing scope is preserved exactly.
+ * Requires either:
+ * - basePath (existing detail path to extend), OR
+ * - entity with container info + routeContext
  *
  * @param {Object} config - Media path config.
  * @param {string} config.entityType - Post entity type.
@@ -340,7 +227,7 @@ export function buildDetailPath({ entityType, entityId, routeContext = null, ent
  * @param {string|number} config.mediaId - Media id to open.
  * @param {string} [config.mediaType="photo"] - Media route type.
  * @param {Object|null} [config.routeContext=null] - Explicit route context.
- * @param {Object|null} [config.entity=null] - Entity used to infer scope.
+ * @param {Object|null} [config.entity=null] - Entity with container info.
  * @param {string|null} [config.basePath=null] - Existing detail path to extend.
  * @returns {string|null} Media route path or null.
  */
@@ -359,11 +246,28 @@ export function buildMediaPath({
 
   if (!entityType || !entityId || !mediaId) return null;
 
-  const unified = buildUnifiedMediaPath(entity, mediaId, mediaType);
-  if (unified) return unified;
-
   const scope = deriveScope({ entityType, entity, routeContext });
-  return buildCanonicalScopedMediaPath(scope, entityType, entityId, mediaId, mediaType);
+  if (!scope?.scopeType || !scope?.ownerSlug) {
+    return null;
+  }
+
+  const postType = normalizePostType(entityType);
+  const publicId = normalizeScopedSegment(entityId);
+  const safeMediaId = normalizeScopedSegment(mediaId);
+  const normalizedMediaType = normalizeMediaType(mediaType);
+
+  if (!postType || !publicId || !safeMediaId) {
+    return null;
+  }
+
+  return ROUTE_PATHS.postMedia(
+    scope.scopeType === "forum" ? "f" : "u",
+    scope.ownerSlug,
+    postType,
+    publicId,
+    normalizedMediaType,
+    safeMediaId
+  );
 }
 
 /**
@@ -383,6 +287,7 @@ export function buildMediaPathFromDetailPath(basePath, mediaId, mediaType = "pho
   const unifiedMatch = String(path).match(/^\/(u|f)\/([^/]+)\/(news|opinion)\/([^/?#]+)/);
   if (unifiedMatch) {
     const [, scope, ownerSlug, postType, publicId] = unifiedMatch;
+    if (!normalizeRouteScope(scope) || !normalizePostType(postType)) return null;
     return ROUTE_PATHS.postMedia(
       scope,
       ownerSlug,
@@ -408,6 +313,7 @@ export function buildMediaPathFromDetailPath(basePath, mediaId, mediaType = "pho
 export function parseDetailPath(pathname = "") {
   const [path, query = ""] = String(pathname).split("?");
   const mediaId = new URLSearchParams(query).get("media");
+  const commentId = new URLSearchParams(query).get("comment");
 
   const unifiedMediaMatch = path.match(/^\/(u|f)\/([^/]+)\/(news|opinion)\/([^/?#]+)\/(video|photo)\/([^/?#]+)$/);
   if (unifiedMediaMatch) {
@@ -415,8 +321,8 @@ export function parseDetailPath(pathname = "") {
     if (!normalizeRouteScope(scope) || !normalizePostType(type)) return null;
     const params =
       type === "opinion"
-        ? { opinionId: publicId, publicId, ownerSlug, mediaId: scopedMediaId, mediaType, scope }
-        : { newsId: publicId, publicId, ownerSlug, mediaId: scopedMediaId, mediaType, scope };
+        ? { opinionId: publicId, publicId, ownerSlug, mediaId: scopedMediaId, mediaType, scope, commentId }
+        : { newsId: publicId, publicId, ownerSlug, mediaId: scopedMediaId, mediaType, scope, commentId };
     return { type, params };
   }
 
@@ -426,8 +332,8 @@ export function parseDetailPath(pathname = "") {
     if (!normalizeRouteScope(scope) || !normalizePostType(type)) return null;
     const params =
       type === "opinion"
-        ? { opinionId: publicId, publicId, ownerSlug, mediaId, scope }
-        : { newsId: publicId, publicId, ownerSlug, mediaId, scope };
+        ? { opinionId: publicId, publicId, ownerSlug, mediaId, scope, commentId }
+        : { newsId: publicId, publicId, ownerSlug, mediaId, scope, commentId };
     return { type, params };
   }
 

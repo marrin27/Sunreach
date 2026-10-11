@@ -1,15 +1,14 @@
 import { useEffect } from "react";
-import { act, render, renderHook } from "@testing-library/react";
+import { act, render } from "@testing-library/react";
 
 import { PostInteractionProvider, usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import useHomeInteractions from "../useHomeInteractions";
 
 const mockNavigate = jest.fn();
-let mockLocation = { pathname: "/home", search: "" };
 
 jest.mock("@/application/routing/clientNavigation", () => ({
   useClientNavigate: () => mockNavigate,
-  useClientLocation: () => ({ ...mockLocation, state: null }),
+  useClientLocation: () => ({ pathname: "/home", search: "", state: null }),
 }));
 
 function InteractionBridge({ onReady }) {
@@ -22,23 +21,21 @@ function InteractionBridge({ onReady }) {
   return null;
 }
 
-function HomeInteractionsHarness() {
-  useHomeInteractions({
-    initialSelectedNewsId: null,
+function HomeInteractionsHarness({ onResult }) {
+  const result = useHomeInteractions({
     news: [{ id: "news-1" }],
     rememberHomeState: jest.fn(),
     latestScrollTopRef: { current: 0 },
     scrollContainerRef: { current: null },
     updateNewsInCollection: jest.fn(),
   });
-
+  onResult(result);
   return null;
 }
 
 describe("useHomeInteractions", () => {
   beforeEach(() => {
     mockNavigate.mockClear();
-    mockLocation = { pathname: "/home", search: "" };
     jest.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
       callback();
       return 0;
@@ -49,23 +46,38 @@ describe("useHomeInteractions", () => {
     jest.restoreAllMocks();
   });
 
-  it("integration: external opening falls into routed openPostDetail without local registration", () => {
+  it("returns the routed-only behavior contract and utilities", () => {
+    let hookResult = null;
+
+    render(
+      <PostInteractionProvider openPostDetail={jest.fn()}>
+        <InteractionBridge
+          onReady={() => {}}
+        />
+        <HomeInteractionsHarness onResult={(r) => { hookResult = r; }} />
+      </PostInteractionProvider>
+    );
+
+    expect(hookResult).toBeTruthy();
+    expect(hookResult.postItemType).toBe("news");
+    expect(typeof hookResult.homePostBehaviorContract.onOpenDetail).toBe("function");
+    expect(typeof hookResult.homePostBehaviorContract.onOpenMedia).toBe("function");
+    expect(typeof hookResult.createNewsComment).toBe("function");
+  });
+
+  it("integration: contract onOpenDetail calls openPostDetailIfAvailable via provider", () => {
     const openPostDetail = jest.fn(() => ({ opened: true }));
-    let interactionApi = null;
+    let hookResult = null;
 
     render(
       <PostInteractionProvider openPostDetail={openPostDetail}>
-        <InteractionBridge
-          onReady={(api) => {
-            interactionApi = api;
-          }}
-        />
-        <HomeInteractionsHarness />
+        <InteractionBridge onReady={() => {}} />
+        <HomeInteractionsHarness onResult={(r) => { hookResult = r; }} />
       </PostInteractionProvider>
     );
 
     act(() => {
-      interactionApi.openNewsDetail({ id: "news-1" }, { mediaId: "news-1-media-main" });
+      hookResult.homePostBehaviorContract.onOpenDetail({ id: "news-1" }, { mediaId: "news-1-media-main" });
     });
 
     expect(openPostDetail).toHaveBeenCalledWith({
@@ -75,63 +87,33 @@ describe("useHomeInteractions", () => {
     });
   });
 
-  it("does not override the open detail when initialSelectedNewsId changes without changing route entity", () => {
-    mockLocation = { pathname: "/u/radardeportivo/news/news-1", search: "" };
+  it("integration: contract onOpenMedia resolves media options and calls openPostDetail", () => {
+    const openPostDetail = jest.fn(() => ({ opened: true }));
+    let hookResult = null;
 
-    const { result, rerender } = renderHook(
-      ({ initialSelectedNewsId }) =>
-        useHomeInteractions({
-          initialSelectedNewsId,
-          news: [{ id: "news-1" }],
-          rememberHomeState: jest.fn(),
-          latestScrollTopRef: { current: 0 },
-          scrollContainerRef: { current: null },
-          updateNewsInCollection: jest.fn(),
-        }),
-      {
-        initialProps: {
-          initialSelectedNewsId: "news-1",
-        },
-      }
+    render(
+      <PostInteractionProvider openPostDetail={openPostDetail}>
+        <InteractionBridge onReady={() => {}} />
+        <HomeInteractionsHarness onResult={(r) => { hookResult = r; }} />
+      </PostInteractionProvider>
     );
-
-    expect(result.current.selectedNews?.id).toBe("news-1");
-
-    rerender({ initialSelectedNewsId: null });
-
-    expect(result.current.selectedNews?.id).toBe("news-1");
-  });
-
-  it("restores scroll when closing detail only when returning to the captured origin", () => {
-    const scrollContainerRef = { current: { scrollTop: 0 } };
-    const latestScrollTopRef = { current: 320 };
-
-    const { result, rerender } = renderHook(
-      ({ initialSelectedNewsId }) =>
-        useHomeInteractions({
-          initialSelectedNewsId,
-          news: [{ id: "news-1" }],
-          rememberHomeState: jest.fn(),
-          latestScrollTopRef,
-          scrollContainerRef,
-          updateNewsInCollection: jest.fn(),
-        }),
-      {
-        initialProps: {
-          initialSelectedNewsId: null,
-        },
-      }
-    );
-
-    mockLocation = { pathname: "/u/radardeportivo/news/news-1", search: "" };
-    rerender({ initialSelectedNewsId: "news-1" });
 
     act(() => {
-      result.current.handleCloseNewsDetail();
+      hookResult.homePostBehaviorContract.onOpenMedia(
+        { id: "news-1" },
+        { id: "media-1", type: "video" },
+        {}
+      );
     });
 
-    expect(mockNavigate).not.toHaveBeenCalled();
-    expect(scrollContainerRef.current.scrollTop).toBe(320);
+    expect(openPostDetail).toHaveBeenCalledWith({
+      entityType: "news",
+      entity: { id: "news-1" },
+      options: {
+        mediaId: "media-1",
+        mediaType: "video",
+      },
+    });
   });
 
   it("does not use direct navigation to post routes in local logic", () => {

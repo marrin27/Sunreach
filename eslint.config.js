@@ -5,16 +5,17 @@ import reactHooks from "eslint-plugin-react-hooks";
 import jest from "eslint-plugin-jest";
 export default [
   {
-    ignores: [
-      "dist/",
-      "build/",
-      "coverage/",
-      "node_modules/",
-      "docs/",
-      "scripts/",
-      "public/",
-      ".github/",
-    ]
+  ignores: [
+    "dist/",
+    "build/",
+    "coverage/",
+    "node_modules/",
+    "docs/",
+    "scripts/",
+    "public/",
+    ".github/",
+    ".kilo/",
+  ]
   },
 
   js.configs.recommended,

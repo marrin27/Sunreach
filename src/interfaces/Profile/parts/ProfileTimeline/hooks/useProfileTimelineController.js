@@ -4,7 +4,6 @@ import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useI18n } from "@/i18n/I18nContext";
-import useDetailSelection from "@/hooks/useDetailSelection";
 import { LISTS_OVERVIEW } from "@/features/lists/repositories/lists.repository";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { getOpinionsByUserHandle } from "@/features/posts/entities/opinion";
@@ -13,19 +12,17 @@ import { createProfilePostBehaviorContract } from "../../../adapters/ProfilePost
 import { buildProfileTabPath } from "@/application/routing/viewPaths";
 
 /**
- * Controls Profile timeline tabs, embedded detail fallback, and list actions.
+ * Controls Profile timeline tabs and post behavior contracts.
  *
- * Profile timelines can open routed post detail when the app shell supports it,
- * or fall back to local embedded detail state. The hook also derives profile
- * opinions and lists using the canonical repositories.
+ * Profile timelines open routed post detail via behavior contracts.
+ * Local embedded detail fallback has been removed.
  *
  * @param {Object} options - Timeline controller inputs.
  * @param {Object} options.profile - Current profile entity.
  * @param {string} options.activeTab - Current profile tab.
  * @param {Function} options.onTabChange - Parent tab change callback.
  * @param {Function} options.onRememberState - Parent state persistence callback.
- * @param {Function} options.onDetailVisibilityChange - Reports embedded detail visibility.
- * @returns {Object} Timeline data, post contracts, selected detail state, and handlers.
+ * @returns {Object} Timeline data, post contracts, and handlers.
  */
 export default function useProfileTimelineController({
   profile,
@@ -33,24 +30,11 @@ export default function useProfileTimelineController({
   activeTab,
   onTabChange,
   onRememberState,
-  onDetailVisibilityChange,
 }) {
-  const {
-    selectedId: selectedNewsId,
-    setSelectedId: setSelectedNewsId,
-    detailConversationMode,
-    openDetail,
-    closeDetail,
-  } = useDetailSelection();
-  const {
-    selectedId: selectedOpinionId,
-    openDetail: openOpinionDetail,
-    closeDetail: closeOpinionDetail,
-  } = useDetailSelection();
+  const { openPostDetail } = usePostInteraction();
   const { lists: savedLists, saveList, removeList } = useUserLists();
   const { t } = useI18n();
   const { showFeedback } = useFeedback();
-  const { openPostDetail, closePostDetail } = usePostInteraction();
 
   const normalizedUserHandle = profile?.handle?.toLowerCase() ?? "";
   const isOwnProfile =
@@ -70,33 +54,15 @@ export default function useProfileTimelineController({
 
   const profileLists = useMemo(() => {
     if (isOwnProfile) {
-      // Own profile shows the user's private/current lists from context.
       return savedLists.filter((list) => list.createdBy?.isCurrentUser);
     }
 
-    // Other profiles expose only public lists backed by the lists repository.
     return LISTS_OVERVIEW.filter(
       (list) =>
         list.visibility === "public" &&
         list.createdBy?.handle?.toLowerCase() === normalizedUserHandle
     );
   }, [isOwnProfile, normalizedUserHandle, savedLists]);
-
-  const selectedNews = useMemo(() => {
-    if (!selectedNewsId) {
-      return null;
-    }
-
-    return timelineEntries.find((entry) => entry.id === selectedNewsId) ?? null;
-  }, [selectedNewsId, timelineEntries]);
-
-  const selectedOpinion = useMemo(() => {
-    if (!selectedOpinionId) {
-      return null;
-    }
-
-    return profileOpinions.find((entry) => entry.id === selectedOpinionId) ?? null;
-  }, [profileOpinions, selectedOpinionId]);
 
   const buildProfileRouteContext = useCallback(
     (entry) => {
@@ -105,8 +71,6 @@ export default function useProfileTimelineController({
         return null;
       }
 
-      // Post detail routes need a scope context so profile-owned entities close
-      // back into `/@handle/...` instead of the generic post route.
       return {
         handle: String(handleValue).replace(/^@+/, ""),
         scopeType: "handle",
@@ -115,30 +79,6 @@ export default function useProfileTimelineController({
     [profile?.handle]
   );
 
-  useEffect(() => {
-    if (activeTab !== "news" && selectedNewsId != null) {
-      // Detail state belongs to the tab that opened it; switching tabs clears it
-      // so stale embedded detail cannot render under another category.
-      closeDetail();
-    }
-  }, [activeTab, closeDetail, selectedNewsId]);
-
-  useEffect(() => {
-    if (activeTab !== "opinions" && selectedOpinionId != null) {
-      closeOpinionDetail();
-    }
-  }, [activeTab, closeOpinionDetail, selectedOpinionId]);
-
-
-  const isDetailOpen = Boolean(
-    (activeTab === "news" && selectedNews) ||
-      (activeTab === "opinions" && selectedOpinion)
-  );
-
-  useEffect(() => {
-    onDetailVisibilityChange?.(isDetailOpen);
-  }, [isDetailOpen, onDetailVisibilityChange]);
-
   const profileNewsPostBehaviorContract = useMemo(
     () =>
       createProfilePostBehaviorContract({
@@ -146,12 +86,9 @@ export default function useProfileTimelineController({
         openPostDetail,
         resolveRouteContext: buildProfileRouteContext,
         originPath: buildProfileTabPath(profile?.handle, activeTab),
-        // Fallback is only used when routed post detail is unavailable, keeping
-        // the same comment/conversation options in local state.
-        onFallbackDetail: (news, options = {}) => openDetail(news.id, options),
-        afterOpen: (news) => onRememberState?.({ selectedNewsId: news.id, selectedOpinionId: null }),
+        rememberProfileState: onRememberState,
       }),
-    [activeTab, buildProfileRouteContext, onRememberState, openDetail, openPostDetail, profile?.handle]
+    [activeTab, buildProfileRouteContext, onRememberState, openPostDetail, profile?.handle]
   );
 
   const profileOpinionPostBehaviorContract = useMemo(
@@ -161,22 +98,10 @@ export default function useProfileTimelineController({
         openPostDetail,
         resolveRouteContext: buildProfileRouteContext,
         originPath: buildProfileTabPath(profile?.handle, activeTab),
-        onFallbackDetail: (opinion, options = {}) => openOpinionDetail(opinion.id, options),
-        afterOpen: (opinion) => onRememberState?.({ selectedOpinionId: opinion.id, selectedNewsId: null }),
+        rememberProfileState: onRememberState,
       }),
-    [activeTab, buildProfileRouteContext, onRememberState, openPostDetail, openOpinionDetail, profile?.handle]
+    [activeTab, buildProfileRouteContext, onRememberState, openPostDetail, profile?.handle]
   );
-
-  const handleCloseNewsDetail = useCallback(() => {
-    closePostDetail?.();
-    closeDetail();
-  }, [closeDetail, closePostDetail]);
-
-  const handleCloseOpinionDetail = useCallback(() => {
-    closePostDetail?.();
-    closeOpinionDetail();
-    onRememberState?.({ selectedOpinionId: null });
-  }, [closePostDetail, closeOpinionDetail, onRememberState]);
 
   const handleTabChange = useCallback(
     (tabId) => {
@@ -184,19 +109,12 @@ export default function useProfileTimelineController({
         return;
       }
 
-      // Tab changes clear both detail channels before notifying the parent route
-      // state; a selected item must be re-established by an explicit click.
-      closeDetail();
-      setSelectedNewsId(null);
-      closeOpinionDetail();
       onTabChange?.(tabId);
       onRememberState?.({
         activeTab: tabId,
-        selectedNewsId: null,
-        selectedOpinionId: null,
       });
     },
-    [activeTab, closeDetail, closeOpinionDetail, onRememberState, onTabChange, setSelectedNewsId]
+    [activeTab, onRememberState, onTabChange]
   );
 
   const savedListIds = useMemo(
@@ -236,9 +154,6 @@ export default function useProfileTimelineController({
   );
 
   return {
-    detailConversationMode,
-    selectedNews,
-    selectedOpinion,
     timelineEntries,
     profileOpinions,
     profileLists,
@@ -246,8 +161,6 @@ export default function useProfileTimelineController({
     savedListIds,
     profileNewsPostBehaviorContract,
     profileOpinionPostBehaviorContract,
-    handleCloseNewsDetail,
-    handleCloseOpinionDetail,
     handleTabChange,
     handleToggleSaveList,
   };

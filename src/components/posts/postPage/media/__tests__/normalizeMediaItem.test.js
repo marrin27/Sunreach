@@ -6,43 +6,60 @@ import {
 } from "../normalizeMediaItem";
 
 describe("resolveMediaUrl", () => {
-  it("returns string candidates as-is", () => {
-    expect(resolveMediaUrl("https://example.com/image.jpg")).toBe(
-      "https://example.com/image.jpg"
-    );
-  });
-
-  it("extracts url from object", () => {
+  it("extracts url from object with url field", () => {
     expect(resolveMediaUrl({ url: "https://example.com/img.jpg" })).toBe(
       "https://example.com/img.jpg"
     );
   });
 
-  it("falls back to previewUrl then src", () => {
-    expect(resolveMediaUrl({ previewUrl: "https://example.com/preview.jpg" })).toBe(
-      "https://example.com/preview.jpg"
+  it("throws for non-object input", () => {
+    expect(() => resolveMediaUrl("https://example.com/image.jpg")).toThrow(
+      "Media candidate must be an object with a `url` field"
     );
-    expect(resolveMediaUrl({ src: "https://example.com/src.jpg" })).toBe(
-      "https://example.com/src.jpg"
+    expect(() => resolveMediaUrl(null)).toThrow(
+      "Media candidate must be an object with a `url` field"
+    );
+    expect(() => resolveMediaUrl(undefined)).toThrow(
+      "Media candidate must be an object with a `url` field"
+    );
+    expect(() => resolveMediaUrl(123)).toThrow(
+      "Media candidate must be an object with a `url` field"
     );
   });
 
-  it("returns empty string for invalid input", () => {
-    expect(resolveMediaUrl(null)).toBe("");
-    expect(resolveMediaUrl(undefined)).toBe("");
-    expect(resolveMediaUrl(123)).toBe("");
+  it("throws for object without url field", () => {
+    expect(() => resolveMediaUrl({})).toThrow(
+      "Media candidate must have a non-empty string `url` field"
+    );
+    expect(() => resolveMediaUrl({ previewUrl: "https://example.com/preview.jpg" })).toThrow(
+      "Media candidate must have a non-empty string `url` field"
+    );
+    expect(() => resolveMediaUrl({ src: "https://example.com/src.jpg" })).toThrow(
+      "Media candidate must have a non-empty string `url` field"
+    );
   });
 });
 
 describe("normalizeMediaItem", () => {
-  it("returns null when no URL", () => {
-    expect(normalizeMediaItem({ id: "1" })).toBeNull();
-    expect(normalizeMediaItem("")).toBeNull();
+  it("throws when URL is empty", () => {
+    expect(() => normalizeMediaItem({ id: "1", url: "" })).toThrow(
+      "Media candidate must have a non-empty string `url` field"
+    );
   });
 
-  it("normalizes string URL", () => {
-    const result = normalizeMediaItem("https://example.com/image.jpg", {
-      idFallback: "media-1",
+  it("throws when no id provided", () => {
+    expect(() => normalizeMediaItem({ url: "https://example.com/image.jpg" })).toThrow(
+      "Media candidate must have an `id` field"
+    );
+    expect(() => normalizeMediaItem("")).toThrow(
+      "Media candidate must be an object"
+    );
+  });
+
+  it("normalizes object with url and id", () => {
+    const result = normalizeMediaItem({
+      id: "media-1",
+      url: "https://example.com/image.jpg",
     });
     expect(result).toEqual({
       id: "media-1",
@@ -56,14 +73,16 @@ describe("normalizeMediaItem", () => {
   });
 
   it("detects video type from extension", () => {
-    const result = normalizeMediaItem("https://example.com/video.mp4", {
-      idFallback: "v1",
+    const result = normalizeMediaItem({
+      id: "v1",
+      url: "https://example.com/video.mp4",
     });
     expect(result.type).toBe("video");
   });
 
   it("detects video type from MIME type", () => {
     const result = normalizeMediaItem({
+      id: "m1",
       url: "https://example.com/media",
       type: "video/mp4",
     });
@@ -72,6 +91,7 @@ describe("normalizeMediaItem", () => {
 
   it("preserves alt text from candidate", () => {
     const result = normalizeMediaItem({
+      id: "m1",
       url: "https://example.com/img.jpg",
       alt: "Custom alt text",
     });
@@ -79,35 +99,44 @@ describe("normalizeMediaItem", () => {
   });
 
   it("uses custom defaultAlt", () => {
-    const result = normalizeMediaItem("https://example.com/img.jpg", {
-      defaultAlt: "Media content",
-    });
+    const result = normalizeMediaItem(
+      { id: "m1", url: "https://example.com/img.jpg" },
+      { defaultAlt: "Media content" }
+    );
     expect(result.alt).toBe("Media content");
   });
 });
 
 describe("normalizeMediaCollection", () => {
-  it("handles single item", () => {
-    const result = normalizeMediaCollection("https://example.com/img.jpg");
+  it("handles single item with id and url", () => {
+    const result = normalizeMediaCollection({ id: "1", url: "https://example.com/img.jpg" });
     expect(result).toHaveLength(1);
   });
 
-  it("handles array of items", () => {
+  it("handles array of items with id and url", () => {
     const result = normalizeMediaCollection([
-      "https://example.com/1.jpg",
-      "https://example.com/2.jpg",
+      { id: "1", url: "https://example.com/1.jpg" },
+      { id: "2", url: "https://example.com/2.jpg" },
     ]);
     expect(result).toHaveLength(2);
   });
 
-  it("filters out invalid items", () => {
-    const result = normalizeMediaCollection([null, "https://example.com/1.jpg", ""]);
-    expect(result).toHaveLength(1);
+  it("throws on invalid items (strict mode)", () => {
+    expect(() =>
+      normalizeMediaCollection([
+        null,
+        { id: "1", url: "https://example.com/1.jpg" },
+        { id: "2", url: "" },
+      ])
+    ).toThrow();
   });
 
   it("applies idFactory when provided", () => {
     const result = normalizeMediaCollection(
-      ["https://example.com/1.jpg", "https://example.com/2.jpg"],
+      [
+        { id: "1", url: "https://example.com/1.jpg" },
+        { id: "2", url: "https://example.com/2.jpg" },
+      ],
       { idFactory: (_, i) => `media-${i}` }
     );
     expect(result[0].id).toBe("media-0");
@@ -129,7 +158,10 @@ describe("applyPostEntityMediaContract", () => {
   it("normalizes media into primary and attachments", () => {
     const entity = {
       id: "news-1",
-      media: ["https://example.com/1.jpg", "https://example.com/2.jpg"],
+      media: [
+        { id: "1", url: "https://example.com/1.jpg" },
+        { id: "2", url: "https://example.com/2.jpg" },
+      ],
     };
     const result = applyPostEntityMediaContract(entity);
     expect(result.media).toBeTruthy();
@@ -146,11 +178,11 @@ describe("applyPostEntityMediaContract", () => {
   it("recursively normalizes pages", () => {
     const entity = {
       id: "news-1",
-      media: ["https://example.com/1.jpg"],
+      media: [{ id: "1", url: "https://example.com/1.jpg" }],
       pages: [
         {
           id: "page-1",
-          media: ["https://example.com/page1.jpg"],
+          media: [{ id: "page1", url: "https://example.com/page1.jpg" }],
         },
       ],
     };

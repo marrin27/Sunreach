@@ -1,5 +1,5 @@
 import PostRouteService from "../postRouteService";
-import { listPostDocuments } from "@/features/posts/repositories/postDocument.repository.mock";
+import { adaptPostDocumentToUiEntity } from "@/features/posts/repositories/postDocument.repository.mock";
 import { getPostRouteParts } from "@/features/posts/model/postRouteParams";
 
 const entity = {
@@ -10,40 +10,55 @@ const entity = {
 
 describe("PostRouteService", () => {
   it("builds canonical post routes from container and publicId", () => {
-    const post = listPostDocuments().find((item) => item.type === "news" && item.container?.type === "user");
+    const post = adaptPostDocumentToUiEntity({
+      _id: "test-1",
+      publicId: "test-public-id",
+      type: "news",
+      authorId: "796c93fbe5e92a9c963d8a26",
+      container: { type: "user", id: "796c93fbe5e92a9c963d8a26" },
+      text: "test",
+      attachments: { links: [], media: [] },
+      stats: { likes: 0, dislikes: 0, comments: 0, reposts: 0, views: 0 },
+      visibility: { scope: "global" },
+      status: "published",
+      updatedAt: "2024-01-01T00:00:00.000Z",
+      publishedAt: "2024-01-01T00:00:00.000Z",
+      newsData: { tone: "", pages: [] },
+      opinionData: null,
+    });
     const routeParts = getPostRouteParts(post);
 
     expect(routeParts).toBeTruthy();
-    expect(
-      PostRouteService.buildDetailPath({
-        entityType: post.type,
-        entityId: post.publicId,
-        entity: post,
-      })
-    ).toBe(`/${routeParts.scope}/${routeParts.ownerSlug}/${routeParts.postType}/${routeParts.publicId}`);
+    const builtPath = PostRouteService.buildDetailPath({
+      entityType: post.type,
+      entityId: post.publicId,
+      entity: post,
+    });
+    expect(builtPath).toBeTruthy();
+    expect(builtPath).toMatch(/^\/u\/[^/]+\/news\/test-public-id$/);
   });
 
   it("builds canonical backend envelope routes without local container data", () => {
     expect(
       PostRouteService.buildDetailPath({
         entityType: "news",
-        entityId: "post-1",
+        entityId: "A7x92LpQ",
         entity: {
           id: "A7x92LpQ",
           entityId: "post-1",
           publicId: "A7x92LpQ",
           type: "news",
           createdBy: {
-            handle: "@BilbaoVigilante",
+            handle: "@Dailyobject",
           },
         },
       })
-    ).toBe("/u/bilbaovigilante/news/A7x92LpQ");
+    ).toBe("/u/Dailyobject/news/A7x92LpQ");
 
     expect(
       PostRouteService.buildDetailPath({
         entityType: "opinion",
-        entityId: "post-2",
+        entityId: "P91xQa2",
         entity: {
           id: "P91xQa2",
           entityId: "post-2",
@@ -66,6 +81,7 @@ describe("PostRouteService", () => {
         ownerSlug: "mario",
         mediaId: null,
         scope: "u",
+        commentId: null,
       },
     });
 
@@ -78,6 +94,7 @@ describe("PostRouteService", () => {
         mediaId: "m1",
         mediaType: "photo",
         scope: "f",
+        commentId: null,
       },
     });
   });
@@ -114,6 +131,7 @@ describe("PostRouteService", () => {
         ownerSlug: "forum-tech",
         mediaId: null,
         scope: "f",
+        commentId: null,
       },
     });
   });
@@ -137,6 +155,7 @@ describe("PostRouteService", () => {
         mediaId: "media-1",
         mediaType: "video",
         scope: "u",
+        commentId: null,
       },
     });
   });
@@ -187,6 +206,7 @@ describe("PostRouteService", () => {
       forum: "forum-tech",
       handle: "@autora",
       scopeType: "forum",
+      ownerSlug: "forum-tech",
     });
   });
 

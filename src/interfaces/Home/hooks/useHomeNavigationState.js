@@ -4,19 +4,19 @@ import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useRememberState from "@/hooks/useRememberState";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
+import useProfileNavigation from "@/hooks/useProfileNavigation";
+import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 import { getUserByHandle } from "@/features/user/repositories";
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { clearClientAuthSession } from "@/application/auth/authSession";
-import {
-  navigateWithHomeSnapshot,
-  openProfileFromHome,
-} from "../routing/homeNavigation";
 
 /**
  * Creates Home navigation handlers while preserving page memory.
  *
  * The hook owns scroll restoration refs, aside scroll synchronization, profile
  * opens, sidebar navigation, global search handoff, and logout behavior.
+ * Snapshot navigation and profile opens go through the shared view navigation
+ * hooks so Home follows the canonical cross-view contract.
  *
  * @param {object} params
  * @param {number} params.initialScrollTop Initial scroll position.
@@ -63,33 +63,22 @@ export default function useHomeNavigationState({
 
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
-  const handleProfileOpen = useCallback(
-    (profile, navigationState = {}) => {
-      const snapshot = rememberHomeState();
-      openProfileFromHome({
-        rememberState: () => snapshot,
-        onOpenProfile,
-        profile,
-        navigationState,
-      });
-    },
-    [onOpenProfile, rememberHomeState]
-  );
+  const { handleNavigate, handleAsideSearchSubmit } = useViewNavigationActions({
+    rememberState: rememberHomeState,
+    didRememberRef,
+    onNavigateSection,
+    onSubmitGlobalSearch,
+    originView: "home",
+    originSection: "Home",
+  });
 
-  const handleNavClick = useCallback(
-    (destinationId) => {
-      if (!destinationId) {
-        return;
-      }
-
-      navigateWithHomeSnapshot({
-        rememberState: rememberHomeState,
-        onNavigate: onNavigateSection,
-        destinationId,
-      });
-    },
-    [onNavigateSection, rememberHomeState]
-  );
+  const handleProfileOpen = useProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberHomeState,
+    originView: "home",
+    originSection: "Home",
+    markRememberedRef: didRememberRef,
+  });
 
   const handleLogout = useCallback(() => {
     clearClientAuthSession();
@@ -98,28 +87,13 @@ export default function useHomeNavigationState({
     }
   }, [onLogout]);
 
-  const handleAsideSearchSubmit = useCallback(
-    (query) => {
-      navigateWithHomeSnapshot({
-        rememberState: rememberHomeState,
-        onNavigate: onSubmitGlobalSearch,
-        destinationId: query,
-      });
-    },
-    [onSubmitGlobalSearch, rememberHomeState]
-  );
-
   const handleOpenSubscriptionsPanel = useCallback(() => {
-    navigateWithHomeSnapshot({
-      rememberState: rememberHomeState,
-      onNavigate: onNavigateSection,
-      destinationId: "Following",
-    });
-  }, [onNavigateSection, rememberHomeState]);
+    handleNavigate("Following");
+  }, [handleNavigate]);
 
   const handleOpenExplore = useCallback(() => {
-    handleNavClick("Explore");
-  }, [handleNavClick]);
+    handleNavigate("Explore");
+  }, [handleNavigate]);
 
   const handleOpenFeaturedSourceProfile = useCallback(
     (item) => {
@@ -147,7 +121,7 @@ export default function useHomeNavigationState({
     topExploreTrends,
     rememberHomeState,
     handleProfileOpen,
-    handleNavClick,
+    handleNavClick: handleNavigate,
     handleLogout,
     handleAsideSearchSubmit,
     handleOpenSubscriptionsPanel,

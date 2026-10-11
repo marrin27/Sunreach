@@ -4,9 +4,9 @@ import { resolvePostMediaOptions } from "@/components/posts/behavior/postBehavio
 /**
  * Creates the Profile post behavior contract.
  *
- * Profile posts can open news or opinions in profile-scoped routes. The adapter
- * preserves the origin path, resolves route context, persists profile state, and
- * falls back to embedded detail when routed navigation is unavailable.
+ * Profile posts open news or opinions in profile-scoped routes.
+ * The adapter preserves the origin path, resolves route context,
+ * and persists profile state. Routed-only: no local fallback.
  *
  * @param {Object} config - Profile post adapter dependencies.
  * @param {string} config.entityType - Post entity type.
@@ -14,8 +14,6 @@ import { resolvePostMediaOptions } from "@/components/posts/behavior/postBehavio
  * @param {Function} config.resolveRouteContext - Profile route context resolver.
  * @param {string} config.originPath - Profile route origin path.
  * @param {Function} config.rememberProfileState - Profile state persistence callback.
- * @param {Function} config.onFallbackDetail - Embedded fallback detail handler.
- * @param {Function} config.afterOpen - Post-open callback.
  * @returns {Object} Post behavior contract for Profile post items.
  */
 export function createProfilePostBehaviorContract({
@@ -24,8 +22,6 @@ export function createProfilePostBehaviorContract({
   resolveRouteContext,
   originPath,
   rememberProfileState,
-  onFallbackDetail,
-  afterOpen,
 } = {}) {
   const openDetail = (entity, options = {}) => {
     if (!entity?.id || !entityType) return null;
@@ -45,11 +41,6 @@ export function createProfilePostBehaviorContract({
       options: detailOptions,
     });
 
-    if (!openedOnRoute) {
-      onFallbackDetail?.(entity, detailOptions);
-    }
-
-    afterOpen?.(entity, detailOptions, { openedOnRoute, routeContext });
     return openedOnRoute;
   };
 

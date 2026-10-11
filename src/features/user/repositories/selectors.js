@@ -20,18 +20,19 @@ export function getAllUsers() {
 }
 
 /**
- * Resolves a user by handle with an optional fallback user.
+ * Resolves a user by handle with explicit fallback control.
  *
- * Registered users win. Unknown handles receive a complete fallback user
- * so UI code can still render user-backed entities safely.
+ * Registered users win. Unknown handles return null unless `allowFallback` is true.
  *
  * @param {string} handle - User handle candidate.
- * @param {Object} [fallbackUser={}] - Fallback fields for unknown handles.
- * @returns {Object|null} Canonical or fallback user, or null for invalid handles.
+ * @param {Object} [options={}] - Options.
+ * @param {boolean} [options.allowFallback=false] - Whether to return a fallback user for unknown handles.
+ * @param {Object} [options.fallbackUser={}] - Fallback fields for unknown handles (used when allowFallback=true).
+ * @returns {Object|null} Canonical user, fallback user (if allowed), or null.
  */
-export function getUserByHandle(handle, fallbackUser = {}) {
-  const safeFallback =
-    fallbackUser && typeof fallbackUser === "object" ? fallbackUser : {};
+export function resolveUserByHandle(handle, options = {}) {
+  const { allowFallback = false, fallbackUser = {} } = options;
+  const safeFallback = fallbackUser && typeof fallbackUser === "object" ? fallbackUser : {};
   const normalizedHandle = normalizeUserHandle(handle, safeFallback.handle);
 
   if (!normalizedHandle) {
@@ -43,11 +44,21 @@ export function getUserByHandle(handle, fallbackUser = {}) {
     if (!registryEntry.avatarUrl && safeFallback.avatarUrl) {
       return normalizeUserShape({ ...registryEntry, avatarUrl: safeFallback.avatarUrl });
     }
-
     return registryEntry;
   }
 
-  return normalizeUserShape(buildFallbackUser(normalizedHandle, safeFallback));
+  if (allowFallback) {
+    return normalizeUserShape(buildFallbackUser(normalizedHandle, safeFallback));
+  }
+
+  return null;
+}
+
+/**
+ * @deprecated Use resolveUserByHandle(handle, { allowFallback: true, fallbackUser }) instead.
+ */
+export function getUserByHandle(handle, fallbackUser = {}) {
+  return resolveUserByHandle(handle, { allowFallback: true, fallbackUser });
 }
 
 /**
@@ -57,7 +68,9 @@ export function getUserByHandle(handle, fallbackUser = {}) {
  * @returns {Object} Display identity and profile fields resolved from the canonical user dataset.
  */
 export function hydrateUserEntry(entry = {}) {
-  return hydrateUserEntryWithResolver(entry, getUserByHandle);
+  return hydrateUserEntryWithResolver(entry, (handle, fallback) =>
+    resolveUserByHandle(handle, { allowFallback: true, fallbackUser: fallback })
+  );
 }
 
 /**
@@ -78,21 +91,17 @@ export function getUserByIdOrHandle(authorId, fallback = {}) {
 
   const handle = fallback?.handle ?? fallback?.author?.handle ?? fallback?.createdBy?.handle;
   if (handle) {
-    return getUserByHandle(handle, fallback);
+    return resolveUserByHandle(handle, { allowFallback: true, fallbackUser: fallback });
   }
 
   return null;
 }
 
 /**
- * Alias for user lookup by handle.
- *
- * @param {string} handle - User handle candidate.
- * @param {Object} fallbackUser - Fallback user fields.
- * @returns {Object|null} Canonical or fallback user.
+ * @deprecated Use resolveUserByHandle instead.
  */
 export function findUserByHandle(handle, fallbackUser) {
-  return getUserByHandle(handle, fallbackUser);
+  return resolveUserByHandle(handle, { allowFallback: true, fallbackUser });
 }
 
 /**
@@ -125,10 +134,7 @@ export function hasUserHandle(handle) {
 }
 
 /**
- * Alias for registered user existence checks.
- *
- * @param {string} handle - User handle candidate.
- * @returns {boolean} True when the handle is registered.
+ * @deprecated Use hasUserHandle instead.
  */
 export function userExists(handle) {
   return hasUserHandle(handle);

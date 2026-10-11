@@ -147,8 +147,10 @@ export default function BrowserRouteHost({ children }) {
           },
         })
       );
-      }).catch(() => {
-      // Keep the disabled fallback contract if the chunk fails to load.
+      }).catch((error) => {
+        // Keep the disabled fallback contract if the chunk fails to load.
+        // eslint-disable-next-line no-console
+        console.warn("Post navigation contract chunk failed to load; using disabled fallback", error);
       });
   }, [appShellValue.activeSection, navigate]);
 

@@ -34,15 +34,15 @@ describe("scopedRouteUtils", () => {
   });
 
   it("normalizes a '+'-separated forum scope into a stable routeId", () => {
-    const scopeContext = resolveScopeContext("alertas+urbanas+en+tiempo+real", "forum");
+    const scopeContext = resolveScopeContext("real-time+urban+alerts", "forum");
 
     expect(scopeContext).toMatchObject({
       scopeType: "forum",
-      scopeSegment: "alertas+urbanas+en+tiempo+real",
+      scopeSegment: "real-time+urban+alerts",
     });
 
     expect(
-      isEntityInsideScope(scopeContext, { forumId: "alertas+urbanas+en+tiempo+real" })
+      isEntityInsideScope(scopeContext, { forumId: "real-time+urban+alerts" })
     ).toBe(true);
   });
 });

@@ -4,7 +4,7 @@ import {
   resolvePostInteraction,
 } from "@/components/posts/behavior/PostInteractionRouter";
 import PostRouteService from "@/application/navigation/bridges/post/postRouteService";
-import {  expectPostProfileInteraction,
+import { expectPostProfileInteraction,
   expectOpenPostDetailCall,
 } from "@/test-utils/posts/postAdapterContractTestUtils";
 import { createListDetailPostBehaviorContract } from "../ListDetailPostAdapter";
@@ -75,7 +75,19 @@ describe("ListDetailPostAdapter", () => {
     });
 
     contract.onOpenProfile({ handle: "@ana" });
-
     expect(onOpenProfile).toHaveBeenCalledWith({ handle: "@ana" });
+  });
+
+  it("routed-only: returns null when openPostDetail is unavailable (no fallback)", () => {
+    const openPostDetail = null;
+    const contract = createListDetailPostBehaviorContract({
+      openPostDetail,
+      originPath: "/lists/lista-1",
+    });
+    const news = { id: "list-news-1" };
+
+    const result = contract.onOpenDetail(news);
+
+    expect(result).toBe(false);
   });
 });

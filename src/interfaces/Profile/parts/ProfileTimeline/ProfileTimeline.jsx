@@ -2,8 +2,6 @@ import { TabsNav } from "@/components/menus/TabsNav";
 import {
   POST_ITEM_TYPE,
   PostItemList,
-  OpinionDetailPanel,
-  NewsDetailPanel,
 } from "@/components/posts";
 import { getLinkLabel } from "@/features/lists/model/linkLabels";
 import timelineStyles from "./ProfileTimeline.module.css";
@@ -15,8 +13,8 @@ import { formatDisplayHandle } from "@/utils/text";
 /**
  * Renders Profile timeline tabs and embedded post/list content.
  *
- * The timeline supports routed post detail through behavior contracts and falls
- * back to embedded detail panels when routing is unavailable.
+ * The timeline uses routed post detail through behavior contracts.
+ * No embedded detail fallback panels.
  *
  * @param {Object} props - Timeline props.
  * @param {string} props.activeTab - Active profile tab.
@@ -26,7 +24,6 @@ import { formatDisplayHandle } from "@/utils/text";
  * @param {boolean} props.isOwnProfile - Whether this timeline belongs to the auth user.
  * @param {Function} props.onEditNews - News/opinion edit callback.
  * @param {Function} props.onOpenProfile - Profile navigation callback.
- * @param {Function} props.onDetailVisibilityChange - Reports embedded detail visibility.
  * @returns {import("react").ReactElement} Profile timeline content.
  */
 export default function ProfileTimeline({
@@ -37,13 +34,9 @@ export default function ProfileTimeline({
   isOwnProfile: profileIsOwnProfile,
   onEditNews,
   onOpenProfile,
-  onDetailVisibilityChange,
 }) {
   const { t } = useI18n();
   const {
-    detailConversationMode,
-    selectedNews,
-    selectedOpinion,
     timelineEntries,
     profileOpinions,
     profileLists,
@@ -51,8 +44,6 @@ export default function ProfileTimeline({
     savedListIds,
     profileNewsPostBehaviorContract,
     profileOpinionPostBehaviorContract,
-    handleCloseNewsDetail,
-    handleCloseOpinionDetail,
     handleTabChange,
     handleToggleSaveList,
   } = useProfileTimelineController({
@@ -61,15 +52,12 @@ export default function ProfileTimeline({
     activeTab,
     onTabChange,
     onRememberState,
-    onDetailVisibilityChange,
   });
 
   const renderListPreview = (list) => {
     const listDisplayName = getListDisplayName(list, t);
     const previewNews = list.news?.[0] ?? null;
     const previewText = previewNews?.text ?? "";
-    // Use content length to choose a realistic preview height without trimming
-    // the source text; CSS line clamping handles display only.
     const previewLineClamp = Math.min(14, Math.max(3, Math.ceil(previewText.length / 70)));
     const canShowMediaPreview = Boolean(
       (previewNews?.media || previewNews?.video || previewNews?.links?.length) &&
@@ -158,32 +146,6 @@ export default function ProfileTimeline({
       </article>
     );
   };
-
-  if (selectedNews && activeTab === "news") {
-    // Embedded fallback detail is only visible when routed post detail did not
-    // take over. It follows the same NewsDetailPanel contract as other views.
-    return (
-      <NewsDetailPanel
-        className={timelineStyles.timelineDetail}
-        news={selectedNews}
-        onBack={handleCloseNewsDetail}
-        backButtonAriaLabel={t("aria.backButton", {}, "Back to previous view")}
-        initialConversationMode={detailConversationMode}
-        autoFocusComposer={detailConversationMode === "contribution"}
-      />
-    );
-  }
-
-  if (selectedOpinion && activeTab === "opinions") {
-    // Opinion detail uses its own panel because opinion entities have a
-    // different rendering contract from news.
-    return (
-      <OpinionDetailPanel
-        opinion={selectedOpinion}
-        onBack={handleCloseOpinionDetail}
-      />
-    );
-  }
 
   return (
     <>

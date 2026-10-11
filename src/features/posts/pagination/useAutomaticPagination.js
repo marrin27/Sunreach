@@ -58,7 +58,9 @@ export default function useAutomaticPagination({
     requestedCursorsRef.current.add(normalizedCursor);
 
     Promise.resolve(loadNextPageRef.current({ cursor: normalizeCursor(cursor) }))
-      .catch(() => {
+      .catch((error) => {
+        // eslint-disable-next-line no-console
+        console.warn("Automatic pagination load failed", error);
         requestedCursorsRef.current.delete(normalizedCursor);
       })
       .finally(() => {

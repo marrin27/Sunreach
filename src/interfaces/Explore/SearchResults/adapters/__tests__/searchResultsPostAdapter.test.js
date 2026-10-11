@@ -48,4 +48,18 @@ describe("searchResultsPostAdapter", () => {
     });
     expect(openPostDetail).toHaveBeenCalled();
   });
+
+  it("routed-only: returns null when openPostDetail is unavailable (no fallback)", () => {
+    const openPostDetail = null; // Provider not present
+    const contract = createSearchResultsPostBehaviorContract({
+      openPostDetail,
+      originPath: "/explore/search?q=test",
+      rememberSearchState: jest.fn(),
+    });
+    const news = { id: "search-news-1" };
+
+    const result = contract.onOpenDetail(news);
+
+    expect(result).toBe(false);
+  });
 });

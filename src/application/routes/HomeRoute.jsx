@@ -19,8 +19,6 @@ export function HomeViewRouteView({ pathname, tab }) {
       scope={{
         routeKey: `home:${resolvedPostTab}`,
         initialActivePostTab: resolvedPostTab,
-        initialSelectedNewsId: null,
-        initialSelectedOpinionId: null,
       }}
     />
   );

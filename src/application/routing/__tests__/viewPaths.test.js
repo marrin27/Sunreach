@@ -41,7 +41,7 @@ describe("PostRouteService and viewPaths", () => {
           forum: "alertas-urbanas-en-tiempo-real",
         },
       })
-    ).toBe("/f/alertas+urbanas+en+tiempo+real/opinion/op-1");
+    ).toBe("/f/real-time+urban+alerts/opinion/op-1");
   });
 
   it("prioritizes forum name when routeContext sets scopeType forum", () => {
@@ -55,7 +55,7 @@ describe("PostRouteService and viewPaths", () => {
           scopeType: "forum",
         },
       })
-    ).toBe("/f/alertas+urbanas+en+tiempo+real/news/news-99");
+    ).toBe("/f/real-time+urban+alerts/news/news-99");
   });
 
   it("generates /video|/photo segments from unified routes only", () => {

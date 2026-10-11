@@ -10,6 +10,9 @@ import { getPostRouteParts, normalizePostType, normalizeRouteScope } from "../mo
 const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
 const forumsBySlug = new Map(forumsCollection.map((forum) => [forum.routeSlug, forum]));
 
+const postsById = new Map(postsCollection.map((post) => [String(post._id), post]));
+const postsByPublicId = new Map(postsCollection.map((post) => [String(post.publicId), post]));
+
 function normalizeStats(stats = {}) {
   return normalizeNewsStats(computePostStatsFields(stats));
 }
@@ -74,13 +77,11 @@ export function findPostByIdOrPublicId(type, idOrPublicId) {
   const normalizedId = String(idOrPublicId ?? "").trim();
   if (!normalizedPostType || !normalizedId) return null;
 
-  return (
-    postsCollection.find(
-      (post) =>
-        post.type === normalizedPostType &&
-        (post._id === normalizedId || post.publicId === normalizedId)
-    ) ?? null
-  );
+  const post = postsById.get(normalizedId) ?? postsByPublicId.get(normalizedId);
+  if (post && post.type === normalizedPostType) {
+    return post;
+  }
+  return null;
 }
 
 export function adaptPostDocumentToUiEntity(post = {}) {
@@ -124,6 +125,9 @@ export function adaptPostDocumentToUiEntity(post = {}) {
         }
       : null,
     forumId: forum?._id ?? null,
+    container: post.container
+      ? { type: post.container.type, id: post.container.id }
+      : null,
   };
 
   if (post.type === "opinion") {

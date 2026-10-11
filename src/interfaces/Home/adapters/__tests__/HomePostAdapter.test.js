@@ -14,8 +14,7 @@ describe("HomePostAdapter", () => {
     const contract = createHomePostBehaviorContract({
       openPostDetail,
       rememberHomeState: jest.fn(),
-      captureDetailReturnSnapshot: jest.fn(),
-      setSelectedNewsId: jest.fn(),
+      updateNewsInCollection: jest.fn(),
     });
     const news = { id: "news-home-1" };
 
@@ -39,8 +38,7 @@ describe("HomePostAdapter", () => {
     const contract = createHomePostBehaviorContract({
       openPostDetail,
       rememberHomeState: jest.fn(),
-      captureDetailReturnSnapshot: jest.fn(),
-      setSelectedNewsId: jest.fn(),
+      updateNewsInCollection: jest.fn(),
     });
     const news = { id: "news-home-1" };
     const media = { id: "media-home-1", type: "video" };
@@ -62,5 +60,21 @@ describe("HomePostAdapter", () => {
         mediaType: "video",
       },
     });
+  });
+
+  it("routed-only: no local fallback state is set when openPostDetail is unavailable", () => {
+    const openPostDetail = null; // Provider not present
+    const setSelectedNewsId = jest.fn();
+    const contract = createHomePostBehaviorContract({
+      openPostDetail,
+      rememberHomeState: jest.fn(),
+      updateNewsInCollection: jest.fn(),
+    });
+    const news = { id: "news-home-1" };
+
+    const result = contract.onOpenDetail(news);
+
+    expect(result).toBe(false);
+    expect(setSelectedNewsId).not.toHaveBeenCalled();
   });
 });

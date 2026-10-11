@@ -4,22 +4,18 @@ import { resolvePostMediaOptions } from "@/components/posts/behavior/postBehavio
 /**
  * Creates the List detail news behavior contract.
  *
- * List detail news opens through routed post detail when available and falls
- * back to the local preview handler for embedded rendering. Origin path is
- * injected so closing detail returns to the list.
+ * List detail news opens through routed post detail.
+ * Origin path is injected so closing detail returns to the list.
+ * Routed-only: no local fallback detail handler.
  *
  * @param {Object} config - List detail adapter dependencies.
  * @param {Function} config.openPostDetail - Routed post detail opener.
  * @param {string} config.originPath - List detail origin path.
- * @param {Function} config.onFallbackDetail - Embedded fallback detail handler.
- * @param {Function} config.afterOpen - Post-open callback.
  * @returns {Object} Post behavior contract for list detail news.
  */
 export function createListDetailPostBehaviorContract({
   openPostDetail,
   originPath,
-  onFallbackDetail,
-  afterOpen,
 } = {}) {
   const openDetail = (news, options = {}) => {
     if (!news?.id) return null;
@@ -35,11 +31,6 @@ export function createListDetailPostBehaviorContract({
       options: detailOptions,
     });
 
-    if (!openedOnRoute) {
-      onFallbackDetail?.(news, detailOptions);
-    }
-
-    afterOpen?.(news, detailOptions, { openedOnRoute });
     return openedOnRoute;
   };
 

@@ -3,6 +3,41 @@ import {
   normalizeDetailOrigin,
   resolvePostReturnPath,
 } from "../postNavigationContract";
+import { resolvePostEntity } from "@/features/posts/repositories/postEntity.repository";
+import { hasUserHandle } from "@/features/user/repositories/selectors";
+
+// Mock the repository to return the requested entity for test data
+jest.mock("@/features/posts/repositories/postEntity.repository", () => ({
+  ...jest.requireActual("@/features/posts/repositories/postEntity.repository"),
+  resolvePostEntity: jest.fn((type, id, options) => {
+    // Return a minimal entity with container for scope derivation
+    const scopeContext = options?.routeContext ?? {};
+    if (scopeContext.scopeType === "forum" && scopeContext.forum) {
+      return {
+        id,
+        type,
+        handle: "@tu_redaccion",
+        container: { type: "forum", id: scopeContext.forum },
+      };
+    }
+    return {
+      id,
+      type,
+      handle: "@tu_redaccion",
+      container: { type: "user", id: "user-1" },
+    };
+  }),
+}));
+
+// Mock hasUserHandle to return true for test handles
+jest.mock("@/features/user/repositories/selectors", () => ({
+  ...jest.requireActual("@/features/user/repositories/selectors"),
+  hasUserHandle: jest.fn((handle) => {
+    // Allow test handles
+    if (handle === "@tu_redaccion" || handle === "@Dailyobject") return true;
+    return false;
+  }),
+}));
 
 describe("postNavigationContract cross-view regression", () => {
   const baseSnapshot = {
@@ -46,14 +81,13 @@ describe("postNavigationContract cross-view regression", () => {
       expect(detailOrigin).toEqual(
         expect.objectContaining({
           originViewKey: expectedOriginKey,
-          newsId: "news-1",
           postSelection: expect.objectContaining({ type: "news", id: "news-1" }),
         })
       );
       expect(rememberViewState).toHaveBeenCalledWith(
         expectedOriginKey,
         expect.objectContaining({
-          selectedPostEntity: expect.objectContaining({ type: "news", id: "news-1" }),
+          postSelection: expect.objectContaining({ type: "news", id: "news-1" }),
         })
       );
       expect(navigateToPath).toHaveBeenCalledWith(
@@ -82,7 +116,7 @@ describe("postNavigationContract cross-view regression", () => {
       expect.objectContaining({
         state: expect.objectContaining({
           detailOrigin: expect.objectContaining({
-            newsId: "news-1",
+            postSelection: expect.objectContaining({ type: "news", id: "news-1" }),
             mediaId: "media-main",
           }),
         }),
@@ -190,7 +224,7 @@ describe("postNavigationContract cross-view regression", () => {
     const detailOrigin = normalizeDetailOrigin({
       originViewKey,
       originSnapshot: baseSnapshot[originViewKey] ?? { scrollTop: 0 },
-      newsId: "news-1",
+      postSelection: { type: "news", id: "news-1", ownerViewKey: originViewKey, snapshot: baseSnapshot[originViewKey] ?? { scrollTop: 0 } },
       mediaId: "news-1-media-main",
     });
 

@@ -14,7 +14,7 @@ function InteractionBridge({ onReady }) {
 }
 
 describe("PostInteractionContext", () => {
-  it("opens news detail through openPostDetail when there is no specific handler", () => {
+  it("opens post detail through openPostDetail", () => {
     const openPostDetail = jest.fn();
     let interactionApi = null;
 
@@ -27,7 +27,7 @@ describe("PostInteractionContext", () => {
     );
 
     act(() => {
-      interactionApi.openNewsDetail({ id: "news-context" }, { mediaId: "media-1" });
+      interactionApi.openPostDetail({ entityType: "news", entity: { id: "news-context" }, options: { mediaId: "media-1" } });
     });
 
     expect(openPostDetail).toHaveBeenCalledWith({
@@ -37,51 +37,7 @@ describe("PostInteractionContext", () => {
     });
   });
 
-  it("opens opinion detail through openPostDetail when there is no specific handler", () => {
-    const openPostDetail = jest.fn();
-    let interactionApi = null;
-
-    render(
-      <PostInteractionProvider openPostDetail={openPostDetail}>
-        <InteractionBridge onReady={(api) => {
-          interactionApi = api;
-        }} />
-      </PostInteractionProvider>
-    );
-
-    act(() => {
-      interactionApi.openOpinionDetail({ id: "opinion-context" }, { conversationMode: "contribution" });
-    });
-
-    expect(openPostDetail).toHaveBeenCalledWith({
-      entityType: "opinion",
-      entity: { id: "opinion-context" },
-      options: { conversationMode: "contribution" },
-    });
-  });
-
-  it("keeps specific handlers if the provider receives them explicitly", () => {
-    const openPostDetail = jest.fn();
-    const openNewsDetail = jest.fn();
-    let interactionApi = null;
-
-    render(
-      <PostInteractionProvider openPostDetail={openPostDetail} openNewsDetail={openNewsDetail}>
-        <InteractionBridge onReady={(api) => {
-          interactionApi = api;
-        }} />
-      </PostInteractionProvider>
-    );
-
-    act(() => {
-      interactionApi.openNewsDetail({ id: "news-specific" }, { source: "test" });
-    });
-
-    expect(openNewsDetail).toHaveBeenCalledWith({ id: "news-specific" }, { source: "test" });
-    expect(openPostDetail).not.toHaveBeenCalled();
-  });
-
-  it("opens media through openPostMedia and uses openPostDetail as fallback", () => {
+  it("opens post media through openPostMedia and uses openPostDetail as fallback", () => {
     const openPostMedia = jest.fn();
     const openPostDetail = jest.fn();
     let interactionApi = null;
@@ -121,5 +77,24 @@ describe("PostInteractionContext", () => {
       entity: { id: "news-media-fallback" },
       options: {},
     });
+  });
+
+  it("closes post selection through closePostSelection", () => {
+    const closePostSelection = jest.fn(() => "/home");
+    let interactionApi = null;
+
+    render(
+      <PostInteractionProvider closePostSelection={closePostSelection}>
+        <InteractionBridge onReady={(api) => {
+          interactionApi = api;
+        }} />
+      </PostInteractionProvider>
+    );
+
+    act(() => {
+      const result = interactionApi.closePostSelection({ fallbackPath: "/home" });
+    });
+
+    expect(closePostSelection).toHaveBeenCalledWith({ fallbackPath: "/home" });
   });
 });

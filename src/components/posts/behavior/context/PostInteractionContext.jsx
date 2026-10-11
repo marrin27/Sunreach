@@ -6,17 +6,13 @@ export const PostInteractionContext = createContext({
   closePostSelection: null,
   closePostDetail: null,
   closePostMedia: null,
-  openNewsDetail: null,
-  openOpinionDetail: null,
 });
 
 /**
  * Provides post detail and media actions to nested post components.
  *
- * The provider accepts both generic post handlers and legacy news/opinion
- * handlers, then normalizes them into one context contract. This keeps shared
- * post cards decoupled from the route shell or feature surface that owns detail
- * navigation.
+ * The provider accepts generic post handlers. Legacy news/opinion typed
+ * openers have been removed; callers use the canonical openPostDetail.
  *
  * @param {Object} props
  * @returns {JSX.Element}
@@ -28,39 +24,10 @@ export function PostInteractionProvider({
   closePostSelection = null,
   closePostDetail = null,
   closePostMedia = null,
-  openNewsDetail = null,
-  openOpinionDetail = null,
 }) {
-  const handleOpenNewsDetail = useCallback(
-    (news, options = {}) => {
-      if (typeof openNewsDetail === "function") {
-        openNewsDetail(news, options);
-      } else if (typeof openPostDetail === "function") {
-        openPostDetail({ entityType: "news", entity: news, options });
-      }
-    },
-    [openPostDetail, openNewsDetail]
-  );
-
-  const handleOpenOpinionDetail = useCallback(
-    (opinion, options = {}) => {
-      if (typeof openOpinionDetail === "function") {
-        openOpinionDetail(opinion, options);
-      } else if (typeof openPostDetail === "function") {
-        openPostDetail({ entityType: "opinion", entity: opinion, options });
-      }
-    },
-    [openPostDetail, openOpinionDetail]
-  );
-
   /**
    * Opens media through the media-specific handler when available, otherwise
    * falls back to the generic detail handler used by routed post surfaces.
-   *
-   * The fallback normalizes the raw payload into the structured detail contract
-   * (`{ entityType, entity, options }`) so the route can resolve the entity —
-   * passing the payload through unchanged would break lookup and surface a
-   * "not found" for media items opened without a dedicated media handler.
    */
   const handleOpenPostMedia = useCallback((payload = {}) => {
     if (typeof openPostMedia === "function") {
@@ -107,10 +74,8 @@ export function PostInteractionProvider({
       closePostSelection: handleClosePostSelection,
       closePostDetail: handleClosePostSelection,
       closePostMedia: handleClosePostSelection,
-      openNewsDetail: handleOpenNewsDetail,
-      openOpinionDetail: handleOpenOpinionDetail,
     }),
-    [handleClosePostSelection, handleOpenPostMedia, handleOpenOpinionDetail, handleOpenNewsDetail, openPostDetail]
+    [handleClosePostSelection, handleOpenPostMedia, openPostDetail]
   );
 
   return (

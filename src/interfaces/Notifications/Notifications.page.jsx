@@ -1,7 +1,6 @@
 import styles from "./Notifications.module.css";
 import { useMemo } from "react";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
-import { NewsDetailPanel } from "@/components/posts";
 import { useI18n } from "@/i18n/I18nContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
@@ -15,9 +14,8 @@ import { NOTIFICATION_TABS } from "./feature-data/notifications.tabs";
 /**
  * Notifications interface.
  *
- * The page switches between a notification list and an embedded `NewsDetailPanel`
- * while preserving the same three-column shell. The controller owns route
- * hydration, scroll memory, seen-state, and cross-view navigation.
+ * The page renders a notification list in the shared three-column shell.
+ * Detail opens now route with comment deep-link; no embedded NewsDetailPanel.
  *
  * @returns {import("react").ReactElement} Notifications screen.
  */
@@ -28,8 +26,6 @@ export default function NotificationsPage() {
     refs,
     activeTab,
     filteredNotifications,
-    selectedNews,
-    selectedCommentId,
     seenNotificationIds,
     topExploreTrends,
     notificationSources,
@@ -46,43 +42,29 @@ export default function NotificationsPage() {
   );
 
   const notificationsMain = (
-      <section className={styles.notificationsMain} aria-label={t("notifications.mainSectionLabel", {}, "Notifications")}>
-        <div className={styles.notificationsScrollArea} ref={refs.contentRegionRef ? refs.contentRegionRef : refs.scrollContainerRef}>
-          {selectedNews ? (
-            <NewsDetailPanel
-              className={styles.notificationsDetailPanel}
-              news={selectedNews}
-              onBack={detailActions.handleCloseDetail}
-              backButtonAriaLabel={t("notifications.backToNotifications", {}, "Back to notifications")}
-              visibilityRootRef={refs.contentRegionRef}
-              initialConversationMode="comments"
-              initialSelectedCommentId={selectedCommentId}
-            />
-          ) : (
-            <>
-              <NotificationsTabs
-                tabs={hydratedNotificationsTabs}
-                activeTab={activeTab}
-                onTabChange={(tabId) => {
-                  detailActions.handleTabChange({ tabId, activeTab, scrollContainerRef: refs.scrollContainerRef });
-                  detailActions.handleTabRouteChange(tabId);
-                }}
-              />
-              <NotificationsList
-                activeTab={activeTab}
-                notifications={filteredNotifications}
-                seenNotificationIds={seenNotificationIds}
-                onOpenNotification={detailActions.handleOpenNotification}
-                onOpenProfile={navigation.handleOpenProfile}
-                onNotificationKeyDown={detailActions.handleNotificationKeyDown}
-                emptyActionLabel={t("notifications.exploreTopics", {}, "Explore topics")}
-                onEmptyAction={() => navigation.handleNavigate?.("Explore")}
-              />
-            </>
-          )}
-        </div>
-      </section>
-    );
+    <section className={styles.notificationsMain} aria-label={t("notifications.mainSectionLabel", {}, "Notifications")}>
+      <div className={styles.notificationsScrollArea} ref={refs.contentRegionRef ? refs.contentRegionRef : refs.scrollContainerRef}>
+        <NotificationsTabs
+          tabs={hydratedNotificationsTabs}
+          activeTab={activeTab}
+          onTabChange={(tabId) => {
+            detailActions.handleTabChange({ tabId, activeTab, scrollContainerRef: refs.scrollContainerRef });
+            detailActions.handleTabRouteChange(tabId);
+          }}
+        />
+        <NotificationsList
+          activeTab={activeTab}
+          notifications={filteredNotifications}
+          seenNotificationIds={seenNotificationIds}
+          onOpenNotification={detailActions.handleOpenNotification}
+          onOpenProfile={navigation.handleOpenProfile}
+          onNotificationKeyDown={detailActions.handleNotificationKeyDown}
+          emptyActionLabel={t("notifications.exploreTopics", {}, "Explore topics")}
+          onEmptyAction={() => navigation.handleNavigate?.("Explore")}
+        />
+      </div>
+    </section>
+  );
 
   const notificationsAside = (
     <NotificationsAside
@@ -92,7 +74,7 @@ export default function NotificationsPage() {
       onNavigate={navigation.handleNavigate}
       onOpenProfile={navigation.handleOpenProfile}
     />
-  );    
+  );
 
   return (
     <SidebarActionsProvider
@@ -102,7 +84,8 @@ export default function NotificationsPage() {
         onLogout: navigation.handleLogout,
       }}
     >
-      <PostProfileProvider onOpenProfile={navigation.handleOpenProfile}>        <AppThreeColumnScreen
+      <PostProfileProvider onOpenProfile={navigation.handleOpenProfile}>
+        <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={notificationsMain}
           aside={notificationsAside}

@@ -9,7 +9,6 @@ describe("ForumPostAdapter", () => {
       entityType: "news",
       openPostDetail,
       resolveRouteContext: () => routeContext,
-      afterOpen: jest.fn(),
     });
     const news = { id: "forum-news-1" };
 
@@ -43,5 +42,20 @@ describe("ForumPostAdapter", () => {
         routeContext,
       },
     });
+  });
+
+  it("routed-only: returns null when openPostDetail is unavailable (no fallback)", () => {
+    const openPostDetail = null;
+    const routeContext = { forum: "forum-tech", scopeType: "forum" };
+    const contract = createForumPostBehaviorContract({
+      entityType: "news",
+      openPostDetail,
+      resolveRouteContext: () => routeContext,
+    });
+    const news = { id: "forum-news-1" };
+
+    const result = contract.onOpenDetail(news);
+
+    expect(result).toBe(false);
   });
 });

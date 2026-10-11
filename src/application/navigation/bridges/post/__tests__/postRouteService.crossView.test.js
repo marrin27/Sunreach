@@ -79,6 +79,7 @@ describe("PostRouteService cross-view route parity", () => {
         ownerSlug: "radardeportivo",
         mediaId: null,
         scope: "u",
+        commentId: null,
       },
     });
   });
@@ -101,6 +102,7 @@ describe("PostRouteService cross-view route parity", () => {
         mediaId: "media-1",
         mediaType: "video",
         scope: "f",
+        commentId: null,
       },
     });
   });

@@ -18,13 +18,25 @@ export class HttpRequestError extends Error {
   }
 }
 
+let warnedAboutUnsetApiMode = false;
+
 /**
  * Resolves the public API mode used by repository adapters.
  *
  * @returns {string} Normalized API mode. Defaults to `mock`.
  */
 export function getApiMode() {
-  return String(getEnv("VITE_API_MODE", "mock")).trim().toLowerCase();
+  const rawMode = getEnv("VITE_API_MODE", null);
+  const normalizedMode = String(rawMode ?? "mock").trim().toLowerCase();
+
+  if (!rawMode && !warnedAboutUnsetApiMode) {
+    warnedAboutUnsetApiMode = true;
+    console.warn(
+      "VITE_API_MODE is unset or empty; falling back to mock mode (local data). Set VITE_API_MODE in the deployment environment to serve the real API."
+    );
+  }
+
+  return normalizedMode;
 }
 
 const MOCK_DOMAIN_OVERRIDES = new Set(
@@ -36,10 +48,6 @@ const MOCK_DOMAIN_OVERRIDES = new Set(
 
 /**
  * Reports whether repositories should use local mock behavior.
- *
- * A domain can be forced into mock mode independently of the global API mode
- * via `VITE_MOCK_DOMAINS` (comma-separated), for backend surfaces that are
- * not live yet even while the rest of the app runs in real mode.
  *
  * @param {string} [domain] Optional domain key (e.g. "following", "settings").
  * @returns {boolean}
@@ -60,11 +68,6 @@ export function getApiBaseUrl() {
   return getEnv("VITE_API_URL", DEFAULT_BASE_URL);
 }
 
-/**
- * Reads the persisted bearer token used by API requests.
- *
- * @returns {string|null} Stored token, or null outside the browser.
- */
 /**
  * Wraps a request promise with a timeout.
  *
@@ -125,38 +128,39 @@ function buildRequestHeaders({ headers = {}, body, auth = true, token = null } =
   return normalizedHeaders;
 }
 
-
-
 /**
- * Sends an authenticated request to the configured API base URL.
- *
- * JSON headers are added only for non-FormData payloads so media upload flows
- * can let the browser provide multipart boundaries.
- *
- * @param {string} path Relative API path or absolute URL.
- * @param {Object} [config]
- * @param {string} [config.method="GET"] HTTP method.
- * @param {HeadersInit} [config.headers={}] Extra headers.
- * @param {*} [config.body] Request body.
- * @param {number} [config.timeout] Timeout override.
- * @param {boolean} [config.auth=true] Whether to attach the stored bearer token.
- * @param {boolean} [config.retryOnAuth=true] Whether to refresh and retry once on 401.
- * @returns {Promise<Response>}
- */
-
-/**
- * Parses JSON responses and tolerates empty or non-JSON bodies.
+ * Parses JSON responses.
+ * Throws on non-JSON or empty bodies - callers must handle explicitly.
  *
  * @param {Response} response Fetch response.
- * @returns {Promise<Object|Array|null>}
+ * @returns {Promise<Object|Array>}
  */
 export async function parseJson(response) {
   const contentType = response.headers.get("content-type");
-  if (contentType && contentType.includes("application/json")) {
-    return response.json();
+  if (!contentType || !contentType.includes("application/json")) {
+    throw new HttpRequestError("Response is not JSON", {
+      status: response.status,
+      response,
+    });
   }
 
-  return null;
+  const text = await response.text();
+  if (!text) {
+    throw new HttpRequestError("Empty JSON response", {
+      status: response.status,
+      response,
+    });
+  }
+
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new HttpRequestError("Invalid JSON response", {
+      status: response.status,
+      payload: text,
+      response,
+    });
+  }
 }
 
 const httpClient = {
@@ -165,7 +169,7 @@ const httpClient = {
    *
    * @param {string} path Relative API path or absolute URL.
    * @param {Object} [config] Request config.
-   * @returns {Promise<Object|Array|null>}
+   * @returns {Promise<Object|Array>}
    */
   async get(path, config = {}) {
     const response = await request(path, { ...config, method: "GET" });
@@ -178,7 +182,7 @@ const httpClient = {
    * @param {string} path Relative API path or absolute URL.
    * @param {*} data Body payload.
    * @param {Object} [config] Request config.
-   * @returns {Promise<Object|Array|null>}
+   * @returns {Promise<Object|Array>}
    */
   async post(path, data, config = {}) {
     const response = await request(path, { ...config, method: "POST", body: data });
@@ -190,7 +194,7 @@ const httpClient = {
    *
    * @param {string} path Relative API path or absolute URL.
    * @param {Object} [config] Request config.
-   * @returns {Promise<Object|Array|null>}
+   * @returns {Promise<Object|Array>}
    */
   async delete(path, config = {}) {
     const response = await request(path, { ...config, method: "DELETE" });
@@ -209,7 +213,7 @@ async function refreshClientAuthSession(timeout) {
     timeout
   );
 
-  const payload = await parseJson(response).catch(() => null);
+  const payload = await parseJson(response);
   if (!response.ok) {
     clearClientAuthSession();
     throw new HttpRequestError(resolveErrorMessage(response.status, payload), {
@@ -241,7 +245,7 @@ function refreshClientAuthSessionOnce(timeout) {
   return refreshPromise;
 }
 
-export async function request(path, { method = "GET", headers = {}, body, timeout, auth = true, retryOnAuth = true } = {}) {
+export async function request(path, { method = "GET", headers = {}, body, timeout, auth = true } = {}) {
   const url = path.startsWith("http") ? path : `${getApiBaseUrl()}${path}`;
   const hasBody = body !== undefined && body !== null;
   const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
@@ -252,18 +256,13 @@ export async function request(path, { method = "GET", headers = {}, body, timeou
     credentials: "include",
   });
 
-  let response = await withTimeout(
+  const response = await withTimeout(
     fetch(url, buildFetchConfig(readClientAccessToken())),
     timeout
   );
 
-  if (response.status === 401 && auth && retryOnAuth) {
-    const refreshedAccessToken = await refreshClientAuthSessionOnce(timeout);
-    response = await withTimeout(fetch(url, buildFetchConfig(refreshedAccessToken)), timeout);
-  }
-
   if (!response.ok) {
-    const payload = await parseJson(response).catch(() => null);
+    const payload = await parseJson(response);
     throw new HttpRequestError(resolveErrorMessage(response.status, payload), {
       status: response.status,
       payload,
@@ -275,12 +274,8 @@ export async function request(path, { method = "GET", headers = {}, body, timeou
 }
 
 export async function bootstrapClientAuthSession(timeout = DEFAULT_TIMEOUT) {
-  try {
-    await refreshClientAuthSessionOnce(timeout);
-    return true;
-  } catch {
-    return false;
-  }
+  await refreshClientAuthSessionOnce(timeout);
+  return true;
 }
 
 export default httpClient;

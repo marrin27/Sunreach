@@ -15,9 +15,10 @@ import { HOME_PATH } from "@/application/routing/paths";
  * @param {string} props.entityType - Entity type to render, such as "news" or "opinion".
  * @param {Object} props.entity - Post entity data.
  * @param {string|null} [props.fallbackBackPath=null] - Fallback path when closing the detail.
+ * @param {string|null} [props.initialSelectedCommentId=null] - Comment id for deep-linking.
  * @returns {import("react").ReactElement} The post entity route page.
  */
-export default function PostEntityBrowserPage({ entityType, entity, fallbackBackPath = null }) {
+export default function PostEntityBrowserPage({ entityType, entity, fallbackBackPath = null, initialSelectedCommentId = null }) {
   const navigate = useClientNavigate();
   const location = useClientLocation();
   const pathname = location.pathname ?? "";
@@ -53,6 +54,7 @@ export default function PostEntityBrowserPage({ entityType, entity, fallbackBack
           onNewsUpdate={() => {}}
           onEditNews={() => {}}
           disableRouteShell={false}
+          initialSelectedCommentId={initialSelectedCommentId}
         />
       )}
     </BrowserRouteHost>

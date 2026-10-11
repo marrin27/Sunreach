@@ -1,7 +1,6 @@
 import exploreSharedStyles from "../shared/ExploreShared.module.css";
 import styles from "./SearchResults.module.css";
 import { SEARCH_RESULT_TABS } from "./feature-data/searchResults.selectors";
-import { NewsDetailPanel } from "@/components/posts";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import SearchResultsAside from "./parts/SearchResultsAside/SearchResultsAside";
 import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
@@ -46,105 +45,82 @@ export default function SearchResultsView() {
   const {
     activeResultSet,
     activeSections,
-    selectedNews,
-    detailConversationMode,
   } = results;
   const {
     postBehaviorContract,
-    handleCloseNewsDetail,
     handleEditNews,
   } = post;
-
-  const resultsScrollClassName = [styles.resultsScrollArea];
-  if (selectedNews) {
-    resultsScrollClassName.push(styles.resultsScrollLocked);
-  }
 
   const searchResultsMain = (
     <section
       className={`${exploreSharedStyles.explorePost} ${styles.searchResults}`.trim()}
       aria-label={t("search.searchResults", {}, "Search results")}
     >
-      <div className={resultsScrollClassName.join(" ")} ref={resultsScrollRef}>
-        {selectedNews ? (
-          <NewsDetailPanel
-            news={selectedNews}
-            className={styles.resultsDetailPanel}
-            onBack={handleCloseNewsDetail}
-            backButtonAriaLabel={t("search.backToResults", {}, "Back to results")}
-            onEditNews={handleEditNews}
-            visibilityRootRef={contentRegionRef}
-            initialConversationMode={detailConversationMode}
-            autoFocusComposer={detailConversationMode === "contribution"}
+      <div className={styles.resultsScrollArea} ref={resultsScrollRef}>
+        <div className={styles.resultsSticky}>
+          <ExploreSearchBar
+            mode="search-results"
+            value={searchValue}
+            onValueChange={onSearchValueChange}
+            onSubmit={handleSubmit}
+            onClose={onBack}
+            maxLength={SEARCH_INPUT_LIMITS.maxLength}
+            filterAriaLabel={t("search.openFilters", {}, "Open search filters")}
+            classNames={{
+              searchRow: exploreSharedStyles.searchRow,
+              searchRowSearchResults: styles.searchHeader,
+              backButton: styles.backButton,
+              filterButton: exploreSharedStyles.filterButton,
+              search: exploreSharedStyles.search,
+              searchField: exploreSharedStyles.searchField,
+              searchInput: exploreSharedStyles.searchInput,
+              searchInputCommandMode: exploreSharedStyles.searchInputCommandMode,
+              searchValueOverlay: exploreSharedStyles.searchValueOverlay,
+              searchCommandToken: exploreSharedStyles.searchCommandToken,
+            }}
           />
-        ) : (
-          <>
-            <div className={styles.resultsSticky}>
-              <ExploreSearchBar
-                mode="search-results"
-                value={searchValue}
-                onValueChange={onSearchValueChange}
-                onSubmit={handleSubmit}
-                onClose={onBack}
-                maxLength={SEARCH_INPUT_LIMITS.maxLength}
-                filterAriaLabel={t("search.openFilters", {}, "Open search filters")}
-                classNames={{
-                  searchRow: exploreSharedStyles.searchRow,
-                  searchRowSearchResults: styles.searchHeader,
-                  backButton: styles.backButton,
-                  filterButton: exploreSharedStyles.filterButton,
-                  search: exploreSharedStyles.search,
-                  searchField: exploreSharedStyles.searchField,
-                  searchInput: exploreSharedStyles.searchInput,
-                  searchInputCommandMode: exploreSharedStyles.searchInputCommandMode,
-                  searchValueOverlay: exploreSharedStyles.searchValueOverlay,
-                  searchCommandToken: exploreSharedStyles.searchCommandToken,
-                }}
-              />
-            </div>
+        </div>
 
-            <div className={styles.resultsBody}>
-              <SearchResultsHeader
-                submittedQuery={submittedQuery}
-                tabs={SEARCH_RESULT_TABS}
-                activeTab={activeTab}
-                onTabChange={onTabChange}
-              />
+        <div className={styles.resultsBody}>
+          <SearchResultsHeader
+            submittedQuery={submittedQuery}
+            tabs={SEARCH_RESULT_TABS}
+            activeTab={activeTab}
+            onTabChange={onTabChange}
+          />
 
-              {activeSections.showPeopleSection ? (
-                <PeopleResultsList
-                  people={activeResultSet.people}
-                  onOpenProfile={people.handleProfileOpen}
-                />
-              ) : null}
+          {activeSections.showPeopleSection ? (
+            <PeopleResultsList
+              people={activeResultSet.people}
+              onOpenProfile={people.handleProfileOpen}
+            />
+          ) : null}
 
-              {activeSections.showNewsSection ? (
-                <NewsResultsList
-                  news={activeResultSet.news}
-                  postBehaviorContract={postBehaviorContract}
-                  onEditNews={handleEditNews}
-                />
-              ) : null}
+          {activeSections.showNewsSection ? (
+            <NewsResultsList
+              news={activeResultSet.news}
+              postBehaviorContract={postBehaviorContract}
+              onEditNews={handleEditNews}
+            />
+          ) : null}
 
-              {activeSections.isEmpty ? (
-                <EmptyState
-                  icon="fa-solid fa-magnifying-glass"
-                  iconLabel={t("search.emptyIconAria", {}, "Search")}
-                  title={t("search.noResults", {}, "No results available in this tab yet.")}
-                  description={t("search.emptyDescription", {}, "Try different keywords or explore trending topics to find what you're looking for.")}
-                  actionLabel={t("search.exploreTrending", {}, "Explore trending")}
-                  onAction={() => sidebarActions.onNavigate?.("Explore")}
-                />
-              ) : null}
-            </div>
-          </>
-        )}
+          {activeSections.isEmpty ? (
+            <EmptyState
+              icon="fa-solid fa-magnifying-glass"
+              iconLabel={t("search.emptyIconAria", {}, "Search")}
+              title={t("search.noResults", {}, "No results available in this tab yet.")}
+              description={t("search.emptyDescription", {}, "Try different keywords or explore trending topics to find what you're looking for.")}
+              actionLabel={t("search.exploreTrending", {}, "Explore trending")}
+              onAction={() => sidebarActions.onNavigate?.("Explore")}
+            />
+          ) : null}
+        </div>
       </div>
     </section>
   );
 
- const searchResultsAside = (
-    <SearchResultsAside featuredSources={aside.featuredSources} onOpenProfile={aside.handleFeaturedSourceClick} />
+  const searchResultsAside = (
+    <SearchResultsAside featuredSources={aside.featuredSources} onOpenProfile={aside.handleOpenProfile} />
   );
 
   return (

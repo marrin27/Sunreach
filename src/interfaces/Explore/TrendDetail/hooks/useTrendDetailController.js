@@ -28,7 +28,6 @@ import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useProfileNavigation from "@/hooks/useProfileNavigation";
 import useRememberState from "@/hooks/useRememberState";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
-import useDetailSelection from "@/hooks/useDetailSelection";
 import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useI18n } from "@/i18n/I18nContext";
@@ -45,15 +44,12 @@ export const TREND_DETAIL_CONVERSATION_TABS = [
 /**
  * Coordinates the routed Explore trend detail view.
  *
- * The controller owns route rehydration, detail selection, scroll persistence,
- * post behavior, profile navigation, and composer handoff. UI parts receive a
- * narrow model so they do not need to know whether detail state came from a
- * direct URL, remembered state, or in-page interaction.
+ * The controller owns route rehydration, scroll persistence,
+ * post behavior, profile navigation, and composer handoff.
  *
  * @param {Object} params
  * @param {string} params.trendId Current trend route identifier.
  * @param {Function} [params.onCloseTrend] Callback used to return to Explore.
- * @param {string|null} [params.initialSelectedNewsId=null] News detail restored from the route.
  * @param {number} [params.initialScrollTop=0] Scroll offset restored from view memory.
  * @param {Function} [params.onRememberState] Persists trend state before navigation.
  * @returns {Object} Render model, refs, derived data, and event handlers for TrendDetail.
@@ -61,7 +57,6 @@ export const TREND_DETAIL_CONVERSATION_TABS = [
 export default function useTrendDetailController({
   trendId,
   onCloseTrend,
-  initialSelectedNewsId = null,
   initialScrollTop = 0,
   onRememberState,
 }) {
@@ -73,14 +68,7 @@ export default function useTrendDetailController({
     onOpenProfile,
   } = useAppShell();
   const [activeConversationTab, setActiveConversationTab] = useState("top");
-  const {
-    selectedId: selectedNewsId,
-    setSelectedId: setSelectedNewsId,
-    detailConversationMode,
-    openDetail,
-    closeDetail,
-  } = useDetailSelection({ initialSelectedId: initialSelectedNewsId });
-  const { closePostDetail, openPostDetail } = usePostInteraction();
+  const { openPostDetail } = usePostInteraction();
   const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
@@ -115,7 +103,6 @@ export default function useTrendDetailController({
     };
   }, []);
 
-  const didHydrateSelectionRef = useRef(false);
   const lastTrendIdRef = useRef(null);
 
   const trendContext = useMemo(
@@ -128,8 +115,6 @@ export default function useTrendDetailController({
       return null;
     }
 
-    // Voice IDs are stored in the trend dataset; hydrate them here so the page
-    // can render profile-backed cards without duplicating profile attributes.
     const voiceUsers = (trendContext.trend.voices ?? [])
       .map((id) => exploreVoiceUsers[id])
       .filter(Boolean);
@@ -145,15 +130,10 @@ export default function useTrendDetailController({
     [resolvedTrend]
   );
 
-  const selectedNews = useMemo(
-    () => trendNews.find((news) => news.id === selectedNewsId) ?? null,
-    [trendNews, selectedNewsId]
-  );
-
   const { rememberState: rememberTrendHook, didRememberRef } = useScrollRestore({
     scrollContainerRef: scrollAreaRef,
     initialScrollTop,
-    isDetailOpen: !!selectedNews,
+    isDetailOpen: false,
   });
 
   const sinceLabelKey = getTrendSinceLabelKey(trendContext?.trend, trendContext?.index ?? 0);
@@ -176,26 +156,11 @@ export default function useTrendDetailController({
   useEffect(() => {
     if (lastTrendIdRef.current !== trendId) {
       lastTrendIdRef.current = trendId;
-      didHydrateSelectionRef.current = true;
       setActiveConversationTab("top");
-      setSelectedNewsId(initialSelectedNewsId ?? null);
       setInlineComposerVisible(true);
       return;
     }
-
-    // Direct links can provide a selected news id before trend data is ready.
-    // Hydrate it once, unless the user has already made a local choice.
-    if (didHydrateSelectionRef.current) {
-      return;
-    }
-
-    if (initialSelectedNewsId == null) {
-      return;
-    }
-
-    setSelectedNewsId((current) => (current == null ? initialSelectedNewsId : current));
-    didHydrateSelectionRef.current = true;
-  }, [initialSelectedNewsId, setSelectedNewsId, trendId]);
+  }, [trendId]);
 
   const orderedNews = useMemo(() => {
     if (activeConversationTab === "recent") {
@@ -209,9 +174,7 @@ export default function useTrendDetailController({
     rememberState: rememberTrendHook,
     didRememberRef,
     onRememberState,
-    getBasePayload: () => ({
-      selectedNewsId,
-    }),
+    getBasePayload: () => ({}),
   });
 
   usePersistOnUnmount({
@@ -228,7 +191,6 @@ export default function useTrendDetailController({
   });
 
   const handleNavigate = (label) => {
-
     rememberTrendState();
     didRememberRef.current = true;
     onNavigateSection?.(label);
@@ -261,12 +223,9 @@ export default function useTrendDetailController({
         openPostDetail,
         originPath: ROUTE_PATHS.trend(trendId),
         rememberTrendState,
-        // Post detail opens through the shared route contract, but the trend
-        // page still owns inline composer visibility around that transition.
         beforeOpen: () => setInlineComposerVisible(true),
-        onFallbackDetail: (news, options = {}) => openDetail(news.id, options),
       }),
-    [openDetail, openPostDetail, rememberTrendState, trendId]
+    [openPostDetail, rememberTrendState, trendId]
   );
 
   const handleEditNews = (news) => {
@@ -286,8 +245,6 @@ export default function useTrendDetailController({
 
   const handleCloseNewsDetail = () => {
     setInlineComposerVisible(true);
-    closePostDetail?.();
-    closeDetail();
   };
 
   const handleChangeConversationTab = (tabId) => {
@@ -316,7 +273,6 @@ export default function useTrendDetailController({
     lastUpdatedLabel,
     asideRef,
     contentRegionRef,
-    detailConversationMode,
     detailNarrative,
     featuredVoices,
     handleAddNews,
@@ -333,7 +289,6 @@ export default function useTrendDetailController({
     orderedNews,
     resolvedTrend,
     scrollAreaRef,
-    selectedNews,
     setInlineComposerVisible,
     trendPostBehaviorContract,
     trendNews,

@@ -192,15 +192,14 @@ function PostCardContent({
     return [...baseItems, ...pageItems];
   }, [item?.id, unifiedItem?.pages, itemType, normalizedMediaItems]);
 
-  const { openPostDetail, openPostMedia, openNewsDetail, openOpinionDetail } = usePostInteraction();
+const { openPostDetail, openPostMedia } = usePostInteraction();
 const contextOpenProfile = usePostProfileAction();
-  const mediaViewer = usePostItemMediaViewer(aggregatedViewerMediaItems, item?.id);
-  const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
-  const [replyModalInitialMode, setReplyModalInitialMode] = useState("comments");
-  const defaultSelectHandler =
-    itemType === ITEM_TYPE.opinion ? openOpinionDetail : openNewsDetail;
-  const handlePrimarySelect =
-    typeof defaultSelectHandler === "function" ? defaultSelectHandler : null;
+const mediaViewer = usePostItemMediaViewer(aggregatedViewerMediaItems, item?.id);
+const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
+const [replyModalInitialMode, setReplyModalInitialMode] = useState("comments");
+const handlePrimarySelect = typeof openPostDetail === "function"
+  ? (entity, options = {}) => openPostDetail({ entityType: itemType, entity, options })
+  : null;
   const hasContractDetailHandler = typeof postBehaviorContract?.onOpenDetail === "function";
   const isInteractive = hasContractDetailHandler || typeof handlePrimarySelect === "function";
   const behaviorContract = useMemo(
@@ -210,7 +209,7 @@ const contextOpenProfile = usePostProfileAction();
         entityType: postBehaviorContract?.entityType ?? itemType,
         onOpenDetail:
           postBehaviorContract?.onOpenDetail ??
-          (isInteractive ? (entity, context = {}) => handlePrimarySelect(entity, context) : null),
+          (handlePrimarySelect ? (entity, context = {}) => handlePrimarySelect(entity, context) : null),
         onOpenMedia:
           postBehaviorContract?.onOpenMedia ??
           (typeof openPostDetail === "function" && typeof openPostMedia === "function"
@@ -232,7 +231,6 @@ const contextOpenProfile = usePostProfileAction();
       contextOpenProfile,
       postBehaviorContract,
       handlePrimarySelect,
-      isInteractive,
       itemType,
       onOpenProfile,
       openPostDetail,

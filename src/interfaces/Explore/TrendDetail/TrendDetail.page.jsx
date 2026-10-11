@@ -2,7 +2,7 @@ import styles from "./TrendDetail.module.css";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import TrendDetailAside from "./parts/TrendDetailAside/TrendDetailAside";
 import { TabsNav } from "@/components/menus/TabsNav";
-import { POST_ITEM_TYPE, PostItemList, NewsDetailPanel } from "@/components/posts";
+import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
 import IconButton from "@/components/uiUtils/IconButton";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
@@ -19,7 +19,6 @@ import useTrendDetailController, { TREND_DETAIL_CONVERSATION_TABS } from "./hook
 export default function TrendDetailPage({
   trendId,
   onCloseTrend,
-  initialSelectedNewsId = null,
   initialScrollTop = 0,
   onRememberState,
 }) {
@@ -30,7 +29,6 @@ export default function TrendDetailPage({
     lastUpdatedLabel,
     asideRef,
     contentRegionRef,
-    detailConversationMode,
     detailNarrative,
     featuredVoices,
     handleAddNews,
@@ -47,19 +45,17 @@ export default function TrendDetailPage({
     orderedNews,
     resolvedTrend,
     scrollAreaRef,
-    selectedNews,
     setInlineComposerVisible,
     trendPostBehaviorContract,
     trendNews,
   } = useTrendDetailController({
     trendId,
     onCloseTrend,
-    initialSelectedNewsId,
     initialScrollTop,
     onRememberState,
   });
 
-  const trendDetailMain = !selectedNews ? (
+  const trendDetailMain = (
     <section
       className={styles.detailMain}
       aria-label={
@@ -69,89 +65,71 @@ export default function TrendDetailPage({
       }
     >
       <div className={styles.scrollArea} ref={scrollAreaRef}>
-                      <header className={styles.detailHeader}>
-                        <IconButton
-                          className={styles.backButton}
-                          icon="fa-solid fa-arrow-left"
-                          label={t("explore.backToExplore", {}, "Back to explore")}
-                          onClick={handleBack}
-                        />
-                        <div className={styles.headerContent}>
-                          <h1 className={styles.detailTitle}>
-                            {resolvedTrend ? resolvedTrend.topic : t("explore.trendNotFoundTitle", {}, "Trend not found")}
-                          </h1>
-                          {resolvedTrend ? (
-                            <div className={styles.detailMeta}>
-                              <span>{lastUpdatedLabel}</span>
-                              {activityLabel ? <span className={styles.detailMetaSeparator} aria-hidden="true">·</span> : null}
-                              {activityLabel ? <span>{activityLabel}</span> : null}
-                            </div>
-                          ) : null}
-                        </div>
-                      </header>
+        <header className={styles.detailHeader}>
+          <IconButton
+            className={styles.backButton}
+            icon="fa-solid fa-arrow-left"
+            label={t("explore.backToExplore", {}, "Back to explore")}
+            onClick={handleBack}
+          />
+          <div className={styles.headerContent}>
+            <h1 className={styles.detailTitle}>
+              {resolvedTrend ? resolvedTrend.topic : t("explore.trendNotFoundTitle", {}, "Trend not found")}
+            </h1>
+            {resolvedTrend ? (
+              <div className={styles.detailMeta}>
+                <span>{lastUpdatedLabel}</span>
+                {activityLabel ? <span className={styles.detailMetaSeparator} aria-hidden="true">·</span> : null}
+                {activityLabel ? <span>{activityLabel}</span> : null}
+              </div>
+            ) : null}
+          </div>
+        </header>
 
-                      {resolvedTrend ? (
-                        <div className={styles.detailBody}>
-                          {detailNarrative.map((paragraph, index) => (
-                            <p key={`${resolvedTrend.id}-paragraph-${index}`}>{paragraph}</p>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className={styles.detailBodyFallback}>
-                          {t("explore.trendNotFoundMessage", {}, "We couldn't find information about the selected trend.")}
-                        </p>
-                      )}
+        {resolvedTrend ? (
+          <div className={styles.detailBody}>
+            {detailNarrative.map((paragraph, index) => (
+              <p key={`${resolvedTrend.id}-paragraph-${index}`}>{paragraph}</p>
+            ))}
+          </div>
+        ) : (
+          <p className={styles.detailBodyFallback}>
+            {t("explore.trendNotFoundMessage", {}, "We couldn't find information about the selected trend.")}
+          </p>
+        )}
 
-                      {trendNews.length > 0 ? (
-                        <section
-                          className={styles.detailNews}
-                          aria-label={t("explore.trendRelatedPostsLabel", {}, "Posts linked to the trend")}
-                        >
-                          <header className={styles.newsHeader}>
-                            <h2 className={styles.newsTitle}>{t("explore.conversationTitle", {}, "Conversation")}</h2>
-                            <TabsNav
-                              ariaLabel={t("explore.trendPostsFilterAria", {}, "Trend posts filter")}
-                              className={styles.newsTabs}
-                              tabs={TREND_DETAIL_CONVERSATION_TABS}
-                              activeTab={activeConversationTab}
-                              onTabChange={(tabId) => handleChangeConversationTab(tabId)}
-                            />
-                          </header>
+        {trendNews.length > 0 ? (
+          <section
+            className={styles.detailNews}
+            aria-label={t("explore.trendRelatedPostsLabel", {}, "Posts linked to the trend")}
+          >
+            <header className={styles.newsHeader}>
+              <h2 className={styles.newsTitle}>{t("explore.conversationTitle", {}, "Conversation")}</h2>
+              <TabsNav
+                ariaLabel={t("explore.trendPostsFilterAria", {}, "Trend posts filter")}
+                className={styles.newsTabs}
+                tabs={TREND_DETAIL_CONVERSATION_TABS}
+                activeTab={activeConversationTab}
+                onTabChange={(tabId) => handleChangeConversationTab(tabId)}
+              />
+            </header>
 
-                          <div className={styles.newsBody}>
-                            <PostItemList
-                              type={POST_ITEM_TYPE.news}
-                              items={orderedNews}
-                              showEmptyState={false}
-                              postBehaviorContract={{
-                                ...trendPostBehaviorContract,
-                                onOpenProfile: handleProfileOpen,
-                              }}
-                              onEditNews={handleEditNews}
-                            />
-                          </div>
-                        </section>
-                      ) : null}
+            <div className={styles.newsBody}>
+              <PostItemList
+                type={POST_ITEM_TYPE.news}
+                items={orderedNews}
+                showEmptyState={false}
+                postBehaviorContract={{
+                  ...trendPostBehaviorContract,
+                  onOpenProfile: handleProfileOpen,
+                }}
+                onEditNews={handleEditNews}
+              />
+            </div>
+          </section>
+        ) : null}
       </div>
     </section>
-  ) : (
-    <NewsDetailPanel
-      news={selectedNews}
-      title={t("explore.newsTitle", {}, "News")}
-      onBack={handleCloseNewsDetail}
-      backButtonAriaLabel={t("explore.backToTrendConversation", {}, "Back to the trend conversation")}
-      showReplyButton={!isInlineComposerVisible}
-      onReply={handleFocusInlineComposer}
-      onEditNews={handleEditNews}
-      contentComponentProps={{
-        onOpenReply: handleFocusInlineComposer,
-        inlineComposerRef,
-        onComposerVisibilityChange: setInlineComposerVisible,
-      }}
-      visibilityRootRef={contentRegionRef}
-      initialConversationMode={detailConversationMode}
-      autoFocusComposer={detailConversationMode === "contribution"}
-    />
   );
 
   const trendDetailAside = (

@@ -117,4 +117,19 @@ describe("ProfilePostAdapter", () => {
     contract.onOpenProfile({ handle: "@radardeportivo" });
     expect(onOpenProfile).toHaveBeenCalledWith({ handle: "@radardeportivo" });
   });
+
+  it("routed-only: returns null when openPostDetail is unavailable (no fallback)", () => {
+    const openPostDetail = null;
+    const contract = createProfilePostBehaviorContract({
+      entityType: "news",
+      openPostDetail,
+      resolveRouteContext: () => routeContext,
+      originPath: "/@radardeportivo/tabs/news",
+    });
+    const news = { id: "profile-news-1" };
+
+    const result = contract.onOpenDetail(news);
+
+    expect(result).toBe(false);
+  });
 });

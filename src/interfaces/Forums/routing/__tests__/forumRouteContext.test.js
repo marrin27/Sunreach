@@ -19,7 +19,7 @@ describe("forumRouteContext", () => {
         entity: { id: "news-1", forumId: "alertas-urbanas-en-tiempo-real" },
       })
     ).toEqual({
-      forum: "alertas+urbanas+en+tiempo+real",
+      forum: "real-time+urban+alerts",
       scopeType: "forum",
     });
   });

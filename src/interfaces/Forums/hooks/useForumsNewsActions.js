@@ -5,34 +5,19 @@ import { resolveForumRouteContext } from "../routing/forumRouteContext";
 /**
  * Builds post behavior handlers for Forum detail news and opinion lists.
  *
- * The hook bridges older local detail selection with the newer post navigation
- * contract. Forum route context is derived before opening so forum-only content
- * keeps forum-scoped URLs.
+ * Forum route context is derived before opening so forum-only content
+ * keeps forum-scoped URLs. Routed-only: no local fallback detail handlers.
  *
  * @param {Object} config - Forum post action dependencies.
  * @param {Object|null} config.activeForum - Active forum record.
- * @param {Function} config.closeOpinionDetail - Local opinion close handler.
- * @param {Function} config.closeNewsDetail - Local news close handler.
- * @param {Function} config.openOpinionDetail - Local opinion fallback open handler.
- * @param {Function} config.openNewsDetail - Local news fallback open handler.
- * @param {Function} config.rememberForumsState - Persists Forums view state.
- * @param {Function} config.setSelectedNewsId - Selected news setter.
- * @param {Function} config.setSelectedOpinionId - Selected opinion setter.
- * @param {Function} config.closePostDetail - Post navigation close handler.
  * @param {Function} config.openPostDetail - Post navigation open handler.
+ * @param {Function} config.rememberForumsState - Persists Forums view state.
  * @returns {Object} Selection handlers and post behavior contracts.
  */
 export default function useForumsNewsActions({
   activeForum,
-  closeOpinionDetail,
-  closeNewsDetail,
-  openOpinionDetail,
-  openNewsDetail,
-  rememberForumsState,
-  setSelectedNewsId,
-  setSelectedOpinionId,
-  closePostDetail,
   openPostDetail,
+  rememberForumsState,
 }) {
   const buildForumRouteContext = useCallback(
     (entity = null) => resolveForumRouteContext({ activeForum, entity }),
@@ -45,13 +30,8 @@ export default function useForumsNewsActions({
         entityType: "opinion",
         openPostDetail,
         resolveRouteContext: buildForumRouteContext,
-        onFallbackDetail: (opinion) => openOpinionDetail(opinion.id),
-        afterOpen: (opinion) => {
-          setSelectedNewsId(null);
-          rememberForumsState({ selectedNewsId: null, selectedOpinionId: opinion.id });
-        },
       }),
-    [buildForumRouteContext, openPostDetail, openOpinionDetail, rememberForumsState, setSelectedNewsId]
+    [buildForumRouteContext, openPostDetail]
   );
 
   const handleSelectOpinion = useCallback(
@@ -59,16 +39,7 @@ export default function useForumsNewsActions({
     [forumOpinionPostBehaviorContract]
   );
 
-  const handleCloseHomePostNewsDetail = useCallback(() => {
-    closePostDetail?.();
-    closeNewsDetail();
-    rememberForumsState({ selectedNewsId: null });
-  }, [closePostDetail, closeNewsDetail, rememberForumsState]);
-
-  const handleCloseOpinionDetail = useCallback(() => {
-    closeOpinionDetail();
-    rememberForumsState({ selectedOpinionId: null });
-  }, [closeOpinionDetail, rememberForumsState]);
+  const handleCloseOpinionDetail = useCallback(() => {}, [rememberForumsState]);
 
   const forumNewsPostBehaviorContract = useMemo(
     () =>
@@ -76,21 +47,8 @@ export default function useForumsNewsActions({
         entityType: "news",
         openPostDetail,
         resolveRouteContext: buildForumRouteContext,
-        onFallbackDetail: (news) => openNewsDetail(news.id),
-        afterOpen: () => {
-          setSelectedOpinionId(null);
-          setSelectedNewsId(null);
-          rememberForumsState({ selectedNewsId: null, selectedOpinionId: null });
-        },
       }),
-    [
-      buildForumRouteContext,
-      openPostDetail,
-      openNewsDetail,
-      rememberForumsState,
-      setSelectedNewsId,
-      setSelectedOpinionId,
-    ]
+    [buildForumRouteContext, openPostDetail]
   );
 
   const handleSelectNews = useCallback(
@@ -101,10 +59,9 @@ export default function useForumsNewsActions({
     [forumNewsPostBehaviorContract]
   );
 
-  const handleCloseNewsDetail = useCallback(() => {
-    setSelectedNewsId(null);
-    rememberForumsState({ selectedNewsId: null });
-  }, [rememberForumsState, setSelectedNewsId]);
+  const handleCloseHomePostNewsDetail = useCallback(() => {}, [rememberForumsState]);
+
+  const handleCloseNewsDetail = useCallback(() => {}, [rememberForumsState]);
 
   return {
     handleSelectOpinion,

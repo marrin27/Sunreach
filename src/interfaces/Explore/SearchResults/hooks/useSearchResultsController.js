@@ -22,7 +22,6 @@ import { useExploreSearchContext } from "@/interfaces/Explore/SearchResults/cont
 import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
-import useDetailSelection from "@/hooks/useDetailSelection";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useProfileNavigation from "@/hooks/useProfileNavigation";
 import useQueryHydration from "@/hooks/useQueryHydration";
@@ -61,7 +60,6 @@ export default function useSearchResultsController() {
   } = useExploreSearchContext();
   const viewStateScope = useViewStateScope();
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
-  const resolvedInitialSelectedNewsId = viewStateScope?.initialSelectedNewsId ?? null;
   const resolvedInitialSearchQuery = viewStateScope?.initialSearchQuery ?? "";
   const resolvedRememberState = viewStateScope?.onRememberState;
   const {
@@ -73,13 +71,6 @@ export default function useSearchResultsController() {
   const resultsScrollRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
-  const {
-    selectedId: selectedNewsId,
-    setSelectedId: setSelectedNewsId,
-    detailConversationMode,
-    openDetail,
-    closeDetail,
-  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
   const { openPostDetail } = usePostInteraction();
   const [searchPeopleResults, setSearchPeopleResults] = useState(SEARCH_PEOPLE_RESULTS);
   const [searchNewsResults, setSearchNewsResults] = useState(SEARCH_NEWS_RESULTS);
@@ -89,7 +80,7 @@ export default function useSearchResultsController() {
     useScrollRestore({
       scrollContainerRef: resultsScrollRef,
       initialScrollTop: resolvedInitialScrollTop,
-      isDetailOpen: !!selectedNewsId,
+      isDetailOpen: false,
     });
   const { hydrateOncePerEntity } = useQueryHydration({
     entityId: resolvedInitialSearchQuery || "search-results",
@@ -145,28 +136,6 @@ export default function useSearchResultsController() {
     [activeResultSet, activeTab]
   );
 
-  const selectedNews = useMemo(() => {
-    if (!selectedNewsId) {
-      return null;
-    }
-
-    return (activeResultSet.news ?? []).find((news) => news.id === selectedNewsId) ?? null;
-  }, [activeResultSet, selectedNewsId]);
-
-  useEffect(() => {
-    if (!selectedNewsId) {
-      return;
-    }
-
-    const stillExists = Object.values(searchDataset).some((set) =>
-      (set.news ?? []).some((news) => news.id === selectedNewsId)
-    );
-
-    if (!stillExists) {
-      setSelectedNewsId(null);
-    }
-  }, [activeTab, searchDataset, selectedNewsId, setSelectedNewsId]);
-
   const handleSubmit = useCallback(
     (event) => {
       event.preventDefault();
@@ -209,7 +178,6 @@ export default function useSearchResultsController() {
     onRememberState: resolvedRememberState,
     getBasePayload: () => ({
       activeTab,
-      selectedNewsId,
       searchQuery: submittedQuery,
     }),
   });
@@ -225,9 +193,8 @@ export default function useSearchResultsController() {
         openPostDetail,
         originPath: buildSearchResultsPath(submittedQuery),
         rememberSearchState,
-        onFallbackDetail: (news, options = {}) => openDetail(news.id, options),
       }),
-    [openDetail, openPostDetail, rememberSearchState, submittedQuery]
+    [openPostDetail, rememberSearchState, submittedQuery]
   );
   const postBehaviorContract = useMemo(
     () => ({
@@ -236,10 +203,6 @@ export default function useSearchResultsController() {
     }),
     [handleProfileOpen, searchResultsPostBehaviorContract]
   );
-
-  const handleCloseNewsDetail = useCallback(() => {
-    closeDetail();
-  }, [closeDetail]);
 
   const handleEditNews = useCallback(() => {}, []);
 
@@ -281,12 +244,9 @@ export default function useSearchResultsController() {
     results: {
       activeResultSet,
       activeSections,
-      selectedNews,
-      detailConversationMode,
     },
     post: {
       postBehaviorContract,
-      handleCloseNewsDetail,
       handleEditNews,
     },
     sidebarActions: {
@@ -303,4 +263,3 @@ export default function useSearchResultsController() {
     },
   };
 }
-

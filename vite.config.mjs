@@ -75,6 +75,7 @@ export default defineConfig(({ mode }) => {
     VITE_API_MODE: env.VITE_API_MODE,
     VITE_API_URL: env.VITE_API_URL,
     VITE_DEFAULT_LANGUAGE: env.VITE_DEFAULT_LANGUAGE,
+    VITE_MOCK_DOMAINS: env.VITE_MOCK_DOMAINS,
   };
 
   const isDev = mode !== "production";

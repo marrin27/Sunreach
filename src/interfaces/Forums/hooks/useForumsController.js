@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { getForumByRouteOrId } from "@/features/forums/repositories";
-import {FORUMS_MAIN_TABS, FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
-import {FORUMS_FEATURED_SOURCES} from "@/features/forums/repositories";
+import { FORUMS_MAIN_TABS, FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
+import { FORUMS_FEATURED_SOURCES } from "@/features/forums/repositories";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
-import useDetailSelection from "@/hooks/useDetailSelection";
 import useRememberState from "@/hooks/useRememberState";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
@@ -26,7 +25,6 @@ import useForumsDerivedData from "./useForumsDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForumsForumActions from "./useForumsForumActions";
 import useForumsNewsActions from "./useForumsNewsActions";
-import useForumsHydration from "./useForumsHydration";
 import { getForumRoleLabel } from "../model/forumRoleLabels";
 import {
   buildForumsTabPath,
@@ -50,8 +48,6 @@ import { appendReturnToQuery } from "@/application/routing/query";
  * @param {number} [config.initialScrollTop=0] - Initial scroll position.
  * @param {string} [config.initialActiveTab="home"] - Initial Forums overview tab.
  * @param {string|null} [config.initialActiveForumId=null] - Initial active forum id.
- * @param {string|null} [config.initialSelectedOpinionId=null] - Initial selected opinion id.
- * @param {string|null} [config.initialSelectedNewsId=null] - Initial selected news id.
  * @param {string} [config.initialActiveForumTab="opinions"] - Initial Forum detail tab.
  * @param {string} [config.initialActiveTopicFilter="for-you"] - Initial topic filter id.
  * @returns {Object} Grouped refs, navigation, filters, detail selection, and editor state.
@@ -64,23 +60,19 @@ export default function useForumsController({
   initialScrollTop = 0,
   initialActiveTab = "home",
   initialActiveForumId = null,
-  initialSelectedOpinionId = null,
-  initialSelectedNewsId = null,
   initialActiveForumTab = "opinions",
   initialActiveTopicFilter = "for-you",
 }) {
   const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
   const { t } = useI18n();
   const { showFeedback } = useFeedback();
-  const { closePostDetail, openPostDetail } = usePostInteraction();
+  const { openPostDetail } = usePostInteraction();
   const viewStateScope = useViewStateScope();
 
   const scopedInitials = resolveViewStateScopeInitials(viewStateScope, {
     initialScrollTop,
     initialActiveTab,
     initialActiveForumId,
-    initialSelectedOpinionId,
-    initialSelectedNewsId,
     initialActiveForumTab,
     initialActiveTopicFilter,
     onRememberState,
@@ -89,8 +81,6 @@ export default function useForumsController({
   const resolvedInitialScrollTop = scopedInitials.initialScrollTop;
   const resolvedInitialActiveTab = scopedInitials.initialActiveTab;
   const resolvedInitialActiveForumId = scopedInitials.initialActiveForumId;
-  const resolvedInitialSelectedOpinionId = scopedInitials.initialSelectedOpinionId;
-  const resolvedInitialSelectedNewsId = scopedInitials.initialSelectedNewsId;
   const resolvedInitialActiveForumTab = normalizeForumDetailTab(scopedInitials.initialActiveForumTab);
   const resolvedInitialActiveTopicFilter = scopedInitials.initialActiveTopicFilter ?? "for-you";
   const resolvedRememberState = scopedInitials.onRememberState;
@@ -102,20 +92,6 @@ export default function useForumsController({
   const asideRef = useRef(null);
   const forumBannerFileInputRef = useRef(null);
 
-  const {
-    selectedId: selectedOpinionId,
-    setSelectedId: setSelectedOpinionId,
-    openDetail: openOpinionDetail,
-    closeDetail: closeOpinionDetail,
-  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedOpinionId });
-
-  const {
-    selectedId: selectedNewsId,
-    setSelectedId: setSelectedNewsId,
-    detailConversationMode: newsDetailConversationMode,
-    openDetail: openNewsDetail,
-    closeDetail: closeNewsDetail,
-  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
   const [activeTab, setActiveTab] = useState(normalizeForumsOverviewTab(resolvedInitialActiveTab));
   const [activeForumId, setActiveForumId] = useState(resolvedInitialActiveForumId);
   const [searchValue, setSearchValue] = useState("");
@@ -125,24 +101,6 @@ export default function useForumsController({
   const [forumContentVersion, setForumContentVersion] = useState(0);
 
   const hydratedRouteRef = useRef(null);
-
-  useForumsHydration({
-    routeIdentity,
-    resolvedInitialSelectedOpinionId,
-    resolvedInitialSelectedNewsId,
-    setSelectedOpinionId,
-    setSelectedNewsId,
-    hydratedRouteRef,
-    resolvedInitialActiveTab,
-    resolvedInitialActiveForumId,
-    normalizeForumsOverviewTab,
-    hydratedTabRef,
-    setActiveTab,
-    setActiveForumId,
-    resolvedInitialActiveTopicFilter,
-    setActiveTopicFilter,
-  });
-
 
   const currentUserHandle = useMemo(() => normalizeUserHandle(getCurrentUser()?.handle), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
@@ -167,7 +125,7 @@ export default function useForumsController({
   const { rememberState: rememberForumsStateHook, didRememberRef } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop: resolvedInitialScrollTop,
-    isDetailOpen: !!selectedNewsId || !!selectedOpinionId,
+    isDetailOpen: false,
   });
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
@@ -177,7 +135,6 @@ export default function useForumsController({
     activeForumPost,
     postForumItems,
     homePostNews,
-    selectedHomeNews,
     suggestedForums,
     searchedForums,
     activeForum,
@@ -193,12 +150,12 @@ export default function useForumsController({
     activeTopicFilter,
     activeTab,
     submittedSearchQuery,
-    selectedNewsId,
+    selectedNewsId: null,
     activeForumId,
   });
 
   useEffect(() => {
-    if (activeForumId && !activeForum) {      
+    if (activeForumId && !activeForum) {
       setActiveForumId(null);
     }
   }, [activeForum, activeForumId, routeIdentity]);
@@ -223,8 +180,6 @@ export default function useForumsController({
       activeForumId,
       activeTopicFilter,
       activeForumTab: resolvedInitialActiveForumTab,
-      selectedNewsId,
-      selectedOpinionId,
     }),
   });
 
@@ -279,9 +234,8 @@ export default function useForumsController({
     rememberForumsState,
     setActiveForumId,
     setActiveTab,
-    setSelectedOpinionId,
-    setSelectedNewsId,
     setForumContentVersion,
+    setForumLimitNotice,
     showFeedback,
   });
 
@@ -289,14 +243,16 @@ export default function useForumsController({
     const targetForum = forumId ? getForumByRouteOrId(forumId) ?? activeForum ?? null : null;
     const targetPath = targetForum
       ? appendReturnToQuery(buildForumPath(targetForum.routeId ?? targetForum.id), currentPathForReturn)
-      : detailReturnPath;    onNavigatePath?.(targetPath);
+      : detailReturnPath;
+    onNavigatePath?.(targetPath);
   }, [activeForum, currentPathForReturn, detailReturnPath, onNavigatePath]);
 
   const handleTabRouteChange = useCallback(
     (tabId, topicId = null) => {
       const targetPath = buildForumsTabPath(tabId, {
         topicId: tabId === "suggested" ? topicId ?? activeTopicFilter : null,
-      });      if (targetPath) {
+      });
+      if (targetPath) {
         onNavigatePath?.(targetPath);
       }
     },
@@ -326,7 +282,6 @@ export default function useForumsController({
     onNavigatePath?.(targetPath);
   }, [onNavigatePath]);
 
-
   const {
     handleOpenForumDetail,
     handleToggleForumMembership,
@@ -344,8 +299,6 @@ export default function useForumsController({
     setForumContentVersion,
     setForumLimitNotice,
     setSearchValue,
-    setSelectedNewsId,
-    setSelectedOpinionId,
     setSubmittedSearchQuery,
     onForumRouteChange: handleForumRouteChange,
     onTabRouteChange: handleTabRouteChange,
@@ -371,20 +324,12 @@ export default function useForumsController({
     handleCloseOpinionDetail,
     handleCloseHomePostNewsDetail,
     handleSelectNews,
-    handleCloseNewsDetail,
     forumOpinionPostBehaviorContract,
     forumNewsPostBehaviorContract,
   } = useForumsNewsActions({
     activeForum,
-    closeOpinionDetail,
-    closeNewsDetail,
-    openOpinionDetail,
-    openNewsDetail,
-    rememberForumsState,
-    setSelectedNewsId,
-    setSelectedOpinionId,
-    closePostDetail,
     openPostDetail,
+    rememberForumsState,
   });
 
   const handleRequestForumCommunication = useCallback(
@@ -413,14 +358,11 @@ export default function useForumsController({
         communicationItems: activeForumCommunications,
         currentUserForumRole: currentForumRole,
         onBack: handleCloseForumDetail,
-        selectedOpinionId,
-        selectedNewsId,
         onSelectOpinion: handleSelectOpinion,
         opinionPostBehaviorContract: forumOpinionPostBehaviorContract,
         onCloseOpinionDetail: handleCloseOpinionDetail,
         onSelectNews: handleSelectNews,
         newsPostBehaviorContract: forumNewsPostBehaviorContract,
-        onCloseNewsDetail: handleCloseNewsDetail,
         visibilityRootRef: scrollContainerRef,
         onToggleMembership: handleToggleForumMembership,
         onRequestForumCommunication: handleRequestForumCommunication,
@@ -482,11 +424,8 @@ export default function useForumsController({
       suggestedForums,
       searchedForums,
       homePostNews,
-      selectedHomeNews,
-      newsDetailConversationMode,
       forumDetailContextValue,
       handleOpenForumDetail,
-      handleCloseHomePostNewsDetail,
       handleOpenCreateForumModal,
     },
     editorState: forumEditorState,

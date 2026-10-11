@@ -5,7 +5,6 @@ import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
-import useDetailSelection from "@/hooks/useDetailSelection";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useRememberState from "@/hooks/useRememberState";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
@@ -42,7 +41,6 @@ export default function useListsController({ onNavigatePath } = {}) {
   const viewStateScope = useViewStateScope();
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
   const resolvedInitialActiveListId = viewStateScope?.initialActiveListId ?? null;
-  const resolvedInitialSelectedNewsId = viewStateScope?.initialSelectedNewsId ?? null;
   const resolvedRememberState = viewStateScope?.onRememberState;
 
   const refs = {
@@ -55,15 +53,6 @@ export default function useListsController({ onNavigatePath } = {}) {
   const { closePostDetail, openPostDetail } = usePostInteraction();
 
   const [activeListId, setActiveListId] = useState(resolvedInitialActiveListId);
-  const {
-    selectedId: selectedNewsId,
-    setSelectedId: setSelectedNewsId,
-    detailConversationMode,
-    openDetail,
-    openContribution,
-    closeDetail,
-  } = useDetailSelection({ initialSelectedId: resolvedInitialSelectedNewsId });
-
   const [listSearchValue, setListSearchValue] = useState("");
   const { isBulkDeleteMode, selectedListIds, startBulkDelete, cancelBulkDelete, toggleListSelection } =
     useListSelection();
@@ -82,14 +71,14 @@ export default function useListsController({ onNavigatePath } = {}) {
   const derivedData = useListsDerivedData({
     lists,
     activeListId,
-    selectedNewsId,
+    selectedNewsId: null,
     listSearchValue,
   });
 
   const { rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
     scrollContainerRef: refs.scrollContainerRef,
     initialScrollTop: resolvedInitialScrollTop,
-    isDetailOpen: !!derivedData.selectedNews,
+    isDetailOpen: false,
   });
 
   useParallelAsideScroll({ asideRef: refs.asideRef, scrollContainerRef: refs.scrollContainerRef });
@@ -98,7 +87,7 @@ export default function useListsController({ onNavigatePath } = {}) {
     rememberState: rememberSnapshotHook,
     didRememberRef,
     onRememberState: resolvedRememberState,
-    getBasePayload: () => ({ scrollTop: undefined, activeListId, selectedNewsId }),
+    getBasePayload: () => ({ scrollTop: undefined, activeListId }),
   });
 
   usePersistOnUnmount({ didRememberRef, persist: rememberSnapshot });
@@ -116,22 +105,18 @@ export default function useListsController({ onNavigatePath } = {}) {
   const detailActions = useListsDetailActions({
     activeList: derivedData.activeList,
     activeListId,
-    closeDetail,
     closeListEditorModal,
     closeListMenu,
     createList,
     editValues,
     editingList,
     isCreatingList,
-    openDetail,
-    openContribution,
     onNavigatePath,
     removeList,
     rememberSnapshot,
     selectedListIds,
     setActiveListId,
     setEditValues,
-    setSelectedNewsId,
     showFeedback,
     updateList,
     cancelBulkDelete,
@@ -142,12 +127,9 @@ export default function useListsController({ onNavigatePath } = {}) {
       closeListMenu();
       onNavigatePath?.(buildListPath(listId));
       setActiveListId(listId);
-      setSelectedNewsId(null);
-      // Opening a list is both a route change and a state change. Persist a
-      // top-of-detail snapshot so returning does not restore overview scroll.
-      rememberSnapshot({ activeListId: listId, selectedNewsId: null, scrollTop: 0 });
+      rememberSnapshot({ activeListId: listId, scrollTop: 0 });
     },
-    [closeListMenu, onNavigatePath, rememberSnapshot, setSelectedNewsId]
+    [closeListMenu, onNavigatePath, rememberSnapshot, setActiveListId]
   );
 
   const handleEditNews = useCallback(
@@ -170,14 +152,8 @@ export default function useListsController({ onNavigatePath } = {}) {
       createListDetailPostBehaviorContract({
         openPostDetail,
         originPath: activeListOriginPath,
-        onFallbackDetail: detailActions.handleSelectNews,
-        // Keep local selected-news state synchronized even when routed detail
-        // succeeds, because the same controller also renders embedded fallback.
-        afterOpen: (news, options = {}) => {
-          detailActions.handleSelectNews(news, options);
-        },
       }),
-    [activeListOriginPath, detailActions, openPostDetail]
+    [activeListOriginPath, openPostDetail]
   );
 
   const listsPostBehaviorContract = useMemo(
@@ -194,12 +170,6 @@ export default function useListsController({ onNavigatePath } = {}) {
     [onSubmitGlobalSearch]
   );
 
-  // ListDetailPostAdapter handles card-click via postBehaviorContract.onOpenDetail.
-  // External opens fall through to openPostDetail routed in the provider.
-  // AddNewsToList keeps embedded preview via AddNewsToListPostAdapter.
-
-  // Context keeps ListDetail parts independent from Lists.page while avoiding a
-  // long prop chain through the header and news sections.
   const listDetailContextValue = {
     onBack: detailActions.handleBackToOverview,
     postBehaviorContract: listDetailPostBehaviorContract,
@@ -228,8 +198,6 @@ export default function useListsController({ onNavigatePath } = {}) {
         openPostDetail,
         originPath: buildListPath(detailActions.addNewsState.addingNewsForList?.routeId ?? detailActions.addNewsState.addingNewsForList?.id),
         onPreviewNews: (news, options = {}) => {
-          // Add-news search results preview locally instead of taking over the
-          // whole Lists route; the target list must remain in context.
           detailActions.setLocalSelectedAddNewsNews(news);
           detailActions.setLocalAddNewsConversationMode(
             options.conversationMode === "contribution" ? "contribution" : "comments"
@@ -239,15 +207,8 @@ export default function useListsController({ onNavigatePath } = {}) {
     [detailActions, openPostDetail]
   );
 
-  const handleCloseSelectedNewsDetail = useCallback(() => {
-    closePostDetail?.();
-    detailActions.closeDetail();
-    rememberSnapshot({ selectedNewsId: null });
-  }, [closePostDetail, detailActions, rememberSnapshot]);
-
   const addNewsToListContextValue = {
     onBack: () => {
-      // Leaving add-news clears both the target list and any local preview state.
       detailActions.setLocalAddingNewsForList(null);
       detailActions.setLocalSelectedAddNewsNews(null);
       rememberSnapshot({ addingNewsForList: null });
@@ -282,13 +243,9 @@ export default function useListsController({ onNavigatePath } = {}) {
     openCreate,
     openEdit,
     handleOpenList,
-    selectedNewsId,
-    setSelectedNewsId,
-    detailConversationMode,
     rememberSnapshot,
     listsPostBehaviorContract,
     listDetailContextValue,
     addNewsToListContextValue,
-    handleCloseSelectedNewsDetail,
   };
 }

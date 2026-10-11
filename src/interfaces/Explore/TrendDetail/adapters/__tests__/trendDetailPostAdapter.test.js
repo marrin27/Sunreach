@@ -43,4 +43,34 @@ describe("trendDetailPostAdapter", () => {
       },
     });
   });
+
+  it("routed-only: returns null when openPostDetail is unavailable (no fallback)", () => {
+    const openPostDetail = null; // Provider not present
+    const contract = createTrendDetailPostBehaviorContract({
+      openPostDetail,
+      originPath: "/explore/trend/clima",
+      rememberTrendState: jest.fn(),
+    });
+    const news = { id: "trend-news-1" };
+
+    const result = contract.onOpenDetail(news);
+
+    expect(result).toBe(false);
+  });
+
+  it("calls beforeOpen hook before opening detail", () => {
+    const openPostDetail = jest.fn(() => ({ opened: true }));
+    const beforeOpen = jest.fn();
+    const contract = createTrendDetailPostBehaviorContract({
+      openPostDetail,
+      originPath: "/explore/trend/clima",
+      rememberTrendState: jest.fn(),
+      beforeOpen,
+    });
+    const news = { id: "trend-news-1" };
+
+    contract.onOpenDetail(news);
+
+    expect(beforeOpen).toHaveBeenCalledWith(news, {});
+  });
 });

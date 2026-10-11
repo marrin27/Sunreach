@@ -45,89 +45,87 @@ function inferMediaType(candidate, resolvedUrl) {
 }
 
 /**
- * Resolves the best URL field from a media candidate.
+ * Resolves the URL field from a media candidate.
+ * Requires explicit `url` field - no fallback chains.
  *
- * @param {string|Object} candidate - Raw media candidate.
- * @returns {string} Media URL or empty string.
+ * @param {Object} candidate - Media candidate object (must have `url`).
+ * @returns {string} Media URL.
+ * @throws {Error} When candidate is not an object or lacks `url`.
  */
 export function resolveMediaUrl(candidate) {
-  if (typeof candidate === "string") {
-    return candidate;
-  }
-
   if (!isObject(candidate)) {
-    return "";
+    throw new Error("Media candidate must be an object with a `url` field");
   }
 
-  return candidate.url ?? candidate.previewUrl ?? candidate.src ?? candidate.poster ?? "";
+  if (!candidate.url || typeof candidate.url !== "string") {
+    throw new Error("Media candidate must have a non-empty string `url` field");
+  }
+
+  return candidate.url;
 }
 
 /**
  * Normalizes one media candidate into the shared post media contract.
+ * Requires `url` and `id` on input - no fallback chains.
  *
- * @param {string|Object} candidate - Raw media candidate.
+ * @param {Object} candidate - Media candidate (must have `url` and `id`).
  * @param {Object} [options={}] - Normalization options.
- * @param {string} options.idFallback - Fallback id when candidate lacks one.
- * @param {string} [options.defaultAlt="Contenido adjunto"] - Fallback alt text.
- * @returns {Object|null} Normalized media item or null without URL.
+ * @param {string} [options.defaultAlt="Contenido adjunto"] - Fallback alt text when not provided.
+ * @param {string} [options.id] - Optional id to override candidate.id.
+ * @returns {Object} Normalized media item.
+ * @throws {Error} When candidate lacks required `url` or `id`.
  */
 export function normalizeMediaItem(candidate, options = {}) {
-  const { idFallback, defaultAlt = "Contenido adjunto" } = options;
+  const { defaultAlt = "Contenido adjunto", id } = options;
+
+  if (!isObject(candidate)) {
+    throw new Error("Media candidate must be an object");
+  }
+
   const url = resolveMediaUrl(candidate);
 
-  if (!url) {
-    return null;
+  if (!id && !candidate.id) {
+    throw new Error("Media candidate must have an `id` field");
   }
 
   const type = inferMediaType(candidate, url);
 
   return {
-    id: (isObject(candidate) ? candidate.id : null) ?? idFallback,
+    id: id ?? candidate.id,
     url,
-    alt: (isObject(candidate) ? candidate.alt : null) ?? defaultAlt,
+    alt: candidate.alt ?? defaultAlt,
     type,
-    poster: isObject(candidate)
-      ? candidate.poster ?? candidate.thumbnail ?? candidate.previewUrl ?? null
-      : null,
-    aspectRatio: isObject(candidate) ? candidate.aspectRatio ?? null : null,
-    objectFit: isObject(candidate) ? candidate.objectFit ?? null : null,
+    poster: candidate.poster ?? null,
+    aspectRatio: candidate.aspectRatio ?? null,
+    objectFit: candidate.objectFit ?? null,
   };
 }
 
 /**
  * Normalizes one or many media candidates.
  *
- * @param {Array|string|Object} input - Media candidate or candidates.
+ * @param {Array|Object} input - Media candidate or candidates.
  * @param {Object} [options={}] - Normalization options.
  * @param {Function} options.idFactory - Optional id factory by candidate/index.
  * @returns {Array<Object>} Normalized media items.
  */
 export function normalizeMediaCollection(input, options = {}) {
+  const { idFactory } = options;
   const mediaItems = Array.isArray(input) ? input : input ? [input] : [];
 
   return mediaItems
-    .map((candidate, index) =>
-      normalizeMediaItem(candidate, {
-        ...options,
-        idFallback:
-          typeof options.idFactory === "function"
-            ? options.idFactory(candidate, index)
-            : options.idFallback,
-      })
-    )
+    .map((candidate, index) => {
+      const itemOptions = { ...options };
+      if (typeof idFactory === "function") {
+        itemOptions.id = idFactory(candidate, index);
+      }
+      return normalizeMediaItem(candidate, itemOptions);
+    })
     .filter(Boolean);
 }
 
 /**
  * Applies the shared post-detail media contract to a news-shaped entity.
- *
- * `buildInlineMediaItems` (the shared detail-panel media reader) expects
- * `entity.media` to be a single primary item and `entity.attachments.media`
- * to be the remaining items. Raw domain entities rarely arrive in that shape
- * (e.g. news stores a flat array in `.media`), so this normalizes any entity
- * — and, recursively, its `.pages` — into that exact contract once, at the
- * boundary the shared detail panel controls. Adapters never need to handle
- * media shaping themselves.
  *
  * @param {Object} entity - News-shaped entity (or a page within one).
  * @returns {Object} Entity with `.media` and `.attachments.media` normalized.
@@ -150,11 +148,6 @@ export function applyPostEntityMediaContract(entity) {
 
   const [primary = null, ...attachments] = [...rootMedia, ...attachmentMedia];
 
-  // Pages are a generic post concept shared by news and opinion (see
-  // post_mapper.py), but the raw document nests them under
-  // newsData.pages / opinionData.pages rather than at entity root. Flatten
-  // once here, at the shared boundary, instead of each adapter/hook
-  // re-deriving it independently.
   const rawPages = entity.pages ?? entity.newsData?.pages ?? entity.opinionData?.pages ?? [];
 
   return {

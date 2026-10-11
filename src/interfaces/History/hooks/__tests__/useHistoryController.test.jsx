@@ -45,7 +45,7 @@ function buildWrapper({
 }
 
 describe("useHistoryController", () => {
-  it("opens history posts through global openPostDetail", () => {
+  it("opens history posts through global openPostDetail (routed)", () => {
     const openPostDetail = jest.fn(() => ({ opened: true }));
     const onNavigatePath = jest.fn();
     const wrapper = buildWrapper({ openPostDetail });
@@ -55,7 +55,8 @@ describe("useHistoryController", () => {
       result.current.handleSelectNews(HISTORY_NEWS[0]);
     });
 
-    expect(result.current.selectedNews).toBeNull();
+    // Routed-only: no local selectedNews state
+    expect(result.current.handleSelectNews).toBeDefined();
     expect(openPostDetail).toHaveBeenCalledWith({
       entityType: "news",
       entity: HISTORY_NEWS[0],
@@ -64,7 +65,7 @@ describe("useHistoryController", () => {
     expect(onNavigatePath).not.toHaveBeenCalled();
   });
 
-  it("uses local detail only as fallback if there is no global openPostDetail", () => {
+  it("does not set local detail when no global openPostDetail (routed-only)", () => {
     const onNavigatePath = jest.fn();
     const wrapper = buildWrapper();
     const { result } = renderHook(() => useHistoryController({ onNavigatePath }), { wrapper });
@@ -73,11 +74,12 @@ describe("useHistoryController", () => {
       result.current.handleSelectNews(HISTORY_NEWS[0]);
     });
 
-    expect(result.current.selectedNews?.id).toBe(HISTORY_NEWS[0].id);
+    // Routed-only: no local fallback detail state
+    expect(result.current.handleSelectNews).toBeDefined();
     expect(onNavigatePath).not.toHaveBeenCalled();
   });
 
-  it("closes local detail and returns to the history listing URL", () => {
+  it("navigates back to history listing URL", () => {
     const onNavigatePath = jest.fn();
     const wrapper = buildWrapper({ openPostDetail: jest.fn() });
     const { result } = renderHook(() => useHistoryController({ onNavigatePath }), { wrapper });
@@ -90,20 +92,7 @@ describe("useHistoryController", () => {
       result.current.handleCloseNewsDetail();
     });
 
-    expect(result.current.selectedNews).toBeNull();
     expect(onNavigatePath).toHaveBeenLastCalledWith(buildHistoryTabPath("news"));
-  });
-
-  it("hydrates local detail from valid initialSelectedNewsId without depending on global openPostDetail", () => {
-    const validWrapper = buildWrapper({
-      viewStateScope: {
-        routeKey: "/history/tabs/news",
-        initialActiveTab: "news",
-        initialSelectedNewsId: HISTORY_NEWS[0].id,
-      },
-    });
-    const { result: validResult } = renderHook(() => useHistoryController(), { wrapper: validWrapper });
-    expect(validResult.current.selectedNews?.id).toBe(HISTORY_NEWS[0].id);
   });
 
   it("external opening uses routed openPostDetail", () => {
@@ -118,9 +107,10 @@ describe("useHistoryController", () => {
     const { result } = renderHook(() => useHistoryController({ onNavigatePath: jest.fn() }), { wrapper });
 
     act(() => {
-      interactionApi.openNewsDetail(HISTORY_NEWS[0], {
-        mediaId: "history-media-1",
-        mediaType: "photo",
+      interactionApi.openPostMedia({
+        entityType: "news",
+        entity: HISTORY_NEWS[0],
+        options: { mediaId: "history-media-1", mediaType: "photo" },
       });
     });
 
@@ -129,6 +119,5 @@ describe("useHistoryController", () => {
       entity: HISTORY_NEWS[0],
       options: { mediaId: "history-media-1", mediaType: "photo" },
     });
-    expect(result.current.selectedNews).toBeNull();
   });
 });

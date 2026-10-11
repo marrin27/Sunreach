@@ -19,6 +19,7 @@ export default function PostEntityRoute({ scope, params }) {
   const ownerSlug = params?.ownerSlug;
   const postType = params?.postType;
   const publicId = params?.publicId;
+  const commentId = searchParams.get("comment") ?? null;
 
   useEffect(() => {
     let isMounted = true;
@@ -30,7 +31,9 @@ export default function PostEntityRoute({ scope, params }) {
         setResolved(nextResolved);
         setStatus(nextResolved ? "ready" : "not-found");
       })
-      .catch(() => {
+      .catch((error) => {
+        // eslint-disable-next-line no-console
+        console.warn("Post route detail load failed; rendering not-found", error);
         if (!isMounted) return;
         setResolved(null);
         setStatus("not-found");
@@ -59,6 +62,7 @@ export default function PostEntityRoute({ scope, params }) {
       entityType={resolved.entityType}
       entity={resolved.entity}
       fallbackBackPath={fallbackBackPath}
+      initialSelectedCommentId={commentId}
     />
   );
 }

@@ -1,4 +1,3 @@
-import { NewsDetailPanel } from "@/components/posts";
 import ContextNoticeBar from "@/components/bars/ContextNoticeBar";
 import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
 import { ForumDetailProvider } from "../../contexts/ForumDetailContext";
@@ -12,9 +11,8 @@ import { useI18n } from "@/i18n/I18nContext";
 /**
  * Chooses the active Forums main-column surface.
  *
- * Priority is detail forum, then home-post news detail, then overview/search
- * tabs. This keeps surface switching in one place while the controller owns the
- * state behind each branch.
+ * Priority is detail forum, then overview/search tabs.
+ * Home post detail now routes; no embedded fallback.
  *
  * @param {Object} props - Main content props.
  * @param {Object} props.detailSelection - Forum/detail selection state.
@@ -28,8 +26,6 @@ import { useI18n } from "@/i18n/I18nContext";
 export default function ForumsMainContent({ detailSelection, filters, forumsMainTabs, forumsTopicFilters, navigation, refs }) {
   const { t } = useI18n();
   if (detailSelection.activeForum) {
-    // Forum detail reads actions through context to avoid threading moderation,
-    // post contracts, and route handlers through every detail part.
     return (
       <ForumDetailProvider value={detailSelection.forumDetailContextValue}>
         <ForumDetailView forum={detailSelection.activeForum} />
@@ -37,36 +33,21 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
     );
   }
 
-  if (detailSelection.selectedHomeNews) {
-    // Home post detail remains embedded in Forums so the user returns to the
-    // selected forum post without losing filter state.
-    return (
-      <NewsDetailPanel
-        news={detailSelection.selectedHomeNews}
-        backButtonAriaLabel={t("forums.backToHome", {}, "Back to forums home")}
-        onBack={detailSelection.handleCloseHomePostNewsDetail}
-        visibilityRootRef={refs.scrollContainerRef}
-        initialConversationMode={detailSelection.newsDetailConversationMode}
-        autoFocusComposer={detailSelection.newsDetailConversationMode === "contribution"}
-      />
-    );
-  }
-
   return (
     <div className={styles.mainContent}>
-        <ForumsTopControls
-          activeTab={filters.activeTab}
-          activeTopicFilter={filters.activeTopicFilter}
-          forumsMainTabs={forumsMainTabs}
-          forumsTopicFilters={forumsTopicFilters}
+      <ForumsTopControls
+        activeTab={filters.activeTab}
+        activeTopicFilter={filters.activeTopicFilter}
+        forumsMainTabs={forumsMainTabs}
+        forumsTopicFilters={forumsTopicFilters}
         handleOpenCreateForumModal={detailSelection.handleOpenCreateForumModal}
-          handleSearchSubmit={filters.handleSearchSubmit}
-          handleSelectTab={filters.handleSelectTab}
-          searchValue={filters.searchValue}
-          onSelectTopicFilter={filters.setActiveTopicFilter}
-          setSearchValue={filters.setSearchValue}
-          searchMaxLength={SEARCH_INPUT_LIMITS.maxLength}
-        />
+        handleSearchSubmit={filters.handleSearchSubmit}
+        handleSelectTab={filters.handleSelectTab}
+        searchValue={filters.searchValue}
+        onSelectTopicFilter={filters.setActiveTopicFilter}
+        setSearchValue={filters.setSearchValue}
+        searchMaxLength={SEARCH_INPUT_LIMITS.maxLength}
+      />
 
       {filters.forumLimitNotice ? (
         <ContextNoticeBar

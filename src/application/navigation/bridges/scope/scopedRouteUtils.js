@@ -2,22 +2,27 @@ import { getForumByRouteId } from "@/features/forums/repositories";
 import { normalizeUserHandle } from "@/features/user/repositories";
 import PostRouteService from "@/application/navigation/bridges/post/postRouteService";
 import { normalizeForumScope } from "@/application/navigation/scopes";
+
 /**
- * Resolves normalized forum scope from supported entity metadata shapes.
+ * Resolves normalized forum scope from entity's container.
  *
- * @param {Object} [entity={}] - Post entity candidate.
+ * Entity must have container.forum with id or routeId.
+ * Also checks entity.forumId, entity.forum?.routeId, entity.forum?.id for backward compat.
+ * No fallback chain - single property lookup.
+ *
+ * @param {Object} [entity={}] - Post entity with container info.
  * @returns {string|null} Forum scope segment or null.
  */
 function normalizeEntityForumScope(entity = {}) {
-  return (
-    normalizeForumScope(entity?.forumId) ??
-    normalizeForumScope(entity?.forum?.id) ??
-    normalizeForumScope(entity?.forumName) ??
-    normalizeForumScope(entity?.forumTitle) ??
-    normalizeForumScope(entity?.forum?.title) ??
-    normalizeForumScope(entity?.forum?.routeId) ??
-    null
-  );
+  if (entity?.container?.type === "forum" && entity.container.id) {
+    return normalizeForumScope(entity.container.id);
+  }
+  // Also check direct forumId properties for backward compatibility
+  const forumId = entity?.forumId ?? entity?.forum?.routeId ?? entity?.forum?.id;
+  if (forumId) {
+    return normalizeForumScope(forumId);
+  }
+  return null;
 }
 
 /**
@@ -61,9 +66,7 @@ function toRouteContext(scopeContext) {
  *
  * The caller already knows which scope type to expect from the route pattern
  * that matched (`/u/:handle` vs `/f/:forumId`), so this takes an explicit
- * `scopeType` instead of guessing from the segment's content — handle
- * normalization accepts almost any non-empty string, so it can't reliably
- * tell a profile handle apart from a forum slug on its own.
+ * `scopeType` instead of guessing from the segment's content.
  *
  * @param {string} scopeParam - Scope route segment.
  * @param {"profile"|"forum"} [scopeType="profile"] - Expected scope type for this route.
@@ -135,21 +138,14 @@ export function buildScopedEntityDetailPath(scopeContext, entityType, entityId) 
 /**
  * Builds the path used when returning from scoped detail.
  *
- * Returns null when the unified owner-scoped route cannot be built.
+ * Scoped routes always return to scoped list view.
+ * No non-scoped fallback - caller must handle missing path.
  *
  * @param {Object} scopeContext - Resolved profile/forum scope context.
  * @param {string} entityType - Post entity type.
  * @param {string|number} entityId - Post entity id.
- * @returns {string|null} Unified detail path.
+ * @returns {string|null} Unified detail path or null if scope cannot be built.
  */
 export function buildScopedDetailBackPath(scopeContext, entityType, entityId) {
-  const scopedEntityPath = buildScopedEntityDetailPath(scopeContext, entityType, entityId);
-  if (scopedEntityPath) {
-    return scopedEntityPath;
-  }
-
-  return PostRouteService.buildDetailPath({
-    entityType,
-    entityId,
-  });
+  return buildScopedEntityDetailPath(scopeContext, entityType, entityId);
 }

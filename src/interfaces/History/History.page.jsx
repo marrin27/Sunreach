@@ -1,7 +1,7 @@
 import styles from "./History.module.css";
 import { useMemo } from "react";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
-import { POST_ITEM_TYPE, PostItemList, NewsDetailPanel } from "@/components/posts";
+import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
 import EmptyState from "@/components/feedback/EmptyState";
 import HistoryAside from "./parts/HistoryAside/HistoryAside";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
@@ -17,9 +17,8 @@ import HistoryPeoplePanel from "./parts/HistoryPeoplePanel/HistoryPeoplePanel";
 /**
  * History interface.
  *
- * Renders recent news/profile activity in the shared three-column shell and can
- * swap the main list for an embedded `NewsDetailPanel` when route state or post
- * actions select a news item.
+ * Renders recent news/profile activity in the shared three-column shell.
+ * Detail opens now route; no embedded NewsDetailPanel.
  *
  * @param {Object} [props={}] - Page props.
  * @param {Function} [props.onNavigatePath] - Route navigation callback.
@@ -33,10 +32,8 @@ export default function HistoryPage({ onNavigatePath } = {}) {
     activeNews,
     asideRef,
     contentRegionRef,
-    detailConversationMode,
     handleAddNews,
     handleAsideSearchSubmit,
-    handleCloseNewsDetail,
     handleEditNews,
     handleLogout,
     handleNavigate,
@@ -44,8 +41,6 @@ export default function HistoryPage({ onNavigatePath } = {}) {
     handleTabChange,
     historyPostBehaviorContract,
     scrollContainerRef,
-    selectedNews,
-    selectedCommentId,
     topExploreTrends,
   } = useHistoryController({ onNavigatePath });
 
@@ -62,63 +57,47 @@ export default function HistoryPage({ onNavigatePath } = {}) {
   const historyMain = (
     <section className={styles.historyMain} aria-label={t("history.mainSectionLabel", {}, "Recent activity")}>
       <div className={styles.historyScrollArea} ref={scrollContainerRef}>
-        {selectedNews ? (
-          <NewsDetailPanel
-            className={styles.historyDetailPanel}
-            news={selectedNews}
-            onBack={handleCloseNewsDetail}
-            backButtonAriaLabel={t("aria.backToHistory", {}, "Back to history")}
-            onEditNews={handleEditNews}
-            visibilityRootRef={contentRegionRef}
-            initialConversationMode={detailConversationMode}
-            initialSelectedCommentId={selectedCommentId}
-            autoFocusComposer={detailConversationMode === "contribution"}
-          />
-        ) : (
-          <>
-            <HistoryTabs tabs={hydratedHistoryTabs} activeTab={activeTab} onTabChange={handleTabChange} />
-            <div className={styles.historyBody}>
-              {activeTab === "news" ? (
-                <section id="history-panel-news" aria-label={t("history.newsHistoryLabel", {}, "Post history")} role="tabpanel" tabIndex={0}>
-                  <PostItemList
-                    type={POST_ITEM_TYPE.news}
-                    items={activeNews}
-                    emptyMessage={t("history.emptyNews", {}, "You haven't saved any posts here yet.")}
-                    emptyDescription={t("history.emptyDescriptionNews", {}, "Save posts while reading to build your personal news history.")}
-                    emptyIcon="fa-regular fa-newspaper"
-                    emptyIconLabel={t("history.emptyIconAria", {}, "History")}
-                    emptyActionLabel={t("home.exploreNews", {}, "Explore news")}
-                    onEmptyAction={() => handleNavigate?.("Explore")}
-                    postBehaviorContract={{ ...historyPostBehaviorContract, onOpenProfile: handleOpenProfile }}
-                    onEditNews={handleEditNews}
-                  />
-                </section>
-              ) : null}
-              {activeTab === "people" ? (
-                <section id="history-panel-personas" aria-label={t("history.followedUsersLabel", {}, "Recently followed profiles")} role="tabpanel" tabIndex={0}>
-                  <HistoryPeoplePanel
-                    people={activePeople}
-                    onOpenProfile={handleOpenProfile}
-                    emptyActionLabel={t("history.explorePeople", {}, "Explore people")}
-                    onEmptyAction={() => handleNavigate?.("Explore")}
-                  />
-                </section>
-              ) : null}
-              {activeTab === "direct" ? (
-                <section id="history-panel-directo" aria-label={t("history.directsHistoryLabel", {}, "Live history")} role="tabpanel" tabIndex={0}>
-                  <EmptyState
-                    icon="fa-solid fa-tower-broadcast"
-                    iconLabel={t("history.emptyIconAria", {}, "History")}
-                    title={t("history.emptyDirect", {}, "Live streams will be available soon in this section.")}
-                    description={t("history.emptyDescriptionDirect", {}, "Follow live creators to catch their streams here.")}
-                    actionLabel={t("history.exploreLive", {}, "Explore live")}
-                    onAction={() => handleNavigate?.("Explore")}
-                  />
-                </section>
-              ) : null}
-            </div>
-          </>
-        )}
+        <HistoryTabs tabs={hydratedHistoryTabs} activeTab={activeTab} onTabChange={handleTabChange} />
+        <div className={styles.historyBody}>
+          {activeTab === "news" ? (
+            <section id="history-panel-news" aria-label={t("history.newsHistoryLabel", {}, "Post history")} role="tabpanel" tabIndex={0}>
+              <PostItemList
+                type={POST_ITEM_TYPE.news}
+                items={activeNews}
+                emptyMessage={t("history.emptyNews", {}, "You haven't saved any posts here yet.")}
+                emptyDescription={t("history.emptyDescriptionNews", {}, "Save posts while reading to build your personal news history.")}
+                emptyIcon="fa-regular fa-newspaper"
+                emptyIconLabel={t("history.emptyIconAria", {}, "History")}
+                emptyActionLabel={t("home.exploreNews", {}, "Explore news")}
+                onEmptyAction={() => handleNavigate?.("Explore")}
+                postBehaviorContract={{ ...historyPostBehaviorContract, onOpenProfile: handleOpenProfile }}
+                onEditNews={handleEditNews}
+              />
+            </section>
+          ) : null}
+          {activeTab === "people" ? (
+            <section id="history-panel-personas" aria-label={t("history.followedUsersLabel", {}, "Recently followed profiles")} role="tabpanel" tabIndex={0}>
+              <HistoryPeoplePanel
+                people={activePeople}
+                onOpenProfile={handleOpenProfile}
+                emptyActionLabel={t("history.explorePeople", {}, "Explore people")}
+                onEmptyAction={() => handleNavigate?.("Explore")}
+              />
+            </section>
+          ) : null}
+          {activeTab === "direct" ? (
+            <section id="history-panel-directo" aria-label={t("history.directsHistoryLabel", {}, "Live history")} role="tabpanel" tabIndex={0}>
+              <EmptyState
+                icon="fa-solid fa-tower-broadcast"
+                iconLabel={t("history.emptyIconAria", {}, "History")}
+                title={t("history.emptyDirect", {}, "Live streams will be available soon in this section.")}
+                description={t("history.emptyDescriptionDirect", {}, "Follow live creators to catch their streams here.")}
+                actionLabel={t("history.exploreLive", {}, "Explore live")}
+                onAction={() => handleNavigate?.("Explore")}
+              />
+            </section>
+          ) : null}
+        </div>
       </div>
     </section>
   );

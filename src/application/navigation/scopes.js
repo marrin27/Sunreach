@@ -29,42 +29,26 @@ function buildForumSlug(value) {
 }
 
 /**
- * Resolves a forum from raw, decoded, or slugified route candidates.
- *
- * @param {*} value - Forum route candidate.
- * @returns {Object|null} Matching forum or null.
- */
-function resolveForumFromCandidate(value) {
-  const raw = String(value ?? "").trim();
-  const normalizedText = toNormalizedText(value);
-  const slugCandidate = buildForumSlug(normalizedText || raw);
-  const candidateList = [raw, normalizedText, slugCandidate].filter(Boolean);
-
-  for (const candidate of candidateList) {
-    const resolvedForum = getForumByRouteOrId(candidate);
-    if (resolvedForum) return resolvedForum;
-  }
-
-  return null;
-}
-
-/**
  * Normalizes a forum route scope.
  *
- * Registered forums resolve to their canonical `routeId`; otherwise the value is
- * slugified so direct route input can still become a stable forum segment.
+ * Accepts ONLY forum ID or routeSlug.
+ * No text-based guessing - callers must pass canonical forum identifier.
  *
- * @param {*} value - Forum scope candidate.
+ * @param {*} value - Forum scope candidate (forum ID or routeSlug).
  * @returns {string|null} Normalized forum scope segment.
  */
 export function normalizeForumScope(value) {
-  const resolvedForum = resolveForumFromCandidate(value);
+  if (!value) return null;
+
+  const candidate = String(value).trim().toLowerCase();
+  if (!candidate) return null;
+
+  const resolvedForum = getForumByRouteOrId(candidate);
   if (resolvedForum?.routeId) {
     return String(resolvedForum.routeId).toLowerCase();
   }
 
-  const normalizedText = toNormalizedText(value);
-  return buildForumSlug(normalizedText);
+  return buildForumSlug(candidate);
 }
 
 /**
@@ -76,4 +60,3 @@ export function normalizeForumScope(value) {
 export function normalizeHandleScope(value) {
   return normalizeUserHandle(value);
 }
-

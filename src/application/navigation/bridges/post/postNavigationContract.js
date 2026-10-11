@@ -3,7 +3,7 @@
  *
  * This module is the bridge between UI post adapters and route-level detail
  * pages. It captures the opener's view memory before navigation, normalizes
- * legacy origin payloads, and gives every close action one return-path contract.
+ * origin payloads, and gives every close action one return-path contract.
  */
 import { createPostSelection, normalizePostSelection } from "./postSelection";
 import {
@@ -38,28 +38,6 @@ function asObject(value) {
 }
 
 /**
- * Extracts a post selection from legacy detail-origin fields.
- *
- * @param {Object} [source={}] - Detail origin-like source.
- * @returns {Object|null} Post selection for news/opinion ids, or null.
- */
-function readSelectionFromDetailOrigin(source = {}) {
-  const input = asObject(source);
-
-  const newsId = sanitizeRouteSegment(input.newsId ?? input.selectedNewsId);
-  if (newsId) {
-    return createPostSelection({ type: "news", id: newsId });
-  }
-
-  const opinionId = sanitizeRouteSegment(input.opinionId ?? input.selectedOpinionId);
-  if (opinionId) {
-    return createPostSelection({ type: "opinion", id: opinionId });
-  }
-
-  return null;
-}
-
-/**
  * Builds the state payload used to persist selected post entity data.
  *
  * @param {Object|null} selection - Post selection candidate.
@@ -69,36 +47,13 @@ function buildSelectionStatePayload(selection) {
   const normalized = normalizePostSelection(selection);
   if (!normalized) {
     return {
-      selectedPostEntity: null,
       postSelection: null,
     };
   }
 
   return {
-    selectedPostEntity: normalized,
     postSelection: normalized,
   };
-}
-
-/**
- * Builds legacy detail-origin id fields from normalized selection state.
- *
- * @param {Object|null} selection - Post selection candidate.
- * @returns {Object} `{ newsId }`, `{ opinionId }`, or empty object.
- */
-function buildDetailOriginEntityFields(selection) {
-  const normalized = normalizePostSelection(selection);
-  if (!normalized) return {};
-
-  if (normalized.type === "news") {
-    return { newsId: normalized.id };
-  }
-
-  if (normalized.type === "opinion") {
-    return { opinionId: normalized.id };
-  }
-
-  return {};
 }
 
 /**
@@ -193,18 +148,12 @@ function resolveBrowserCurrentPath() {
 export function normalizeDetailOrigin(detailOrigin, options = {}) {
   const base = asObject(detailOrigin);
 
-  // Old callers stored `newsId`/`opinionId` directly on detailOrigin. New callers
-  // store `postSelection`; normalize both into one shape before return routing.
   const postSelection = normalizePostSelection(
     options.postSelection ??
-      base.postSelection ??
-      readSelectionFromDetailOrigin({
-        newsId: options.newsId ?? base.newsId,
-        opinionId: options.opinionId ?? base.opinionId,
-      }),
+      base.postSelection,
     {
       type: options.entityType ?? base.entityType,
-      id: options.entityId ?? base.entityId ?? options.newsId ?? base.newsId ?? options.opinionId ?? base.opinionId,
+      id: options.entityId ?? base.entityId,
       ownerViewKey:
         options.originViewKey ?? base.originViewKey ?? base.postSelection?.ownerViewKey ?? base.postSelection?.origin,
       originPath: options.originPath ?? base.originPath,
@@ -233,8 +182,6 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
       })
     : null;
 
-  // Keep legacy id fields in the normalized payload while also exposing the
-  // canonical `postSelection` object. Some page memories still read the former.
   return {
     ...(normalizedOriginViewKey ? { originViewKey: normalizedOriginViewKey } : {}),
     originSnapshot: asObject(options.originSnapshot ?? base.originSnapshot),
@@ -242,8 +189,6 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
     ...(normalizedPostSelection?.type ? { entityType: normalizedPostSelection.type } : {}),
     ...(normalizedPostSelection?.id ? { entityId: normalizedPostSelection.id } : {}),
     ...(originPath ? { originPath } : {}),
-    ...buildDetailOriginEntityFields(normalizedPostSelection),
-    ...(entityType && !normalizedPostSelection ? { entityType } : {}),
     ...(mediaId ? { mediaId } : {}),
   };
 }
@@ -264,8 +209,6 @@ export function resolvePostReturnPath(detailOrigin, fallbackPath = HOME_PATH) {
     return normalizeRoutePath(fallbackPath, HOME_PATH);
   }
 
-  // Explicit origin paths are the most precise source because they include
-  // current tab/query state exactly as it appeared before opening detail.
   if (isNonEmptyString(normalizedOrigin.originPath)) {
     return normalizeRoutePath(normalizedOrigin.originPath, HOME_PATH);
   }
@@ -342,6 +285,7 @@ export function createPostNavigationContract({
     const originViewKey = resolveOriginViewKey(activeSection, activeUserHandle, activeTrendId);
     const originSnapshot = typeof getViewState === "function" ? asObject(getViewState(originViewKey, {})) : {};
     const mediaId = sanitizeRouteSegment(options.mediaId);
+    const commentId = sanitizeRouteSegment(options.commentId);
     const currentPath = normalizeRoutePath(
       options.currentPath ?? options.fromPath ?? resolveBrowserCurrentPath(),
       ""
@@ -361,9 +305,6 @@ export function createPostNavigationContract({
       mediaId,
     });
 
-    // Persist the selection alongside the opener snapshot before route change.
-    // Closing detail can then restore both the previous list state and the item
-    // that launched the detail panel.
     const detailOrigin = normalizeDetailOrigin(null, {
       originViewKey,
       originPath,
@@ -390,8 +331,6 @@ export function createPostNavigationContract({
       requestedPostEntity;
     const postEntity = asObject(canonicalPostEntity);
 
-    // Route paths are built from canonical entities when available so forum-only
-    // records and hydrated profile/list projections keep their intended scope.
     if (!postEntity?.id) {
       return null;
     }
@@ -401,6 +340,7 @@ export function createPostNavigationContract({
       entityId,
       routeContext,
       entity: postEntity,
+      commentId,
     });
     const rawTargetPath = mediaId
       ? PostRouteService.buildMediaPath({

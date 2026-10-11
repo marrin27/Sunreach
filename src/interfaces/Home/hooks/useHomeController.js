@@ -25,8 +25,6 @@ export default function useHomeController({
   onComposerIntentHandled,
   onComposerClosed,
   initialScrollTop = 0,
-  initialSelectedNewsId = null,
-  initialSelectedOpinionId = null,
   onRememberState,
   renderOnlyComposer = false,
   composerPresetPost = null,
@@ -43,7 +41,6 @@ export default function useHomeController({
 
   const navigation = useHomeNavigationState({
     initialScrollTop,
-    selectedNewsId: initialSelectedNewsId,
     onRememberState,
     onOpenProfile,
     onNavigateSection,
@@ -58,8 +55,6 @@ export default function useHomeController({
   });
 
   const interactions = useHomeInteractions({
-    initialSelectedNewsId,
-    initialSelectedOpinionId,
     shouldRenderFullLayout,
     news: postState.news,
     rememberHomeState: navigation.rememberHomeState,
@@ -118,10 +113,6 @@ export default function useHomeController({
     composerForumContext,
     scrollContainerRef: navigation.scrollContainerRef,
     asideRef: navigation.asideRef,
-    selectedNews: interactions.selectedNews,
-    selectedPostEntity: interactions.selectedPostEntity,
-    selectedPostEntityType: interactions.selectedPostEntityType,
-    detailConversationMode: interactions.detailConversationMode,
     isLoadingNews: postState.isLoadingNews,
     newsError: postState.newsError,
     subscriptions: postState.subscriptions,
@@ -144,7 +135,6 @@ export default function useHomeController({
     handleNavClick: navigation.handleNavClick,
     handleOpenModal,
     handleLogout: navigation.handleLogout,
-    handleCloseNewsDetail: interactions.handleCloseNewsDetail,
     handleDetailNewsUpdate: interactions.handleDetailNewsUpdate,
     handleEditNews,
     handleToggleSubscription,
@@ -153,7 +143,6 @@ export default function useHomeController({
     handleOpenSubscriptionsPanel: navigation.handleOpenSubscriptionsPanel,
     handleOpenExplore: navigation.handleOpenExplore,
     handleOpenFeaturedSourceProfile: navigation.handleOpenFeaturedSourceProfile,
-    handleOpenContributionShortcut: interactions.handleOpenContributionShortcut,
     handleAsideSearchSubmit: navigation.handleAsideSearchSubmit,
     handleCloseModal,
     publishComposer: composer.publishComposer,
