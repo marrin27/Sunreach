@@ -6,6 +6,8 @@ import { useViewStateScope } from "@/application/state/context/ViewStateScopeCon
 import { buildSettingsPath } from "@/application/routing/viewPaths";
 import { useI18n } from "@/i18n/I18nContext";
 import { useUiStore } from "@/application/state/uiStore";
+import useSettingsPreferences from "./useSettingsPreferences";
+import useSettingsSectionState from "./useSettingsSectionState";
 import {
   SETTINGS_BY_SECTION,
   SETTINGS_DRILLDOWN,
@@ -176,40 +178,25 @@ export default function useSettingsController({ onNavigatePath } = {}) {
     };
   }, [activeDrilldownId, settingsState, t]);
 
-  const updateSetting = (settingId, value) => {
-    setSettingsState((previous) => {
-      if (!Object.prototype.hasOwnProperty.call(previous, settingId)) {
-        return previous;
-      }
+  const {
+    handleToggle,
+    handleSelect,
+  } = useSettingsPreferences({
+    setSettingsState,
+    setLocale,
+    setTheme,
+    setFontSize,
+    supportedLocales,
+    settingsState,
+  });
 
-      return {
-        ...previous,
-        [settingId]: value,
-      };
-    });
-
-    if (settingId === "interface-language" && supportedLocales.includes(value)) {
-      setLocale(value);
-    }
-
-    // These settings have app-wide side effects; the remaining controls are
-    // local mock preferences until a backend persistence contract exists.
-    if (settingId === "theme") {
-      setTheme(value);
-    }
-
-    if (settingId === "font-size") {
-      setFontSize(value);
-    }
-  };
-
-  const handleSelectSection = (sectionId) => {
-    if (!sectionId) return;
-    setActiveDrilldownId(null);
-    setActiveSectionId(sectionId);
-    setActiveLevel("detail");
-    onNavigatePath?.(buildSettingsPath(sectionId));
-  };
+  const { handleSelectSection, handleBackToMenu } = useSettingsSectionState({
+    setActiveSectionId,
+    setActiveDrilldownId,
+    setActiveLevel,
+    onNavigatePath,
+    buildSettingsPath,
+  });
 
   const handleOpenDrilldown = (drilldownId) => {
     if (!SETTINGS_DRILLDOWN[drilldownId]) {
@@ -223,20 +210,6 @@ export default function useSettingsController({ onNavigatePath } = {}) {
   const handleCloseDrilldown = () => {
     setActiveDrilldownId(null);
     setActiveLevel("detail");
-  };
-
-  const handleBackToMenu = () => {
-    setActiveDrilldownId(null);
-    setActiveLevel("menu");
-    onNavigatePath?.(buildSettingsPath());
-  };
-
-  const handleToggle = (settingId) => {
-    updateSetting(settingId, !settingsState[settingId]);
-  };
-
-  const handleSelect = (settingId, value) => {
-    updateSetting(settingId, value);
   };
 
   return {

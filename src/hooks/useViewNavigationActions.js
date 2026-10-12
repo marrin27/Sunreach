@@ -3,8 +3,8 @@ import { useCallback } from "react";
 /**
  * Standardizes navigation actions across views with state persistence.
  * 
- * Orchestrates navigation, news creation, logout, and search with optional
- * state snapshot persistence and completion marking.
+ * Orchestrates navigation, news creation, logout, search, profile opens, and
+ * view closes with optional state snapshot persistence and completion marking.
  * 
  * @param {Object} config - Configuration object
  * @param {Function} [config.rememberState] - Function to build state snapshot
@@ -13,6 +13,10 @@ import { useCallback } from "react";
  * @param {Function} [config.onRequestAddNews] - Handler for news creation request
  * @param {Function} [config.onLogout] - Handler for logout action
  * @param {Function} [config.onSubmitGlobalSearch] - Handler for global search
+ * @param {Function} [config.onOpenProfile] - Handler for profile navigation
+ * @param {Function} [config.onCloseView] - Handler for closing the current view
+ * @param {Function} [config.getOpenProfilePayload] - Builds the view-specific
+ * portion of the profile-navigation payload (e.g. originUserHandle).
  * @returns {Object} Navigation action handlers
  */
 export function useViewNavigationActions({
@@ -22,18 +26,26 @@ export function useViewNavigationActions({
   onRequestAddNews,
   onLogout,
   onSubmitGlobalSearch,
+  onOpenProfile,
+  onCloseView,
   originView,
   originSection,
   markRememberOnNavigate = true,
   markRememberOnAddNews = true,
   markRememberOnLogout = true,
   markRememberOnSearch = true,
+  markRememberOnOpenProfile = true,
+  markRememberOnCloseView = true,
   rememberOnNavigate = true,
   rememberOnAddNews = true,
   rememberOnSearch = true,
+  rememberOnOpenProfile = true,
+  rememberOnCloseView = true,
   getNavigatePayload,
   getAddNewsPayload,
   getSearchPayload,
+  getOpenProfilePayload,
+  resolveOpenProfile,
   skipFalsyNavigate = true,
 } = {}) {
   const markRemembered = useCallback(() => {
@@ -139,11 +151,62 @@ export function useViewNavigationActions({
     ]
   );
 
+  const handleOpenProfile = useCallback(
+    (profile) => {
+      if (!profile) {
+        return;
+      }
+
+      const resolvedProfile = resolveOpenProfile
+        ? resolveOpenProfile(profile)
+        : profile;
+      const snapshot = rememberOnOpenProfile ? buildSnapshot() : undefined;
+      if (markRememberOnOpenProfile) {
+        markRemembered();
+      }
+
+      onOpenProfile?.(resolvedProfile, {
+        originView,
+        originSection,
+        stateSnapshot: snapshot,
+        ...(getOpenProfilePayload?.({ snapshot }) ?? {}),
+      });
+    },
+    [
+      buildSnapshot,
+      getOpenProfilePayload,
+      markRememberOnOpenProfile,
+      markRemembered,
+      onOpenProfile,
+      originSection,
+      originView,
+      rememberOnOpenProfile,
+      resolveOpenProfile,
+    ]
+  );
+
+  const handleCloseView = useCallback(() => {
+    const snapshot = rememberOnCloseView ? buildSnapshot() : undefined;
+    if (markRememberOnCloseView) {
+      markRemembered();
+    }
+
+    onCloseView?.(snapshot);
+  }, [
+    buildSnapshot,
+    markRememberOnCloseView,
+    markRemembered,
+    onCloseView,
+    rememberOnCloseView,
+  ]);
+
   return {
     handleNavigate,
     handleAddNews,
     handleLogout,
     handleAsideSearchSubmit,
+    handleOpenProfile,
+    handleCloseView,
     markRemembered,
   };
 }

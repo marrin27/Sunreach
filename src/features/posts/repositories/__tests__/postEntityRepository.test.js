@@ -1,4 +1,4 @@
-import { resolvePostEntity } from "../postEntity.repository";
+import { postEntityResolver } from "../postEntity.repository";
 import { getOpinionById } from "../../entities/opinion/selectors";
 import { buildMockNews } from "../../entities/news/selectors";
 import { getForumsForTab, getForumById, getForumNewsItems, getForumPublications } from "@/features/forums/repositories";
@@ -17,9 +17,9 @@ describe("postEntityRepository", () => {
   beforeEach(() => {
     findPostByIdOrPublicId.mockClear();
   });
-  it("resolves a news by id", () => {
+  it("resolves a news by id", async () => {
     const firstNews = buildMockNews()[0];
-    const result = resolvePostEntity("news", firstNews.id);
+    const result = await postEntityResolver.resolveGlobal("news", firstNews.id);
 
     expect(result).toBeTruthy();
     expect(result.id).toBe(firstNews.id);
@@ -34,7 +34,7 @@ describe("postEntityRepository", () => {
     const existingOpinion = getOpinionById(opinionPost.publicId);
     expect(existingOpinion).not.toBeNull();
 
-    const result = resolvePostEntity("opinion", existingOpinion.id);
+    const result = postEntityResolver.resolveGlobal("opinion", existingOpinion.id);
     expect(result).toEqual(existingOpinion);
   });
 
@@ -48,7 +48,7 @@ describe("postEntityRepository", () => {
     }
     expect(opinionPost).toBeTruthy();
 
-    const result = resolvePostEntity("opinion", opinionPost.publicId);
+    const result = postEntityResolver.resolveGlobal("opinion", opinionPost.publicId);
     expect(result).toEqual(adaptPostDocumentToUiEntity(opinionPost));
   });
 
@@ -63,11 +63,11 @@ describe("postEntityRepository", () => {
     }
     expect(newsGroup).toBeTruthy();
 
-    const result = resolvePostEntity("news", newsGroup.id);
+    const result = postEntityResolver.resolveGlobal("news", newsGroup.id);
     expect(result).toEqual(newsGroup);
   });
 
-  it("resolves scoped forum news id with forum metadata", () => {
+  it("resolves scoped forum news id with forum metadata", async () => {
     const forumId = "alertas-urbanas-en-tiempo-real";
     const forum = getForumById(forumId);
     expect(forum).toBeTruthy();
@@ -82,11 +82,9 @@ describe("postEntityRepository", () => {
       return;
     }
 
-    const result = resolvePostEntity("news", publication.id, {
-      scopeContext: {
-        scopeType: "forum",
-        scopeSegment: forum.routeId,
-      },
+    const result = await postEntityResolver.resolveScoped("news", publication.id, {
+      scopeType: "forum",
+      scopeSegment: forum.routeId,
     });
 
     expect(result).toBeTruthy();
@@ -100,16 +98,16 @@ describe("postEntityRepository", () => {
     }
   });
 
-  it("returns null for unknown type or id", () => {
-    expect(resolvePostEntity("invalid", "x")).toBeNull();
-    expect(resolvePostEntity("news", "nonexistent-id")).toBeNull();
+  it("returns null for unknown type or id", async () => {
+    expect(await postEntityResolver.resolveGlobal("invalid", "x")).toBeNull();
+    expect(await postEntityResolver.resolveGlobal("news", "nonexistent-id")).toBeNull();
   });
 
-  it("resolves history news by id", () => {
+  it("resolves history news by id", async () => {
     const historyNews = getHistoryNews()[0];
     expect(historyNews).toBeTruthy();
 
-    const result = resolvePostEntity("news", historyNews.id);
+    const result = await postEntityResolver.resolveGlobal("news", historyNews.id);
     expect(result).toBeTruthy();
     expect(result.id).toBe(historyNews.id);
     expect(result.displayName).toBe(historyNews.displayName);

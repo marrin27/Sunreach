@@ -1,4 +1,4 @@
-import { getCanonicalNewsEntities } from "@/features/posts/repositories/postEntity.repository";
+import { listPostDocuments } from "@/features/posts/repositories/postDocument.repository.mock";
 
 /**
  * Builds a deterministic numeric seed from a trend identifier.
@@ -34,7 +34,7 @@ export function buildTrendNews(trend) {
     return [];
   }
 
-  const canonicalNews = getCanonicalNewsEntities();
+  const canonicalNews = listPostDocuments().filter((post) => post.type === "news");
   if (!canonicalNews.length) {
     return [];
   }

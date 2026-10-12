@@ -81,6 +81,7 @@ export default function ExplorePage({
     onPendingSearchHandled,
     onPendingSearchInputHandled,
     onExitExploreSearch,
+    onOpenTrend,
     scrollContainerRef,
   });
 
@@ -100,6 +101,7 @@ export default function ExplorePage({
     handleSearchKeyDown,
     handleSuggestionClick,
     handleSelectTab,
+    handleOpenTrend,
     rememberExploreState,
     didRememberRef,
   } = controller;
@@ -345,11 +347,7 @@ export default function ExplorePage({
                                 <button
                                   type="button"
                                   className={`${trendItemClasses.join(" ")} ${styles.trendItemButton}`.trim()}
-                                  onClick={() => {
-                                    const targetTrendId = trend.detailTrendId ?? trend.id;
-                                    const stateSnapshot = rememberExploreState();
-                                    onOpenTrend?.(targetTrendId, stateSnapshot);
-                                  }}
+                                  onClick={() => handleOpenTrend(trend)}
                                 >
                                   <div className={styles.trendText}>
                                     <span className={styles.trendTopic}>{trend.topic}</span>

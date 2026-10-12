@@ -44,6 +44,7 @@ export default function useProfileViewNavigation({
     onRequestAddNews,
     onLogout,
     onSubmitGlobalSearch,
+    onCloseView: onCloseProfile,
     originView: "profile",
     originSection: "Profile",
   });

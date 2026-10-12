@@ -14,7 +14,7 @@ import {
   sanitizeRouteSegment,
 } from "@/application/navigation/originViewPaths";
 import PostRouteService from "./postRouteService";
-import { resolvePostEntity } from "@/features/posts/repositories/postEntity.repository";
+import { postEntityResolver } from "@/features/posts/repositories/postEntity.repository";
 import { HOME_PATH } from "@/application/routing/paths";
 
 /**
@@ -274,7 +274,7 @@ export function createPostNavigationContract({
     return createDisabledPostNavigationResult();
   }
 
-  const openPostDetail = ({ entityType, entity, options = {} } = {}) => {
+  const openPostDetail = async ({ entityType, entity, options = {} } = {}) => {
     const normalizedEntityType = sanitizeRouteSegment(entityType);
     const entityId = resolvePostEntityId(normalizedEntityType, entity || options.entity);
 
@@ -326,8 +326,11 @@ export function createPostNavigationContract({
       entity: requestedPostEntity,
       options,
     });
+    const scopeContext = routeContext
+      ? { scopeType: routeContext.scopeType === "forum" ? "forum" : "handle", forum: routeContext.forum, handle: routeContext.handle }
+      : null;
     const canonicalPostEntity =
-      resolvePostEntity(normalizedEntityType, entityId, { routeContext }) ??
+      (await postEntityResolver.resolveScoped(normalizedEntityType, entityId, scopeContext)) ??
       requestedPostEntity;
     const postEntity = asObject(canonicalPostEntity);
 

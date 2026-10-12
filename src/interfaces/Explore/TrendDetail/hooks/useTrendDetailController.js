@@ -17,17 +17,16 @@ import {
   buildTrendDetailNarrative,
   findTrendById,
   formatTrendActivityLabel,
-  getTrendSinceLabelKey,
   resolveTrendUpdatedAt,
 } from "../../feature-data/explore.trends";
 import { getInitials } from "@/utils/text";
 import { buildTrendNews } from "../feature-data/trendDetail.news";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
-import { useScrollRestore } from "@/hooks/useScrollRestore";
-import useProfileNavigation from "@/hooks/useProfileNavigation";
-import useRememberState from "@/hooks/useRememberState";
+import useViewSnapshot from "@/hooks/useViewSnapshot";
+import { useViewNavigationActions } from "@/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
+import useProfileNavigation from "@/hooks/useProfileNavigation";
 import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useI18n } from "@/i18n/I18nContext";
@@ -124,20 +123,18 @@ export default function useTrendDetailController({
       voiceUsers,
     };
   }, [trendContext]);
-
-  const trendNews = useMemo(
+const trendNews = useMemo(
     () => buildTrendNews(resolvedTrend).slice(0, EXPLORE_LIMITS.trendDetailMaxNews),
     [resolvedTrend]
   );
 
-  const { rememberState: rememberTrendHook, didRememberRef } = useScrollRestore({
+  const { buildSnapshot, didRememberRef } = useViewSnapshot({
     scrollContainerRef: scrollAreaRef,
     initialScrollTop,
-    isDetailOpen: false,
+    onRememberState,
+    getBasePayload: () => ({}),
   });
 
-  const sinceLabelKey = getTrendSinceLabelKey(trendContext?.trend, trendContext?.index ?? 0);
-  const sinceLabel = t(sinceLabelKey, {}, "");
   const updatedAt = resolveTrendUpdatedAt(trendContext?.trend, trendContext?.index ?? 0);
   const updatedRelativeLabel = formatRelativeTime(updatedAt);
   const lastUpdatedLabel = t(
@@ -170,77 +167,57 @@ export default function useTrendDetailController({
     return trendNews;
   }, [trendNews, activeConversationTab]);
 
-  const { remember: rememberTrendState } = useRememberState({
-    rememberState: rememberTrendHook,
-    didRememberRef,
-    onRememberState,
-    getBasePayload: () => ({}),
-  });
-
   usePersistOnUnmount({
     didRememberRef,
-    persist: rememberTrendState,
+    persist: buildSnapshot,
   });
 
   const handleProfileOpen = useProfileNavigation({
     onOpenProfile,
-    rememberState: rememberTrendState,
+    rememberState: buildSnapshot,
     originView: `trend-${trendId}`,
     originSection: "Explore",
     markRememberedRef: didRememberRef,
   });
 
-  const handleNavigate = (label) => {
-    rememberTrendState();
-    didRememberRef.current = true;
-    onNavigateSection?.(label);
-  };
-
-  const handleLogout = () => {
-    onLogout?.();
-  };
-
-  const handleAddNews = () => {
-    const snapshot = rememberTrendState();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: `trend-${trendId}`,
-      originSection: "Explore",
-      stateSnapshot: snapshot,
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+    handleCloseView,
+  } = useViewNavigationActions({
+    rememberState: buildSnapshot,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    onCloseView: onCloseTrend,
+    originView: `trend-${trendId}`,
+    originSection: "Explore",
+    getAddNewsPayload: () => ({
       originTrendId: trendId,
-    });
-  };
+    }),
+  });
 
-  const handleBack = () => {
-    rememberTrendState();
-    didRememberRef.current = true;
-    onCloseTrend?.();
-  };
+  const handleBack = () => handleCloseView();
 
   const trendPostBehaviorContract = useMemo(
     () =>
       createTrendDetailPostBehaviorContract({
         openPostDetail,
         originPath: ROUTE_PATHS.trend(trendId),
-        rememberTrendState,
+        rememberTrendState: buildSnapshot,
         beforeOpen: () => setInlineComposerVisible(true),
       }),
-    [openPostDetail, rememberTrendState, trendId]
+    [openPostDetail, buildSnapshot, trendId]
   );
 
   const handleEditNews = (news) => {
     if (!news) {
       return;
     }
-    const snapshot = rememberTrendState();
-    didRememberRef.current = true;
-    onRequestAddNews?.({
-      originView: `trend-${trendId}`,
-      originSection: "Explore",
-      stateSnapshot: snapshot,
-      originTrendId: trendId,
-      presetPost: news,
-    });
+
+    handleAddNews({ presetPost: news });
   };
 
   const handleCloseNewsDetail = () => {

@@ -25,6 +25,7 @@ import useForumsDerivedData from "./useForumsDerivedData";
 import useForumEditorController from "./useForumEditorController";
 import useForumsForumActions from "./useForumsForumActions";
 import useForumsNewsActions from "./useForumsNewsActions";
+import useForumsRouteState from "./useForumsRouteState";
 import { getForumRoleLabel } from "../model/forumRoleLabels";
 import {
   buildForumsTabPath,
@@ -185,42 +186,32 @@ export default function useForumsController({
 
   usePersistOnUnmount({ didRememberRef, persist: rememberForumsState });
 
-  const { handleNavigate, handleAddNews, handleLogout, handleAsideSearchSubmit } = useViewNavigationActions({
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+    handleOpenProfile,
+    handleAsideSearchSubmit,
+  } = useViewNavigationActions({
     rememberState: rememberForumsState,
     didRememberRef,
     onNavigateSection,
     onRequestAddNews,
     onLogout,
+    onOpenProfile,
     onSubmitGlobalSearch,
     originView: "forums",
     originSection: "Forums",
     getAddNewsPayload: () => ({ forumId: activeForumId }),
-  });
-
-  const handleOpenProfile = useCallback(
-    (profile) => {
-      if (!profile) {
-        return;
-      }
-
+    resolveOpenProfile: (profile) => {
       const resolvedUser = getUserByHandle(profile.handle, profile) ?? profile;
-      const snapshot = rememberForumsState();
-      didRememberRef.current = true;
-      onOpenProfile?.(
-        {
-          id: resolvedUser.id ?? resolvedUser.handle ?? profile.id,
-          displayName: resolvedUser.displayName,
-          handle: resolvedUser.handle,
-        },
-        {
-          originSection: "Forums",
-          originView: "forums",
-          stateSnapshot: snapshot,
-        }
-      );
+      return {
+        id: resolvedUser.id ?? resolvedUser.handle ?? profile.id,
+        displayName: resolvedUser.displayName,
+        handle: resolvedUser.handle,
+      };
     },
-    [didRememberRef, onOpenProfile, rememberForumsState]
-  );
+  });
 
   const {
     forumLimitNotice,
@@ -282,42 +273,40 @@ export default function useForumsController({
     onNavigatePath?.(targetPath);
   }, [onNavigatePath]);
 
-  const {
+const {
     handleOpenForumDetail,
+    handleCloseForumDetail,
+    handleSelectTab: onSelectTab,
+    handleSearchSubmit: onSearchSubmit,
+    handleSelectTopicFilter,
+  } = useForumsRouteState({
+    setActiveForumId,
+    setActiveTab,
+    setSearchValue,
+    setSubmittedSearchQuery,
+    setActiveTopicFilter,
+    rememberForumsState,
+    onForumRouteChange: handleForumRouteChange,
+    onTabRouteChange: handleTabRouteChange,
+    onSearchRouteChange: handleSearchRouteChange,
+    activeForum,
+    activeTopicFilter,
+  });
+
+  const {
     handleToggleForumMembership,
     handleUpdateMemberRole,
     handleTransferAdmin,
     handleModerateMember,
-    handleCloseForumDetail,
-    handleSelectTab: onSelectTab,
-    handleSearchSubmit: onSearchSubmit,
+    buildLimitMessage,
   } = useForumsForumActions({
     currentUserHandle,
-    rememberForumsState,
-    setActiveForumId,
-    setActiveTab,
     setForumContentVersion,
     setForumLimitNotice,
-    setSearchValue,
-    setSubmittedSearchQuery,
-    onForumRouteChange: handleForumRouteChange,
-    onTabRouteChange: handleTabRouteChange,
-    onSearchRouteChange: handleSearchRouteChange,
   });
 
   const handleSelectTab = useCallback((tabId) => onSelectTab(tabId, activeTab), [activeTab, onSelectTab]);
   const handleSearchSubmit = useCallback((event) => onSearchSubmit(event, searchValue), [onSearchSubmit, searchValue]);
-  const handleSelectTopicFilter = useCallback(
-    (topicId) => {
-      if (!topicId || topicId === activeTopicFilter) {
-        return;
-      }
-      setActiveTopicFilter(topicId);
-      rememberForumsState({ activeTopicFilter: topicId }, { markRemembered: true });
-      handleTabRouteChange("suggested", topicId);
-    },
-    [activeTopicFilter, handleTabRouteChange, rememberForumsState]
-  );
 
   const {
     handleSelectOpinion,
@@ -338,17 +327,14 @@ export default function useForumsController({
         return;
       }
 
-      onRequestAddNews?.({
-        originView: "forums",
-        originSection: "Forums",
-        stateSnapshot: rememberForumsState(),
+      handleAddNews({
         forumId,
         composerMode: "opinion",
         lockComposerMode: true,
         lockForumAudience: true,
       });
     },
-    [onRequestAddNews, rememberForumsState]
+    [handleAddNews]
   );
 
   const forumDetailContextValue = activeForum

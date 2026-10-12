@@ -9,6 +9,7 @@ import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import useProfileDerivedData from "./useProfileDerivedData";
 import useProfileDetailActions from "./useProfileDetailActions";
 import useProfileViewNavigation from "./useProfileViewNavigation";
+import useProfileTabState from "./useProfileTabState";
 import { buildProfileTabPath } from "@/application/routing/viewPaths";
 
 /**
@@ -93,15 +94,13 @@ export default function useProfileController({
     didRememberRef,
   });
 
-  const { onCloseProfile, handleAddNews } = navigation;
+  const { handleAddNews, handleCloseView } = navigation;
 
-  const handleBackClick = useCallback(() => {
+  const handleBackClick = () => {
     // Persist before delegating to the shell so return navigation can restore
     // the tab and scroll position without relying on browser history state.
-    rememberProfileState();
-    didRememberRef.current = true;
-    onCloseProfile?.();
-  }, [didRememberRef, onCloseProfile, rememberProfileState]);
+    handleCloseView();
+  };
 
   const handleEditTimelineEntry = useCallback(
     (entry) => {
@@ -114,14 +113,14 @@ export default function useProfileController({
     [handleAddNews]
   );
 
-  const handleTimelineTabChange = useCallback(
-    (tabId) => {
-      rememberProfileState({ activeTab: tabId });
-      setActiveTab(tabId);
-      navigate(buildProfileTabPath(profileHandle, tabId));
-    },
-    [navigate, profileHandle, rememberProfileState]
-  );
+  const { handleTimelineTabChange } = useProfileTabState({
+    setActiveTab,
+    rememberProfileState,
+    navigate,
+    buildProfileTabPath,
+    profileHandle,
+    activeTab,
+  });
 
   return {
     refs,

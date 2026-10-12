@@ -19,7 +19,6 @@ export {
 	listPostDocuments as listPostDocuments,
 	resolvePostRouteEntity as resolvePostRouteEntity,
 } from "./postDocument.repository.mock";
-export { resolvePostEntity as resolvePostEntity } from "./postEntity.repository";
 export { adaptPostEnvelopeItemToNews as adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 export {
 	adaptPostDetailResponse as adaptPostDetailResponse,

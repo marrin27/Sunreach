@@ -15,6 +15,7 @@ import useListSelection from "../hooks/useListSelection";
 import useListsDerivedData from "./useListsDerivedData";
 import useListsDetailActions from "./useListsDetailActions";
 import useListsNavigation from "./useListsNavigation";
+import useListsRouteState from "./useListsRouteState";
 import { buildListPath } from "@/application/routing/viewPaths";
 import { createAddNewsToListPostBehaviorContract } from "../adapters/AddNewsToListPostAdapter";
 import { createListDetailPostBehaviorContract } from "../adapters/ListDetailPostAdapter";
@@ -122,15 +123,13 @@ export default function useListsController({ onNavigatePath } = {}) {
     cancelBulkDelete,
   });
 
-  const handleOpenList = useCallback(
-    (listId) => {
-      closeListMenu();
-      onNavigatePath?.(buildListPath(listId));
-      setActiveListId(listId);
-      rememberSnapshot({ activeListId: listId, scrollTop: 0 });
-    },
-    [closeListMenu, onNavigatePath, rememberSnapshot, setActiveListId]
-  );
+  const { handleOpenList } = useListsRouteState({
+    setActiveListId,
+    rememberSnapshot,
+    onNavigatePath,
+    buildListPath,
+    closeListMenu,
+  });
 
   const handleEditNews = useCallback(
     (news) => {

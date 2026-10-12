@@ -1,5 +1,5 @@
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
-import { buildMockNews } from "@/features/posts/entities/news";
+import { getNewsPool } from "@/features/posts/repositories/news-source";
 import { hydrateUserEntry } from "@/features/user/repositories";
 import { toPublishedTimestamp } from "@/contracts/dateResolution";
 import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
@@ -73,7 +73,7 @@ export function buildUserDefaultDataset() {
   };
 }
 
-const algorithmicBaseNews = buildMockNews().map(hydrateNewsEntry);
+const algorithmicBaseNews = getNewsPool().map(hydrateNewsEntry);
 const algorithmicRecentNews = sortByRecency(algorithmicBaseNews);
 
 /**

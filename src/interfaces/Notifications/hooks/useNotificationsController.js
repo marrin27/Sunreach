@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useClientNavigate } from "@/application/routing/clientNavigation";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
@@ -11,6 +11,7 @@ import useSeenNotifications from "../hooks/useSeenNotifications";
 import useNotificationsDerivedData from "./useNotificationsDerivedData";
 import useNotificationsDetailActions from "./useNotificationsDetailActions";
 import useNotificationsNavigation from "./useNotificationsNavigation";
+import useNotificationsTabState from "./useNotificationsTabState";
 import { buildNotificationsTabPath } from "@/application/routing/viewPaths";
 import { normalizeNotificationsTab } from "../feature-data/notifications.selectors";
 
@@ -22,7 +23,8 @@ function logNotificationsControllerDebug() {}
  *
  * The controller follows the guarded hydration pattern: route state can reset
  * the active tab only when the route identity changes, while user tab changes
- * remain local and stable during intermediate renders.
+ * remain local and stable during intermediate renders. Tab orchestration
+ * (selection + memory + route) is delegated to `useNotificationsTabState`.
  *
  * @returns {Object} Refs, tab state, filtered data, navigation handlers, and detail actions.
  */
@@ -59,12 +61,6 @@ export default function useNotificationsController() {
   const { newsById, filteredNotifications, topExploreTrends, notificationSources } =
     useNotificationsDerivedData({ activeTab });
 
-  const handleTabRouteChange = (tabId) => {
-    const targetPath = buildNotificationsTabPath(tabId);
-    logNotificationsControllerDebug("tab-route-change", { tabId, targetPath });
-    navigate(targetPath);
-  };
-
   const { rememberState, didRememberRef } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop: resolvedInitialScrollTop,
@@ -85,6 +81,18 @@ export default function useNotificationsController() {
     getBasePayload: () => ({
       activeTab,
     }),
+  });
+
+  const { handleTabRouteChange } = useNotificationsTabState({
+    setActiveTab,
+    rememberNotificationsState: rememberSnapshot,
+    onTabRouteChange: (tabId) => {
+      const targetPath = buildNotificationsTabPath(tabId);
+      logNotificationsControllerDebug("tab-route-change", { tabId, targetPath });
+      navigate(targetPath);
+    },
+    onTabChange: setActiveTab,
+    activeTab,
   });
 
   const {

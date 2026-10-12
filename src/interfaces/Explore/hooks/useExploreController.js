@@ -20,6 +20,7 @@ import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from 
 import { buildExploreTabPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
 import { buildSearchSuggestionEntries } from "@/features/search/model/searchSuggestions";
 import { useI18n } from "@/i18n/I18nContext";
+import useExploreTabState from "./useExploreTabState";
 
 const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
@@ -63,6 +64,7 @@ export default function useExploreController({
   onPendingSearchHandled,
   onPendingSearchInputHandled,
   onExitExploreSearch,
+  onOpenTrend,
   scrollContainerRef,
 }) {
   const { t } = useI18n();
@@ -163,43 +165,27 @@ export default function useExploreController({
     setHighlightedSuggestionIndex(0);
   }, [searchInputValue]);
 
-  const openSearchWithQuery = useCallback(
-    (query) => {
-      rememberExploreState();
-      const effectiveValue = query ?? searchInputValue;
-      const normalizedQuery = effectiveValue.trim();
-      if (!normalizedQuery) {
-        navigate("/explore");
-        return;
-      }
-
-      navigate(buildSearchResultsPath(normalizedQuery));
-    },
-    [navigate, rememberExploreState, searchInputValue]
-  );
-
-  const handleSearchSubmit = useCallback(
-    (event) => {
-      event?.preventDefault?.();
-      openSearchWithQuery(searchInputValue);
-    },
-    [openSearchWithQuery, searchInputValue]
-  );
+  const {
+    handleSelectTab,
+    openSearchWithQuery,
+    handleSearchSubmit,
+    handlePendingSearchQuery,
+  } = useExploreTabState({
+    setActiveTab,
+    setSearchInputValue,
+    setSubmittedQuery,
+    rememberExploreState,
+    navigate,
+    buildExploreTabPath,
+    buildSearchResultsPath,
+    activeTab,
+    searchInputValue,
+  });
 
   useEffect(() => {
-    if (pendingSearchQuery == null) {
-      return;
-    }
-
-    rememberExploreState();
-    const normalizedQuery = pendingSearchQuery.trim();
-    if (normalizedQuery) {
-      navigate(buildSearchResultsPath(normalizedQuery));
-    } else {
-      navigate("/explore");
-    }
+    handlePendingSearchQuery(pendingSearchQuery);
     onPendingSearchHandled?.();
-  }, [navigate, onPendingSearchHandled, pendingSearchQuery, rememberExploreState]);
+  }, [handlePendingSearchQuery, onPendingSearchHandled, pendingSearchQuery]);
 
   useEffect(() => {
     if (pendingSearchInput == null) {
@@ -258,17 +244,6 @@ export default function useExploreController({
     [openSearchWithQuery, searchInputValue]
   );
 
-  const handleSelectTab = useCallback(
-    (tabId) => {
-      setActiveTab(tabId);
-      rememberExploreState({ activeTab: tabId });
-      const targetPath = buildExploreTabPath(tabId);
-      logExploreDebug("handleTabRouteChange:navigate", { tabId, targetPath });
-      navigate(targetPath);
-    },
-    [navigate, rememberExploreState]
-  );
-
   const handleCloseSearch = useCallback(() => {
     setSearchActive(false);
     setSearchInputValue("");
@@ -276,6 +251,19 @@ export default function useExploreController({
     setSearchFocused(false);
     onExitExploreSearch?.();
   }, [onExitExploreSearch]);
+
+  const handleOpenTrend = useCallback(
+    (trend) => {
+      const targetTrendId = trend?.detailTrendId ?? trend?.id;
+      if (!targetTrendId) {
+        return;
+      }
+
+      const stateSnapshot = rememberExploreState();
+      onOpenTrend?.(targetTrendId, stateSnapshot);
+    },
+    [onOpenTrend, rememberExploreState]
+  );
 
   return {
     activeTab,
@@ -299,6 +287,7 @@ export default function useExploreController({
     handleSuggestionClick,
     handleSelectTab,
     handleCloseSearch,
+    handleOpenTrend,
     rememberExploreState,
     didRememberRef,
   };

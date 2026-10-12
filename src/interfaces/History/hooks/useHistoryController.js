@@ -6,9 +6,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { HISTORY_LIMITS } from "../feature-data/history.limits";
 import { getUserByHandle } from "@/features/user/repositories";
-import { useScrollRestore } from "@/hooks/useScrollRestore";
-import useRememberState from "@/hooks/useRememberState";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
+import useViewSnapshot from "@/hooks/useViewSnapshot";
+import { useViewNavigationActions } from "@/hooks/useViewNavigationActions";
+import useHistoryTabState from "./useHistoryTabState";
 import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
@@ -22,7 +23,6 @@ import {
 } from "@/features/history/repositories/history.repository";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
 import { createHistoryPostBehaviorContract } from "../adapters/HistoryPostAdapter";
-import { createHistorySnapshot, persistHistorySnapshot } from "../state/historySnapshot";
 
 const HISTORY_TAB_IDS = {
   NEWS: "news",
@@ -89,10 +89,16 @@ export function useHistoryController({ onNavigatePath } = {}) {
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
 
-  const { latestScrollTopRef, rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
+  const buildHistorySnapshotPayload = useCallback(
+    () => ({ activeTab }),
+    [activeTab]
+  );
+
+  const { buildSnapshot, didRememberRef, latestScrollTopRef } = useViewSnapshot({
     scrollContainerRef,
     initialScrollTop: resolvedInitialScrollTop,
-    isDetailOpen: false,
+    onRememberState: resolvedRememberState,
+    getBasePayload: buildHistorySnapshotPayload,
   });
 
   const hydratedRouteRef = useRef(null);
@@ -137,18 +143,6 @@ export function useHistoryController({ onNavigatePath } = {}) {
     hydratedRouteRef.current = routeIdentity;
   }, [resolvedInitialActiveTab, routeIdentity]);
 
-  const buildHistorySnapshotPayload = useCallback(
-    () => ({ activeTab }),
-    [activeTab]
-  );
-
-  const { remember: buildHistorySnapshot } = useRememberState({
-    rememberState: rememberSnapshotHook,
-    didRememberRef,
-    onRememberState: resolvedRememberState,
-    getBasePayload: buildHistorySnapshotPayload,
-  });
-
   useEffect(() => {
     if (typeof resolvedRememberState !== "function") {
       return;
@@ -170,7 +164,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
 
   usePersistOnUnmount({
     didRememberRef,
-    persist: buildHistorySnapshot,
+    persist: buildSnapshot,
   });
 
   const newsById = useMemo(() => {
@@ -190,103 +184,45 @@ export function useHistoryController({ onNavigatePath } = {}) {
     [activeTab, limitedHistoryPeople]
   );
 
-  const handleTabChange = (tabId) => {
-    if (tabId === activeTab) {
-      return;
-    }
-
-    const nextTabId = normalizeHistoryTab(tabId);
-    setActiveTab(nextTabId);
-    onNavigatePath?.(buildHistoryTabPath(nextTabId));
-
-    const node = scrollContainerRef.current;
-    if (node) {
-      const previousBehavior = node.style.scrollBehavior;
-      node.style.scrollBehavior = "auto";
-      node.scrollTop = 0;
-      node.style.scrollBehavior = previousBehavior;
-    }
-  };
-
-  const handleNavigate = (section) => {
-    const snapshot = createHistorySnapshot({
-      scrollContainerRef,
-      latestScrollTopRef,
-      buildHistorySnapshotPayload,
-    });
-    persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
-    onNavigateSection?.(section);
-  };
-
-  const handleAddNews = () => {
-    const snapshot = createHistorySnapshot({
-      scrollContainerRef,
-      latestScrollTopRef,
-      buildHistorySnapshotPayload,
-    });
-    persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
-    onRequestAddNews?.({
-      originView: "history",
-      originSection: "History",
-      stateSnapshot: snapshot,
-    });
-  };
-
-  const handleLogout = () => {
-    didRememberRef.current = true;
-    onLogout?.();
-  };
-
-  const handleOpenProfile = (profile) => {
-    if (!profile) {
-      return;
-    }
-
-    const resolvedUser = getUserByHandle(profile.handle, profile) ?? profile;
-    const snapshot = createHistorySnapshot({
-      scrollContainerRef,
-      latestScrollTopRef,
-      buildHistorySnapshotPayload,
-    });
-    persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
-    onOpenProfile?.(
-      {
+  const {
+    handleNavigate,
+    handleAddNews,
+    handleLogout,
+    handleOpenProfile,
+    handleAsideSearchSubmit,
+  } = useViewNavigationActions({
+    rememberState: buildSnapshot,
+    didRememberRef,
+    onNavigateSection,
+    onRequestAddNews,
+    onLogout,
+    onOpenProfile,
+    onSubmitGlobalSearch,
+    originView: "history",
+    originSection: "History",
+    resolveOpenProfile: (profile) => {
+      const resolvedUser = getUserByHandle(profile.handle, profile) ?? profile;
+      return {
         id: resolvedUser.handle ?? resolvedUser.id ?? resolvedUser.displayName,
         displayName: resolvedUser.displayName,
         handle: resolvedUser.handle,
-      },
-      {
-        originView: "history",
-        originSection: "History",
-        stateSnapshot: snapshot,
-        originUserHandle: resolvedUser.handle,
-      }
-    );
-  };
+      };
+    },
+    getOpenProfilePayload: (profile) => ({
+      originUserHandle: profile?.handle,
+    }),
+  });
 
-  const handleAsideSearchSubmit = (query) => {
-    const snapshot = createHistorySnapshot({
-      scrollContainerRef,
-      latestScrollTopRef,
-      buildHistorySnapshotPayload,
-    });
-    persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
-    onSubmitGlobalSearch?.(query, {
-      originView: "history",
-      originSection: "History",
-      stateSnapshot: snapshot,
-    });
-  };
+  const rememberHistoryState = useCallback(() => buildSnapshot(), [buildSnapshot]);
 
-  const rememberHistoryState = useCallback(() => {
-    const snapshot = createHistorySnapshot({
-      scrollContainerRef,
-      latestScrollTopRef,
-      buildHistorySnapshotPayload,
-    });
-    persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
-    return snapshot;
-  }, [buildHistorySnapshotPayload, didRememberRef, latestScrollTopRef, resolvedRememberState]);
+  const { handleTabChange } = useHistoryTabState({
+    setActiveTab,
+    onNavigatePath,
+    buildHistoryTabPath,
+    normalizeHistoryTab,
+    scrollContainerRef,
+    activeTab,
+  });
 
   const historyPostBehaviorContract = useMemo(
     () =>
@@ -311,18 +247,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
       return;
     }
 
-    const snapshot = createHistorySnapshot({
-      scrollContainerRef,
-      latestScrollTopRef,
-      buildHistorySnapshotPayload,
-    });
-    persistHistorySnapshot({ snapshot, didRememberRef, resolvedRememberState });
-    onRequestAddNews?.({
-      originView: "history",
-      originSection: "History",
-      stateSnapshot: snapshot,
-      presetPost: news,
-    });
+    handleAddNews({ presetPost: news });
   };
 
   const handleCloseNewsDetail = () => {

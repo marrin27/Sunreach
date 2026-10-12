@@ -5,7 +5,7 @@
  * users. This repository resolves those references into navigable notification
  * records without letting the UI invent notification payloads.
  */
-import { buildMockNews } from "../../posts/entities/news/selectors";
+import { getNewsPool } from "@/features/posts/repositories/news-source";
 import {
   adaptCanonicalPostToMockNews,
   canonicalUsersById,
@@ -168,7 +168,7 @@ function isNotificationValid(notification) {
  * @returns {Array<Object>} Mock news built with the notification seed date.
  */
 export function getNotificationNews() {
-  return buildMockNews(NOTIFICATION_NEWS_SEED_DATE);
+  return getNewsPool(NOTIFICATION_NEWS_SEED_DATE);
 }
 
 /**

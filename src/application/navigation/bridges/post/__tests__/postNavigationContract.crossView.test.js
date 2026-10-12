@@ -3,30 +3,32 @@ import {
   normalizeDetailOrigin,
   resolvePostReturnPath,
 } from "../postNavigationContract";
-import { resolvePostEntity } from "@/features/posts/repositories/postEntity.repository";
+import { postEntityResolver } from "@/features/posts/repositories/postEntity.repository";
 import { hasUserHandle } from "@/features/user/repositories/selectors";
 
 // Mock the repository to return the requested entity for test data
 jest.mock("@/features/posts/repositories/postEntity.repository", () => ({
   ...jest.requireActual("@/features/posts/repositories/postEntity.repository"),
-  resolvePostEntity: jest.fn((type, id, options) => {
-    // Return a minimal entity with container for scope derivation
-    const scopeContext = options?.routeContext ?? {};
-    if (scopeContext.scopeType === "forum" && scopeContext.forum) {
+  postEntityResolver: {
+    resolveScoped: jest.fn((type, id, scopeContext = {}) => {
+      // Return a minimal entity with container for scope derivation
+      const forumId = scopeContext?.forum ?? scopeContext?.scopeSegment;
+      if (scopeContext?.scopeType === "forum" && forumId) {
+        return {
+          id,
+          type,
+          handle: "@tu_redaccion",
+          container: { type: "forum", id: forumId },
+        };
+      }
       return {
         id,
         type,
         handle: "@tu_redaccion",
-        container: { type: "forum", id: scopeContext.forum },
+        container: { type: "user", id: "user-1" },
       };
-    }
-    return {
-      id,
-      type,
-      handle: "@tu_redaccion",
-      container: { type: "user", id: "user-1" },
-    };
-  }),
+    }),
+  },
 }));
 
 // Mock hasUserHandle to return true for test handles
@@ -70,10 +72,10 @@ describe("postNavigationContract cross-view regression", () => {
     ["Profile", "profile", "@tu_redaccion", "profile:@tu_redaccion", "/u/tu_redaccion/news/news-1"],
   ])(
     "%s: first click opens canonical detail and preserves origin snapshot",
-    (_label, section, handle, expectedOriginKey, expectedPath) => {
+    async (_label, section, handle, expectedOriginKey, expectedPath) => {
       const { contract, navigateToPath, rememberViewState } = setup(section, handle);
 
-      const detailOrigin = contract.openPostDetail({
+      const detailOrigin = await contract.openPostDetail({
         entityType: "news",
         entity: { id: "news-1", handle: "@tu_redaccion" },
       });
@@ -102,10 +104,10 @@ describe("postNavigationContract cross-view regression", () => {
     }
   );
 
-  it("opens news media on canonical segmented /photo route", () => {
+  it("opens news media on canonical segmented /photo route", async () => {
     const { contract, navigateToPath } = setup("Home");
 
-    contract.openPostDetail({
+    await contract.openPostDetail({
       entityType: "news",
       entity: { id: "news-1", handle: "@tu_redaccion" },
       options: { mediaId: "media-main" },
@@ -128,11 +130,11 @@ describe("postNavigationContract cross-view regression", () => {
     );
   });
 
-  it("resolves canonical routes for opinion and news", () => {
+  it("resolves canonical routes for opinion and news", async () => {
     const { contract, navigateToPath } = setup("forums");
 
-    contract.openPostDetail({ entityType: "opinion", entity: { id: "op-9", handle: "@tu_redaccion" } });
-    contract.openPostDetail({ entityType: "news", entity: { id: "news-7", handle: "@tu_redaccion" } });
+    await contract.openPostDetail({ entityType: "opinion", entity: { id: "op-9", handle: "@tu_redaccion" } });
+    await contract.openPostDetail({ entityType: "news", entity: { id: "news-7", handle: "@tu_redaccion" } });
 
     expect(navigateToPath).toHaveBeenNthCalledWith(
       1,
@@ -146,10 +148,10 @@ describe("postNavigationContract cross-view regression", () => {
     );
   });
 
-  it("uses handle-based scope when the entity has an author", () => {
+  it("uses handle-based scope when the entity has an author", async () => {
     const { contract, navigateToPath } = setup("Home");
 
-    contract.openPostDetail({
+    await contract.openPostDetail({
       entityType: "news",
       entity: { id: "news-33", handle: "@tu_redaccion" },
     });
@@ -160,10 +162,10 @@ describe("postNavigationContract cross-view regression", () => {
     );
   });
 
-  it("prioritizes forum scope when the post is forumOnly", () => {
+  it("prioritizes forum scope when the post is forumOnly", async () => {
     const { contract, navigateToPath } = setup("forums");
 
-    contract.openPostDetail({
+    await contract.openPostDetail({
       entityType: "news",
       entity: {
         id: "news-44",
@@ -179,10 +181,10 @@ describe("postNavigationContract cross-view regression", () => {
     );
   });
 
-  it("derives forum routeContext in Forums view from the entity even if news has an author", () => {
+  it("derives forum routeContext in Forums view from the entity even if news has an author", async () => {
     const { contract, navigateToPath } = setup("forums");
 
-    contract.openPostDetail({
+    await contract.openPostDetail({
       entityType: "news",
       entity: {
         id: "forum-news-77",
@@ -198,10 +200,10 @@ describe("postNavigationContract cross-view regression", () => {
     );
   });
 
-  it("falls back to author scope when Forums has no forum metadata as a controlled fallback", () => {
+  it("falls back to author scope when Forums has no forum metadata as a controlled fallback", async () => {
     const { contract, navigateToPath } = setup("forums");
 
-    contract.openPostDetail({
+    await contract.openPostDetail({
       entityType: "news",
       entity: {
         id: "forum-news-without-forum",

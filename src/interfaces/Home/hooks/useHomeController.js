@@ -3,6 +3,7 @@ import { useClientNavigate } from "@/application/routing/clientNavigation";
 
 import useHomeComposer from "./useHomeComposer";
 import useHomePostState from "./useHomePostState";
+import useHomePostTabState from "./useHomePostTabState";
 import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
 import { buildHomePostPath } from "@/application/routing/viewPaths";
@@ -71,22 +72,14 @@ export default function useHomeController({
     appendPublishedNews: postState.appendPublishedNews,
   });
 
-  const handleToggleSubscription = useCallback((subscriptionId) => {
-    postState.setActiveSubscriptionId((current) =>
-      current === subscriptionId ? null : subscriptionId
-    );
-  }, [postState]);
-  const handleSelectPostTab = useCallback(
-    (tabId) => {
-      if (!tabId || tabId === postState.activePostTab) {
-        return;
-      }
-      postState.setActivePostTab(tabId);
-      navigation.rememberHomeState({ activePostTab: tabId }, { markRemembered: true });
-      navigate(buildHomePostPath(tabId));
-    },
-    [postState, navigate, navigation]
-  );
+  const postTabState = useHomePostTabState({
+    postState,
+    rememberHomeState: navigation.rememberHomeState,
+    navigate,
+    buildHomePostPath,
+  });
+
+  const { handleToggleSubscription, handleSelectPostTab } = postTabState;
 
   const handleOpenModal = useCallback(() => {
     composer.openComposer();

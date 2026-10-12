@@ -1,17 +1,8 @@
 import { adaptPostDocumentToUiEntity, findPostByRoute, listPostDocuments } from "./postDocument.repository.mock";
 import { getOpinionById } from "@/features/posts/entities/opinion/selectors";
-import { getAllForums, getForumByRouteOrId, getForumNewsItems, getForumOpinionItems, getForumPublications } from "@/features/forums/repositories";
-import { buildMockNews } from "@/features/posts/entities/news/selectors";
+import { getForumByRouteOrId, getForumNewsItems, getForumOpinionItems, getForumPublications } from "@/features/forums/repositories";
+import { getNewsById } from "./news-source";
 import { getHistoryNews } from "@/features/history/repositories/history.repository";
-
-// Lazy getter for notification news to avoid circular dependency
-let _notificationNewsCache = null;
-async function getNotificationNewsLazy() {
-  if (_notificationNewsCache !== null) return _notificationNewsCache;
-  const { getNotificationNews } = await import("@/features/notifications/repositories/notification.repository");
-  _notificationNewsCache = getNotificationNews();
-  return _notificationNewsCache;
-}
 
 /**
  * PostEntityResolver - Single source of truth for post entity resolution.
@@ -82,10 +73,10 @@ export class PostEntityResolver {
    * Used by search, notifications, and cross-scope features.
    *
    * @param {string} type - Entity type: "news" or "opinion"
-   * @param {string|number} id - Entity ID or publicId
-   * @returns {Promise<Object|null>} Resolved entity or null
+   * @param {string|number} id - Entity id or publicId
+   * @returns {Object|null} Resolved entity or null
    */
-  async resolveGlobal(type, id) {
+  resolveGlobal(type, id) {
     this.#initialize();
 
     if (!type || !id) return null;
@@ -97,9 +88,7 @@ export class PostEntityResolver {
     }
 
     if (type === "news") {
-      const fromCore = this.#resolveGlobalNews(normalizedId);
-      if (fromCore) return fromCore;
-      return this.#resolveGlobalNewsWithNotifications(normalizedId);
+      return this.#resolveGlobalNews(normalizedId);
     }
 
     if (type === "opinion") {
@@ -145,11 +134,8 @@ export class PostEntityResolver {
   }
 
   #resolveGlobalNews(newsId) {
-    for (const news of buildMockNews()) {
-      if (String(news.id) === newsId) return news;
-      const pageMatch = (news.pages ?? []).find((page) => String(page.id) === newsId);
-      if (pageMatch) return pageMatch;
-    }
+    const fromCore = getNewsById(newsId);
+    if (fromCore) return fromCore;
 
     for (const news of getHistoryNews()) {
       if (String(news.id) === newsId) return news;
@@ -157,16 +143,6 @@ export class PostEntityResolver {
       if (pageMatch) return pageMatch;
     }
 
-    return null;
-  }
-
-  async #resolveGlobalNewsWithNotifications(newsId) {
-    const notificationNews = await getNotificationNewsLazy();
-    for (const news of notificationNews) {
-      if (String(news.id) === newsId) return news;
-      const pageMatch = (news.pages ?? []).find((page) => String(page.id) === newsId);
-      if (pageMatch) return pageMatch;
-    }
     return null;
   }
 
