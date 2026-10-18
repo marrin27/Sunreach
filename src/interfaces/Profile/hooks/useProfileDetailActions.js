@@ -76,9 +76,13 @@ export default function useProfileDetailActions({
 
   const handleSaveProfileChanges = useCallback(
     (updatedProfile) => {
-      // The profile repository is in-memory mock data; mutating the current
-      // object keeps existing references in timeline/header consumers coherent.
-      Object.assign(profile, updatedProfile);
+      if (!profile || !updatedProfile) return;
+      // In-memory mock data: mutate the shared object to keep existing
+      // references in timeline/header consumers coherent, but guard against
+      // null and avoid Object.assign on a possibly-frozen object.
+      Object.keys(updatedProfile).forEach((key) => {
+        profile[key] = updatedProfile[key];
+      });
     },
     [profile]
   );

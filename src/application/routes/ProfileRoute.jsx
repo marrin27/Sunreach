@@ -23,6 +23,7 @@ export function ProfileViewRouteStandalone({
 }) {
   return (
     <ProfilePage
+      key={`${profileHandle ?? ""}:${profileUserId ?? ""}`}
       profileHandle={profileHandle}
       profileUserId={profileUserId}
       fallbackProfile={null}

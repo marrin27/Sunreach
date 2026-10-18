@@ -55,8 +55,6 @@ export function useForumDetailController({
 }) {
   const { t } = useI18n();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
-  const [selectedNewsNewsId, setSelectedNewsNewsId] = useState(null);
-  const [selectedOpinionItemId, setSelectedOpinionItemId] = useState(null);
   const [selectedCommunicationItemId, setSelectedCommunicationItemId] = useState(null);
   const [notificationsEnabled, setNotificationsEnabled] = useState(false);
 
@@ -69,7 +67,6 @@ export function useForumDetailController({
     }
 
     setActiveTab(initialActiveTab ?? "opinions");
-    setSelectedOpinionItemId(null);
     setSelectedCommunicationItemId(null);
     prevForumRef.current = forumId;
   }, [forum?.id, initialActiveTab]);
@@ -83,11 +80,6 @@ export function useForumDetailController({
   const opinions = useMemo(
     () => opinionItems.flatMap((item) => item.opinions ?? []),
     [opinionItems]
-  );
-
-  const selectedOpinionItem = useMemo(
-    () => opinionItems.find((entry) => entry.id === selectedOpinionItemId) ?? null,
-    [opinionItems, selectedOpinionItemId]
   );
 
   const selectedCommunicationItem = useMemo(
@@ -105,19 +97,9 @@ export function useForumDetailController({
     [opinions, communicationOpinions, selectedOpinionId]
   );
 
-  const selectedNews = useMemo(
-    () => newsItems.find((entry) => entry.id === selectedNewsId) ?? null,
-    [newsItems, selectedNewsId]
-  );
-
   const newsNews = useMemo(
     () => newsItems.flatMap((item) => item.news ?? []),
     [newsItems]
-  );
-
-  const selectedNewsNews = useMemo(
-    () => selectedNews?.news?.find((entry) => entry.id === selectedNewsNewsId) ?? null,
-    [selectedNews, selectedNewsNewsId]
   );
 
   const isCurrentUserMember = useMemo(() => {
@@ -342,25 +324,15 @@ export function useForumDetailController({
     }
   }, [newsItems, onCloseNewsDetail, selectedNewsId]);
 
-  useEffect(() => {
-    setSelectedNewsNewsId(null);
-  }, [selectedNewsId]);
   return {
     activeTab,
     handleTabChange,
-    selectedNewsNewsId,
-    setSelectedNewsNewsId,
-    selectedOpinionItemId,
-    setSelectedOpinionItemId,
     selectedCommunicationItemId,
     setSelectedCommunicationItemId,
     notificationsEnabled,
     setNotificationsEnabled,
-    selectedOpinionItem,
     selectedCommunicationItem,
     selectedOpinion,
-    selectedNews,
-    selectedNewsNews,
     newsNews,
     isCurrentUserMember,
     currentMemberRole,

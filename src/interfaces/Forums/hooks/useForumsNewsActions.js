@@ -59,16 +59,10 @@ export default function useForumsNewsActions({
     [forumNewsPostBehaviorContract]
   );
 
-  const handleCloseHomePostNewsDetail = useCallback(() => {}, [rememberForumsState]);
-
-  const handleCloseNewsDetail = useCallback(() => {}, [rememberForumsState]);
-
   return {
     handleSelectOpinion,
     handleCloseOpinionDetail,
-    handleCloseHomePostNewsDetail,
     handleSelectNews,
-    handleCloseNewsDetail,
     forumOpinionPostBehaviorContract,
     forumNewsPostBehaviorContract,
   };

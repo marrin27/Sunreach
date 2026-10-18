@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer } from "react";
 
 /**
  * Manages follow and notification state for a single Profile page.
@@ -7,70 +7,96 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * Unfollowing disables notifications but stores the preference so following the
  * same profile again can restore it.
  *
+ * State is owned by a single reducer so there is exactly one writer for the
+ * follow/notification preference — no shared mutable ref that can race between
+ * effects and handlers.
+ *
  * @param {boolean} [profileInitialFollowing=false] - Initial follow state.
  * @param {boolean} [profileNotificationsEnabled=false] - Initial notifications state.
  * @returns {Object} Follow state, notification state, confirmation state, and handlers.
  */
+const initialState = (profileInitialFollowing, profileNotificationsEnabled) => ({
+  isFollowing: Boolean(profileInitialFollowing),
+  notificationsEnabled: Boolean(profileNotificationsEnabled),
+  savedNotificationPref: Boolean(profileNotificationsEnabled),
+  isUnfollowConfirmOpen: false,
+});
+
+function followReducer(state, action) {
+  switch (action.type) {
+    case "FOLLOW":
+      return {
+        ...state,
+        isFollowing: true,
+        notificationsEnabled: state.savedNotificationPref ?? true,
+        isUnfollowConfirmOpen: false,
+      };
+    case "REQUEST_UNFOLLOW":
+      return { ...state, isUnfollowConfirmOpen: true };
+    case "CANCEL_UNFOLLOW":
+      return { ...state, isUnfollowConfirmOpen: false };
+    case "CONFIRM_UNFOLLOW":
+      return {
+        ...state,
+        isFollowing: false,
+        savedNotificationPref: state.notificationsEnabled,
+        notificationsEnabled: false,
+        isUnfollowConfirmOpen: false,
+      };
+    case "TOGGLE_NOTIFICATIONS":
+      if (!state.isFollowing) return state;
+      return { ...state, notificationsEnabled: !state.notificationsEnabled };
+    case "RESET":
+      return initialState(action.profileInitialFollowing, action.profileNotificationsEnabled);
+    default:
+      return state;
+  }
+}
+
 export function useFollowState(profileInitialFollowing = false, profileNotificationsEnabled = false) {
-  const [isFollowing, setIsFollowing] = useState(profileInitialFollowing);
-  const [notificationsEnabled, setNotificationsEnabled] = useState(profileNotificationsEnabled);
-  const notificationsPreferenceRef = useRef(profileNotificationsEnabled);
-  const [isUnfollowConfirmOpen, setIsUnfollowConfirmOpen] = useState(false);
+  const [state, dispatch] = useReducer(
+    followReducer,
+    undefined,
+    () => initialState(profileInitialFollowing, profileNotificationsEnabled)
+  );
+  const { isFollowing, notificationsEnabled, isUnfollowConfirmOpen } = state;
 
   const handleToggleFollow = useCallback(() => {
     if (isFollowing) {
-      // Existing follows require confirmation because the action also disables
-      // profile notifications and changes Home/Following surfaces.
-      setIsUnfollowConfirmOpen(true);
+      dispatch({ type: "REQUEST_UNFOLLOW" });
       return;
     }
-
-    setIsFollowing(true);
-    // Restore the last known notification preference instead of always enabling
-    // notifications for a profile the user previously unfollowed.
-    setNotificationsEnabled(notificationsPreferenceRef.current ?? true);
+    dispatch({ type: "FOLLOW" });
   }, [isFollowing]);
 
   const handleCancelUnfollow = useCallback(() => {
-    setIsUnfollowConfirmOpen(false);
+    dispatch({ type: "CANCEL_UNFOLLOW" });
   }, []);
 
   const handleConfirmUnfollow = useCallback(() => {
-    // Store the current notification preference before disabling it, allowing a
-    // future follow action to recover the user's previous choice.
-    notificationsPreferenceRef.current = notificationsEnabled;
-    setIsFollowing(false);
-    setNotificationsEnabled(false);
-    setIsUnfollowConfirmOpen(false);
-  }, [notificationsEnabled]);
+    dispatch({ type: "CONFIRM_UNFOLLOW" });
+  }, []);
 
   const handleToggleNotifications = useCallback(() => {
-    if (!isFollowing) return;
-    setNotificationsEnabled((prev) => !prev);
-  }, [isFollowing]);
+    dispatch({ type: "TOGGLE_NOTIFICATIONS" });
+  }, []);
 
+  // Reset local state when the underlying profile identity changes (new profile
+  // passed via props). Uses a key-based remount at the parent for a clean slate;
+  // this effect only covers the case where props change without a remount.
   useEffect(() => {
-    if (isFollowing) {
-      notificationsPreferenceRef.current = notificationsEnabled;
-    }
-  }, [isFollowing, notificationsEnabled]);
+    dispatch({
+      type: "RESET",
+      profileInitialFollowing,
+      profileNotificationsEnabled,
+    });
+  }, [profileInitialFollowing, profileNotificationsEnabled]);
 
-  useEffect(() => {
-    notificationsPreferenceRef.current = profileNotificationsEnabled;
-  }, [profileNotificationsEnabled]);
-
-  useEffect(() => {
-    setIsFollowing(profileInitialFollowing);
-  }, [profileInitialFollowing]);
-
-  useEffect(() => {
-    setNotificationsEnabled(profileNotificationsEnabled);
-  }, [profileNotificationsEnabled]);
-
+  // Escape-key handling for the unfollow confirmation dialog.
   useEffect(() => {
     if (!isUnfollowConfirmOpen) return undefined;
     const handler = (e) => {
-      if (e.key === "Escape") setIsUnfollowConfirmOpen(false);
+      if (e.key === "Escape") dispatch({ type: "CANCEL_UNFOLLOW" });
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
@@ -86,3 +112,5 @@ export function useFollowState(profileInitialFollowing = false, profileNotificat
     handleToggleNotifications,
   };
 }
+
+export default useFollowState;

@@ -16,15 +16,12 @@ import { buildListPath } from "@/application/routing/viewPaths";
  * @param {object} params
  * @param {object|null} params.activeList Current list detail, if one is open.
  * @param {string|null} params.activeListId Current active list id.
- * @param {Function} params.closeDetail Closes the selected news detail.
  * @param {Function} params.closeListEditorModal Closes the list editor modal.
  * @param {Function} params.closeListMenu Closes the contextual list menu.
  * @param {Function} params.createList Creates a new user list.
  * @param {object} params.editValues Current list editor form values.
  * @param {object|null} params.editingList List being edited, if any.
  * @param {boolean} params.isCreatingList Whether the editor is in create mode.
- * @param {Function} params.openDetail Opens a news detail by id.
-   * @param {Function} params.openContribution Opens a news contribution view.
  * @param {(path: string) => void} [params.onNavigatePath] Lists route
  * navigation callback.
  * @param {Function} params.removeList Removes a user list by id.
@@ -48,15 +45,12 @@ import { buildListPath } from "@/application/routing/viewPaths";
 export default function useListsDetailActions({
   activeList,
   activeListId,
-  closeDetail,
   closeListEditorModal,
   closeListMenu,
   createList,
   editValues,
   editingList,
   isCreatingList,
-  openDetail,
-  openContribution,
   onNavigatePath,
   removeList,
   rememberSnapshot,
@@ -76,12 +70,11 @@ export default function useListsDetailActions({
   const [addingNewsForList, setLocalAddingNewsForList] = useState(null);
 
   const handleSelectNews = useCallback(
-    (news, options = {}) => {
+    (news) => {
       if (!news) return;
-      openDetail(news.id, options);
       rememberSnapshot({ selectedNewsId: news.id });
     },
-    [openDetail, rememberSnapshot]
+    [rememberSnapshot]
   );
 
   const handleBackToOverview = useCallback(() => {
@@ -197,12 +190,11 @@ export default function useListsDetailActions({
     [addNewsConversationMode, addingNewsForList, selectedAddNewsNews]
   );
 
-  return {
+return {
     addNewsState,
     setLocalSelectedAddNewsNews,
     setLocalAddNewsConversationMode,
     setLocalAddingNewsForList,
-    closeDetail,
     handleSelectNews,
     handleBackToOverview,
     handleAddNewsToList,
@@ -225,6 +217,5 @@ export default function useListsDetailActions({
       closeBulkDeleteConfirm,
       confirmBulkDelete,
     },
-  openContribution,
   };
 }

@@ -8,6 +8,26 @@ const AUTH_STATE = {
   user: null,
 };
 
+const authSubscribers = new Set();
+
+function notifyAuthSubscribers() {
+  authSubscribers.forEach((callback) => {
+    try {
+      callback();
+    } catch {
+      // Ignore subscriber errors to keep the auth store stable.
+    }
+  });
+}
+
+export function subscribeClientAuthSession(callback) {
+  if (typeof callback !== "function") return () => {};
+  authSubscribers.add(callback);
+  return () => {
+    authSubscribers.delete(callback);
+  };
+}
+
 /**
  * Converts router state into a return-path candidate.
  *
@@ -96,6 +116,7 @@ export function persistClientAuthSession(session = {}) {
   if (session.user !== undefined) {
     AUTH_STATE.user = normalizeAuthUser(session.user);
   }
+  notifyAuthSubscribers();
 }
 
 /**
@@ -119,6 +140,7 @@ export function persistClientAuthToken(token, {user = null } = {}) {
  */
 export function persistClientAuthUser(user) {
   AUTH_STATE.user = normalizeAuthUser(user);
+  notifyAuthSubscribers();
 }
 
 /**
@@ -129,6 +151,7 @@ export function persistClientAuthUser(user) {
 export function clearClientAuthSession() {
   AUTH_STATE.accessToken = "";
   AUTH_STATE.user = null;
+  notifyAuthSubscribers();
 }
 
 /**

@@ -151,7 +151,6 @@ export default function useForumsController({
     activeTopicFilter,
     activeTab,
     submittedSearchQuery,
-    selectedNewsId: null,
     activeForumId,
   });
 
@@ -311,7 +310,6 @@ const {
   const {
     handleSelectOpinion,
     handleCloseOpinionDetail,
-    handleCloseHomePostNewsDetail,
     handleSelectNews,
     forumOpinionPostBehaviorContract,
     forumNewsPostBehaviorContract,

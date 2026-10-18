@@ -20,7 +20,6 @@ import { clearClientAuthSession } from "@/application/auth/authSession";
  *
  * @param {object} params
  * @param {number} params.initialScrollTop Initial scroll position.
- * @param {string|null} params.selectedNewsId Selected post entity id.
  * @param {Function} params.onRememberState Page memory callback.
  * @param {Function} params.onOpenProfile App-level profile navigation.
  * @param {Function} params.onNavigateSection App-level section navigation.
@@ -31,7 +30,6 @@ import { clearClientAuthSession } from "@/application/auth/authSession";
  */
 export default function useHomeNavigationState({
   initialScrollTop,
-  selectedNewsId,
   onRememberState,
   onOpenProfile,
   onNavigateSection,
@@ -43,17 +41,16 @@ export default function useHomeNavigationState({
   const { rememberState: rememberHomeHook, latestScrollTopRef, didRememberRef } = useScrollRestore({
     scrollContainerRef,
     initialScrollTop,
-    isDetailOpen: !!selectedNewsId,
+    isDetailOpen: false,
   });
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
   const { remember: rememberHomeState } = useRememberState({
     rememberState: rememberHomeHook,
+    didRememberRef,
     onRememberState,
-    getBasePayload: () => ({
-      selectedNewsId,
-    }),
+    getBasePayload: () => ({}),
   });
 
   usePersistOnUnmount({

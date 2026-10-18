@@ -6,8 +6,8 @@ import { FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
 /**
  * Derives repository-backed data needed by the Forums interface.
  *
- * This hook centralizes forum post projections, search results, selected Home
- * news, active forum detail data, user role, and bounded rules so the controller
+ * This hook centralizes forum post projections, search results, active forum
+ * detail data, user role, and bounded rules so the controller
  * does not duplicate repository reads across render branches.
  *
  * @param {Object} config - Derived data config.
@@ -17,7 +17,6 @@ import { FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
  * @param {string} config.activeTopicFilter - Active suggested-forums topic id.
  * @param {string} config.activeTab - Active Forums overview tab.
  * @param {string} config.submittedSearchQuery - Submitted forum search query.
- * @param {string|null} config.selectedNewsId - Selected Home news id.
  * @param {string|null} config.activeForumId - Active forum detail id.
  * @returns {Object} Derived forum collections and active forum metadata.
  */
@@ -27,7 +26,6 @@ export default function useForumsDerivedData({
   activeTopicFilter,
   activeTab,
   submittedSearchQuery,
-  selectedNewsId,
   activeForumId,
 }) {
   const forumHomePostData = useMemo(
@@ -35,11 +33,6 @@ export default function useForumsDerivedData({
     [activeForumPostId, currentUserHandle]
   );
   const { forumsHomeForums: forumsHomeForums, activeForumPost, postForumItems, homePostNews } = forumHomePostData;
-
-  const selectedHomeNews = useMemo(
-    () => homePostNews.find((news) => news.id === selectedNewsId) ?? null,
-    [homePostNews, selectedNewsId]
-  );
 
   const suggestedForums = useMemo(() => {
     const selectedTopic = FORUMS_TOPIC_FILTERS.find((topic) => topic.id === activeTopicFilter);
@@ -76,7 +69,6 @@ export default function useForumsDerivedData({
     activeForumPost,
     postForumItems,
     homePostNews,
-    selectedHomeNews,
     suggestedForums,
     searchedForums,
     activeForum,

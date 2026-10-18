@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { readClientAuthUser } from "@/application/auth/authSession";
+import { useAuthenticatedUser } from "@/application/auth/useAuthenticatedUser";
 import { getUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
 import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
 import { fetchProfilePage } from "../feature-data";
@@ -15,7 +15,7 @@ export default function useProfileDerivedData({
   fallbackProfile,
   showFeedback,
 }) {
-  const authenticatedUser = readClientAuthUser();
+  const authenticatedUser = useAuthenticatedUser();
 
   // The "/u/me" placeholder arrives without a handle. Resolve it from the
   // authenticated session instead of silently defaulting to mock data — if
@@ -43,22 +43,28 @@ export default function useProfileDerivedData({
   const identifier = resolvedUserId || normalizedHandle;
   const canLoadFromBackend = hasResolvedIdentity && Boolean(identifier);
 
-  const [profile, setProfile] = useState(null);
+  const [backendProfile, setBackendProfile] = useState(null);
   const [isProfileLoading, setIsProfileLoading] = useState(canLoadFromBackend);
   const [profileLoadError, setProfileLoadError] = useState(null);
   const [retryToken, setRetryToken] = useState(0);
 
-  const retryProfileLoad = useCallback(() => {
-    setRetryToken((token) => token + 1);
-  }, []);
+  // Derive the displayed profile synchronously when no backend load is needed,
+  // instead of syncing localProfile into state via an effect (avoids an extra
+  // render cycle and the ProfileUnavailableState flicker on first commit).
+  const profile = canLoadFromBackend
+    ? backendProfile
+    : (hasResolvedIdentity ? localProfile : null);
 
   useEffect(() => {
     if (!canLoadFromBackend) {
       setIsProfileLoading(false);
       setProfileLoadError(null);
-      setProfile(hasResolvedIdentity ? localProfile : null);
     }
-  }, [canLoadFromBackend, hasResolvedIdentity, localProfile]);
+  }, [canLoadFromBackend]);
+
+  const retryProfileLoad = useCallback(() => {
+    setRetryToken((token) => token + 1);
+  }, []);
 
   useEffect(() => {
     if (!canLoadFromBackend) {
@@ -67,6 +73,7 @@ export default function useProfileDerivedData({
 
     let isActive = true;
     setIsProfileLoading(true);
+    setBackendProfile(null);
     setProfileLoadError(null);
 
     const fallback = {
@@ -79,7 +86,7 @@ export default function useProfileDerivedData({
     loadProfile
       .then((backendUser) => {
         if (isActive) {
-          setProfile(backendUser);
+          setBackendProfile(backendUser);
           setIsProfileLoading(false);
         }
       })
@@ -88,7 +95,7 @@ export default function useProfileDerivedData({
           // Do not mask a real backend failure with mock-derived data — the
           // page shows an explicit error/retry state instead.
           setProfileLoadError(error);
-          setProfile(null);
+          setBackendProfile(null);
           setIsProfileLoading(false);
           // eslint-disable-next-line no-console
           console.warn("Profile backend load failed", error);
@@ -98,7 +105,7 @@ export default function useProfileDerivedData({
     return () => {
       isActive = false;
     };
-  }, [identifier,canLoadFromBackend, fallbackProfile, normalizedHandle, resolvedUserId, retryToken]);
+  }, [identifier, canLoadFromBackend, fallbackProfile, normalizedHandle, retryToken]);
 
   const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
   const authenticatedHandle = normalizeUserHandle(authenticatedUser?.handle);

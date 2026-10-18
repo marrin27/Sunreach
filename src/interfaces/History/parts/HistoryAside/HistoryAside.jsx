@@ -11,7 +11,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {Function} props.onOpenProfile - Source item click callback.
  * @returns {import("react").ReactElement} History aside.
  */
-export default function HistoryAside({ topExploreTrends, historySources, onAsideSearchSubmit, onNavigate, onOpenProfile }) {
+export default function HistoryAside({ topExploreTrends, onAsideSearchSubmit, onNavigate, onOpenProfile }) {
   const { t } = useI18n();
   return (
     <StandardAside
@@ -21,15 +21,6 @@ export default function HistoryAside({ topExploreTrends, historySources, onAside
         titleId: "history-trends-title",
         items: topExploreTrends,
         onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
-      }}
-      sources={{
-        title: t("history.sourcesTitle", {}, "Sources that keep you up to date"),
-        titleId: "history-featured-sources",
-        items: historySources,
-        headerActionLabel: t("history.manageLists", {}, "Manage lists"),
-        headerActionIcon: "fa-solid fa-list-check",
-        onHeaderAction: () => onNavigate("Lists"),
-        onItemClick: onOpenProfile,
       }}
     />
   );

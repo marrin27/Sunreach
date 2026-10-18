@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 
 import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 
@@ -21,12 +21,11 @@ function logNotificationsDebug() {}
  * @returns {Object} Notification detail handlers.
  */
 export default function useNotificationsDetailActions({
-  detailOrigin,
   newsById,
   rememberSnapshot,
   setActiveTab,
 }) {
-  const { closePostDetail, openPostDetail } = usePostInteraction();
+  const { openPostDetail } = usePostInteraction();
 
   const handleOpenNotification = useCallback(
     (notification) => {
@@ -76,20 +75,6 @@ export default function useNotificationsDetailActions({
     [handleOpenNotification]
   );
 
-  const handleCloseDetail = useCallback(() => {
-    const hostSnapshot = rememberSnapshot?.({
-      selectedNewsId: null,
-      selectedOpinionId: null,
-      postSelection: null,
-    });
-    closePostDetail?.({
-      detailOrigin: {
-        ...(detailOrigin ?? {}),
-        ...(hostSnapshot ? { originSnapshot: hostSnapshot } : {}),
-      },
-    });
-  }, [closePostDetail, detailOrigin, rememberSnapshot]);
-
   const handleTabChange = useCallback(
     ({ tabId, activeTab, scrollContainerRef }) => {
       if (tabId === activeTab) {
@@ -112,7 +97,6 @@ export default function useNotificationsDetailActions({
   return {
     handleOpenNotification,
     handleNotificationKeyDown,
-    handleCloseDetail,
     handleTabChange,
   };
 }

@@ -1,10 +1,7 @@
-import { useCallback, useMemo } from "react";
-import { useClientLocation } from "@/application/routing/clientNavigation";
+import { useMemo } from "react";
 
 import { POST_ITEM_TYPE } from "@/components/posts";
 import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
-import { createNewsComment } from "../feature-data";
-import PostRouteService from "@/application/navigation/bridges/post/postRouteService";
 import { createHomePostBehaviorContract } from "../adapters/HomePostAdapter";
 
 /**
@@ -45,6 +42,5 @@ export default function useHomeInteractions({
   return {
     postItemType: POST_ITEM_TYPE.news,
     homePostBehaviorContract,
-    createNewsComment,
   };
 }

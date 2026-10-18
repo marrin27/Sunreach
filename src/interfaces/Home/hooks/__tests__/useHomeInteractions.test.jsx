@@ -62,7 +62,6 @@ describe("useHomeInteractions", () => {
     expect(hookResult.postItemType).toBe("news");
     expect(typeof hookResult.homePostBehaviorContract.onOpenDetail).toBe("function");
     expect(typeof hookResult.homePostBehaviorContract.onOpenMedia).toBe("function");
-    expect(typeof hookResult.createNewsComment).toBe("function");
   });
 
   it("integration: contract onOpenDetail calls openPostDetailIfAvailable via provider", () => {

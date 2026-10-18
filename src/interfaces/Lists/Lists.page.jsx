@@ -37,9 +37,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
   // between overview, list detail, and embedded news detail.
   const scrollAreaClassName = [
     styles.listsScrollArea,
-    !controller.derivedData.activeList && !controller.derivedData.selectedNews ? styles.overviewScrollArea : "",
-    controller.derivedData.activeList && !controller.derivedData.selectedNews ? styles.detailScrollArea : "",
-    controller.derivedData.selectedNews ? styles.newsDetailMode : "",
+    controller.derivedData.activeList ? styles.detailScrollArea : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -73,20 +71,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
       <section className={styles.listsMain} aria-label={t("lists.savedListsMainSectionLabel", {}, "Saved lists")}>
         <div className={styles.listsColumn}>
           <div className={scrollAreaClassName}>
-            {controller.derivedData.selectedNews ? (
-              // List detail news opens inline so close can return to the
-              // same list with the same route snapshot.
-              <NewsDetailPanel
-                className={styles.newsDetailPanel}
-                news={controller.derivedData.selectedNews}
-                onBack={controller.handleCloseSelectedNewsDetail}
-                backButtonAriaLabel="Back to the list"
-                onEditNews={controller.listDetailContextValue.onEditNews}
-                visibilityRootRef={controller.refs.scrollContainerRef}
-                initialConversationMode={controller.detailConversationMode}
-                autoFocusComposer={controller.detailConversationMode === "contribution"}
-              />
-            ) : controller.derivedData.activeList ? (
+            {controller.derivedData.activeList ? (
               // ListDetail consumes actions through context to avoid
               // drilling the full controller through header/news parts.
               <ListDetailProvider value={controller.listDetailContextValue}>

@@ -16,6 +16,7 @@ import {
   hasClientAuthSession,
   readClientAuthUser,
 } from "@/application/auth/authSession";
+import { useAuthenticatedUser } from "@/application/auth/useAuthenticatedUser";
 
 function normalizeSectionPath(section) {
   const normalized = String(section ?? "").trim();
@@ -62,6 +63,7 @@ export default function BrowserRouteHost({ children }) {
   const pathname = location.pathname || "/";
   const search = location.search || "";
   const searchParams = useMemo(() => new URLSearchParams(search), [search]);
+  const authenticatedUser = useAuthenticatedUser();
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
   const [postNavigationContract, setPostNavigationContract] = useState(() =>
@@ -76,7 +78,6 @@ export default function BrowserRouteHost({ children }) {
 
   const appShellValue = useMemo(() => {
     const returnToParam = searchParams.get("returnTo");
-    const authenticatedUser = readClientAuthUser();
     const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
     const activeSection = resolveActiveSection({
       pathname,
@@ -131,7 +132,7 @@ export default function BrowserRouteHost({ children }) {
         navigate(EXPLORE_PATH);
       },
     };
-  }, [navigate, pathname, pendingSearchInput, pendingSearchQuery, search, searchParams]);
+  }, [navigate, pathname, pendingSearchInput, pendingSearchQuery, search, searchParams, authenticatedUser]);
 
   useEffect(() => {
     if (postContractLoadedRef.current) return;

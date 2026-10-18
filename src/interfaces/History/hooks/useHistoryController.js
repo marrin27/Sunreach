@@ -16,10 +16,8 @@ import { useViewStateScope } from "@/application/state/context/ViewStateScopeCon
 import {
   HISTORY_PEOPLE,
   HISTORY_NEWS,
-  HISTORY_SOURCES,
   listHistoryNews,
   listHistoryPeople,
-  listHistorySources,
 } from "@/features/history/repositories/history.repository";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
 import { createHistoryPostBehaviorContract } from "../adapters/HistoryPostAdapter";
@@ -73,7 +71,6 @@ export function useHistoryController({ onNavigatePath } = {}) {
   const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   const [historyNews, setHistoryNews] = useState(HISTORY_NEWS);
   const [historyPeople, setHistoryPeople] = useState(HISTORY_PEOPLE);
-  const [historySources, setHistorySources] = useState(HISTORY_SOURCES);
 
   const { openPostDetail } = usePostInteraction();
   const limitedHistoryNews = useMemo(
@@ -109,10 +106,9 @@ export function useHistoryController({ onNavigatePath } = {}) {
     let isActive = true;
 
     async function loadHistoryData() {
-      const [nextNews, nextPeople, nextSources] = await Promise.all([
+      const [nextNews, nextPeople] = await Promise.all([
         listHistoryNews(),
         listHistoryPeople(),
-        listHistorySources(),
       ]);
 
       if (!isActive) {
@@ -121,7 +117,6 @@ export function useHistoryController({ onNavigatePath } = {}) {
 
       setHistoryNews(nextNews);
       setHistoryPeople(nextPeople);
-      setHistorySources(nextSources);
     }
 
     loadHistoryData();
@@ -166,14 +161,6 @@ export function useHistoryController({ onNavigatePath } = {}) {
     didRememberRef,
     persist: buildSnapshot,
   });
-
-  const newsById = useMemo(() => {
-    const map = new Map();
-    limitedHistoryNews.forEach((news) => {
-      map.set(news.id, news);
-    });
-    return map;
-  }, [limitedHistoryNews]);
 
   const activeNews = useMemo(
     () => (activeTab === HISTORY_TAB_IDS.NEWS ? limitedHistoryNews : []),
@@ -234,14 +221,6 @@ export function useHistoryController({ onNavigatePath } = {}) {
     [openPostDetail, rememberHistoryState]
   );
 
-  const handleOpenContributionShortcut = (news) => {
-    if (!news) {
-      return;
-    }
-
-    historyPostBehaviorContract.onOpenDetail(news, { conversationMode: "contribution" });
-  };
-
   const handleEditNews = (news) => {
     if (!news) {
       return;
@@ -250,9 +229,13 @@ export function useHistoryController({ onNavigatePath } = {}) {
     handleAddNews({ presetPost: news });
   };
 
-  const handleCloseNewsDetail = () => {
-    onNavigatePath?.(buildHistoryTabPath(HISTORY_TAB_IDS.NEWS));
-  };
+  const handleCloseNewsDetail = useCallback(() => {
+    if (typeof onNavigatePath !== "function") {
+      return;
+    }
+
+    onNavigatePath(buildHistoryTabPath(HISTORY_TAB_IDS.NEWS));
+  }, [onNavigatePath]);
 
   return {
     activeTab,
@@ -262,16 +245,14 @@ export function useHistoryController({ onNavigatePath } = {}) {
     contentRegionRef,
     handleAddNews,
     handleAsideSearchSubmit,
-    handleCloseNewsDetail,
     handleEditNews,
+    handleCloseNewsDetail,
     handleLogout,
     handleNavigate,
-    handleOpenContributionShortcut,
     handleSelectNews: historyPostBehaviorContract.onOpenDetail,
     handleOpenProfile,
     handleTabChange,
     historyPostBehaviorContract,
-    historySources,
     scrollContainerRef,
     topExploreTrends,
   };

@@ -51,7 +51,7 @@ export default function useListsController({ onNavigatePath } = {}) {
 
   const { lists, createList, updateList, removeList } = useUserLists();
   const { showFeedback } = useFeedback();
-  const { closePostDetail, openPostDetail } = usePostInteraction();
+  const { openPostDetail } = usePostInteraction();
 
   const [activeListId, setActiveListId] = useState(resolvedInitialActiveListId);
   const [listSearchValue, setListSearchValue] = useState("");
@@ -72,7 +72,6 @@ export default function useListsController({ onNavigatePath } = {}) {
   const derivedData = useListsDerivedData({
     lists,
     activeListId,
-    selectedNewsId: null,
     listSearchValue,
   });
 

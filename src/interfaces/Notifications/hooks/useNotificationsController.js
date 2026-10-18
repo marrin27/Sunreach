@@ -98,7 +98,6 @@ export default function useNotificationsController() {
   const {
     handleOpenNotification,
     handleNotificationKeyDown,
-    handleCloseDetail,
     handleTabChange,
   } = useNotificationsDetailActions({
     detailOrigin: routeDetailOrigin,
@@ -162,7 +161,6 @@ export default function useNotificationsController() {
     detailActions: {
       handleOpenNotification,
       handleNotificationKeyDown,
-      handleCloseDetail,
       handleTabChange,
       handleTabRouteChange,
     },

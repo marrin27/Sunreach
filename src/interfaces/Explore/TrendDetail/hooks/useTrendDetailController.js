@@ -68,10 +68,8 @@ export default function useTrendDetailController({
   } = useAppShell();
   const [activeConversationTab, setActiveConversationTab] = useState("top");
   const { openPostDetail } = usePostInteraction();
-  const inlineComposerRef = useRef(null);
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
-  const [isInlineComposerVisible, setInlineComposerVisible] = useState(true);
   const [communityVoices, setCommunityVoices] = useState(INITIAL_COMMUNITY_VOICES);
   const [exploreTimelines, setExploreTimelines] = useState(INITIAL_EXPLORE_TIMELINES);
   const scrollAreaRef = useRef(null);
@@ -154,7 +152,6 @@ const trendNews = useMemo(
     if (lastTrendIdRef.current !== trendId) {
       lastTrendIdRef.current = trendId;
       setActiveConversationTab("top");
-      setInlineComposerVisible(true);
       return;
     }
   }, [trendId]);
@@ -207,7 +204,6 @@ const trendNews = useMemo(
         openPostDetail,
         originPath: ROUTE_PATHS.trend(trendId),
         rememberTrendState: buildSnapshot,
-        beforeOpen: () => setInlineComposerVisible(true),
       }),
     [openPostDetail, buildSnapshot, trendId]
   );
@@ -220,16 +216,8 @@ const trendNews = useMemo(
     handleAddNews({ presetPost: news });
   };
 
-  const handleCloseNewsDetail = () => {
-    setInlineComposerVisible(true);
-  };
-
   const handleChangeConversationTab = (tabId) => {
     setActiveConversationTab(tabId);
-  };
-
-  const handleFocusInlineComposer = () => {
-    inlineComposerRef.current?.focus?.();
   };
 
   const featuredVoices = useMemo(
@@ -255,18 +243,13 @@ const trendNews = useMemo(
     handleAddNews,
     handleBack,
     handleChangeConversationTab,
-    handleCloseNewsDetail,
     handleEditNews,
-    handleFocusInlineComposer,
     handleLogout,
     handleNavigate,
     handleProfileOpen,
-    inlineComposerRef,
-    isInlineComposerVisible,
     orderedNews,
     resolvedTrend,
     scrollAreaRef,
-    setInlineComposerVisible,
     trendPostBehaviorContract,
     trendNews,
   };
