@@ -92,16 +92,6 @@ export function useFollowState(profileInitialFollowing = false, profileNotificat
     });
   }, [profileInitialFollowing, profileNotificationsEnabled]);
 
-  // Escape-key handling for the unfollow confirmation dialog.
-  useEffect(() => {
-    if (!isUnfollowConfirmOpen) return undefined;
-    const handler = (e) => {
-      if (e.key === "Escape") dispatch({ type: "CANCEL_UNFOLLOW" });
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [isUnfollowConfirmOpen]);
-
   return {
     isFollowing,
     notificationsEnabled,

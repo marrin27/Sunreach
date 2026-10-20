@@ -1,5 +1,6 @@
 import StandardAside from "@/components/aside/StandardAside";
 import { useI18n } from "@/i18n/I18nContext";
+import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 
 /**
  * Aside for Following.
@@ -32,7 +33,7 @@ export default function FollowingAside({
         title: t("following.relatedTrendsTitle", {}, "Related trends"),
         titleId: "following-trends-title",
         items: topExploreTrends,
-        onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
+        onAction: () => onNavigate(NAV_DESTINATIONS.EXPLORE),
       }}
       sources={{
         title: t("following.suggestionsTitle", {}, "Suggestions to follow"),
@@ -40,7 +41,7 @@ export default function FollowingAside({
         items: suggestedSources,
         headerActionLabel: t("following.exploreSources", {}, "Explore sources"),
         headerActionIcon: "fa-solid fa-users",
-        onHeaderAction: () => onNavigate("Explore"),
+        onHeaderAction: () => onNavigate(NAV_DESTINATIONS.EXPLORE),
         onItemClick: onOpenProfile,
       }}
     />

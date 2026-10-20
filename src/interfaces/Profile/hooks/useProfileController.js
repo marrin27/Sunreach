@@ -94,7 +94,7 @@ export default function useProfileController({
     didRememberRef,
   });
 
-  const { handleAddNews, handleCloseView } = navigation;
+  const { handleAddPost, handleCloseView } = navigation;
 
   const handleBackClick = () => {
     // Persist before delegating to the shell so return navigation can restore
@@ -108,9 +108,9 @@ export default function useProfileController({
         return;
       }
 
-      handleAddNews({ presetPost: entry });
+      handleAddPost({ presetPost: entry });
     },
-    [handleAddNews]
+    [handleAddPost]
   );
 
   const { handleTimelineTabChange } = useProfileTabState({

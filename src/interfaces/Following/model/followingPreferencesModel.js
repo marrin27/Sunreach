@@ -1,3 +1,26 @@
+const DEFAULT_NOTIFICATIONS_ENABLED = true;
+
+/**
+ * Builds the canonical follow preference for a profile.
+ *
+ * Every preference is a complete boolean pair, so consumers never have to
+ * interpret an `undefined` value.
+ *
+ * @param {object} [profile] Profile record used to read the seeded
+ * notification setting.
+ * @returns {{ isFollowing: boolean, notificationsEnabled: boolean }} Default
+ * follow preference.
+ */
+export function defaultFollowPreference(profile) {
+  return {
+    isFollowing: true,
+    notificationsEnabled:
+      profile?.notificationsEnabled === undefined
+        ? DEFAULT_NOTIFICATIONS_ENABLED
+        : Boolean(profile.notificationsEnabled),
+  };
+}
+
 /**
  * Builds initial preference state from repository-backed followed profiles.
  *
@@ -7,10 +30,7 @@
 export function buildInitialProfilePreferences(profiles) {
   const initial = {};
   profiles.forEach((profile) => {
-    initial[profile.id] = {
-      notificationsEnabled: profile.notificationsEnabled !== false,
-      isFollowing: true,
-    };
+    initial[profile.id] = defaultFollowPreference(profile);
   });
   return initial;
 }
@@ -24,9 +44,7 @@ export function buildInitialProfilePreferences(profiles) {
 export function buildProfileDefaults(profiles) {
   const defaults = new Map();
   profiles.forEach((profile) => {
-    defaults.set(profile.id, {
-      notificationsEnabled: profile.notificationsEnabled !== false,
-    });
+    defaults.set(profile.id, defaultFollowPreference(profile));
   });
   return defaults;
 }
@@ -41,9 +59,9 @@ export function buildProfileDefaults(profiles) {
  */
 export function buildFollowingUsers(profiles, preferencesById) {
   return profiles.map((profile) => {
-    const preferences = preferencesById[profile.id] ?? {};
-    const isFollowing = preferences.isFollowing !== false;
-    const notificationsEnabled = preferences.notificationsEnabled !== false && isFollowing;
+    const preferences = preferencesById?.[profile.id] ?? defaultFollowPreference(profile);
+    const isFollowing = preferences.isFollowing;
+    const notificationsEnabled = preferences.notificationsEnabled && isFollowing;
 
     return {
       ...profile,

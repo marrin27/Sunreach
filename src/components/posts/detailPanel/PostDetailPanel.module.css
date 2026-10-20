@@ -29,10 +29,6 @@
 }
 
 
-.routePage {
-  overflow-x: hidden;
-}
-
 .routeLayout {
   --layout-gap: 16px;
 }

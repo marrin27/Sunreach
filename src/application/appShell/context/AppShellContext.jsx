@@ -6,7 +6,7 @@ import { createContext, useContext } from "react";
  * Context value structure:
  * - onNavigateSection(sectionId): Navigate to a different view section
  * - onLogout(): Handle user logout
- * - onRequestAddNews(): Trigger news composition UI
+ * - onRequestAddPost(): Trigger news composition UI
  * - onOpenProfile(handle): Open a user profile
  * - onSubmitGlobalSearch(query): Submit global search query
  * 

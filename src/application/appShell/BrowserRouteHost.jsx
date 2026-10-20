@@ -96,7 +96,10 @@ export default function BrowserRouteHost({ children }) {
           navigate(LOGIN_PATH);
         });
       },
-      onRequestAddNews: () => {},
+      onRequestAddPost: (payload = {}) => {
+        const composeQuery = payload?.presetPost ? `?compose=1&preset=${encodeURIComponent(JSON.stringify(payload.presetPost))}` : "?compose=1";
+        navigate(`${HOME_PATH}${composeQuery}`);
+      },
       onOpenProfile: (profileOrEvent, maybeProfile) => {
         const resolvedUser = resolveProfileFromOpenArgs(profileOrEvent, maybeProfile);
         const currentPath = `${pathname}${search}`;

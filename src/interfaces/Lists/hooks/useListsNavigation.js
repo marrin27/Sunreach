@@ -18,7 +18,7 @@ import useViewNavigationActions from "@/hooks/useViewNavigationActions";
  * transition already stored a snapshot.
  * @param {Function} params.onNavigateSection App-level section navigation
  * callback.
- * @param {Function} params.onRequestAddNews App-level composer request
+ * @param {Function} params.onRequestAddPost App-level composer request
  * callback.
  * @param {Function} params.onLogout App-level logout callback.
  * @param {Function} params.onOpenProfile App-level profile navigation callback.
@@ -30,16 +30,16 @@ export default function useListsNavigation({
   rememberSnapshot,
   didRememberRef,
   onNavigateSection,
-  onRequestAddNews,
+  onRequestAddPost,
   onLogout,
   onOpenProfile,
   activeList,
 }) {
-  const { handleNavigate, handleAddNews, handleLogout } = useViewNavigationActions({
+  const { handleNavigate, handleAddPost, handleLogout } = useViewNavigationActions({
     rememberState: rememberSnapshot,
     didRememberRef,
     onNavigateSection,
-    onRequestAddNews,
+    onRequestAddPost,
     onLogout,
     originView: "lists",
     originSection: "Lists",
@@ -70,7 +70,7 @@ export default function useListsNavigation({
 
   return {
     handleNavigate,
-    handleAddNews,
+    handleAddPost,
     handleLogout,
     handleOpenProfile,
   };

@@ -71,7 +71,7 @@ export default function useHomeComposer({
   );
 
   const {
-    isOpen: isModalOpen,
+    isOpen: isComposerOpen,
     presetPost: activeComposerPreset,
     openComposer,
     openComposerWithPreset,
@@ -86,7 +86,7 @@ export default function useHomeComposer({
   });
 
   return {
-    isModalOpen,
+    isComposerOpen,
     activeComposerPreset,
     availableForumTargets,
     publishComposer,

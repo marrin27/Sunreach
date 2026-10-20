@@ -1,5 +1,6 @@
 import StandardAside from "@/components/aside/StandardAside";
 import { useI18n } from "@/i18n/I18nContext";
+import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 
 /**
  * Aside for Settings.
@@ -27,14 +28,14 @@ export default function SettingsAside({
         title: t("settings.trendsTitle", {}, "Trends you follow"),
         titleId: "settings-trends-title",
         items: topExploreTrends,
-        onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
+        onAction: () => onNavigate(NAV_DESTINATIONS.EXPLORE),
       }}
       sources={{
         title: t("settings.featuredSourcesTitle", {}, "Featured Sources"),
         titleId: "settings-featured-sources-title",
         items: featuredSources,
         headerActionLabel: t("settings.viewLists", {}, "View lists"),
-        onHeaderAction: () => onNavigate("Lists"),
+        onHeaderAction: () => onNavigate(NAV_DESTINATIONS.LISTS),
         onItemClick: onOpenProfile,
       }}
     />

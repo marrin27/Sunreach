@@ -3,6 +3,7 @@ import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import SettingsAside from "./parts/SettingsAside/SettingsAside";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useSettingsController } from "./hooks";
 import { useI18n } from "@/i18n/I18nContext";
 
@@ -186,21 +187,20 @@ export default function SettingsPage({ onNavigatePath } = {}) {
     />
   );
 
+  const sidebarActions = useSidebarActionsValue({
+    onNavigate: actions.handleNavigate,
+    onAddPost: actions.handleAddPost,
+    onLogout: actions.handleLogout,
+  });
+
   return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: actions.handleNavigate,
-        onAddNews: actions.handleAddNews,
-        onLogout: actions.handleLogout,
-      }}
-    >
+    <SidebarActionsProvider value={sidebarActions}>
       <AppThreeColumnScreen
         sidebar={<NavigationSidebar />}
         main={settingsMain}
         aside={settingsAside}
         scrollContainerRef={refs.scrollContainerRef}
         asideRef={refs.asideRef}
-        pageClassName={styles.settingsPage}
         layoutClassName={styles.settingsLayout}
         contentClassName={styles.contentArea}
         asideClassName={styles.asideRail}

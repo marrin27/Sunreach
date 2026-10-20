@@ -1,5 +1,6 @@
 import StandardAside from "@/components/aside/StandardAside";
 import { useI18n } from "@/i18n/I18nContext";
+import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 
 export default function ListsAside({
   activeSection,
@@ -24,7 +25,7 @@ export default function ListsAside({
         title: t("home.neighborhoodTrendsTitle"),
         titleId: "lists-trends-title",
         items: topExploreTrends,
-        onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
+        onAction: () => onNavigate(NAV_DESTINATIONS.EXPLORE),
       }}
       sources={{
         title: t("lists.sourcesThatPostListsTitle"),

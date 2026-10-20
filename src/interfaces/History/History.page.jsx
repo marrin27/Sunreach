@@ -6,6 +6,7 @@ import EmptyState from "@/components/feedback/EmptyState";
 import HistoryAside from "./parts/HistoryAside/HistoryAside";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
@@ -32,9 +33,9 @@ export default function HistoryPage({ onNavigatePath } = {}) {
     activeNews,
     asideRef,
     contentRegionRef,
-    handleAddNews,
+    handleAddPost,
     handleAsideSearchSubmit,
-    handleEditNews,
+    handleEditPost,
     handleLogout,
     handleNavigate,
     handleOpenProfile,
@@ -71,7 +72,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
                 emptyActionLabel={t("home.exploreNews", {}, "Explore news")}
                 onEmptyAction={() => handleNavigate?.("Explore")}
                 postBehaviorContract={{ ...historyPostBehaviorContract, onOpenProfile: handleOpenProfile }}
-                onEditNews={handleEditNews}
+                onEditNews={handleEditPost}
               />
             </section>
           ) : null}
@@ -111,14 +112,14 @@ export default function HistoryPage({ onNavigatePath } = {}) {
     />
   );
 
+  const sidebarActions = useSidebarActionsValue({
+    onNavigate: handleNavigate,
+    onAddPost: handleAddPost,
+    onLogout: handleLogout,
+  });
+
   return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: handleNavigate,
-        onAddNews: handleAddNews,
-        onLogout: handleLogout,
-      }}
-    >
+    <SidebarActionsProvider value={sidebarActions}>
       <PostProfileProvider onOpenProfile={handleOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
@@ -126,7 +127,6 @@ export default function HistoryPage({ onNavigatePath } = {}) {
           aside={historyAside}
           scrollContainerRef={contentRegionRef}
           asideRef={asideRef}
-          pageClassName={styles.historyPage}
           layoutClassName={styles.historyLayout}
           contentClassName={styles.contentArea}
           asideClassName={styles.asideRail}

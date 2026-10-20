@@ -10,7 +10,7 @@ import { useCallback } from "react";
  * @param {Function} [config.rememberState] - Function to build state snapshot
  * @param {React.MutableRefObject<boolean>} [config.didRememberRef] - Ref tracking state save status
  * @param {Function} [config.onNavigateSection] - Handler for section navigation
- * @param {Function} [config.onRequestAddNews] - Handler for news creation request
+ * @param {Function} [config.onRequestAddPost] - Handler for news creation request
  * @param {Function} [config.onLogout] - Handler for logout action
  * @param {Function} [config.onSubmitGlobalSearch] - Handler for global search
  * @param {Function} [config.onOpenProfile] - Handler for profile navigation
@@ -23,7 +23,7 @@ export function useViewNavigationActions({
   rememberState,
   didRememberRef,
   onNavigateSection,
-  onRequestAddNews,
+  onRequestAddPost,
   onLogout,
   onSubmitGlobalSearch,
   onOpenProfile,
@@ -93,13 +93,13 @@ export function useViewNavigationActions({
     ]
   );
 
-  const handleAddNews = useCallback((options = {}) => {
+  const handleAddPost = useCallback((options = {}) => {
     const snapshot = rememberOnAddNews ? buildSnapshot() : undefined;
     if (markRememberOnAddNews) {
       markRemembered();
     }
 
-    onRequestAddNews?.({
+    onRequestAddPost?.({
       originView,
       originSection,
       stateSnapshot: snapshot,
@@ -111,7 +111,7 @@ export function useViewNavigationActions({
     getAddNewsPayload,
     markRememberOnAddNews,
     markRemembered,
-    onRequestAddNews,
+    onRequestAddPost,
     originSection,
     originView,
     rememberOnAddNews,
@@ -202,7 +202,7 @@ export function useViewNavigationActions({
 
   return {
     handleNavigate,
-    handleAddNews,
+    handleAddPost,
     handleLogout,
     handleAsideSearchSubmit,
     handleOpenProfile,

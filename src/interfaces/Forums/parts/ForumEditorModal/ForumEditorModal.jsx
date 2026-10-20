@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import EntityEditorModal, { EntityEditorForm } from "@/components/modals/EntityEditorModal";
 import { MediaCropModal } from "@/components/modals/MediaCropModal";
 import { useI18n } from "@/i18n/I18nContext";
@@ -20,33 +22,47 @@ import ForumEditorRulesField from "./parts/ForumEditorRulesField/ForumEditorRule
  */
 export default function ForumEditorModal({ editorState, refs }) {
   const { t } = useI18n();
-  const bannerState = {
-    draft: editorState.createForumDraft,
-    onRequestFile: editorState.handleRequestForumBannerFile,
-    onFileChange: editorState.handleForumBannerFileChange,
-    fileInputRef: refs.forumBannerFileInputRef,
-  };
+  const bannerState = useMemo(
+    () => ({
+      draft: editorState.createForumDraft,
+      onRequestFile: editorState.handleRequestForumBannerFile,
+      onFileChange: editorState.handleForumBannerFileChange,
+      fileInputRef: refs.forumBannerFileInputRef,
+    }),
+    [editorState.createForumDraft, editorState.handleRequestForumBannerFile, editorState.handleForumBannerFileChange, refs.forumBannerFileInputRef]
+  );
 
-  const rulesState = {
-    rules: editorState.createForumDraft.rules,
-    maxRules: editorState.maxForumRules,
-    onAddRule: editorState.handleAddForumRule,
-    onRuleChange: editorState.handleForumRuleChange,
-    onRemoveRule: editorState.handleRemoveForumRule,
-  };
+  const rulesState = useMemo(
+    () => ({
+      rules: editorState.createForumDraft.rules,
+      maxRules: editorState.maxForumRules,
+      onAddRule: editorState.handleAddForumRule,
+      onRuleChange: editorState.handleForumRuleChange,
+      onRemoveRule: editorState.handleRemoveForumRule,
+    }),
+    [editorState.createForumDraft, editorState.maxForumRules, editorState.handleAddForumRule, editorState.handleForumRuleChange, editorState.handleRemoveForumRule]
+  );
 
-  const formState = {
-    fields: editorState.forumEditorFields,
-    mode: editorState.forumEditorMode,
-    isOpen: editorState.isForumEditorModalOpen,
-    onSave: editorState.handleSaveForum,
-    onClose: editorState.handleCloseForumEditorModal,
-    canSave: Boolean(editorState.createForumDraft.title.trim()),
-  };
+  const formState = useMemo(
+    () => ({
+      fields: editorState.forumEditorFields,
+      mode: editorState.forumEditorMode,
+      isOpen: editorState.isForumEditorModalOpen,
+      onSave: editorState.handleSaveForum,
+      onClose: editorState.handleCloseForumEditorModal,
+      canSave: Boolean(editorState.createForumDraft.title.trim()),
+    }),
+    [editorState.forumEditorFields, editorState.forumEditorMode, editorState.isForumEditorModalOpen, editorState.handleSaveForum, editorState.handleCloseForumEditorModal, editorState.createForumDraft]
+  );
+
+  const editorContextValue = useMemo(
+    () => ({ bannerState, rulesState, formState }),
+    [bannerState, rulesState, formState]
+  );
 
   return (
     <>
-      <ForumEditorModalProvider value={{ bannerState, rulesState, formState }}>
+      <ForumEditorModalProvider value={editorContextValue}>
         <EntityEditorModal
           isOpen={formState.isOpen}
           title={formState.mode === "edit" ? t("forums.editForum", {}, "Edit forum") : t("forums.createForum", {}, "Create forum")}

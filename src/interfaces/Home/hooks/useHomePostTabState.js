@@ -31,7 +31,7 @@ export default function useHomePostTabState({
         current === subscriptionId ? null : subscriptionId
       );
     },
-    [postState]
+    [postState.setActiveSubscriptionId]
   );
 
   const handleSelectPostTab = useCallback(
@@ -44,7 +44,7 @@ export default function useHomePostTabState({
       rememberHomeState({ activePostTab: tabId }, { markRemembered: true });
       navigate(buildHomePostPath(tabId));
     },
-    [buildHomePostPath, navigate, postState, rememberHomeState]
+    [postState.activePostTab, postState.setActivePostTab, buildHomePostPath, navigate, rememberHomeState]
   );
 
   return {

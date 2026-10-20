@@ -5,6 +5,7 @@ import { TabsNav } from "@/components/menus/TabsNav";
 import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
 import IconButton from "@/components/uiUtils/IconButton";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
@@ -31,10 +32,10 @@ export default function TrendDetailPage({
     contentRegionRef,
     detailNarrative,
     featuredVoices,
-    handleAddNews,
+    handleAddPost,
     handleBack,
     handleChangeConversationTab,
-    handleEditNews,
+    handleEditPost,
     handleLogout,
     handleNavigate,
     handleProfileOpen,
@@ -118,7 +119,7 @@ export default function TrendDetailPage({
                   ...trendPostBehaviorContract,
                   onOpenProfile: handleProfileOpen,
                 }}
-                onEditNews={handleEditNews}
+                onEditNews={handleEditPost}
               />
             </div>
           </section>
@@ -131,14 +132,14 @@ export default function TrendDetailPage({
     <TrendDetailAside featuredVoices={featuredVoices} onOpenProfile={handleProfileOpen} />
   );
 
+  const sidebarActions = useSidebarActionsValue({
+    onNavigate: handleNavigate,
+    onAddPost: handleAddPost,
+    onLogout: handleLogout,
+  });
+
   return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: handleNavigate,
-        onAddNews: handleAddNews,
-        onLogout: handleLogout,
-      }}
-    >
+    <SidebarActionsProvider value={sidebarActions}>
       <PostProfileProvider onOpenProfile={handleProfileOpen}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
@@ -146,7 +147,6 @@ export default function TrendDetailPage({
           aside={trendDetailAside}
           scrollContainerRef={contentRegionRef}
           asideRef={asideRef}
-          pageClassName={styles.detailPage}
           layoutClassName={styles.detailLayout}
           contentClassName={styles.contentArea}
           asideClassName={styles.rightRail}

@@ -58,7 +58,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
   const {
     onNavigateSection,
     onLogout,
-    onRequestAddNews,
+    onRequestAddPost,
     onOpenProfile,
     onSubmitGlobalSearch,
   } = useAppShell();
@@ -173,7 +173,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
 
   const {
     handleNavigate,
-    handleAddNews,
+    handleAddPost,
     handleLogout,
     handleOpenProfile,
     handleAsideSearchSubmit,
@@ -181,7 +181,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     rememberState: buildSnapshot,
     didRememberRef,
     onNavigateSection,
-    onRequestAddNews,
+    onRequestAddPost,
     onLogout,
     onOpenProfile,
     onSubmitGlobalSearch,
@@ -221,12 +221,12 @@ export function useHistoryController({ onNavigatePath } = {}) {
     [openPostDetail, rememberHistoryState]
   );
 
-  const handleEditNews = (news) => {
+  const handleEditPost = (news) => {
     if (!news) {
       return;
     }
 
-    handleAddNews({ presetPost: news });
+    handleAddPost({ presetPost: news });
   };
 
   const handleCloseNewsDetail = useCallback(() => {
@@ -243,9 +243,9 @@ export function useHistoryController({ onNavigatePath } = {}) {
     activeNews,
     asideRef,
     contentRegionRef,
-    handleAddNews,
+    handleAddPost,
     handleAsideSearchSubmit,
-    handleEditNews,
+    handleEditPost,
     handleCloseNewsDetail,
     handleLogout,
     handleNavigate,

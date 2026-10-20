@@ -90,6 +90,21 @@ export const NAVIGATION_REGISTRY = [
 ];
 
 /**
+ * Canonical navigation destination ids.
+ *
+ * Always pass these ids to navigation callbacks. Translated labels are
+ * presentation-only: using them as identifiers breaks navigation in any
+ * language other than the one the label was authored in.
+ *
+ * @type {Object<string, string>}
+ */
+export const NAV_DESTINATIONS = Object.freeze(
+  Object.fromEntries(
+    NAVIGATION_REGISTRY.map((entry) => [entry.id.toUpperCase(), entry.id])
+  )
+);
+
+/**
  * Navigation entries keyed by id.
  * @type {Object<string, Object>}
  */

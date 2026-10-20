@@ -1,5 +1,6 @@
-import StandardAside from "@/components/aside/StandardAside"; 
+import StandardAside from "@/components/aside/StandardAside";
 import { useI18n } from "@/i18n/I18nContext";
+import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 
 
 /**
@@ -33,7 +34,7 @@ export default function NotificationsAside({
         title: t("notifications.followedTrendsTitle", {}, "Trends you follow"),
         titleId: "notifications-trends-title",
         items: topExploreTrends,
-        onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
+        onAction: () => onNavigate(NAV_DESTINATIONS.EXPLORE),
       }}
       sources={{
         title: t("notifications.sourcesTitle", {}, "Sources that keep you up to date"),
@@ -41,7 +42,7 @@ export default function NotificationsAside({
         items: notificationSources,
         headerActionLabel: t("notifications.manageLists", {}, "Manage lists"),
         headerActionIcon: "fa-solid fa-list-check",
-        onHeaderAction: () => onNavigate(t("nav.items.lists", {}, "Lists")),
+        onHeaderAction: () => onNavigate(NAV_DESTINATIONS.LISTS),
         onItemClick: onOpenProfile,
       }}
     />

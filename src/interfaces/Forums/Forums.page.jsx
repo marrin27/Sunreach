@@ -4,6 +4,7 @@ import ForumsAside from "./parts/ForumsAside/ForumsAside";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { ForumProfileProvider } from "./contexts/ForumProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import ForumsMainContent from "./parts/ForumsMainContent/ForumsMainContent";
 import ForumEditorModal from "./parts/ForumEditorModal/ForumEditorModal";
 import { useForumsController } from "./hooks";
@@ -50,14 +51,14 @@ export default function ForumsPage(props) {
     />
   );
 
+  const sidebarActions = useSidebarActionsValue({
+    onNavigate: navigation.handleNavigate,
+    onAddPost: navigation.handleAddPost,
+    onLogout: navigation.handleLogout,
+  });
+
   return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: navigation.handleNavigate,
-        onAddNews: navigation.handleAddNews,
-        onLogout: navigation.handleLogout,
-      }}
-    >
+    <SidebarActionsProvider value={sidebarActions}>
       <ForumProfileProvider onOpenProfile={navigation.handleOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
@@ -65,7 +66,6 @@ export default function ForumsPage(props) {
           aside={forumsAside}
           scrollContainerRef={refs.scrollContainerRef}
           asideRef={refs.asideRef}
-          pageClassName={styles.forumsPage}
           layoutClassName={styles.forumsLayout}
           contentClassName={styles.contentArea}
           asideClassName={styles.rightRail}

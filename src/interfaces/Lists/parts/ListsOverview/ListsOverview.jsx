@@ -21,7 +21,7 @@ export default function ListsOverview({
   onOpenList,
   onToggleListSelection,
   onToggleMenu,
-  onAddNews,
+  onAddPost,
   onEdit,
   onDelete,
   onRemoveSaved,
@@ -57,7 +57,7 @@ export default function ListsOverview({
             onOpenList={onOpenList}
             onToggleSelection={onToggleListSelection}
             onToggleMenu={onToggleMenu}
-            onAddNews={onAddNews}
+            onAddPost={onAddPost}
             onEdit={onEdit}
             onDelete={onDelete}
             onRemoveSaved={onRemoveSaved}

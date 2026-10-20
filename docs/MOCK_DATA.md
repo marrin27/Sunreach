@@ -256,6 +256,26 @@ or:
 null
 ```
 
+### 5. Ephemeral UI state is not mock data
+
+Some interface state is intentionally local to a screen and has no repository
+counterpart. The clearest example is the **follow / notification preferences**
+in `src/interfaces/Following/`:
+
+* `useFollowingPreferences` owns them in memory.
+* They are seeded from the followed-profiles repository payload.
+* They are never written back to any endpoint, so unmounting the Following
+  screen discards the changes.
+
+This is a deliberate gap, not an oversight. When a real follow endpoint lands,
+the write path belongs in `src/features/following/repositories/following.repository.js`
+(behind `isMockApiMode("following")`), and `useFollowingPreferences` becomes
+the caller of that repository instead of the owner of the state.
+
+Do not work around the missing endpoint by persisting preferences to
+`localStorage` or by importing a `*.mock.js` file from the interface layer.
+Both violate the repository boundary above.
+
 ---
 
 ## Migration path — when a backend endpoint goes live for a domain

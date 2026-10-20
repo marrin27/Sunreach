@@ -1,39 +1,41 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
+
+export const TRANSIENT_FEEDBACK_DURATION_MS = 700;
+
+function buildFeedbackKey(entityId, key) {
+  return `${entityId}:${key}`;
+}
 
 /**
  * Manages short-lived visual feedback flags by entity id and feedback key.
  *
- * This hook is intentionally local to Following because no other area consumes
- * the same entity/key feedback contract.
+ * Active feedback entries and their pending timeouts share a single map, so
+ * there is no second structure to keep in sync. The map is the source of truth
+ * and a counter forces re-renders when it changes, which keeps the lookup
+ * callback identity stable for consumers.
  *
  * @param {object} [options]
  * @param {number} [options.durationMs=700] Feedback duration in milliseconds.
- * @returns {object} Feedback state, trigger, lookup, and clear helpers.
+ * @returns {object} Feedback trigger, lookup, and clear helpers.
  */
-export function useTransientFeedback({ durationMs = 700 } = {}) {
-  const timeoutsRef = useRef(new Map());
-  const [feedbackMap, setFeedbackMap] = useState({});
+export function useTransientFeedback({ durationMs = TRANSIENT_FEEDBACK_DURATION_MS } = {}) {
+  const feedbackRef = useRef(new Map());
+  const [, forceRender] = useReducer((count) => count + 1, 0);
 
   const clearFeedback = useCallback((entityId, key) => {
     if (!entityId || !key) {
       return;
     }
 
-    setFeedbackMap((previous) => {
-      const next = { ...previous };
-      const entry = { ...(next[entityId] ?? {}) };
-      delete entry[key];
+    const feedbackKey = buildFeedbackKey(entityId, key);
+    const timeoutId = feedbackRef.current.get(feedbackKey);
+    if (!timeoutId) {
+      return;
+    }
 
-      if (Object.keys(entry).length === 0) {
-        delete next[entityId];
-      } else {
-        next[entityId] = entry;
-      }
-
-      return next;
-    });
-
-    timeoutsRef.current.delete(`${entityId}:${key}`);
+    clearTimeout(timeoutId);
+    feedbackRef.current.delete(feedbackKey);
+    forceRender();
   }, []);
 
   const triggerFeedback = useCallback(
@@ -42,51 +44,46 @@ export function useTransientFeedback({ durationMs = 700 } = {}) {
         return;
       }
 
-      setFeedbackMap((previous) => {
-        const next = { ...previous };
-        const entry = { ...(next[entityId] ?? {}) };
-        entry[key] = true;
-        next[entityId] = entry;
-        return next;
-      });
-
-      const timeoutKey = `${entityId}:${key}`;
-      const existingTimeout = timeoutsRef.current.get(timeoutKey);
+      const feedbackKey = buildFeedbackKey(entityId, key);
+      const existingTimeout = feedbackRef.current.get(feedbackKey);
       if (existingTimeout) {
         clearTimeout(existingTimeout);
       }
 
       const timeoutId = setTimeout(() => {
-        clearFeedback(entityId, key);
+        if (!feedbackRef.current.has(feedbackKey)) {
+          return;
+        }
+
+        feedbackRef.current.delete(feedbackKey);
+        forceRender();
       }, durationMs);
 
-      timeoutsRef.current.set(timeoutKey, timeoutId);
+      feedbackRef.current.set(feedbackKey, timeoutId);
+      forceRender();
     },
-    [clearFeedback, durationMs]
+    [durationMs]
   );
 
   const hasFeedback = useCallback(
-    (entityId, key) => Boolean(feedbackMap[entityId]?.[key]),
-    [feedbackMap]
+    (entityId, key) => feedbackRef.current.has(buildFeedbackKey(entityId, key)),
+    []
   );
 
   useEffect(() => {
-    const pendingTimeouts = timeoutsRef.current;
+    const pendingFeedback = feedbackRef.current;
 
     return () => {
-      pendingTimeouts.forEach((timeoutId) => {
+      pendingFeedback.forEach((timeoutId) => {
         clearTimeout(timeoutId);
       });
-      pendingTimeouts.clear();
+      pendingFeedback.clear();
     };
   }, []);
 
   return {
-    feedbackMap,
     triggerFeedback,
     hasFeedback,
     clearFeedback,
   };
 }
-
-export default useTransientFeedback;

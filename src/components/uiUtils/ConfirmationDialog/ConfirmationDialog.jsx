@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useEffect, useId } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 
 import IconButton from "../IconButton";
@@ -37,6 +37,18 @@ export default function ConfirmationDialog({
   const descriptionId = useId();
   const hasDescription = Boolean(description);
   const closeHandler = onClose ?? onCancel;
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        closeHandler?.(event);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, closeHandler]);
+
   const resolvedConfirmLabel = confirmLabel || t("buttons.confirm", {}, "Confirm");
   const resolvedCancelLabel = cancelLabel || t("buttons.cancel", {}, "Cancel");
   const resolvedCloseLabel = closeLabel || t("buttons.close", {}, "Close");

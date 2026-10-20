@@ -65,7 +65,7 @@ export default function useSearchResultsController() {
   const {
     onNavigateSection,
     onLogout,
-    onRequestAddNews,
+    onRequestAddPost,
     onOpenProfile,
   } = useAppShell();
   const resultsScrollRef = useRef(null);
@@ -154,13 +154,13 @@ export default function useSearchResultsController() {
 
   const {
     handleNavigate,
-    handleAddNews,
+    handleAddPost,
     handleLogout,
   } = useViewNavigationActions({
     rememberState: rememberSearchHook,
     didRememberRef,
     onNavigateSection,
-    onRequestAddNews,
+    onRequestAddPost,
     onLogout,
     originView: "explore",
     originSection: "Explore",
@@ -204,7 +204,7 @@ export default function useSearchResultsController() {
     [handleProfileOpen, searchResultsPostBehaviorContract]
   );
 
-  const handleEditNews = useCallback(() => {}, []);
+  const handleEditPost = useCallback(() => {}, []);
 
   const featuredSources = useMemo(
     () =>
@@ -224,6 +224,15 @@ export default function useSearchResultsController() {
       handleProfileOpen(resolvedUser ?? item);
     },
     [handleProfileOpen]
+  );
+
+  const sidebarActions = useMemo(
+    () => ({
+      onNavigate: handleNavigate,
+      onAddPost: handleAddPost,
+      onLogout: handleLogout,
+    }),
+    [handleAddPost, handleLogout, handleNavigate]
   );
 
   return {
@@ -247,13 +256,9 @@ export default function useSearchResultsController() {
     },
     post: {
       postBehaviorContract,
-      handleEditNews,
+      handleEditPost,
     },
-    sidebarActions: {
-      onNavigate: handleNavigate,
-      onAddNews: handleAddNews,
-      onLogout: handleLogout,
-    },
+    sidebarActions,
     people: {
       handleProfileOpen,
     },

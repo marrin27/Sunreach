@@ -19,7 +19,7 @@ export function NavigationSidebar({
   activeSection,
   isProfileNavActive,
   onNavigate,
-  onAddNews,
+  onAddPost,
   onLogout,
   navItems = NAV_ITEMS,
   className,
@@ -35,7 +35,7 @@ export function NavigationSidebar({
   const resolvedOnNavigate =
     onNavigate ?? sidebarActions?.onNavigate ?? appShellContext?.onNavigateSection;
   const resolvedOnAddNews =
-    onAddNews ?? sidebarActions?.onAddNews ?? appShellContext?.onRequestAddNews;
+    onAddPost ?? sidebarActions?.onAddPost ?? appShellContext?.onRequestAddPost;
   const resolvedOnLogout =
     onLogout ?? sidebarActions?.onLogout ?? appShellContext?.onLogout;
   const containerClassName = [styles.sidebar, className]

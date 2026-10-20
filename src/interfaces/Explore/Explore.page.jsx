@@ -22,6 +22,7 @@ import useProfileNavigation from "@/hooks/useProfileNavigation";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { useI18n } from "@/i18n/I18nContext";
 import useExploreController from "./hooks/useExploreController";
@@ -57,7 +58,7 @@ export default function ExplorePage({
     activeSection,
     onNavigateSection,
     onLogout,
-    onRequestAddNews,
+    onRequestAddPost,
     onOpenProfile,
     pendingSearchQuery,
     pendingSearchInput,
@@ -232,13 +233,13 @@ export default function ExplorePage({
 
   const {
     handleNavigate: handleBaseNavigate,
-    handleAddNews,
+    handleAddPost,
     handleLogout,
   } = useViewNavigationActions({
     rememberState: rememberExploreState,
     didRememberRef,
     onNavigateSection,
-    onRequestAddNews,
+    onRequestAddPost,
     onLogout,
     originView: "explore",
     originSection: "Explore",
@@ -249,6 +250,12 @@ export default function ExplorePage({
   });
 
   const handleNavigate = handleBaseNavigate
+
+  const sidebarActions = useSidebarActionsValue({
+    onNavigate: handleNavigate,
+    onAddPost: handleAddPost,
+    onLogout: handleLogout,
+  });
 
   if (isSearchActive) {
     const searchTerm = submittedQuery || searchInputValue || "";
@@ -430,20 +437,13 @@ export default function ExplorePage({
   );
 
   return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: handleNavigate,
-        onAddNews: handleAddNews,
-        onLogout: handleLogout,
-      }}
-    >
+    <SidebarActionsProvider value={sidebarActions}>
       <AppThreeColumnScreen
         sidebar={<NavigationSidebar />}
         main={mainContent}
         aside={asideContent}
         scrollContainerRef={scrollContainerRef}
         asideRef={asideRef}
-        pageClassName={sharedStyles.explorePage}
         layoutClassName={sharedStyles.exploreLayout}
         contentClassName={sharedStyles.contentArea}
         asideClassName={sharedStyles.rightRail}

@@ -10,7 +10,7 @@ export function createMockAppShell(overrides = {}) {
   return {
     onNavigateSection: jest.fn(),
     onLogout: jest.fn(),
-    onRequestAddNews: jest.fn(),
+    onRequestAddPost: jest.fn(),
     onOpenProfile: jest.fn(),
     ...overrides,
   };

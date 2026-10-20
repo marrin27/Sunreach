@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import { useI18n } from "@/i18n/I18nContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import NotificationsTabs from "./parts/NotificationsTabs/NotificationsTabs";
@@ -76,14 +77,14 @@ export default function NotificationsPage() {
     />
   );
 
+  const sidebarActions = useSidebarActionsValue({
+    onNavigate: navigation.handleNavigate,
+    onAddPost: navigation.handleAddPost,
+    onLogout: navigation.handleLogout,
+  });
+
   return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: navigation.handleNavigate,
-        onAddNews: navigation.handleAddNews,
-        onLogout: navigation.handleLogout,
-      }}
-    >
+    <SidebarActionsProvider value={sidebarActions}>
       <PostProfileProvider onOpenProfile={navigation.handleOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
@@ -91,7 +92,6 @@ export default function NotificationsPage() {
           aside={notificationsAside}
           scrollContainerRef={refs.contentRegionRef}
           asideRef={refs.asideRef}
-          pageClassName={styles.notificationsPage}
           layoutClassName={styles.notificationsLayout}
           contentClassName={styles.contentArea}
           asideClassName={styles.asideRail}

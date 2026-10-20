@@ -10,6 +10,8 @@ import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
+import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import HomeAside from "./parts/HomeAside/HomeAside";
 import { useI18n } from "@/i18n/I18nContext";
@@ -78,15 +80,15 @@ export default function HomePage({
     homePostNews,
     featuredSources,
     topExploreTrends,
-    isModalOpen,
+    isComposerOpen,
     activeComposerPreset,
     availableForumTargets,
     postItemType,
     homePostBehaviorContract,
     handleNavClick,
-    handleOpenModal,
+    handleOpenComposer,
     handleLogout,
-    handleEditNews,
+    handleEditPost,
     handleToggleSubscription,
     handleSelectPostTab,
     setActiveForumPostId,
@@ -122,7 +124,7 @@ export default function HomePage({
         <button
           type="button"
           className={styles.composerLauncher}
-          onClick={handleOpenModal}
+          onClick={handleOpenComposer}
           aria-label={t("composer.openLabel", {}, "Open post Composer")}
         >
         {currentUser?.avatarUrl ? (
@@ -185,12 +187,12 @@ export default function HomePage({
               emptyIcon="fa-regular fa-newspaper"
               emptyIconLabel={t("home.emptyIconAria", {}, "News")}
               emptyActionLabel={t("home.exploreNews", {}, "Explore news")}
-              onEmptyAction={() => onNavigateSection?.("Explore")}
+              onEmptyAction={() => onNavigateSection?.(NAV_DESTINATIONS.EXPLORE)}
               postBehaviorContract={{
                 ...homePostBehaviorContract,
                 onOpenProfile: handleProfileOpen,
               }}
-              onEditNews={handleEditNews}
+              onEditNews={handleEditPost}
             />
           </>
         ) : (
@@ -210,7 +212,7 @@ export default function HomePage({
             emptyIcon="fa-regular fa-newspaper"
             emptyIconLabel={t("home.emptyIconAria", {}, "News")}
             emptyActionLabel={t("forums.discoverForums", {}, "Discover forums")}
-            onEmptyAction={() => onNavigateSection?.("Forums")}
+            onEmptyAction={() => onNavigateSection?.(NAV_DESTINATIONS.FORUMS)}
           />
         )}
       </div>
@@ -228,14 +230,14 @@ export default function HomePage({
     />
   );
 
+  const sidebarActions = useSidebarActionsValue({
+    onNavigate: handleNavClick,
+    onAddPost: handleOpenComposer,
+    onLogout: handleLogout,
+  });
+
   const mainLayout = shouldRenderFullLayout ? (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: handleNavClick,
-        onAddNews: handleOpenModal,
-        onLogout: handleLogout,
-      }}
-    >
+    <SidebarActionsProvider value={sidebarActions}>
       <PostProfileProvider onOpenProfile={handleProfileOpen}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
@@ -254,7 +256,7 @@ export default function HomePage({
 
   const composerModal = (
     <PostComposerModal
-      isOpen={isModalOpen}
+      isOpen={isComposerOpen}
       onClose={handleCloseModal}
       onPublish={publishComposer}
       presetPost={activeComposerPreset}

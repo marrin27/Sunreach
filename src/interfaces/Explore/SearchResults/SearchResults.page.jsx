@@ -14,6 +14,7 @@ import PeopleResultsList from "./parts/PeopleResultsList/PeopleResultsList";
 import NewsResultsList from "./parts/NewsResultsList/NewsResultsList";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import useSearchResultsController from "./hooks/useSearchResultsController";
+import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 
 /**
  * Renders search results inside Explore.
@@ -48,7 +49,7 @@ export default function SearchResultsView() {
   } = results;
   const {
     postBehaviorContract,
-    handleEditNews,
+    handleEditPost,
   } = post;
 
   const searchResultsMain = (
@@ -100,7 +101,7 @@ export default function SearchResultsView() {
             <NewsResultsList
               news={activeResultSet.news}
               postBehaviorContract={postBehaviorContract}
-              onEditNews={handleEditNews}
+              onEditNews={handleEditPost}
             />
           ) : null}
 
@@ -111,7 +112,7 @@ export default function SearchResultsView() {
               title={t("search.noResults", {}, "No results available in this tab yet.")}
               description={t("search.emptyDescription", {}, "Try different keywords or explore trending topics to find what you're looking for.")}
               actionLabel={t("search.exploreTrending", {}, "Explore trending")}
-              onAction={() => sidebarActions.onNavigate?.("Explore")}
+              onAction={() => sidebarActions.onNavigate?.(NAV_DESTINATIONS.EXPLORE)}
             />
           ) : null}
         </div>
@@ -132,7 +133,6 @@ export default function SearchResultsView() {
           aside={searchResultsAside}
           scrollContainerRef={contentRegionRef}
           asideRef={asideRef}
-          pageClassName={exploreSharedStyles.explorePage}
           layoutClassName={exploreSharedStyles.exploreLayout}
           contentClassName={exploreSharedStyles.contentArea}
           asideClassName={exploreSharedStyles.rightRail}

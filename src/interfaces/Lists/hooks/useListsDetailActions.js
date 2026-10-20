@@ -102,11 +102,11 @@ export default function useListsDetailActions({
     [activeList, closeListMenu, rememberSnapshot, setAddingNewsForList, setSelectedAddNewsNews]
   );
 
-  const handleEditNews = useCallback((news, onRequestAddNews, didRememberRef) => {
+  const handleEditPost = useCallback((news, onRequestAddPost, didRememberRef) => {
     if (!news) return;
     const snapshot = rememberSnapshot();
     didRememberRef.current = true;
-    onRequestAddNews?.({ originView: "lists", originSection: "Lists", stateSnapshot: snapshot, presetPost: news });
+    onRequestAddPost?.({ originView: "lists", originSection: "Lists", stateSnapshot: snapshot, presetPost: news });
   }, [rememberSnapshot]);
 
   const { pendingValue: deleteConfirmList, isOpen: isDeleteConfirmOpen, requestConfirm: requestDeleteConfirm, cancelConfirm: cancelDeleteConfirm, confirmAction: confirmDelete } = useConfirmAction({
@@ -198,7 +198,7 @@ return {
     handleSelectNews,
     handleBackToOverview,
     handleAddNewsToList,
-    handleEditNews,
+    handleEditPost,
     handleSaveList,
     handleCloseAllModals,
     confirms: {

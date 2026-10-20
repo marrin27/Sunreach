@@ -9,6 +9,7 @@ import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 import { getUserByHandle } from "@/features/user/repositories";
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { clearClientAuthSession } from "@/application/auth/authSession";
+import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 
 /**
  * Creates Home navigation handlers while preserving page memory.
@@ -85,11 +86,11 @@ export default function useHomeNavigationState({
   }, [onLogout]);
 
   const handleOpenSubscriptionsPanel = useCallback(() => {
-    handleNavigate("Following");
+    handleNavigate(NAV_DESTINATIONS.FOLLOWING);
   }, [handleNavigate]);
 
   const handleOpenExplore = useCallback(() => {
-    handleNavigate("Explore");
+    handleNavigate(NAV_DESTINATIONS.EXPLORE);
   }, [handleNavigate]);
 
   const handleOpenFeaturedSourceProfile = useCallback(

@@ -21,7 +21,7 @@ import styles from "./ListsOverviewItem.module.css";
  * @param {Function} props.onOpenList - Opens list detail.
  * @param {Function} props.onToggleSelection - Toggles bulk selection.
  * @param {Function} props.onToggleMenu - Toggles the context menu.
- * @param {Function} props.onAddNews - Starts add-news flow.
+ * @param {Function} props.onAddPost - Starts add-news flow.
  * @param {Function} props.onEdit - Opens edit modal.
  * @param {Function} props.onDelete - Requests delete confirmation.
  * @param {Function} props.onRemoveSaved - Requests saved-list removal.
@@ -35,7 +35,7 @@ export default function ListsOverviewItem({
   onOpenList,
   onToggleSelection,
   onToggleMenu,
-  onAddNews,
+  onAddPost,
   onEdit,
   onDelete,
   onRemoveSaved,
@@ -100,7 +100,7 @@ export default function ListsOverviewItem({
                     <ListContextMenu
                       list={list}
                       permissions={menuPermissions}
-                      onAddNews={onAddNews}
+                      onAddPost={onAddPost}
                       onEdit={onEdit}
                       onDelete={onDelete}
                       onRemoveSaved={onRemoveSaved}

@@ -20,7 +20,7 @@ function buildWrapper({ openPostDetail = null, onInteractionReady = null } = {})
   const appShellValue = {
     onNavigateSection: jest.fn(),
     onLogout: jest.fn(),
-    onRequestAddNews: jest.fn(),
+    onRequestAddPost: jest.fn(),
     onOpenProfile: jest.fn(),
   };
 

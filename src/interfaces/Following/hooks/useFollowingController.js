@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
@@ -7,13 +7,13 @@ import useRememberState from "@/hooks/useRememberState";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import useFollowingDerivedData from "./useFollowingDerivedData";
-import useFollowingDetailActions from "./useFollowingDetailActions";
+import useFollowingPreferences from "./useFollowingPreferences";
+import useFollowingUserActions from "./useFollowingUserActions";
 import useFollowingNavigation from "./useFollowingNavigation";
-import { isMockApiMode } from "@/api/httpClient";
+import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import {
-  getFollowingUsers,
   listFollowingUsers,
-  FOLLOWING_SUGGESTIONS,
+  listFollowingSuggestions,
 } from "@/features/following/repositories/following.repository";
 
 /**
@@ -27,7 +27,7 @@ import {
  * action handlers for the Following page.
  */
 export default function useFollowingController() {
-  const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
+  const { onNavigateSection, onLogout, onRequestAddPost, onOpenProfile, onSubmitGlobalSearch } =
     useAppShell();
   const viewStateScope = useViewStateScope();
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
@@ -55,11 +55,43 @@ export default function useFollowingController() {
 
   usePersistOnUnmount({ didRememberRef, persist: rememberFollowingState });
 
-  const [profilePreferences, setProfilePreferences] = useState(() => ({}));
-  const [followingUsers, setFollowingUsers] = useState(() =>
-    isMockApiMode("following") ? getFollowingUsers() : []
-  );
+  const [followingUsers, setFollowingUsers] = useState([]);
   const [isLoadingFollowingUsers, setIsLoadingFollowingUsers] = useState(true);
+  const [followingError, setFollowingError] = useState(null);
+  const [reloadToken, setReloadToken] = useState(0);
+  const [suggestedSources, setSuggestedSources] = useState([]);
+
+  const preferences = useFollowingPreferences({ followingUsers });
+  const { seedPreferences } = preferences;
+
+  const retryFollowingUsers = useCallback(() => {
+    setFollowingError(null);
+    setIsLoadingFollowingUsers(true);
+    setReloadToken((token) => token + 1);
+  }, []);
+
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadFollowingSuggestions() {
+      try {
+        const suggestions = await listFollowingSuggestions();
+        if (isActive) {
+          setSuggestedSources(suggestions);
+        }
+      } catch {
+        if (isActive) {
+          setSuggestedSources([]);
+        }
+      }
+    }
+
+    loadFollowingSuggestions();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   useEffect(() => {
     let isActive = true;
@@ -69,6 +101,11 @@ export default function useFollowingController() {
         const profiles = await listFollowingUsers();
         if (isActive) {
           setFollowingUsers(profiles);
+          seedPreferences(profiles);
+        }
+      } catch (error) {
+        if (isActive) {
+          setFollowingError(error);
         }
       } finally {
         if (isActive) {
@@ -82,20 +119,17 @@ export default function useFollowingController() {
     return () => {
       isActive = false;
     };
-  }, []);
+  }, [seedPreferences, reloadToken]);
 
-  const derivedData = useFollowingDerivedData({ followingUsers, profilePreferences });
+  const derivedData = useFollowingDerivedData({
+    followingUsers,
+    profilePreferences: preferences.profilePreferences,
+  });
 
-  useEffect(() => {
-    if (Object.keys(profilePreferences).length === 0) {
-      setProfilePreferences(derivedData.initialProfilePreferences);
-    }
-  }, [derivedData.initialProfilePreferences, profilePreferences]);
+  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
 
-  const detailActions = useFollowingDetailActions({
-    profilePreferences,
-    setProfilePreferences,
-    profileDefaults: derivedData.profileDefaults,
+  const detailActions = useFollowingUserActions({
+    preferences,
     canFollowMore: derivedData.canFollowMore,
     profiles: derivedData.profiles,
   });
@@ -104,46 +138,23 @@ export default function useFollowingController() {
     rememberFollowingState,
     didRememberRef,
     onNavigateSection,
-    onRequestAddNews,
+    onRequestAddPost,
     onLogout,
     onSubmitGlobalSearch,
     onOpenProfile,
   });
 
-  const { setShowFollowLimitNotice, pendingUnfollowId, cancelUnfollowConfirm } = detailActions;
-
-  useEffect(() => {
-    if (derivedData.canFollowMore) {
-      setShowFollowLimitNotice(false);
-    }
-  }, [derivedData.canFollowMore, setShowFollowLimitNotice]);
-
-  useEffect(() => {
-    if (!pendingUnfollowId) {
-      return undefined;
-    }
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        cancelUnfollowConfirm();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [cancelUnfollowConfirm, pendingUnfollowId]);
-
   return {
-  refs,
-  profiles: derivedData.profiles,
-  isLoadingProfiles: isLoadingFollowingUsers,
-  followingLimit: derivedData.followingLimit,
-  canFollowMore: derivedData.canFollowMore,
-  topExploreTrends: derivedData.topExploreTrends,
-  suggestedSources: FOLLOWING_SUGGESTIONS,
-  navigation,
-  detailActions,
+    refs,
+    profiles: derivedData.profiles,
+    isLoadingProfiles: isLoadingFollowingUsers,
+    hasFollowingError: Boolean(followingError),
+    retryFollowingUsers,
+    followingLimit: derivedData.followingLimit,
+    canFollowMore: derivedData.canFollowMore,
+    topExploreTrends,
+    suggestedSources,
+    navigation,
+    detailActions,
   };
 }

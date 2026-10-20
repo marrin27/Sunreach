@@ -15,7 +15,7 @@ import useViewNavigationActions from "@/hooks/useViewNavigationActions";
  * callback.
  * @param {{ current: boolean }} params.didRememberRef Snapshot guard ref.
  * @param {Function} params.onNavigateSection App-level section navigation.
- * @param {Function} params.onRequestAddNews App-level composer request.
+ * @param {Function} params.onRequestAddPost App-level composer request.
  * @param {Function} params.onLogout App-level logout callback.
  * @param {Function} params.onSubmitGlobalSearch Global search callback.
  * @param {Function} params.onOpenProfile App-level profile navigation.
@@ -25,17 +25,17 @@ export default function useFollowingNavigation({
   rememberFollowingState,
   didRememberRef,
   onNavigateSection,
-  onRequestAddNews,
+  onRequestAddPost,
   onLogout,
   onSubmitGlobalSearch,
   onOpenProfile,
 }) {
-  const { handleNavigate, handleAddNews, handleLogout, handleAsideSearchSubmit } =
+  const { handleNavigate, handleAddPost, handleLogout, handleAsideSearchSubmit } =
     useViewNavigationActions({
       rememberState: rememberFollowingState,
       didRememberRef,
       onNavigateSection,
-      onRequestAddNews,
+      onRequestAddPost,
       onLogout,
       onSubmitGlobalSearch,
       originView: "following",
@@ -65,7 +65,7 @@ export default function useFollowingNavigation({
 
   return {
     handleNavigate,
-    handleAddNews,
+    handleAddPost,
     handleLogout,
     handleAsideSearchSubmit,
     handleOpenProfile,

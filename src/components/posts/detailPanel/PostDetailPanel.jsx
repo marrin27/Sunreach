@@ -16,6 +16,7 @@ import { resolveDetailPanelProps } from "./resolveDetailPanelProps";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
 import PostDetailAside from "./parts/PostDetailAside/PostDetailAside";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { getCurrentUser } from "@/features/user/repositories";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
@@ -191,7 +192,7 @@ export function PostDetailPanel({
   const {
     onNavigateSection,
     onLogout,
-    onRequestAddNews,
+    onRequestAddPost,
     onOpenProfile: onOpenProfileFromShell,
     onSubmitGlobalSearch,
   } = useAppShell();
@@ -281,6 +282,23 @@ export function PostDetailPanel({
     if (Number.isFinite(activeMediaState.pageIndex)) return index === activeMediaState.pageIndex;
     return false;
   };
+
+  const handleNavigate = (label) => {
+    if (label === t("nav.items.profile", {}, "Profile")) {
+      const currentUser = getCurrentUser();
+      if (currentUser) {
+        resolvedOpenProfile?.(currentUser);
+      }
+      return;
+    }
+    onNavigateSection?.(label);
+  };
+
+  const sidebarActions = useSidebarActionsValue({
+    onNavigate: handleNavigate,
+    onAddPost: onRequestAddPost,
+    onLogout,
+  });
 
   if (!shouldRenderContent) return null;
 
@@ -401,17 +419,6 @@ export function PostDetailPanel({
     return detailPanelContent;
   }
 
-  const handleNavigate = (label) => {
-    if (label === t("nav.items.profile", {}, "Profile")) {
-      const currentUser = getCurrentUser();
-      if (currentUser) {
-        resolvedOpenProfile?.(currentUser);
-      }
-      return;
-    }
-    onNavigateSection?.(label);
-  };
-
   const detailPanelMain = (
             <section className={styles.routeMainPanel} aria-label={t("post.detailSectionLabel", {}, "Post detail")}>
               {detailPanelContent}
@@ -428,13 +435,7 @@ export function PostDetailPanel({
   )
 
   return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: handleNavigate,
-        onAddNews: onRequestAddNews,
-        onLogout,
-      }}
-    >
+    <SidebarActionsProvider value={sidebarActions}>
             <PostProfileProvider onOpenProfile={onOpenProfileFromShell ?? resolvedOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
@@ -442,7 +443,6 @@ export function PostDetailPanel({
           aside={detailPanelAside}
           scrollContainerRef={scrollContainerRef}
           asideRef={asideRef}
-          pageClassName={styles.routePage}
           layoutClassName={styles.routeLayout}
           contentClassName={styles.routeContentArea}
           asideClassName={styles.routeAside}

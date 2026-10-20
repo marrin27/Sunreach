@@ -30,7 +30,7 @@ function logNotificationsControllerDebug() {}
  */
 export default function useNotificationsController() {
   const navigate = useClientNavigate();
-  const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
+  const { onNavigateSection, onLogout, onRequestAddPost, onOpenProfile, onSubmitGlobalSearch } =
     useAppShell();
   const viewStateScope = useViewStateScope();
 
@@ -137,7 +137,7 @@ export default function useNotificationsController() {
     rememberSnapshot,
     didRememberRef,
     onNavigateSection,
-    onRequestAddNews,
+    onRequestAddPost,
     onLogout,
     onSubmitGlobalSearch,
     onOpenProfile,

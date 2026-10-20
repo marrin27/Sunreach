@@ -97,7 +97,7 @@ export default function useSettingsController({ onNavigatePath } = {}) {
   const { locale, setLocale, supportedLocales, t } = useI18n();
   const { setTheme, setFontSize, theme: uiTheme, fontSize: uiFontSize } = useUiStore();
   const initialSectionId = viewStateScope?.initialSectionId ?? null;
-  const { onNavigateSection, onRequestAddNews, onLogout, onSubmitGlobalSearch, onOpenProfile } =
+  const { onNavigateSection, onRequestAddPost, onLogout, onSubmitGlobalSearch, onOpenProfile } =
     useAppShell();
 
   const scrollContainerRef = useRef(null);
@@ -232,7 +232,7 @@ export default function useSettingsController({ onNavigatePath } = {}) {
       handleToggle,
       handleSelect,
       handleNavigate: (destination) => onNavigateSection?.(destination),
-      handleAddNews: () => onRequestAddNews?.(),
+      handleAddPost: () => onRequestAddPost?.(),
       handleLogout: () => onLogout?.(),
       handleAsideSearchSubmit: (query) => onSubmitGlobalSearch?.(query),
       handleOpenProfile: (source) => onOpenProfile?.(source),

@@ -9,7 +9,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {Object} props - Menu props.
  * @param {Object} props.list - List entity.
  * @param {Object} props.permissions - Allowed actions.
- * @param {Function} props.onAddNews - Starts add-news flow.
+ * @param {Function} props.onAddPost - Starts add-news flow.
  * @param {Function} props.onEdit - Opens edit modal.
  * @param {Function} props.onDelete - Requests delete confirmation.
  * @param {Function} props.onRemoveSaved - Requests saved-list removal.
@@ -21,7 +21,7 @@ import { useI18n } from "@/i18n/I18nContext";
 export default function ListContextMenu({
   list,
   permissions,
-  onAddNews,
+  onAddPost,
   onEdit,
   onDelete,
   onRemoveSaved,
@@ -40,7 +40,7 @@ export default function ListContextMenu({
           className={itemClassName}
           onClick={(event) => {
             event.stopPropagation();
-            onAddNews?.(list);
+            onAddPost?.(list);
           }}
         >
           <i className="fa-solid fa-circle-plus"></i> {t("profile.addPost", {}, "Add post")}

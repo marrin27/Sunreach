@@ -63,15 +63,3 @@ export function getFollowingSuggestions() {
 export async function listFollowingSuggestions() {
   return getFollowingSuggestions();
 }
-
-/**
- * Static hydrated following user snapshot.
- * @type {Array<Object>}
- */
-export const FOLLOWING_USERS = getFollowingUsers();
-
-/**
- * Static hydrated following suggestion snapshot.
- * @type {Array<Object>}
- */
-export const FOLLOWING_SUGGESTIONS = getFollowingSuggestions();

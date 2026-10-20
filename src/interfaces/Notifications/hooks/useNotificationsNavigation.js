@@ -15,7 +15,7 @@ import useViewNavigationActions from "@/hooks/useViewNavigationActions";
  * @param {Function} options.rememberSnapshot - Persists current view state.
  * @param {import("react").MutableRefObject<boolean>} options.didRememberRef - Shared remember guard.
  * @param {Function} options.onNavigateSection - Global section navigation callback.
- * @param {Function} options.onRequestAddNews - Global add-news callback.
+ * @param {Function} options.onRequestAddPost - Global add-news callback.
  * @param {Function} options.onLogout - Logout callback.
  * @param {Function} options.onSubmitGlobalSearch - Global search callback.
  * @param {Function} options.onOpenProfile - Profile navigation callback.
@@ -25,14 +25,14 @@ export default function useNotificationsNavigation({
   rememberSnapshot,
   didRememberRef,
   onNavigateSection,
-  onRequestAddNews,
+  onRequestAddPost,
   onLogout,
   onSubmitGlobalSearch,
   onOpenProfile,
 }) {
   const {
     handleNavigate,
-    handleAddNews,
+    handleAddPost,
     handleLogout,
     handleAsideSearchSubmit,
     markRemembered,
@@ -40,7 +40,7 @@ export default function useNotificationsNavigation({
     rememberState: rememberSnapshot,
     didRememberRef,
     onNavigateSection,
-    onRequestAddNews,
+    onRequestAddPost,
     onLogout,
     onSubmitGlobalSearch,
     originView: "notifications",
@@ -79,7 +79,7 @@ export default function useNotificationsNavigation({
 
   return {
     handleNavigate,
-    handleAddNews,
+    handleAddPost,
     handleLogout,
     handleAsideSearchSubmit,
     handleOpenProfile,

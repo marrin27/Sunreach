@@ -1,7 +1,3 @@
-.notificationsPage {
-  overflow-x: hidden;
-}
-
 .notificationsLayout {
   --layout-gap: 16px;
 }

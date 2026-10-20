@@ -5,6 +5,7 @@ import { PostMediaViewer } from "@/components/posts";
 import ConfirmationDialog from "@/components/uiUtils/ConfirmationDialog";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { getUserByHandle } from "@/features/user/repositories";
 import { ProfileAside, ProfileHeader, ProfileTimeline, ProfileUnavailableState } from "./parts";
 import ProfileEditorModal from "./parts/ProfileEditorModal";
@@ -73,7 +74,13 @@ export default function ProfilePage({
   // a link, etc.), always shows it.
   const showBackButton = derivedData.isOwnProfile ? hasReturnPath : true;
 
- if (!profile) {
+  const sidebarActions = useSidebarActionsValue({
+    onNavigate: navigation.handleNavigate,
+    onAddPost: navigation.handleAddPost,
+    onLogout: navigation.handleLogout,
+  });
+
+  if (!profile) {
     const emptyMain = (
       <section className={styles.layoutProfilePost} aria-label={t("messages.unavailableProfile", {}, "Profile unavailable")}>
         <div className={styles.scrollArea}>
@@ -91,19 +98,12 @@ export default function ProfilePage({
     );
 
     return (
-      <SidebarActionsProvider
-        value={{
-          onNavigate: navigation.handleNavigate,
-          onAddNews: navigation.handleAddNews,
-          onLogout: navigation.onLogout,
-        }}
-      >
+      <SidebarActionsProvider value={sidebarActions}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={emptyMain}
           aside={null}
           scrollContainerRef={refs.scrollContainerRef}
-          pageClassName={styles.profilePage}
           layoutClassName={styles.profileLayout}
           contentClassName={styles.layoutContentArea}
         />
@@ -168,13 +168,7 @@ export default function ProfilePage({
   );
 
   return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: navigation.handleNavigate,
-        onAddNews: navigation.handleAddNews,
-        onLogout: navigation.onLogout,
-      }}
-    >
+    <SidebarActionsProvider value={sidebarActions}>
       <PostProfileProvider onOpenProfile={navigation.handleProfileOpen}>
         <AppThreeColumnScreen
             sidebar={<NavigationSidebar />}
@@ -182,7 +176,6 @@ export default function ProfilePage({
             aside={profileAside}
             scrollContainerRef={refs.scrollContainerRef}
             asideRef={refs.asideRef}
-            pageClassName={styles.profilePage}
             layoutClassName={styles.profileLayout}
             contentClassName={styles.layoutContentArea}
           />

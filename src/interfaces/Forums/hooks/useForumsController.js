@@ -64,7 +64,7 @@ export default function useForumsController({
   initialActiveForumTab = "opinions",
   initialActiveTopicFilter = "for-you",
 }) {
-  const { onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
+  const { onNavigateSection, onLogout, onRequestAddPost, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
   const { t } = useI18n();
   const { showFeedback } = useFeedback();
   const { openPostDetail } = usePostInteraction();
@@ -187,7 +187,7 @@ export default function useForumsController({
 
   const {
     handleNavigate,
-    handleAddNews,
+    handleAddPost,
     handleLogout,
     handleOpenProfile,
     handleAsideSearchSubmit,
@@ -195,7 +195,7 @@ export default function useForumsController({
     rememberState: rememberForumsState,
     didRememberRef,
     onNavigateSection,
-    onRequestAddNews,
+    onRequestAddPost,
     onLogout,
     onOpenProfile,
     onSubmitGlobalSearch,
@@ -325,14 +325,14 @@ const {
         return;
       }
 
-      handleAddNews({
+      handleAddPost({
         forumId,
         composerMode: "opinion",
         lockComposerMode: true,
         lockForumAudience: true,
       });
     },
-    [handleAddNews]
+    [handleAddPost]
   );
 
   const forumDetailContextValue = activeForum
@@ -378,7 +378,7 @@ const {
     forumsTopicFilters: localizedTopicFilters,
     navigation: {
       handleNavigate,
-      handleAddNews,
+      handleAddPost,
       handleLogout,
       handleAsideSearchSubmit,
       handleOpenProfile,

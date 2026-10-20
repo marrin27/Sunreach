@@ -1,7 +1,7 @@
 /**
  * @file Application route for SearchPage.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import SearchResultsView from "@/interfaces/Explore/SearchResults";
 import { ExploreSearchProvider } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
 import DynamicScopedViewRoute from "@/application/state/DynamicScopedViewRoute";
@@ -85,7 +85,7 @@ export function SearchViewRouteView({
     [search, pageKey]
   );
 
-  const handleSubmitSearch = () => {
+  const handleSubmitSearch = useCallback(() => {
     const normalizedQuery = String(searchValue ?? "").trim();
     if (!normalizedQuery) {
       onNavigatePath?.(exitPath);
@@ -99,13 +99,13 @@ export function SearchViewRouteView({
       queryParams: Object.fromEntries(existingParams.entries()),
     });
     onNavigatePath?.(targetPath);
-  };
+  }, [activeTab, buildSearchPath, exitPath, onNavigatePath, search, searchValue]);
 
-  const handleBack = () => {
+  const handleBack = useCallback(() => {
     onNavigatePath?.(exitPath);
-  };
+  }, [exitPath, onNavigatePath]);
 
-  const handleTabChange = (nextTab) => {
+  const handleTabChange = useCallback((nextTab) => {
     const normalizedTab = String(nextTab ?? "").trim().toLowerCase();
     if (!normalizedTab || normalizedTab === activeTab) return;
 
@@ -113,7 +113,20 @@ export function SearchViewRouteView({
     existingParams.set("tab", normalizedTab);
     const queryText = existingParams.toString();
     onNavigatePath?.(`${pathname}${queryText ? `?${queryText}` : ""}`);
-  };
+  }, [activeTab, onNavigatePath, pathname, search]);
+
+  const searchContextValue = useMemo(
+    () => ({
+      searchValue,
+      submittedQuery,
+      activeTab,
+      onSearchValueChange: setSearchValue,
+      onSubmitSearch: handleSubmitSearch,
+      onTabChange: handleTabChange,
+      onBack: handleBack,
+    }),
+    [searchValue, submittedQuery, activeTab, handleSubmitSearch, handleTabChange, handleBack]
+  );
 
   return (
     <DynamicScopedViewRoute
@@ -124,17 +137,7 @@ export function SearchViewRouteView({
         initialActiveTab: activeTab,
       }}
       render={() => (
-        <ExploreSearchProvider
-          value={{
-            searchValue,
-            submittedQuery,
-            activeTab,
-            onSearchValueChange: setSearchValue,
-            onSubmitSearch: handleSubmitSearch,
-            onTabChange: handleTabChange,
-            onBack: handleBack,
-          }}
-        >
+        <ExploreSearchProvider value={searchContextValue}>
           <SearchResultsView />
         </ExploreSearchProvider>
       )}

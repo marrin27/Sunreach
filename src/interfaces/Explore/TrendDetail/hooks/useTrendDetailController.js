@@ -63,7 +63,7 @@ export default function useTrendDetailController({
   const {
     onNavigateSection,
     onLogout,
-    onRequestAddNews,
+    onRequestAddPost,
     onOpenProfile,
   } = useAppShell();
   const [activeConversationTab, setActiveConversationTab] = useState("top");
@@ -179,14 +179,14 @@ const trendNews = useMemo(
 
   const {
     handleNavigate,
-    handleAddNews,
+    handleAddPost,
     handleLogout,
     handleCloseView,
   } = useViewNavigationActions({
     rememberState: buildSnapshot,
     didRememberRef,
     onNavigateSection,
-    onRequestAddNews,
+    onRequestAddPost,
     onLogout,
     onCloseView: onCloseTrend,
     originView: `trend-${trendId}`,
@@ -208,12 +208,12 @@ const trendNews = useMemo(
     [openPostDetail, buildSnapshot, trendId]
   );
 
-  const handleEditNews = (news) => {
+  const handleEditPost = (news) => {
     if (!news) {
       return;
     }
 
-    handleAddNews({ presetPost: news });
+    handleAddPost({ presetPost: news });
   };
 
   const handleChangeConversationTab = (tabId) => {
@@ -240,10 +240,10 @@ const trendNews = useMemo(
     contentRegionRef,
     detailNarrative,
     featuredVoices,
-    handleAddNews,
+    handleAddPost,
     handleBack,
     handleChangeConversationTab,
-    handleEditNews,
+    handleEditPost,
     handleLogout,
     handleNavigate,
     handleProfileOpen,

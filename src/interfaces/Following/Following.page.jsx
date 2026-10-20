@@ -6,6 +6,8 @@ import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/con
 import FollowingUsersSection from "./parts/FollowingUsersSection/FollowingUsersSection";
 import FollowingAside from "./parts/FollowingAside/FollowingAside";
 import { useFollowingController } from "./hooks";
+import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
+import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
@@ -22,6 +24,9 @@ export default function FollowingPage() {
   const {
     refs,
     profiles,
+    isLoadingProfiles,
+    hasFollowingError,
+    retryFollowingUsers,
     followingLimit,
     canFollowMore,
     topExploreTrends,
@@ -35,17 +40,15 @@ export default function FollowingPage() {
       return;
     }
 
-    if (event?.target?.closest?.('[data-following-control="true"]')) {
-      return;
-    }
-
     navigation.handleOpenProfile(profile);
   };
 
   const followingMain = (
     <FollowingUsersSection
       profiles={profiles}
-      isLoading={controller.isLoadingProfiles}
+      isLoading={isLoadingProfiles}
+      hasError={hasFollowingError}
+      onRetry={retryFollowingUsers}
       followingLimit={followingLimit}
       showFollowLimitNotice={detailActions.showFollowLimitNotice}
       canFollowMore={canFollowMore}
@@ -54,7 +57,7 @@ export default function FollowingPage() {
       onOpenProfile={navigation.handleOpenProfile}
       onToggleNotifications={detailActions.handleToggleNotifications}
       onToggleFollowing={detailActions.handleToggleFollowing}
-      onDiscoverPeople={() => navigation.handleNavigate("explore")}
+      onDiscoverPeople={() => navigation.handleNavigate(NAV_DESTINATIONS.EXPLORE)}
     />
   );
 
@@ -68,14 +71,14 @@ export default function FollowingPage() {
     />
   );
 
+  const sidebarActions = useSidebarActionsValue({
+    onNavigate: navigation.handleNavigate,
+    onAddPost: navigation.handleAddPost,
+    onLogout: navigation.handleLogout,
+  });
+
   return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: navigation.handleNavigate,
-        onAddNews: navigation.handleAddNews,
-        onLogout: navigation.handleLogout,
-      }}
-    >
+    <SidebarActionsProvider value={sidebarActions}>
       <>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
@@ -83,10 +86,8 @@ export default function FollowingPage() {
           aside={followingAside}
           scrollContainerRef={refs.scrollContainerRef}
           asideRef={refs.asideRef}
-          pageClassName={styles.followingPage}
           layoutClassName={styles.followingLayout}
           contentClassName={styles.contentArea}
-          asideClassName={styles.asideRail}
         />
         <ConfirmationDialog
           isOpen={detailActions.isUnfollowConfirmOpen}

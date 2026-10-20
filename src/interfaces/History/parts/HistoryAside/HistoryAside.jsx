@@ -1,5 +1,6 @@
 import StandardAside from "@/components/aside/StandardAside";
 import { useI18n } from "@/i18n/I18nContext";
+import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 
 /**
  * Aside for History.
@@ -20,7 +21,7 @@ export default function HistoryAside({ topExploreTrends, onAsideSearchSubmit, on
         title: t("history.followedTrendsTitle", {}, "Trends you follow"),
         titleId: "history-trends-title",
         items: topExploreTrends,
-        onAction: () => onNavigate(t("nav.items.explore", {},"Explore")),
+        onAction: () => onNavigate(NAV_DESTINATIONS.EXPLORE),
       }}
     />
   );

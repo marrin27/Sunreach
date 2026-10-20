@@ -6,6 +6,7 @@ import ListDetail from "./ListDetail";
 import AddNewsToListView from "./AddNewsToList";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useI18n } from "@/i18n/I18nContext";
 import { ListDetailProvider } from "./contexts/ListDetailContext";
 import { AddNewsToListProvider } from "./contexts/AddNewsToListContext";
@@ -106,7 +107,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
                   onOpenList={controller.handleOpenList}
                   onToggleListSelection={controller.toggleListSelection}
                   onToggleMenu={controller.toggleListMenu}
-                  onAddNews={controller.detailActions.handleAddNewsToList}
+                  onAddPost={controller.detailActions.handleAddNewsToList}
                   onEdit={(list) => {
                     controller.openEdit(list);
                     controller.closeListMenu();
@@ -154,21 +155,20 @@ export default function ListsPage({ onNavigatePath } = {}) {
     />
   );
 
+  const sidebarActions = useSidebarActionsValue({
+    onNavigate: controller.navigation.handleNavigate,
+    onAddPost: controller.navigation.handleAddPost,
+    onLogout: controller.navigation.handleLogout,
+  });
+
   return (
-    <SidebarActionsProvider
-      value={{
-        onNavigate: controller.navigation.handleNavigate,
-        onAddNews: controller.navigation.handleAddNews,
-        onLogout: controller.navigation.handleLogout,
-      }}
-    >
+    <SidebarActionsProvider value={sidebarActions}>
       <PostProfileProvider onOpenProfile={controller.navigation.handleOpenProfile}>        <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={listsMain}
           aside={listsAside}
           scrollContainerRef={controller.refs.scrollContainerRef}
           asideRef={controller.refs.asideRef}
-          pageClassName={styles.listsPage}
           layoutClassName={styles.listsLayout}
           contentClassName={styles.contentArea}
           asideClassName={styles.asideRail}

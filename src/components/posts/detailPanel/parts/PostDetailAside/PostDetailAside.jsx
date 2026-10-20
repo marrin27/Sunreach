@@ -1,5 +1,6 @@
 import StandardAside from "@/components/aside/StandardAside";
 import { useI18n } from "@/i18n/I18nContext";
+import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 import { buildPostDetailAsideTrends, buildPostDetailFeaturedSources } from "./postDetailAsideModel";
 
 /**
@@ -22,7 +23,7 @@ export default function PostDetailAside({ searchClassName, onAsideSearchSubmit, 
         title: t("post.trendsTitle", {}, "Trends"),
         titleId: "post-detail-trends-title",
         items: buildPostDetailAsideTrends(),
-        onAction: () => onNavigate(t("nav.items.explore", {}, "Explorar")),
+        onAction: () => onNavigate(NAV_DESTINATIONS.EXPLORE),
       }}
       sources={{
         title: t("post.featuredSourcesTitle", {}, "Fuentes destacadas"),
@@ -30,7 +31,7 @@ export default function PostDetailAside({ searchClassName, onAsideSearchSubmit, 
         items: buildPostDetailFeaturedSources(),
         headerActionLabel: t("search.people", {}, "View profiles"),
         headerActionIcon: "fa-solid fa-user-group",
-        onHeaderAction: () => onNavigate(t("nav.items.following", {}, "Following")),
+        onHeaderAction: () => onNavigate(NAV_DESTINATIONS.FOLLOWING),
         onItemClick: onOpenProfile,
       }}
     />

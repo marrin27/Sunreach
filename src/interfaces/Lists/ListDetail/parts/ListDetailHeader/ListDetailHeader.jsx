@@ -70,7 +70,7 @@ export default function ListDetailHeader({
               <ListContextMenu
                 list={list}
                 permissions={permissions}
-                onAddNews={onAddNewsToList}
+                onAddPost={onAddNewsToList}
                 onEdit={onEditList}
                 onDelete={onDeleteList}
                 onRemoveSaved={onRemoveSavedList}

@@ -81,21 +81,21 @@ export default function useHomeController({
 
   const { handleToggleSubscription, handleSelectPostTab } = postTabState;
 
-  const handleOpenModal = useCallback(() => {
+  const handleOpenComposer = useCallback(() => {
     composer.openComposer();
-  }, [composer]);
+  }, [composer.openComposer]);
 
-  const handleEditNews = useCallback((newsToEdit) => {
+  const handleEditPost = useCallback((newsToEdit) => {
     if (!newsToEdit) {
       return;
     }
 
     composer.openComposerWithPreset(newsToEdit);
-  }, [composer]);
+  }, [composer.openComposerWithPreset]);
 
   const handleCloseModal = useCallback((options = {}) => {
     composer.closeComposer(options);
-  }, [composer]);
+  }, [composer.closeComposer]);
 
   const featuredSources = isMockApiMode()
   ? HOME_SOURCES
@@ -118,15 +118,15 @@ export default function useHomeController({
     homePostNews: postState.homePostNews,
     featuredSources,
     topExploreTrends: navigation.topExploreTrends,
-    isModalOpen: composer.isModalOpen,
+    isComposerOpen: composer.isComposerOpen,
     activeComposerPreset: composer.activeComposerPreset,
     availableForumTargets: composer.availableForumTargets,
     postItemType: interactions.postItemType,
     homePostBehaviorContract: interactions.homePostBehaviorContract,
     handleNavClick: navigation.handleNavClick,
-    handleOpenModal,
+    handleOpenComposer,
     handleLogout: navigation.handleLogout,
-    handleEditNews,
+    handleEditPost,
     handleToggleSubscription,
     handleSelectPostTab,
     setActiveForumPostId: postState.setActiveForumPostId,

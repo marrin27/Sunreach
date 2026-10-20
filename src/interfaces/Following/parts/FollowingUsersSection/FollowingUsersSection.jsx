@@ -31,11 +31,39 @@ function EmptyFollowingState({ onDiscoverPeople }) {
 }
 
 /**
+ * Renders the error state shown when the followed users could not be loaded.
+ *
+ * @param {object} props
+ * @param {Function} [props.onRetry] Callback to retry the load.
+ * @returns {import("react").ReactElement}
+ */
+function FollowingLoadErrorState({ onRetry }) {
+  const { t } = useI18n();
+
+  return (
+    <EmptyState
+      icon="fa-solid fa-triangle-exclamation"
+      iconLabel={t("following.errorIconAria", {}, "Following error")}
+      title={t("following.errorTitle", {}, "We could not load the people you follow")}
+      description={t(
+        "following.errorDescription",
+        {},
+        "Check your connection and try again."
+      )}
+      actionLabel={onRetry ? t("buttons.retry", {}, "Retry") : undefined}
+      onAction={onRetry}
+    />
+  );
+}
+
+/**
  * Renders the followed profile list and per-profile controls.
  *
  * @param {object} props
  * @param {Array<object>} props.profiles Profiles decorated with follow state.
  * @param {number} props.followingLimit Maximum followed profiles.
+ * @param {boolean} [props.hasError] Whether the load failed.
+ * @param {Function} [props.onRetry] Retry callback for the error state.
  * @param {boolean} props.showFollowLimitNotice Whether the limit notice is
  * visible.
  * @param {boolean} props.canFollowMore Whether follow actions are available.
@@ -50,6 +78,8 @@ function EmptyFollowingState({ onDiscoverPeople }) {
 export default function FollowingUsersSection({
   profiles,
   isLoading = false,
+  hasError = false,
+  onRetry,
   followingLimit,
   showFollowLimitNotice,
   canFollowMore,
@@ -73,11 +103,13 @@ export default function FollowingUsersSection({
         ) : null}
 
         {isLoading ? (
-                <div className={styles.loadingState} role="status" aria-live="polite">
-                  {t("following.loading", {}, "Loading users...")}
-                </div>
-              ) : hasProfiles ? (
-                <ul className={styles.profileList}>
+          <div className={styles.loadingState} role="status" aria-live="polite">
+            {t("following.loading", {}, "Loading users...")}
+          </div>
+        ) : hasError ? (
+          <FollowingLoadErrorState onRetry={onRetry} />
+        ) : hasProfiles ? (
+          <ul className={styles.profileList}>
             {profiles.map((profile) => (
               <li
                 key={profile.id}
@@ -122,16 +154,18 @@ export default function FollowingUsersSection({
                   </span>
                 </button>
 
-                <div className={styles.profileControls} data-following-control="true">
+                <div className={styles.profileControls}>
                   <button
                     type="button"
                     className={styles.profileToggle}
-                    onClick={() => onToggleNotifications(profile.id)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onToggleNotifications(profile.id);
+                    }}
                     aria-pressed={profile.notificationsEnabled}
                     disabled={!profile.isFollowing}
                     data-active={profile.notificationsEnabled}
                     data-flash={hasFeedback(profile.id, "notifications") ? "true" : "false"}
-                    data-following-control="true"
                   >
                     <i
                       className={`fa-solid ${
@@ -149,10 +183,12 @@ export default function FollowingUsersSection({
                   <button
                     type="button"
                     className={styles.profileFollowButton}
-                    onClick={() => onToggleFollowing(profile.id)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onToggleFollowing(profile.id);
+                    }}
                     data-following={profile.isFollowing}
                     data-flash={hasFeedback(profile.id, "following") ? "true" : "false"}
-                    data-following-control="true"
                     disabled={!profile.isFollowing && !canFollowMore}
                     aria-label={
                       profile.isFollowing
@@ -177,9 +213,9 @@ export default function FollowingUsersSection({
                 </div>
               </li>
             ))}
-                </ul>
-              ) : (
-                <EmptyFollowingState onDiscoverPeople={onDiscoverPeople} />
+          </ul>
+        ) : (
+          <EmptyFollowingState onDiscoverPeople={onDiscoverPeople} />
         )}
       </section>
     </div>

@@ -26,7 +26,7 @@ export default function useProfileViewNavigation({
   rememberProfileState,
   didRememberRef,
 }) {
-  const { onNavigateSection, onRequestAddNews, onLogout, onSubmitGlobalSearch, onOpenProfile, onCloseProfile } =
+  const { onNavigateSection, onRequestAddPost, onLogout, onSubmitGlobalSearch, onOpenProfile, onCloseProfile } =
     useAppShell();
 
   const handleProfileOpen = useProfileNavigation({
@@ -41,7 +41,7 @@ export default function useProfileViewNavigation({
     rememberState: rememberProfileState,
     didRememberRef,
     onNavigateSection,
-    onRequestAddNews,
+    onRequestAddPost,
     onLogout,
     onSubmitGlobalSearch,
     onCloseView: onCloseProfile,
@@ -60,7 +60,7 @@ export default function useProfileViewNavigation({
       // not need a separate route or search-state owner.
       baseNavigation.handleAsideSearchSubmit(normalizedQuery);
     },
-    [baseNavigation]
+    [baseNavigation.handleAsideSearchSubmit]
   );
 
   return {

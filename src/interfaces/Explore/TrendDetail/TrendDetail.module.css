@@ -2,10 +2,6 @@
   --layout-gap: 16px;
 }
 
-.detailPage {
-  overflow-x: hidden;
-}
-
 .contentArea {
   --three-column-gap: 16px;
   --three-column-main-gap: 24px;

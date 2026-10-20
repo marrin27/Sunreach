@@ -37,7 +37,7 @@ import { createListsPostBehaviorContract } from "../adapters/ListsPostAdapter";
  * behavior contracts consumed by the page and its detail contexts.
  */
 export default function useListsController({ onNavigatePath } = {}) {
-  const { activeSection, onNavigateSection, onLogout, onRequestAddNews, onOpenProfile, onSubmitGlobalSearch } =
+  const { activeSection, onNavigateSection, onLogout, onRequestAddPost, onOpenProfile, onSubmitGlobalSearch } =
     useAppShell();
   const viewStateScope = useViewStateScope();
   const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
@@ -96,7 +96,7 @@ export default function useListsController({ onNavigatePath } = {}) {
     rememberSnapshot,
     didRememberRef,
     onNavigateSection,
-    onRequestAddNews,
+    onRequestAddPost,
     onLogout,
     onOpenProfile,
     activeList: derivedData.activeList,
@@ -130,11 +130,11 @@ export default function useListsController({ onNavigatePath } = {}) {
     closeListMenu,
   });
 
-  const handleEditNews = useCallback(
+  const handleEditPost = useCallback(
     (news) => {
-      detailActions.handleEditNews(news, onRequestAddNews, didRememberRef);
+      detailActions.handleEditPost(news, onRequestAddPost, didRememberRef);
     },
-    [detailActions, didRememberRef, onRequestAddNews]
+    [detailActions, didRememberRef, onRequestAddPost]
   );
 
   const activeListOriginPath = useMemo(
@@ -171,7 +171,7 @@ export default function useListsController({ onNavigatePath } = {}) {
   const listDetailContextValue = {
     onBack: detailActions.handleBackToOverview,
     postBehaviorContract: listDetailPostBehaviorContract,
-    onEditNews: handleEditNews,
+    onEditNews: handleEditPost,
     onOpenProfile: navigation.handleOpenProfile,
     onOpenMenu: toggleListMenu,
     onEditList: (list) => {
@@ -212,7 +212,7 @@ export default function useListsController({ onNavigatePath } = {}) {
       rememberSnapshot({ addingNewsForList: null });
     },
     postBehaviorContract: addNewsToListPostBehaviorContract,
-    onEditNews: handleEditNews,
+    onEditNews: handleEditPost,
     onOpenProfile: navigation.handleOpenProfile,
   };
 

@@ -7,7 +7,12 @@ import usePageMemory from "@/application/state/usePageMemory";
 import { normalizeHomePostTab } from "@/application/routing/tabs/homePostTabs";
 import { HOME_PATH } from "@/application/routing/paths";
 
+import { useClientLocation } from "@/application/routing/clientNavigation";
+
 export function HomeViewRouteView({ pathname, tab }) {
+  const location = useClientLocation();
+  const searchParams = new URLSearchParams(location.search || "");
+  const shouldOpenComposer = searchParams.get("compose") === "1";
   const { memory } = usePageMemory("home", {});
   const resolvedPostTab = normalizeHomePostTab(tab ?? memory.activePostTab ?? "following");
 
@@ -16,10 +21,11 @@ export function HomeViewRouteView({ pathname, tab }) {
       component={HomePage}
       pageKey="home"
       providerKey={() => pathname}
-      scope={{
+scope={{
         routeKey: `home:${resolvedPostTab}`,
         initialActivePostTab: resolvedPostTab,
       }}
+      routeProps={{ shouldOpenComposer }}
     />
   );
 }
