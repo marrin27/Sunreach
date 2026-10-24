@@ -5,13 +5,8 @@ import {
   useState,
 } from "react";
 
-import {
-  communityVoices as INITIAL_COMMUNITY_VOICES,
-  exploreTimelines as INITIAL_EXPLORE_TIMELINES,
-  exploreVoiceUsers,
-  listCommunityVoices,
-  listExploreTimelines,
-} from "@/features/explore/repositories/explore.repository";
+import { exploreVoiceUsers } from "@/features/explore/repositories/explore.repository";
+import { useExploreData } from "../../ExploreDataProvider";
 
 import {
   buildTrendDetailNarrative,
@@ -70,35 +65,10 @@ export default function useTrendDetailController({
   const { openPostDetail } = usePostInteraction();
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
-  const [communityVoices, setCommunityVoices] = useState(INITIAL_COMMUNITY_VOICES);
-  const [exploreTimelines, setExploreTimelines] = useState(INITIAL_EXPLORE_TIMELINES);
+  const { communityVoices, exploreTimelines } = useExploreData();
   const scrollAreaRef = useRef(null);
 
   useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
-
-  useEffect(() => {
-    let isActive = true;
-
-    async function loadExploreData() {
-      const [nextTimelines, nextVoices] = await Promise.all([
-        listExploreTimelines(),
-        listCommunityVoices(),
-      ]);
-
-      if (!isActive) {
-        return;
-      }
-
-      setExploreTimelines(nextTimelines);
-      setCommunityVoices(nextVoices);
-    }
-
-    loadExploreData();
-
-    return () => {
-      isActive = false;
-    };
-  }, []);
 
   const lastTrendIdRef = useRef(null);
 

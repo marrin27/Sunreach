@@ -1,6 +1,4 @@
-import { useCallback } from "react";
-
-import { getUserByHandle } from "@/features/user/repositories";
+import useResolvedProfileNavigation from "@/hooks/useResolvedProfileNavigation";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 
 /**
@@ -47,35 +45,25 @@ export default function useNotificationsNavigation({
     originSection: "Notifications",
   });
 
-  const handleOpenProfile = useCallback(
-    (profile) => {
-      if (!profile) {
-        return;
-      }
-
-      // Resolve through the canonical user repository before leaving the
-      // page; notification payloads are projections and should not become source
-      // of truth for user identity.
-      const resolvedUser = getUserByHandle(profile.handle, profile) ?? profile;
-      const snapshot = rememberSnapshot();
-      markRemembered();
-
-      onOpenProfile?.(
-        {
-          id: resolvedUser.handle ?? resolvedUser.id ?? resolvedUser.displayName,
-          displayName: resolvedUser.displayName,
-          handle: resolvedUser.handle,
-        },
-        {
-          originView: "notifications",
-          originSection: "Notifications",
-          stateSnapshot: snapshot,
-          originUserHandle: resolvedUser.handle,
-        }
-      );
+  const handleOpenProfile = useResolvedProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberSnapshot,
+    originView: "notifications",
+    originSection: "Notifications",
+    markRememberedRef: didRememberRef,
+    onBeforeNavigate: markRemembered,
+    transform: (_profile, resolvedUser) => {
+      const r = resolvedUser ?? _profile;
+      return {
+        id: r.handle ?? r.id ?? r.displayName,
+        displayName: r.displayName,
+        handle: r.handle,
+      };
     },
-    [markRemembered, onOpenProfile, rememberSnapshot]
-  );
+    extra: (_profile, resolvedUser) => ({
+      originUserHandle: (resolvedUser ?? _profile)?.handle,
+    }),
+  });
 
   return {
     handleNavigate,

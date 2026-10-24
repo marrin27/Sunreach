@@ -1,6 +1,4 @@
-import { useCallback } from "react";
-
-import { getUserByHandle } from "@/features/user/repositories";
+import useResolvedProfileNavigation from "@/hooks/useResolvedProfileNavigation";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 
 /**
@@ -45,28 +43,22 @@ export default function useListsNavigation({
     originSection: "Lists",
   });
 
-  const handleOpenProfile = useCallback(
-    (profileData) => {
-      if (!profileData) return;
-      const resolvedUser = getUserByHandle(profileData.handle, profileData) ?? profileData;
-      const snapshot = rememberSnapshot();
-      didRememberRef.current = true;
-      onOpenProfile?.(
-        {
-          id: resolvedUser.id ?? resolvedUser.handle ?? profileData.id,
-          displayName: resolvedUser.displayName,
-          handle: resolvedUser.handle,
-        },
-        {
-          originView: "lists",
-          originSection: "Lists",
-          stateSnapshot: snapshot,
-          activeListId: activeList?.id ?? null,
-        }
-      );
+  const handleOpenProfile = useResolvedProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberSnapshot,
+    originView: "lists",
+    originSection: "Lists",
+    markRememberedRef: didRememberRef,
+    transform: (_profile, resolvedUser) => {
+      const r = resolvedUser ?? _profile;
+      return {
+        id: r.id ?? r.handle ?? _profile.id,
+        displayName: r.displayName,
+        handle: r.handle,
+      };
     },
-    [activeList?.id, didRememberRef, onOpenProfile, rememberSnapshot]
-  );
+    extra: () => ({ activeListId: activeList?.id ?? null }),
+  });
 
   return {
     handleNavigate,

@@ -1,30 +1,27 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 
 import styles from "./Explore.module.css";
 import sharedStyles from "./shared/ExploreShared.module.css";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
-import ExploreAside from "./parts/ExploreAside/ExploreAside";import { TabsNav } from "@/components/menus/TabsNav";
-import {
-  communityVoices as INITIAL_COMMUNITY_VOICES,
-  exploreTimelines as INITIAL_EXPLORE_TIMELINES,
-  listCommunityVoices,
-  listExploreTimelines,
-} from "@/features/explore/repositories/explore.repository";
+import ExploreAside from "./parts/ExploreAside/ExploreAside";
+import { TabsNav } from "@/components/menus/TabsNav";
 import { formatTrendActivityLabel, getTrendSinceLabelKey } from "./feature-data/explore.trends";
 import { EXPLORE_TABS } from "./feature-data/explore.tabs";
 import { getInitials } from "@/utils/text";
 import ExploreSearchBar from "@/components/bars/ExploreSearchBar";
-import { getUserByHandle } from "@/features/user/repositories/selectors";
+import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 import { EXPLORE_LIMITS } from "./feature-data/explore.limits";
 import { buildSearchResultsPath } from "@/application/routing/viewPaths";
+import { useClientNavigate } from "@/application/routing/clientNavigation";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
-import useProfileNavigation from "@/hooks/useProfileNavigation";
+import useResolvedProfileNavigation from "@/hooks/useResolvedProfileNavigation";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { useI18n } from "@/i18n/I18nContext";
+import { useExploreData } from "./ExploreDataProvider";
 import useExploreController from "./hooks/useExploreController";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import EmptyState from "@/components/feedback/EmptyState";
@@ -107,33 +104,8 @@ export default function ExplorePage({
     didRememberRef,
   } = controller;
 
-  const [communityVoices, setCommunityVoices] = useState(INITIAL_COMMUNITY_VOICES);
-  const [exploreTimelines, setExploreTimelines] = useState(INITIAL_EXPLORE_TIMELINES);
+  const { exploreTimelines, communityVoices } = useExploreData();
   const [visibleTrendCount, setVisibleTrendCount] = useState(EXPLORE_LIMITS.trendItemsMax);
-
-  useEffect(() => {
-    let isActive = true;
-
-    async function loadExploreData() {
-      const [nextTimelines, nextVoices] = await Promise.all([
-        listExploreTimelines(),
-        listCommunityVoices(),
-      ]);
-
-      if (!isActive) {
-        return;
-      }
-
-      setExploreTimelines(nextTimelines);
-      setCommunityVoices(nextVoices);
-    }
-
-    loadExploreData();
-
-    return () => {
-      isActive = false;
-    };
-  }, []);
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
 
@@ -191,7 +163,7 @@ export default function ExplorePage({
     () => {
       return entriesToDisplay.map((trend, index) => {
         const voiceUsers = (trend.voices ?? [])
-          .map((handle) => getUserByHandle(handle))
+          .map((handle) => resolveUserByHandle(handle, { allowFallback: true, fallbackUser: {} }))
           .filter(Boolean);
         const firstSeenLabelKey = getTrendSinceLabelKey(trend, index);
         const firstSeenLabel = t(firstSeenLabelKey, {}, "");
@@ -220,16 +192,8 @@ export default function ExplorePage({
         };
       });
     },
-    [entriesToDisplay, activeTab, t]
+    [entriesToDisplay, activeTab, t, locale]
   );
-
-  const handleProfileOpen = useProfileNavigation({
-    onOpenProfile,
-    rememberState: rememberExploreState,
-    originView: "explore",
-    originSection: "Explore",
-    markRememberedRef: didRememberRef,
-  });
 
   const {
     handleNavigate: handleBaseNavigate,
@@ -249,7 +213,7 @@ export default function ExplorePage({
     }),
   });
 
-  const handleNavigate = handleBaseNavigate
+  const handleNavigate = handleBaseNavigate;
 
   const sidebarActions = useSidebarActionsValue({
     onNavigate: handleNavigate,
@@ -257,13 +221,20 @@ export default function ExplorePage({
     onLogout: handleLogout,
   });
 
-  if (isSearchActive) {
-    const searchTerm = submittedQuery || searchInputValue || "";
-    if (typeof window !== "undefined") {
-      window.location.assign(buildSearchResultsPath(searchTerm));
+  const navigate = useClientNavigate();
+
+  useEffect(() => {
+    if (!isSearchActive) {
+      return;
     }
-    return null;
-  }
+    const searchTerm = submittedQuery || searchInputValue || "";
+    navigate(buildSearchResultsPath(searchTerm));
+  }, [isSearchActive, submittedQuery, searchInputValue, navigate]);
+
+  const handleSelectTabForEmpty = useCallback(() => handleSelectTab("for-you"), [handleSelectTab]);
+  const handleShowMore = useCallback(() => {
+    setVisibleTrendCount((count) => count + EXPLORE_LIMITS.trendItemsMax);
+  }, []);
 
   const mainContent = (
     <section className={sharedStyles.explorePost} aria-label={t("explore.mainPostLabel", {}, "Discovery")}>
@@ -308,7 +279,7 @@ export default function ExplorePage({
                     variant="menu-line"
                     tabs={hydratedExploreTabs}
                     activeTab={activeTab}
-                    onTabChange={(tabId) => handleSelectTab(tabId)}
+                    onTabChange={handleSelectTab}
                   />
         </div>
 
@@ -322,7 +293,7 @@ export default function ExplorePage({
                   title={t("explore.emptyTitle", {}, "No topics to show yet.")}
                   description={t("explore.emptyDescription", {}, "Try another Explore section or search for a topic.")}
                   actionLabel={t("explore.emptyAction", {}, "View for you")}
-                  onAction={() => handleSelectTab("for-you")}
+                  onAction={handleSelectTabForEmpty}
                   className={styles.emptyState}
                 />
               ) : (
@@ -363,9 +334,9 @@ export default function ExplorePage({
                                       <div className={styles.trendFooter}>
                                         {hasVoiceUsers && (
                                           <div className={styles.trendAvatars} {...voiceGroupProps}>
-                                            {voiceUsers.map((profile, index) => (
+                                            {voiceUsers.map((profile) => (
                                               <span
-                                                key={`${trend.id}-${profile.displayName}-${index}`}
+                                                key={`${trend.id}-${profile.handle ?? profile.displayName}`}
                                                 className={styles.trendAvatar}
                                                 style={{
                                                   "--trend-avatar-color": "var(--color-brand-primary)",
@@ -413,7 +384,7 @@ export default function ExplorePage({
                 <button
                   type="button"
                   className={styles.showMore}
-                  onClick={() => setVisibleTrendCount((count) => count + EXPLORE_LIMITS.trendItemsMax)}
+                  onClick={handleShowMore}
                 >
                   {t("explore.showMore", {}, "Show more")}
                 </button>
@@ -425,15 +396,19 @@ export default function ExplorePage({
     </section>
   );
 
- const asideContent = (
-   <ExploreAside
-     communityVoices={communityVoices}
-     onAsideSearchSubmit={onSubmitGlobalSearch}
-     onOpenProfile={(item) => {
-       const resolvedUser = getUserByHandle(item.handle, item);
-       handleProfileOpen(resolvedUser ?? item);
-     }}
-   />
+  const handleOpenProfileAside = useResolvedProfileNavigation({
+    onOpenProfile,
+    rememberState: () => ({}),
+    originView: "explore",
+    originSection: "Explore",
+  });
+
+  const asideContent = (
+    <ExploreAside
+      communityVoices={communityVoices}
+      onAsideSearchSubmit={onSubmitGlobalSearch}
+      onOpenProfile={handleOpenProfileAside}
+    />
   );
 
   return (

@@ -3,12 +3,8 @@ import {
   getPostRouteParts,
   getPostRouteScope,
   normalizePostType,
-  normalizeRouteScope,
-  getPostOwnerSlug,
-  getPostRouteParts,
-  getPostRouteScope,
-  normalizePostType,
   normalizePostRouteScope,
+  normalizeRouteScope,
 } from "../postRouteParams";
 import {
   getPostOwnerSlug as indexGetPostOwnerSlug,

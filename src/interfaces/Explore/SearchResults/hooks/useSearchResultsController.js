@@ -7,10 +7,7 @@ import {
 } from "react";
 
 import { buildSearchResultsPath } from "@/application/routing/viewPaths";
-import {
-  communityVoices,
-  listCommunityVoices,
-} from "@/features/explore/repositories/explore.repository";
+import { useExploreData } from "../../ExploreDataProvider";
 import {
   SEARCH_NEWS_RESULTS,
   SEARCH_PEOPLE_RESULTS,
@@ -24,11 +21,11 @@ import { useViewStateScope } from "@/application/state/context/ViewStateScopeCon
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useProfileNavigation from "@/hooks/useProfileNavigation";
+import useResolvedProfileNavigation from "@/hooks/useResolvedProfileNavigation";
 import useQueryHydration from "@/hooks/useQueryHydration";
 import useRememberState from "@/hooks/useRememberState";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
-import { getUserByHandle } from "@/features/user/repositories/selectors";
 import { getInitials } from "@/utils/text";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import {
@@ -72,9 +69,9 @@ export default function useSearchResultsController() {
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
   const { openPostDetail } = usePostInteraction();
+  const { communityVoices: sharedCommunityVoices } = useExploreData();
   const [searchPeopleResults, setSearchPeopleResults] = useState(SEARCH_PEOPLE_RESULTS);
   const [searchNewsResults, setSearchNewsResults] = useState(SEARCH_NEWS_RESULTS);
-  const [featuredSourceVoices, setFeaturedSourceVoices] = useState(communityVoices);
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } =
     useScrollRestore({
@@ -92,10 +89,9 @@ export default function useSearchResultsController() {
     let isActive = true;
 
     async function loadSearchData() {
-      const [people, news, voices] = await Promise.all([
+      const [people, news] = await Promise.all([
         listSearchPeopleResults(),
         listSearchNewsResults(),
-        listCommunityVoices(),
       ]);
 
       if (!isActive) {
@@ -104,7 +100,6 @@ export default function useSearchResultsController() {
 
       setSearchPeopleResults(people);
       setSearchNewsResults(news);
-      setFeaturedSourceVoices(voices);
     }
 
     loadSearchData();
@@ -204,27 +199,30 @@ export default function useSearchResultsController() {
     [handleProfileOpen, searchResultsPostBehaviorContract]
   );
 
-  const handleEditPost = useCallback(() => {}, []);
+  const handleEditPost = useCallback((news) => {
+    if (!news) return;
+    handleAddPost({ presetPost: news });
+  }, [handleAddPost]);
 
   const featuredSources = useMemo(
     () =>
-      featuredSourceVoices.map((voice) => ({
+      sharedCommunityVoices.map((voice) => ({
         id: voice.id,
         displayName: voice.name,
         handle: voice.handle,
         initials: getInitials(voice.name),
         bio: voice.bio,
       })),
-    [featuredSourceVoices]
+    [sharedCommunityVoices]
   );
 
-  const handleOpenProfile = useCallback(
-    (item) => {
-      const resolvedUser = getUserByHandle(item.handle, item);
-      handleProfileOpen(resolvedUser ?? item);
-    },
-    [handleProfileOpen]
-  );
+  const handleOpenProfile = useResolvedProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberSearchHook,
+    originView: "explore-search",
+    originSection: "Explore",
+    markRememberedRef: didRememberRef,
+  });
 
   const sidebarActions = useMemo(
     () => ({

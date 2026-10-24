@@ -3,6 +3,7 @@
  */
 import { useMemo } from "react";
 import ExplorePage from "@/interfaces/Explore";
+import { ExploreDataProvider } from "@/interfaces/Explore/ExploreDataProvider";
 import ScopedViewRoute from "@/application/state/ScopedViewRoute";
 import usePageMemory from "@/application/state/usePageMemory";
 import { appendReturnToQuery } from "@/application/routing/query";
@@ -39,9 +40,15 @@ export function ExploreViewRouteView({
   const resolvedMemory = restoreSnapshot ? { ...memory, ...restoreSnapshot } : memory;
   const resolvedTab = tab ?? resolvedMemory.activeTab;
 
+  const ExplorePageWithProvider = (props) => (
+    <ExploreDataProvider>
+      <ExplorePage {...props} />
+    </ExploreDataProvider>
+  );
+
   return (
     <ScopedViewRoute
-      component={ExplorePage}
+      component={ExplorePageWithProvider}
       pageKey="explore"
       providerKey={() => pathname}
       scope={{

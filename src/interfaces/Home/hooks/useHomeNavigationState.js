@@ -5,8 +5,8 @@ import useRememberState from "@/hooks/useRememberState";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useProfileNavigation from "@/hooks/useProfileNavigation";
+import useResolvedProfileNavigation from "@/hooks/useResolvedProfileNavigation";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
-import { getUserByHandle } from "@/features/user/repositories";
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { clearClientAuthSession } from "@/application/auth/authSession";
 import { NAV_DESTINATIONS } from "@/application/navigation/sections";
@@ -93,24 +93,20 @@ export default function useHomeNavigationState({
     handleNavigate(NAV_DESTINATIONS.EXPLORE);
   }, [handleNavigate]);
 
-  const handleOpenFeaturedSourceProfile = useCallback(
-    (item) => {
-      if (!item) {
-        return;
-      }
-
-      const resolvedUser = getUserByHandle(item.handle, item);
-      handleProfileOpen(
-        resolvedUser
-          ? {
-              ...resolvedUser,
-              ...(item.userId ? { userId: item.userId } : {}),
-            }
-          : item
-      );
+  const handleOpenFeaturedSourceProfile = useResolvedProfileNavigation({
+    onOpenProfile,
+    rememberState: rememberHomeState,
+    originView: "home",
+    originSection: "Home",
+    markRememberedRef: didRememberRef,
+    transform: (item, resolvedUser) => {
+      const r = resolvedUser ?? item;
+      return {
+        ...r,
+        ...(item.userId ? { userId: item.userId } : {}),
+      };
     },
-    [handleProfileOpen]
-  );
+  });
 
   return {
     scrollContainerRef,
