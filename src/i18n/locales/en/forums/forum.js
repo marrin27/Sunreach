@@ -1,16 +1,7 @@
 /**
- * English locale namespace for `forum`.
- *
- * @type {Record<string, unknown>}
+ * Legacy alias namespace for `forum` -> `forums`.
+ * @deprecated Use `forums.*` keys directly. This file exists for backward compatibility.
  */
-const forum = {
-  rules: "Rules",
-  addRule: "Add",
-  addRuleEmpty: "Add the first forum rule.",
-  forumRules: "Forum rules",
-  removeRule: "Remove rule",
-  bannerPreviewAlt: "Forum banner preview",
-  changeBanner: "Change forum banner",
-};
+import forums from "./forums";
 
-export default forum;
+export default forums;

@@ -12,6 +12,23 @@ import { resolvePublishedAt, toPublishedTimestamp } from "@/contracts/dateResolu
 export const nowIso = () => new Date().toISOString();
 
 /**
+ * Centralizes title extraction for grouped forum items.
+ * - News use `text` as the group title
+ * - Opinions/communications use `context` as the group title
+ *
+ * @param {Object} item - First item of a group.
+ * @param {"news"|"opinion"|"communication"} type - Item type.
+ * @returns {string} Group title.
+ */
+export const getForumGroupTitle = (item, type) => {
+  if (!item) return "";
+  if (type === "news") {
+    return item.text ?? "";
+  }
+  return item.context ?? "";
+};
+
+/**
  * Builds default moderation rules for a new forum.
  *
  * Generated rules are intentionally domain-specific because forum creation can

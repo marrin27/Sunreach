@@ -9,6 +9,7 @@ import {
   getForumMemberRoleMap,
   nowIso,
   sortByPostedAtDesc,
+  getForumGroupTitle,
 } from "./forums.helpers";
 import {
   FORUM_DRAFT_COMMUNICATIONS,
@@ -205,88 +206,33 @@ export const listForumPublications = (forumId) =>
 
 /**
  * Groups forum publications into compact post items.
- *
- * The Forums detail view renders grouped news blocks, while detail routing still
- * opens the individual news records nested inside each group.
- *
- * @param {string} forumId - Canonical forum id.
- * @param {Array<Object>} [publications=[]] - News records to group.
- * @returns {Array<Object>} Forum news group items.
  */
-const buildForumNewsItems = (forumId, publications = []) => {
-  if (!forumId || publications.length === 0) {
-    return [];
-  }
-
-  const items = [];
-  const forum = getForumById(forumId);
-  for (let index = 0; index < publications.length; index += FORUM_NEWS_GROUP_SIZE) {
-    const news = publications.slice(index, index + FORUM_NEWS_GROUP_SIZE);
-    if (!news.length) {
-      continue;
-    }
-
-    const headline = news[0]?.text ?? "";
-    items.push(
-      withForumScopeMetadata(
-        {
-          id: `${forumId}-news-${index + 1}`,
-          title: headline,
-          news,
-          newsCount: news.length,
-          relativeDateLabel: annotateRelativeDate(news[0]),
-          forumOnly: news.every((news) => news.forumOnly),
-        },
-        forum,
-        forumId
-      )
-    );
-  }
-
-  return items;
-};
+const buildForumNewsItems = (forumId, publications = []) =>
+  buildForumGroupedItems({
+    forumId,
+    items: publications,
+    groupSize: FORUM_NEWS_GROUP_SIZE,
+    idPrefix: `${forumId}-news`,
+    getGroupTitle: (item) => getForumGroupTitle(item, "news"),
+    countKey: "newsCount",
+    itemsKey: "news",
+    forumOnlyCheck: (grouped) => grouped.every((news) => news.forumOnly),
+  });
 
 /**
  * Groups forum opinions or communications into compact post items.
- *
- * This mirrors news grouping so opinion tabs and official communications share
- * the same list shape expected by Forum detail panels.
- *
- * @param {string} forumId - Canonical forum id or communication namespace id.
- * @param {Array<Object>} [opinions=[]] - Opinion-like records to group.
- * @returns {Array<Object>} Forum opinion group items.
  */
-const buildForumOpinionItems = (forumId, opinions = []) => {
-  if (!forumId || opinions.length === 0) {
-    return [];
-  }
-
-  const items = [];
-  const forum = getForumById(forumId);
-  for (let index = 0; index < opinions.length; index += FORUM_NEWS_GROUP_SIZE) {
-    const groupedOpinions = opinions.slice(index, index + FORUM_NEWS_GROUP_SIZE);
-    if (!groupedOpinions.length) {
-      continue;
-    }
-
-    items.push(
-      withForumScopeMetadata(
-        {
-          id: `${forumId}-opinion-${index + 1}`,
-          title: groupedOpinions[0]?.context ?? "",
-          opinions: groupedOpinions,
-          opinionCount: groupedOpinions.length,
-          relativeDateLabel: annotateRelativeDate(groupedOpinions[0]),
-          forumOnly: groupedOpinions.every((opinion) => opinion.forumOnly),
-        },
-        forum,
-        forumId
-      )
-    );
-  }
-
-  return items;
-};
+const buildForumOpinionItems = (forumId, opinions = []) =>
+  buildForumGroupedItems({
+    forumId,
+    items: opinions,
+    groupSize: FORUM_NEWS_GROUP_SIZE,
+    idPrefix: `${forumId}-opinion`,
+    getGroupTitle: (item) => getForumGroupTitle(item, "opinion"),
+    countKey: "opinionCount",
+    itemsKey: "opinions",
+    forumOnlyCheck: (grouped) => grouped.every((opinion) => opinion.forumOnly),
+  });
 
 /**
  * Retrieves grouped forum news items for the Forum detail news tab.
@@ -392,7 +338,16 @@ export const getForumCommunicationItems = (forumId) => {
   const entries = FORUM_DRAFT_COMMUNICATIONS.filter((entry) => entry.forumId === forumId).map((entry) =>
     annotateOpinionWithRole(entry, roleMap)
   );
-  return buildForumOpinionItems(forumId ? `${forumId}-communication` : "", entries);
+  return buildForumGroupedItems({
+    forumId,
+    items: entries,
+    groupSize: FORUM_NEWS_GROUP_SIZE,
+    idPrefix: `${forumId}-communication`,
+    getGroupTitle: (item) => getForumGroupTitle(item, "communication"),
+    countKey: "opinionCount",
+    itemsKey: "opinions",
+    forumOnlyCheck: (grouped) => grouped.every((opinion) => opinion.forumOnly),
+  });
 };
 
 /**
@@ -404,17 +359,17 @@ export const getForumCommunicationItems = (forumId) => {
  * @param {Object} config - Report config.
  * @param {string} config.forumId - Forum where the content lives.
  * @param {string} config.contentId - Reported entity id.
- * @param {string} [config.contentType="noticia"] - Reported content type label.
+ * @param {string} [config.contentType] - Reported content type label (e.g. "opinion", "noticia"). Must be explicit where possible.
  * @param {string} [config.reporterHandle] - Reporting user handle; defaults to the current user's handle.
  * @returns {Object} Result with `success` and optional `reportId`.
  */
 export const reportForumContent = ({
   forumId,
   contentId,
-  contentType = "noticia",
+  contentType,
   reporterHandle = getCurrentUser()?.handle,
 } = {}) => {
-  if (!forumId || !contentId || !reporterHandle) return { success: false };
+  if (!forumId || !contentId || !reporterHandle || !contentType) return { success: false };
   return { success: true, reportId: `${forumId}-${contentType}-${contentId}-${Date.now()}` };
 };
 

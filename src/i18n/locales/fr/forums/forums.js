@@ -53,6 +53,13 @@ const forums = {
   groupedCommunications: "Communications groupées : {{title}}",
   backToCommunications: "Retour aux communications",
   backToForums: "Retour aux forums",
+  rules: "Règles",
+  addRule: "Ajouter",
+  addRuleEmpty: "Ajoutez la première règle du forum.",
+  forumRules: "Règles du forum",
+  removeRule: "Retirer la règle",
+  bannerPreviewAlt: "Aperçu de la bannière du forum",
+  changeBanner: "Modifier la bannière du forum",
   detailTabs: {
     opinions: "Opinions",
     news: "News",

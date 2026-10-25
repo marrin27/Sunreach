@@ -1,8 +1,7 @@
 import styles from "./ForumDetail.module.css";
-import { POST_ITEM_TYPE, PostItemList, OpinionDetailPanel } from "@/components/posts";
+import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
 import { FORUM_DETAIL_TABS } from "./feature-data";
 import { reportForumContent } from "@/features/forums/repositories";
-import { formatNumber } from "@/utils/numbers";
 import { useForumProfileAction } from "../contexts/ForumProfileContext";
 import { useForumDetailContext } from "../contexts/ForumDetailContext";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
@@ -10,12 +9,13 @@ import {
   ForumDetailCommunicationList,
   ForumDetailHeader,
   ForumDetailInfoPanel,
-  ForumDetailItemPanel,
   ForumDetailMembersPanel,
   ForumDetailTabs,
+  ForumDetailOpinionOverlay,
+  ForumDetailCommunicationOverlay,
 } from "./parts";
 import { useForumDetailController } from "./hooks";
-import { useI18n } from "@/i18n/I18nContext";
+import { useCallback } from "react";
 
 /**
  * Forum detail interface.
@@ -31,7 +31,6 @@ import { useI18n } from "@/i18n/I18nContext";
 export default function ForumDetailView({
   forum,
 }) {
-  const { t } = useI18n();
   const {
     opinionItems = [],
     newsItems = [],
@@ -93,16 +92,40 @@ export default function ForumDetailView({
     onTabRouteChange,
   });
 
+  const handleToggleNotifications = useCallback(
+    () => setNotificationsEnabled((current) => !current),
+    [setNotificationsEnabled]
+  );
+
+  const handleCloseCommunication = useCallback(
+    () => setSelectedCommunicationItemId(null),
+    [setSelectedCommunicationItemId]
+  );
+
+  const handleReportOpinion = useCallback(
+    (opinion) => reportForumContent({ forumId: forum?.id, contentId: opinion.id, contentType: "opinion" }),
+    [forum?.id]
+  );
+
+  const handleReportNews = useCallback(
+    (news) => reportForumContent({ forumId: forum?.id, contentId: news.id, contentType: "noticia" }),
+    [forum?.id]
+  );
+
+  const getMemberMenuItemsForMember = useCallback(
+    (member) => getMemberMenuItems(member, resolvedOpenProfile),
+    [getMemberMenuItems, resolvedOpenProfile]
+  );
+
   if (selectedOpinion) {
     // Opinion detail takes over the forum main column but keeps profile opening
     // scoped to ForumProfileContext.
     return (
-      <PostProfileProvider onOpenProfile={resolvedOpenProfile}>        <OpinionDetailPanel
-          opinion={selectedOpinion}
-          onBack={onCloseOpinionDetail}
-          visibilityRootRef={visibilityRootRef}
-        />
-      </PostProfileProvider>
+      <ForumDetailOpinionOverlay
+        opinion={selectedOpinion}
+        onCloseOpinionDetail={onCloseOpinionDetail}
+        visibilityRootRef={visibilityRootRef}
+      />
     );
   }
 
@@ -112,27 +135,14 @@ export default function ForumDetailView({
     // Communications are grouped opinion collections. Opening one shows a
     // temporary item panel rather than changing the forum tab route.
     return (
-      <ForumDetailItemPanel
-        title={selectedCommunicationItem.title}
-        countLabel={t("forums.communicationCount", { count: formatNumber(selectedCommunicationItem.opinionCount) }, "{{count}} comunicaciones")}
-        ariaLabel={t("forums.groupedCommunications", { title: selectedCommunicationItem.title }, "Comunicaciones agrupadas: {{title}}")}
-        backLabel={t("forums.backToCommunications", {}, "Back to communications")}
-        onBack={() => setSelectedCommunicationItemId(null)}
-      >
-        <PostProfileProvider onOpenProfile={resolvedOpenProfile}>          <PostItemList
-            type={POST_ITEM_TYPE.opinion}
-            items={selectedCommunicationItem.opinions}
-            postBehaviorContract={{
-              ...opinionPostBehaviorContract,
-              onOpenProfile: resolvedOpenProfile,
-            }}
-            onReportToForum={(opinion) =>
-              reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
-            }
-            canModerateForumContent={canModerateForum}
-          />
-        </PostProfileProvider>
-      </ForumDetailItemPanel>
+      <ForumDetailCommunicationOverlay
+        forum={forum}
+        communicationItem={selectedCommunicationItem}
+        onBack={handleCloseCommunication}
+        opinionPostBehaviorContract={opinionPostBehaviorContract}
+        canModerateForum={canModerateForum}
+        setSelectedCommunicationItemId={setSelectedCommunicationItemId}
+      />
     );
   }
 
@@ -152,7 +162,7 @@ export default function ForumDetailView({
           currentMemberRole={currentMemberRole}
           isCurrentUserMember={isCurrentUserMember}
           notificationsEnabled={notificationsEnabled}
-          onToggleNotifications={() => setNotificationsEnabled((current) => !current)}
+          onToggleNotifications={handleToggleNotifications}
           onToggleMembership={onToggleMembership}
           onOpenProfile={resolvedOpenProfile}
           forumMenuItems={forumMenuItems}
@@ -169,16 +179,15 @@ export default function ForumDetailView({
         {activeTab === "opinions" ? (
           // Forum opinion groups flatten into the generic post renderer; forum
           // moderation/report actions are added through post props.
-          <PostProfileProvider onOpenProfile={resolvedOpenProfile}>            <PostItemList
+          <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
+            <PostItemList
               type={POST_ITEM_TYPE.opinion}
               items={opinionItems.flatMap((item) => item.opinions ?? [])}
               postBehaviorContract={{
                 ...opinionPostBehaviorContract,
                 onOpenProfile: resolvedOpenProfile,
               }}
-              onReportToForum={(opinion) =>
-                reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
-              }
+              onReportToForum={handleReportOpinion}
               canModerateForumContent={canModerateForum}
             />
           </PostProfileProvider>
@@ -192,9 +201,7 @@ export default function ForumDetailView({
               ...newsPostBehaviorContract,
               onOpenProfile: resolvedOpenProfile,
             }}
-            onReportToForum={(news) =>
-              reportForumContent({ forumId: forum.id, contentId: news.id, contentType: "noticia" })
-            }
+            onReportToForum={handleReportNews}
             canModerateForumContent={canModerateForum}
           />
         ) : activeTab === "communications" ? (
@@ -207,7 +214,7 @@ export default function ForumDetailView({
             forumId={forum.id}
             sections={memberSections}
             onOpenProfile={resolvedOpenProfile}
-            getMemberMenuItems={(member) => getMemberMenuItems(member, resolvedOpenProfile)}
+            getMemberMenuItems={getMemberMenuItemsForMember}
           />
         )}
       </div>

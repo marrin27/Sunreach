@@ -24,7 +24,7 @@ export function ForumDetailMembersPanel({ forumId, sections, onOpenProfile, getM
           <h2 className={styles.memberSectionTitle}>{section.label}</h2>
           <ul className={styles.memberList}>
             {section.items.map((member) => (
-              <li key={`${forumId}-${member.handle}-row`} className={styles.memberListItem}>
+              <li key={member.handle ? `${forumId}-${member.handle}` : `${forumId}-${section.id}`} className={styles.memberListItem}>
                 <div className={styles.memberRow}>
                   <button
                     type="button"

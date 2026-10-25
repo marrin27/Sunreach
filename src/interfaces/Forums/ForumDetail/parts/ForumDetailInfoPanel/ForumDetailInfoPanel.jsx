@@ -34,24 +34,24 @@ export function ForumDetailInfoPanel({
   forumMenuItems,
 }) {
   const { t } = useI18n();
-  const membersPreview = forum.members.slice(0, 5);
+  const membersPreview = Array.isArray(forum?.members) ? forum.members.slice(0, 5) : [];
   const currentRoleLabel = getForumRoleLabel(currentMemberRole, t);
 
   return (
     <div className={styles.infoPanel}>
       <div className={styles.detailIdentityRow}>
-        <h1 className={styles.detailName}>{forum.title}</h1>
+        <h1 className={styles.detailName}>{forum?.title}</h1>
         {currentRoleLabel ? <TagChip label={currentRoleLabel} variant="static" /> : null}
       </div>
-      <p className={styles.detailDescription}>{forum.description}</p>
+      <p className={styles.detailDescription}>{forum?.description}</p>
       <p className={styles.detailMetaInfo}>
         <span className={styles.detailMetaInfoItem}>
           <i className="fa-regular fa-calendar" aria-hidden="true"></i>
-          {formatCreatedMonthYear(forum.createdAt)}
+          {forum?.createdAt ? formatCreatedMonthYear(forum.createdAt) : null}
         </span>
         <span className={styles.detailMetaInfoItem}>
           <i className="fa-solid fa-user" aria-hidden="true"></i>
-          {forum.createdBy?.handle}
+          {forum?.createdBy?.handle}
         </span>
       </p>
       <div className={styles.headerActionsRow}>
@@ -65,7 +65,7 @@ export function ForumDetailInfoPanel({
         >
           {membersPreview.map((member, index) => (
             <button
-              key={`${forum.id}-${member.handle}`}
+              key={member.handle ? `${forum?.id}-${member.handle}` : `${forum?.id}-${index}`}
               type="button"
               className={styles.memberAvatarButton}
               onClick={() => onOpenProfile?.(member.profile)}
@@ -84,7 +84,7 @@ export function ForumDetailInfoPanel({
             </button>
           ))}
           <span className={styles.memberCountButton}>
-            <strong>{formatNumber(forum.memberCount)}</strong>
+            <strong>{formatNumber(forum?.memberCount ?? 0)}</strong>
             <span>{t("forums.members", {}, "miembros")}</span>
           </span>
         </div>
@@ -97,7 +97,7 @@ export function ForumDetailInfoPanel({
               menuItems={forumMenuItems}
               menuAriaLabel={t("forums.optionsMenu", {}, "Forum options")}
               primaryLabel={isCurrentUserMember ? t("forums.leave", {}, "Abandonar") : t("forums.join", {}, "Unirme")}
-              onPrimaryAction={() => onToggleMembership?.(forum.id)}
+              onPrimaryAction={() => onToggleMembership?.(forum?.id)}
               primaryActive={isCurrentUserMember}
               primaryAriaLabel={isCurrentUserMember ? t("forums.leaveAria", {}, "Abandonar forum") : t("forums.joinAria", {}, "Unirme al forum")}
             />

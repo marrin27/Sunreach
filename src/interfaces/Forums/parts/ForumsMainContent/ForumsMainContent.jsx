@@ -65,11 +65,7 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
           handleOpenProfile={navigation.handleOpenProfile}
-          emptyMessage={t(
-            "forums.emptySearch",
-            { query: filters.submittedSearchQuery },
-            `No results found for "${filters.submittedSearchQuery}".`
-          )}
+          emptyMessage={t("forums.emptySearch", { query: filters.submittedSearchQuery }, "No results found for \"{{query}}\".")}
         />
       ) : filters.activeTab === "home" ? (
         <ForumsHomeTab
