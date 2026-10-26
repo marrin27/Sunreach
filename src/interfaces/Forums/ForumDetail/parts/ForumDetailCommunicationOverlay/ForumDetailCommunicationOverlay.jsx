@@ -1,10 +1,10 @@
 import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
-import { ForumDetailItemPanel } from "../ForumDetailItemPanel";
+import { ForumDetailItemPanel } from "../ForumDetailItemPanel/ForumDetailItemPanel";
 import { reportForumContent } from "@/features/forums/repositories";
 import { formatNumber } from "@/utils/numbers";
 import { useI18n } from "@/i18n/I18nContext";
-import { useForumProfileAction } from "../../contexts/ForumProfileContext";
+import { useForumProfileAction } from "../../../contexts/ForumProfileContext";
 
 /**
  * Communication group detail overlay for ForumDetail.
