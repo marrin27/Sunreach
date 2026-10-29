@@ -1,5 +1,5 @@
  import { listCanonicalNews } from "@/dataSource/canonicalPosts";
- import { getUserByHandle } from "@/features/user/repositories";
+ import { resolveUserByHandle } from "@/features/user/repositories";
 
  /**
   * News history fixtures for the History repository.
@@ -20,7 +20,7 @@
  const HISTORY_PEOPLE_HANDLES = ["@RadioCosta", "@ob_digital", "@BilbaoVigilante"];
 
  export const HISTORY_PEOPLE_DATASET = HISTORY_PEOPLE_HANDLES.map((handle) => {
-   const user = getUserByHandle(handle);
+   const user = resolveUserByHandle(handle, { allowFallback: true });
    return {
      id: user.id,
      displayName: user.displayName,
@@ -48,7 +48,7 @@ const HISTORY_SOURCE_HANDLES = ["@MonitorCiudad"];
  * @type {Array<Object>}
  */
 export const HISTORY_SOURCES_DATASET = HISTORY_SOURCE_HANDLES.map((handle) => {
-  const user = getUserByHandle(handle);
+  const user = resolveUserByHandle(handle, { allowFallback: true });
 
   return {
     id: user.id,

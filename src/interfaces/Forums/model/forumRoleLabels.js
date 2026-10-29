@@ -2,7 +2,6 @@ import { FORUM_ROLE } from "@/features/forums/repositories";
 
 /**
  * Legacy role mapping for backward compatibility.
- * @deprecated Prefer using FORUM_ROLE constants directly.
  */
 const ROLE_LABEL_KEY_BY_ROLE = {
   [FORUM_ROLE.ADMIN]: "forums.roles.admin",
@@ -19,7 +18,6 @@ const ROLE_FALLBACK_BY_ROLE = {
 /**
  * Normalizes role ids from repository data, route params, or legacy plural ids.
  * Accepts plural forms ("moderators", "members") for backward compatibility.
- * @deprecated Plural forms are legacy and may be removed in future. TODO: remove plural support once all sources use canonical FORUM_ROLE values.
  * Canonical source of truth for roles: selectors/helpers (getForumRoleForHandle/getForumMemberRoleMap). Always normalize via this function.
  *
  * @param {string|null|undefined} role Candidate role value.

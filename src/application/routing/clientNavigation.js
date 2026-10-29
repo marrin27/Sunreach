@@ -40,7 +40,12 @@ export function useClientNavigate() {
       const normalizedTarget = String(target ?? "").trim();
       if (!normalizedTarget) return;
 
-      navigate(normalizedTarget, { replace: Boolean(options?.replace) });
+      const navigateOptions = { replace: Boolean(options?.replace) };
+      if (options?.state !== undefined) {
+        navigateOptions.state = options.state;
+      }
+
+      navigate(normalizedTarget, navigateOptions);
     },
     [navigate]
   );

@@ -50,7 +50,7 @@ export function getPathForSection(sectionLabel) {
 
 /**
  * Builds the route path for a user profile page.
- * Normalizes the handle (removes leading @ symbols and applies lowercase conversion).
+ * Normalizes the handle (removes leading @ symbols).
  * @param {string} [handle] - User handle (with or without @)
  * @returns {string} Route path to profile or home if handle is invalid
  * @example
@@ -60,7 +60,7 @@ export function getPathForSection(sectionLabel) {
  */
 export function buildProfilePath(handle) {
   if (!handle) return ROUTE_PATHS.home;
-  const clean = normalizeProfileHandleForPath(handle);;
+  const clean = normalizeProfileHandleForPath(handle);
   return ROUTE_PATHS.profile(clean);
 }
 

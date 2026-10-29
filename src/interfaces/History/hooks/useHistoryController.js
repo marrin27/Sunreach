@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { HISTORY_LIMITS } from "../feature-data/history.limits";
-import { getUserByHandle } from "@/features/user/repositories";
+import { resolveUserByHandle } from "@/features/user/repositories";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useViewSnapshot from "@/hooks/useViewSnapshot";
 import { useViewNavigationActions } from "@/hooks/useViewNavigationActions";
@@ -188,7 +188,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     originView: "history",
     originSection: "History",
     resolveOpenProfile: (profile) => {
-      const resolvedUser = getUserByHandle(profile.handle, profile) ?? profile;
+      const resolvedUser = resolveUserByHandle(profile.handle, { allowFallback: true, fallbackUser: profile }) ?? profile;
       return {
         id: resolvedUser.handle ?? resolvedUser.id ?? resolvedUser.displayName,
         displayName: resolvedUser.displayName,

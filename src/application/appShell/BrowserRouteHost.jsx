@@ -3,6 +3,7 @@ import { useClientLocation, useClientNavigate } from "@/application/routing/clie
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { PostInteractionProvider } from "@/components/posts/behavior/context/PostInteractionContext";
 import resolveActiveSection from "@/application/appShell/resolveActiveSection";
+import { resolveNavigationId } from "@/application/navigation/sections";
 import { resolveSafeReturnPath } from "@/application/routing/query";
 import { EXPLORE_PATH, HOME_PATH, LOGIN_PATH } from "@/application/routing/paths";
 import { buildTrendPath, getPathForSection } from "@/application/routing/viewPaths";
@@ -12,23 +13,22 @@ import {
 } from "@/application/navigation/bridges/profile/profileNavigation";
 import { logoutAuthenticatedSession } from "@/application/auth/authApi";
 import {
-  buildLoginPath,
-  hasClientAuthSession,
   readClientAuthUser,
 } from "@/application/auth/authSession";
 import { useAuthenticatedUser } from "@/application/auth/useAuthenticatedUser";
+import { createPostNavigationContract, createDisabledPostNavigationResult } from "@/application/navigation/bridges/post/postNavigationContract";
 
 function normalizeSectionPath(section) {
   const normalized = String(section ?? "").trim();
   if (!normalized) return null;
-  if (normalized.toLowerCase() === "perfil" || normalized.toLowerCase() === "profile") {
+  if (resolveNavigationId(normalized) === "profile") {
     const authenticatedUser = readClientAuthUser();
     if (authenticatedUser) {
       return buildAuthenticatedProfileNavigationPath(authenticatedUser);
     }
     // Navigate to generic profile route; the Profile page will show
     // "profile unavailable" fallback if user data is still loading
-    return getPathForSection(normalized);
+    return getPathForSection(() => normalized);
   }
   return getPathForSection(normalized);
 }
@@ -45,16 +45,8 @@ function resolveProfileFromOpenArgs(profileOrEvent, maybeProfile) {
   return profileOrEvent ?? maybeProfile ?? null;
 }
 
-function createDisabledPostNavigationContract() {
-  const closePostSelection = ({ fallbackPath = HOME_PATH } = {}) => fallbackPath;
-
-  return {
-    openPostDetail: () => null,
-    openPostMedia: () => null,
-    closePostSelection,
-    closePostDetail: closePostSelection,
-    closePostMedia: closePostSelection,
-  };
+function createDisabledPostNavigationContractFallback() {
+  return createDisabledPostNavigationResult();
 }
 
 export default function BrowserRouteHost({ children }) {
@@ -67,21 +59,16 @@ export default function BrowserRouteHost({ children }) {
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
   const [postNavigationContract, setPostNavigationContract] = useState(() =>
-    createDisabledPostNavigationContract()
+    createDisabledPostNavigationContractFallback()
   );
   const postContractLoadedRef = useRef(false);
-
-  useEffect(() => {
-    if (pathname === LOGIN_PATH || hasClientAuthSession()) return;
-    navigate(buildLoginPath(`${pathname}${search}`), { replace: true });
-  }, [navigate, pathname, search]);
 
   const appShellValue = useMemo(() => {
     const returnToParam = searchParams.get("returnTo");
     const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
     const activeSection = resolveActiveSection({
       pathname,
-      state: null,
+      state: location.state ?? null,
       navigationContext: { returnTo: returnToParam, nonMediaReturnTo: returnToParam },
     });
 
@@ -122,7 +109,6 @@ export default function BrowserRouteHost({ children }) {
       pendingSearchInput,
       onPendingSearchHandled: () => setPendingSearchQuery(null),
       onPendingSearchInputHandled: () => setPendingSearchInput(null),
-      onExitExploreSearch: () => {},
       onPrefillExploreSearch: (query) => {
         const normalizedQuery = String(query ?? "").trim();
         setPendingSearchInput(normalizedQuery || null);
@@ -135,28 +121,41 @@ export default function BrowserRouteHost({ children }) {
         navigate(EXPLORE_PATH);
       },
     };
-  }, [navigate, pathname, pendingSearchInput, pendingSearchQuery, search, searchParams, authenticatedUser]);
+  }, [navigate, pathname, pendingSearchInput, pendingSearchQuery, search, searchParams, authenticatedUser, setIsAuthenticated]);
 
   useEffect(() => {
     if (postContractLoadedRef.current) return;
     postContractLoadedRef.current = true;
 
-    import("@/application/navigation/bridges/post/postNavigationContract").then((module) => {
-      setPostNavigationContract(() =>
-        module.createPostNavigationContract({
-          activeSection: appShellValue.activeSection,
-          navigateToPath: (targetPath, navigateOptions = {}) => {
-            if (!targetPath) return;
-            navigate(targetPath, { replace: Boolean(navigateOptions?.replace) });
-          },
-        })
-      );
-      }).catch((error) => {
+    import("@/application/navigation/bridges/post/postNavigationContract")
+      .then((module) => {
+        const factory = module.createPostNavigationContract || module.default;
+        setPostNavigationContract(() =>
+          factory({
+            activeSection: appShellValue.activeSection,
+            activeUserHandle: authenticatedUser?.handle || authenticatedUser?.username || null,
+            activeTrendId: null,
+            getViewState: undefined,
+            rememberViewState: undefined,
+            navigateToPath: (targetPath, navigateOptions = {}) => {
+              if (!targetPath) return;
+              const options = { replace: Boolean(navigateOptions?.replace) };
+              if (navigateOptions?.state !== undefined) {
+                options.state = navigateOptions.state;
+              }
+              navigate(targetPath, options);
+            },
+            getCurrentPath: () => `${pathname}${search}`,
+          })
+        );
+      })
+      .catch((error) => {
         // Keep the disabled fallback contract if the chunk fails to load.
         // eslint-disable-next-line no-console
         console.warn("Post navigation contract chunk failed to load; using disabled fallback", error);
+        setPostNavigationContract(() => createDisabledPostNavigationContractFallback());
       });
-  }, [appShellValue.activeSection, navigate]);
+  }, [appShellValue.activeSection, navigate, authenticatedUser?.handle, authenticatedUser?.username]);
 
   return (
     <AppShellProvider value={appShellValue}>

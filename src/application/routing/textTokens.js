@@ -1,21 +1,39 @@
-const DEFAULT_SPACE_TOKEN = "+";
+const DEFAULT_SPACE_TOKEN = "-";
+
+function encodeSpaceForToken(value, spaceToken) {
+  if (!spaceToken) return value.replace(/\s+/g, " ");
+  return value.replace(/\s+/g, spaceToken);
+}
+
+function decodeSpaceFromToken(value, spaceToken) {
+  if (!spaceToken) return value;
+  // Avoid corrupting '+' unless explicitly used as space token
+  if (spaceToken === "+") {
+    return value.replaceAll("+", " ");
+  }
+  if (spaceToken === "_") {
+    return value.replaceAll("_", " ");
+  }
+  return value.replaceAll(spaceToken, " ");
+}
 
 /**
  * Decodes raw route text while treating the configured space token as spaces.
  *
  * @param {*} value - Raw route value.
  * @param {Object} [options={}] - Decode options.
- * @param {string} [options.spaceToken="+"] - Token used for spaces.
+ * @param {string} [options.spaceToken="-"] - Token used for spaces.
  * @returns {string} Decoded text or best-effort raw text.
  */
 function normalizeRawRouteText(value, { spaceToken = DEFAULT_SPACE_TOKEN } = {}) {
   const raw = String(value ?? "").trim();
   if (!raw) return "";
 
-  const normalizedSpaceValue = spaceToken ? raw.replaceAll(spaceToken, " ") : raw;
+  const normalizedSpaceValue = decodeSpaceFromToken(raw, spaceToken);
 
   try {
-    return decodeURIComponent(normalizedSpaceValue);
+    const decoded = decodeURIComponent(normalizedSpaceValue);
+    return decoded;
   } catch {
     return normalizedSpaceValue;
   }
@@ -65,14 +83,24 @@ export function buildRouteTextToken(value, options = {}) {
   }
 
   if (stripInvalidChars) {
-    normalized = normalized.replace(/[^\p{L}\p{N}\s@_+-]+/gu, " ");
+    normalized = normalized.replace(/[^\p{L}\p{N}\s@_\-]+/gu, " ");
   }
 
   normalized = normalized.replace(/\s+/g, " ").trim();
   if (!normalized) return "";
 
   const casedValue = lowercase ? normalized.toLowerCase() : normalized;
-  return encodeURIComponent(casedValue).replace(/%20/g, spaceToken);
+  const encoded = encodeURIComponent(casedValue);
+  if (spaceToken === "+") {
+    return encoded.replace(/%20/g, spaceToken);
+  }
+  if (spaceToken === "-") {
+    return encoded.replace(/%20/g, spaceToken);
+  }
+  if (spaceToken === "_") {
+    return encoded.replace(/%20/g, spaceToken);
+  }
+  return encoded.replace(/%20/g, spaceToken);
 }
 
 /**

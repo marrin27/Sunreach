@@ -18,10 +18,10 @@ jest.mock("@/utils/date", () => ({
 }));
 
 jest.mock("@/features/user/repositories/selectors", () => ({
-  getUserByHandle: jest.fn(),
+  resolveUserByHandle: jest.fn(),
 }));
 
-import { getUserByHandle } from "@/features/user/repositories/selectors";
+import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 
 describe("constants", () => {
   it("CURRENT_USER_INITIALS is TU", () => {
@@ -63,7 +63,7 @@ describe("combineClassNames", () => {
 
 describe("resolveUserForEntry", () => {
   beforeEach(() => {
-    getUserByHandle.mockReset();
+    resolveUserByHandle.mockReset();
   });
 
   it("returns null for null entry", () => {
@@ -76,13 +76,13 @@ describe("resolveUserForEntry", () => {
 
   it("returns profile when found by handle", () => {
     const profile = { handle: "@user", displayName: "User" };
-    getUserByHandle.mockReturnValue(profile);
+    resolveUserByHandle.mockReturnValue(profile);
     const entry = { handle: "@user" };
     expect(resolveUserForEntry(entry)).toEqual(profile);
   });
 
   it("falls back to entry when profile not found", () => {
-    getUserByHandle.mockReturnValue(null);
+    resolveUserByHandle.mockReturnValue(null);
     const entry = { handle: "@unknown", displayName: "Unknown" };
     expect(resolveUserForEntry(entry)).toEqual(entry);
   });

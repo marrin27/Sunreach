@@ -1,5 +1,9 @@
 import PostRouteService from "./postRouteService";
-import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/routing/query";
+import {
+  buildPathWithQuery,
+  resolveSafeReturnPath,
+} from "@/application/routing/query";
+import { isMediaPath, isLegacyMediaQuery } from "@/application/routing/contracts/routeContracts";
 
 /**
  * Resolves the entity id from a parsed post route.
@@ -57,9 +61,8 @@ export function sanitizeNonMediaReturnPath({
   }
 
   const parsedRoute = PostRouteService.parseDetailPath(safeCandidatePath);
-  const hasMediaSegment =
-    safeCandidatePath.includes("/photo/") || safeCandidatePath.includes("/video/");
-  const hasMediaQuery = safeCandidatePath.includes("?media=");
+  const hasMediaSegment = isMediaPath(safeCandidatePath);
+  const hasMediaQuery = isLegacyMediaQuery(safeCandidatePath);
 
   if (hasMediaSegment) {
     const routeEntityType = parsedRoute?.type ?? entityType;

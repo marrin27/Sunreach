@@ -33,11 +33,11 @@ import trends from "./explore/trends";
 import notFound from "./core/notFound";
 
 /**
- * English locale dictionary assembled from namespace modules.
+ * French locale dictionary assembled from namespace modules.
  *
  * @type {Record<string, Object|string>}
  */
-const en = {
+const localeFr = {
   app,
   nav,
   aside,
@@ -75,4 +75,4 @@ const en = {
   notFound,
 };
 
-export default en;
+export default localeFr;

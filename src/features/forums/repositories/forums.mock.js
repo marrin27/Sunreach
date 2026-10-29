@@ -1,4 +1,4 @@
-import { getUserByHandle } from "../../user/repositories/selectors";
+import { resolveUserByHandle } from "../../user/repositories/selectors";
 import { MAX_FORUM_RULES } from "./forums.constants";
 import { buildForumRouteId, buildForumRules, hydrateForumMember, nowIso } from "./forums.helpers";
 import rawForums from "@collections/forums.json";
@@ -339,7 +339,7 @@ const hydrateForum = (forum) => {
     rules: docsEntry.rules ?? forum.rules,
     _id: docsEntry._id,
   };
-  const createdByUser = getUserByHandle(forum.createdBy);
+  const createdByUser = resolveUserByHandle(forum.createdBy, { allowFallback: true });
   const rawRules = Array.isArray(merged.rules)
     ? merged.rules
     : buildForumRules({ forumTitle: merged.title, maxForumRules: MAX_FORUM_RULES });
@@ -382,7 +382,7 @@ export const FORUMS_FEATURED_SOURCES = [
   "@SevillaMueve",
   "@RadioCosta",
 ]
-  .map((handle) => getUserByHandle(handle))
+   .map((handle) => resolveUserByHandle(handle, { allowFallback: true }))
   .filter(Boolean)
   .map((user) => ({
     id: user.id,
@@ -418,10 +418,10 @@ context:
     updatedAt: "2026-01-12T08:30:00.000Z",
     status: "active",
     format: "default",
-    createdBy: getUserByHandle("@BilbaoVigilante"),
-    displayName: getUserByHandle("@BilbaoVigilante")?.displayName,
-    handle: getUserByHandle("@BilbaoVigilante")?.handle,
-    avatarUrl: getUserByHandle("@BilbaoVigilante")?.avatarUrl,
+    createdBy: resolveUserByHandle("@BilbaoVigilante", { allowFallback: true }),
+    displayName: resolveUserByHandle("@BilbaoVigilante", { allowFallback: true })?.displayName,
+    handle: resolveUserByHandle("@BilbaoVigilante", { allowFallback: true })?.handle,
+    avatarUrl: resolveUserByHandle("@BilbaoVigilante", { allowFallback: true })?.avatarUrl,
     stats: { replies: 6, retweets: 2, likes: 18, dislikes: 1, views: 243 },
     comments: [],
     forumId: "alertas-urbanas-en-tiempo-real",
@@ -435,10 +435,10 @@ context:
     updatedAt: "2026-01-11T16:10:00.000Z",
     status: "active",
     format: "default",
-    createdBy: getUserByHandle("@agenciaglobal"),
-    displayName: getUserByHandle("@agenciaglobal")?.displayName,
-    handle: getUserByHandle("@agenciaglobal")?.handle,
-    avatarUrl: getUserByHandle("@agenciaglobal")?.avatarUrl,
+    createdBy: resolveUserByHandle("@agenciaglobal", { allowFallback: true }),
+    displayName: resolveUserByHandle("@agenciaglobal", { allowFallback: true })?.displayName,
+    handle: resolveUserByHandle("@agenciaglobal", { allowFallback: true })?.handle,
+    avatarUrl: resolveUserByHandle("@agenciaglobal", { allowFallback: true })?.avatarUrl,
     stats: { replies: 9, retweets: 4, likes: 27, dislikes: 0, views: 512 },
     comments: [],
     forumId: "economia-cotidiana-y-consumo",
@@ -452,10 +452,10 @@ context:
     updatedAt: "2026-01-10T11:45:00.000Z",
     status: "active",
     format: "default",
-    createdBy: getUserByHandle("@tu_redaccion"),
-    displayName: getUserByHandle("@tu_redaccion")?.displayName,
-    handle: getUserByHandle("@tu_redaccion")?.handle,
-    avatarUrl: getUserByHandle("@tu_redaccion")?.avatarUrl,
+    createdBy: resolveUserByHandle("@tu_redaccion", { allowFallback: true }),
+    displayName: resolveUserByHandle("@tu_redaccion", { allowFallback: true })?.displayName,
+    handle: resolveUserByHandle("@tu_redaccion", { allowFallback: true })?.handle,
+    avatarUrl: resolveUserByHandle("@tu_redaccion", { allowFallback: true })?.avatarUrl,
     stats: { replies: 4, retweets: 1, likes: 14, dislikes: 0, views: 188 },
     comments: [],
     forumId: "clima-extremo-y-emergencias",

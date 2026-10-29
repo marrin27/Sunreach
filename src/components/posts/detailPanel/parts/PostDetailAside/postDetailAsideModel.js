@@ -1,5 +1,5 @@
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
-import { getUserByHandle } from "@/features/user/repositories/selectors";
+import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 import { getPostAuthorInitials } from "@/components/posts/postPage/avatar/renderPostAvatar";
 
 const FEATURED_SOURCE_HANDLES = ["@BilbaoVigilante", "@SevillaMueve", "@RadioCosta"];
@@ -20,7 +20,7 @@ export function buildPostDetailAsideTrends() {
  */
 export function buildPostDetailFeaturedSources() {
   return FEATURED_SOURCE_HANDLES
-    .map((handle) => getUserByHandle(handle))
+    .map((handle) => resolveUserByHandle(handle, { allowFallback: true }))
     .filter(Boolean)
     .map((profile) => ({
       id: profile.id,

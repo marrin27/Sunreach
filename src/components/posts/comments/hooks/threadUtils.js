@@ -10,7 +10,7 @@
  */
 
 import { formatRelativeTime } from "@/utils/date";
-import { getUserByHandle } from "@/features/user/repositories/selectors";
+import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 import { resolvePublishedAt } from "@/contracts/dateResolution";
 
 /**
@@ -54,7 +54,7 @@ export function combineClassNames(...classes) {
  */
 export function resolveUserForEntry(entry) {
   if (!entry) return null;
-  const profile = getUserByHandle(entry.handle, entry);
+  const profile = resolveUserByHandle(entry.handle, { allowFallback: true, fallbackUser: entry });
   return profile ?? entry;
 }
 

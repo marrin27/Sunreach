@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { createContext, useContext } from "react";
 import PostComposerModal from "@/components/modals/PostComposerModal";
 
@@ -26,17 +26,28 @@ export function AppComposerProvider({ children, currentUser, onPublish }) {
     return result ?? null;
   }, [onPublish]);
 
-  const value = {
-    isComposerOpen,
-    composerPreset,
-    availableForums,
-    forumContext,
-    openComposer,
-    closeComposer,
-    publishComposer,
-    setAvailableForums,
-    setForumContext,
-  };
+  const value = useMemo(
+    () => ({
+      isComposerOpen,
+      composerPreset,
+      availableForums,
+      forumContext,
+      openComposer,
+      closeComposer,
+      publishComposer,
+      setAvailableForums,
+      setForumContext,
+    }),
+    [
+      isComposerOpen,
+      composerPreset,
+      availableForums,
+      forumContext,
+      openComposer,
+      closeComposer,
+      publishComposer,
+    ]
+  );
 
   return (
     <AppComposerContext.Provider value={value}>
@@ -53,6 +64,16 @@ export function AppComposerProvider({ children, currentUser, onPublish }) {
     </AppComposerContext.Provider>
   );
 }
+
+export function useAppComposer() {
+  const ctx = useContext(AppComposerContext);
+  if (!ctx) {
+    throw new Error("useAppComposer must be used within AppComposerProvider");
+  }
+  return ctx;
+}
+
+export default AppComposerProvider;
 
 export function useAppComposer() {
   const ctx = useContext(AppComposerContext);

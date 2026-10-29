@@ -1,11 +1,8 @@
 import { resolveMediaSelection } from "../postMediaRouteUtils";
 
-jest.mock("@/components/posts/detailPanel/utils/inlineMediaViewer", () => ({
+jest.mock("../media/mediaNormalizers", () => ({
   buildAggregatedViewerMediaItems: (entity) =>
     (entity?.media ?? []).map((item, index) => ({ ...item, origin: "news", localIndex: index })),
-}));
-
-jest.mock("@/components/posts/postPage/media/normalizeMediaItem", () => ({
   normalizeMediaCollection: (media) => media ?? [],
 }));
 

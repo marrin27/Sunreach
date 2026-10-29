@@ -17,6 +17,12 @@ import {
   buildTrendPath,
 } from "@/application/routing/viewPaths";
 import { FOLLOWING_PATH, HOME_PATH } from "@/application/routing/paths";
+import { normalizeUserHandle } from "@/features/user/repositories/normalizers";
+
+/**
+ * Default profile handle used when no active user handle is known (e.g. legacy shell calls).
+ */
+export const DEFAULT_PROFILE_HANDLE = "@tu_redaccion";
 
 /**
  * Returns a plain object or an empty object for invalid input.
@@ -24,7 +30,7 @@ import { FOLLOWING_PATH, HOME_PATH } from "@/application/routing/paths";
  * @param {*} value - Candidate value.
  * @returns {Object} Plain object value or empty fallback.
  */
-function asObject(value) {
+export function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
 
@@ -62,20 +68,19 @@ export function normalizeRoutePath(value, fallback = HOME_PATH) {
 export function normalizeOriginViewKey(value) {
   if (typeof value !== "string") return "";
   const normalized = value.trim();
-  return normalized === "forums" ? "forums" : normalized;
+  return normalized;
 }
 
 /**
  * Normalizes a profile handle for origin view keys.
  *
+ * Delegates to the canonical implementation in
+ * @/features/user/repositories/normalizers which lowercases and truncates.
+ *
  * @param {*} value - Handle candidate.
- * @returns {string} Handle including `@`, or empty string.
+ * @returns {string|null} Handle including `@`, or null when invalid.
  */
-export function normalizeUserHandle(value) {
-  const normalized = sanitizeRouteSegment(value);
-  if (!normalized) return "";
-  return normalized.startsWith("@") ? normalized : `@${normalized}`;
-}
+export { normalizeUserHandle };
 
 /**
  * Resolves the view-state owner key for the current app section.
@@ -111,7 +116,7 @@ export function resolveOriginViewKey(activeSection, activeUserHandle, activeTren
       const handle = normalizeUserHandle(activeUserHandle);
       // Profile routes are handle-owned. The default handle keeps legacy shell
       // calls renderable until the active profile is known.
-      return handle ? `profile:${handle}` : "profile:@tu_redaccion";
+      return handle ? `profile:${handle}` : `profile:${DEFAULT_PROFILE_HANDLE}`;
     }
     default:
       return "home";
@@ -152,7 +157,6 @@ export function buildPathFromOrigin(originViewKey, originSnapshot = {}) {
   if (originViewKey === "explore") {
     return buildExploreTabPath(snapshot.activeTab ?? null);
   }
-  if (originViewKey === "explore-search") return buildSearchResultsPath();
   if (originViewKey.startsWith("trend-")) {
     // Extract trend ID from prefixed key
     const trendId = sanitizeRouteSegment(originViewKey.replace("trend-", ""));

@@ -1,5 +1,5 @@
 import { formatRelativeTime } from "@/utils/date";
-import { getUserByHandle } from "../../user/repositories/selectors";
+import { resolveUserByHandle } from "../../user/repositories/selectors";
 import { normalizeUserHandle } from "../../user/repositories/normalizers";
 import { buildRouteTextToken } from "@/application/routing/textTokens";
 import { resolvePublishedAt, toPublishedTimestamp } from "@/contracts/dateResolution";
@@ -60,7 +60,7 @@ export const buildForumRules = ({ forumTitle, maxForumRules }) => {
  */
 export const hydrateForumMember = (member) => ({
   ...member,
-  user: getUserByHandle(member.handle),
+  user: resolveUserByHandle(member.handle, { allowFallback: true }),
 });
 
 /**

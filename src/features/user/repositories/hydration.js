@@ -133,11 +133,11 @@ export function resolveRegisteredUser(normalizedHandle) {
  * Hydrates user identity fields for an arbitrary user-backed entry.
  *
  * @param {Object} [entry={}] - Entry containing user identity fields.
- * @param {Function} getUserByHandle - User resolver.
+ * @param {Function} resolveUserByHandle - User resolver.
  * @returns {Object} Display identity fields for the entry.
  */
-export function hydrateUserEntryWithResolver(entry = {}, getUserByHandle) {
-  const resolvedUser = getUserByHandle(entry?.handle, entry ?? {});
+export function hydrateUserEntryWithResolver(entry = {}, resolveUserByHandle) {
+  const resolvedUser = resolveUserByHandle(entry?.handle, entry ?? {});
 
   if (!resolvedUser) {
     // Keep unknown entries minimally renderable, but do not invent full user

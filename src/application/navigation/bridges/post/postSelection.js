@@ -1,39 +1,9 @@
 import { HOME_PATH } from "@/application/routing/paths";
-
-/**
- * Returns a plain object or an empty object for invalid input.
- *
- * @param {*} value - Candidate value.
- * @returns {Object} Plain object value or empty fallback.
- */
-function asObject(value) {
-  return value && typeof value === "object" && !Array.isArray(value) ? value : {};
-}
-
-/**
- * Normalizes a route segment-like value by trimming wrapping slashes.
- *
- * @param {*} value - Segment candidate.
- * @returns {string} Sanitized segment or empty string.
- */
-function sanitizeSegment(value) {
-  if (value === null || value === undefined) return "";
-  return String(value).trim().replace(/^\/+|\/+$/g, "");
-}
-
-/**
- * Normalizes a path value for storage in post selection state.
- *
- * @param {*} value - Path candidate.
- * @param {string} [fallback=HOME_PATH] - Fallback path for invalid values.
- * @returns {string} Absolute route path.
- */
-function normalizePath(value, fallback = HOME_PATH) {
-  if (typeof value !== "string") return fallback;
-  const trimmed = value.trim();
-  if (!trimmed) return fallback;
-  return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
-}
+import {
+  asObject,
+  normalizeRoutePath,
+  sanitizeRouteSegment,
+} from "@/application/navigation/originViewPaths";
 
 /**
  * Normalizes post selection state shared between list views and detail routes.
@@ -47,19 +17,19 @@ function normalizePath(value, fallback = HOME_PATH) {
  */
 export function normalizePostSelection(selection, overrides = {}) {
   const base = asObject(selection);
-  const type = sanitizeSegment(overrides.type ?? base.type);
-  const id = sanitizeSegment(overrides.id ?? base.id);
+  const type = sanitizeRouteSegment(overrides.type ?? base.type);
+  const id = sanitizeRouteSegment(overrides.id ?? base.id);
 
   if (!type || !id) {
     return null;
   }
 
-  const origin = sanitizeSegment(overrides.origin ?? base.origin);
-  const ownerSection = sanitizeSegment(overrides.ownerSection ?? base.ownerSection);
-  const ownerViewKey = sanitizeSegment(overrides.ownerViewKey ?? base.ownerViewKey);
-  const originPath = normalizePath(overrides.originPath ?? base.originPath ?? HOME_PATH, HOME_PATH);
+  const origin = sanitizeRouteSegment(overrides.origin ?? base.origin);
+  const ownerSection = sanitizeRouteSegment(overrides.ownerSection ?? base.ownerSection);
+  const ownerViewKey = sanitizeRouteSegment(overrides.ownerViewKey ?? base.ownerViewKey);
+  const originPath = normalizeRoutePath(overrides.originPath ?? base.originPath ?? HOME_PATH, HOME_PATH);
   const snapshot = asObject(overrides.snapshot ?? base.snapshot);
-  const mediaId = sanitizeSegment(overrides.mediaId ?? base.mediaId);
+  const mediaId = sanitizeRouteSegment(overrides.mediaId ?? base.mediaId);
 
   return {
     type,

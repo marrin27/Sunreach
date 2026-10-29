@@ -1,6 +1,6 @@
 import { listCanonicalFollowingForHandle } from "@/dataSource/canonicalFollows";
 import { MOCK_CURRENT_USER_HANDLE } from "@/features/user/repositories/currentUser";
-import { getUserByHandle } from "../../user/repositories/selectors";
+import { resolveUserByHandle } from "../../user/repositories/selectors";
 
 /**
  * User rows for the Following interface derived from canonical follows.
@@ -14,7 +14,7 @@ import { getUserByHandle } from "../../user/repositories/selectors";
  */
 export const FOLLOWING_USERS_DATASET = listCanonicalFollowingForHandle(MOCK_CURRENT_USER_HANDLE).map(
   (rawUser) => {
-    const user = getUserByHandle(rawUser.handle) ?? rawUser;
+    const user = resolveUserByHandle(rawUser.handle, { allowFallback: true }) ?? rawUser;
 
     return {
       id: user.id,
@@ -48,7 +48,7 @@ const FOLLOWING_SUGGESTION_HANDLES = ["@monitorciudad", "@salud_24h", "@agendacu
  * @type {Array<Object>}
  */
 export const FOLLOWING_SUGGESTIONS_DATASET = FOLLOWING_SUGGESTION_HANDLES.map((handle) => {
-  const user = getUserByHandle(handle);
+  const user = resolveUserByHandle(handle, { allowFallback: true });
 
   return {
     id: user.id,

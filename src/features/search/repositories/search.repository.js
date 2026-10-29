@@ -8,7 +8,7 @@ import {
   SEARCH_PEOPLE_RESULTS_DATASET,
   SEARCH_NEWS_RESULTS_DATASET,
 } from "./search.mock";
-import { getUserByHandle } from "../../user/repositories/selectors";
+import { resolveUserByHandle } from "../../user/repositories/selectors";
 import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
 
 /**
@@ -18,7 +18,7 @@ import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
  * @returns {Object} Search person result with user-backed identity fields.
  */
 function hydrateSearchPerson(entry) {
-  const user = getUserByHandle(entry.handle, entry) ?? entry;
+  const user = resolveUserByHandle(entry.handle, { allowFallback: true, fallbackUser: entry }) ?? entry;
 
   return {
     id: user.id ?? entry.handle,
@@ -39,7 +39,7 @@ function hydrateSearchPerson(entry) {
  * @returns {Object} Search news result with user-backed author fields.
  */
 function hydrateSearchNews(news) {
-  const user = getUserByHandle(news.handle, news) ?? news;
+    const user = resolveUserByHandle(news.handle, { allowFallback: true, fallbackUser: news }) ?? news;
 
   return {
     ...news,

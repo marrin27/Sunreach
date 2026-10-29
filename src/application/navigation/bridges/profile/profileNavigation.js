@@ -2,7 +2,7 @@ import {
   appendReturnToQuery,
   resolveSafeReturnPath,
 } from "@/application/routing/query";
-import { HOME_PATH } from "@/application/routing/paths";
+import { HOME_PATH, PROFILE_SELF_HANDLE } from "@/application/routing/paths";
 import { buildProfilePath } from "@/application/routing/viewPaths";
 import { normalizeUserHandle } from "@/features/user/repositories";
 
@@ -22,7 +22,7 @@ export function buildProfileNavigationPath(profile, options = {}) {
 
   const profilePath = buildProfilePath(normalizedHandle);
   const currentPath = resolveSafeReturnPath(options.currentPath, options.fallbackPath ?? HOME_PATH);
-  return appendReturnToQuery(profilePath, currentPath) ?? profilePath;
+  return appendReturnToQuery(profilePath, currentPath);
 }
 
 /**
@@ -41,7 +41,7 @@ export function buildAuthenticatedProfileNavigationPath(authenticatedUser) {
   const normalizedHandle = normalizeUserHandle(rawHandle);
 
   if (!normalizedHandle) {
-    return buildProfilePath("me");
+    return buildProfilePath(PROFILE_SELF_HANDLE);
   }
 
   return buildProfilePath(normalizedHandle);

@@ -37,7 +37,7 @@ import notFound from "./core/notFound";
  *
  * @type {Record<string, Object|string>}
  */
-const es = {
+const localeEs = {
   app,
   nav,
   aside,
@@ -75,4 +75,4 @@ const es = {
   notFound,
 };
 
-export default es;
+export default localeEs;

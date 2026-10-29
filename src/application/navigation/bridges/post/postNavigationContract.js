@@ -7,6 +7,11 @@
  */
 import { createPostSelection, normalizePostSelection } from "./postSelection";
 import {
+  normalizePostEntity,
+  normalizeForumRef,
+} from "./entityNormalizers";
+import {
+  asObject,
   buildPathFromOrigin,
   normalizeOriginViewKey,
   normalizeRoutePath,
@@ -14,28 +19,8 @@ import {
   sanitizeRouteSegment,
 } from "@/application/navigation/originViewPaths";
 import PostRouteService from "./postRouteService";
-import { postEntityResolver } from "@/features/posts/repositories/postEntity.repository";
+import { postEntityResolver as defaultPostEntityResolver } from "@/features/posts/repositories/postEntity.repository";
 import { HOME_PATH } from "@/application/routing/paths";
-
-/**
- * Checks whether a value is a non-empty string after trimming.
- *
- * @param {*} value - Candidate value.
- * @returns {boolean} True for non-empty strings.
- */
-function isNonEmptyString(value) {
-  return typeof value === "string" && value.trim().length > 0;
-}
-
-/**
- * Returns a plain object or an empty object for invalid input.
- *
- * @param {*} value - Candidate value.
- * @returns {Object} Plain object value or empty fallback.
- */
-function asObject(value) {
-  return value && typeof value === "object" && !Array.isArray(value) ? value : {};
-}
 
 /**
  * Builds the state payload used to persist selected post entity data.
@@ -64,10 +49,8 @@ function buildSelectionStatePayload(selection) {
  * @returns {string} Sanitized entity id or empty string.
  */
 function resolvePostEntityId(entityType, entity) {
-  const normalizedEntity = asObject(entity);
-  const idCandidate = normalizedEntity.id ?? normalizedEntity.newsId ?? normalizedEntity.opinionId ?? null;
-
-  return sanitizeRouteSegment(idCandidate);
+  const normalized = normalizePostEntity(entity);
+  return normalized ? sanitizeRouteSegment(normalized.id) : "";
 }
 
 /**
@@ -77,22 +60,10 @@ function resolvePostEntityId(entityType, entity) {
  * @returns {Object|null} Forum route context or null.
  */
 function resolveForumRouteContextFromEntity(entity = {}) {
-  const normalizedEntity = asObject(entity);
-  const forumCandidate =
-    normalizedEntity.forum?.routeId ??
-    normalizedEntity.forumId ??
-    normalizedEntity.forum?.id ??
-    normalizedEntity.forumName ??
-    normalizedEntity.forumTitle ??
-    normalizedEntity.forum?.title ??
-    null;
-  const forum = sanitizeRouteSegment(forumCandidate);
+  const forumRef = normalizeForumRef(entity);
+  if (!forumRef) return null;
 
-  if (!forum) {
-    return null;
-  }
-
-  return { forum, scopeType: "forum" };
+  return { forum: sanitizeRouteSegment(forumRef.id), scopeType: "forum" };
 }
 
 /**
@@ -122,17 +93,67 @@ function resolveRoutedOpenRouteContext({ originViewKey, entity, options } = {}) 
 /**
  * Resolves the current browser path when running on the client.
  *
+ * Prefers the injected `getCurrentPath` callback (from the router adapter)
+ * over direct `window.location` access, keeping the function testable and
+ * router-agnostic.
+ *
+ * @param {Function} [getCurrentPath] Optional callback returning the current path.
  * @returns {string|null} Normalized current path or null during SSR.
  */
-function resolveBrowserCurrentPath() {
-  if (typeof window === "undefined") {
+function resolveBrowserCurrentPath(getCurrentPath) {
+  let browserPath;
+  if (typeof getCurrentPath === "function") {
+    browserPath = getCurrentPath();
+  } else if (typeof window !== "undefined") {
+    const pathname = window.location?.pathname ?? "";
+    const search = window.location?.search ?? "";
+    browserPath = `${pathname}${search}`;
+  } else {
     return null;
   }
-
-  const pathname = window.location?.pathname ?? "";
-  const search = window.location?.search ?? "";
-  const browserPath = `${pathname}${search}`;
   return normalizeRoutePath(browserPath, "");
+}
+
+/**
+ * Canonical post-detail origin shape.
+ *
+ * The origin stores enough information to restore the previous view and selected
+ * post entity without requiring detail routes to know the opening interface.
+ *
+ * @typedef {Object} PostDetailOrigin
+ * @property {string} [originViewKey] - Stable view-state owner key.
+ * @property {string} [originPath] - Path to return to when closing detail.
+ * @property {string} [entityType] - Post entity type ("news"|"opinion").
+ * @property {string} [entityId] - Post entity id.
+ * @property {string} [mediaId] - Active media id, when opening media.
+ * @property {Object} [snapshot] - View-state snapshot captured before opening.
+ */
+
+/**
+ * Port interface for post entity resolution.
+ *
+ * Application code depends on this interface rather than directly on
+ * features repositories, breaking the inverted dependency.
+ *
+ * @typedef {Object} PostEntityResolverPort
+ * @property {Function} resolveScoped - Resolves a post entity by type and ID within a scope context.
+ * @property {string} resolveScoped.type - Entity type ("news"|"opinion").
+ * @property {string|number} resolveScoped.id - Entity ID or publicId.
+ * @property {Object} [resolveScoped.scopeContext] - Route/scope context.
+ * @returns {Promise<Object|null>} Resolved entity or null.
+ */
+
+/**
+ * Returns true only for defined, non-empty values.
+ *
+ * Unlike `??`, empty strings are treated as absent so they never short-circuit
+ * fallback resolution.
+ *
+ * @param {*} value - Candidate value.
+ * @returns {boolean} True when the value is defined and non-empty.
+ */
+function hasValue(value) {
+  return value !== undefined && value !== null && String(value).trim() !== "";
 }
 
 /**
@@ -147,44 +168,69 @@ function resolveBrowserCurrentPath() {
  */
 export function normalizeDetailOrigin(detailOrigin, options = {}) {
   const base = asObject(detailOrigin);
+  const basePostSelection = asObject(base.postSelection);
 
   const postSelection = normalizePostSelection(
-    options.postSelection ??
-      base.postSelection,
+    hasValue(options.postSelection) ? options.postSelection : hasValue(base.postSelection) ? base.postSelection : null,
     {
-      type: options.entityType ?? base.entityType,
-      id: options.entityId ?? base.entityId,
+      type: hasValue(options.entityType) ? options.entityType : hasValue(base.entityType) ? base.entityType : undefined,
+      id: hasValue(options.entityId) ? options.entityId : hasValue(base.entityId) ? base.entityId : undefined,
       ownerViewKey:
-        options.originViewKey ?? base.originViewKey ?? base.postSelection?.ownerViewKey ?? base.postSelection?.origin,
-      originPath: options.originPath ?? base.originPath,
-      snapshot: options.originSnapshot ?? base.originSnapshot,
-      mediaId: options.mediaId ?? base.mediaId,
+        hasValue(options.originViewKey)
+          ? options.originViewKey
+          : hasValue(base.originViewKey)
+            ? base.originViewKey
+            : hasValue(basePostSelection.ownerViewKey)
+              ? basePostSelection.ownerViewKey
+              : basePostSelection.origin,
+      originPath:
+        hasValue(options.originPath) ? options.originPath : hasValue(base.originPath) ? base.originPath : undefined,
+      snapshot:
+        hasValue(options.originSnapshot) ? options.originSnapshot : hasValue(base.originSnapshot) ? base.originSnapshot : undefined,
+      mediaId: hasValue(options.mediaId) ? options.mediaId : hasValue(base.mediaId) ? base.mediaId : undefined,
     }
   );
   const normalizedOriginViewKey = normalizeOriginViewKey(
-    options.originViewKey ?? base.originViewKey ?? postSelection?.ownerViewKey ?? postSelection?.origin
+    hasValue(options.originViewKey)
+      ? options.originViewKey
+      : hasValue(base.originViewKey)
+        ? base.originViewKey
+        : hasValue(postSelection?.ownerViewKey)
+          ? postSelection.ownerViewKey
+          : hasValue(postSelection?.origin)
+            ? postSelection.origin
+            : undefined
   );
 
   if (!normalizedOriginViewKey && !postSelection) {
     return null;
   }
 
-  const entityType = sanitizeRouteSegment(options.entityType ?? base.entityType);
-  const rawOriginPath = options.originPath ?? base.originPath;
-  const originPath = rawOriginPath ? normalizeRoutePath(rawOriginPath, HOME_PATH) : "";
-  const mediaId = sanitizeRouteSegment(options.mediaId ?? base.mediaId);
+  const entityType = sanitizeRouteSegment(
+    hasValue(options.entityType) ? options.entityType : hasValue(base.entityType) ? base.entityType : ""
+  );
+  const rawOriginPath =
+    hasValue(options.originPath) ? options.originPath : hasValue(base.originPath) ? base.originPath : "";
+  const originPath = rawOriginPath && String(rawOriginPath).trim() ? normalizeRoutePath(rawOriginPath, HOME_PATH) : "";
+  const mediaId = sanitizeRouteSegment(hasValue(options.mediaId) ? options.mediaId : hasValue(base.mediaId) ? base.mediaId : "");
+  const snapshotOverride =
+    hasValue(options.originSnapshot) ? options.originSnapshot : hasValue(base.originSnapshot) ? base.originSnapshot : undefined;
+  const snapshot = asObject(snapshotOverride);
+  const state = hasValue(options.state) ? options.state : hasValue(base.state) ? base.state : undefined;
   const normalizedPostSelection = postSelection
     ? normalizePostSelection(postSelection, {
         ownerViewKey: normalizedOriginViewKey,
         originPath: originPath || HOME_PATH,
-        snapshot: options.originSnapshot ?? base.originSnapshot,
+        snapshot: snapshotOverride,
         mediaId,
       })
     : null;
 
   return {
     ...(normalizedOriginViewKey ? { originViewKey: normalizedOriginViewKey } : {}),
-    originSnapshot: asObject(options.originSnapshot ?? base.originSnapshot),
+    ...(hasValue(state) ? { state } : {}),
+    ...(snapshot && Object.keys(snapshot).length > 0 ? { snapshot } : {}),
+    ...(Object.keys(snapshot).length > 0 ? { originSnapshot: snapshot } : {}),
     ...(normalizedPostSelection ? { postSelection: normalizedPostSelection } : {}),
     ...(normalizedPostSelection?.type ? { entityType: normalizedPostSelection.type } : {}),
     ...(normalizedPostSelection?.id ? { entityId: normalizedPostSelection.id } : {}),
@@ -209,10 +255,23 @@ export function resolvePostReturnPath(detailOrigin, fallbackPath = HOME_PATH) {
     return normalizeRoutePath(fallbackPath, HOME_PATH);
   }
 
-  if (isNonEmptyString(normalizedOrigin.originPath)) {
-    return normalizeRoutePath(normalizedOrigin.originPath, HOME_PATH);
+  // 1. detailOrigin.state (direct return path from navigation state)
+  if (hasValue(normalizedOrigin.state)) {
+    const candidate = normalizeRoutePath(normalizedOrigin.state, "");
+    if (candidate) {
+      return candidate;
+    }
   }
 
+  // 2. originPath
+  if (hasValue(normalizedOrigin.originPath)) {
+    const candidate = normalizeRoutePath(normalizedOrigin.originPath, "");
+    if (candidate) {
+      return candidate;
+    }
+  }
+
+  // 3. page memory by originViewKey -> buildPathFromOrigin
   const ownerViewKey =
     normalizeOriginViewKey(normalizedOrigin.postSelection?.ownerViewKey) ||
     normalizeOriginViewKey(normalizedOrigin.originViewKey);
@@ -224,6 +283,7 @@ export function resolvePostReturnPath(detailOrigin, fallbackPath = HOME_PATH) {
     return reconstructedPath;
   }
 
+  // 4. fallback
   const ownerFallbackPath = buildPathFromOrigin(ownerViewKey, {});
 
   return normalizeRoutePath(fallbackPath, ownerFallbackPath || HOME_PATH);
@@ -234,7 +294,7 @@ export function resolvePostReturnPath(detailOrigin, fallbackPath = HOME_PATH) {
  *
  * @returns {Object} Disabled navigation handlers.
  */
-function createDisabledPostNavigationResult() {
+export function createDisabledPostNavigationResult() {
   const closePostSelection = ({ fallbackPath = HOME_PATH } = {}) => fallbackPath;
 
   return {
@@ -260,6 +320,8 @@ function createDisabledPostNavigationResult() {
  * @param {Function} config.getViewState - Reads stored view state by key.
  * @param {Function} config.rememberViewState - Persists view state by key.
  * @param {Function} config.navigateToPath - Navigation function used by the app shell.
+ * @param {PostEntityResolverPort} [config.postEntityResolver] - Post entity resolver port.
+ *   Defaults to the shared `postEntityResolver` singleton.
  * @returns {Object} Post detail/media open and close handlers.
  */
 export function createPostNavigationContract({
@@ -269,6 +331,8 @@ export function createPostNavigationContract({
   getViewState,
   rememberViewState,
   navigateToPath,
+  getCurrentPath,
+  postEntityResolver = defaultPostEntityResolver,
 } = {}) {
   if (typeof navigateToPath !== "function") {
     return createDisabledPostNavigationResult();
@@ -282,21 +346,70 @@ export function createPostNavigationContract({
       return null;
     }
 
+    const origin = prepareOrigin({ entityType: normalizedEntityType, entity, options });
+    if (!origin) return null;
+
+    const requestedPostEntity = asObject(entity || options.entity);
+    const canonical = await resolveCanonical({
+      normalizedEntityType,
+      entityId,
+      requestedPostEntity,
+      originViewKey: origin.originViewKey,
+      options,
+    });
+    if (!canonical) return null;
+
+    const targetPath = buildTarget({
+      normalizedEntityType,
+      entityId,
+      postEntity: canonical.postEntity,
+      routeContext: canonical.routeContext,
+      commentId: origin.commentId,
+      mediaId: origin.mediaId,
+      originPath: origin.originPath,
+      options,
+    });
+    if (!targetPath) return null;
+
+    navigateToPath(targetPath, {
+      state: {
+        detailOrigin: origin.detailOrigin,
+        postEntity: canonical.postEntity,
+      },
+    });
+
+    return origin.detailOrigin;
+  };
+
+  /**
+   * Prepares origin state before opening post detail.
+   *
+   * @param {Object} config - Origin preparation config.
+   * @param {string} config.entityType - Sanitized entity type.
+   * @param {Object|null} config.entity - Post entity candidate.
+   * @param {Object} [config.options={}] - Navigation options.
+   * @returns {Object|null} Origin state or null when resolution fails.
+   */
+  function prepareOrigin({ entityType, entity, options = {} }) {
     const originViewKey = resolveOriginViewKey(activeSection, activeUserHandle, activeTrendId);
     const originSnapshot = typeof getViewState === "function" ? asObject(getViewState(originViewKey, {})) : {};
     const mediaId = sanitizeRouteSegment(options.mediaId);
     const commentId = sanitizeRouteSegment(options.commentId);
     const currentPath = normalizeRoutePath(
-      options.currentPath ?? options.fromPath ?? resolveBrowserCurrentPath(),
+      options.currentPath ?? options.fromPath ?? resolveBrowserCurrentPath(getCurrentPath),
       ""
     );
-    const originPath = normalizeRoutePath(
-      options.originPath ?? currentPath ?? buildPathFromOrigin(originViewKey, originSnapshot) ?? HOME_PATH,
-      HOME_PATH
-    );
+    const originPathCandidate =
+      options.originPath !== undefined && options.originPath !== null && String(options.originPath).trim() !== ""
+        ? options.originPath
+        : currentPath !== undefined && currentPath !== null && String(currentPath).trim() !== ""
+          ? currentPath
+          : buildPathFromOrigin(originViewKey, originSnapshot);
+    const originPath = normalizeRoutePath(originPathCandidate ?? HOME_PATH, HOME_PATH);
+
     const postSelection = createPostSelection({
-      type: normalizedEntityType,
-      id: entityId,
+      type: entityType,
+      id: resolvePostEntityId(entityType, entity || options.entity),
       origin: originViewKey,
       ownerSection: activeSection,
       ownerViewKey: originViewKey,
@@ -314,13 +427,39 @@ export function createPostNavigationContract({
     });
 
     if (typeof rememberViewState === "function") {
-      rememberViewState(originViewKey, {
-        ...originSnapshot,
-        ...buildSelectionStatePayload(postSelection),
-      });
+      try {
+        rememberViewState(originViewKey, {
+          ...originSnapshot,
+          ...buildSelectionStatePayload(postSelection),
+        });
+      } catch {
+        // ignore
+      }
     }
 
-    const requestedPostEntity = asObject(entity || options.entity);
+    return {
+      originViewKey,
+      originSnapshot,
+      originPath,
+      postSelection,
+      detailOrigin,
+      mediaId,
+      commentId,
+    };
+  }
+
+  /**
+   * Resolves the canonical post entity and route context.
+   *
+   * @param {Object} config - Canonical resolution config.
+   * @param {string} config.normalizedEntityType - Sanitized entity type.
+   * @param {string} config.entityId - Resolved entity id.
+   * @param {Object} config.requestedPostEntity - Originally requested entity.
+   * @param {string} config.originViewKey - Active origin view key.
+   * @param {Object} [config.options={}] - Navigation options.
+   * @returns {Object|null} `{ postEntity, routeContext, scopeContext }` or null.
+   */
+  async function resolveCanonical({ normalizedEntityType, entityId, requestedPostEntity, originViewKey, options = {} }) {
     const routeContext = resolveRoutedOpenRouteContext({
       originViewKey,
       entity: requestedPostEntity,
@@ -338,6 +477,24 @@ export function createPostNavigationContract({
       return null;
     }
 
+    return { postEntity, routeContext, scopeContext };
+  }
+
+  /**
+   * Builds the target navigation path for post detail or media.
+   *
+   * @param {Object} config - Target building config.
+   * @param {string} config.normalizedEntityType - Sanitized entity type.
+   * @param {string} config.entityId - Resolved entity id.
+   * @param {Object} config.postEntity - Canonical post entity.
+   * @param {Object|null} config.routeContext - Route context.
+   * @param {string} config.commentId - Sanitized comment id.
+   * @param {string} config.mediaId - Sanitized media id.
+   * @param {string} config.originPath - Origin return path.
+   * @param {Object} [config.options={}] - Navigation options.
+   * @returns {string|null} Target path or null when building fails.
+   */
+  function buildTarget({ normalizedEntityType, entityId, postEntity, routeContext, commentId, mediaId, originPath, options = {} }) {
     const detailPath = PostRouteService.buildDetailPath({
       entityType: normalizedEntityType,
       entityId,
@@ -356,20 +513,8 @@ export function createPostNavigationContract({
       return null;
     }
 
-    const targetPath = PostRouteService.appendReturnTo(rawTargetPath, originPath);
-    if (!targetPath) {
-      return null;
-    }
-
-    navigateToPath(targetPath, {
-      state: {
-        detailOrigin,
-        postEntity,
-      },
-    });
-
-    return detailOrigin;
-  };
+    return PostRouteService.appendReturnTo(rawTargetPath, originPath);
+  }
 
   const closePostSelection = ({ detailOrigin = null, fallbackPath = HOME_PATH } = {}) => {
     const normalizedOrigin = normalizeDetailOrigin(detailOrigin);

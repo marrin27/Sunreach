@@ -1,5 +1,5 @@
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
-import { getUserByHandle } from "../../user/repositories/selectors";
+import { resolveUserByHandle } from "../../user/repositories/selectors";
 import { normalizeUserHandle } from "../../user/repositories/normalizers";
 import { isObjectPayload, mutateApiOrMock } from "@/api/apiRepository";
 import {
@@ -254,7 +254,7 @@ export const toggleForumMembership = ({
     {
       handle: normalizedHandle,
       role: FORUM_ROLE.MEMBER,
-      user: getUserByHandle(normalizedHandle),
+      user: resolveUserByHandle(normalizedHandle, { allowFallback: true }),
       memberSince: nowIso(),
     },
   ];
@@ -305,7 +305,7 @@ export const createForum = ({ title, description, bannerUrl, createdBy, rules = 
     : buildForumRules({ forumTitle: title, maxForumRules: MAX_FORUM_RULES });
 
   const createdAt = nowIso();
-  const creatorUser = getUserByHandle(createdBy);
+  const creatorUser = resolveUserByHandle(createdBy, { allowFallback: true });
   const baseForumId = normalizeForumId(title);
   let forumId = baseForumId;
   let suffix = 2;

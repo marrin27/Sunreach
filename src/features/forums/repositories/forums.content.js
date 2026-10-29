@@ -1,5 +1,5 @@
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
-import { getUserByHandle } from "../../user/repositories/selectors";
+import { resolveUserByHandle } from "../../user/repositories/selectors";
 import { getOpinionsByForumId } from "../../posts/entities/opinion/selectors";
 import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "@/api/apiRepository";
 import {
@@ -154,7 +154,7 @@ export const getForumPublications = (forumId) => {
   const roleMap = getForumMemberRoleMap(forum, FORUM_ROLE.MEMBER);
 
   forum.members.forEach((member) => {
-    const user = member.user ?? getUserByHandle(member.handle);
+    const user = member.user ?? resolveUserByHandle(member.handle, { allowFallback: true });
     const timeline = Array.isArray(user?.timeline) ? user.timeline : [];
     timeline.forEach((news) => {
       if (!news?.id || publicationsIndex.has(news.id)) {
@@ -299,7 +299,7 @@ export const listForumOpinionItems = (forumId) =>
 export const publishForumCommunication = ({ forumId, actorHandle = getCurrentUser()?.handle, context } = {}) => {
   const forum = getForumById(forumId);
   const actorRole = getForumRoleForHandle(forumId, actorHandle);
-  const author = getUserByHandle(actorHandle);
+  const author = resolveUserByHandle(actorHandle, { allowFallback: true });
   if (!forum || !author || ![FORUM_ROLE.ADMIN, FORUM_ROLE.MODERATOR].includes(actorRole)) {
     return null;
   }

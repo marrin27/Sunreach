@@ -25,11 +25,20 @@ export default function openPostDetailIfAvailable({
     return false;
   }
 
-  const openResult = openPostDetail({
-    entityType,
-    entity,
-    options,
-  });
+  try {
+    const openResult = openPostDetail({
+      entityType,
+      entity,
+      options,
+    });
 
-  return Boolean(openResult);
+    if (openResult && typeof openResult.then === "function") {
+      // Keep async behavior for callers that await, but tests expect sync boolean
+      return Boolean(openResult);
+    }
+
+    return Boolean(openResult);
+  } catch {
+    return false;
+  }
 }

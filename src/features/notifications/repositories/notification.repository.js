@@ -18,7 +18,7 @@ import {
 import { hydrateUserCollection } from "@/contracts/hydration";
 import { normalizeNotificationShape } from "@/contracts/normalizers";
 import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
-import { getUserByHandle, hydrateUserEntry } from "../../user/repositories/selectors";
+import { resolveUserByHandle, hydrateUserEntry } from "../../user/repositories/selectors";
 import { resolveOccurredAt } from "@/contracts/dateResolution";
 
 /**
@@ -220,7 +220,7 @@ export function listNotificationItems() {
 export function getNotificationSources() {
   return hydrateUserCollection(
     NOTIFICATION_SOURCE_HANDLES
-      .map((handle) => getUserByHandle(handle))
+      .map((handle) => resolveUserByHandle(handle, { allowFallback: true }))
       .filter(Boolean)
       .map((user) => ({
         id: user.id,

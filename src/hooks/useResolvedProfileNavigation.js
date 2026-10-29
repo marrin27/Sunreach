@@ -1,10 +1,10 @@
 import { useCallback } from "react";
 
-import { getUserByHandle } from "@/features/user/repositories/selectors";
+import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 
 /**
  * Wraps profile navigation with handle-based user resolution so callers
- * don't repeat `getUserByHandle` inline.
+ * don't repeat `resolveUserByHandle` inline.
  *
  * @param {object} params
  * @param {Function} params.onOpenProfile App-level profile navigation callback.
@@ -29,7 +29,7 @@ export default function useResolvedProfileNavigation({
     (item) => {
       if (!item) return;
       if (typeof onBeforeNavigate === "function") onBeforeNavigate();
-      const resolvedUser = getUserByHandle(item.handle ?? item?.handle, item);
+      const resolvedUser = resolveUserByHandle(item.handle ?? item?.handle, { allowFallback: true, fallbackUser: item });
       const payload =
         typeof transform === "function"
           ? transform(item, resolvedUser)

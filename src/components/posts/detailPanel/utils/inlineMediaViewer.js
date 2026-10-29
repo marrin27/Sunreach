@@ -1,4 +1,4 @@
-import { normalizeMediaCollection, normalizeMediaItem } from "../../postPage/media/normalizeMediaItem";
+import { normalizeMediaCollection, normalizeMediaItem } from "@/application/navigation/bridges/post/media/mediaNormalizers";
 
 /**
  * Builds inline media viewer items for a news or page entry.

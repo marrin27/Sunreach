@@ -1,5 +1,5 @@
 import { CURRENT_USER_HANDLE as CURRENT_USER_HANDLE_DATASET } from "./user.mock";
-import { getUserByHandle } from "./selectors";
+import { resolveUserByHandle } from "./selectors";
 import { isMockApiMode } from "@/api/httpClient";
 import { readClientAuthUser } from "@/application/auth/authSession";
 import { getInitials } from "@/utils/text";
@@ -18,7 +18,7 @@ export const MOCK_CURRENT_USER_HANDLE = CURRENT_USER_HANDLE_DATASET;
  * Mock current user, used only when the app runs in mock API mode.
  * @type {Object}
  */
-const MOCK_CURRENT_USER = getUserByHandle(MOCK_CURRENT_USER_HANDLE, {});
+const MOCK_CURRENT_USER = resolveUserByHandle(MOCK_CURRENT_USER_HANDLE, { allowFallback: true, fallbackUser: {} });
 
 /**
  * Resolves the current user identity.

@@ -85,7 +85,7 @@ jest.mock("@/components/posts/postPage/avatar/renderPostAvatar", () => ({
 }));
 
 jest.mock("@/features/user/repositories/selectors", () => ({
-  getUserByHandle: (...args) => mockGetUserByHandle(...args),
+  resolveUserByHandle: (...args) => mockGetUserByHandle(...args),
   getUserByIdOrHandle: (...args) => mockGetUserByIdOrHandle(...args),
 }));
 

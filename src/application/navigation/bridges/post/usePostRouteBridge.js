@@ -6,6 +6,7 @@ import {
   shouldRestorePostScroll,
 } from "./postRouteScrollPolicy";
 import { buildPathWithQuery, readNavigationContext } from "@/application/routing/query";
+import { isMediaPath, isLegacyMediaQuery } from "@/application/routing/contracts/routeContracts";
 import { sanitizeNonMediaReturnPath } from "./nonMediaReturnPath";
 
 
@@ -72,7 +73,7 @@ export default function usePostRouteBridge({
     routeContext,
   ]);
   const isCurrentPathMediaViewerRoute = useMemo(() => {
-    if (currentPath.includes("/video/") || currentPath.includes("/photo/") || currentPath.includes("?media=")) {
+    if (isMediaPath(currentPath) || isLegacyMediaQuery(currentPath)) {
       return true;
     }
 

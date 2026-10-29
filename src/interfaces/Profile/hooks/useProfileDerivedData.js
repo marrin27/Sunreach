@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useAuthenticatedUser } from "@/application/auth/useAuthenticatedUser";
-import { getUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
+import { resolveUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
 import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
 import { fetchProfilePage } from "../feature-data";
 
@@ -30,7 +30,7 @@ export default function useProfileDerivedData({
   const hasResolvedIdentity = Boolean(normalizedHandle);
 
   const localProfile = useMemo(
-    () => (normalizedHandle ? getUserByHandle(normalizedHandle, fallbackProfile) : null),
+    () => (normalizedHandle ? resolveUserByHandle(normalizedHandle, { allowFallback: true, fallbackUser: fallbackProfile }) : null),
     [normalizedHandle, fallbackProfile]
   );
   const localBackendUserId = isMongoObjectId(localProfile?._id)

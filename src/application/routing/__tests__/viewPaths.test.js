@@ -28,7 +28,7 @@ describe("PostRouteService and viewPaths", () => {
         entityId: "news-1",
         routeContext: {
           handle: "@tu_redaccion",
-          forum: "alertas-urbanas-en-tiempo-real",
+          scopeType: "handle",
         },
       })
     ).toBe("/u/tu_redaccion/news/news-1");
@@ -38,7 +38,8 @@ describe("PostRouteService and viewPaths", () => {
         entityType: "opinion",
         entityId: "op-1",
         routeContext: {
-          forum: "alertas-urbanas-en-tiempo-real",
+          forum: "real-time+urban+alerts",
+          scopeType: "forum",
         },
       })
     ).toBe("/f/real-time+urban+alerts/opinion/op-1");
@@ -51,7 +52,7 @@ describe("PostRouteService and viewPaths", () => {
         entityId: "news-99",
         routeContext: {
           handle: "@tu_redaccion",
-          forum: "alertas-urbanas-en-tiempo-real",
+          forum: "real-time+urban+alerts",
           scopeType: "forum",
         },
       })

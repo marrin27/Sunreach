@@ -4,14 +4,11 @@
  * This module owns the URL contract for news/opinion detail and media routes.
  * Post adapters call into it instead of composing paths locally, which keeps
  * user-owned and forum-owned post URLs consistent.
- *
- * Single strategy per path type - no fallback chains.
  */
 import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/routing/query";
 import { buildRouteTextToken } from "@/application/routing/textTokens";
 import { ROUTE_PATHS } from "@/application/routing/paths";
-import { normalizeForumScope } from "@/application/navigation/scopes";
-import { hasUserHandle } from "@/features/user/repositories/selectors";
+import { sanitizeRouteSegment } from "@/application/navigation/originViewPaths";
 import { getPostRouteParts, normalizePostType, normalizeRouteScope } from "@/features/posts/model/postRouteParams";
 
 /**
@@ -80,6 +77,9 @@ function normalizeHandleSegment(value) {
 /**
  * Derives the route scope for a post entity.
  *
+ * Data-free: scope resolution uses only explicitly passed data
+ * (routeContext or entity.container). No repository or cache lookups.
+ *
  * Explicit routeContext wins. If entity has container info, use it directly.
  * No fallback guessing - callers must provide complete context.
  *
@@ -92,13 +92,13 @@ function normalizeHandleSegment(value) {
 export function deriveScope({ entityType, entity = null, routeContext = null } = {}) {
   if (routeContext) {
     if (routeContext.scopeType === "forum") {
-      const forum = normalizeForumScope(routeContext.forum);
+      const forum = routeContext.forum ?? null;
       if (!forum) return null;
       return {
-        forum,
+        forum: sanitizeRouteSegment(forum),
         handle: routeContext.handle ?? null,
         scopeType: "forum",
-        ownerSlug: forum,
+        ownerSlug: sanitizeRouteSegment(forum),
       };
     }
     if (routeContext.scopeType === "handle") {
@@ -120,61 +120,32 @@ export function deriveScope({ entityType, entity = null, routeContext = null } =
 
   if (entity?.container) {
     if (entity.container.type === "forum") {
-      const forumId = normalizeForumScope(entity.container.id);
+      const forumId = entity.container.id ?? null;
       if (!forumId) return null;
+      const forumSlug = buildRouteTextToken(String(forumId), {
+        lowercase: true,
+        normalizeDiacritics: true,
+        stripInvalidChars: true,
+      });
+      if (!forumSlug) return null;
+      const forum = forumSlug.replace(/\+/g, "-");
       return {
-        forum: forumId,
+        forum,
         handle: entity.handle ?? entity.createdBy?.handle ?? null,
         scopeType: "forum",
-        ownerSlug: forumId,
+        ownerSlug: forum,
       };
     }
     if (entity.container.type === "user") {
       const handle = normalizeHandleSegment(entity.handle ?? entity.createdBy?.handle);
-      if (handle && hasUserHandle(handle)) {
-        return {
-          handle,
-          forum: null,
-          scopeType: "handle",
-          ownerSlug: handle.replace(/^@/, ""),
-        };
-      }
-    }
-  }
-
-  if (entity?.forumOnly === true) {
-    const forum = entity.forum?.routeId ?? entity.forumId ?? entity.forum?.id ?? entity.forum?.routeSlug;
-    const normalizedForum = normalizeForumScope(forum);
-    if (normalizedForum) {
+      if (!handle) return null;
       return {
-        forum: normalizedForum,
-        handle: entity.handle ?? entity.createdBy?.handle ?? null,
-        scopeType: "forum",
-        ownerSlug: normalizedForum,
+        handle,
+        forum: null,
+        scopeType: "handle",
+        ownerSlug: handle.replace(/^@/, ""),
       };
     }
-  }
-
-  const handle = entity?.handle ?? entity?.createdBy?.handle ?? null;
-  const normalizedHandle = normalizeHandleSegment(handle);
-  if (normalizedHandle && hasUserHandle(normalizedHandle)) {
-    return {
-      handle: normalizedHandle,
-      forum: null,
-      scopeType: "handle",
-      ownerSlug: normalizedHandle.replace(/^@/, ""),
-    };
-  }
-
-  const forum = entity?.forum?.routeId ?? entity?.forumId ?? entity?.forum?.id ?? entity?.forum?.routeSlug;
-  const normalizedForum = normalizeForumScope(forum);
-  if (normalizedForum) {
-    return {
-      forum: normalizedForum,
-      handle: normalizedHandle,
-      scopeType: "forum",
-      ownerSlug: normalizedForum,
-    };
   }
 
   return null;

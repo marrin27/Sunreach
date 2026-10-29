@@ -3,6 +3,7 @@ import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { resolveScopeContext } from "@/application/navigation/bridges/scope/scopedRouteUtils";
 import { ProfileViewRouteStandalone } from "@/application/routes/ProfileRoute";
 import NotFoundPage from "@/interfaces/NotFound";
+import { PROFILE_SELF_HANDLE } from "@/application/routing/paths";
 
 /**
  * Connects a `/u/:handle` route segment to the Profile view.
@@ -20,8 +21,8 @@ export default function ScopedProfileRoute({ withTab = false }) {
   const params = useClientParams();
 
   const scopeContext =
-    params.handle === "me"
-      ? { scopeType: "profile", scopeSegment: "me", handle: "me" }
+    params.handle === PROFILE_SELF_HANDLE
+      ? { scopeType: "profile", scopeSegment: PROFILE_SELF_HANDLE, handle: PROFILE_SELF_HANDLE }
       : resolveScopeContext(params.handle, "profile");
 
   if (!scopeContext || scopeContext.scopeType !== "profile") {
@@ -35,8 +36,8 @@ export default function ScopedProfileRoute({ withTab = false }) {
   return (
     <BrowserRouteHost>
       <ProfileViewRouteStandalone
-        profileHandle={scopeContext.handle === "me" ? undefined : scopeContext.handle}
-        profileUserId={searchParams.get("userId") ?? searchParams.get("me") ?? undefined}
+        profileHandle={scopeContext.handle === PROFILE_SELF_HANDLE ? undefined : scopeContext.handle}
+        profileUserId={searchParams.get("userId") ?? searchParams.get(PROFILE_SELF_HANDLE) ?? undefined}
         hasReturnPath={searchParams.has("returnTo")}
         initialActiveTab={withTab ? params.tab : "news"}
       />

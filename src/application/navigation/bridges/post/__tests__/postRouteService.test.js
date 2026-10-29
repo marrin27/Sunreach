@@ -48,6 +48,7 @@ describe("PostRouteService", () => {
           entityId: "post-1",
           publicId: "A7x92LpQ",
           type: "news",
+          container: { type: "user", id: "Dailyobject" },
           createdBy: {
             handle: "@Dailyobject",
           },
@@ -64,9 +65,7 @@ describe("PostRouteService", () => {
           entityId: "post-2",
           publicId: "P91xQa2",
           type: "opinion",
-          forum: {
-            routeSlug: "ciberseguridad",
-          },
+          container: { type: "forum", id: "ciberseguridad" },
         },
       })
     ).toBe("/f/ciberseguridad/opinion/P91xQa2");
@@ -198,8 +197,7 @@ describe("PostRouteService", () => {
         entityType: "news",
         entity: {
           handle: "@autora",
-          forum: { routeId: "forum-tech" },
-          forumOnly: true,
+          container: { type: "forum", id: "forum-tech" },
         },
       })
     ).toEqual({

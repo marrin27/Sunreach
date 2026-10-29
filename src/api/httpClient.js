@@ -136,15 +136,28 @@ function buildRequestHeaders({ headers = {}, body, auth = true, token = null } =
  * @returns {Promise<Object|Array>}
  */
 export async function parseJson(response) {
-  const contentType = response.headers.get("content-type");
-  if (!contentType || !contentType.includes("application/json")) {
+  const contentType = response.headers?.get ? response.headers.get("content-type") : null;
+  if (!contentType || !String(contentType).includes("application/json")) {
     throw new HttpRequestError("Response is not JSON", {
       status: response.status,
       response,
     });
   }
 
-  const text = await response.text();
+  if (typeof response.json === "function" && typeof response.text !== "function") {
+    try {
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      throw new HttpRequestError("Invalid JSON response", {
+        status: response.status,
+        payload: null,
+        response,
+      });
+    }
+  }
+
+  const text = typeof response.text === "function" ? await response.text() : "";
   if (!text) {
     throw new HttpRequestError("Empty JSON response", {
       status: response.status,
@@ -245,7 +258,7 @@ function refreshClientAuthSessionOnce(timeout) {
   return refreshPromise;
 }
 
-export async function request(path, { method = "GET", headers = {}, body, timeout, auth = true } = {}) {
+export async function request(path, { method = "GET", headers = {}, body, timeout, auth = true, _retry = false } = {}) {
   const url = path.startsWith("http") ? path : `${getApiBaseUrl()}${path}`;
   const hasBody = body !== undefined && body !== null;
   const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
@@ -261,16 +274,30 @@ export async function request(path, { method = "GET", headers = {}, body, timeou
     timeout
   );
 
-  if (!response.ok) {
-    const payload = await parseJson(response);
-    throw new HttpRequestError(resolveErrorMessage(response.status, payload), {
-      status: response.status,
-      payload,
-      response,
-    });
+  if (response.ok) {
+    return response;
   }
 
-  return response;
+  if (auth && response.status === 401 && !_retry) {
+    try {
+      await refreshClientAuthSessionOnce(timeout);
+      return request(path, { method, headers, body, timeout, auth, _retry: true });
+    } catch (refreshError) {
+      const payload = await parseJson(response);
+      throw new HttpRequestError(resolveErrorMessage(response.status, payload), {
+        status: response.status,
+        payload,
+        response,
+      });
+    }
+  }
+
+  const payload = await parseJson(response);
+  throw new HttpRequestError(resolveErrorMessage(response.status, payload), {
+    status: response.status,
+    payload,
+    response,
+  });
 }
 
 export async function bootstrapClientAuthSession(timeout = DEFAULT_TIMEOUT) {

@@ -13,7 +13,7 @@ import { useViewStateScope } from "@/application/state/context/ViewStateScopeCon
 import { resolveViewStateScopeInitials } from "@/application/state/context/viewStateScope.helpers";
 import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
-import { getUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
+import { resolveUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
 import { useI18n } from "@/i18n/I18nContext";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
@@ -203,7 +203,7 @@ export default function useForumsController({
     originSection: "Forums",
     getAddNewsPayload: () => ({ forumId: activeForumId }),
     resolveOpenProfile: (profile) => {
-      const resolvedUser = getUserByHandle(profile.handle, profile) ?? profile;
+      const resolvedUser = resolveUserByHandle(profile.handle, { allowFallback: true, fallbackUser: profile }) ?? profile;
       return {
         id: resolvedUser.id ?? resolvedUser.handle ?? profile.id,
         displayName: resolvedUser.displayName,

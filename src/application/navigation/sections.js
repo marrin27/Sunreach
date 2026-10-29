@@ -37,7 +37,7 @@ export const NAVIGATION_REGISTRY = [
     icon: "fa-solid fa-comments",
     sidebar: true,
     path: ROUTE_PATHS.forums,
-    matchers: [buildPathMatcher(ROUTE_PATHS.forums)],
+    matchers: [buildPathMatcher(ROUTE_PATHS.forums), buildPathMatcher("/f/")],
   },
   {
     id: "following",
@@ -84,7 +84,7 @@ export const NAVIGATION_REGISTRY = [
     label: translateStatic("nav.items.profile", {}, "Profile"),
     icon: "fa-solid fa-user",
     sidebar: true,
-    path: ROUTE_PATHS.profile,
+    path: typeof ROUTE_PATHS.profile === "function" ? ROUTE_PATHS.profile() : ROUTE_PATHS.profile,
     matchers: [buildPathMatcher("/u/")],
   },
 ];
@@ -169,6 +169,23 @@ export function resolveNavigationSectionLabelFromPath(path = "") {
     navigationEntry.matchers?.some((matcher) => matcher(pathname))
   );
   return entry?.label ?? "";
+}
+
+/**
+ * Resolves the active section id for a route path.
+ *
+ * Returns a stable section id (not a translated label) so consumers can compare
+ * identities reliably across locales.
+ *
+ * @param {string} [path=""] - Route path.
+ * @returns {string} Section id or empty string.
+ */
+export function resolveNavigationSectionIdFromPath(path = "") {
+  const pathname = normalizePath(path);
+  const entry = NAVIGATION_REGISTRY.find((navigationEntry) =>
+    navigationEntry.matchers?.some((matcher) => matcher(pathname))
+  );
+  return entry?.id ?? "";
 }
 
 /**

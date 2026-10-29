@@ -25,9 +25,18 @@ export function resolveDetailBackPath({ nonMediaReturnTo, returnTo, fallbackPath
  * @returns {string} Safe back path.
  */
 export function resolveDetailBackPathFromSearchParams(searchParams = null, fallbackPath = ROUTE_PATHS.home) {
+  const nonMediaReturnTo =
+    searchParams && typeof searchParams.get === "function"
+      ? searchParams.get("nonMediaReturnTo")
+      : searchParams?.nonMediaReturnTo;
+  const returnTo =
+    searchParams && typeof searchParams.get === "function"
+      ? searchParams.get("returnTo")
+      : searchParams?.returnTo;
+
   return resolveDetailBackPath({
-    nonMediaReturnTo: searchParams?.nonMediaReturnTo,
-    returnTo: searchParams?.returnTo,
+    nonMediaReturnTo,
+    returnTo,
     fallbackPath,
   });
 }

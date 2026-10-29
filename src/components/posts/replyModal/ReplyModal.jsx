@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import IconButton from "../../uiUtils/IconButton/IconButton";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "@/utils/date";
-import { getUserByHandle } from "@/features/user/repositories/selectors";
+import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 import { usePostProfileAction } from "@/components/posts/context/PostProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { resolvePublishedAt } from "@/contracts/dateResolution";
@@ -107,7 +107,7 @@ const contextOpenProfile = usePostProfileAction();
 
   if (!isOpen) return null;
 
-  const resolvedUser = getUserByHandle(news?.handle, news ?? {});
+  const resolvedUser = resolveUserByHandle(news?.handle, { allowFallback: true, fallbackUser: news ?? {} });
   const newsAuthor = resolvedUser?.displayName || news?.displayName || news?.handle || "Autor";
   const newsHandle = resolvedUser?.handle || news?.handle || "";
   const newsAvatar = resolvedUser?.avatarUrl ?? news?.avatarUrl;

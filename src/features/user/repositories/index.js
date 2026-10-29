@@ -8,7 +8,7 @@
  *
  * Public exports (examples):
  * - `CURRENT_USER_HANDLE`, `CURRENT_USER`
- * - `getAllUsers()`, `getUserByHandle(handle)`, `findUserById(id)`
+ * - `getAllUsers()`, `resolveUserByHandle(handle)`, `findUserById(id)`
  * - `hydrateUserEntry(entry)`, normalizers and limits (`userLimits`)
  *
  * Import rule:
@@ -19,11 +19,10 @@
 export { MOCK_CURRENT_USER_HANDLE, getCurrentUser } from "./currentUser";
 export {
   getAllUsers,
-  getUserByHandle,
   hydrateUserEntry,
-  findUserByHandle,
   findUserById,
   hasUserHandle,
+  resolveUserByHandle,
 } from "./selectors";
 export * from "./hydration";
 export * from "./normalizers";

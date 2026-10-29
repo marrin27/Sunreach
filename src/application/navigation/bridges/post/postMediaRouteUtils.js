@@ -1,5 +1,6 @@
-import { buildAggregatedViewerMediaItems } from "@/components/posts/detailPanel/utils/inlineMediaViewer";
-import { normalizeMediaCollection } from "@/components/posts/postPage/media/normalizeMediaItem";
+import { buildAggregatedViewerMediaItems } from "./media/mediaNormalizers";
+import { normalizeMediaCollection } from "./media/mediaNormalizers";
+import { translateStatic } from "@/i18n/translation";
 
 /**
  * Builds viewer media items for opinion media arrays.
@@ -9,11 +10,11 @@ import { normalizeMediaCollection } from "@/components/posts/postPage/media/norm
  */
 function buildOpinionMediaItems(opinion) {
   return normalizeMediaCollection(opinion?.media ?? [], {
-    defaultAlt: "Opinion content",
+    defaultAlt: translateStatic("media.opinionAlt", {}, "Opinion content"),
     idFactory: (_, index) => `${opinion?.id ?? "opinion"}-media-${index}`,
   }).map((mediaItem, index) => ({
     ...mediaItem,
-    origin: "news",
+    origin: "opinion",
     localIndex: index,
   }));
 }
@@ -45,16 +46,34 @@ export function buildEntityMediaItems(entityType, entity) {
  * @returns {Object} Media items and active index.
  */
 export function resolveMediaSelection({ entityType, entity, mediaId }) {
-  if (!mediaId) return { mediaItems: [], activeIndex: -1 };
+  if (!mediaId && mediaId !== 0) return { mediaItems: [], activeIndex: -1 };
 
   const mediaItems = buildEntityMediaItems(entityType, entity);
-  const isNumericIndex = typeof mediaId === "number" || /^\d+$/.test(String(mediaId));
-  const activeIndex = isNumericIndex
-    ? Number(mediaId) - 1
-    : mediaItems.findIndex((mediaItem) => String(mediaItem.id) === String(mediaId));
+  if (!Array.isArray(mediaItems) || mediaItems.length === 0) {
+    return { mediaItems: [], activeIndex: -1 };
+  }
+
+  const mediaIdString = String(mediaId);
+  // Prefer matching by actual id first
+  const byIdIndex = mediaItems.findIndex((mediaItem) => String(mediaItem?.id) === mediaIdString);
+  if (byIdIndex >= 0) {
+    return {
+      mediaItems,
+      activeIndex: byIdIndex,
+    };
+  }
+
+  const isNumericIndex = typeof mediaId === "number" || /^\d+$/.test(mediaIdString);
+  if (isNumericIndex) {
+    const index = Number(mediaId) - 1;
+    return {
+      mediaItems,
+      activeIndex: index >= 0 && index < mediaItems.length ? index : -1,
+    };
+  }
 
   return {
     mediaItems,
-    activeIndex: activeIndex >= 0 && activeIndex < mediaItems.length ? activeIndex : -1,
+    activeIndex: -1,
   };
 }

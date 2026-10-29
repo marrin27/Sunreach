@@ -55,13 +55,6 @@ export function resolveUserByHandle(handle, options = {}) {
 }
 
 /**
- * @deprecated Use resolveUserByHandle(handle, { allowFallback: true, fallbackUser }) instead.
- */
-export function getUserByHandle(handle, fallbackUser = {}) {
-  return resolveUserByHandle(handle, { allowFallback: true, fallbackUser });
-}
-
-/**
  * Hydrates display identity fields for a user-backed entry.
  *
  * @param {Object} [entry={}] - Entry containing a user handle.
@@ -98,13 +91,6 @@ export function getUserByIdOrHandle(authorId, fallback = {}) {
 }
 
 /**
- * @deprecated Use resolveUserByHandle instead.
- */
-export function findUserByHandle(handle, fallbackUser) {
-  return resolveUserByHandle(handle, { allowFallback: true, fallbackUser });
-}
-
-/**
  * Finds a registered user by canonical id.
  *
  * @param {string|number} id - User id candidate.
@@ -131,13 +117,6 @@ export function hasUserHandle(handle) {
     Object.prototype.hasOwnProperty.call(USER_DATASET, normalizedHandle) ||
     Object.prototype.hasOwnProperty.call(USER_DATASET, normalizedHandle.replace(/^@/, ""))
   );
-}
-
-/**
- * @deprecated Use hasUserHandle instead.
- */
-export function userExists(handle) {
-  return hasUserHandle(handle);
 }
 
 /**

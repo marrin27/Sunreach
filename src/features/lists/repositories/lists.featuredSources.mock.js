@@ -1,4 +1,4 @@
-import { getUserByHandle } from "@/features/user/repositories";
+import { resolveUserByHandle } from "@/features/user/repositories";
 
 /**
  * Handles of the canonical users featured in list-related asides.
@@ -18,7 +18,7 @@ const FEATURED_SOURCE_HANDLES = ["@monitorciudad", "@agendacultural", "@datapubl
  * @type {Array<Object>}
  */
 export const LISTS_FEATURED_SOURCES_DATASET = FEATURED_SOURCE_HANDLES.map((handle) => {
-  const user = getUserByHandle(handle);
+  const user = resolveUserByHandle(handle, { allowFallback: true });
 
   return {
     id: user.id,

@@ -139,7 +139,7 @@ jest.mock("@/components/posts/comments/context/PostThreadContext", () => ({
 
 jest.mock("@/features/user/repositories", () => ({
   getCurrentUser: () => null,
-  getUserByHandle: () => ({ id: "user-1", displayName: "Mock User", handle: "mockuser" }),
+  resolveUserByHandle: () => ({ id: "user-1", displayName: "Mock User", handle: "mockuser" }),
   getUserByIdOrHandle: () => null,
 }));
 

@@ -69,17 +69,21 @@ describe("normalizeUserHandle", () => {
     expect(normalizeUserHandle("bilbaovigilante")).toBe("@bilbaovigilante");
   });
 
+  it("lowercases handle", () => {
+    expect(normalizeUserHandle("@BilbaoVigilante")).toBe("@bilbaovigilante");
+  });
+
   it("keeps @ prefix when present", () => {
     expect(normalizeUserHandle("@bilbaovigilante")).toBe("@bilbaovigilante");
   });
 
-  it("returns empty string for empty input", () => {
-    expect(normalizeUserHandle("")).toBe("");
-    expect(normalizeUserHandle(null)).toBe("");
+  it("returns null for empty input", () => {
+    expect(normalizeUserHandle("")).toBeNull();
+    expect(normalizeUserHandle(null)).toBeNull();
   });
 
-  it("trims slashes and whitespace", () => {
-    expect(normalizeUserHandle("/bilbaovigilante/")).toBe("@bilbaovigilante");
+  it("trims whitespace", () => {
+    expect(normalizeUserHandle("  BilbaoVigilante  ")).toBe("@bilbaovigilante");
   });
 });
 

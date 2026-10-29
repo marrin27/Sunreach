@@ -7,7 +7,7 @@ import {
   useClientSearchParams,
 } from "@/application/routing/clientNavigation";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
-import { HOME_PATH, ROUTE_PATHS } from "@/application/routing/paths";
+import { HOME_PATH, ROUTE_PATHS, SIGNUP_PATH } from "@/application/routing/paths";
 import { buildHomePostPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
 import AppBootSplash from "@/application/AppBootSplash";
 
@@ -55,6 +55,7 @@ function useCurrentRoute() {
   return {
     pathname: location.pathname,
     search: location.search,
+    searchWithPrefix: location.search ? (location.search.startsWith("?") ? location.search : `?${location.search}`) : "",
     fullPath: `${location.pathname}${location.search}`,
   };
 }
@@ -213,34 +214,34 @@ export default function AppRouter() {
     <Suspense fallback={<AppBootSplash />}>
       <Routes>
         <Route path="/" element={<Navigate to={HOME_PATH} replace />} />
-        <Route path="/login" element={<LoginRoute />} />
-        <Route path="/signup" element={<SignUpRoute />} />
-        <Route path="/home" element={<HostedRoute><HomeViewRoute /></HostedRoute>} />
-        <Route path="/home/tabs/:tab" element={<HomeTabRoute />} />
-        <Route path="/explore" element={<ExploreRoute />} />
-        <Route path="/explore/tabs/:tab" element={<ExploreTabRoute />} />
-        <Route path="/explore/search" element={<SearchRoute scope="explore" />} />
-        <Route path="/explore/trend/:trendId" element={<TrendRoute />} />
-        <Route path="/forums" element={<ForumsRoute />} />
-        <Route path="/forums/tabs/:tab" element={<ForumsRoute mode="overview-tab" />} />
-        <Route path="/forums/search" element={<SearchRoute scope="forums" />} />
-        <Route path="/f/:forumId" element={<ForumsRoute mode="forum" />} />
-        <Route path="/f/:forumId/tabs/:tab" element={<ForumsRoute mode="forum-tab" />} />
-        <Route path="/following" element={<HostedRoute><FollowingViewRouteStandalone /></HostedRoute>} />
-        <Route path="/history" element={<HistoryRoute />} />
-        <Route path="/history/tabs/:tab" element={<HistoryRoute />} />
-        <Route path="/notifications" element={<NotificationsRoute />} />
-        <Route path="/notifications/tabs/:tab" element={<NotificationsRoute />} />
-        <Route path="/lists" element={<ListsRoute />} />
-        <Route path="/lists/:listId" element={<ListsRoute />} />
-        <Route path="/settings" element={<SettingsRoute />} />
-        <Route path="/settings/:section" element={<SettingsRoute />} />
-        <Route path="/u/:ownerSlug/:postType/:publicId" element={<PostEntityRouteHost scope="u" />} />
-        <Route path="/u/:ownerSlug/:postType/:publicId/:mediaType/:mediaId" element={<PostEntityRouteHost scope="u" media />} />
-        <Route path="/f/:ownerSlug/:postType/:publicId" element={<PostEntityRouteHost scope="f" />} />
-        <Route path="/f/:ownerSlug/:postType/:publicId/:mediaType/:mediaId" element={<PostEntityRouteHost scope="f" media />} />
-        <Route path="/u/:handle/tabs/:tab" element={<ScopedProfileRoute withTab />} />
-        <Route path="/u/:handle" element={<ScopedProfileRoute />} />
+        <Route path={ROUTE_PATHS.login} element={<LoginRoute />} />
+        <Route path={SIGNUP_PATH} element={<SignUpRoute />} />
+        <Route path={ROUTE_PATHS.home} element={<HostedRoute><HomeViewRoute /></HostedRoute>} />
+        <Route path={ROUTE_PATHS.homeTab(":tab")} element={<HomeTabRoute />} />
+        <Route path={ROUTE_PATHS.explore} element={<ExploreRoute />} />
+        <Route path={ROUTE_PATHS.exploreTab(":tab")} element={<ExploreTabRoute />} />
+        <Route path={ROUTE_PATHS.search} element={<SearchRoute scope="explore" />} />
+        <Route path={ROUTE_PATHS.trend(":trendId")} element={<TrendRoute />} />
+        <Route path={ROUTE_PATHS.forums} element={<ForumsRoute />} />
+        <Route path={ROUTE_PATHS.forumsTab(":tab")} element={<ForumsRoute mode="overview-tab" />} />
+        <Route path={ROUTE_PATHS.forumsSearch} element={<SearchRoute scope="forums" />} />
+        <Route path={ROUTE_PATHS.forumDetail(":forumId")} element={<ForumsRoute mode="forum" />} />
+        <Route path={ROUTE_PATHS.forumDetailTab(":forumId", ":tab")} element={<ForumsRoute mode="forum-tab" />} />
+        <Route path={ROUTE_PATHS.following} element={<HostedRoute><FollowingViewRouteStandalone /></HostedRoute>} />
+        <Route path={ROUTE_PATHS.history} element={<HistoryRoute />} />
+        <Route path={ROUTE_PATHS.historyTab(":tab")} element={<HistoryRoute />} />
+        <Route path={ROUTE_PATHS.notifications} element={<NotificationsRoute />} />
+        <Route path={ROUTE_PATHS.notificationsTab(":tab")} element={<NotificationsRoute />} />
+        <Route path={ROUTE_PATHS.lists} element={<ListsRoute />} />
+        <Route path={ROUTE_PATHS.listDetail(":listId")} element={<ListsRoute />} />
+        <Route path={ROUTE_PATHS.settings} element={<SettingsRoute />} />
+        <Route path={ROUTE_PATHS.settingsSection(":section")} element={<SettingsRoute />} />
+        <Route path={ROUTE_PATHS.postDetail(":scope", ":ownerSlug", ":postType", ":publicId")} element={<PostEntityRouteHost scope="u" />} />
+        <Route path={ROUTE_PATHS.postMedia(":scope", ":ownerSlug", ":postType", ":publicId", ":mediaType", ":mediaId")} element={<PostEntityRouteHost scope="u" media />} />
+        <Route path={ROUTE_PATHS.postDetail(":scope", ":ownerSlug", ":postType", ":publicId")} element={<PostEntityRouteHost scope="f" />} />
+        <Route path={ROUTE_PATHS.postMedia(":scope", ":ownerSlug", ":postType", ":publicId", ":mediaType", ":mediaId")} element={<PostEntityRouteHost scope="f" media />} />
+        <Route path={ROUTE_PATHS.profileTab(":handle", ":tab")} element={<ScopedProfileRoute withTab />} />
+        <Route path={ROUTE_PATHS.profile(":handle")} element={<ScopedProfileRoute />} />
         <Route path="*" element={<HostedRoute><NotFoundPage /></HostedRoute>} />
       </Routes>
     </Suspense>

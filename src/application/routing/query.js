@@ -14,6 +14,7 @@ function normalizeCandidatePath(value) {
   const trimmed = value.trim();
   if (!trimmed.startsWith("/")) return null;
   if (trimmed.startsWith("//")) return null;
+  if (trimmed.startsWith("\\")) return null;
   return trimmed;
 }
 

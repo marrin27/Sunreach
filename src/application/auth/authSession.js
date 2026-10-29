@@ -124,7 +124,7 @@ export function persistClientAuthSession(session = {}) {
  *
  * @param {string} token Token value to persist.
  * @param {object} [options]
- * @param {boolean} [options.remember=true] Whether to keep the token in localStorage.
+ * @param {boolean} [options.remember=true] Whether to keep the token in memory session.
  * @param {object|null} [options.user=null] Authenticated user snapshot.
  * @returns {void}
  */

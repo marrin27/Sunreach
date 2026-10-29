@@ -1,8 +1,11 @@
-import { useEffect, lazy, Suspense } from "react";
-import { useNavigate } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { useLocation } from "react-router-dom";
 import { useUiStore } from "@/application/state/uiStore";
-import { LOGIN_PATH } from "@/application/routing/paths";
+import { ROUTE_PATHS } from "@/application/routing/paths";
 import AppBootSplash from "@/application/AppBootSplash";
+
+const PUBLIC_PATHS = new Set([ROUTE_PATHS.login, ROUTE_PATHS.signup]);
+const RoutedApp = lazy(() => import("@/application/AppRouter"));
 
 /**
  * Gates the entire routed application behind the resolved auth session.
@@ -16,19 +19,13 @@ import AppBootSplash from "@/application/AppBootSplash";
  */
 export default function AuthSessionRouter() {
   const { isAuthenticated } = useUiStore();
-  const navigate = useNavigate();
+  const location = useLocation();
 
-  useEffect(() => {
-    if (!isAuthenticated) {
-      navigate(LOGIN_PATH, { replace: true });
-    }
-  }, [isAuthenticated, navigate]);
+  const isPublicPath = PUBLIC_PATHS.has(location.pathname);
 
-  if (!isAuthenticated) {
+  if (!isAuthenticated && !isPublicPath) {
     return <AppBootSplash />;
   }
-
-  const RoutedApp = lazy(() => import("@/application/AppRouter"));
 
   return (
     <Suspense fallback={<AppBootSplash />}>

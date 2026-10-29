@@ -1,4 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
+import {
+  hasClientAuthSession,
+  subscribeClientAuthSession,
+} from "@/application/auth/authSession";
 
 const UiStoreContext = createContext(null);
 
@@ -46,8 +50,14 @@ function getSystemTheme() {
 function applyTheme(theme) {
   if (typeof document === "undefined") return;
   const effectiveTheme = theme === "system" ? getSystemTheme() : theme;
-  document.documentElement.setAttribute("data-theme", effectiveTheme);
-  localStorage.setItem(THEME_STORAGE_KEY, theme);
+  try {
+    document.documentElement.setAttribute("data-theme", effectiveTheme);
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    }
+  } catch {
+    // ignore storage/theme application errors
+  }
 }
 
 /**
@@ -58,10 +68,14 @@ function applyTheme(theme) {
  */
 function applyFontSize(size) {
   if (typeof document === "undefined") return;
-
-  document.documentElement.setAttribute("data-font-size", size);
-  localStorage.setItem(FONT_SIZE_STORAGE_KEY, size);
-
+  try {
+    document.documentElement.setAttribute("data-font-size", size);
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(FONT_SIZE_STORAGE_KEY, size);
+    }
+  } catch {
+    // ignore storage/font-size application errors
+  }
 }
 
 /**
@@ -78,7 +92,7 @@ function applyFontSize(size) {
  * @returns {import("react").ReactElement} UI store provider.
  */
 export function UiStoreProvider({ children }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticatedState] = useState(() => hasClientAuthSession());
   const [theme, setThemeState] = useState(() => getCurrentTheme());
   const [fontSize, setFontSizeState] = useState(() => getCurrentFontSize());
 
@@ -102,12 +116,27 @@ export function UiStoreProvider({ children }) {
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, [theme]);
 
-  const setTheme = (newTheme) => {
+  useEffect(() => {
+    const unsubscribe = subscribeClientAuthSession(() => {
+      setIsAuthenticatedState(hasClientAuthSession());
+    });
+    return unsubscribe;
+  }, []);
+
+  const setTheme = useCallback((newTheme) => {
     setThemeState(newTheme);
-  };
+  }, []);
 
   const setFontSize = useCallback((newSize) => {
     setFontSizeState(newSize);
+  }, []);
+
+  const setIsAuthenticated = useCallback((next) => {
+    if (next) {
+      // AuthSession is the single source of truth; callers should persist via
+      // persistClientAuthSession instead. This setter is kept for backward
+      // compatibility with existing route handlers.
+    }
   }, []);
 
   const value = useMemo(

@@ -6,7 +6,7 @@
  * user repository.
  */
 import { exploreTimelines as exploreTimelinesSource } from "./explore.timelines";
-import { COMMUNITY_VOICE_BLUEPRINTS } from "./explore.communityVoices";import { getUserByHandle } from "../../user/repositories/selectors";
+import { COMMUNITY_VOICE_BLUEPRINTS } from "./explore.communityVoices";import { resolveUserByHandle } from "../../user/repositories/selectors";
 import {
   isArrayPayload,
   isObjectPayload,
@@ -16,7 +16,7 @@ import {
 export const exploreVoiceUsers = new Proxy(
   {},
   {
-    get: (_target, handle) => (typeof handle === "string" ? getUserByHandle(handle) : undefined),
+    get: (_target, handle) => (typeof handle === "string" ? resolveUserByHandle(handle, { allowFallback: true }) : undefined),
   }
 );
 
@@ -54,7 +54,7 @@ export function listExploreTimelines() {
  */
 export function getCommunityVoices() {
   return COMMUNITY_VOICE_BLUEPRINTS.map((voice, index) => {
-    const user = getUserByHandle(voice.handle, voice) ?? voice;
+    const user = resolveUserByHandle(voice.handle, { allowFallback: true, fallbackUser: voice }) ?? voice;
 
     return {
       id: `voice-${index + 1}`,

@@ -10,6 +10,7 @@ const media = {
   previousContent: "Contenu précédent",
   nextContent: "Contenu suivant",
   detailCommentsAria: "Détail et commentaires de la publication",
+  opinionAlt: "Contenu d'opinion",
   videoProgressBar: "Barre de progression de la vidéo",
   noGraphicContent: "Aucun contenu graphique disponible.",
   resetCropLabel: "Réinitialiser le recadrage",

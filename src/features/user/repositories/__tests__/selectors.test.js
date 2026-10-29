@@ -1,11 +1,8 @@
 import {
   getAllUsers,
-  getUserByHandle,
   hydrateUserEntry,
-  findUserByHandle,
   findUserById,
   hasUserHandle,
-  userExists,
   createUserRef,
 } from "../selectors";
 
@@ -27,36 +24,6 @@ describe("getAllUsers", () => {
   });
 });
 
-describe("getUserByHandle", () => {
-  it("returns user for known handle", () => {
-    const result = getUserByHandle("@BilbaoVigilante");
-    if (result) {
-      expect(result.handle).toBeTruthy();
-      expect(result.displayName).toBeTruthy();
-    }
-  });
-
-  it("returns null for empty handle", () => {
-    expect(getUserByHandle("")).toBeNull();
-    expect(getUserByHandle(null)).toBeNull();
-  });
-
-  it("builds fallback for unknown handle", () => {
-    const result = getUserByHandle("@unknownuser123");
-    if (result) {
-      expect(result.displayName).toBeTruthy();
-      expect(result.bio).toBe("This user does not exist");
-    }
-  });
-
-  it("uses fallback user fields when provided", () => {
-    const result = getUserByHandle("@unknown", { displayName: "Custom" });
-    if (result) {
-      expect(result.displayName).toBe("Custom");
-    }
-  });
-});
-
 describe("hydrateUserEntry", () => {
   it("hydrates entry with user data", () => {
     const entry = { handle: "@BilbaoVigilante" };
@@ -69,14 +36,6 @@ describe("hydrateUserEntry", () => {
     const entry = { handle: "@unknownuser" };
     const result = hydrateUserEntry(entry);
     expect(result.handle).toBe("unknownuser");
-  });
-});
-
-describe("findUserByHandle", () => {
-  it("is an alias for getUserByHandle", () => {
-    const result1 = findUserByHandle("@BilbaoVigilante");
-    const result2 = getUserByHandle("@BilbaoVigilante");
-    expect(result1).toEqual(result2);
   });
 });
 
@@ -104,12 +63,6 @@ describe("hasUserHandle", () => {
   it("returns false for empty handle", () => {
     expect(hasUserHandle("")).toBe(false);
     expect(hasUserHandle(null)).toBe(false);
-  });
-});
-
-describe("userExists", () => {
-  it("is an alias for hasUserHandle", () => {
-    expect(userExists("@BilbaoVigilante")).toBe(hasUserHandle("@BilbaoVigilante"));
   });
 });
 

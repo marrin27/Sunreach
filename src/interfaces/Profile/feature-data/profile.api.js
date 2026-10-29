@@ -1,6 +1,6 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
-import { getUserByHandle } from "@/features/user/repositories";
+import { resolveUserByHandle } from "@/features/user/repositories";
 import { normalizeUserShape } from "@/contracts";
 import { isObjectPayload } from "@/api/apiRepository";
 
@@ -38,7 +38,7 @@ export async function fetchProfilePage(identifier, fallbackProfile = {}) {
   }
 
   if (isMockApiMode()) {
-    return getUserByHandle(fallbackProfile?.handle ?? identifier, fallbackProfile ?? {});
+    return resolveUserByHandle(fallbackProfile?.handle ?? identifier, { allowFallback: true, fallbackUser: fallbackProfile ?? {} });
   }
 
   const payload = await http.get(`/users/${encodeURIComponent(safeIdentifier)}`);

@@ -144,7 +144,7 @@ function PostCardContent({
   const aggregatedViewerMediaItems = useMemo(() => {
     const baseItems = normalizedMediaItems.map((mediaItem, index) => ({
       ...mediaItem,
-      origin: "news",
+      origin: itemType,
       pageId: null,
       pageIndex: null,
       localIndex: index,
