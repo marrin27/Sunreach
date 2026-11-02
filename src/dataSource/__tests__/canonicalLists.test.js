@@ -22,6 +22,9 @@ describe("listCanonicalLists", () => {
     const lists = listCanonicalLists();
     lists.forEach((list) => {
       expect(Array.isArray(list.news)).toBe(true);
+      list.news.forEach((post) => {
+        expect(["draft", "removed"]).not.toContain(post.status);
+      });
     });
   });
 

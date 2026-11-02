@@ -3,6 +3,7 @@ import listItemsCollection from "@collections/list_posts.json";
 import { canonicalUsersById } from "./canonicalUsers";
 import { canonicalPostsById, adaptCanonicalPostToMockNews } from "./canonicalPosts";
 import { toArray } from "./collectionUtils";
+import { isPublicPost } from "@/features/posts/model/postVisibility";
 
 export function listCanonicalLists() {
   const listItemsByListId = new Map();
@@ -16,8 +17,8 @@ export function listCanonicalLists() {
     const creator = canonicalUsersById.get(list.createdByUserId);
     const news = toArray(listItemsByListId.get(list._id))
       .sort((a, b) => Number(a.position ?? 0) - Number(b.position ?? 0))
-      .map((item) => canonicalPostsById.get(item.postId))
-      .filter(Boolean)
+      .map((item) => canonicalPostsById.get(item.postId ?? item.feedId))
+      .filter((post) => post && isPublicPost(post))
       .map(adaptCanonicalPostToMockNews);
 
     return {

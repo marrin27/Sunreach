@@ -16,6 +16,7 @@ export default function PostEntityRoute({ scope, params }) {
   const searchParams = useClientSearchParams();
   const [resolved, setResolved] = useState(null);
   const [status, setStatus] = useState("loading");
+  const [retryCount, setRetryCount] = useState(0);
   const ownerSlug = params?.ownerSlug;
   const postType = params?.postType;
   const publicId = params?.publicId;
@@ -32,17 +33,15 @@ export default function PostEntityRoute({ scope, params }) {
         setStatus(nextResolved ? "ready" : "not-found");
       })
       .catch((error) => {
-        // eslint-disable-next-line no-console
-        console.warn("Post route detail load failed; rendering not-found", error);
         if (!isMounted) return;
         setResolved(null);
-        setStatus("not-found");
+        setStatus(error?.status === 404 ? "not-found" : "error");
       });
 
     return () => {
       isMounted = false;
     };
-  }, [postType, ownerSlug, publicId, scope]);
+  }, [postType, ownerSlug, publicId, retryCount, scope]);
 
   const fallbackBackPath = useMemo(
     () => resolveDetailBackPathFromSearchParams(Object.fromEntries(searchParams.entries()), ROUTE_PATHS.home),
@@ -51,6 +50,17 @@ export default function PostEntityRoute({ scope, params }) {
 
   if (status === "loading") {
     return null;
+  }
+
+  if (status === "error") {
+    return (
+      <section role="alert">
+        <p>Unable to load this post. Please try again.</p>
+        <button type="button" onClick={() => setRetryCount((count) => count + 1)}>
+          Try again
+        </button>
+      </section>
+    );
   }
 
   if (!resolved) {

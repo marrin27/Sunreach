@@ -132,13 +132,13 @@ export default function useExploreController({
     };
   }, []);
 
+  const getExploreBasePayload = useCallback(() => ({ activeTab }), [activeTab]);
+
   const { remember: rememberExploreState } = useRememberState({
     rememberState: rememberExploreHook,
     didRememberRef,
     onRememberState,
-    getBasePayload: () => ({
-      activeTab,
-    }),
+    getBasePayload: getExploreBasePayload,
   });
 
   usePersistOnUnmount({

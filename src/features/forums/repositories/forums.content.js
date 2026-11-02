@@ -19,6 +19,16 @@ import {
   FORUM_ROLE,
 } from "./forums.mock";
 import { getForumById, getForumRoleForHandle } from "./forums.selectors";
+import { filterPublicPosts, isPublicPost } from "@/features/posts/model/postVisibility";
+
+function filterForumGroups(groups, itemsKey, countKey) {
+  return groups
+    .map((group) => {
+      const items = filterPublicPosts(Array.isArray(group?.[itemsKey]) ? group[itemsKey] : []);
+      return { ...group, [itemsKey]: items, [countKey]: items.length };
+    })
+    .filter((group) => group[itemsKey].length > 0);
+}
 
 /**
  * Builds the canonical forum metadata attached to forum-scoped post entities.
@@ -114,9 +124,11 @@ export const getForumOpinions = (forumId) => {
   const forum = getForumById(forumId);
   const roleMap = getForumMemberRoleMap(forum, FORUM_ROLE.MEMBER);
   const baseOpinions = getOpinionsByForumId(forumId);
-  const draftOpinions = FORUM_DRAFT_OPINIONS.filter((entry) => entry.forumId === forumId);
+  const draftOpinions = FORUM_DRAFT_OPINIONS.filter(
+    (entry) => entry.forumId === forumId && isPublicPost(entry)
+  );
 
-  return [...draftOpinions, ...baseOpinions]
+  return filterPublicPosts([...draftOpinions, ...baseOpinions])
     .map((opinion) => annotateOpinionWithRole(opinion, roleMap))
     .sort(sortByPostedAtDesc);
 };
@@ -133,7 +145,7 @@ export const listForumOpinions = (forumId) =>
     mockResolver: () => getForumOpinions(forumId),
     validate: isArrayPayload,
     domain: "forums",
-  });
+  }).then(filterPublicPosts);
 
 /**
  * Retrieves forum publications from member timelines and draft entries.
@@ -157,7 +169,7 @@ export const getForumPublications = (forumId) => {
     const user = member.user ?? resolveUserByHandle(member.handle, { allowFallback: true });
     const timeline = Array.isArray(user?.timeline) ? user.timeline : [];
     timeline.forEach((news) => {
-      if (!news?.id || publicationsIndex.has(news.id)) {
+      if (!news?.id || !isPublicPost(news) || publicationsIndex.has(news.id)) {
         return;
       }
       publicationsIndex.set(
@@ -177,7 +189,9 @@ export const getForumPublications = (forumId) => {
     });
   });
 
-  FORUM_DRAFT_PUBLICATIONS.filter((entry) => entry.forumId === forumId).forEach((entry) => {
+  FORUM_DRAFT_PUBLICATIONS.filter(
+    (entry) => entry.forumId === forumId && isPublicPost(entry)
+  ).forEach((entry) => {
     if (!entry?.id || publicationsIndex.has(entry.id)) {
       return;
     }
@@ -202,7 +216,47 @@ export const listForumPublications = (forumId) =>
     mockResolver: () => getForumPublications(forumId),
     validate: isArrayPayload,
     domain: "forums",
-  });
+  }).then(filterPublicPosts);
+
+/**
+ * Groups forum items into compact post items for rendering in lanes.
+ *
+ * Items are filtered by `forumOnlyCheck`, then split into chunks of `groupSize`.
+ * Each chunk becomes one group with a title derived from its first item.
+ *
+ * @param {object} config - Grouping config.
+ * @param {string} config.forumId - Forum id for grouping context.
+ * @param {Array} config.items - Items to group.
+ * @param {number} [config.groupSize=FORUM_NEWS_GROUP_SIZE] - Max items per group.
+ * @param {string} config.idPrefix - Prefix for generated group ids.
+ * @param {Function} config.getGroupTitle - Title resolver from first item.
+ * @param {string} config.countKey - Key name for the item count in each group.
+ * @param {string} config.itemsKey - Key name for the items array in each group.
+ * @param {Function} [config.forumOnlyCheck=() => true] - Predicate to filter forum-only items.
+ * @returns {Array} Array of group objects.
+ */
+const buildForumGroupedItems = ({
+  items = [],
+  groupSize = FORUM_NEWS_GROUP_SIZE,
+  idPrefix,
+  getGroupTitle,
+  countKey,
+  itemsKey,
+  forumOnlyCheck = () => true,
+}) => {
+  const filteredItems = items.filter(forumOnlyCheck);
+  const groups = [];
+  for (let i = 0; i < filteredItems.length; i += groupSize) {
+    const chunk = filteredItems.slice(i, i + groupSize);
+    groups.push({
+      id: `${idPrefix}-${Math.floor(i / groupSize)}`,
+      title: getGroupTitle(chunk[0]),
+      [countKey]: chunk.length,
+      [itemsKey]: chunk,
+    });
+  }
+  return groups;
+};
 
 /**
  * Groups forum publications into compact post items.
@@ -257,7 +311,7 @@ export const listForumNewsItems = (forumId) =>
     mockResolver: () => getForumNewsItems(forumId),
     validate: isArrayPayload,
     domain: "forums",
-  });
+  }).then((groups) => filterForumGroups(groups, "news", "newsCount"));
 
 /**
  * Retrieves grouped forum opinion items for the Forum detail opinion tab.
@@ -282,7 +336,7 @@ export const listForumOpinionItems = (forumId) =>
     mockResolver: () => getForumOpinionItems(forumId),
     validate: isArrayPayload,
     domain: "forums",
-  });
+  }).then((groups) => filterForumGroups(groups, "opinions", "opinionCount"));
 
 /**
  * Publishes an official forum communication from an admin or moderator.

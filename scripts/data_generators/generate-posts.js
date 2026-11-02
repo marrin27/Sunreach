@@ -54,8 +54,14 @@ function loadJsonIds(filePath, field = '_id') {
   return null;
 }
 
-const USER_IDS = loadJsonIds(USERS_PATH) || Array.from({ length: 20 }, () => randomHexId(24));
-const FORUM_IDS = loadJsonIds(FORUMS_PATH) || Array.from({ length: 10 }, () => randomHexId(24));
+const USER_IDS = loadJsonIds(USERS_PATH);
+const FORUM_IDS = loadJsonIds(FORUMS_PATH);
+
+// Fail loudly instead of inventing ids that would not exist in the other collections.
+if (!USER_IDS || !FORUM_IDS) {
+  console.error(`Could not load ids from "${USERS_PATH}" and/or "${FORUMS_PATH}" (resolved against ${process.cwd()}).`);
+  process.exit(1);
+}
 
 function randomImageUrl() {
   const year = 2026;

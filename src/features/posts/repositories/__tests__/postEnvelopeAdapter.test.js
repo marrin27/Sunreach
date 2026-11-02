@@ -44,6 +44,51 @@ describe("adaptPostEnvelopeItemToNews", () => {
     expect(result.displayName).toBe("Entity Author");
   });
 
+  it("uses the nested author summary when the response has no top-level author", () => {
+    const result = adaptPostEnvelopeItemToNews({
+      entity: {
+        _id: "e2",
+        author: {
+          _id: "user-2",
+          displayName: "Nested Author",
+          handle: "@nested-author",
+          avatarUrl: "nested-avatar.jpg",
+        },
+      },
+    });
+
+    expect(result).toMatchObject({
+      authorId: "user-2",
+      displayName: "Nested Author",
+      handle: "nested-author",
+      avatarUrl: "nested-avatar.jpg",
+    });
+  });
+
+  it("fills blank top-level identity from a nested createdBy author", () => {
+    const result = adaptPostEnvelopeItemToNews({
+      entity: {
+        _id: "e3",
+        displayName: "",
+        handle: "",
+        avatarUrl: "",
+        createdBy: {
+          userId: "user-3",
+          displayName: "Created By Author",
+          handle: "@created-by",
+          avatarUrl: "created-by-avatar.jpg",
+        },
+      },
+    });
+
+    expect(result).toMatchObject({
+      authorId: "user-3",
+      displayName: "Created By Author",
+      handle: "created-by",
+      avatarUrl: "created-by-avatar.jpg",
+    });
+  });
+
   it("normalizes stats", () => {
     const item = {
       entity: {
@@ -97,6 +142,15 @@ describe("adaptPostEnvelopeItemToNews", () => {
     expect(result.forum.title).toBe("Test Forum");
   });
 
+  it("preserves a backend forum slug when it is returned as slug", () => {
+    const result = adaptPostEnvelopeItemToNews({
+      entity: { _id: "e1" },
+      forum: { _id: "forum-id", title: "Test Forum", slug: "test-forum" },
+    });
+
+    expect(result.forum.routeSlug).toBe("test-forum");
+  });
+
   it("returns null forum when empty", () => {
     const item = {
       entity: { _id: "e1" },
@@ -145,5 +199,41 @@ describe("adaptPostEnvelopeItemToNews", () => {
       },
     };
     expect(adaptPostEnvelopeItemToNews(item2).pages).toHaveLength(1);
+  });
+
+  it("inherits the post author for pages without their own identity", () => {
+    const result = adaptPostEnvelopeItemToNews({
+      entity: {
+        _id: "post-1",
+        authorId: "author-1",
+        pages: [{ _id: "page-1", text: "Page body" }],
+      },
+      author: {
+        _id: "author-1",
+        displayName: "Post Author",
+        handle: "@post-author",
+        avatarUrl: "author.jpg",
+      },
+    });
+
+    expect(result.pages[0]).toMatchObject({
+      _id: "page-1",
+      authorId: "author-1",
+      displayName: "Post Author",
+      handle: "@post-author",
+      avatarUrl: "author.jpg",
+    });
+  });
+
+  it("promotes backend reputation data from the post envelope", () => {
+    const result = adaptPostEnvelopeItemToNews({
+      entity: { _id: "post-1" },
+      reputation: { status: "verified", updatedAt: "2026-05-31T08:00:00.000Z" },
+    });
+
+    expect(result.reputation).toEqual({
+      status: "verified",
+      updatedAt: "2026-05-31T08:00:00.000Z",
+    });
   });
 });

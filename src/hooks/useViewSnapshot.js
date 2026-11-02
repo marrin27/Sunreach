@@ -21,7 +21,6 @@ import { useScrollRestore } from "./useScrollRestore";
  * @param {import("react").RefObject<HTMLElement>} params.scrollContainerRef
  * @param {number} [params.initialScrollTop=0]
  * @param {boolean} [params.isDetailOpen=false]
- * @param {string} [params.restoreKey]
  * @param {Function} [params.onRememberState] External persistence callback.
  * @param {Function} [params.getBasePayload] Builds the view-specific portion
  * of the snapshot (e.g. `{ activeTab }`).
@@ -32,7 +31,6 @@ export default function useViewSnapshot({
   scrollContainerRef,
   initialScrollTop = 0,
   isDetailOpen = false,
-  restoreKey,
   onRememberState,
   getBasePayload,
 }) {
@@ -40,7 +38,6 @@ export default function useViewSnapshot({
     scrollContainerRef,
     initialScrollTop,
     isDetailOpen,
-    restoreKey,
   });
 
   const { remember } = useRememberState({

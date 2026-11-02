@@ -12,6 +12,16 @@ import { clearClientAuthSession } from "@/application/auth/authSession";
 import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 
 /**
+ * Stable empty base payload for Home page memory snapshots.
+ *
+ * Defined at module scope so its identity never changes between renders and
+ * `useRememberState` can keep `remember` referentially stable.
+ *
+ * @returns {object} Empty base payload.
+ */
+const getHomeBasePayload = () => ({});
+
+/**
  * Creates Home navigation handlers while preserving page memory.
  *
  * The hook owns scroll restoration refs, aside scroll synchronization, profile
@@ -51,7 +61,7 @@ export default function useHomeNavigationState({
     rememberState: rememberHomeHook,
     didRememberRef,
     onRememberState,
-    getBasePayload: () => ({}),
+    getBasePayload: getHomeBasePayload,
   });
 
   usePersistOnUnmount({

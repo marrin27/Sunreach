@@ -42,4 +42,5 @@ describe("PostEntityRouteHostConnector", () => {
     expect(passedProps.params).toEqual({ ownerSlug: "tu_redaccion", postType: "news", publicId: "news-1" });
     expect(passedProps.searchParams).toEqual({ returnTo: "/home" });
   });
+
 });

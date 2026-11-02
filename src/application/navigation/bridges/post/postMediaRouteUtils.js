@@ -63,6 +63,20 @@ export function resolveMediaSelection({ entityType, entity, mediaId }) {
     };
   }
 
+  // Cards use a post-scoped positional ID; route data can rebuild the same
+  // media with its source ID instead.
+  const postId = entity?.id ?? entity?.publicId;
+  const cardMediaPrefix = postId ? `${postId}-media-` : null;
+  if (cardMediaPrefix && mediaIdString.startsWith(cardMediaPrefix)) {
+    const cardMediaIndex = Number(mediaIdString.slice(cardMediaPrefix.length));
+    if (Number.isInteger(cardMediaIndex) && cardMediaIndex >= 0 && cardMediaIndex < mediaItems.length) {
+      return {
+        mediaItems,
+        activeIndex: cardMediaIndex,
+      };
+    }
+  }
+
   const isNumericIndex = typeof mediaId === "number" || /^\d+$/.test(mediaIdString);
   if (isNumericIndex) {
     const index = Number(mediaId) - 1;

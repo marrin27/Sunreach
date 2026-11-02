@@ -74,7 +74,6 @@ export default function useProfileController({
     scrollContainerRef: refs.scrollContainerRef,
     initialScrollTop,
     isDetailOpen: false,
-    restoreKey: derivedData.normalizedHandle,
   });
 
   const { remember: rememberProfileState } = useRememberState({

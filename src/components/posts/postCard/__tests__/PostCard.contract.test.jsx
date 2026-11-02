@@ -197,9 +197,13 @@ describe("Post styles contract", () => {
         initials: "RD",
       },
     };
-    const { getAllByRole } = renderWithProviders(
+    const { getAllByRole, getByText, queryByText } = renderWithProviders(
       <NewsCard news={backendNews} onOpenProfile={onOpenProfile} />
     );
+
+    expect(getByText("Radar Deportivo")).toBeTruthy();
+    expect(getByText("@radardeportivo")).toBeTruthy();
+    expect(queryByText("ID: backend-user-7")).toBeNull();
 
     fireEvent.click(getAllByRole("button", { name: /open profile/i })[0]);
 
@@ -208,6 +212,21 @@ describe("Post styles contract", () => {
         handle: "radardeportivo",
       })
     );
+  });
+
+  test("news card displays author identity and user ID", () => {
+    const backendNews = {
+      ...baseNews,
+      id: "news-visible-author",
+      authorId: "backend-user-8",
+      displayName: "Visible Author",
+      handle: "@visible-author",
+    };
+    const { getByText, queryByText } = renderWithProviders(<NewsCard news={backendNews} />);
+
+    expect(getByText("Visible Author")).toBeTruthy();
+    expect(getByText("@visible-author")).toBeTruthy();
+    expect(queryByText("ID: backend-user-8")).toBeNull();
   });
 
   test("author click does not promote local createdBy id to backend userId", () => {

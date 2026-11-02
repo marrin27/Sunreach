@@ -35,6 +35,15 @@ describe("buildInlineMediaItems", () => {
     expect(result[0].alt).toBe("Image");
   });
 
+  it("uses the supplied primary media id", () => {
+    const result = buildInlineMediaItems({
+      id: "entry-1",
+      media: { id: "media-1", url: "https://example.com/img.jpg" },
+    });
+
+    expect(result[0].id).toBe("media-1");
+  });
+
   it("builds items from attachments media", () => {
     const result = buildInlineMediaItems({
       id: "entry-1",

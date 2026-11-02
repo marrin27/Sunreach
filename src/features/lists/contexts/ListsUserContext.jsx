@@ -1,8 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 import { LIST_LIMITS } from "../model/listLimits";
+import {
+  ensureReadLaterList,
+  READ_LATER_LIST_ID,
+} from "../model/ensureReadLaterList";
 import { LISTS_OVERVIEW, listListsOverview } from "../repositories/lists.repository";
-import { getCurrentUser } from "@/features/user/repositories";;
+import { getCurrentUser } from "@/features/user/repositories";
 
 const ListsUserContext = createContext();
 
@@ -51,8 +55,11 @@ function generateListId(name) {
  * @returns {import("react").ReactElement} User lists provider.
  */
 export function UserListsProvider({ children }) {
+  const currentUser = useMemo(() => getCurrentUser(), []);
   const [lists, setLists] = useState(() =>
-    LISTS_OVERVIEW.slice(0, LIST_LIMITS.maxCount).map(normalizeList)
+    ensureReadLaterList(LISTS_OVERVIEW, currentUser)
+      .slice(0, LIST_LIMITS.maxCount)
+      .map(normalizeList)
   );
 
   useEffect(() => {
@@ -64,7 +71,11 @@ export function UserListsProvider({ children }) {
         return;
       }
 
-      setLists(repositoryLists.slice(0, LIST_LIMITS.maxCount).map(normalizeList));
+      setLists(
+        ensureReadLaterList(repositoryLists, currentUser)
+          .slice(0, LIST_LIMITS.maxCount)
+          .map(normalizeList)
+      );
     }
 
     loadLists();
@@ -72,12 +83,7 @@ export function UserListsProvider({ children }) {
     return () => {
       isActive = false;
     };
-  }, []);
-
-  const currentUser = useMemo(
-    () => getCurrentUser(),
-    []
-  );;
+  }, [currentUser]);
 
   const ownedLists = useMemo(
     () =>
@@ -167,7 +173,7 @@ export function UserListsProvider({ children }) {
   }, []);
 
   const removeList = useCallback((listId) => {
-    if (!listId) return;
+    if (!listId || listId === READ_LATER_LIST_ID) return;
 
     setLists((previousLists) => previousLists.filter((list) => list.id !== listId));
   }, []);

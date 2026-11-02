@@ -10,6 +10,12 @@ import { NEGATIVE_NEWS_REPUTATION_STATUSES } from "@/features/posts/entities/new
 import { getReputationState } from "./reputationState";
 import { resolvePublishedAt } from "@/contracts/dateResolution";
 
+function firstNonEmptyValue(...values) {
+  return values.find(
+    (value) => value !== null && value !== undefined && String(value).trim() !== ""
+  );
+}
+
 /**
  * Converts a domain news entity into the normalized post-card item shape.
  *
@@ -37,13 +43,40 @@ export function buildNewsPostItem(news = {}) {
     defaultAlt: "Contenido adjunto",
   });
 
+  const authorResolved = {
+    id: firstNonEmptyValue(
+      news.author?.id,
+      news.author?._id,
+      news.author?.userId,
+      news.createdBy?.id,
+      news.createdBy?._id,
+      news.createdBy?.userId,
+      news.authorId,
+      news.userId
+    ) ?? "",
+    displayName: firstNonEmptyValue(
+      news.author?.displayName,
+      news.createdBy?.displayName,
+      news.displayName
+    ) ?? "",
+    handle: firstNonEmptyValue(
+      news.author?.handle,
+      news.createdBy?.handle,
+      news.handle
+    ) ?? "",
+    avatarUrl: firstNonEmptyValue(
+      news.author?.avatarUrl,
+      news.author?.avatar,
+      news.createdBy?.avatarUrl,
+      news.createdBy?.avatar,
+      news.avatarUrl,
+      news.avatar
+    ) ?? null,
+  };
+
   return {
     id: news.id,
-    author: {
-      displayName: news.displayName,
-      handle: news.handle,
-      avatarUrl: news.avatarUrl ?? news.avatar,
-    },
+    author: authorResolved,
     publishedAt: resolvePublishedAt(news),
     text: news.text,
     media: [...rootMediaItems, ...attachmentMediaItems],
@@ -82,6 +115,7 @@ export function createNewsCardConfig(t) {
     return {
       displayName: postItem.author?.displayName,
       handle: postItem.author?.handle,
+      authorId: postItem.author?.id,
       forumRole: item?.authorForumRole ?? null,
       timeLabel: relativeTimeLabel,
       renderPrimaryExtra: () => (item?.tone ? <TagChip label={item.tone} variant="static" /> : null),
@@ -125,4 +159,3 @@ export function createNewsCardConfig(t) {
     }),
   };
 }
-

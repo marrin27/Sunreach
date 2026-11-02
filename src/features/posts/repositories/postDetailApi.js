@@ -1,7 +1,7 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
+import { adaptPostComment } from "./postCommentAdapter";
 import { resolvePostRouteEntity } from "./postDocument.repository.mock";
-
 function normalizeRouteSegment(value) {
   return String(value ?? "").trim();
 }
@@ -17,32 +17,6 @@ function buildPostDetailPath({ scope, ownerSlug, postType, publicId } = {}) {
   }
 
   return `/posts/${encodeURIComponent(safeScope)}/${encodeURIComponent(safeOwnerSlug)}/${encodeURIComponent(safePostType)}/${encodeURIComponent(safePublicId)}`;
-}
-
-function adaptParentComment(comment = {}) {
-  const { createdAt: _createdAt, publishedAt: _publishedAt, ...safeComment } = comment;
-  return {
-    ...safeComment,
-    id: String(comment.id ?? comment._id ?? ""),
-    publishedAt: comment.publishedAt ?? null,
-    updatedAt: comment.updatedAt ?? null,
-    displayName: comment.displayName ?? "",
-    handle: comment.handle ?? "",
-    avatarUrl: comment.avatarUrl ?? null,
-    text: comment.text ?? "",
-    likes: Number(comment.likes ?? 0),
-    dislikes: Number(comment.dislikes ?? 0),
-    mode: comment.mode ?? "comments",
-    intent: comment.intent ?? null,
-    replies: Array.isArray(comment.replies) ? comment.replies : [],
-    repliesLimit: Number(comment.repliesLimit ?? 0),
-    repliesNextCursor: comment.repliesNextCursor ?? comment.nextRepliesCursor ?? null,
-    hasMoreReplies: Boolean(comment.hasMoreReplies),
-    attachments: {
-      media: Array.isArray(comment.attachments?.media) ? comment.attachments.media : [],
-      links: Array.isArray(comment.attachments?.links) ? comment.attachments.links : [],
-    },
-  };
 }
 
 function adaptPostDetailResponse(data = {}, routeParams = {}) {
@@ -80,7 +54,7 @@ function adaptPostDetailResponse(data = {}, routeParams = {}) {
         publicId: routeParams.publicId ?? detailEntity.publicId ?? detailEntity.id ?? null,
       },
       comments: Array.isArray(data.parentComments)
-        ? data.parentComments.map(adaptParentComment)
+        ? data.parentComments.map(adaptPostComment)
         : [],
       parentCommentsLimit: Number(data.parentCommentsLimit ?? 0),
       parentCommentsNextCursor: data.parentCommentsNextCursor ?? data.nextParentCommentsCursor ?? null,
@@ -109,7 +83,9 @@ export async function fetchPostRouteDetail(routeParams = {}) {
   }
 
   const path = buildPostDetailPath(routeParams);
-  if (!path) return null;
+  if (!path) {
+    return null;
+  }
 
   const data = await http.get(path, { auth: false, retryOnAuth: false });
   return adaptPostDetailResponse(data, routeParams);

@@ -10,6 +10,11 @@ import { translateStatic } from "@/i18n/translation";
 const buildPathMatcher = (pathPrefix) => (pathname) =>
   pathname.startsWith(pathPrefix);
 
+function isForumPagePath(pathname) {
+  const normalizedPath = normalizePath(pathname).replace(/\/+$/, "");
+  return /^\/f\/[^/]+(?:\/tabs\/[^/]+)?$/i.test(normalizedPath);
+}
+
 /**
  * Central navigation registry used by sidebar and section resolution.
  * @type {Array<Object>}
@@ -37,7 +42,7 @@ export const NAVIGATION_REGISTRY = [
     icon: "fa-solid fa-comments",
     sidebar: true,
     path: ROUTE_PATHS.forums,
-    matchers: [buildPathMatcher(ROUTE_PATHS.forums), buildPathMatcher("/f/")],
+    matchers: [buildPathMatcher(ROUTE_PATHS.forums), isForumPagePath],
   },
   {
     id: "following",

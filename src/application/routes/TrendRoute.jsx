@@ -7,18 +7,30 @@ import ScopedViewRoute from "@/application/state/ScopedViewRoute";
 import { readNavigationContext, resolveSafeReturnPath } from "@/application/routing/query";
 import { EXPLORE_PATH } from "@/application/routing/paths";
 
+/**
+ * Wraps the Trend detail page with its data provider.
+ *
+ * Defined at module scope so its component identity stays stable between
+ * renders; defining it inside the route component would remount the whole
+ * TrendDetail subtree on every render.
+ *
+ * @param {object} props Props forwarded to `TrendDetailPage`.
+ * @returns {JSX.Element} Trend detail page inside `ExploreDataProvider`.
+ */
+function TrendDetailPageWithProvider(props) {
+  return (
+    <ExploreDataProvider>
+      <TrendDetailPage {...props} />
+    </ExploreDataProvider>
+  );
+}
+
 function resolveTrendReturnPath(search = "") {
   const navigationContext = readNavigationContext({ search });
   return resolveSafeReturnPath(navigationContext.returnTo, EXPLORE_PATH);
 }
 
 export function TrendViewRouteView({ trendId, onCloseTrend } = {}) {
-  const TrendDetailPageWithProvider = (props) => (
-    <ExploreDataProvider>
-      <TrendDetailPage {...props} />
-    </ExploreDataProvider>
-  );
-
   return (
     <ScopedViewRoute
       component={TrendDetailPageWithProvider}

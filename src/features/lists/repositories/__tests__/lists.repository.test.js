@@ -36,6 +36,17 @@ describe("getListsOverview", () => {
       expect(list.createdBy.handle).toBeDefined();
     });
   });
+
+  it("hydrates saved posts from list item relationships", () => {
+    const lists = getListsOverview();
+
+    expect(lists.length).toBeGreaterThan(0);
+    lists.forEach((list) => {
+      expect(list.news.length).toBeGreaterThan(0);
+      expect(list.news[0].id).toBeTruthy();
+      expect(list.news[0].text).toBeTruthy();
+    });
+  });
 });
 
 describe("findListById", () => {

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useUiStore } from "@/application/state/uiStore";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import AppBootSplash from "@/application/AppBootSplash";
@@ -24,7 +24,7 @@ export default function AuthSessionRouter() {
   const isPublicPath = PUBLIC_PATHS.has(location.pathname);
 
   if (!isAuthenticated && !isPublicPath) {
-    return <AppBootSplash />;
+    return <Navigate to={ROUTE_PATHS.login} replace />;
   }
 
   return (

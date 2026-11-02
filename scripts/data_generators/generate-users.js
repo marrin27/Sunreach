@@ -184,7 +184,7 @@ function makeUser() {
   const record = {
     _id: randomHexId(24),
     displayName: makeDisplayName(handle, rich),
-    handle: `@${handle}`,
+    handle: `${handle}`,
     avatarUrl: hasAvatar ? randomImageUrl() : null,
     isVerified: verified,
     coverImage: hasCover ? randomImageUrl() : null,

@@ -20,7 +20,7 @@ describe("loginRequest", () => {
     warnSpy.mockRestore();
   });
 
-  it("posts the backend login payload without normalizing the identifier", async () => {
+  it("normalizes prefixed handles before sending the login request", async () => {
     http.post.mockResolvedValue({
       accessToken: "token-123",
       refreshToken: "refresh-123",
@@ -40,7 +40,7 @@ describe("loginRequest", () => {
     });
 
     expect(http.post).toHaveBeenCalledWith("/auth/login", {
-      identifier: " @BilbaoVigilante ",
+      identifier: "@BilbaoVigilante",
       password: "stringst",
       remember: true,
     }, {
@@ -56,6 +56,36 @@ describe("loginRequest", () => {
         handle: "BilbaoVigilante",
       },
     });
+  });
+
+  it("adds the @ prefix when the user enters a bare handle", async () => {
+    http.post.mockResolvedValue({
+      accessToken: "token-123",
+      user: { _id: "user-1", handle: "@BilbaoVigilante" },
+    });
+
+    await loginRequest({ identifier: " BilbaoVigilante ", password: "stringst" });
+
+    expect(http.post).toHaveBeenCalledWith(
+      "/auth/login",
+      expect.objectContaining({ identifier: "@BilbaoVigilante" }),
+      { auth: false }
+    );
+  });
+
+  it("trims but does not add a handle prefix to an email address", async () => {
+    http.post.mockResolvedValue({
+      accessToken: "token-123",
+      user: { _id: "user-1", handle: "@BilbaoVigilante" },
+    });
+
+    await loginRequest({ identifier: " user@example.com ", password: "stringst" });
+
+    expect(http.post).toHaveBeenCalledWith(
+      "/auth/login",
+      expect.objectContaining({ identifier: "user@example.com" }),
+      { auth: false }
+    );
   });
 
   it("rejects failed auth responses without returning a session", async () => {

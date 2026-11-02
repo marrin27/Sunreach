@@ -81,11 +81,11 @@ function applyFontSize(size) {
 /**
  * Provides global UI preferences and client auth state.
  *
- * Auth state (`isAuthenticated`) starts as false and is owned entirely by
- * `AuthBootstrapGate`, which calls `setIsAuthenticated` after resolving the
- * refresh cookie and fetching the user snapshot. This store does not attempt
- * to resolve or refresh the session itself, avoiding a duplicate `/auth/me`
- * call and a second, conflicting redirect-to-login path.
+ * Auth state (`isAuthenticated`) starts from `hasClientAuthSession()` and is
+ * kept in sync with `authSession` via `subscribeClientAuthSession`. The
+ * `setIsAuthenticated` setter updates local state immediately and is kept for
+ * backward compatibility with route handlers (Login/SignUp); the bootstrap
+ * hook in `AppProviders` owns the authoritative session resolution.
  *
  * @param {object} props
  * @param {import("react").ReactNode} props.children Provider subtree.
@@ -132,12 +132,8 @@ export function UiStoreProvider({ children }) {
   }, []);
 
   const setIsAuthenticated = useCallback((next) => {
-    if (next) {
-      // AuthSession is the single source of truth; callers should persist via
-      // persistClientAuthSession instead. This setter is kept for backward
-      // compatibility with existing route handlers.
-    }
-  }, []);
+  setIsAuthenticatedState(Boolean(next));
+}, []);
 
   const value = useMemo(
     () => ({

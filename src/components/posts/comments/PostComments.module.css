@@ -191,6 +191,13 @@
   outline-offset: 3px;
 }
 
+.commentDisplayNameButton:hover .commentDisplayName,
+.commentDisplayNameButton:focus-visible .commentDisplayName,
+.commentHandleButton:hover .commentHandle,
+.commentHandleButton:focus-visible .commentHandle {
+  text-decoration: underline;
+}
+
 .commentVerifiedIcon {
   color: var(--color-brand-primary);
   font-size: 0.72rem;

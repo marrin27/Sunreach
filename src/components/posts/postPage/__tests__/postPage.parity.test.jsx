@@ -12,6 +12,7 @@ const t = (key, params, fallback) => fallback;
 
 const entity = {
   id: "news-parity-1",
+  authorId: "author-user-42",
   displayName: "Ana Pérez",
   handle: "@anaperez",
   publishedAt: "2026-01-20T10:00:00.000Z",
@@ -28,12 +29,12 @@ const entity = {
  * regardless of density. If a renderer has to derive something itself, that is
  * exactly the drift the shared layer is supposed to prevent.
  */
-function renderVariant(variant) {
+function renderVariant(variant, postEntity = entity) {
   const styles = resolvePostPageStyles(variant);
 
   function Probe() {
-    const model = usePostPageModel({ entity, entityType: "news" });
-    const pageMeta = resolvePageMeta({ entity, t });
+    const model = usePostPageModel({ entity: postEntity, entityType: "news" });
+    const pageMeta = resolvePageMeta({ entity: postEntity, t });
 
     return (
       <PostPage
@@ -44,7 +45,7 @@ function renderVariant(variant) {
         showTime={Boolean(model.relativeTimeLabel)}
         onOpenProfile={() => {}}
         renderSecondary={() => <span data-testid="total">{pageMeta.totalLabel}</span>}
-        entity={entity}
+        entity={postEntity}
         bodyText={model.bodyText}
       />
     );
@@ -83,6 +84,33 @@ describe("post view parity across variants", () => {
 
     expect(detail.getByText("@anaperez")).toBeTruthy();
     expect(cardHandle).toBeTruthy();
+  });
+
+  it("keeps the author's account ID out of the visible header", () => {
+    const { queryByText, getByText } = renderVariant(POST_PAGE_VARIANT.CARD);
+
+    expect(getByText("@anaperez")).toBeTruthy();
+    expect(queryByText("ID: author-user-42")).toBeNull();
+  });
+
+  it("uses nested author identity when inline entity identity is blank", () => {
+    const { getByText, queryByText } = renderVariant(POST_PAGE_VARIANT.CARD, {
+      ...entity,
+      displayName: "",
+      handle: "",
+      avatarUrl: "",
+      author: {
+        id: "nested-author-id",
+        displayName: "Nested Author",
+        handle: "@nestedauthor",
+        avatarUrl: "nested-avatar.jpg",
+      },
+      authorId: "nested-author-id",
+    });
+
+    expect(getByText("Nested Author")).toBeTruthy();
+    expect(getByText("@nestedauthor")).toBeTruthy();
+    expect(queryByText("ID: nested-author-id")).toBeNull();
   });
 
   it("agrees on the page total in both variants", () => {

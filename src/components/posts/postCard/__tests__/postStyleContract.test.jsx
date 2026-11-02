@@ -89,6 +89,37 @@ describe("post header style contract", () => {
     );
   });
 
+  it("preserves author identity from top-level and createdBy fields", () => {
+    const topLevelAuthor = buildNewsPostItem({
+      id: "news-top-level-author",
+      authorId: "author-1",
+      displayName: "Top-level Author",
+      handle: "@top-level-author",
+    });
+
+    expect(topLevelAuthor.author).toMatchObject({
+      id: "author-1",
+      displayName: "Top-level Author",
+      handle: "@top-level-author",
+    });
+
+    const createdByAuthor = buildNewsPostItem({
+      id: "news-created-by-author",
+      authorId: "author-2",
+      createdBy: {
+        _id: "author-2",
+        displayName: "Created By Author",
+        handle: "@created-by-author",
+      },
+    });
+
+    expect(createdByAuthor.author).toMatchObject({
+      id: "author-2",
+      displayName: "Created By Author",
+      handle: "@created-by-author",
+    });
+  });
+
   it("exposes and uses the shared avatar contract in opinion cards", () => {
     const { result } = renderHook(() => useOpinionCardConfig(opinion), {
       wrapper: ({ children }) => <I18nProvider>{children}</I18nProvider>,

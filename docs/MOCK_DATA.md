@@ -280,6 +280,24 @@ Both violate the repository boundary above.
 
 ## Migration path — when a backend endpoint goes live for a domain
 
+### Mock-data indicator removal
+
+`src/application/appShell/MockDataIndicator.jsx` is temporary migration UI. Keep
+the badge while any route still reads mock data, including domain overrides in
+`VITE_MOCK_DOMAINS` and local-only interfaces such as Settings.
+
+Remove the indicator only after **every user-facing interface** is verified to
+use live backend data (including reads and mutations), and `VITE_MOCK_DOMAINS`
+is empty. Then remove:
+
+* `MockDataIndicator` import and render from `src/application/AppRouter.jsx`;
+* `src/application/appShell/MockDataIndicator.jsx`;
+* `src/application/appShell/MockDataIndicator.module.css`;
+* `src/application/appShell/__tests__/MockDataIndicator.test.jsx`.
+
+Continue with the final mock-infrastructure purge below; removing the badge by
+itself does not mean mock infrastructure has been fully migrated.
+
 ### 1. Remove the domain from `VITE_MOCK_DOMAINS`
 
 Remove the domain from:

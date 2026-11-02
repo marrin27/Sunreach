@@ -11,13 +11,14 @@
 //   verified-comment flag (matching how it only ever appears as `true` and
 //   is otherwise omitted rather than `false`), like/dislike ranges that
 //   taper off the deeper a reply sits in the thread.
-// - postId and authorId are pulled from real posts/users JSON files when
-//   available, and only PUBLISHED posts get comments, so the dataset stays
-//   referentially consistent and realistic.
+// - postId and authorId are pulled from real posts/users JSON files, and
+//   only PUBLISHED posts get comments, so the dataset stays referentially
+//   consistent and realistic. If either file cannot be loaded the script
+//   aborts instead of inventing ids that would not exist elsewhere.
 //
 // Usage:
 //   node generate-comments.js [count] [postsJsonPath] [usersJsonPath] > output.json
-//   node generate-comments.js 60 posts.json users.json > comments.json
+//   node generate-comments.js 60 posts.json users.json > post-comments.json
 
 const fs = require('fs');
 const path = require('path');
@@ -46,11 +47,19 @@ function loadJson(filePath) {
 const posts = loadJson(POSTS_PATH);
 const users = loadJson(USERS_PATH);
 
-const POST_IDS = posts
-  ? posts.filter((p) => !p.status || p.status === 'published').map((p) => p._id)
-  : Array.from({ length: 10 }, () => randomHexId(24));
+// Fail loudly instead of inventing ids that would not exist in the other collections.
+if (!Array.isArray(posts) || !Array.isArray(users)) {
+  console.error(`Could not load "${POSTS_PATH}" and/or "${USERS_PATH}" (resolved against ${process.cwd()}).`);
+  process.exit(1);
+}
 
-const USER_IDS = users ? users.map((u) => u._id).filter(Boolean) : Array.from({ length: 20 }, () => randomHexId(24));
+const POST_IDS = posts.filter((p) => !p.status || p.status === 'published').map((p) => p._id);
+const USER_IDS = users.map((u) => u._id).filter(Boolean);
+
+if (!POST_IDS.length || !USER_IDS.length) {
+  console.error('Need at least one published post and one user to generate comments.');
+  process.exit(1);
+}
 
 // Root-level comment openers, spanning questions, reactions, added context
 // and mild pushback — the kinds of top-level comments real threads have.
@@ -178,4 +187,4 @@ while (allComments.length < TARGET_COUNT && postsPool.length > 0) {
   if (F.datatype.boolean(0.7)) postsPool.splice(idx, 1);
 }
 
-process.stdout.write(JSON.stringify(allComments.slice(0, TARGET_COUNT >= allComments.length ? allComments.length : TARGET_COUNT), null, 2));
+process.stdout.write(JSON.stringify(allComments.slice(0, TARGET_COUNT), null, 2));

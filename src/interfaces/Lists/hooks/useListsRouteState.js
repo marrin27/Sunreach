@@ -27,9 +27,9 @@ export default function useListsRouteState({
   const handleOpenList = useCallback(
     (listId) => {
       closeListMenu();
-      onNavigatePath?.(buildListPath(listId));
+      rememberSnapshot({ activeListId: listId }, { markRemembered: true });
       setActiveListId(listId);
-      rememberSnapshot({ activeListId: listId, scrollTop: 0 });
+      onNavigatePath?.(buildListPath(listId));
     },
     [buildListPath, closeListMenu, onNavigatePath, rememberSnapshot, setActiveListId]
   );

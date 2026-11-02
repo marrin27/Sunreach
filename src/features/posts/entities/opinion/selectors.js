@@ -1,6 +1,7 @@
 import { normalizeUserHandle } from "../../../user/repositories/normalizers";
 import { toPublishedTimestamp } from "@/contracts/dateResolution";
 import { listPostDocuments, adaptPostDocumentToUiEntity } from "../../repositories/postDocument.repository.mock";
+import { isPublicPost } from "../../model/postVisibility";
 
 function normalizeForumToken(value) {
   return decodeURIComponent(String(value ?? "").trim().toLowerCase()).replace(/\+/g, "-");
@@ -13,7 +14,7 @@ function normalizeForumToken(value) {
  */
 function buildMockOpinions() {
   return listPostDocuments()
-    .filter((post) => post.type === "opinion")
+    .filter((post) => post.type === "opinion" && isPublicPost(post))
     .map(adaptPostDocumentToUiEntity);
 }
 

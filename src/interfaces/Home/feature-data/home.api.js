@@ -2,6 +2,7 @@ import http, { isMockApiMode } from "@/api/httpClient";
 import { buildMockNews } from "@/features/posts/entities/news";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
 import { buildPostListPath } from "@/features/posts/repositories/postPaginationApi";
+import { isPublicPost } from "@/features/posts/model/postVisibility";
 import { getCurrentUser } from "./home.data";
 import { HOME_LIMITS } from "./home.limits";
 
@@ -55,7 +56,7 @@ export async function listNews(options = {}) {
     throw new Error("Invalid posts response");
   }
 
-  return data.items.map(adaptPostItemToNews);
+  return data.items.filter(isPublicPost).map(adaptPostItemToNews);
 }
 
 /**

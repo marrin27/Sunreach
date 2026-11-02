@@ -1,4 +1,8 @@
-import { listPostDocuments } from "@/features/posts/repositories/postDocument.repository.mock";
+import {
+  adaptPostDocumentToUiEntity,
+  listPostDocuments,
+} from "@/features/posts/repositories";
+import { isPublicPost } from "@/features/posts/model/postVisibility";
 
 /**
  * Builds a deterministic numeric seed from a trend identifier.
@@ -34,7 +38,7 @@ export function buildTrendNews(trend) {
     return [];
   }
 
-  const canonicalNews = listPostDocuments().filter((post) => post.type === "news");
+  const canonicalNews = listPostDocuments().filter((post) => post.type === "news" && isPublicPost(post));
   if (!canonicalNews.length) {
     return [];
   }
@@ -46,7 +50,7 @@ export function buildTrendNews(trend) {
   // gets a stable but distinct slice without maintaining duplicate mock data.
   return Array.from({ length: Math.min(selectionSize, canonicalNews.length) }, (_, position) => {
     const index = (seed + position) % canonicalNews.length;
-    const baseNews = canonicalNews[index];
+    const baseNews = adaptPostDocumentToUiEntity(canonicalNews[index]);
 
     if (!baseNews) {
       return null;

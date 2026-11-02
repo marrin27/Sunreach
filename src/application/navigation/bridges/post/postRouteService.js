@@ -9,7 +9,7 @@ import { appendReturnToQuery, resolveSafeReturnPath } from "@/application/routin
 import { buildRouteTextToken } from "@/application/routing/textTokens";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { sanitizeRouteSegment } from "@/application/navigation/originViewPaths";
-import { getPostRouteParts, normalizePostType, normalizeRouteScope } from "@/features/posts/model/postRouteParams";
+import { normalizePostType, normalizeRouteScope } from "@/features/posts/model/postRouteParams";
 
 /**
  * Normalizes media route type values to the supported route tokens.
@@ -120,20 +120,37 @@ export function deriveScope({ entityType, entity = null, routeContext = null } =
 
   if (entity?.container) {
     if (entity.container.type === "forum") {
-      const forumId = entity.container.id ?? null;
-      if (!forumId) return null;
-      const forumSlug = buildRouteTextToken(String(forumId), {
-        lowercase: true,
-        normalizeDiacritics: true,
-        stripInvalidChars: true,
-      });
+      const forumRoute =
+        entity.forum?.routeId ||
+        entity.forum?.routeSlug ||
+        entity.forum?.slug ||
+        entity.forumRouteId ||
+        entity.forumRouteSlug ||
+        entity.container.routeId ||
+        null;
+      const forumTitle = entity.forum?.title || entity.forumTitle || entity.forumName || null;
+      const forumId = entity.forumId ?? entity.forum?.id ?? entity.container.id ?? null;
+      const forumSlug = forumRoute
+        ? String(forumRoute).trim().toLowerCase()
+        : forumTitle
+          ? buildRouteTextToken(String(forumTitle), {
+              lowercase: true,
+              normalizeDiacritics: true,
+              stripInvalidChars: true,
+            }).replace(/\+/g, "-")
+        : forumId
+          ? buildRouteTextToken(String(forumId), {
+              lowercase: true,
+              normalizeDiacritics: true,
+              stripInvalidChars: true,
+            }).replace(/\+/g, "-")
+          : null;
       if (!forumSlug) return null;
-      const forum = forumSlug.replace(/\+/g, "-");
       return {
-        forum,
+        forum: forumSlug,
         handle: entity.handle ?? entity.createdBy?.handle ?? null,
         scopeType: "forum",
-        ownerSlug: forum,
+        ownerSlug: forumSlug,
       };
     }
     if (entity.container.type === "user") {

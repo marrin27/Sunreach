@@ -175,6 +175,54 @@ describe("applyPostEntityMediaContract", () => {
     expect(result.attachments.media).toEqual([]);
   });
 
+  it("preserves primary metadata and removes only an attachment with the same identity", () => {
+    const primaryMedia = {
+      _id: "shared-media",
+      type: "video",
+      url: "https://example.com/shared.mp4",
+      alt: "Primary video",
+    };
+    const result = applyPostEntityMediaContract({
+      id: "news-1",
+      media: primaryMedia,
+      attachments: {
+        media: [
+          { ...primaryMedia },
+          {
+            _id: "different-media",
+            type: "image",
+            url: primaryMedia.url,
+            alt: "Separate attachment",
+          },
+        ],
+      },
+    });
+
+    expect(result.media).toMatchObject({
+      url: primaryMedia.url,
+      type: "video",
+      alt: "Primary video",
+    });
+    expect(result.attachments.media).toHaveLength(1);
+    expect(result.attachments.media[0].id).toBe("news-1-attachment-1");
+    expect(result.attachments.media[0]).toMatchObject({
+      url: primaryMedia.url,
+      type: "image",
+      alt: "Separate attachment",
+    });
+  });
+
+  it("uses object identity to remove a repeated attachment without an id", () => {
+    const primaryMedia = { url: "https://example.com/image.jpg" };
+    const result = applyPostEntityMediaContract({
+      id: "news-1",
+      media: primaryMedia,
+      attachments: { media: [primaryMedia] },
+    });
+
+    expect(result.attachments.media).toEqual([]);
+  });
+
   it("recursively normalizes pages", () => {
     const entity = {
       id: "news-1",

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { PostInteractionProvider } from "@/components/posts/behavior/context/PostInteractionContext";
@@ -16,7 +16,7 @@ import {
   readClientAuthUser,
 } from "@/application/auth/authSession";
 import { useAuthenticatedUser } from "@/application/auth/useAuthenticatedUser";
-import { createPostNavigationContract, createDisabledPostNavigationResult } from "@/application/navigation/bridges/post/postNavigationContract";
+import { createDisabledPostNavigationResult } from "@/application/navigation/bridges/post/postNavigationContract";
 
 function normalizeSectionPath(section) {
   const normalized = String(section ?? "").trim();
@@ -63,65 +63,111 @@ export default function BrowserRouteHost({ children }) {
   );
   const postContractLoadedRef = useRef(false);
 
-  const appShellValue = useMemo(() => {
-    const returnToParam = searchParams.get("returnTo");
-    const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
-    const activeSection = resolveActiveSection({
-      pathname,
-      state: location.state ?? null,
-      navigationContext: { returnTo: returnToParam, nonMediaReturnTo: returnToParam },
-    });
+  const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
+  const returnToParam = searchParams.get("returnTo");
 
-    return {
+  const activeSection = resolveActiveSection({
+    pathname,
+    state: location.state ?? null,
+    navigationContext: { returnTo: returnToParam, nonMediaReturnTo: returnToParam },
+  });
+
+  // Stable handlers that do not depend on pathname/search.
+  // These are memoized individually so a tab change (which mutates pathname)
+  // does not recreate every handler and force all useAppShell() consumers
+  // to re-render, which was causing the explore freeze.
+  const onNavigateSection = useCallback((section) => {
+    const targetPath = normalizeSectionPath(section);
+    if (targetPath) navigate(targetPath);
+  }, [navigate]);
+
+  const onLogout = useCallback(() => {
+    logoutAuthenticatedSession().finally(() => {
+      navigate(LOGIN_PATH);
+    });
+  }, [navigate]);
+
+  const onRequestAddPost = useCallback((payload = {}) => {
+    const composeQuery = payload?.presetPost ? `?compose=1&preset=${encodeURIComponent(JSON.stringify(payload.presetPost))}` : "?compose=1";
+    navigate(`${HOME_PATH}${composeQuery}`);
+  }, [navigate]);
+
+  const onOpenTrend = useCallback((trendId) => navigate(buildTrendPath(trendId)), [navigate]);
+
+  const onCloseTrend = useCallback(() => navigate(EXPLORE_PATH), [navigate]);
+
+  const onPendingSearchHandled = useCallback(() => setPendingSearchQuery(null), []);
+  const onPendingSearchInputHandled = useCallback(() => setPendingSearchInput(null), []);
+
+  // Handlers that depend on pathname/search — only recreated when those change.
+  const onOpenProfile = useCallback((profileOrEvent, maybeProfile) => {
+    const resolvedUser = resolveProfileFromOpenArgs(profileOrEvent, maybeProfile);
+    const currentPath = `${pathname}${search}`;
+    const targetProfilePath = buildProfileNavigationPath(resolvedUser, {
+      currentPath,
+      fallbackPath: HOME_PATH,
+    });
+    if (targetProfilePath) navigate(targetProfilePath);
+  }, [pathname, search, navigate]);
+
+  const onCloseProfile = useCallback(() => {
+    navigate(resolveSafeReturnPath(returnToParam, HOME_PATH), { replace: true });
+  }, [navigate, returnToParam]);
+
+  const onPrefillExploreSearch = useCallback((query) => {
+    const normalizedQuery = String(query ?? "").trim();
+    setPendingSearchInput(normalizedQuery || null);
+    navigate(EXPLORE_PATH);
+  }, [setPendingSearchInput, navigate]);
+
+  const onSubmitGlobalSearch = useCallback((query) => {
+    const normalizedQuery = String(query ?? "").trim();
+    setPendingSearchInput(null);
+    setPendingSearchQuery(normalizedQuery || null);
+    navigate(EXPLORE_PATH);
+  }, [setPendingSearchInput, setPendingSearchQuery, navigate]);
+
+  const isProfileNavActive =
+    Boolean(authenticatedUserId) &&
+    pathname.startsWith("/u/") &&
+    searchParams.get("userId") === authenticatedUserId;
+
+  const appShellValue = useMemo(
+    () => ({
       activeSection,
-      onNavigateSection: (section) => {
-        const targetPath = normalizeSectionPath(section);
-        if (targetPath) navigate(targetPath);
-      },
-      onLogout: () => {
-        logoutAuthenticatedSession().finally(() => {
-          navigate(LOGIN_PATH);
-        });
-      },
-      onRequestAddPost: (payload = {}) => {
-        const composeQuery = payload?.presetPost ? `?compose=1&preset=${encodeURIComponent(JSON.stringify(payload.presetPost))}` : "?compose=1";
-        navigate(`${HOME_PATH}${composeQuery}`);
-      },
-      onOpenProfile: (profileOrEvent, maybeProfile) => {
-        const resolvedUser = resolveProfileFromOpenArgs(profileOrEvent, maybeProfile);
-        const currentPath = `${pathname}${search}`;
-        const targetProfilePath = buildProfileNavigationPath(resolvedUser, {
-          currentPath,
-          fallbackPath: HOME_PATH,
-        });
-        if (targetProfilePath) navigate(targetProfilePath);
-      },
-      onCloseProfile: () => {
-        navigate(resolveSafeReturnPath(returnToParam, HOME_PATH), { replace: true });
-      },
-      isProfileNavActive:
-        Boolean(authenticatedUserId) &&
-        pathname.startsWith("/u/") &&
-        searchParams.get("userId") === authenticatedUserId,
-      onOpenTrend: (trendId) => navigate(buildTrendPath(trendId)),
-      onCloseTrend: () => navigate(EXPLORE_PATH),
+      onNavigateSection,
+      onLogout,
+      onRequestAddPost,
+      onOpenProfile,
+      onCloseProfile,
+      isProfileNavActive,
+      onOpenTrend,
+      onCloseTrend,
       pendingSearchQuery,
       pendingSearchInput,
-      onPendingSearchHandled: () => setPendingSearchQuery(null),
-      onPendingSearchInputHandled: () => setPendingSearchInput(null),
-      onPrefillExploreSearch: (query) => {
-        const normalizedQuery = String(query ?? "").trim();
-        setPendingSearchInput(normalizedQuery || null);
-        navigate(EXPLORE_PATH);
-      },
-      onSubmitGlobalSearch: (query) => {
-        const normalizedQuery = String(query ?? "").trim();
-        setPendingSearchInput(null);
-        setPendingSearchQuery(normalizedQuery || null);
-        navigate(EXPLORE_PATH);
-      },
-    };
-  }, [navigate, pathname, pendingSearchInput, pendingSearchQuery, search, searchParams, authenticatedUser, setIsAuthenticated]);
+      onPendingSearchHandled,
+      onPendingSearchInputHandled,
+      onPrefillExploreSearch,
+      onSubmitGlobalSearch,
+    }),
+    [
+      activeSection,
+      onNavigateSection,
+      onLogout,
+      onRequestAddPost,
+      onOpenProfile,
+      onCloseProfile,
+      isProfileNavActive,
+      onOpenTrend,
+      onCloseTrend,
+      pendingSearchQuery,
+      pendingSearchInput,
+      onPendingSearchHandled,
+      onPendingSearchInputHandled,
+      onPrefillExploreSearch,
+      onSubmitGlobalSearch,
+    ]
+  );
 
   useEffect(() => {
     if (postContractLoadedRef.current) return;
@@ -155,7 +201,14 @@ export default function BrowserRouteHost({ children }) {
         console.warn("Post navigation contract chunk failed to load; using disabled fallback", error);
         setPostNavigationContract(() => createDisabledPostNavigationContractFallback());
       });
-  }, [appShellValue.activeSection, navigate, authenticatedUser?.handle, authenticatedUser?.username]);
+  }, [
+    appShellValue.activeSection,
+    navigate,
+    authenticatedUser?.handle,
+    authenticatedUser?.username,
+    pathname,
+    search,
+  ]);
 
   return (
     <AppShellProvider value={appShellValue}>

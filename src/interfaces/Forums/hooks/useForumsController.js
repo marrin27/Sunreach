@@ -225,7 +225,6 @@ export default function useForumsController({
     setActiveForumId,
     setActiveTab,
     setForumContentVersion,
-    setForumLimitNotice,
     showFeedback,
   });
 

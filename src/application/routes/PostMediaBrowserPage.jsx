@@ -34,13 +34,17 @@ export default function PostMediaBrowserPage({
   const navigate = useClientNavigate();
   const location = useClientLocation();
   const pathname = location.pathname ?? "";
-  const [activeIndex, setActiveIndex] = useState(initialActiveIndex);
   const normalizedSearch = String(search ?? "");
-  const searchWithPrefix = normalizedSearch
-    ? normalizedSearch.startsWith("?")
-      ? normalizedSearch
-      : `?${normalizedSearch}`
+  const activeSearch = typeof location.search === "string" ? location.search : normalizedSearch;
+  const searchWithPrefix = activeSearch
+    ? activeSearch.startsWith("?")
+      ? activeSearch
+      : `?${activeSearch}`
     : "";
+  const [activeIndex, setActiveIndex] = useState(initialActiveIndex);
+  const [showComments, setShowComments] = useState(() => {
+    return new URLSearchParams(activeSearch.replace(/^\?/, "")).get("showComments") === "1";
+  });
 
   const handleClose = useCallback(() => {
     navigate(returnPath ?? HOME_PATH, { replace: true });
@@ -86,6 +90,30 @@ export default function PostMediaBrowserPage({
     [navigate, pathname, returnPath, searchWithPrefix]
   );
 
+  const handleToggleComments = useCallback(() => {
+    const nextIsVisible = !showComments;
+    setShowComments(nextIsVisible);
+
+    const searchParams = new URLSearchParams(searchWithPrefix.replace(/^\?/, ""));
+    if (nextIsVisible) {
+      searchParams.set("showComments", "1");
+    } else {
+      searchParams.delete("showComments");
+    }
+
+    const serializedSearch = searchParams.toString();
+    navigate(
+      serializedSearch ? `${pathname}?${serializedSearch}` : pathname,
+      { replace: true }
+    );
+  }, [navigate, pathname, searchWithPrefix, showComments]);
+
+  useEffect(() => {
+    const isVisible =
+      new URLSearchParams(activeSearch.replace(/^\?/, "")).get("showComments") === "1";
+    setShowComments(isVisible);
+  }, [activeSearch]);
+
   const handleNext = useCallback(() => {
     if (!mediaItems.length) return;
     setActiveIndex((prev) => (prev + 1) % mediaItems.length);
@@ -130,7 +158,8 @@ export default function PostMediaBrowserPage({
         }}
         DetailPanelComponent={detailPanelComponent}
         detailPanelProps={detailPanelProps}
-        showComments={false}
+        showComments={showComments}
+        onToggleComments={handleToggleComments}
         activeMediaState={
           activeMediaItem
             ? {

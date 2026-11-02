@@ -3,6 +3,7 @@ import { getOpinionById } from "@/features/posts/entities/opinion/selectors";
 import { getForumByRouteOrId, getForumNewsItems, getForumOpinionItems, getForumPublications } from "@/features/forums/repositories";
 import { getNewsById } from "./news-source";
 import { getHistoryNews } from "@/features/history/repositories/history.repository";
+import { isPublicPost } from "../model/postVisibility";
 
 /**
  * PostEntityResolver - Single source of truth for post entity resolution.
@@ -54,7 +55,7 @@ export class PostEntityResolver {
     const normalizedId = String(id).trim();
     const unifiedPost = this.#postsById.get(normalizedId) ?? this.#postsByPublicId.get(normalizedId);
     if (unifiedPost && unifiedPost.type === type) {
-      return adaptPostDocumentToUiEntity(unifiedPost);
+      return isPublicPost(unifiedPost) ? adaptPostDocumentToUiEntity(unifiedPost) : null;
     }
 
     if (type === "news") {
@@ -84,7 +85,7 @@ export class PostEntityResolver {
     const normalizedId = String(id).trim();
     const unifiedPost = this.#postsById.get(normalizedId) ?? this.#postsByPublicId.get(normalizedId);
     if (unifiedPost && unifiedPost.type === type) {
-      return adaptPostDocumentToUiEntity(unifiedPost);
+      return isPublicPost(unifiedPost) ? adaptPostDocumentToUiEntity(unifiedPost) : null;
     }
 
     if (type === "news") {

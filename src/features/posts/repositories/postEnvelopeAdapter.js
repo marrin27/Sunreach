@@ -14,7 +14,7 @@ function normalizePostForum(forum = null) {
     ...safeForum,
     id: String(safeForum.id ?? safeForum._id ?? ""),
     title: safeForum.title ?? "",
-    routeSlug: safeForum.routeSlug ?? "",
+    routeSlug: safeForum.routeSlug || safeForum.routeId || safeForum.slug || "",
     bannerUrl: safeForum.bannerUrl ?? null,
     bannerAlt: safeForum.bannerAlt ?? "",
   };
@@ -28,7 +28,7 @@ function normalizePostAuthor(author = null) {
 
   return {
     ...safeAuthor,
-    id: String(safeAuthor.id ?? safeAuthor._id ?? ""),
+    id: String(safeAuthor.id ?? safeAuthor._id ?? safeAuthor.userId ?? ""),
     displayName: safeAuthor.displayName ?? "",
     handle: safeAuthor.handle ?? "",
     avatarUrl: safeAuthor.avatarUrl ?? null,
@@ -56,10 +56,62 @@ function normalizePostStats(stats = {}) {
  */
 export function adaptPostEnvelopeItemToNews(item = {}) {
   const { initials: _legacyInitials, ...entity } = toObject(item?.entity);
-  const author = normalizePostAuthor(item?.author);
+  const authorCandidates = [
+    normalizePostAuthor(item?.author),
+    normalizePostAuthor(entity.author),
+    normalizePostAuthor(entity.createdBy),
+  ].filter(Boolean);
+  const firstValue = (...values) =>
+    values.find((value) => value !== null && value !== undefined && String(value).trim() !== "");
+  const authorId = firstValue(
+    entity.authorId,
+    entity.userId,
+    ...authorCandidates.map((candidate) => candidate.id)
+  );
+  const author = authorCandidates[0] ?? null;
   const publishedAt = entity.publishedAt ?? item.publishedAt ?? null;
   const entityId = String(entity.id ?? entity._id ?? item.entityId ?? "");
   const publicId = String(entity.publicId ?? item.publicId ?? "");
+  const pages = Array.isArray(entity.pages)
+    ? entity.pages
+    : Array.isArray(entity.newsData?.pages)
+      ? entity.newsData.pages
+      : Array.isArray(entity.opinionData?.pages)
+        ? entity.opinionData.pages
+        : [];
+  const normalizePage = (page = {}) => {
+    const pageAuthor =
+      normalizePostAuthor(page.author) ??
+      normalizePostAuthor(page.createdBy);
+    const pageAuthorId = firstValue(
+      page.authorId,
+      page.userId,
+      pageAuthor?.id,
+      authorId
+    );
+
+    return {
+      ...page,
+      ...(pageAuthor ? { author: pageAuthor } : author ? { author } : {}),
+      ...(pageAuthorId ? { authorId: String(pageAuthorId) } : {}),
+      displayName:
+        firstValue(pageAuthor?.displayName, page.displayName, author?.displayName, entity.displayName) ?? "",
+      handle:
+        firstValue(pageAuthor?.handle, page.handle, author?.handle, entity.handle) ?? "",
+      avatarUrl:
+        firstValue(
+          pageAuthor?.avatarUrl,
+          pageAuthor?.avatar,
+          page.avatarUrl,
+          page.avatar,
+          author?.avatarUrl,
+          entity.avatarUrl,
+          entity.avatar
+        ) ?? null,
+    };
+  };
+  const reputation =
+    entity.reputation ?? entity.newsData?.reputation ?? item.reputation;
 
   return normalizeNewsShape({
     ...entity,
@@ -69,20 +121,44 @@ export function adaptPostEnvelopeItemToNews(item = {}) {
     publicId,
     type: entity.type ?? item.entityType ?? "news",
     publishedAt,
-    displayName: entity.displayName ?? author?.displayName ?? "",
-    handle: entity.handle ?? author?.handle ?? "",
-    avatarUrl: entity.avatarUrl ?? author?.avatarUrl ?? null,
-    isVerified: entity.isVerified ?? author?.isVerified ?? false,
-    authorId: entity.authorId ?? author?.id ?? "",
-    createdBy: entity.createdBy ?? author,
+    ...(reputation !== undefined ? { reputation } : {}),
+    ...((entity.reputationStatus ?? entity.newsData?.reputationStatus ?? item.reputationStatus) !== undefined
+      ? { reputationStatus: entity.reputationStatus ?? entity.newsData?.reputationStatus ?? item.reputationStatus }
+      : {}),
+    ...((entity.trustStatus ?? entity.newsData?.trustStatus ?? item.trustStatus) !== undefined
+      ? { trustStatus: entity.trustStatus ?? entity.newsData?.trustStatus ?? item.trustStatus }
+      : {}),
+    ...((entity.reputationUpdatedAt ?? entity.newsData?.reputationUpdatedAt ?? item.reputationUpdatedAt) !== undefined
+      ? {
+          reputationUpdatedAt:
+            entity.reputationUpdatedAt ?? entity.newsData?.reputationUpdatedAt ?? item.reputationUpdatedAt,
+        }
+      : {}),
+    ...((entity.trustUpdatedAt ?? entity.newsData?.trustUpdatedAt ?? item.trustUpdatedAt) !== undefined
+      ? {
+          trustUpdatedAt:
+            entity.trustUpdatedAt ?? entity.newsData?.trustUpdatedAt ?? item.trustUpdatedAt,
+        }
+      : {}),
+    displayName: firstValue(
+      ...authorCandidates.map((candidate) => candidate.displayName),
+      entity.displayName
+    ) ?? "",
+    handle: firstValue(
+      ...authorCandidates.map((candidate) => candidate.handle),
+      entity.handle,
+      typeof entity.createdBy === "string" ? entity.createdBy : null
+    ) ?? "",
+    avatarUrl: firstValue(
+      ...authorCandidates.map((candidate) => candidate.avatarUrl),
+      entity.avatarUrl,
+      entity.avatar
+    ) ?? null,
+    isVerified: authorCandidates.find((candidate) => candidate.isVerified)?.isVerified ?? entity.isVerified ?? false,
+    authorId: String(authorId ?? ""),
+    createdBy: entity.createdBy && typeof entity.createdBy === "object" ? entity.createdBy : author,
     tone: entity.tone ?? entity.newsData?.tone ?? "",
-    pages: Array.isArray(entity.pages)
-      ? entity.pages
-      : Array.isArray(entity.newsData?.pages)
-        ? entity.newsData.pages
-        : Array.isArray(entity.opinionData?.pages)
-          ? entity.opinionData.pages
-          : [],
+    pages: pages.map(normalizePage),
     stats: normalizePostStats(entity.stats),
     forum: normalizePostForum(item.forum ?? entity.forum),
   });

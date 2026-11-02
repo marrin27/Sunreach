@@ -16,6 +16,7 @@ describe("getAllOpinions", () => {
     opinions.forEach((opinion) => {
       expect(opinion.id).toBeTruthy();
       expect(opinion.type).toBe("opinion");
+      expect(["inactive", "draft", "removed"]).not.toContain(opinion.status);
     });
   });
 });

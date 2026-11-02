@@ -20,6 +20,7 @@ import { normalizeNotificationShape } from "@/contracts/normalizers";
 import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
 import { resolveUserByHandle, hydrateUserEntry } from "../../user/repositories/selectors";
 import { resolveOccurredAt } from "@/contracts/dateResolution";
+import { filterPublicPosts, isPublicPost } from "@/features/posts/model/postVisibility";
 
 /**
  * Finds a news item by id in a provided collection.
@@ -79,7 +80,9 @@ function findReply(comment, replyId) {
 function resolveNotificationPayload(template, news) {
   const canonicalPost = getCanonicalPostById(template.source?.postId);
   const sourceNews = canonicalPost
-    ? adaptCanonicalPostToMockNews(canonicalPost)
+    ? isPublicPost(canonicalPost)
+      ? adaptCanonicalPostToMockNews(canonicalPost)
+      : null
     : findNews(news, template.source?.newsId);
 
   if (template.source?.kind === "reply") {
@@ -182,7 +185,7 @@ export function listNotificationNews() {
     mockResolver: getNotificationNews,
     validate: isArrayPayload,
     domain: "notifications",
-  });
+  }).then(filterPublicPosts);
 }
 
 /**

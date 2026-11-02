@@ -33,6 +33,35 @@ function inferMediaType(candidate, resolvedUrl) {
   return "image";
 }
 
+function getMediaIdentity(candidate) {
+  if (!isObject(candidate)) {
+    return null;
+  }
+
+  if (typeof candidate._id === "string" && candidate._id) {
+    return `media:${candidate._id}`;
+  }
+
+  if (typeof candidate.id === "string" && candidate.id) {
+    return `media:${candidate.id}`;
+  }
+
+  return null;
+}
+
+function getMediaCandidates(input) {
+  return Array.isArray(input) ? input : input ? [input] : [];
+}
+
+function isSameMedia(first, second) {
+  if (isObject(first) && first === second) {
+    return true;
+  }
+
+  const firstIdentity = getMediaIdentity(first);
+  return firstIdentity !== null && firstIdentity === getMediaIdentity(second);
+}
+
 export function resolveMediaUrl(candidate) {
   if (!isObject(candidate)) {
     throw new Error("Media candidate must be an object with a `url` field");
@@ -81,7 +110,10 @@ export function normalizeMediaCollection(input, options = {}) {
       if (typeof idFactory === "function") {
         itemOptions.id = idFactory(candidate, index);
       }
-      return normalizeMediaItem(candidate, itemOptions);
+      // Legacy URL strings are promoted to a media object so the contract can normalize them.
+      const normalizedCandidate =
+        typeof candidate === "string" ? { url: candidate } : candidate;
+      return normalizeMediaItem(normalizedCandidate, itemOptions);
     })
     .filter(Boolean);
 }
@@ -160,17 +192,28 @@ export function applyPostEntityMediaContract(entity) {
   }
 
   const idPrefix = entity.id ?? "item";
-  const rootMedia = normalizeMediaCollection(entity.media, {
+  const rootCandidates = getMediaCandidates(entity.media);
+  const attachmentCandidates = getMediaCandidates(entity.attachments?.media);
+  const rootMedia = normalizeMediaCollection(rootCandidates, {
     idFactory: (_, index) =>
       index === 0 ? `${idPrefix}-media-main` : `${idPrefix}-media-${index}`,
     defaultAlt: "Contenido adjunto",
   });
-  const attachmentMedia = normalizeMediaCollection(entity.attachments?.media ?? [], {
+  const attachmentMedia = normalizeMediaCollection(attachmentCandidates, {
     idFactory: (_, index) => `${idPrefix}-attachment-${index}`,
     defaultAlt: "Contenido adjunto",
-  });
+  }).filter(
+    (_, index) =>
+      !rootCandidates.some((rootCandidate) =>
+        isSameMedia(rootCandidate, attachmentCandidates[index])
+      )
+  );
 
-  const [primary = null, ...attachments] = [...rootMedia, ...attachmentMedia];
+  // The legacy root `media` URL repeats an attachment; keep the attachment copy,
+  // because it carries type, alt and id.
+  const attachmentUrls = new Set(attachmentMedia.map((item) => item.url));
+  const uniqueRootMedia = rootMedia.filter((item) => !attachmentUrls.has(item.url));
+  const [primary = null, ...rest] = [...uniqueRootMedia, ...attachmentMedia];
 
   const rawPages = entity.pages ?? entity.newsData?.pages ?? entity.opinionData?.pages ?? [];
 
@@ -179,7 +222,7 @@ export function applyPostEntityMediaContract(entity) {
     media: primary,
     attachments: {
       ...(entity.attachments ?? {}),
-      media: attachments,
+      media: rest,
     },
     pages: Array.isArray(rawPages)
       ? rawPages.map((page) => applyPostEntityMediaContract(page))

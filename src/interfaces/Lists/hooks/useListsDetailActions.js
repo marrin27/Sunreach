@@ -52,6 +52,7 @@ export default function useListsDetailActions({
   editingList,
   isCreatingList,
   onNavigatePath,
+  overviewScrollTop = 0,
   removeList,
   rememberSnapshot,
   selectedListIds,
@@ -79,15 +80,23 @@ export default function useListsDetailActions({
 
   const handleBackToOverview = useCallback(() => {
     closeListMenu();
-    onNavigatePath?.(buildListPath());
+    rememberSnapshot(
+      {
+        activeListId: null,
+        selectedNewsId: null,
+        addingNewsForList: null,
+        scrollTop: overviewScrollTop,
+      },
+      { markRemembered: true }
+    );
     setActiveListId(null);
     setSelectedNewsId(null);
     setLocalAddingNewsForList(null);
     setLocalSelectedAddNewsNews(null);
     setAddingNewsForList?.(null);
     setSelectedAddNewsNews?.(null);
-    rememberSnapshot({ activeListId: null, selectedNewsId: null, addingNewsForList: null });
-  }, [closeListMenu, onNavigatePath, rememberSnapshot, setActiveListId, setAddingNewsForList, setSelectedAddNewsNews, setSelectedNewsId]);
+    onNavigatePath?.(buildListPath());
+  }, [closeListMenu, onNavigatePath, overviewScrollTop, rememberSnapshot, setActiveListId, setAddingNewsForList, setSelectedAddNewsNews, setSelectedNewsId]);
 
   const handleAddNewsToList = useCallback(
     (list) => {

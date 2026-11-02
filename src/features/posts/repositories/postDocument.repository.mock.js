@@ -6,6 +6,7 @@ import { computePostStatsFields } from "@/dataSource/postStatsFields";
 import { toArray } from "@/dataSource/collectionUtils";
 import { buildNewsReputation } from "../entities/news/normalizers";
 import { getPostRouteParts, normalizePostType, normalizeRouteScope } from "../model/postRouteParams";
+import { isPublicPost } from "../model/postVisibility";
 
 const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
 const forumsBySlug = new Map(forumsCollection.map((forum) => [forum.routeSlug, forum]));
@@ -64,6 +65,7 @@ export function findPostByRoute({ scope, ownerSlug, postType, publicId } = {}) {
   return (
     postsCollection.find(
       (post) =>
+        isPublicPost(post) &&
         post.type === normalizedPostType &&
         post.publicId === normalizedPublicId &&
         post.container?.type === (normalizedScope === "u" ? "user" : "forum") &&
@@ -78,7 +80,7 @@ export function findPostByIdOrPublicId(type, idOrPublicId) {
   if (!normalizedPostType || !normalizedId) return null;
 
   const post = postsById.get(normalizedId) ?? postsByPublicId.get(normalizedId);
-  if (post && post.type === normalizedPostType) {
+  if (post && post.type === normalizedPostType && isPublicPost(post)) {
     return post;
   }
   return null;

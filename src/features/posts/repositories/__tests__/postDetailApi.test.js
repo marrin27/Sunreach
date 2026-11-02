@@ -6,13 +6,19 @@ jest.mock("@/api/httpClient", () => ({
   default: {
     get: jest.fn(),
   },
+  getApiBaseUrl: jest.fn(() => "http://localhost:8000/api/v1"),
   isMockApiMode: jest.fn(),
 }));
 
 describe("post detail api compatibility", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    sessionStorage.clear();
     isMockApiMode.mockReturnValue(false);
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   it("builds the canonical backend detail path", () => {
@@ -55,7 +61,24 @@ describe("post detail api compatibility", () => {
           _id: "comment-1",
           postId: "post-1",
           authorId: "user-2",
+          author: {
+            _id: "user-2",
+            displayName: "Comment Author",
+            handle: "@comment-author",
+            avatarUrl: "comment-author.jpg",
+          },
           text: "comment",
+          replies: [
+            {
+              _id: "reply-1",
+              createdBy: {
+                userId: "user-3",
+                displayName: "Reply Author",
+                handle: "@reply-author",
+              },
+              text: "reply",
+            },
+          ],
           likes: 1,
           dislikes: 0,
           publishedAt: "2026-05-31T08:00:00.000Z",
@@ -101,6 +124,16 @@ describe("post detail api compatibility", () => {
           expect.objectContaining({
             id: "comment-1",
             text: "comment",
+            displayName: "Comment Author",
+            handle: "@comment-author",
+            avatarUrl: "comment-author.jpg",
+            replies: [
+              expect.objectContaining({
+                id: "reply-1",
+                authorId: "user-3",
+                displayName: "Reply Author",
+              }),
+            ],
           }),
         ],
       }),

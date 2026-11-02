@@ -3,6 +3,7 @@ import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postE
 import { resolveUserByHandle } from "@/features/user/repositories";
 import { normalizeUserShape } from "@/contracts";
 import { isObjectPayload } from "@/api/apiRepository";
+import { isPublicPost } from "@/features/posts/model/postVisibility";
 
 function mapUserDetailPayload(payload) {
   if (!isObjectPayload(payload) || !isObjectPayload(payload.user)) {
@@ -12,7 +13,7 @@ function mapUserDetailPayload(payload) {
   return normalizeUserShape({
     ...payload.user,
     timeline: Array.isArray(payload.recentNews)
-      ? payload.recentNews.map(adaptPostEnvelopeItemToNews)
+      ? payload.recentNews.filter(isPublicPost).map(adaptPostEnvelopeItemToNews)
       : [],
     hasMoreNews: payload.hasMoreNews === true,
     recentNewsLimit: Number(payload.recentNewsLimit ?? 0),

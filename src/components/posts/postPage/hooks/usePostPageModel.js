@@ -8,6 +8,12 @@ import {
   normalizeMediaCollection,
 } from "../media/normalizeMediaItem";
 
+function firstNonEmptyValue(...values) {
+  return values.find(
+    (value) => value !== null && value !== undefined && String(value).trim() !== ""
+  );
+}
+
 /**
  * Layer 2 of the post-page contract: entity to render-model derivation.
  *
@@ -60,28 +66,69 @@ export default function usePostPageModel({
       return null;
     }
 
-    const displayName =
-      entity.displayName ?? entity.author?.displayName ?? entity.createdBy?.displayName ?? "";
-    const handle =
-      entity.handle ?? entity.author?.handle ?? entity.createdBy?.handle ?? "";
-    const avatarUrl =
-      entity.avatarUrl ??
-      entity.avatar ??
-      entity.author?.avatarUrl ??
-      entity.author?.avatar ??
-      entity.createdBy?.avatarUrl ??
-      entity.createdBy?.avatar ??
-      "";
+    const author = entity.author ?? entity.createdBy ?? {};
+    const authorId = firstNonEmptyValue(
+      authorOverride?.userId,
+      authorOverride?.id,
+      authorOverride?._id,
+      entity.authorId,
+      entity.author?.userId,
+      entity.author?.id,
+      entity.author?._id,
+      entity.createdBy?.userId,
+      entity.createdBy?.id,
+      entity.createdBy?._id,
+      entity.userId
+    );
 
     const resolvedUser = authorOverride
       ? null
-      : getUserByIdOrHandle(entity.authorId ?? entity.createdBy?._id ?? entity._id, entity);
+      : getUserByIdOrHandle(authorId, entity);
 
-    const profile = resolvedUser ?? entity;
+    const profileSource = authorOverride ?? resolvedUser ?? author;
+    const displayName = firstNonEmptyValue(
+      authorOverride?.displayName,
+      entity.author?.displayName,
+      entity.createdBy?.displayName,
+      entity.displayName,
+      resolvedUser?.displayName,
+      profileSource?.displayName
+    ) ?? "";
+    const handle = firstNonEmptyValue(
+      authorOverride?.handle,
+      entity.author?.handle,
+      entity.createdBy?.handle,
+      entity.handle,
+      resolvedUser?.handle,
+      profileSource?.handle
+    ) ?? "";
+    const avatarUrl = firstNonEmptyValue(
+      authorOverride?.avatarUrl,
+      authorOverride?.avatar,
+      entity.author?.avatarUrl,
+      entity.author?.avatar,
+      entity.createdBy?.avatarUrl,
+      entity.createdBy?.avatar,
+      entity.avatarUrl,
+      entity.avatar,
+      resolvedUser?.avatarUrl,
+      resolvedUser?.avatar,
+      profileSource?.avatarUrl,
+      profileSource?.avatar
+    ) ?? "";
+    const profile = {
+      ...(profileSource && typeof profileSource === "object" ? profileSource : {}),
+      ...(authorId ? { id: String(authorId), userId: String(authorId), authorId: String(authorId) } : {}),
+      displayName,
+      handle,
+      avatarUrl,
+    };
 
     return {
-      displayName: profile?.displayName ?? displayName,
-      handle: profile?.handle ?? handle,
+      id: authorId ? String(authorId) : "",
+      authorId: authorId ? String(authorId) : "",
+      displayName,
+      handle,
       avatarUrl,
       profile,
     };

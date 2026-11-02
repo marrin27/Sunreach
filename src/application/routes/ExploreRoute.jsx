@@ -11,6 +11,24 @@ import { EXPLORE_PATH } from "@/application/routing/paths";
 import { buildTrendPath } from "@/application/routing/viewPaths";
 
 /**
+ * Wraps the Explore page with its data provider.
+ *
+ * Defined at module scope so its component identity stays stable between
+ * renders; defining it inside the route component would remount the whole
+ * Explore subtree on every render.
+ *
+ * @param {object} props Props forwarded to `ExplorePage`.
+ * @returns {JSX.Element} Explore page inside `ExploreDataProvider`.
+ */
+function ExplorePageWithProvider(props) {
+  return (
+    <ExploreDataProvider>
+      <ExplorePage {...props} />
+    </ExploreDataProvider>
+  );
+}
+
+/**
  * Hydrates Explore memory and tab state into its scoped route.
  *
  * @param {Object} props - Route props.
@@ -39,12 +57,6 @@ export function ExploreViewRouteView({
 
   const resolvedMemory = restoreSnapshot ? { ...memory, ...restoreSnapshot } : memory;
   const resolvedTab = tab ?? resolvedMemory.activeTab;
-
-  const ExplorePageWithProvider = (props) => (
-    <ExploreDataProvider>
-      <ExplorePage {...props} />
-    </ExploreDataProvider>
-  );
 
   return (
     <ScopedViewRoute

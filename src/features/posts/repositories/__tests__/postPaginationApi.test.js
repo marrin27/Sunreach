@@ -1,8 +1,9 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 import {
-  buildCommentRepliesPath,
+  buildPostCommentRepliesPath,
   buildPostCommentsPath,
   buildPostListPath,
+  fetchPostPage,
   fetchPostCommentRepliesPage,
   fetchPostParentCommentsPage,
 } from "../postPaginationApi";
@@ -32,6 +33,40 @@ describe("post pagination api", () => {
     ).toBe("/posts?source=forums&limit=25&types=news&types=opinion&cursor=next-1");
   });
 
+  it("filters explicitly non-public posts from backend feed pages", async () => {
+    http.get.mockResolvedValue({
+      items: [
+        {
+          entityType: "news",
+          entityId: "published-id",
+          publicId: "published-public-id",
+          entity: { status: "published", text: "Public" },
+        },
+        {
+          entityType: "news",
+          entityId: "draft-id",
+          publicId: "draft-public-id",
+          entity: { status: "draft", text: "Draft" },
+        },
+        {
+          entityType: "news",
+          entityId: "removed-id",
+          publicId: "removed-public-id",
+          status: "removed",
+          entity: { text: "Removed" },
+        },
+      ],
+      nextCursor: "next-page",
+      hasMore: true,
+    });
+
+    const page = await fetchPostPage({ source: "users" });
+
+    expect(page.items.map(({ publicId }) => publicId)).toEqual(["published-public-id"]);
+    expect(page.nextCursor).toBe("next-page");
+    expect(page.hasMore).toBe(true);
+  });
+
   it("builds parent comment page paths from canonical post routes", () => {
     expect(
       buildPostCommentsPath(
@@ -51,7 +86,7 @@ describe("post pagination api", () => {
 
   it("builds specific comment reply page paths", () => {
     expect(
-      buildCommentRepliesPath(
+      buildPostCommentRepliesPath(
         {
           scope: "f",
           ownerSlug: "tech",
@@ -134,7 +169,8 @@ describe("post pagination api", () => {
     expect(page.hasMore).toBe(false);
     expect(page.items[0]).toMatchObject({
       id: "reply-1",
-      publishedAt: "2026-05-31T08:05:00.000Z",
+      publishedAt: null,
+      updatedAt: "2026-05-31T08:05:00.000Z",
     });
   });
 });

@@ -1,6 +1,7 @@
 import PostRouteService from "../postRouteService";
 import { adaptPostDocumentToUiEntity } from "@/features/posts/repositories/postDocument.repository.mock";
 import { getPostRouteParts } from "@/features/posts/model/postRouteParams";
+import { CANONICAL_USERS } from "@/dataSource/canonicalUsers";
 
 const entity = {
   id: "news-1",
@@ -10,12 +11,13 @@ const entity = {
 
 describe("PostRouteService", () => {
   it("builds canonical post routes from container and publicId", () => {
+    const userId = CANONICAL_USERS[0]._id;
     const post = adaptPostDocumentToUiEntity({
       _id: "test-1",
       publicId: "test-public-id",
       type: "news",
-      authorId: "796c93fbe5e92a9c963d8a26",
-      container: { type: "user", id: "796c93fbe5e92a9c963d8a26" },
+      authorId: userId,
+      container: { type: "user", id: userId },
       text: "test",
       attachments: { links: [], media: [] },
       stats: { likes: 0, dislikes: 0, comments: 0, reposts: 0, views: 0 },
@@ -69,6 +71,22 @@ describe("PostRouteService", () => {
         },
       })
     ).toBe("/f/ciberseguridad/opinion/P91xQa2");
+  });
+
+  it("uses a forum title when the backend omits its route slug", () => {
+    expect(
+      PostRouteService.buildDetailPath({
+        entityType: "news",
+        entityId: "A7x92LpQ",
+        entity: {
+          id: "A7x92LpQ",
+          publicId: "A7x92LpQ",
+          type: "news",
+          container: { type: "forum", id: "forum-database-id" },
+          forum: { id: "forum-database-id", title: "Test Forum", routeSlug: "" },
+        },
+      })
+    ).toBe("/f/test-forum/news/A7x92LpQ");
   });
 
   it("parses canonical post detail and media routes", () => {
@@ -206,6 +224,23 @@ describe("PostRouteService", () => {
       scopeType: "forum",
       ownerSlug: "forum-tech",
     });
+  });
+
+  it("uses a forum route slug instead of the forum database ID", () => {
+    expect(
+      PostRouteService.buildDetailPath({
+        entityType: "news",
+        entityId: "forum-news-1",
+        entity: {
+          container: { type: "forum", id: "forum-database-id" },
+          forumId: "forum-database-id",
+          forum: {
+            id: "forum-database-id",
+            routeId: "community+sports",
+          },
+        },
+      })
+    ).toBe("/f/community+sports/news/forum-news-1");
   });
 
   it("overrides self-derived scope when an explicit routeContext is provided (regression)", () => {

@@ -14,6 +14,7 @@ describe("buildMockNews", () => {
       expect(item.type).toBe("news");
       expect(item.displayName).toBeTruthy();
       expect(item.handle).toBeTruthy();
+      expect(["draft", "removed"]).not.toContain(item.status);
     });
   });
 

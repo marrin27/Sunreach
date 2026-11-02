@@ -16,6 +16,18 @@ describe("resolveMediaSelection", () => {
     expect(result.mediaItems).toHaveLength(2);
   });
 
+  it("resolves card-generated media IDs when route media IDs differ", () => {
+    const entity = { id: "news-1", media: [{ id: "source-id-1" }, { id: "source-id-2" }] };
+
+    const result = resolveMediaSelection({
+      entityType: "news",
+      entity,
+      mediaId: "news-1-media-1",
+    });
+
+    expect(result.activeIndex).toBe(1);
+  });
+
   it("Also works for opinion type entities.", () => {
     const entity = { id: "op-1", media: [{ id: "m1" }] };
 

@@ -22,7 +22,6 @@ export function getInitials(name = "") {
  * @returns {string} UI-safe handle with a leading @.
  */
 export function formatDisplayHandle(handle = "") {
-  const safeHandle = String(handle ?? "").trim();
-  if (!safeHandle) return "";
-  return safeHandle.startsWith("@") ? safeHandle : `@${safeHandle}`;
+  const safeHandle = String(handle ?? "").trim().replace(/^@+/, "");
+  return safeHandle ? `@${safeHandle}` : "";
 }

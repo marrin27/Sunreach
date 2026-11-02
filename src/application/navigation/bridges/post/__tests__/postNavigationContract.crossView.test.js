@@ -200,6 +200,77 @@ describe("postNavigationContract cross-view regression", () => {
     );
   });
 
+  it("uses the forum route slug when forum metadata contains both slug and database ID", async () => {
+    const { contract, navigateToPath } = setup("forums");
+
+    await contract.openPostDetail({
+      entityType: "news",
+      entity: {
+        id: "forum-news-88",
+        forumId: "forum-database-id",
+        forum: {
+          id: "forum-database-id",
+          routeId: "community+sports",
+        },
+        container: { type: "forum", id: "forum-database-id" },
+      },
+    });
+
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("/f/community+sports/news/forum-news-88"),
+      expect.objectContaining({ state: expect.any(Object) })
+    );
+  });
+
+  it("uses a post's public route id instead of its database id", async () => {
+    const { contract, navigateToPath } = setup("Home");
+    postEntityResolver.resolveScoped.mockResolvedValueOnce({
+      id: "database-post-id",
+      entityId: "database-post-id",
+      type: "news",
+      handle: "@tu_redaccion",
+      container: { type: "user", id: "user-1" },
+    });
+
+    await contract.openPostDetail({
+      entityType: "news",
+      entity: {
+        id: "public-route-id",
+        entityId: "database-post-id",
+        handle: "@tu_redaccion",
+      },
+    });
+
+    expect(postEntityResolver.resolveScoped).toHaveBeenLastCalledWith(
+      "news",
+      "database-post-id",
+      null
+    );
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("/u/tu_redaccion/news/public-route-id"),
+      expect.any(Object)
+    );
+  });
+
+  it("uses the forum title when route slug fields are empty", async () => {
+    const { contract, navigateToPath } = setup("forums");
+
+    await contract.openPostDetail({
+      entityType: "news",
+      entity: {
+        id: "forum-news-89",
+        forumId: "forum-database-id",
+        forum: { id: "forum-database-id", title: "Test Forum", routeSlug: "" },
+        container: { type: "forum", id: "forum-database-id" },
+      },
+    });
+
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringContaining("/f/test-forum/news/forum-news-89"),
+      expect.any(Object)
+    );
+  });
+
   it("falls back to author scope when Forums has no forum metadata as a controlled fallback", async () => {
     const { contract, navigateToPath } = setup("forums");
 

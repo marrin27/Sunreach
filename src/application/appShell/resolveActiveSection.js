@@ -1,4 +1,17 @@
 import { resolveNavigationSectionIdFromPath } from "@/application/navigation/sections";
+
+function isPostDetailOrMediaPath(pathname) {
+  const segments = String(pathname ?? "")
+    .split("?")[0]
+    .split("/")
+    .filter(Boolean);
+
+  return (
+    (segments.length === 4 || segments.length === 6) &&
+    ["u", "f"].includes(segments[0]) &&
+    ["news", "opinion"].includes(segments[2])
+  );
+}
 /**
  * Resolves the sidebar active section for a route.
  *
@@ -15,6 +28,19 @@ import { resolveNavigationSectionIdFromPath } from "@/application/navigation/sec
  * @returns {string} Active section id.
  */
 export default function resolveActiveSection({ pathname = "", state = null, navigationContext = null }) {
+  if (isPostDetailOrMediaPath(pathname)) {
+    const originPath =
+      navigationContext?.nonMediaReturnTo ??
+      navigationContext?.returnTo ??
+      state?.detailOrigin?.originPath ??
+      "";
+    return (
+      state?.sidebarSection ??
+      resolveNavigationSectionIdFromPath(originPath) ??
+      ""
+    );
+  }
+
   if (pathname.startsWith("/u/")) {
     if (state?.profileEntryPoint === "sidebar-menu") {
       return "profile";

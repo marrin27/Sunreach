@@ -35,6 +35,7 @@ describe("fetchProfilePage", () => {
           entityId: "news-1",
           publishedAt: "2026-05-22T10:00:00.000Z",
           entity: {
+            status: "published",
             text: "Recent news",
           },
           author: {
@@ -43,6 +44,12 @@ describe("fetchProfilePage", () => {
             handle: "@BilbaoVigilante",
             initials: "AB",
           },
+        },
+        {
+          entityType: "news",
+          entityId: "draft-news",
+          publicId: "draft-public-id",
+          entity: { status: "draft", text: "Not public" },
         },
       ],
       hasMoreNews: true,

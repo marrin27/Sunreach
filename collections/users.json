@@ -1,8 +1,8 @@
 [
   {
-    "_id": "796c93fbe5e92a9c963d8a26",
+    "_id": "847dbd5bd4ffc136fea0e2e2",
     "displayName": "Dailyobject",
-    "handle": "@Dailyobject",
+    "handle": "Dailyobject",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/10/9bc376f65f83ad6a82b5a902905c57b4.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/05/a0c973b92e4f27b7de7da0ff6a4819ec.jpg",
@@ -35,9 +35,9 @@
     "isActive": true
   },
   {
-    "_id": "2288170b87742cac71f4b405",
+    "_id": "536ef68d6d6751de5b051561",
     "displayName": "Monitortackle Collective",
-    "handle": "@Monitortackle",
+    "handle": "Monitortackle",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/10/2264d6ac610fccdc1bf017f0cb2b294f.jpg",
     "isVerified": false,
     "coverImage": null,
@@ -73,9 +73,9 @@
     "isActive": true
   },
   {
-    "_id": "652b340ac02306825b139245",
+    "_id": "6be11f62ccfb1a1c256b23a8",
     "displayName": "Gridprinter Network",
-    "handle": "@Gridprinter",
+    "handle": "Gridprinter",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/03/ac2f9d4617413352da4ead3825cba5d1.jpg",
     "isVerified": true,
     "coverImage": null,
@@ -105,9 +105,9 @@
     "isActive": true
   },
   {
-    "_id": "90149d4c005865ee495922f9",
+    "_id": "7dbac23a6f669340a1d09104",
     "displayName": "Forumskeleton Collective",
-    "handle": "@Forumskeleton",
+    "handle": "Forumskeleton",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/09/6121b0c6d789e67cfffbf3256e6f9d85.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/05/ccfb88434cc6f4b3debb8d80f517acc3.jpg",
@@ -137,9 +137,9 @@
     "isActive": false
   },
   {
-    "_id": "a8952a4ac120597e2e7220e6",
+    "_id": "573f0938f50513a51aa82288",
     "displayName": "Signalbasket Community",
-    "handle": "@Signalbasket",
+    "handle": "Signalbasket",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/06/4f579d22ec758174111ea3d2f4c732d7.jpg",
@@ -172,9 +172,9 @@
     "isActive": true
   },
   {
-    "_id": "1b0d5d95216687e6d6d32ad6",
+    "_id": "73524899bc37bf5d51ba67b5",
     "displayName": "Mobilityrequest Community",
-    "handle": "@Mobilityrequest",
+    "handle": "Mobilityrequest",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/08/5aff465d98ee469b985020e191159d44.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/08/8cc35914b99e97420d0ca6c531568f0e.jpg",
@@ -206,9 +206,9 @@
     "isActive": true
   },
   {
-    "_id": "b2f82e67447f2a6a36da5f43",
+    "_id": "009389d6b1336d7e6ae41843",
     "displayName": "Climateslide Collective",
-    "handle": "@Climateslide",
+    "handle": "Climateslide",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/10/7dfeb3a3b3ce6f82d364c464423c933f.jpg",
     "isVerified": true,
     "coverImage": null,
@@ -245,9 +245,9 @@
     "isActive": true
   },
   {
-    "_id": "f2bba62c6982c775e067e427",
+    "_id": "24eff07b0fdc3d13968d0abf",
     "displayName": "Relieffinding",
-    "handle": "@Relieffinding",
+    "handle": "Relieffinding",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/10/544de8fcc0a62b10e3d52c92726a4e03.jpg",
     "isVerified": true,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/10/4d29f7056c2ae473d1a590b4108f46ba.jpg",
@@ -283,9 +283,9 @@
     "isActive": true
   },
   {
-    "_id": "669134063c8da05702879d27",
+    "_id": "12601d97db5cdab514e44e5b",
     "displayName": "Communitymidwife",
-    "handle": "@Communitymidwife",
+    "handle": "Communitymidwife",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -321,9 +321,9 @@
     "isActive": true
   },
   {
-    "_id": "7afe1658711c79b51d8038d0",
+    "_id": "3c22e7ea14d341badc70a573",
     "displayName": "Culturegallery",
-    "handle": "@Culturegallery",
+    "handle": "Culturegallery",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/12/901345d86cff7beab18596d99137a998.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/03/1b613a9d5e5ac0c429c72f4b1c549323.jpg",
@@ -357,9 +357,9 @@
     "isActive": true
   },
   {
-    "_id": "a37ac754df27b9e90badaa04",
+    "_id": "58200d53f0a116b48d737f32",
     "displayName": "Climateplastic Collective",
-    "handle": "@Climateplastic",
+    "handle": "Climateplastic",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/06/ff6b62c02baf58651a34cba3573e2d04.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/02/4cddc0256fe9faee4a20242fd793d0a2.jpg",
@@ -392,9 +392,9 @@
     "isActive": true
   },
   {
-    "_id": "e140cff5742d034fc9b2e8ca",
+    "_id": "b721ef74c67719dff7085354",
     "displayName": "Climatehabit Collective",
-    "handle": "@Climatehabit",
+    "handle": "Climatehabit",
     "avatarUrl": null,
     "isVerified": true,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/10/b8545f49912c5c1e0d2de5b86d654c45.jpg",
@@ -424,9 +424,9 @@
     "isActive": false
   },
   {
-    "_id": "90078f1c4ca33c80e6d1c3fc",
+    "_id": "46c005ecf6cc525b12401809",
     "displayName": "Dailymiddle Live",
-    "handle": "@Dailymiddle",
+    "handle": "Dailymiddle",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/09/71a9e05e6944091c15caa683a03ff268.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/09/694398ba3f53fd9bafe0cd0f83194475.jpg",
@@ -458,9 +458,9 @@
     "isActive": true
   },
   {
-    "_id": "dd7254fb3a63730d7ecd0434",
+    "_id": "666d92938ab3d9d4fb9101a5",
     "displayName": "Dataeffector",
-    "handle": "@Dataeffector",
+    "handle": "Dataeffector",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -495,9 +495,9 @@
     "isActive": true
   },
   {
-    "_id": "8f7fdadc69bdce941b1dc8fc",
+    "_id": "bd84a2225456480ceaaeac3a",
     "displayName": "Reliefairline Community",
-    "handle": "@Reliefairline",
+    "handle": "Reliefairline",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/06/8a7edb26d359cf45d30bff316345e3ce.jpg",
     "isVerified": false,
     "coverImage": null,
@@ -532,9 +532,9 @@
     "isActive": true
   },
   {
-    "_id": "0bcba3ff044d81e9270e2fca",
+    "_id": "ea2a2961f94a71c035cba738",
     "displayName": "Cultureethyl",
-    "handle": "@Cultureethyl",
+    "handle": "Cultureethyl",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -559,9 +559,9 @@
     "isActive": true
   },
   {
-    "_id": "6b868d50def03526f4ee9c1a",
+    "_id": "acfb65c3ce6011e432548b6f",
     "displayName": "Datatshirt Community",
-    "handle": "@Datatshirt",
+    "handle": "Datatshirt",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/08/37b9d7f995b133b16ae2b8f446d18377.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/07/fc0ef226cda3b4612af1742305e456d7.jpg",
@@ -591,9 +591,9 @@
     "isActive": true
   },
   {
-    "_id": "888621861dd5bbbbce3934e2",
+    "_id": "876d247eea5d0d36efb49c2e",
     "displayName": "Frontlineadrenalin Network",
-    "handle": "@Frontlineadrenalin",
+    "handle": "Frontlineadrenalin",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/09/8950374cb32c8e0381a2f148275db2fe.jpg",
     "isVerified": false,
     "coverImage": null,
@@ -624,9 +624,9 @@
     "isActive": true
   },
   {
-    "_id": "b30a63e526950b219f582fbe",
+    "_id": "1d909d1d777756c332628bda",
     "displayName": "Gridsandbar Collective",
-    "handle": "@Gridsandbar",
+    "handle": "Gridsandbar",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/0d301f25c2510ea6a8541fda5b7ccfce.jpg",
     "isVerified": true,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/12/540039bd1ef81f337ef49d72fd883313.jpg",
@@ -662,9 +662,9 @@
     "isActive": true
   },
   {
-    "_id": "9f0666a344456d330bec14c1",
+    "_id": "9a4b303c8dbf889750a9d8c5",
     "displayName": "Signalcreator Collective",
-    "handle": "@Signalcreator",
+    "handle": "Signalcreator",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/02/30ce7d5b7b69db7700957f429724063c.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/02/2d9032ef6f6563d3ad42d8f82cfa2dc0.jpg",
@@ -697,9 +697,9 @@
     "isActive": true
   },
   {
-    "_id": "49a1a1ceba4fdc0fe59b55cb",
+    "_id": "138fb067587ad58e18769f97",
     "displayName": "Hubcoin",
-    "handle": "@Hubcoin",
+    "handle": "Hubcoin",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/9c4407cbd1f8456a7ad1090f0af1fcda.jpg",
     "isVerified": false,
     "coverImage": null,
@@ -734,9 +734,9 @@
     "isActive": true
   },
   {
-    "_id": "41bb33b5a56a586d75d81503",
+    "_id": "40ad8ea157f482857357112b",
     "displayName": "Livewhale Community",
-    "handle": "@Livewhale",
+    "handle": "Livewhale",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/05/38a927bc01725c7800c1ec7926336301.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/11/bbac85c53b221aa396c262f11f356049.jpg",
@@ -772,9 +772,9 @@
     "isActive": true
   },
   {
-    "_id": "871522c6c2a4108a3ded8618",
+    "_id": "c2b96c1973097884f8015ac8",
     "displayName": "Forumfarmer Live",
-    "handle": "@Forumfarmer",
+    "handle": "Forumfarmer",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -804,9 +804,9 @@
     "isActive": true
   },
   {
-    "_id": "8b04db526644ff37fa05ad4b",
+    "_id": "d9f0cf2da336730bd4a75c56",
     "displayName": "Climateshipper Collective",
-    "handle": "@Climateshipper",
+    "handle": "Climateshipper",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/09/7d710cf8659c8441f8186c0dc2fe394d.jpg",
@@ -840,9 +840,9 @@
     "isActive": true
   },
   {
-    "_id": "21d8254169f092a89b5bd114",
+    "_id": "eb937744bfefdf713c5130a6",
     "displayName": "Watchbirth Community",
-    "handle": "@Watchbirth",
+    "handle": "Watchbirth",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -874,9 +874,9 @@
     "isActive": true
   },
   {
-    "_id": "90f25cc1a968c00723bb4d0c",
+    "_id": "ea72dade0be56879cea396af",
     "displayName": "Reliefgradient Live",
-    "handle": "@Reliefgradient",
+    "handle": "Reliefgradient",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -907,9 +907,9 @@
     "isActive": true
   },
   {
-    "_id": "a441f7828a87daefce1afa62",
+    "_id": "4c00d8846b9e57bf459f0983",
     "displayName": "Radiomilestone",
-    "handle": "@Radiomilestone",
+    "handle": "Radiomilestone",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/04/04c870d8a795a9e04e7bf255534ffbf5.jpg",
@@ -946,9 +946,9 @@
     "isActive": true
   },
   {
-    "_id": "6faf7bb68a228e0accbd2a3f",
+    "_id": "b1fd84799a3ec9f0c13e300e",
     "displayName": "Reliefcoliseum Collective",
-    "handle": "@Reliefcoliseum",
+    "handle": "Reliefcoliseum",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/02/00963b4b16d3bd20f538cc042cece930.jpg",
     "isVerified": false,
     "coverImage": null,
@@ -981,9 +981,9 @@
     "isActive": true
   },
   {
-    "_id": "e5f452742f1fdef7326a7729",
+    "_id": "205888af3a3f445fee8e2b7e",
     "displayName": "Radiostep Live",
-    "handle": "@Radiostep",
+    "handle": "Radiostep",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/04/37a8d3e7c9e7d8f003825b87365557a0.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/07/ec19be00da246901cf386b86b20304e6.jpg",
@@ -1011,9 +1011,9 @@
     "isActive": true
   },
   {
-    "_id": "899b95397c915b796a8448ac",
+    "_id": "85ff1829ed657da385350426",
     "displayName": "Reliefomelet Collective",
-    "handle": "@Reliefomelet",
+    "handle": "Reliefomelet",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/70c946c76b95832594fae58d443534a5.jpg",
     "isVerified": false,
     "coverImage": null,
@@ -1044,9 +1044,9 @@
     "isActive": true
   },
   {
-    "_id": "afc3c526022b4be8b0e47e82",
+    "_id": "2d24943dcdb3f64951d8bfc3",
     "displayName": "Monitororder Collective",
-    "handle": "@Monitororder",
+    "handle": "Monitororder",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/08/d7d090425a9cb4e2201c704bcb4f2d83.jpg",
     "isVerified": true,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/12/806d83d8c96bc732a10faa7121db88b4.jpg",
@@ -1079,9 +1079,9 @@
     "isActive": true
   },
   {
-    "_id": "d66a2ef918f32c2f58bfa3a5",
+    "_id": "ab30fc91a306283aadcec83e",
     "displayName": "Climatebathrobe",
-    "handle": "@Climatebathrobe",
+    "handle": "Climatebathrobe",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/05/69c2eea6b7b82f4ba9c02f56db9d74c6.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/10/a291d6655c79245d1dfc78190f2336dd.jpg",
@@ -1111,9 +1111,9 @@
     "isActive": true
   },
   {
-    "_id": "e46b037efda709f46be9f1e8",
+    "_id": "93f595ecc2f496c929a7eb55",
     "displayName": "Hubstranger Live",
-    "handle": "@Hubstranger",
+    "handle": "Hubstranger",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/10/2d40613ba07f8bb66c2455e413136cbc.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/09/727d700e9adb0068b8106a46d24f896a.jpg",
@@ -1149,9 +1149,9 @@
     "isActive": false
   },
   {
-    "_id": "9ac64a3c57d13925939054f0",
+    "_id": "81363ea1ade0a7c8bb5281ad",
     "displayName": "Climatenudge Community",
-    "handle": "@Climatenudge",
+    "handle": "Climatenudge",
     "avatarUrl": null,
     "isVerified": true,
     "coverImage": null,
@@ -1187,9 +1187,9 @@
     "isActive": true
   },
   {
-    "_id": "5ab17945f5a24d51cbe5b81d",
+    "_id": "ec1d26ca07f60b88fa6500a0",
     "displayName": "Monitorarcade Network",
-    "handle": "@Monitorarcade",
+    "handle": "Monitorarcade",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/01/72ee8f701c1068dc4d42bd9d4c3ef292.jpg",
     "isVerified": false,
     "coverImage": null,
@@ -1219,9 +1219,9 @@
     "isActive": true
   },
   {
-    "_id": "e7d380b01621deb4966eb11d",
+    "_id": "3102e7fd655b8f9a4da15136",
     "displayName": "Dataravioli Collective",
-    "handle": "@Dataravioli",
+    "handle": "Dataravioli",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/04/05415511f44f9fc0f291b73ad80ad1e2.jpg",
     "isVerified": true,
     "coverImage": null,
@@ -1254,9 +1254,9 @@
     "isActive": true
   },
   {
-    "_id": "4567ff8b5a78b9b8461c4e19",
+    "_id": "a35e18e96eeef8ba2ca7ef96",
     "displayName": "Gridmechanic",
-    "handle": "@Gridmechanic",
+    "handle": "Gridmechanic",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/12980d0427dd0e5ce2a2ce3f12a77143.jpg",
     "isVerified": true,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/12/1117ecbcc5fd208f57705dacc919e4cc.jpg",
@@ -1288,9 +1288,9 @@
     "isActive": true
   },
   {
-    "_id": "d135b8f50903d2eaf281a479",
+    "_id": "51bd13bdbe8034ad87729743",
     "displayName": "Mobilitystrait Collective",
-    "handle": "@Mobilitystrait",
+    "handle": "Mobilitystrait",
     "avatarUrl": null,
     "isVerified": true,
     "coverImage": null,
@@ -1328,9 +1328,9 @@
     "isActive": true
   },
   {
-    "_id": "a39a293d6821e672ab220db2",
+    "_id": "0bfac37a4f04d0cb4f3369b6",
     "displayName": "Livepassport Community",
-    "handle": "@Livepassport",
+    "handle": "Livepassport",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/09/1e9d0df2be94e7d123a9c75c0836616b.jpg",
@@ -1364,9 +1364,9 @@
     "isActive": true
   },
   {
-    "_id": "398fb6449bd993316ecd4eeb",
+    "_id": "04e31d44092e1dac1d5a7c07",
     "displayName": "Watchbackburn Collective",
-    "handle": "@Watchbackburn",
+    "handle": "Watchbackburn",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/12/2700b25039e4e6470e738825fd2bb1cf.jpg",
     "isVerified": true,
     "coverImage": null,
@@ -1402,9 +1402,9 @@
     "isActive": true
   },
   {
-    "_id": "77b1657852b9bf0332615e3c",
+    "_id": "b14b795c8b2124cbb8cdc8dc",
     "displayName": "Climateinterior",
-    "handle": "@Climateinterior",
+    "handle": "Climateinterior",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -1429,9 +1429,9 @@
     "isActive": true
   },
   {
-    "_id": "50146ebb4f573751f1cdc911",
+    "_id": "5d7c57a33c12f80ea59d6d7a",
     "displayName": "Forumeggplant Community",
-    "handle": "@Forumeggplant",
+    "handle": "Forumeggplant",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/09/d6d95ed19d86f404e26f51141e89fc41.jpg",
@@ -1467,9 +1467,9 @@
     "isActive": true
   },
   {
-    "_id": "fe4e81e2c3703c637e23a4e4",
+    "_id": "e4b6beda450f2836696e0c38",
     "displayName": "Monitorpuppet Network",
-    "handle": "@Monitorpuppet",
+    "handle": "Monitorpuppet",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -1499,9 +1499,9 @@
     "isActive": true
   },
   {
-    "_id": "bc8f5bb42a18f667ad4c2f08",
+    "_id": "5e6748e46a7d4804480877f8",
     "displayName": "Alerthoof Community",
-    "handle": "@Alerthoof",
+    "handle": "Alerthoof",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/366314dc0c5d44e0b70e1368a05e1bda.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/03/bd53f2876503122ed0e27383ad2dd247.jpg",
@@ -1534,9 +1534,9 @@
     "isActive": true
   },
   {
-    "_id": "4db947961b01f7730c008df8",
+    "_id": "7dd270de8b78e0075be61983",
     "displayName": "Communitytarragon Collective",
-    "handle": "@Communitytarragon",
+    "handle": "Communitytarragon",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/08/cae67f69ccc7be72b63f029c8dd4e743.jpg",
@@ -1571,9 +1571,9 @@
     "isActive": true
   },
   {
-    "_id": "4d05ed4baee82bc1ddcbcc0d",
+    "_id": "d5305ac817e6a20f67e5f656",
     "displayName": "Frontlineboyfriend Network",
-    "handle": "@Frontlineboyfriend",
+    "handle": "Frontlineboyfriend",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/06/6775999dd6dcc15cdb1001a120aa431f.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/04/3e7dd0bd149fc4d5edd5af8a2c32c1ad.jpg",
@@ -1610,9 +1610,9 @@
     "isActive": true
   },
   {
-    "_id": "f12398ff8128b2a6b0332704",
+    "_id": "573d7c704b4e2b309feb3238",
     "displayName": "Signalshore Live",
-    "handle": "@Signalshore",
+    "handle": "Signalshore",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -1643,9 +1643,9 @@
     "isActive": true
   },
   {
-    "_id": "6aee944cfedf422de2df2fb0",
+    "_id": "a421619ce3b06a300b383256",
     "displayName": "Frontlinepile",
-    "handle": "@Frontlinepile",
+    "handle": "Frontlinepile",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -1670,9 +1670,9 @@
     "isActive": true
   },
   {
-    "_id": "066a9c36854f66f3158cbc20",
+    "_id": "1762d004b5f0c17734ae9fce",
     "displayName": "Culturemortise Collective",
-    "handle": "@Culturemortise",
+    "handle": "Culturemortise",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/88fb85d4493bdb5cad6d831f717da342.jpg",
     "isVerified": false,
     "coverImage": null,
@@ -1705,9 +1705,9 @@
     "isActive": true
   },
   {
-    "_id": "84f6e5f0ab5fe58ccb11f249",
+    "_id": "fdf9bf124974444410254eed",
     "displayName": "Radiocelsius Community",
-    "handle": "@Radiocelsius",
+    "handle": "Radiocelsius",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/07/24e7b577c01d7ceb122a0038e53c2197.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/07/d2a67c04f7e7c81cf1a11353c91fb782.jpg",
@@ -1738,9 +1738,9 @@
     "isActive": false
   },
   {
-    "_id": "29ca7f98385c884c633a5f59",
+    "_id": "4077b20dc271978056d10fde",
     "displayName": "Monitorscrap Collective",
-    "handle": "@Monitorscrap",
+    "handle": "Monitorscrap",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -1773,9 +1773,9 @@
     "isActive": true
   },
   {
-    "_id": "b8219cdd90b0823c1cf22262",
+    "_id": "b71148cb8e6ba1be41440f57",
     "displayName": "Communitylegging Collective",
-    "handle": "@Communitylegging",
+    "handle": "Communitylegging",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/05/4b25623f410776e513c9f911cc8f908c.jpg",
@@ -1810,9 +1810,9 @@
     "isActive": true
   },
   {
-    "_id": "45c70ec2a0ebe2584c0454e8",
+    "_id": "a74f8179ccbe8260e94a6b10",
     "displayName": "Signaltesting Community",
-    "handle": "@Signaltesting",
+    "handle": "Signaltesting",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/8e1c855d00953c7e8226b167ac4c5c50.jpg",
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/02/e1ee3d0eb0470cccaa8dc9e72cffd46b.jpg",
@@ -1842,9 +1842,9 @@
     "isActive": true
   },
   {
-    "_id": "090a3ab2389976bf167eecc3",
+    "_id": "cbc8d0a9e0f68bb5a16966b4",
     "displayName": "Forumbarracks",
-    "handle": "@Forumbarracks",
+    "handle": "Forumbarracks",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/06/a423e440bc6f1d2dc42ff0c3172c4770.jpg",
     "isVerified": true,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/02/0a7091538f2913a7da6da3cc9713f29b.jpg",
@@ -1873,9 +1873,9 @@
     "isActive": true
   },
   {
-    "_id": "b775655c69dcb8c3f110dfd5",
+    "_id": "44cafb2a525c1507b163db3f",
     "displayName": "Mobilityorder",
-    "handle": "@Mobilityorder",
+    "handle": "Mobilityorder",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -1900,9 +1900,9 @@
     "isActive": true
   },
   {
-    "_id": "1341e222f61daacc79b446ac",
+    "_id": "a723314472ea28e557dc25bf",
     "displayName": "Hubduster",
-    "handle": "@Hubduster",
+    "handle": "Hubduster",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -1927,9 +1927,9 @@
     "isActive": true
   },
   {
-    "_id": "696cad1ee87e57438e0ef164",
+    "_id": "5a081401b8316bc62fedbf44",
     "displayName": "Forumheartbeat Live",
-    "handle": "@Forumheartbeat",
+    "handle": "Forumheartbeat",
     "avatarUrl": "http://localhost:8000/simulated-media/images/2026/11/297799b7617a2d465f29b81f98a8b94e.jpg",
     "isVerified": false,
     "coverImage": null,
@@ -1964,9 +1964,9 @@
     "isActive": false
   },
   {
-    "_id": "280fdf2521c13ee9e53eb429",
+    "_id": "877f89470cde10985f894b89",
     "displayName": "Watchbarge",
-    "handle": "@Watchbarge",
+    "handle": "Watchbarge",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -1991,9 +1991,9 @@
     "isActive": true
   },
   {
-    "_id": "db744d81ceb43fe4242c8195",
+    "_id": "b18e49de13d449a66b3038f5",
     "displayName": "Hubcarboxyl",
-    "handle": "@Hubcarboxyl",
+    "handle": "Hubcarboxyl",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": null,
@@ -2018,9 +2018,9 @@
     "isActive": true
   },
   {
-    "_id": "89b4590e34d24a15b05d5bba",
+    "_id": "49fc9ac68f944e2144774a9a",
     "displayName": "Cultureviolin Community",
-    "handle": "@Cultureviolin",
+    "handle": "Cultureviolin",
     "avatarUrl": null,
     "isVerified": false,
     "coverImage": "http://localhost:8000/simulated-media/images/2026/08/4eb9be8687b1d3bcab790ec6363119ff.jpg",

@@ -76,6 +76,36 @@ describe("getCanonicalPostById", () => {
 });
 
 describe("adaptCanonicalPostToMockNews", () => {
+  it("preserves the first attachment as the primary media object", () => {
+    const primaryMedia = {
+      _id: "media-1",
+      type: "video",
+      url: "https://example.com/video.mp4",
+      alt: "Interview",
+    };
+    const result = adaptCanonicalPostToMockNews({
+      _id: "f1",
+      attachments: { media: [primaryMedia] },
+    });
+
+    expect(result.media).toBe(primaryMedia);
+    expect(result.media).toMatchObject({
+      _id: "media-1",
+      type: "video",
+      url: "https://example.com/video.mp4",
+      alt: "Interview",
+    });
+  });
+
+  it("uses null as primary media when there are no attachments", () => {
+    const result = adaptCanonicalPostToMockNews({
+      _id: "f1",
+      attachments: { media: [] },
+    });
+
+    expect(result.media).toBeNull();
+  });
+
   it("adapts a post to mock news format", () => {
     const post = {
       _id: "f1",
@@ -115,6 +145,7 @@ describe("listCanonicalNews", () => {
     expect(result.length).toBeGreaterThan(0);
     result.forEach((news) => {
       expect(news.type).toBe("news");
+      expect(["draft", "removed"]).not.toContain(news.status);
     });
   });
 

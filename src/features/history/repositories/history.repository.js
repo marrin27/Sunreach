@@ -5,6 +5,7 @@ import {
 } from "./history.mock";
 import { hydrateUserEntry } from "../../user/repositories/selectors";
 import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
+import { filterPublicPosts } from "@/features/posts/model/postVisibility";
 
 /**
  * Hydrates a user-backed history entry.
@@ -59,7 +60,7 @@ function hydrateHistoryNews(news) {
  * @returns {Array<Object>} History news items following the global news contract.
  */
 export function getHistoryNews() {
-  return HISTORY_NEWS_DATASET.map(hydrateHistoryNews);
+  return filterPublicPosts(HISTORY_NEWS_DATASET).map(hydrateHistoryNews);
 }
 
 /**
@@ -73,7 +74,7 @@ export function listHistoryNews() {
     mockResolver: getHistoryNews,
     validate: isArrayPayload,
     domain: "history",
-  });
+  }).then(filterPublicPosts);
 }
 
 /**

@@ -21,6 +21,18 @@ function isRejectedAuthResponse(error) {
   return [400, 401, 403, 422].includes(Number(error?.status ?? error?.response?.status ?? 0));
 }
 
+function normalizeLoginIdentifier(identifier) {
+  const trimmedIdentifier = String(identifier ?? "").trim();
+  if (!trimmedIdentifier) return "";
+
+  if (trimmedIdentifier.startsWith("@") || !trimmedIdentifier.includes("@")) {
+    const handle = trimmedIdentifier.replace(/^@+/, "");
+    return handle ? `${handle}` : "";
+  }
+
+  return trimmedIdentifier;
+}
+
 /**
  * Converts the auth API response into the frontend session contract.
  *
@@ -56,7 +68,7 @@ function normalizeLoginResponse(payload = {}) {
  * @returns {Promise<{token: string, user: Object}>}
  */
 export async function loginRequest({ identifier, password, remember = true }) {
-  const identifierValue = typeof identifier === "string" ? identifier : "";
+  const identifierValue = normalizeLoginIdentifier(identifier);
   const passwordValue = typeof password === "string" ? password : "";
 
   if (!identifierValue.trim() || !passwordValue || passwordValue.length < MIN_PASSWORD_LENGTH) {

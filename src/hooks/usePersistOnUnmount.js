@@ -31,7 +31,7 @@ export function usePersistOnUnmount({ didRememberRef, persist } = {}) {
 
       latestPersistRef.current?.();
     };
-  }, [didRememberRef, persist]);
+  }, [didRememberRef]);
 }
 
 export default usePersistOnUnmount;

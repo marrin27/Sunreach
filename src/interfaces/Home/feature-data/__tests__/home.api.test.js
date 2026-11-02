@@ -38,6 +38,7 @@ describe("home post api", () => {
           publicId: "A7x92LpQ",
           publishedAt: "2026-05-20T10:00:00.000Z",
           entity: {
+            status: "published",
             text: "Citizen notice",
             stats: {
               likes: 3,
@@ -54,6 +55,19 @@ describe("home post api", () => {
             avatarUrl: "avatar.jpg",
             isVerified: true,
           },
+        },
+        {
+          entityType: "news",
+          entityId: "draft-news",
+          publicId: "draft-public-id",
+          entity: { status: "draft", text: "Draft" },
+        },
+        {
+          entityType: "news",
+          entityId: "removed-news",
+          publicId: "removed-public-id",
+          status: "removed",
+          entity: { text: "Removed" },
         },
       ],
       nextCursor: null,
@@ -91,6 +105,23 @@ describe("home post api", () => {
           views: 18,
         }),
       }),
+    ]);
+  });
+
+  it("keeps legacy backend feed items that omit status", async () => {
+    http.get.mockResolvedValue({
+      items: [
+        {
+          entityType: "news",
+          entityId: "legacy-news",
+          publicId: "legacy-public-id",
+          entity: { text: "Legacy news" },
+        },
+      ],
+    });
+
+    await expect(listNews()).resolves.toEqual([
+      expect.objectContaining({ publicId: "legacy-public-id" }),
     ]);
   });
 

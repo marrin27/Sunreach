@@ -112,6 +112,7 @@ export default function useListsController({ onNavigatePath } = {}) {
     editingList,
     isCreatingList,
     onNavigatePath,
+    overviewScrollTop: resolvedInitialScrollTop,
     removeList,
     rememberSnapshot,
     selectedListIds,

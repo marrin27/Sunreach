@@ -19,15 +19,26 @@ import { buildRouteTextToken } from "@/application/routing/textTokens";
 export function normalizePostEntity(dto) {
   if (!dto || typeof dto !== "object") return null;
 
-  const id = dto.id ?? dto.newsId ?? dto.opinionId ?? dto.publicId ?? null;
+  const firstNonEmpty = (...values) =>
+    values.find((value) => value !== null && value !== undefined && String(value).trim() !== "");
+  const backingId = firstNonEmpty(dto.entityId, dto._id);
+  const id = firstNonEmpty(backingId, dto.id, dto.newsId, dto.opinionId, dto.publicId);
   if (!id) return null;
+  const routeId =
+    firstNonEmpty(
+      dto.publicId,
+      backingId && String(dto.id ?? "") !== String(backingId) ? dto.id : null,
+      dto.newsId,
+      dto.opinionId,
+      backingId ? null : dto.id
+    ) ?? null;
 
   const type = dto.type ?? (dto.newsId !== undefined ? "news" : dto.opinionId !== undefined ? "opinion" : "news");
 
   return {
     id: String(id),
     type,
-    publicId: dto.publicId ?? dto.id ?? null,
+    publicId: routeId,
     handle: dto.handle ?? dto.createdBy?.handle ?? null,
     forumId: dto.forumId ?? dto.forum?.id ?? dto.forum?.routeId ?? null,
     container: dto.container ?? null,
@@ -44,7 +55,18 @@ export function normalizeForumRef(dto) {
   if (!dto || typeof dto !== "object") return null;
 
   const forum = dto.forum ?? {};
-  const rawId = dto.forumId ?? forum.id ?? forum.routeId ?? dto.forumName ?? dto.forumTitle ?? forum.title ?? null;
+  const rawId =
+    forum.routeId ||
+    forum.routeSlug ||
+    dto.forumRouteId ||
+    dto.forumRouteSlug ||
+    forum.slug ||
+    dto.forumName ||
+    dto.forumTitle ||
+    forum.title ||
+    dto.forumId ||
+    forum.id ||
+    null;
   if (!rawId) return null;
 
   const routeId = buildRouteTextToken(String(rawId), {
@@ -57,7 +79,7 @@ export function normalizeForumRef(dto) {
 
   return {
     id: routeId,
-    routeId: forum.routeId ?? routeId,
+    routeId: forum.routeId || forum.routeSlug || forum.slug || routeId,
     name: forum.name ?? null,
     title: forum.title ?? null,
   };

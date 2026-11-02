@@ -1,4 +1,10 @@
-import { resolveNavigationId, getNavigationPath, resolveNavigationSectionLabelFromPath, NAV_ITEMS } from "../sections";
+import {
+  resolveNavigationId,
+  getNavigationPath,
+  resolveNavigationSectionIdFromPath,
+  resolveNavigationSectionLabelFromPath,
+  NAV_ITEMS,
+} from "../sections";
 
 describe("resolveNavigationId", () => {
   it("resolves known navigation ids", () => {
@@ -61,6 +67,22 @@ describe("resolveNavigationSectionLabelFromPath", () => {
   it("strips query string from path", () => {
     const label = resolveNavigationSectionLabelFromPath("/home?tab=latest");
     expect(label).toBeTruthy();
+  });
+});
+
+describe("forum route section matching", () => {
+  it.each(["/forums", "/forums/search", "/f/Gridsandbar", "/f/Gridsandbar/tabs/news"])(
+    "keeps forum page %s in the Forums section",
+    (path) => {
+      expect(resolveNavigationSectionIdFromPath(path)).toBe("forums");
+    }
+  );
+
+  it("does not classify forum-scoped post routes as forum pages", () => {
+    expect(resolveNavigationSectionIdFromPath("/f/Gridsandbar/news/post-1")).toBe("");
+    expect(
+      resolveNavigationSectionIdFromPath("/f/Gridsandbar/news/post-1/image/post-1-media-main")
+    ).toBe("");
   });
 });
 

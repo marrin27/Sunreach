@@ -1,4 +1,4 @@
-import { normalizeMediaCollection, normalizeMediaItem } from "@/application/navigation/bridges/post/media/mediaNormalizers";
+import { normalizeMediaCollection } from "@/application/navigation/bridges/post/media/mediaNormalizers";
 
 /**
  * Builds inline media viewer items for a news or page entry.
@@ -21,12 +21,15 @@ export function buildInlineMediaItems(entry, entryIndex = 0) {
   const pageId = isPageEntry ? entry?.id ?? null : null;
   const pageIndex = isPageEntry ? entryIndex : null;
 
-  if (entry.media) {
-    const normalizedMainMedia = normalizeMediaItem(entry.media, {
-      idFallback: entry.id ? `${entry.id}-media-main` : `${entryId}-media-main`,
-      defaultAlt: entry.mediaAlt ?? "Content related to the post",
-    });
-
+  normalizeMediaCollection(entry.media ?? [], {
+    defaultAlt: entry.mediaAlt ?? "Content related to the post",
+    idFactory: (candidate, index) =>
+      candidate?.id ??
+      candidate?._id ??
+      (index === 0
+        ? `${entryId}-media-main`
+        : `${entryId}-media-${index}`),
+  }).forEach((normalizedMainMedia) => {
     if (normalizedMainMedia) {
       items.push({
         ...normalizedMainMedia,
@@ -37,7 +40,7 @@ export function buildInlineMediaItems(entry, entryIndex = 0) {
       });
       localIndex += 1;
     }
-  }
+  });
 
   normalizeMediaCollection(entry.attachments?.media ?? [], {
     defaultAlt: entry.mediaAlt ?? "Content related to the post",

@@ -95,6 +95,8 @@ export default function ExploreSearchBar({
 
           <input
             type="search"
+            name="search"
+            id="explore-search-input"
             placeholder={t("ui.search.placeholderNews", {}, "Search news")}
             aria-label={t("ui.search.labelNews", {}, "Search news")}
             value={value}

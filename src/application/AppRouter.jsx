@@ -1,5 +1,5 @@
-import { lazy, Suspense } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import React, { lazy, Suspense } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import {
   useClientLocation,
   useClientNavigate,
@@ -7,6 +7,7 @@ import {
   useClientSearchParams,
 } from "@/application/routing/clientNavigation";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
+import MockDataIndicator from "@/application/appShell/MockDataIndicator";
 import { HOME_PATH, ROUTE_PATHS, SIGNUP_PATH } from "@/application/routing/paths";
 import { buildHomePostPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
 import AppBootSplash from "@/application/AppBootSplash";
@@ -209,10 +210,56 @@ function SignUpRoute() {
   );
 }
 
+/**
+ * Error boundary that wraps routed pages so a render failure in one page
+ * does not blank the whole application shell.
+ */
+class AppRouteErrorBoundary extends React.Component {
+  state = { hasError: false, error: null };
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error, info) {
+    // eslint-disable-next-line no-console
+    console.error("Route render error:", error, info?.componentStack);
+  }
+
+  componentDidUpdate(prevProps) {
+    // Clear the error when the user navigates elsewhere.
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false, error: null });
+    }
+  }
+
+  handleRetry = () => {
+    this.setState({ hasError: false, error: null });
+  };
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ padding: 24, textAlign: "center" }}>
+          <h2>Error loading this page</h2>
+          <p>{this.state.error?.message ?? String(this.state.error)}</p>
+          <button onClick={this.handleRetry} style={{ marginTop: 12 }}>
+            Try again
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function AppRouter() {
+  const location = useLocation();
+
   return (
-    <Suspense fallback={<AppBootSplash />}>
-      <Routes>
+    <AppRouteErrorBoundary resetKey={location.pathname}>
+      <Suspense fallback={<AppBootSplash />}>
+        <Routes>
         <Route path="/" element={<Navigate to={HOME_PATH} replace />} />
         <Route path={ROUTE_PATHS.login} element={<LoginRoute />} />
         <Route path={SIGNUP_PATH} element={<SignUpRoute />} />
@@ -236,14 +283,16 @@ export default function AppRouter() {
         <Route path={ROUTE_PATHS.listDetail(":listId")} element={<ListsRoute />} />
         <Route path={ROUTE_PATHS.settings} element={<SettingsRoute />} />
         <Route path={ROUTE_PATHS.settingsSection(":section")} element={<SettingsRoute />} />
-        <Route path={ROUTE_PATHS.postDetail(":scope", ":ownerSlug", ":postType", ":publicId")} element={<PostEntityRouteHost scope="u" />} />
-        <Route path={ROUTE_PATHS.postMedia(":scope", ":ownerSlug", ":postType", ":publicId", ":mediaType", ":mediaId")} element={<PostEntityRouteHost scope="u" media />} />
-        <Route path={ROUTE_PATHS.postDetail(":scope", ":ownerSlug", ":postType", ":publicId")} element={<PostEntityRouteHost scope="f" />} />
-        <Route path={ROUTE_PATHS.postMedia(":scope", ":ownerSlug", ":postType", ":publicId", ":mediaType", ":mediaId")} element={<PostEntityRouteHost scope="f" media />} />
+        <Route path={ROUTE_PATHS.postDetail("u", ":ownerSlug", ":postType", ":publicId")} element={<PostEntityRouteHost scope="u" />} />
+        <Route path={ROUTE_PATHS.postMedia("u", ":ownerSlug", ":postType", ":publicId", ":mediaType", ":mediaId")} element={<PostEntityRouteHost scope="u" media />} />
+        <Route path={ROUTE_PATHS.postDetail("f", ":ownerSlug", ":postType", ":publicId")} element={<PostEntityRouteHost scope="f" />} />
+        <Route path={ROUTE_PATHS.postMedia("f", ":ownerSlug", ":postType", ":publicId", ":mediaType", ":mediaId")} element={<PostEntityRouteHost scope="f" media />} />
         <Route path={ROUTE_PATHS.profileTab(":handle", ":tab")} element={<ScopedProfileRoute withTab />} />
         <Route path={ROUTE_PATHS.profile(":handle")} element={<ScopedProfileRoute />} />
         <Route path="*" element={<HostedRoute><NotFoundPage /></HostedRoute>} />
       </Routes>
-    </Suspense>
+      <MockDataIndicator pathname={location.pathname} />
+      </Suspense>
+    </AppRouteErrorBoundary>
   );
 }

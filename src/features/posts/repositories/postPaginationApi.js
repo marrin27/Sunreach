@@ -1,6 +1,8 @@
 import http, { isMockApiMode } from "@/api/httpClient";
 
 import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
+import { adaptPostComment } from "./postCommentAdapter";
+import { filterPublicPosts } from "../model/postVisibility";
 import {
   DEFAULT_COMMENT_PAGE_LIMIT,
   DEFAULT_POST_PAGE_LIMIT,
@@ -71,34 +73,17 @@ function buildPostCommentRepliesPath(routeParams = {}, commentId, options = {}) 
   });
 }
 
-function adaptComment(comment = {}) {
-  const { createdAt: _createdAt, publishedAt: _publishedAt, ...safeComment } = comment;
-  return {
-    ...safeComment,
-    id: String(comment.id ?? comment._id ?? ""),
-    publishedAt: comment.publishedAt ?? null,
-    updatedAt: comment.updatedAt ?? null,
-    displayName: comment.displayName ?? "",
-    handle: comment.handle ?? "",
-    avatarUrl: comment.avatarUrl ?? null,
-    text: comment.text ?? "",
-    likes: Number(comment.likes ?? 0),
-    dislikes: Number(comment.dislikes ?? 0),
-    replies: Array.isArray(comment.replies) ? comment.replies : [],
-    attachments: {
-      media: Array.isArray(comment.attachments?.media) ? comment.attachments.media : [],
-      links: Array.isArray(comment.attachments?.links) ? comment.attachments.links : [],
-    },
-  };
-}
-
 export async function fetchPostPage(options = {}) {
   if (isMockApiMode()) {
     return { items: [], nextCursor: null, hasMore: false };
   }
 
   const data = await http.get(buildPostListPath(options));
-  return normalizePaginatedResponse(data, adaptPostEnvelopeItemToNews);
+  const publicData = Array.isArray(data?.items)
+    ? { ...data, items: filterPublicPosts(data.items) }
+    : data;
+  const page = normalizePaginatedResponse(publicData, adaptPostEnvelopeItemToNews);
+  return { ...page, items: filterPublicPosts(page.items) };
 }
 
 export async function fetchPostParentCommentsPage(routeParams = {}, options = {}) {
@@ -112,7 +97,7 @@ export async function fetchPostParentCommentsPage(routeParams = {}, options = {}
   }
 
   const data = await http.get(path, { auth: false, retryOnAuth: false });
-  return normalizePaginatedResponse(data, adaptComment);
+  return normalizePaginatedResponse(data, adaptPostComment);
 }
 
 export async function fetchPostCommentRepliesPage(routeParams = {}, commentId, options = {}) {
@@ -126,11 +111,11 @@ export async function fetchPostCommentRepliesPage(routeParams = {}, commentId, o
   }
 
   const data = await http.get(path, { auth: false, retryOnAuth: false });
-  return normalizePaginatedResponse(data, adaptComment);
+  return normalizePaginatedResponse(data, adaptPostComment);
 }
 
 export {
-  adaptComment as adaptPaginatedComment,
+  adaptPostComment as adaptPaginatedComment,
   appendCursorParams,
   buildPostCommentRepliesPath,
   buildPostCommentsPath,

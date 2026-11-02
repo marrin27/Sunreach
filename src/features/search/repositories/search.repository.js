@@ -10,6 +10,7 @@ import {
 } from "./search.mock";
 import { resolveUserByHandle } from "../../user/repositories/selectors";
 import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
+import { filterPublicPosts } from "@/features/posts/model/postVisibility";
 
 /**
  * Hydrates one people-search result from the canonical user repository.
@@ -95,7 +96,7 @@ export function listSearchSuggestionUsers() {
  * @returns {Array<Object>} News search results.
  */
 export function getSearchNewsResults() {
-  return SEARCH_NEWS_RESULTS_DATASET.map(hydrateSearchNews);
+  return filterPublicPosts(SEARCH_NEWS_RESULTS_DATASET).map(hydrateSearchNews);
 }
 
 /**
@@ -109,7 +110,7 @@ export function listSearchNewsResults() {
     mockResolver: getSearchNewsResults,
     validate: isArrayPayload,
     domain: "search",
-  });
+  }).then(filterPublicPosts);
 }
 
 /**
@@ -129,4 +130,3 @@ export const SEARCH_NEWS_RESULTS = getSearchNewsResults();
  * @type {Array<Object>}
  */
 export const SEARCH_SUGGESTION_USERS = getSearchSuggestionUsers();
-

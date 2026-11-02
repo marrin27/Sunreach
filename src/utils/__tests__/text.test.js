@@ -39,6 +39,10 @@ describe("formatDisplayHandle", () => {
     expect(formatDisplayHandle("@BilbaoVigilante")).toBe("@BilbaoVigilante");
   });
 
+  it("normalizes repeated leading @ prefixes to one", () => {
+    expect(formatDisplayHandle("@@BilbaoVigilante")).toBe("@BilbaoVigilante");
+  });
+
   it("returns an empty string for an empty handle", () => {
     expect(formatDisplayHandle("")).toBe("");
   });

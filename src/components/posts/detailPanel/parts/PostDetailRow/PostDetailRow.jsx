@@ -195,14 +195,16 @@ export default function PostDetailRow({
           { name: model.identity?.displayName || model.identity?.handle || "the account" },
           `Open profile of ${model.identity?.displayName || model.identity?.handle || "the account"}`
         )}
-        renderAvatar={() =>
-          renderPostAvatar({
+        renderAvatar={() => {
+          // eslint-disable-next-line no-console
+          console.warn("[DEBUG] PostDetailRow renderAvatar identity", { identity: model.identity });
+          return renderPostAvatar({
             avatarUrl: model.identity?.avatarUrl,
             displayName: model.identity?.displayName,
             handle: model.identity?.handle,
             ...styles.avatarClasses,
-          })
-        }
+          });
+        }}
         renderSecondary={renderSecondary}
         entity={news}
         bodyText={model.bodyText}

@@ -3,7 +3,13 @@ import { getOpinionById } from "../../entities/opinion/selectors";
 import { buildMockNews } from "../../entities/news/selectors";
 import { getForumsForTab, getForumById, getForumNewsItems, getForumPublications } from "@/features/forums/repositories";
 import { getHistoryNews } from "@/features/history/repositories/history.repository";
-import { listPostDocuments, adaptPostDocumentToUiEntity, findPostByIdOrPublicId } from "../postDocument.repository.mock";
+import {
+  listPostDocuments,
+  adaptPostDocumentToUiEntity,
+  findPostByIdOrPublicId,
+  findPostByRoute,
+} from "../postDocument.repository.mock";
+import { canonicalUsersById } from "@/dataSource/canonicalUsers";
 
 jest.mock("../postDocument.repository.mock", () => {
   const actual = jest.requireActual("../postDocument.repository.mock");
@@ -101,6 +107,34 @@ describe("postEntityRepository", () => {
   it("returns null for unknown type or id", async () => {
     expect(await postEntityResolver.resolveGlobal("invalid", "x")).toBeNull();
     expect(await postEntityResolver.resolveGlobal("news", "nonexistent-id")).toBeNull();
+  });
+
+  it("does not resolve drafts or removed posts through public lookups", async () => {
+    const nonPublicPost = listPostDocuments().find(
+      (post) => post.status === "draft" || post.status === "removed"
+    );
+    expect(nonPublicPost).toBeTruthy();
+
+    expect(
+      postEntityResolver.resolveGlobal(nonPublicPost.type, nonPublicPost.publicId)
+    ).toBeNull();
+    expect(
+      findPostByIdOrPublicId(nonPublicPost.type, nonPublicPost.publicId)
+    ).toBeNull();
+
+    const isUserPost = nonPublicPost.container?.type === "user";
+    const owner = isUserPost
+      ? canonicalUsersById.get(nonPublicPost.container.id)
+      : getForumById(nonPublicPost.container?.id);
+    expect(owner).toBeTruthy();
+    expect(
+      findPostByRoute({
+        scope: isUserPost ? "u" : "f",
+        ownerSlug: isUserPost ? owner.handle : owner.routeId,
+        postType: nonPublicPost.type,
+        publicId: nonPublicPost.publicId,
+      })
+    ).toBeNull();
   });
 
   it("resolves history news by id", async () => {

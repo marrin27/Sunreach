@@ -25,26 +25,32 @@ export default function useHomePostTabState({
   navigate,
   buildHomePostPath,
 }) {
+  const {
+    activePostTab,
+    setActivePostTab,
+    setActiveSubscriptionId,
+  } = postState;
+
   const handleToggleSubscription = useCallback(
     (subscriptionId) => {
-      postState.setActiveSubscriptionId((current) =>
+      setActiveSubscriptionId((current) =>
         current === subscriptionId ? null : subscriptionId
       );
     },
-    [postState.setActiveSubscriptionId]
+    [setActiveSubscriptionId]
   );
 
   const handleSelectPostTab = useCallback(
     (tabId) => {
-      if (!tabId || tabId === postState.activePostTab) {
+      if (!tabId || tabId === activePostTab) {
         return;
       }
 
-      postState.setActivePostTab(tabId);
+      setActivePostTab(tabId);
       rememberHomeState({ activePostTab: tabId }, { markRemembered: true });
       navigate(buildHomePostPath(tabId));
     },
-    [postState.activePostTab, postState.setActivePostTab, buildHomePostPath, navigate, rememberHomeState]
+    [activePostTab, setActivePostTab, buildHomePostPath, navigate, rememberHomeState]
   );
 
   return {

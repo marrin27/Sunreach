@@ -62,5 +62,6 @@ export function renderPostAvatar({
  */
 export function getPostAuthorInitials(displayName, handle) {
   const base = (displayName || handle || "").replace(/^@/, "").trim();
-  return getInitials(base) || "??";
- }
+  const initials = getInitials(base);
+  return initials || "??";
+}

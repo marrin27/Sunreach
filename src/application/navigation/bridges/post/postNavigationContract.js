@@ -19,6 +19,7 @@ import {
   sanitizeRouteSegment,
 } from "@/application/navigation/originViewPaths";
 import PostRouteService from "./postRouteService";
+import { capturePostOriginScroll } from "./postScrollMemory";
 import { postEntityResolver as defaultPostEntityResolver } from "@/features/posts/repositories/postEntity.repository";
 import { HOME_PATH } from "@/application/routing/paths";
 
@@ -63,7 +64,7 @@ function resolveForumRouteContextFromEntity(entity = {}) {
   const forumRef = normalizeForumRef(entity);
   if (!forumRef) return null;
 
-  return { forum: sanitizeRouteSegment(forumRef.id), scopeType: "forum" };
+  return { forum: sanitizeRouteSegment(forumRef.routeId), scopeType: "forum" };
 }
 
 /**
@@ -406,6 +407,7 @@ export function createPostNavigationContract({
           ? currentPath
           : buildPathFromOrigin(originViewKey, originSnapshot);
     const originPath = normalizeRoutePath(originPathCandidate ?? HOME_PATH, HOME_PATH);
+    capturePostOriginScroll(originPath);
 
     const postSelection = createPostSelection({
       type: entityType,
@@ -468,10 +470,18 @@ export function createPostNavigationContract({
     const scopeContext = routeContext
       ? { scopeType: routeContext.scopeType === "forum" ? "forum" : "handle", forum: routeContext.forum, handle: routeContext.handle }
       : null;
-    const canonicalPostEntity =
-      (await postEntityResolver.resolveScoped(normalizedEntityType, entityId, scopeContext)) ??
-      requestedPostEntity;
-    const postEntity = asObject(canonicalPostEntity);
+    const canonicalPostEntity = await postEntityResolver.resolveScoped(
+      normalizedEntityType,
+      entityId,
+      scopeContext
+    );
+    const canonicalPublicId = normalizePostEntity(canonicalPostEntity)?.publicId;
+    const requestedPublicId = normalizePostEntity(requestedPostEntity)?.publicId;
+    const postEntity = {
+      ...requestedPostEntity,
+      ...asObject(canonicalPostEntity),
+      publicId: hasValue(canonicalPublicId) ? canonicalPublicId : requestedPublicId,
+    };
 
     if (!postEntity?.id) {
       return null;
@@ -497,7 +507,7 @@ export function createPostNavigationContract({
   function buildTarget({ normalizedEntityType, entityId, postEntity, routeContext, commentId, mediaId, originPath, options = {} }) {
     const detailPath = PostRouteService.buildDetailPath({
       entityType: normalizedEntityType,
-      entityId,
+      entityId: postEntity.publicId || entityId,
       routeContext,
       entity: postEntity,
       commentId,

@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import screenLayoutStyles from "./AppThreeColumnScreen.module.css";
 import { useI18n } from "@/i18n/I18nContext";
+import { restorePostOriginScroll } from "@/application/navigation/bridges/post/postScrollMemory";
 
 /**
  * AppThreeColumnScreen component.
@@ -35,6 +37,15 @@ export default function AppThreeColumnScreen({
   asideInnerClassName = "",
 }) {
   const { t } = useI18n();
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    restorePostOriginScroll(
+      `${window.location.pathname}${window.location.search}`,
+      scrollContainerRef?.current
+    );
+  }, [scrollContainerRef]);
+
   return (
     <div className={`${screenLayoutStyles.page} ${pageClassName}`.trim()}>
       <div className={`${screenLayoutStyles.layout} ${layoutClassName}`.trim()}>
@@ -46,6 +57,7 @@ export default function AppThreeColumnScreen({
 
         <div
           ref={scrollContainerRef}
+          data-post-navigation-scroll-container
           className={`${screenLayoutStyles.contentRegion} ${screenLayoutStyles.threeColumnLayout} ${contentClassName}`.trim()}
         >
           <div className={screenLayoutStyles.threeColumnMain} data-main-inner>

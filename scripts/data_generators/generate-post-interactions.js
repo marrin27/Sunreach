@@ -48,11 +48,19 @@ function loadJson(filePath) {
 const posts = loadJson(POSTS_PATH);
 const users = loadJson(USERS_PATH);
 
-const POST_IDS = posts
-  ? posts.filter((p) => !p.status || p.status === 'published').map((p) => p._id)
-  : Array.from({ length: 10 }, () => randomHexId(24));
+// Fail loudly instead of inventing ids that would not exist in the other collections.
+if (!Array.isArray(posts) || !Array.isArray(users)) {
+  console.error(`Could not load "${POSTS_PATH}" and/or "${USERS_PATH}" (resolved against ${process.cwd()}).`);
+  process.exit(1);
+}
 
-const USER_IDS = users ? users.map((u) => u._id).filter(Boolean) : Array.from({ length: 20 }, () => randomHexId(24));
+const POST_IDS = posts.filter((p) => !p.status || p.status === 'published').map((p) => p._id);
+const USER_IDS = users.map((u) => u._id).filter(Boolean);
+
+if (!POST_IDS.length || !USER_IDS.length) {
+  console.error('Need at least one published post and one user to generate interactions.');
+  process.exit(1);
+}
 
 function randomTimestamp() {
   return F.date.between({ from: '2026-04-01T00:00:00.000Z', to: '2026-09-19T00:00:00.000Z' });

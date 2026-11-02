@@ -1,0 +1,15 @@
+.indicator {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 10000;
+  padding: 10px 16px;
+  border: 2px solid #8a5700;
+  border-radius: 4px;
+  background: #ffcf66;
+  color: #382300;
+  font: 800 15px/1.2 system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  user-select: none;
+}

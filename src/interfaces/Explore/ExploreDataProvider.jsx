@@ -1,6 +1,5 @@
 import {
   createContext,
-  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -41,32 +40,6 @@ export function ExploreDataProvider({ children }) {
   );
   const [isLoading, setIsLoading] = useState(true);
 
-  const refresh = useCallback(async () => {
-    setIsLoading(true);
-    let isActive = true;
-
-    async function loadExploreData() {
-      const [nextTimelines, nextVoices] = await Promise.all([
-        listExploreTimelines(),
-        listCommunityVoices(),
-      ]);
-
-      if (!isActive) {
-        return;
-      }
-
-      setExploreTimelines(nextTimelines);
-      setCommunityVoices(nextVoices);
-      setIsLoading(false);
-    }
-
-    loadExploreData();
-
-    return () => {
-      isActive = false;
-    };
-  }, []);
-
   useEffect(() => {
     let isActive = true;
 
@@ -97,9 +70,8 @@ export function ExploreDataProvider({ children }) {
       exploreTimelines,
       communityVoices,
       isLoading,
-      refresh,
     }),
-    [communityVoices, exploreTimelines, isLoading, refresh]
+    [communityVoices, exploreTimelines, isLoading]
   );
 
   return (

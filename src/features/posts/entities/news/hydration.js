@@ -22,7 +22,12 @@ function resolvePostAuthorIdentity(news) {
   if (!authorId) {
     return {};
   }
-  return getUserIdentity(authorId);
+  const identity = getUserIdentity(authorId);
+  return Object.fromEntries(
+    Object.entries(identity).filter(
+      ([, value]) => value !== null && value !== undefined && String(value).trim() !== ""
+    )
+  );
 }
 
 /**
@@ -48,6 +53,7 @@ export function hydrateNews(news) {
           ...page,
           ...normalizeNewsShape(page),
           routeId: String(page.routeId ?? page.id),
+          ...resolvePostAuthorIdentity(page),
           comments: hydrateCommentThread(page.comments, hydrateUserEntry),
         }))
       : [],

@@ -3,6 +3,7 @@ import commentsCollection from "@collections/post_comments.json";
 import { getUserIdentity } from "./canonicalUsers";
 import { computePostStatsFields } from "./postStatsFields";
 import { toArray } from "./collectionUtils";
+import { isPublicPost } from "@/features/posts/model/postVisibility";
 
 export const canonicalPostsById = new Map(postsCollection.map((post) => [post._id, post]));
 export const canonicalCommentsById = new Map(
@@ -59,7 +60,7 @@ export function adaptCanonicalPostToMockNews(post = {}) {
     updatedAt: post.updatedAt ?? null,
     tone: post.newsData?.tone ?? "",
     text: post.text ?? "",
-    media: attachments.media[0]?.url ?? null,
+    media: attachments.media[0] ?? null,
     attachments,
     stats: computePostStatsFields(post.stats),
     comments: rootComments.map(adaptCanonicalCommentToMockComment),
@@ -69,6 +70,7 @@ export function adaptCanonicalPostToMockNews(post = {}) {
 export function listCanonicalNews({ limit, authorId } = {}) {
   const news = postsCollection
     .filter((post) => post.type === "news")
+    .filter(isPublicPost)
     .filter((post) => !authorId || post.authorId === authorId)
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
     .map(adaptCanonicalPostToMockNews);
