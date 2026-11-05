@@ -1,11 +1,16 @@
-import { useCallback } from "react";
+import { useCallback, useLayoutEffect, useRef } from "react";
 
 /**
  * Builds and persists state snapshots with normalized payload construction.
- * 
+ *
  * Combines base payload (common state) with overrides and handles persistence
  * through a provided callback. Tracks whether state was remembered via ref.
- * 
+ *
+ * The returned callbacks keep one identity for the whole life of the component
+ * and always call the latest closures, so callers can pass inline
+ * `getBasePayload` / `onRememberState` functions without invalidating every
+ * memoized value built on top of `remember`.
+ *
  * @param {Object} config - Configuration object
  * @param {Function} [config.rememberState] - State persistence function
  * @param {React.MutableRefObject<boolean>} [config.didRememberRef] - Ref tracking if state was saved
@@ -19,10 +24,18 @@ export function useRememberState({
   onRememberState,
   getBasePayload,
 } = {}) {
+  const latestRef = useRef({ rememberState, onRememberState, getBasePayload });
+
+  // Refreshed on every commit so the stable callbacks below never read stale closures.
+  useLayoutEffect(() => {
+    latestRef.current = { rememberState, onRememberState, getBasePayload };
+  });
+
   const remember = useCallback(
     (overrides = {}, options = {}) => {
+      const latest = latestRef.current;
       const payload = {
-        ...(typeof getBasePayload === "function" ? getBasePayload() : {}),
+        ...(typeof latest.getBasePayload === "function" ? latest.getBasePayload() : {}),
         ...overrides,
       };
 
@@ -30,9 +43,9 @@ export function useRememberState({
         didRememberRef.current = true;
       }
 
-      return rememberState?.(payload, onRememberState);
+      return latest.rememberState?.(payload, latest.onRememberState);
     },
-    [didRememberRef, getBasePayload, onRememberState, rememberState]
+    [didRememberRef]
   );
 
   const markRemembered = useCallback(() => {

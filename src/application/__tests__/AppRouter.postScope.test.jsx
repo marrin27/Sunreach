@@ -21,6 +21,16 @@ jest.mock("@/application/routes/connectors/PostEntityRouteHostConnector", () => 
   };
 });
 
+jest.mock("@/application/appShell/AppShellLayout", () => {
+  const React = require("react");
+  const { Outlet } = require("react-router-dom");
+
+  return {
+    __esModule: true,
+    default: () => React.createElement(Outlet),
+  };
+});
+
 jest.mock("@/application/appShell/BrowserRouteHost", () => ({
   __esModule: true,
   default: ({ children }) => children,

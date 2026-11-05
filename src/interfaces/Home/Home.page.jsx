@@ -79,6 +79,7 @@ export default function HomePage({
     postForumItems,
     homePostNews,
     featuredSources,
+    featuredSourcesError,
     topExploreTrends,
     isComposerOpen,
     activeComposerPreset,
@@ -223,6 +224,7 @@ export default function HomePage({
     <HomeAside
       topExploreTrends={topExploreTrends}
       featuredSources={featuredSources}
+      featuredSourcesError={featuredSourcesError}
       onAsideSearchSubmit={handleAsideSearchSubmit}
       onOpenExplore={handleOpenExplore}
       onOpenSubscriptionsPanel={handleOpenSubscriptionsPanel}

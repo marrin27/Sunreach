@@ -1,18 +1,18 @@
-import { normalizeListShape } from "@/contracts/normalizers";
-import { hydrateUserEntry } from "@/features/user/repositories/selectors";
-
 jest.mock("@/api/apiRepository", () => ({
   isArrayPayload: (data) => Array.isArray(data),
   isObjectPayload: (data) => data && typeof data === "object" && !Array.isArray(data),
-  resolveApiOrMock: ({ mockResolver }) => Promise.resolve(mockResolver()),
+  resolveApiOrMock: jest.fn(({ mockResolver }) => Promise.resolve(mockResolver())),
 }));
 
+import { resolveApiOrMock } from "@/api/apiRepository";
 import {
   getListsOverview,
   findListById,
   getFeaturedSources,
+  listFeaturedSources,
   LISTS_OVERVIEW,
 } from "../lists.repository";
+import { getAllUsers } from "@/features/user/repositories";
 
 describe("getListsOverview", () => {
   it("returns an array of lists", () => {
@@ -57,11 +57,10 @@ describe("findListById", () => {
 
   it("finds list by id", () => {
     const lists = getListsOverview();
-    if (lists.length > 0) {
-      const result = findListById(lists[0].id);
-      expect(result).toBeTruthy();
-      expect(result.id).toBe(lists[0].id);
-    }
+    expect(lists.length).toBeGreaterThan(0);
+    const result = findListById(lists[0].id);
+    expect(result).toBeTruthy();
+    expect(result.id).toBe(lists[0].id);
   });
 
   it("returns null for unknown id", () => {
@@ -81,6 +80,24 @@ describe("getFeaturedSources", () => {
       expect(source.displayName).toBeTruthy();
       expect(source.handle).toBeTruthy();
     });
+  });
+
+  it("selects three distinct users from the registered user collection", () => {
+    const sources = getFeaturedSources();
+    const registeredHandles = new Set(getAllUsers().map((user) => user.handle));
+
+    expect(sources).toHaveLength(3);
+    expect(new Set(sources.map((source) => source.handle)).size).toBe(3);
+    sources.forEach((source) => {
+      expect(registeredHandles.has(source.handle)).toBe(true);
+    });
+  });
+
+  it("uses the featured sources endpoint boundary", async () => {
+    await expect(listFeaturedSources()).resolves.toHaveLength(3);
+    expect(resolveApiOrMock).toHaveBeenCalledWith(
+      expect.objectContaining({ path: "/featured-sources" })
+    );
   });
 });
 

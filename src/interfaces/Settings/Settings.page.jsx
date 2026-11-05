@@ -110,6 +110,7 @@ export default function SettingsPage({ onNavigatePath } = {}) {
     activeLevel,
     topExploreTrends,
     featuredSources,
+    featuredSourcesError,
     actions,
   } = useSettingsController({ onNavigatePath });
   const headerTitle =
@@ -181,6 +182,7 @@ export default function SettingsPage({ onNavigatePath } = {}) {
     <SettingsAside
       topExploreTrends={topExploreTrends}
       featuredSources={featuredSources}
+      featuredSourcesError={featuredSourcesError}
       onAsideSearchSubmit={actions.handleAsideSearchSubmit}
       onNavigate={actions.handleNavigate}
       onOpenProfile={actions.handleOpenProfile}

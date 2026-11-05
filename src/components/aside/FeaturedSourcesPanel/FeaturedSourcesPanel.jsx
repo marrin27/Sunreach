@@ -12,6 +12,7 @@ export default function FeaturedSourcesPanel({
   title,
   titleId,
   items = [],
+  error = false,
   headerActionLabel,
   headerActionIcon = "fa-solid fa-users",
   onHeaderAction,
@@ -43,6 +44,10 @@ export default function FeaturedSourcesPanel({
           </button>
         ) : null}
       </div>
+
+      {error ? (
+        <p role="alert">{t("aside.featuredSourcesLoadError", {}, "Unable to load featured sources.")}</p>
+      ) : null}
 
       <div className={styles.list}>
         {items.map((item) => {

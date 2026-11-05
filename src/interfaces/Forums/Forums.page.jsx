@@ -23,7 +23,7 @@ import { useI18n } from "@/i18n/I18nContext";
 export default function ForumsPage(props) {
   const { t } = useI18n();
   const controller = useForumsController(props);
-  const { refs, topExploreTrends, featuredSources, forumsMainTabs, forumsTopicFilters, navigation, filters, detailSelection, editorState } = controller;
+  const { refs, topExploreTrends, featuredSources, featuredSourcesError, forumsMainTabs, forumsTopicFilters, navigation, filters, detailSelection, editorState } = controller;
 
   const forumsMain = (
     <section className={styles.forumsPost} aria-label={t("forums.mainSectionLabel", {}, "Forums")}>
@@ -47,6 +47,7 @@ export default function ForumsPage(props) {
       activeForumId={detailSelection.activeForum?.id}
       topExploreTrends={topExploreTrends}
       featuredSources={featuredSources}
+      featuredSourcesError={featuredSourcesError}
       onOpenProfile={navigation.handleOpenProfile}
     />
   );

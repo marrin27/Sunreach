@@ -8,6 +8,7 @@ import { useViewStateScope } from "@/application/state/context/ViewStateScopeCon
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useRememberState from "@/hooks/useRememberState";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
+import resolveLayoutScrollElement from "@/hooks/resolveLayoutScrollElement";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import useListContextMenu from "../hooks/useListContextMenu";
 import useListEditor from "../hooks/useListEditor";
@@ -16,6 +17,7 @@ import useListsDerivedData from "./useListsDerivedData";
 import useListsDetailActions from "./useListsDetailActions";
 import useListsNavigation from "./useListsNavigation";
 import useListsRouteState from "./useListsRouteState";
+import useFeaturedSources from "@/features/lists/hooks/useFeaturedSources";
 import { buildListPath } from "@/application/routing/viewPaths";
 import { createAddNewsToListPostBehaviorContract } from "../adapters/AddNewsToListPostAdapter";
 import { createListDetailPostBehaviorContract } from "../adapters/ListDetailPostAdapter";
@@ -40,8 +42,8 @@ export default function useListsController({ onNavigatePath } = {}) {
   const { activeSection, onNavigateSection, onLogout, onRequestAddPost, onOpenProfile, onSubmitGlobalSearch } =
     useAppShell();
   const viewStateScope = useViewStateScope();
-  const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
   const resolvedInitialActiveListId = viewStateScope?.initialActiveListId ?? null;
+  const resolvedInitialScrollTop = viewStateScope?.initialScrollTop ?? 0;
   const resolvedRememberState = viewStateScope?.onRememberState;
 
   const refs = {
@@ -50,6 +52,7 @@ export default function useListsController({ onNavigatePath } = {}) {
   };
 
   const { lists, createList, updateList, removeList } = useUserLists();
+  const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
   const { showFeedback } = useFeedback();
   const { openPostDetail } = usePostInteraction();
 
@@ -73,12 +76,15 @@ export default function useListsController({ onNavigatePath } = {}) {
     lists,
     activeListId,
     listSearchValue,
+    featuredSources,
+    featuredSourcesError,
   });
 
   const { rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
     scrollContainerRef: refs.scrollContainerRef,
     initialScrollTop: resolvedInitialScrollTop,
     isDetailOpen: false,
+    resolveScrollElement: resolveLayoutScrollElement,
   });
 
   useParallelAsideScroll({ asideRef: refs.asideRef, scrollContainerRef: refs.scrollContainerRef });
@@ -87,7 +93,7 @@ export default function useListsController({ onNavigatePath } = {}) {
     rememberState: rememberSnapshotHook,
     didRememberRef,
     onRememberState: resolvedRememberState,
-    getBasePayload: () => ({ scrollTop: undefined, activeListId }),
+    getBasePayload: () => ({ activeListId }),
   });
 
   usePersistOnUnmount({ didRememberRef, persist: rememberSnapshot });
@@ -112,7 +118,6 @@ export default function useListsController({ onNavigatePath } = {}) {
     editingList,
     isCreatingList,
     onNavigatePath,
-    overviewScrollTop: resolvedInitialScrollTop,
     removeList,
     rememberSnapshot,
     selectedListIds,

@@ -101,6 +101,34 @@ or a direct `isMockApiMode()` check from:
 src/api/httpClient.js
 ```
 
+### Featured sources
+
+The Lists and Settings featured-source rails load through the Lists repository.
+In mock mode it uses a temporary local mock that selects three random users
+from the registered `collections/users.json` data.
+
+The frontend repository calls `GET /api/v1/featured-sources` in real API mode
+(using `/featured-sources` relative to the configured API base URL). Return a
+JSON array of up to three registered-user objects with these UI fields:
+
+```json
+[
+  {
+    "id": "canonical-user-id",
+    "handle": "@registered_handle",
+    "displayName": "Registered user",
+    "initials": "RU",
+    "avatarUrl": null,
+    "bio": ""
+  }
+]
+```
+
+`id` and `handle` must identify a real, profile-navigable user. `avatarUrl` may
+be `null` and `bio` may be empty; the frontend does not generate identity
+fallbacks. Keep the response as an array, which is the shape currently
+validated by `listFeaturedSources()`.
+
 ### Mock import restriction
 
 **Rule, enforced by `no-restricted-imports` in `eslint.config.js`:**

@@ -18,7 +18,9 @@ import { getForumByRouteOrId } from "@/features/forums/repositories";
  * @param {Function} params.setSubmittedSearchQuery Submitted query setter.
  * @param {Function} params.setActiveTopicFilter Topic filter setter.
  * @param {Function} params.rememberForumsState Persists Forums view state.
- * @param {Function} params.onForumRouteChange Forum detail route callback.
+ * @param {Function} params.onForumRouteChange Forum detail route callback; returns
+ * `true` when it navigated, in which case the route remounts the page and local
+ * state must not be touched first.
  * @param {Function} params.onTabRouteChange Overview tab route callback.
  * @param {Function} params.onSearchRouteChange Search route callback.
  * @param {string} params.activeTopicFilter Active topic filter id.
@@ -47,23 +49,30 @@ export default function useForumsRouteState({
         return;
       }
 
-      onForumRouteChange?.(resolvedForum.id);
-      setActiveForumId(resolvedForum.id);
+      // Snapshot first: it must capture the overview scroll before anything changes.
       rememberForumsState(
         { activeForumId: resolvedForum.id, selectedNewsId: null, selectedOpinionId: null },
         { markRemembered: true }
       );
+      // When the route navigates it remounts the page with the detail state, so setting
+      // local state first would paint the detail once inside the overview scroller.
+      const didNavigate = onForumRouteChange?.(resolvedForum.id) === true;
+      if (!didNavigate) {
+        setActiveForumId(resolvedForum.id);
+      }
     },
     [onForumRouteChange, rememberForumsState, setActiveForumId]
   );
 
   const handleCloseForumDetail = useCallback(() => {
-    onForumRouteChange?.(null);
-    setActiveForumId(null);
     rememberForumsState(
       { activeForumId: null, selectedNewsId: null, selectedOpinionId: null },
       { markRemembered: true }
     );
+    const didNavigate = onForumRouteChange?.(null) === true;
+    if (!didNavigate) {
+      setActiveForumId(null);
+    }
   }, [onForumRouteChange, rememberForumsState, setActiveForumId]);
 
   const handleSelectTab = useCallback(

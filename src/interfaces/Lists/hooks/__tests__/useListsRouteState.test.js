@@ -2,33 +2,56 @@ import { act, renderHook } from "@testing-library/react";
 import useListsRouteState from "../useListsRouteState";
 import { buildListPath } from "@/application/routing/viewPaths";
 
-describe("useListsRouteState", () => {
-  it("stores the current overview scroll snapshot before opening a list", () => {
-    const rememberSnapshot = jest.fn(() => ({ scrollTop: 375 }));
-    const onNavigatePath = jest.fn();
-    const setActiveListId = jest.fn();
-    const closeListMenu = jest.fn();
+function renderRouteState(overrides = {}) {
+  const params = {
+    setActiveListId: jest.fn(),
+    rememberSnapshot: jest.fn(() => ({ scrollTop: 375 })),
+    onNavigatePath: jest.fn(),
+    buildListPath,
+    closeListMenu: jest.fn(),
+    ...overrides,
+  };
+  const { result } = renderHook(() => useListsRouteState(params));
+  return { result, params };
+}
 
-    const { result } = renderHook(() =>
-      useListsRouteState({
-        setActiveListId,
-        rememberSnapshot,
-        onNavigatePath,
-        buildListPath,
-        closeListMenu,
-      })
-    );
+describe("useListsRouteState", () => {
+  it("stores the active list before navigating to it", () => {
+    const { result, params } = renderRouteState();
 
     act(() => result.current.handleOpenList("saved-list"));
 
-    expect(rememberSnapshot).toHaveBeenCalledWith(
+    expect(params.rememberSnapshot).toHaveBeenCalledWith(
       { activeListId: "saved-list" },
       { markRemembered: true }
     );
-    expect(setActiveListId).toHaveBeenCalledWith("saved-list");
-    expect(onNavigatePath).toHaveBeenCalledWith(buildListPath("saved-list"));
-    expect(rememberSnapshot.mock.invocationCallOrder[0]).toBeLessThan(
-      onNavigatePath.mock.invocationCallOrder[0]
+    expect(params.onNavigatePath).toHaveBeenCalledWith(buildListPath("saved-list"));
+    expect(params.rememberSnapshot.mock.invocationCallOrder[0]).toBeLessThan(
+      params.onNavigatePath.mock.invocationCallOrder[0]
     );
+  });
+
+  it("closes the list menu when opening a list", () => {
+    const { result, params } = renderRouteState();
+
+    act(() => result.current.handleOpenList("saved-list"));
+
+    expect(params.closeListMenu).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not set local state when the route navigates", () => {
+    const { result, params } = renderRouteState();
+
+    act(() => result.current.handleOpenList("saved-list"));
+
+    expect(params.setActiveListId).not.toHaveBeenCalled();
+  });
+
+  it("falls back to local state when no navigation callback is provided", () => {
+    const { result, params } = renderRouteState({ onNavigatePath: undefined });
+
+    act(() => result.current.handleOpenList("saved-list"));
+
+    expect(params.setActiveListId).toHaveBeenCalledWith("saved-list");
   });
 });

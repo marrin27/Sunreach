@@ -16,6 +16,7 @@ import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 export default function SettingsAside({
   topExploreTrends,
   featuredSources,
+  featuredSourcesError,
   onAsideSearchSubmit,
   onNavigate,
   onOpenProfile,
@@ -34,6 +35,7 @@ export default function SettingsAside({
         title: t("settings.featuredSourcesTitle", {}, "Featured Sources"),
         titleId: "settings-featured-sources-title",
         items: featuredSources,
+        error: featuredSourcesError,
         headerActionLabel: t("settings.viewLists", {}, "View lists"),
         onHeaderAction: () => onNavigate(NAV_DESTINATIONS.LISTS),
         onItemClick: onOpenProfile,

@@ -196,8 +196,6 @@ export default function PostDetailRow({
           `Open profile of ${model.identity?.displayName || model.identity?.handle || "the account"}`
         )}
         renderAvatar={() => {
-          // eslint-disable-next-line no-console
-          console.warn("[DEBUG] PostDetailRow renderAvatar identity", { identity: model.identity });
           return renderPostAvatar({
             avatarUrl: model.identity?.avatarUrl,
             displayName: model.identity?.displayName,

@@ -1,3 +1,5 @@
+import { formatDisplayHandle } from "@/utils/text";
+
 /**
  * Derives list actions from ownership and the reserved watch-later list.
  *
@@ -23,9 +25,9 @@ export function getListPermissions(list) {
 /**
  * Builds the compact metadata label used by overview and detail surfaces.
  *
- * The label intentionally contains only creator, visibility, and news count,
- * matching the Lists UI contract that avoids descriptions and visibility chips
- * in list overview rows.
+ * The label contains the creator handle (with a single `@` prefix) when one
+ * exists, then the visibility and the news count. It intentionally avoids
+ * descriptions and visibility chips in list overview rows.
  *
  * @param {object|null|undefined} list List entity.
  * @param {Function} [t] Translation function with fallback support.
@@ -36,11 +38,13 @@ export function buildListMetaLabel(list, t = (_key, _params, fallback) => fallba
   const creatorLabel = isOwnList
     ? list?.createdBy?.displayName || t("lists.meta.you", {}, "You")
     : list?.createdBy?.displayName || t("lists.meta.unknownAuthor", {}, "Unknown author");
+  const creatorHandle = formatDisplayHandle(list?.createdBy?.handle);
+  const creatorDisplay = creatorHandle || creatorLabel;
   const visibilityLabel =
     list?.visibility === "public"
       ? t("lists.meta.visibilityPublic", {}, "Public")
       : t("lists.meta.visibilityPrivate", {}, "Private");
   const newsCountLabel = t("lists.meta.newsCount", { count: list?.news?.length ?? 0 }, `${list?.news?.length ?? 0} posts`);
 
-  return [creatorLabel, visibilityLabel, newsCountLabel].join(" · ");
+  return [creatorDisplay, visibilityLabel, newsCountLabel].join(" · ");
 }

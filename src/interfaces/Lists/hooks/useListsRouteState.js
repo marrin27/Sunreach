@@ -10,9 +10,12 @@ import { useCallback } from "react";
  * state — it never decides *which* list is open or *where* the user goes.
  *
  * @param {object} params
- * @param {Function} params.setActiveListId Active list setter.
+ * @param {Function} params.setActiveListId Active list setter; only used when
+ * no route navigation callback exists.
  * @param {Function} params.rememberSnapshot Persists Lists view state.
- * @param {Function} params.onNavigatePath Path navigation callback.
+ * @param {Function} params.onNavigatePath Path navigation callback. When
+ * present, the route remounts the page with the detail state, so local state
+ * is never set first.
  * @param {Function} params.buildListPath Builds the route path for a list.
  * @param {Function} params.closeListMenu Closes the contextual list menu.
  * @returns {object} List-detail orchestration handler.
@@ -27,9 +30,17 @@ export default function useListsRouteState({
   const handleOpenList = useCallback(
     (listId) => {
       closeListMenu();
+      // Snapshot first: it must capture the overview scroll before anything changes.
       rememberSnapshot({ activeListId: listId }, { markRemembered: true });
+
+      if (typeof onNavigatePath === "function") {
+        // Setting local state before navigating would paint the detail once
+        // inside the overview scroller, before the route remounts the page.
+        onNavigatePath(buildListPath(listId));
+        return;
+      }
+
       setActiveListId(listId);
-      onNavigatePath?.(buildListPath(listId));
     },
     [buildListPath, closeListMenu, onNavigatePath, rememberSnapshot, setActiveListId]
   );

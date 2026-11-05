@@ -46,7 +46,9 @@ export function ForumsViewRouteView({ pathname, search = "", tab, forumId, forum
   const { memory } = usePageMemory("forums", {});
   const resolvedTab = normalizeForumsTab(tab ?? memory.activeTab);
   const resolvedRouteForum = forumId ? getForumByRouteOrId(forumId) : null;
-  const resolvedForumId = forumId ? resolvedRouteForum?.id ?? null : memory.activeForumId;
+  // The URL is the single source of truth for the open forum: rehydrating it from
+  // memory would reopen a forum on overview routes.
+  const resolvedForumId = resolvedRouteForum?.id ?? null;
   const resolvedForumTab = normalizeForumDetailTab(forumTab ?? memory.activeForumTab);
   const searchParams = new URLSearchParams(search);
   const routeTopic = searchParams.get("topic") ?? undefined;
@@ -58,7 +60,7 @@ export function ForumsViewRouteView({ pathname, search = "", tab, forumId, forum
 
   return (
     <DynamicScopedViewRoute
-      pageKey="forums"
+      pageKey={resolvedRouteForum ? routeKey : "forums"}
       providerKey={pathname}
       scope={{
         routeKey,

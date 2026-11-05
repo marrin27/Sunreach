@@ -23,19 +23,16 @@ import { buildListPath } from "@/application/routing/viewPaths";
  * @param {object|null} params.editingList List being edited, if any.
  * @param {boolean} params.isCreatingList Whether the editor is in create mode.
  * @param {(path: string) => void} [params.onNavigatePath] Lists route
- * navigation callback.
+ * navigation callback. When present, the route remounts the page with the
+ * overview state, so leaving a detail never edits local state first.
  * @param {Function} params.removeList Removes a user list by id.
  * @param {(payload?: object) => object} params.rememberSnapshot Persists the
  * current Lists view snapshot.
  * @param {Set<string>} params.selectedListIds Selected list ids for bulk
  * deletion.
- * @param {Function} params.setActiveListId Updates the active list id.
- * @param {Function} [params.setAddingNewsForList] Optional external add-news
- * list setter kept for transitional consumers.
+ * @param {Function} params.setActiveListId Updates the active list id; only
+ * used when no route navigation callback exists.
  * @param {Function} params.setEditValues Updates editor form values.
- * @param {Function} [params.setSelectedAddNewsNews] Optional external add-news
- * preview setter kept for transitional consumers.
- * @param {Function} params.setSelectedNewsId Updates the selected news id.
  * @param {Function} params.showFeedback Shows localized user feedback.
  * @param {Function} params.updateList Updates an existing user list.
  * @param {Function} params.cancelBulkDelete Leaves bulk-delete mode.
@@ -52,15 +49,11 @@ export default function useListsDetailActions({
   editingList,
   isCreatingList,
   onNavigatePath,
-  overviewScrollTop = 0,
   removeList,
   rememberSnapshot,
   selectedListIds,
   setActiveListId,
-  setAddingNewsForList,
   setEditValues,
-  setSelectedAddNewsNews,
-  setSelectedNewsId,
   showFeedback,
   updateList,
   cancelBulkDelete,
@@ -78,6 +71,34 @@ export default function useListsDetailActions({
     [rememberSnapshot]
   );
 
+  /**
+   * Leaves the list detail for the overview.
+   *
+   * With a route callback the navigation remounts the page, so local state is
+   * left untouched; without one the active list is cleared locally.
+   */
+  const leaveListDetail = useCallback(() => {
+    if (typeof onNavigatePath === "function") {
+      onNavigatePath(buildListPath());
+      return;
+    }
+    setActiveListId(null);
+  }, [onNavigatePath, setActiveListId]);
+
+  /**
+   * Leaves the list detail when the removed list is the one currently open.
+   *
+   * @param {string} listId Id of the list that was just removed.
+   */
+  const closeListIfActive = useCallback(
+    (listId) => {
+      if (activeListId !== listId) return;
+      rememberSnapshot({ activeListId: null, selectedNewsId: null }, { markRemembered: true });
+      leaveListDetail();
+    },
+    [activeListId, leaveListDetail, rememberSnapshot]
+  );
+
   const handleBackToOverview = useCallback(() => {
     closeListMenu();
     rememberSnapshot(
@@ -85,18 +106,13 @@ export default function useListsDetailActions({
         activeListId: null,
         selectedNewsId: null,
         addingNewsForList: null,
-        scrollTop: overviewScrollTop,
       },
       { markRemembered: true }
     );
-    setActiveListId(null);
-    setSelectedNewsId(null);
     setLocalAddingNewsForList(null);
     setLocalSelectedAddNewsNews(null);
-    setAddingNewsForList?.(null);
-    setSelectedAddNewsNews?.(null);
-    onNavigatePath?.(buildListPath());
-  }, [closeListMenu, onNavigatePath, overviewScrollTop, rememberSnapshot, setActiveListId, setAddingNewsForList, setSelectedAddNewsNews, setSelectedNewsId]);
+    leaveListDetail();
+  }, [closeListMenu, leaveListDetail, rememberSnapshot]);
 
   const handleAddNewsToList = useCallback(
     (list) => {
@@ -105,10 +121,8 @@ export default function useListsDetailActions({
       rememberSnapshot({ addingNewsForList: target?.id ?? null });
       setLocalAddingNewsForList(target);
       setLocalSelectedAddNewsNews(null);
-      setAddingNewsForList?.(target);
-      setSelectedAddNewsNews?.(null);
     },
-    [activeList, closeListMenu, rememberSnapshot, setAddingNewsForList, setSelectedAddNewsNews]
+    [activeList, closeListMenu, rememberSnapshot]
   );
 
   const handleEditPost = useCallback((news, onRequestAddPost, didRememberRef) => {
@@ -122,11 +136,7 @@ export default function useListsDetailActions({
     onConfirm: (list) => {
       if (!list) return;
       removeList(list.id);
-      if (activeListId === list.id) {
-        setActiveListId(null);
-        setSelectedNewsId(null);
-        rememberSnapshot({ activeListId: null, selectedNewsId: null });
-      }
+      closeListIfActive(list.id);
       closeListMenu();
       const listName = getListDisplayName(list, t);
       showFeedback({ message: t("lists.feedback.deleted", { name: listName }, `List "${listName}" deleted`) });
@@ -137,11 +147,7 @@ export default function useListsDetailActions({
     onConfirm: (list) => {
       if (!list) return;
       removeList(list.id);
-      if (activeListId === list.id) {
-        setActiveListId(null);
-        setSelectedNewsId(null);
-        rememberSnapshot({ activeListId: null, selectedNewsId: null });
-      }
+      closeListIfActive(list.id);
       closeListMenu();
       const listName = getListDisplayName(list, t);
       showFeedback({ message: t("lists.feedback.removedSaved", { name: listName }, `List "${listName}" removed from saved`) });
@@ -154,10 +160,7 @@ export default function useListsDetailActions({
       selectedListIds.forEach((listId) => {
         if (listId === "ver-mas-tarde") return;
         removeList(listId);
-        if (activeListId === listId) {
-          setActiveListId(null);
-          setSelectedNewsId(null);
-        }
+        if (activeListId === listId) leaveListDetail();
       });
       rememberSnapshot({ activeListId: null, selectedNewsId: null });
       cancelBulkDelete();

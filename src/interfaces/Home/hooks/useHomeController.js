@@ -7,8 +7,7 @@ import useHomePostTabState from "./useHomePostTabState";
 import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
 import { buildHomePostPath } from "@/application/routing/viewPaths";
-import { isMockApiMode } from "@/api/httpClient";
-import { buildHomeSourcesFromPost, HOME_SOURCES } from "../feature-data";
+import useFeaturedSources from "@/features/lists/hooks/useFeaturedSources";
 
 /**
  * Coordinates the Home interface.
@@ -39,6 +38,7 @@ export default function useHomeController({
 } = {}) {
   const navigate = useClientNavigate();
   const shouldRenderFullLayout = !renderOnlyComposer;
+  const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
 
   const navigation = useHomeNavigationState({
     initialScrollTop,
@@ -97,10 +97,6 @@ export default function useHomeController({
     composer.closeComposer(options);
   }, [composer.closeComposer]);
 
-  const featuredSources = isMockApiMode()
-  ? HOME_SOURCES
-  : buildHomeSourcesFromPost(postState.timelineNews);
-
   return {
     shouldRenderFullLayout,
     composerForumContext,
@@ -117,6 +113,7 @@ export default function useHomeController({
     postForumItems: postState.postForumItems,
     homePostNews: postState.homePostNews,
     featuredSources,
+    featuredSourcesError,
     topExploreTrends: navigation.topExploreTrends,
     isComposerOpen: composer.isComposerOpen,
     activeComposerPreset: composer.activeComposerPreset,

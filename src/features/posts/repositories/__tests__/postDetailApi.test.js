@@ -140,6 +140,39 @@ describe("post detail api compatibility", () => {
     });
   });
 
+  it("shares an in-flight backend request for the same post route", async () => {
+    let resolveRequest;
+    http.get.mockReturnValue(
+      new Promise((resolve) => {
+        resolveRequest = resolve;
+      })
+    );
+    const routeParams = {
+      scope: "u",
+      ownerSlug: "mario",
+      postType: "news",
+      publicId: "dedupe-post",
+    };
+
+    const firstRequest = fetchPostRouteDetail(routeParams);
+    const secondRequest = fetchPostRouteDetail(routeParams);
+
+    expect(http.get).toHaveBeenCalledTimes(1);
+    resolveRequest({
+      item: {
+        entityType: "news",
+        publicId: "dedupe-post",
+        entity: { text: "Shared response" },
+      },
+    });
+    await expect(firstRequest).resolves.toEqual(
+      expect.objectContaining({ entityType: "news" })
+    );
+    await expect(secondRequest).resolves.toEqual(
+      expect.objectContaining({ entityType: "news" })
+    );
+  });
+
   it("adapts opinion details without treating them as news-only data", () => {
     const result = adaptPostDetailResponse({
       item: {

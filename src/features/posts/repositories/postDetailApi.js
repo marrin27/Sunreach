@@ -2,6 +2,9 @@ import http, { isMockApiMode } from "@/api/httpClient";
 import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 import { adaptPostComment } from "./postCommentAdapter";
 import { resolvePostRouteEntity } from "./postDocument.repository.mock";
+
+const pendingPostDetailRequests = new Map();
+
 function normalizeRouteSegment(value) {
   return String(value ?? "").trim();
 }
@@ -87,8 +90,23 @@ export async function fetchPostRouteDetail(routeParams = {}) {
     return null;
   }
 
-  const data = await http.get(path, { auth: false, retryOnAuth: false });
-  return adaptPostDetailResponse(data, routeParams);
+  const pendingRequest = pendingPostDetailRequests.get(path);
+  if (pendingRequest) {
+    return pendingRequest;
+  }
+
+  const request = http
+    .get(path, { auth: false, retryOnAuth: false })
+    .then((data) => adaptPostDetailResponse(data, routeParams));
+  pendingPostDetailRequests.set(path, request);
+
+  try {
+    return await request;
+  } finally {
+    if (pendingPostDetailRequests.get(path) === request) {
+      pendingPostDetailRequests.delete(path);
+    }
+  }
 }
 
 export { adaptPostDetailResponse, buildPostDetailPath };

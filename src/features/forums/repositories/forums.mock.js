@@ -372,28 +372,6 @@ const hydrateForum = (forum) => {
 export const FORUMS_INDEX = new Map(FORUMS_BASE.map((forum) => [forum.id, hydrateForum(forum)]));
 
 /**
- * Featured source users shown in aside panels for forum-compatible views.
- * @type {Array<Object>}
- */
-export const FORUMS_FEATURED_SOURCES = [
-  "@tu_redaccion",
-  "@agenciaglobal",
-  "@BilbaoVigilante",
-  "@SevillaMueve",
-  "@RadioCosta",
-]
-   .map((handle) => resolveUserByHandle(handle, { allowFallback: true }))
-  .filter(Boolean)
-  .map((user) => ({
-    id: user.id,
-    displayName: user.displayName,
-    handle: user.handle,
-    initials: user.initials,
-    bio: user.bio,
-    avatarUrl: user.avatarUrl,
-  }));
-
-/**
  * Session-local forum publications created through composer flows.
  * @type {Array<Object>}
  */

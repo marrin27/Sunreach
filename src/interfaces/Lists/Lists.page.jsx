@@ -150,6 +150,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
       topExploreTrends={controller.derivedData.topExploreTrends}
       onNavigate={controller.navigation.handleNavigate}
       featuredSources={controller.derivedData.featuredSources}
+      featuredSourcesError={controller.derivedData.featuredSourcesError}
       handleOpenList={controller.handleOpenList}
       onOpenProfile={controller.navigation.handleOpenProfile}
     />

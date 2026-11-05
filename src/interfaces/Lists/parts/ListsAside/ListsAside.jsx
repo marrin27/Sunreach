@@ -9,6 +9,7 @@ export default function ListsAside({
   topExploreTrends,
   onNavigate,
   featuredSources,
+  featuredSourcesError,
   handleOpenList,
   onOpenProfile,
 }) {
@@ -31,6 +32,7 @@ export default function ListsAside({
         title: t("lists.sourcesThatPostListsTitle"),
         titleId: "lists-featured-sources",
         items: featuredSources,
+        error: featuredSourcesError,
         headerActionLabel: t("lists.goToReadLater"),
         headerActionIcon: "fa-solid fa-list-check",
         onHeaderAction: () => handleOpenList("ver-mas-tarde"),

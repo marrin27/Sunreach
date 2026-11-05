@@ -2,22 +2,21 @@ import { fireEvent, render } from "@testing-library/react";
 import PostMediaBrowserPage from "../PostMediaBrowserPage";
 
 const mockNavigate = jest.fn();
-let mockLocation = { pathname: "/u/tu_redaccion/news/news-1/photo/m1", search: "" };
+let mockLocation = { pathname: "/u/tu_redaccion/news/news-1/photo/m1", search: "", state: null };
 
 jest.mock("@/application/routing/clientNavigation", () => ({
   useClientNavigate: () => mockNavigate,
-  useClientLocation: () => ({ ...mockLocation, state: null }),
+  useClientLocation: () => ({ ...mockLocation }),
 }));
 
 jest.mock("@/application/appShell/BrowserRouteHost", () => ({ children }) => <div>{children}</div>);
-
 jest.mock("@/application/navigation/bridges/profile/profileNavigation", () => ({
   buildProfileNavigationPath: jest.fn(() => null),
 }));
 
 jest.mock("@/components/posts/media/PostMediaViewer", () => ({
   PostMediaViewer: (props) => (
-    <div>
+    <div data-testid="media-viewer">
       <button onClick={props.onClose}>close</button>
       <button onClick={props.onNext}>next</button>
       <button onClick={props.onToggleComments}>toggle-column</button>
@@ -36,7 +35,7 @@ const mediaItems = [{ id: "m1" }, { id: "m2" }];
 describe("PostMediaBrowserPage", () => {
   beforeEach(() => {
     mockNavigate.mockClear();
-    mockLocation = { pathname: "/u/tu_redaccion/news/news-1/photo/m1", search: "" };
+    mockLocation = { pathname: "/u/tu_redaccion/news/news-1/photo/m1", search: "", state: null };
   });
 
   it("closes the viewer by navigating to returnPath (replace)", () => {

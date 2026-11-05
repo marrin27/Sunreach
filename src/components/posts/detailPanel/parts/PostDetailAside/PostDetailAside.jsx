@@ -1,7 +1,8 @@
 import StandardAside from "@/components/aside/StandardAside";
 import { useI18n } from "@/i18n/I18nContext";
 import { NAV_DESTINATIONS } from "@/application/navigation/sections";
-import { buildPostDetailAsideTrends, buildPostDetailFeaturedSources } from "./postDetailAsideModel";
+import useFeaturedSources from "@/features/lists/hooks/useFeaturedSources";
+import { buildPostDetailAsideTrends } from "./postDetailAsideModel";
 
 /**
  * Aside for PostDetailPanel's standalone route shell.
@@ -15,6 +16,7 @@ import { buildPostDetailAsideTrends, buildPostDetailFeaturedSources } from "./po
  */
 export default function PostDetailAside({ searchClassName, onAsideSearchSubmit, onNavigate, onOpenProfile }) {
   const { t } = useI18n();
+  const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
 
   return (
     <StandardAside
@@ -28,7 +30,8 @@ export default function PostDetailAside({ searchClassName, onAsideSearchSubmit, 
       sources={{
         title: t("post.featuredSourcesTitle", {}, "Fuentes destacadas"),
         titleId: "post-detail-featured-sources-title",
-        items: buildPostDetailFeaturedSources(),
+        items: featuredSources,
+        error: featuredSourcesError,
         headerActionLabel: t("search.people", {}, "View profiles"),
         headerActionIcon: "fa-solid fa-user-group",
         onHeaderAction: () => onNavigate(NAV_DESTINATIONS.FOLLOWING),

@@ -1,4 +1,13 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { PostInteractionProvider } from "@/components/posts/behavior/context/PostInteractionContext";
@@ -49,22 +58,35 @@ function createDisabledPostNavigationContractFallback() {
   return createDisabledPostNavigationResult();
 }
 
-export default function BrowserRouteHost({ children }) {
+const BrowserRouteHostPresenceContext = createContext(false);
+
+function BrowserRouteHostRoot({ children }) {
   const location = useClientLocation();
-  const navigate = useClientNavigate();
+  const routerNavigate = useClientNavigate();
   const pathname = location.pathname || "/";
   const search = location.search || "";
   const searchParams = useMemo(() => new URLSearchParams(search), [search]);
+  const latestRouteRef = useRef({
+    navigate: routerNavigate,
+    path: `${pathname}${search}`,
+    returnTo: searchParams.get("returnTo"),
+  });
+  const navigate = useCallback((...args) => latestRouteRef.current.navigate(...args), []);
   const authenticatedUser = useAuthenticatedUser();
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
-  const [postNavigationContract, setPostNavigationContract] = useState(() =>
-    createDisabledPostNavigationContractFallback()
-  );
-  const postContractLoadedRef = useRef(false);
+  const [postContractFactory, setPostContractFactory] = useState(null);
 
   const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "").trim();
   const returnToParam = searchParams.get("returnTo");
+
+  useLayoutEffect(() => {
+    latestRouteRef.current = {
+      navigate: routerNavigate,
+      path: `${pathname}${search}`,
+      returnTo: returnToParam,
+    };
+  }, [pathname, returnToParam, routerNavigate, search]);
 
   const activeSection = resolveActiveSection({
     pathname,
@@ -99,20 +121,20 @@ export default function BrowserRouteHost({ children }) {
   const onPendingSearchHandled = useCallback(() => setPendingSearchQuery(null), []);
   const onPendingSearchInputHandled = useCallback(() => setPendingSearchInput(null), []);
 
-  // Handlers that depend on pathname/search — only recreated when those change.
+  // Read the latest route from a ref so persistent shell consumers keep stable
+  // handlers as the active pathname and query string change.
   const onOpenProfile = useCallback((profileOrEvent, maybeProfile) => {
     const resolvedUser = resolveProfileFromOpenArgs(profileOrEvent, maybeProfile);
-    const currentPath = `${pathname}${search}`;
     const targetProfilePath = buildProfileNavigationPath(resolvedUser, {
-      currentPath,
+      currentPath: latestRouteRef.current.path,
       fallbackPath: HOME_PATH,
     });
     if (targetProfilePath) navigate(targetProfilePath);
-  }, [pathname, search, navigate]);
+  }, [navigate]);
 
   const onCloseProfile = useCallback(() => {
-    navigate(resolveSafeReturnPath(returnToParam, HOME_PATH), { replace: true });
-  }, [navigate, returnToParam]);
+    navigate(resolveSafeReturnPath(latestRouteRef.current.returnTo, HOME_PATH), { replace: true });
+  }, [navigate]);
 
   const onPrefillExploreSearch = useCallback((query) => {
     const normalizedQuery = String(query ?? "").trim();
@@ -170,57 +192,62 @@ export default function BrowserRouteHost({ children }) {
   );
 
   useEffect(() => {
-    if (postContractLoadedRef.current) return;
-    postContractLoadedRef.current = true;
-
+    let isMounted = true;
     import("@/application/navigation/bridges/post/postNavigationContract")
       .then((module) => {
-        const factory = module.createPostNavigationContract || module.default;
-        setPostNavigationContract(() =>
-          factory({
-            activeSection: appShellValue.activeSection,
-            activeUserHandle: authenticatedUser?.handle || authenticatedUser?.username || null,
-            activeTrendId: null,
-            getViewState: undefined,
-            rememberViewState: undefined,
-            navigateToPath: (targetPath, navigateOptions = {}) => {
-              if (!targetPath) return;
-              const options = { replace: Boolean(navigateOptions?.replace) };
-              if (navigateOptions?.state !== undefined) {
-                options.state = navigateOptions.state;
-              }
-              navigate(targetPath, options);
-            },
-            getCurrentPath: () => `${pathname}${search}`,
-          })
-        );
+        if (!isMounted) return;
+        setPostContractFactory(() => module.createPostNavigationContract || module.default);
       })
       .catch((error) => {
         // Keep the disabled fallback contract if the chunk fails to load.
         // eslint-disable-next-line no-console
         console.warn("Post navigation contract chunk failed to load; using disabled fallback", error);
-        setPostNavigationContract(() => createDisabledPostNavigationContractFallback());
       });
-  }, [
-    appShellValue.activeSection,
-    navigate,
-    authenticatedUser?.handle,
-    authenticatedUser?.username,
-    pathname,
-    search,
-  ]);
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const activeUserHandle = authenticatedUser?.handle || authenticatedUser?.username || null;
+  const postNavigationContract = useMemo(() => {
+    if (!postContractFactory) return createDisabledPostNavigationContractFallback();
+    return postContractFactory({
+      activeSection,
+      activeUserHandle,
+      activeTrendId: null,
+      getViewState: undefined,
+      rememberViewState: undefined,
+      navigateToPath: (targetPath, navigateOptions = {}) => {
+        if (!targetPath) return;
+        const options = { replace: Boolean(navigateOptions?.replace) };
+        if (navigateOptions?.state !== undefined) {
+          options.state = navigateOptions.state;
+        }
+        navigate(targetPath, options);
+      },
+      getCurrentPath: () => latestRouteRef.current.path,
+    });
+  }, [activeSection, activeUserHandle, navigate, postContractFactory]);
 
   return (
-    <AppShellProvider value={appShellValue}>
-      <PostInteractionProvider
-        openPostDetail={postNavigationContract.openPostDetail}
-        openPostMedia={postNavigationContract.openPostMedia}
-        closePostSelection={postNavigationContract.closePostSelection}
-        closePostDetail={postNavigationContract.closePostDetail}
-        closePostMedia={postNavigationContract.closePostMedia}
-      >
-        {children}
-      </PostInteractionProvider>
-    </AppShellProvider>
+    <BrowserRouteHostPresenceContext.Provider value={true}>
+      <AppShellProvider value={appShellValue}>
+        <PostInteractionProvider
+          openPostDetail={postNavigationContract.openPostDetail}
+          openPostMedia={postNavigationContract.openPostMedia}
+          closePostSelection={postNavigationContract.closePostSelection}
+          closePostDetail={postNavigationContract.closePostDetail}
+          closePostMedia={postNavigationContract.closePostMedia}
+        >
+          {children}
+        </PostInteractionProvider>
+      </AppShellProvider>
+    </BrowserRouteHostPresenceContext.Provider>
   );
+}
+
+export default function BrowserRouteHost({ children }) {
+  const isNested = useContext(BrowserRouteHostPresenceContext);
+  if (isNested) return <>{children}</>;
+  return <BrowserRouteHostRoot>{children}</BrowserRouteHostRoot>;
 }

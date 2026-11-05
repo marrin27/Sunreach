@@ -8,8 +8,7 @@ import { HOME_PATH } from "@/application/routing/paths";
 /**
  * PostEntityBrowserPage component.
  *
- * Renders a standalone route host for post entity detail pages.
- * Supports opinion detail and generic post detail panels, plus profile navigation.
+ * Renders post details as a standalone route. Supports opinion and news posts.
  *
  * @param {Object} props - Component props.
  * @param {string} props.entityType - Entity type to render, such as "news" or "opinion".

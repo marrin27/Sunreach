@@ -5,7 +5,6 @@ import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "@/api/apiRepo
 import {
   annotateOpinionWithRole,
   annotateNewsWithRole,
-  annotateRelativeDate,
   getForumMemberRoleMap,
   nowIso,
   sortByPostedAtDesc,
@@ -232,10 +231,10 @@ export const listForumPublications = (forumId) =>
  * @param {Function} config.getGroupTitle - Title resolver from first item.
  * @param {string} config.countKey - Key name for the item count in each group.
  * @param {string} config.itemsKey - Key name for the items array in each group.
- * @param {Function} [config.forumOnlyCheck=() => true] - Predicate to filter forum-only items.
+ * @param {Function} [config.forumOnlyCheck=() => true] - Per-item predicate passed to `Array#filter`; it receives a single item, never a chunk.
  * @returns {Array} Array of group objects.
  */
-const buildForumGroupedItems = ({
+export const buildForumGroupedItems = ({
   items = [],
   groupSize = FORUM_NEWS_GROUP_SIZE,
   idPrefix,
@@ -270,7 +269,6 @@ const buildForumNewsItems = (forumId, publications = []) =>
     getGroupTitle: (item) => getForumGroupTitle(item, "news"),
     countKey: "newsCount",
     itemsKey: "news",
-    forumOnlyCheck: (grouped) => grouped.every((news) => news.forumOnly),
   });
 
 /**
@@ -285,7 +283,6 @@ const buildForumOpinionItems = (forumId, opinions = []) =>
     getGroupTitle: (item) => getForumGroupTitle(item, "opinion"),
     countKey: "opinionCount",
     itemsKey: "opinions",
-    forumOnlyCheck: (grouped) => grouped.every((opinion) => opinion.forumOnly),
   });
 
 /**
@@ -400,7 +397,6 @@ export const getForumCommunicationItems = (forumId) => {
     getGroupTitle: (item) => getForumGroupTitle(item, "communication"),
     countKey: "opinionCount",
     itemsKey: "opinions",
-    forumOnlyCheck: (grouped) => grouped.every((opinion) => opinion.forumOnly),
   });
 };
 

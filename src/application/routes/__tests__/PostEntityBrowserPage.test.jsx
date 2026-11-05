@@ -3,27 +3,27 @@ import PostEntityBrowserPage from "../PostEntityBrowserPage";
 import { buildProfileNavigationPath } from "@/application/navigation/bridges/profile/profileNavigation";
 
 const mockNavigate = jest.fn();
+let mockLocation = { pathname: "/u/tu_redaccion/news/news-1", search: "?tab=latest", state: null };
 
 jest.mock("@/application/routing/clientNavigation", () => ({
   useClientNavigate: () => mockNavigate,
-  useClientLocation: () => ({ pathname: "/u/tu_redaccion/news/news-1", search: "?tab=latest", state: null }),
+  useClientLocation: () => mockLocation,
 }));
 
 jest.mock("@/application/appShell/BrowserRouteHost", () => ({ children }) => <div>{children}</div>);
-
 jest.mock("@/application/navigation/bridges/profile/profileNavigation", () => ({
   buildProfileNavigationPath: jest.fn(),
 }));
 
 jest.mock("@/components/posts", () => ({
   PostDetailPanel: (props) => (
-    <div data-testid="post-detail-panel">
+    <div data-testid="post-detail-panel" data-disable-route-shell={String(props.disableRouteShell)}>
       <button onClick={props.onBack}>back</button>
       <button onClick={() => props.onOpenProfile({ handle: "@autora" })}>open-profile</button>
     </div>
   ),
   OpinionDetailPanel: (props) => (
-    <div data-testid="opinion-detail-panel">
+    <div data-testid="opinion-detail-panel" data-disable-route-shell={String(props.disableRouteShell)}>
       <button onClick={props.onBack}>back</button>
     </div>
   ),
@@ -33,6 +33,7 @@ describe("PostEntityBrowserPage", () => {
   beforeEach(() => {
     mockNavigate.mockClear();
     buildProfileNavigationPath.mockReset();
+    mockLocation = { pathname: "/u/tu_redaccion/news/news-1", search: "?tab=latest", state: null };
   });
 
   it("renders PostDetailPanel for news entities", () => {

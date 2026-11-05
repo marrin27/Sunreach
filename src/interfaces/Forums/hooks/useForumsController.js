@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { getForumByRouteOrId } from "@/features/forums/repositories";
 import { FORUMS_MAIN_TABS, FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
-import { FORUMS_FEATURED_SOURCES } from "@/features/forums/repositories";
+import useFeaturedSources from "@/features/lists/hooks/useFeaturedSources";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useRememberState from "@/hooks/useRememberState";
@@ -66,6 +66,7 @@ export default function useForumsController({
 }) {
   const { onNavigateSection, onLogout, onRequestAddPost, onOpenProfile, onSubmitGlobalSearch } = useAppShell();
   const { t } = useI18n();
+  const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
   const { showFeedback } = useFeedback();
   const { openPostDetail } = usePostInteraction();
   const viewStateScope = useViewStateScope();
@@ -105,7 +106,6 @@ export default function useForumsController({
 
   const currentUserHandle = useMemo(() => normalizeUserHandle(getCurrentUser()?.handle), []);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
-  const featuredSources = useMemo(() => FORUMS_FEATURED_SOURCES, []);
   const localizedMainTabs = useMemo(
     () =>
       FORUMS_MAIN_TABS.map((tab) => ({
@@ -233,7 +233,12 @@ export default function useForumsController({
     const targetPath = targetForum
       ? appendReturnToQuery(buildForumPath(targetForum.routeId ?? targetForum.id), currentPathForReturn)
       : detailReturnPath;
-    onNavigatePath?.(targetPath);
+    if (typeof onNavigatePath !== "function") {
+      return false;
+    }
+
+    onNavigatePath(targetPath);
+    return true;
   }, [activeForum, currentPathForReturn, detailReturnPath, onNavigatePath]);
 
   const handleTabRouteChange = useCallback(
@@ -373,6 +378,7 @@ const {
     refs: { scrollContainerRef, asideRef, forumBannerFileInputRef },
     topExploreTrends,
     featuredSources,
+    featuredSourcesError,
     forumsMainTabs: localizedMainTabs,
     forumsTopicFilters: localizedTopicFilters,
     navigation: {

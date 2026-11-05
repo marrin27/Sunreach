@@ -10,6 +10,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {Object} props - Aside props.
  * @param {Array<Object>} props.topExploreTrends - Trend panel items.
  * @param {Array<Object>} props.featuredSources - Featured source profiles.
+ * @param {boolean} props.featuredSourcesError - Whether featured sources failed to load.
  * @param {Function} props.onAsideSearchSubmit - Aside search submit callback.
  * @param {Function} props.onOpenExplore - Trends "view all" callback.
  * @param {Function} props.onOpenSubscriptionsPanel - Sources "view all" callback.
@@ -19,6 +20,7 @@ import { useI18n } from "@/i18n/I18nContext";
 export default function HomeAside({
   topExploreTrends,
   featuredSources,
+  featuredSourcesError,
   onAsideSearchSubmit,
   onOpenExplore,
   onOpenSubscriptionsPanel,
@@ -38,6 +40,7 @@ export default function HomeAside({
         title: t("home.featuredSourcesTitle", {}, "Fuentes destacadas"),
         titleId: "home-featured-sources-title",
         items: featuredSources,
+        error: featuredSourcesError,
         headerActionLabel: t("home.viewAllSources", {}, "View all"),
         onHeaderAction: onOpenSubscriptionsPanel,
         onItemClick: onOpenProfile,

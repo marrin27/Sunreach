@@ -15,6 +15,7 @@ import styles from "./ForumsAside.module.css";
  * @param {string} [props.activeForumId] - Active forum id, used for rule keys.
  * @param {Array<Object>} props.topExploreTrends - Trend panel items.
  * @param {Array<Object>} props.featuredSources - Featured source profiles.
+ * @param {boolean} props.featuredSourcesError - Whether featured sources failed to load.
  * @param {Function} props.onOpenProfile - Source item click callback.
  * @returns {import("react").ReactElement} Forums aside.
  */
@@ -24,6 +25,7 @@ export default function ForumsAside({
   activeForumId,
   topExploreTrends,
   featuredSources,
+  featuredSourcesError,
   onOpenProfile,
 }) {
   const { t } = useI18n();
@@ -49,6 +51,7 @@ export default function ForumsAside({
         title: t("forums.featuredSourcesTitle", {}, "Fuentes destacadas"),
         titleId: "forums-featured-sources-title",
         items: featuredSources,
+        error: featuredSourcesError,
         headerActionLabel: t("common.viewAllRecommendations", {}, "View all recommendations"),
         onItemClick: onOpenProfile,
       }}

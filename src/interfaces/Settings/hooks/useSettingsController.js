@@ -8,10 +8,10 @@ import { useI18n } from "@/i18n/I18nContext";
 import { useUiStore } from "@/application/state/uiStore";
 import useSettingsPreferences from "./useSettingsPreferences";
 import useSettingsSectionState from "./useSettingsSectionState";
+import useFeaturedSources from "@/features/lists/hooks/useFeaturedSources";
 import {
   SETTINGS_BY_SECTION,
   SETTINGS_DRILLDOWN,
-  SETTINGS_FEATURED_SOURCES,
   SETTINGS_MENU,
   SETTINGS_TRENDS,
 } from "../feature-data";
@@ -93,6 +93,7 @@ function hydrateItemLabel(t, item) {
  * @returns {Object} Settings render model, refs, and action handlers.
  */
 export default function useSettingsController({ onNavigatePath } = {}) {
+  const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
   const viewStateScope = useViewStateScope();
   const { locale, setLocale, supportedLocales, t } = useI18n();
   const { setTheme, setFontSize, theme: uiTheme, fontSize: uiFontSize } = useUiStore();
@@ -223,7 +224,8 @@ export default function useSettingsController({ onNavigatePath } = {}) {
     activeDrilldown,
     activeLevel,
     topExploreTrends: SETTINGS_TRENDS,
-    featuredSources: SETTINGS_FEATURED_SOURCES,
+    featuredSources,
+    featuredSourcesError,
     actions: {
       handleSelectSection,
       handleOpenDrilldown,

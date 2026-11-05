@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
-import { LISTS_FEATURED_SOURCES } from "@/features/lists/repositories/lists.repository";
 import { buildListsIndex } from "../model/listPreviewModel";
 
 /**
@@ -18,13 +17,21 @@ import { buildListsIndex } from "../model/listPreviewModel";
  * active list.
  * @param {string} params.listSearchValue Free-text search value for the lists
  * overview.
+ * @param {Array<Object>} params.featuredSources Source profiles for the aside.
+ * @param {boolean} params.featuredSourcesError Whether source loading failed.
  * @returns {object} Sidebar data plus active list, selected news, and filtered
  * list previews.
  */
-export default function useListsDerivedData({ lists, activeListId, selectedNewsId, listSearchValue }) {
+export default function useListsDerivedData({
+  lists,
+  activeListId,
+  selectedNewsId,
+  listSearchValue,
+  featuredSources = [],
+  featuredSourcesError = false,
+}) {
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
   const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
-  const featuredSources = useMemo(() => LISTS_FEATURED_SOURCES, []);
 
   const activeList = activeListId ? listsById.get(activeListId) : null;
   const selectedNews = activeList?.news?.find((news) => news.id === selectedNewsId) ?? null;
@@ -43,6 +50,7 @@ export default function useListsDerivedData({ lists, activeListId, selectedNewsI
   return {
     topExploreTrends,
     featuredSources,
+    featuredSourcesError,
     activeList,
     selectedNews,
     filteredLists,

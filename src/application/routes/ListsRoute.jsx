@@ -9,7 +9,7 @@ export function ListsViewRouteView({ pathname, listId, onNavigatePath } = {}) {
   return (
     <ScopedViewRoute
       component={ListsPage}
-      pageKey="lists"
+      pageKey={listId ? `lists:${listId}` : "lists"}
       providerKey={() => pathname}
       scope={{
         routeKey: "lists",

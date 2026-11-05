@@ -158,21 +158,27 @@ export default function PostVideoPlayer({
     }
 
     const playPromise = video.play();
-    if (playPromise?.catch) {
-      playPromise.catch(() => {
-        setIsPlaying(false);
-      });
-    } else if (fromAutoplay) {
-      hasAutoPlayedOnceRef.current = true;
-    }
     userPausedRef.current = false;
     setIsPlaying(true);
 
-    if (playPromise?.then && fromAutoplay) {
-      playPromise.then(() => {
+    if (!playPromise?.then) {
+      if (fromAutoplay) {
         hasAutoPlayedOnceRef.current = true;
-      });
+      }
+      return;
     }
+
+    playPromise
+      .then(() => {
+        if (fromAutoplay) {
+          hasAutoPlayedOnceRef.current = true;
+        }
+      })
+      .catch(() => {
+        // `AbortError` (the media was removed or reloaded mid-play) and
+        // `NotSupportedError` (unplayable source) both leave the video paused.
+        setIsPlaying(false);
+      });
   }, [autoPlayWhenVisible]);
 
   const requestPause = useCallback(({ markUserPaused = true, syncPlayState = true } = {}) => {

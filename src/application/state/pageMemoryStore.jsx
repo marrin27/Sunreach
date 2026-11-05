@@ -1,31 +1,35 @@
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useMemo, useRef } from "react";
 
 const PageMemoryContext = createContext(null);
 
 /**
  * Stores per-page memory used to restore view state after navigation.
  *
+ * The memory is plain mutable storage: pages read it when they mount and write
+ * it when they leave or navigate, so a write must not re-render the page tree.
+ *
  * @param {object} props
  * @param {import("react").ReactNode} props.children Provider subtree.
  * @returns {import("react").ReactElement} Page memory provider.
  */
 export function PageMemoryProvider({ children }) {
-  const [memory, setMemory] = useState({});
+  const memoryRef = useRef({});
 
-  const getPageMemory = useCallback((pageKey, fallback = {}) => memory[pageKey] ?? fallback, [memory]);
+  const getPageMemory = useCallback((pageKey, fallback = {}) => memoryRef.current[pageKey] ?? fallback, []);
 
   const setPageMemory = useCallback((pageKey, patch = {}) => {
     if (!pageKey || !patch || typeof patch !== "object") return;
-    setMemory((prev) => ({ ...prev, [pageKey]: { ...(prev[pageKey] ?? {}), ...patch } }));
+    memoryRef.current = {
+      ...memoryRef.current,
+      [pageKey]: { ...(memoryRef.current[pageKey] ?? {}), ...patch },
+    };
   }, []);
 
   const clearPageMemory = useCallback((pageKey) => {
-    setMemory((prev) => {
-      if (!prev[pageKey]) return prev;
-      const next = { ...prev };
-      delete next[pageKey];
-      return next;
-    });
+    if (!memoryRef.current[pageKey]) return;
+    const next = { ...memoryRef.current };
+    delete next[pageKey];
+    memoryRef.current = next;
   }, []);
 
   const value = useMemo(
