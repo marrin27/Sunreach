@@ -18,6 +18,7 @@ export default {
   transform: {
     "^.+\\.[jt]sx?$": "babel-jest",
   },
+  modulePathIgnorePatterns: ["<rootDir>/.kilo/"],
   testPathIgnorePatterns: ["<rootDir>/node_modules/", "/.kilo/worktrees/"],
   collectCoverage: true,
   coverageDirectory: "coverage",

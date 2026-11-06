@@ -138,14 +138,17 @@ describe("ListsPage add-news flow", () => {
   it("starts from overview and detail, previews a post, returns, and closes", () => {
     renderListsPage();
 
+    expect(screen.getByRole("region", { name: "Saved lists" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Actions for Reading list" }));
     fireEvent.click(screen.getByRole("button", { name: "Add Post" }));
+    expect(screen.getByRole("region", { name: "Add news to a list" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Add news to Reading list" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Close add-news flow" }));
     expect(screen.getByRole("button", { name: "Open list Reading list" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Open list Reading list" }));
+    expect(screen.getByRole("region", { name: "Detail of Reading list" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Reading list" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "More options" }));
@@ -154,6 +157,7 @@ describe("ListsPage add-news flow", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Preview news" }));
     expect(screen.getByRole("heading", { name: "Preview headline" })).toBeTruthy();
+    expect(screen.getByRole("region", { name: "Add news to a list" })).toBeTruthy();
     expect(screen.getByTestId("news-detail-panel").dataset.conversationMode).toBe("contribution");
 
     fireEvent.click(screen.getByRole("button", { name: "Return to add-news results" }));
