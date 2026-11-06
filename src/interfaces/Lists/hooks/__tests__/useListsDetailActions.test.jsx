@@ -44,7 +44,6 @@ describe("useListsDetailActions", () => {
       {
         activeListId: null,
         selectedNewsId: null,
-        addingNewsForList: null,
       },
       { markRemembered: true }
     );
@@ -94,5 +93,21 @@ describe("useListsDetailActions", () => {
 
     expect(params.removeList).toHaveBeenCalledWith("other-list");
     expect(params.onNavigatePath).not.toHaveBeenCalled();
+  });
+
+  it("removes a bulk selection and leaves the detail only once when it includes the active list", async () => {
+    const { result, params } = renderDetailActions({
+      selectedListIds: new Set(["saved-list", "other-list", "ver-mas-tarde"]),
+    });
+
+    act(() => result.current.confirms.openBulkDeleteConfirm(true));
+    await act(async () => {
+      await result.current.confirms.confirmBulkDelete();
+    });
+
+    expect(params.removeList.mock.calls).toEqual([["saved-list"], ["other-list"]]);
+    expect(params.onNavigatePath).toHaveBeenCalledTimes(1);
+    expect(params.onNavigatePath).toHaveBeenCalledWith(buildListPath());
+    expect(params.cancelBulkDelete).toHaveBeenCalledTimes(1);
   });
 });

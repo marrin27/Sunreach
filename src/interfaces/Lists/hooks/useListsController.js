@@ -13,15 +13,15 @@ import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import useListContextMenu from "../hooks/useListContextMenu";
 import useListEditor from "../hooks/useListEditor";
 import useListSelection from "../hooks/useListSelection";
-import useListsDerivedData from "./useListsDerivedData";
 import useListsDetailActions from "./useListsDetailActions";
+import useListsDerivedData from "./useListsDerivedData";
+import useAddNewsFlow from "./useAddNewsFlow";
 import useListsNavigation from "./useListsNavigation";
 import useListsRouteState from "./useListsRouteState";
 import useFeaturedSources from "@/features/lists/hooks/useFeaturedSources";
 import { buildListPath } from "@/application/routing/viewPaths";
 import { createAddNewsToListPostBehaviorContract } from "../adapters/AddNewsToListPostAdapter";
 import { createListDetailPostBehaviorContract } from "../adapters/ListDetailPostAdapter";
-import { createListsPostBehaviorContract } from "../adapters/ListsPostAdapter";
 
 /**
  * Coordinates the Lists interface state, route snapshots, modal state, and post
@@ -80,6 +80,20 @@ export default function useListsController({ onNavigatePath } = {}) {
     featuredSourcesError,
   });
 
+  const listsByRouteOrId = useMemo(
+    () =>
+      lists.reduce((index, list) => {
+        if (list?.id != null) index.set(String(list.id), list);
+        if (list?.routeId != null) index.set(String(list.routeId), list);
+        return index;
+      }, new Map()),
+    [lists]
+  );
+  const getListById = useCallback(
+    (listId) => listsByRouteOrId.get(String(listId)) ?? null,
+    [listsByRouteOrId]
+  );
+
   const { rememberState: rememberSnapshotHook, didRememberRef } = useScrollRestore({
     scrollContainerRef: refs.scrollContainerRef,
     initialScrollTop: resolvedInitialScrollTop,
@@ -98,6 +112,17 @@ export default function useListsController({ onNavigatePath } = {}) {
 
   usePersistOnUnmount({ didRememberRef, persist: rememberSnapshot });
 
+  const addNewsFlow = useAddNewsFlow({
+    getListById,
+    closeListMenu,
+  });
+  const {
+    targetList: addNewsTargetList,
+    start: startAddNewsFlow,
+    close: closeAddNewsFlow,
+    preview: previewAddNewsFlow,
+  } = addNewsFlow;
+
   const navigation = useListsNavigation({
     rememberSnapshot,
     didRememberRef,
@@ -109,7 +134,6 @@ export default function useListsController({ onNavigatePath } = {}) {
   });
 
   const detailActions = useListsDetailActions({
-    activeList: derivedData.activeList,
     activeListId,
     closeListEditorModal,
     closeListMenu,
@@ -127,6 +151,16 @@ export default function useListsController({ onNavigatePath } = {}) {
     updateList,
     cancelBulkDelete,
   });
+  const {
+    handleBackToOverview: detailHandleBackToOverview,
+    handleEditPost: detailHandleEditPost,
+  } = detailActions;
+  const {
+    requestDeleteConfirm,
+    requestRemoveSavedConfirm,
+    closeBulkDeleteConfirm,
+    openBulkDeleteConfirm,
+  } = detailActions.confirms;
 
   const { handleOpenList } = useListsRouteState({
     setActiveListId,
@@ -136,20 +170,57 @@ export default function useListsController({ onNavigatePath } = {}) {
     closeListMenu,
   });
 
+  const handleAddNewsToList = useCallback(
+    (list) => startAddNewsFlow(list ?? derivedData.activeList),
+    [derivedData.activeList, startAddNewsFlow]
+  );
+  const handleEditList = useCallback(
+    (list) => {
+      openEdit(list);
+      closeListMenu();
+    },
+    [closeListMenu, openEdit]
+  );
+  const handleRequestDeleteList = useCallback(
+    (list) => {
+      requestDeleteConfirm(list);
+      closeListMenu();
+    },
+    [closeListMenu, requestDeleteConfirm]
+  );
+  const handleRequestRemoveSavedList = useCallback(
+    (list) => {
+      requestRemoveSavedConfirm(list);
+      closeListMenu();
+    },
+    [closeListMenu, requestRemoveSavedConfirm]
+  );
+  const handleCancelBulkDelete = useCallback(() => {
+    cancelBulkDelete();
+    closeBulkDeleteConfirm();
+  }, [cancelBulkDelete, closeBulkDeleteConfirm]);
+  const handleRequestBulkDeleteConfirmation = useCallback(() => {
+    if (selectedListIds.size > 0) {
+      openBulkDeleteConfirm(true);
+    }
+  }, [openBulkDeleteConfirm, selectedListIds.size]);
+  const handleStartBulkDelete = useCallback(() => {
+    startBulkDelete();
+    closeListMenu();
+  }, [closeListMenu, startBulkDelete]);
   const handleEditPost = useCallback(
     (news) => {
-      detailActions.handleEditPost(news, onRequestAddPost, didRememberRef);
+      detailHandleEditPost(news, onRequestAddPost, didRememberRef);
     },
-    [detailActions, didRememberRef, onRequestAddPost]
+    [detailHandleEditPost, didRememberRef, onRequestAddPost]
   );
 
-  const activeListOriginPath = useMemo(
-    () =>
-      derivedData.activeList
-        ? buildListPath(derivedData.activeList.routeId ?? derivedData.activeList.id)
-        : buildListPath(activeListId),
-    [activeListId, derivedData.activeList]
-  );
+  const activeListRouteId = derivedData.activeList?.routeId;
+  const activeListDataId = derivedData.activeList?.id;
+  const activeListOriginId = derivedData.activeList
+    ? activeListRouteId ?? activeListDataId
+    : activeListId;
+  const activeListOriginPath = useMemo(() => buildListPath(activeListOriginId), [activeListOriginId]);
 
   const listDetailPostBehaviorContract = useMemo(
     () =>
@@ -160,76 +231,81 @@ export default function useListsController({ onNavigatePath } = {}) {
     [activeListOriginPath, openPostDetail]
   );
 
-  const listsPostBehaviorContract = useMemo(
-    () =>
-      createListsPostBehaviorContract({
-        onOpenList: (list) => handleOpenList(list?.routeId ?? list?.id),
-        onOpenProfile: navigation.handleOpenProfile,
-      }),
-    [handleOpenList, navigation.handleOpenProfile]
-  );
-
   const handleAsideSearchSubmit = useCallback(
     (query) => onSubmitGlobalSearch?.(query),
     [onSubmitGlobalSearch]
   );
 
-  const listDetailContextValue = {
-    onBack: detailActions.handleBackToOverview,
-    postBehaviorContract: listDetailPostBehaviorContract,
-    onEditNews: handleEditPost,
-    onOpenProfile: navigation.handleOpenProfile,
-    onOpenMenu: toggleListMenu,
-    onEditList: (list) => {
-      openEdit(list);
-      closeListMenu();
-    },
-    onDeleteList: (list) => {
-      detailActions.confirms.requestDeleteConfirm(list);
-      closeListMenu();
-    },
-    onRemoveSavedList: (list) => {
-      detailActions.confirms.requestRemoveSavedConfirm(list);
-      closeListMenu();
-    },
-    onAddNewsToList: detailActions.handleAddNewsToList,
-    openMenuListId,
-  };
+  const handleBackToOverview = useCallback(() => {
+    closeAddNewsFlow();
+    detailHandleBackToOverview();
+  }, [closeAddNewsFlow, detailHandleBackToOverview]);
+  const listDetailContextValue = useMemo(
+    () => ({
+      onBack: handleBackToOverview,
+      postBehaviorContract: listDetailPostBehaviorContract,
+      onEditNews: handleEditPost,
+      onOpenProfile: navigation.handleOpenProfile,
+      onOpenMenu: toggleListMenu,
+      onEditList: handleEditList,
+      onDeleteList: handleRequestDeleteList,
+      onRemoveSavedList: handleRequestRemoveSavedList,
+      onAddNewsToList: handleAddNewsToList,
+      openMenuListId,
+    }),
+    [
+      handleAddNewsToList,
+      handleBackToOverview,
+      handleEditList,
+      handleRequestDeleteList,
+      handleRequestRemoveSavedList,
+      handleEditPost,
+      listDetailPostBehaviorContract,
+      navigation.handleOpenProfile,
+      openMenuListId,
+      toggleListMenu,
+    ]
+  );
 
+  const handlePreviewAddNews = useCallback(
+    (news, options = {}) => previewAddNewsFlow(news, options.conversationMode),
+    [previewAddNewsFlow]
+  );
+  const targetListRouteId = addNewsTargetList?.routeId;
+  const targetListId = addNewsTargetList?.id;
   const addNewsToListPostBehaviorContract = useMemo(
     () =>
       createAddNewsToListPostBehaviorContract({
         openPostDetail,
-        originPath: buildListPath(detailActions.addNewsState.addingNewsForList?.routeId ?? detailActions.addNewsState.addingNewsForList?.id),
-        onPreviewNews: (news, options = {}) => {
-          detailActions.setLocalSelectedAddNewsNews(news);
-          detailActions.setLocalAddNewsConversationMode(
-            options.conversationMode === "contribution" ? "contribution" : "comments"
-          );
-        },
+        originPath: buildListPath(targetListRouteId ?? targetListId),
+        onPreviewNews: handlePreviewAddNews,
       }),
-    [detailActions, openPostDetail]
+    [handlePreviewAddNews, openPostDetail, targetListId, targetListRouteId]
   );
 
-  const addNewsToListContextValue = {
-    onBack: () => {
-      detailActions.setLocalAddingNewsForList(null);
-      detailActions.setLocalSelectedAddNewsNews(null);
-      rememberSnapshot({ addingNewsForList: null });
-    },
-    postBehaviorContract: addNewsToListPostBehaviorContract,
-    onEditNews: handleEditPost,
-    onOpenProfile: navigation.handleOpenProfile,
-  };
+  const addNewsToListContextValue = useMemo(
+    () => ({
+      onBack: closeAddNewsFlow,
+      postBehaviorContract: addNewsToListPostBehaviorContract,
+      onEditNews: handleEditPost,
+      onOpenProfile: navigation.handleOpenProfile,
+    }),
+    [
+      closeAddNewsFlow,
+      addNewsToListPostBehaviorContract,
+      handleEditPost,
+      navigation.handleOpenProfile,
+    ]
+  );
 
   return {
     activeSection,
-    onSubmitGlobalSearch,
     handleAsideSearchSubmit,
     refs,
     navigation,
     derivedData,
     detailActions,
+    addNewsFlow,
     listSearchValue,
     setListSearchValue,
     isBulkDeleteMode,
@@ -246,9 +322,15 @@ export default function useListsController({ onNavigatePath } = {}) {
     editingList,
     openCreate,
     openEdit,
+    handleAddNewsToList,
+    handleEditList,
+    handleRequestDeleteList,
+    handleRequestRemoveSavedList,
+    handleCancelBulkDelete,
+    handleRequestBulkDeleteConfirmation,
+    handleStartBulkDelete,
     handleOpenList,
     rememberSnapshot,
-    listsPostBehaviorContract,
     listDetailContextValue,
     addNewsToListContextValue,
   };

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 /**
  * Manages bulk-selection state for list deletion.
@@ -13,17 +13,17 @@ export default function useListSelection() {
   const [isBulkDeleteMode, setIsBulkDeleteMode] = useState(false);
   const [selectedListIds, setSelectedListIds] = useState(() => new Set());
 
-  const startBulkDelete = () => {
+  const startBulkDelete = useCallback(() => {
     setIsBulkDeleteMode(true);
     setSelectedListIds(new Set());
-  };
+  }, []);
 
-  const cancelBulkDelete = () => {
+  const cancelBulkDelete = useCallback(() => {
     setIsBulkDeleteMode(false);
     setSelectedListIds(new Set());
-  };
+  }, []);
 
-  const toggleListSelection = (list) => {
+  const toggleListSelection = useCallback((list) => {
     if (!list || list.id === "ver-mas-tarde") return;
 
     setSelectedListIds((current) => {
@@ -32,7 +32,7 @@ export default function useListSelection() {
       else next.add(list.id);
       return next;
     });
-  };
+  }, []);
 
   return {
     isBulkDeleteMode,

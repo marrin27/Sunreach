@@ -54,6 +54,7 @@ export default function ListsOverviewItem({
         className={styles.listEntryButton}
         onClick={handleOpenList}
         onKeyDown={(event) => {
+          if (event.target !== event.currentTarget) return;
           if (event.key !== "Enter" && event.key !== " ") return;
           event.preventDefault();
           handleOpenList();

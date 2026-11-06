@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 /**
  * Stores the currently open list overflow menu.
@@ -11,11 +11,11 @@ import { useState } from "react";
 export default function useListContextMenu() {
   const [openMenuListId, setOpenMenuListId] = useState(null);
 
-  const toggleListMenu = (list) => {
+  const toggleListMenu = useCallback((list) => {
     setOpenMenuListId((current) => (current === list.id ? null : list.id));
-  };
+  }, []);
 
-  const closeListMenu = () => setOpenMenuListId(null);
+  const closeListMenu = useCallback(() => setOpenMenuListId(null), []);
 
   return { openMenuListId, setOpenMenuListId, toggleListMenu, closeListMenu };
 }

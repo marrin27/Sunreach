@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import useModalState from "@/hooks/useModalState";
 
 /**
@@ -27,19 +27,19 @@ export default function useListEditor() {
   const isCreatingList = preset?.mode === "create";
   const editingList = preset?.mode === "edit" ? preset.list : null;
 
-  const openCreate = () => {
+  const openCreate = useCallback(() => {
     openModal({ mode: "create" });
     setEditValues({ name: "", description: "", visibility: "public" });
-  };
+  }, [openModal]);
 
-  const openEdit = (list) => {
+  const openEdit = useCallback((list) => {
     openModal({ mode: "edit", list });
     setEditValues({
       name: list.name,
       description: list.description ?? "",
       visibility: list.visibility ?? "public",
     });
-  };
+  }, [openModal]);
 
   return {
     isOpen,

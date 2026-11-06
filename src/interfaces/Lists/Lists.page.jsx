@@ -1,19 +1,14 @@
 import styles from "./Lists.module.css";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
-import { NewsDetailPanel } from "@/components/posts";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
-import ListDetail from "./ListDetail";
-import AddNewsToListView from "./AddNewsToList";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
-import { useI18n } from "@/i18n/I18nContext";
-import { ListDetailProvider } from "./contexts/ListDetailContext";
-import { AddNewsToListProvider } from "./contexts/AddNewsToListContext";
-import ListsOverviewToolbar from "./parts/ListsOverviewToolbar/ListsOverviewToolbar";
-import ListsOverview from "./parts/ListsOverview/ListsOverview";
 import ListsAside from "./parts/ListsAside/ListsAside";
 import ListsModalHost from "./parts/ListsModalHost/ListsModalHost";
+import ListsAddNewsSurface from "./parts/ListsAddNewsSurface/ListsAddNewsSurface";
+import ListsDetailSurface from "./parts/ListsDetailSurface/ListsDetailSurface";
+import ListsOverviewSurface from "./parts/ListsOverviewSurface/ListsOverviewSurface";
 import { useListsController } from "./hooks";
 
 /**
@@ -28,118 +23,42 @@ import { useListsController } from "./hooks";
  * @returns {import("react").ReactElement} Lists screen.
  */
 export default function ListsPage({ onNavigatePath } = {}) {
-  const { t } = useI18n();
   const controller = useListsController({ onNavigatePath });
 
-  const addingNewsForList = controller.detailActions.addNewsState.addingNewsForList;
-  const selectedAddNewsNews = controller.detailActions.addNewsState.selectedAddNewsNews;
-
-  // Lists uses one main scroll container, but the padding/height rules differ
-  // between overview, list detail, and embedded news detail.
-  const scrollAreaClassName = [
-    styles.listsScrollArea,
-    controller.derivedData.activeList ? styles.detailScrollArea : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-
-  const listsMain = (
-    addingNewsForList ? (
-      // The add-news flow temporarily owns the main column. Previewing a
-      // candidate news item opens the same detail panel used elsewhere.
-      <section className={styles.addNewsMain} aria-label={t("lists.addNewsMainSectionLabel", {}, "Add news to a list")}>
-        {selectedAddNewsNews ? (
-          <NewsDetailPanel
-            news={selectedAddNewsNews}
-            onBack={() => {
-              controller.detailActions.setLocalSelectedAddNewsNews(null);
-              controller.detailActions.setLocalAddNewsConversationMode("comments");
-            }}
-            backButtonAriaLabel="Back to results"
-            onEditNews={controller.listDetailContextValue.onEditNews}
-            visibilityRootRef={controller.refs.scrollContainerRef}
-            initialConversationMode={controller.detailActions.addNewsState.addNewsConversationMode}
-            autoFocusComposer={controller.detailActions.addNewsState.addNewsConversationMode === "contribution"}
-          />
-        ) : (
-          <AddNewsToListProvider value={controller.addNewsToListContextValue}>
-            <AddNewsToListView targetList={addingNewsForList} />
-          </AddNewsToListProvider>
-        )}
-      </section>
-    ) : (
-      <section className={styles.listsMain} aria-label={t("lists.savedListsMainSectionLabel", {}, "Saved lists")}>
-        <div className={styles.listsColumn}>
-          <div className={scrollAreaClassName}>
-            {controller.derivedData.activeList ? (
-              // ListDetail consumes actions through context to avoid
-              // drilling the full controller through header/news parts.
-              <ListDetailProvider value={controller.listDetailContextValue}>
-                <ListDetail list={controller.derivedData.activeList} />
-              </ListDetailProvider>
-            ) : (
-              <>
-                <ListsOverviewToolbar
-                  listSearchValue={controller.listSearchValue}
-                  onChangeSearch={controller.setListSearchValue}
-                  isBulkDeleteMode={controller.isBulkDeleteMode}
-                  selectedCount={controller.selectedListIds.size}
-                  onCancelBulkDelete={() => {
-                    controller.cancelBulkDelete();
-                    controller.detailActions.confirms.closeBulkDeleteConfirm();
-                  }}
-                  onConfirmBulkDelete={() =>
-                    controller.selectedListIds.size > 0 &&
-                    controller.detailActions.confirms.openBulkDeleteConfirm(true)
-                  }
-                  onOpenCreateList={controller.openCreate}
-                  onStartBulkDelete={() => {
-                    controller.startBulkDelete();
-                    controller.closeListMenu();
-                  }}
-                />
-                <ListsOverview
-                  lists={controller.derivedData.filteredLists}
-                  isBulkDeleteMode={controller.isBulkDeleteMode}
-                  selectedListIds={controller.selectedListIds}
-                  openMenuListId={controller.openMenuListId}
-                  onOpenList={controller.handleOpenList}
-                  onToggleListSelection={controller.toggleListSelection}
-                  onToggleMenu={controller.toggleListMenu}
-                  onAddPost={controller.detailActions.handleAddNewsToList}
-                  onEdit={(list) => {
-                    controller.openEdit(list);
-                    controller.closeListMenu();
-                  }}
-                  onDelete={(list) => {
-                    controller.detailActions.confirms.requestDeleteConfirm(list);
-                    controller.closeListMenu();
-                  }}
-                  onRemoveSaved={(list) => {
-                    controller.detailActions.confirms.requestRemoveSavedConfirm(list);
-                    controller.closeListMenu();
-                  }}
-                  emptyMessage={
-                    controller.listSearchValue.trim()
-                      ? t(
-                          "lists.emptySearch",
-                          { query: controller.listSearchValue.trim() },
-                          `No lists found for "${controller.listSearchValue.trim()}".`
-                        )
-                      : t("lists.emptyOverview", {}, "You haven't created any lists yet.")
-                  }
-                  emptyActionLabel={
-                    controller.listSearchValue.trim() ? undefined : t("lists.createFirst", {}, "Create a list")
-                  }
-                  onEmptyAction={controller.listSearchValue.trim() ? undefined : controller.openCreate}
-                />
-              </>
-            )}
-          </div>
-        </div>
-      </section>
-    )
+  const addingNewsForList = controller.addNewsFlow.targetList;
+  const activeList = controller.derivedData.activeList;
+  const listsMain = addingNewsForList ? (
+    <ListsAddNewsSurface
+      targetList={addingNewsForList}
+      previewNews={controller.addNewsFlow.previewNews}
+      conversationMode={controller.addNewsFlow.conversationMode}
+      onClosePreview={controller.addNewsFlow.closePreview}
+      onEditNews={controller.listDetailContextValue.onEditNews}
+      visibilityRootRef={controller.refs.scrollContainerRef}
+      contextValue={controller.addNewsToListContextValue}
+    />
+  ) : activeList ? (
+    <ListsDetailSurface list={activeList} contextValue={controller.listDetailContextValue} />
+  ) : (
+    <ListsOverviewSurface
+      listSearchValue={controller.listSearchValue}
+      setListSearchValue={controller.setListSearchValue}
+      isBulkDeleteMode={controller.isBulkDeleteMode}
+      selectedListIds={controller.selectedListIds}
+      openMenuListId={controller.openMenuListId}
+      lists={controller.derivedData.filteredLists}
+      onCancelBulkDelete={controller.handleCancelBulkDelete}
+      onConfirmBulkDelete={controller.handleRequestBulkDeleteConfirmation}
+      onOpenCreateList={controller.openCreate}
+      onStartBulkDelete={controller.handleStartBulkDelete}
+      onOpenList={controller.handleOpenList}
+      onToggleListSelection={controller.toggleListSelection}
+      onToggleMenu={controller.toggleListMenu}
+      onAddPost={controller.handleAddNewsToList}
+      onEdit={controller.handleEditList}
+      onDelete={controller.handleRequestDeleteList}
+      onRemoveSaved={controller.handleRequestRemoveSavedList}
+    />
   );
   
   const listsAside = (
@@ -164,7 +83,8 @@ export default function ListsPage({ onNavigatePath } = {}) {
 
   return (
     <SidebarActionsProvider value={sidebarActions}>
-      <PostProfileProvider onOpenProfile={controller.navigation.handleOpenProfile}>        <AppThreeColumnScreen
+      <PostProfileProvider onOpenProfile={controller.navigation.handleOpenProfile}>
+        <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
           main={listsMain}
           aside={listsAside}

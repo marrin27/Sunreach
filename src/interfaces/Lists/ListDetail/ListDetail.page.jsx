@@ -34,68 +34,59 @@ export default function ListDetail({ list }) {
     openMenuListId,
   } = useListDetailContext();
 
-  const hasList = Boolean(list);
-  const safeList = list ?? {
-    id: "",
-    name: "",
-    createdBy: {},
-    visibility: "public",
-    news: [],
-    description: "",
-  };
+  const [sortMode, setSortMode] = useState("added-desc");
 
   const limitedNews = useMemo(
     () =>
-      Array.isArray(safeList.news)
-        ? safeList.news.slice(0, LIST_LIMITS.newsMaxCount)
+      Array.isArray(list?.news)
+        ? list.news.slice(0, LIST_LIMITS.newsMaxCount)
         : [],
-    [safeList.news]
+    [list?.news]
   );
 
-  const metaLabel = buildListMetaLabel({ ...safeList, news: limitedNews }, t);
-  const permissions = getListPermissions(safeList);
-  const isMenuOpen = openMenuListId === safeList.id;
-  const [sortMode, setSortMode] = useState("added-desc");
-
   const sortedNews = useMemo(() => {
-    const base = [...limitedNews];
+    const base = [...(Array.isArray(list?.news) ? list.news : [])];
 
     // Sort only the cloned display array. The repository/list context keeps the
     // canonical saved order unchanged for manual and add-news flows.
     switch (sortMode) {
       case "recent":
-        return base.sort((a, b) => toPublishedTimestamp(b) - toPublishedTimestamp(a));
+        return base.sort((a, b) => toPublishedTimestamp(b) - toPublishedTimestamp(a)).slice(0, LIST_LIMITS.newsMaxCount);
       case "oldest":
-        return base.sort((a, b) => toPublishedTimestamp(a) - toPublishedTimestamp(b));
+        return base.sort((a, b) => toPublishedTimestamp(a) - toPublishedTimestamp(b)).slice(0, LIST_LIMITS.newsMaxCount);
       case "added-asc":
-        return base;
+        return base.slice(0, LIST_LIMITS.newsMaxCount);
       case "added-desc":
-        return base.reverse();
+        return base.slice().reverse().slice(0, LIST_LIMITS.newsMaxCount);
       case "popular":
         return base.sort((a, b) => {
           const aMetric = a.stats?.likes ?? 0;
           const bMetric = b.stats?.likes ?? 0;
           return bMetric - aMetric;
-        });
+        }).slice(0, LIST_LIMITS.newsMaxCount);
       case "manual":
       default:
-        return base;
+        return base.slice(0, LIST_LIMITS.newsMaxCount);
     }
-  }, [limitedNews, sortMode]);
+  }, [list?.news, sortMode]);
 
-  if (!hasList) {
+  if (!list) {
     return null;
   }
 
-  const descriptionParagraphs = (safeList.description || "")
+  const metaLabel = buildListMetaLabel({ ...list, news: limitedNews }, t);
+  const permissions = getListPermissions(list);
+  const isMenuOpen = openMenuListId === list.id;
+
+  const descriptionParagraphs = (list.description || "")
     .split(/\n+/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
 
   return (
-    <section className={styles.detailMain} aria-label={t("lists.detailOf", { name: safeList.name }, `Detalle de ${safeList.name}`)}>
+    <section className={styles.detailMain} aria-label={t("lists.detailOf", { name: list.name }, `Detalle de ${list.name}`)}>
       <ListDetailHeader
-        list={safeList}
+        list={list}
         metaLabel={metaLabel}
         isMenuOpen={isMenuOpen}
         permissions={permissions}
@@ -110,7 +101,7 @@ export default function ListDetail({ list }) {
       <div className={styles.detailBody}>
         {descriptionParagraphs.length > 0 ? (
           descriptionParagraphs.map((paragraph, index) => (
-            <p key={`${safeList.id}-paragraph-${index}`}>{paragraph}</p>
+            <p key={`${list.id}-paragraph-${index}`}>{paragraph}</p>
           ))
         ) : (
           <p className={styles.detailBodyFallback}>{t("lists.noDescription", {}, "This list doesn't have a description yet.")}</p>
@@ -118,7 +109,7 @@ export default function ListDetail({ list }) {
       </div>
 
       <ListDetailNews
-        listName={safeList.name}
+        listName={list.name}
         hasNews={limitedNews.length > 0}
         news={sortedNews}
         sortMode={sortMode}

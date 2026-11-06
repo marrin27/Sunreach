@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import useResolvedProfileNavigation from "@/hooks/useResolvedProfileNavigation";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 
@@ -43,21 +44,27 @@ export default function useListsNavigation({
     originSection: "Lists",
   });
 
+  const transformProfile = useCallback((_profile, resolvedUser) => {
+    const r = resolvedUser ?? _profile;
+    return {
+      id: r.id ?? r.handle ?? _profile.id,
+      displayName: r.displayName,
+      handle: r.handle,
+    };
+  }, []);
+  const extraProfileState = useCallback(
+    () => ({ activeListId: activeList?.id ?? null }),
+    [activeList?.id]
+  );
+
   const handleOpenProfile = useResolvedProfileNavigation({
     onOpenProfile,
     rememberState: rememberSnapshot,
     originView: "lists",
     originSection: "Lists",
     markRememberedRef: didRememberRef,
-    transform: (_profile, resolvedUser) => {
-      const r = resolvedUser ?? _profile;
-      return {
-        id: r.id ?? r.handle ?? _profile.id,
-        displayName: r.displayName,
-        handle: r.handle,
-      };
-    },
-    extra: () => ({ activeListId: activeList?.id ?? null }),
+    transform: transformProfile,
+    extra: extraProfileState,
   });
 
   return {
