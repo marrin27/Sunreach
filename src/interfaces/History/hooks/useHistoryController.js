@@ -21,6 +21,7 @@ import {
 } from "@/features/history/repositories/history.repository";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
 import { createHistoryPostBehaviorContract } from "../adapters/HistoryPostAdapter";
+import { useFeaturedSources } from "@/features/user";
 
 const HISTORY_TAB_IDS = {
   NEWS: "news",
@@ -71,6 +72,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
   const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
   const [historyNews, setHistoryNews] = useState(HISTORY_NEWS);
   const [historyPeople, setHistoryPeople] = useState(HISTORY_PEOPLE);
+  const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
 
   const { openPostDetail } = usePostInteraction();
   const limitedHistoryNews = useMemo(
@@ -255,6 +257,8 @@ export function useHistoryController({ onNavigatePath } = {}) {
     historyPostBehaviorContract,
     scrollContainerRef,
     topExploreTrends,
+    featuredSources,
+    featuredSourcesError,
   };
 }
 

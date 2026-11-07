@@ -1,86 +1,86 @@
 [
   {
-    "_id": "a0e2c07b2269a80f8c7c0f21",
-    "name": "Weather Watch",
-    "description": "Storm tracking, forecasts and safety advisories for the region.",
+    "_id": "10e2f04df351a8e541a617e3",
+    "name": "Newsroom Notes",
+    "description": "Internal-style bookmarks for sourcing, verification threads and follow-ups.",
     "visibility": "public",
-    "createdByUserId": "d9f0cf2da336730bd4a75c56"
+    "createdByUserId": "536ef68d6d6751de5b051561"
   },
   {
-    "_id": "f625a5d280f083d4e4657217",
-    "name": "Deep Dives",
-    "description": "Longer explainers and data-driven stories worth a second read.",
-    "visibility": "private",
-    "createdByUserId": "5e6748e46a7d4804480877f8"
-  },
-  {
-    "_id": "b757442c127148d68600120a",
-    "name": "Energy & Climate",
-    "description": "News and analysis on the energy transition, pricing and climate policy.",
-    "visibility": "private",
-    "createdByUserId": "12601d97db5cdab514e44e5b"
-  },
-  {
-    "_id": "14b00ddf5ba56b4da0dc43cc",
+    "_id": "fc2bd5de53fdd125d3f447a9",
     "name": "Daily Commute",
-    "description": "Transit, bike-share and traffic alerts collected so they’re handy every morning.",
+    "description": "Transit, bike-share and traffic alerts collected so they're handy every morning.",
     "visibility": "public",
-    "createdByUserId": "7dd270de8b78e0075be61983"
+    "createdByUserId": "cbc8d0a9e0f68bb5a16966b4"
   },
   {
-    "_id": "395e2115d3804ed49c75849d",
-    "name": "Investigations Tracker",
-    "description": "Dossier of ongoing reporting I need to review and cross-reference with other sources.",
-    "visibility": "private",
-    "createdByUserId": "bd84a2225456480ceaaeac3a"
-  },
-  {
-    "_id": "882c0ae007ae4a9557d42a73",
-    "name": "Local Emergencies",
-    "description": "Civil protection alerts and cross-checked reports from fire, police and verified neighbors.",
-    "visibility": "public",
-    "createdByUserId": "58200d53f0a116b48d737f32"
-  },
-  {
-    "_id": "987ddca79c14af40cd7b6096",
+    "_id": "e056558fd00101131edf020e",
     "name": "Weekend Culture",
     "description": "Events, exhibitions and interviews to go through calmly before Saturday.",
-    "visibility": "public",
-    "createdByUserId": "51bd13bdbe8034ad87729743"
-  },
-  {
-    "_id": "4e31ad5688255c1dc178b087",
-    "name": "Sports Highlights",
-    "description": "Competitions, analysis and standout sports stories.",
-    "visibility": "public",
-    "createdByUserId": "5a081401b8316bc62fedbf44"
-  },
-  {
-    "_id": "d886690a96d71aad8e4d82ab",
-    "name": "Housing Watch",
-    "description": "Rent regulation, public housing programs and new development reports.",
-    "visibility": "public",
-    "createdByUserId": "46c005ecf6cc525b12401809"
-  },
-  {
-    "_id": "515d7c38081cba62f52320af",
-    "name": "Neighborhood Digest",
-    "description": "A rotating shortlist of block-level updates worth sharing with neighbors.",
     "visibility": "public",
     "createdByUserId": "40ad8ea157f482857357112b"
   },
   {
-    "_id": "fe3daf7aaa3c8dfe8d42c5d4",
-    "name": "Civic Tech",
-    "description": "Local innovation, open government and citizen labs.",
+    "_id": "fec2adeae39dbf5dec22154f",
+    "name": "Public Health",
+    "description": "Health alerts, studies and community wellbeing recommendations.",
     "visibility": "public",
-    "createdByUserId": "7dbac23a6f669340a1d09104"
+    "createdByUserId": "a74f8179ccbe8260e94a6b10"
   },
   {
-    "_id": "99ebef01eb94fa50e5ed9c15",
-    "name": "Active Forums",
-    "description": "Tracking list for the forums I’m actively participating in.",
+    "_id": "0efb7e060a4cf6d77ed339c0",
+    "name": "Local Emergencies",
+    "description": "Civil protection alerts and cross-checked reports from fire, police and verified neighbors.",
+    "visibility": "public",
+    "createdByUserId": "b14b795c8b2124cbb8cdc8dc"
+  },
+  {
+    "_id": "eca51eaa0beb85949121c4b9",
+    "name": "Read Later",
+    "description": "Private folder for long-form pieces I want to get back to when I have time.",
     "visibility": "private",
-    "createdByUserId": "49fc9ac68f944e2144774a9a"
+    "createdByUserId": "4c00d8846b9e57bf459f0983"
+  },
+  {
+    "_id": "6680f5e79261dd4269e80ed4",
+    "name": "Active Forums",
+    "description": "Tracking list for the forums I'm actively participating in.",
+    "visibility": "private",
+    "createdByUserId": "573d7c704b4e2b309feb3238"
+  },
+  {
+    "_id": "850e9b55009303ef260ca4eb",
+    "name": "Sports Highlights",
+    "description": "Competitions, analysis and standout sports stories.",
+    "visibility": "public",
+    "createdByUserId": "a421619ce3b06a300b383256"
+  },
+  {
+    "_id": "81cc63dd2d385bf56043837e",
+    "name": "Deep Dives",
+    "description": "Longer explainers and data-driven stories worth a second read.",
+    "visibility": "public",
+    "createdByUserId": "a723314472ea28e557dc25bf"
+  },
+  {
+    "_id": "db29a165ce342102f9434e56",
+    "name": "Weather Watch",
+    "description": "Storm tracking, forecasts and safety advisories for the region.",
+    "visibility": "public",
+    "createdByUserId": "04e31d44092e1dac1d5a7c07"
+  },
+  {
+    "_id": "1f622bbcd4dba218d71d3f13",
+    "name": "Investigations Tracker",
+    "description": "Dossier of ongoing reporting I need to review and cross-reference with other sources.",
+    "visibility": "public",
+    "createdByUserId": "b1fd84799a3ec9f0c13e300e"
+  },
+  {
+    "_id": "542a4be9eaa03c7ccdc0fb58",
+    "name": "Energy & Climate",
+    "description": "News and analysis on the energy transition, pricing and climate policy.",
+    "visibility": "public",
+    "createdByUserId": "666d92938ab3d9d4fb9101a5"
   }
 ]

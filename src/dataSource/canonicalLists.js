@@ -1,7 +1,11 @@
 import listsCollection from "@collections/user_lists.json";
 import listItemsCollection from "@collections/list_posts.json";
 import { canonicalUsersById } from "./canonicalUsers";
-import { canonicalPostsById, adaptCanonicalPostToMockNews } from "./canonicalPosts";
+import {
+  canonicalPostsById,
+  adaptCanonicalPostToMockNews,
+  isOwnerActive,
+} from "./canonicalPosts";
 import { toArray } from "./collectionUtils";
 import { isPublicPost } from "@/features/posts/model/postVisibility";
 
@@ -19,6 +23,7 @@ export function listCanonicalLists() {
       .sort((a, b) => Number(a.position ?? 0) - Number(b.position ?? 0))
       .map((item) => canonicalPostsById.get(item.postId ?? item.feedId))
       .filter((post) => post && isPublicPost(post))
+      .filter(isOwnerActive)
       .map(adaptCanonicalPostToMockNews);
 
     return {

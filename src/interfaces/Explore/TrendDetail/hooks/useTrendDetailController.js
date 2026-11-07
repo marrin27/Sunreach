@@ -7,6 +7,7 @@ import {
 
 import { exploreVoiceUsers } from "@/features/explore/repositories/explore.repository";
 import { useExploreData } from "../../ExploreDataProvider";
+import { useFeaturedSources } from "@/features/user";
 
 import {
   buildTrendDetailNarrative,
@@ -14,7 +15,6 @@ import {
   formatTrendActivityLabel,
   resolveTrendUpdatedAt,
 } from "../../feature-data/explore.trends";
-import { getInitials } from "@/utils/text";
 import { buildTrendNews } from "../feature-data/trendDetail.news";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
@@ -65,7 +65,8 @@ export default function useTrendDetailController({
   const { openPostDetail } = usePostInteraction();
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
-  const { communityVoices, exploreTimelines } = useExploreData();
+  const { exploreTimelines } = useExploreData();
+  const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
   const scrollAreaRef = useRef(null);
 
   useParallelAsideScroll({ asideRef, scrollContainerRef: contentRegionRef });
@@ -190,18 +191,6 @@ const trendNews = useMemo(
     setActiveConversationTab(tabId);
   };
 
-  const featuredVoices = useMemo(
-    () =>
-      communityVoices.map((voice) => ({
-        id: voice.id,
-        displayName: voice.name,
-        handle: voice.handle,
-        initials: getInitials(voice.name),
-        bio: voice.bio,
-      })),
-    [communityVoices]
-  );
-
   return {
     activeConversationTab,
     activityLabel,
@@ -209,7 +198,8 @@ const trendNews = useMemo(
     asideRef,
     contentRegionRef,
     detailNarrative,
-    featuredVoices,
+    featuredSources,
+    featuredSourcesError,
     handleAddPost,
     handleBack,
     handleChangeConversationTab,

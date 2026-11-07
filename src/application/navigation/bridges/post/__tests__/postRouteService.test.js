@@ -40,6 +40,20 @@ describe("PostRouteService", () => {
     expect(builtPath).toMatch(/^\/u\/[^/]+\/news\/test-public-id$/);
   });
 
+  it("uses the enriched user-container route id instead of the author's handle", () => {
+    const [owner, author] = CANONICAL_USERS;
+    const path = PostRouteService.buildDetailPath({
+      entityType: "news",
+      entityId: "post-owned-by-another-user",
+      entity: {
+        handle: author.handle,
+        container: { type: "user", id: owner._id, routeId: owner.handle.toLowerCase() },
+      },
+    });
+
+    expect(path).toBe(`/u/${owner.handle.toLowerCase()}/news/post-owned-by-another-user`);
+  });
+
   it("builds canonical backend envelope routes without local container data", () => {
     expect(
       PostRouteService.buildDetailPath({

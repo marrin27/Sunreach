@@ -7,15 +7,12 @@ import {
 } from "react";
 
 import {
-  communityVoices as INITIAL_COMMUNITY_VOICES,
   exploreTimelines as INITIAL_EXPLORE_TIMELINES,
-  listCommunityVoices,
   listExploreTimelines,
 } from "@/features/explore/repositories/explore.repository";
 
 const defaultExploreData = {
   exploreTimelines: INITIAL_EXPLORE_TIMELINES,
-  communityVoices: INITIAL_COMMUNITY_VOICES,
   isLoading: false,
   refresh: async () => {},
 };
@@ -23,9 +20,8 @@ const defaultExploreData = {
 const ExploreDataCtx = createContext(defaultExploreData);
 
 /**
- * Provides shared Explore data (timelines + community voices) to all
- * Explore sub-trees so the same dataset is not fetched independently by
- * ExplorePage, TrendDetailPage, and SearchResultsPage.
+ * Provides shared timeline data to Explore sub-trees so it is not fetched
+ * independently by ExplorePage and TrendDetailPage.
  *
  * @param {object} props
  * @param {import("react").ReactNode} props.children
@@ -35,26 +31,19 @@ export function ExploreDataProvider({ children }) {
   const [exploreTimelines, setExploreTimelines] = useState(
     INITIAL_EXPLORE_TIMELINES
   );
-  const [communityVoices, setCommunityVoices] = useState(
-    INITIAL_COMMUNITY_VOICES
-  );
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let isActive = true;
 
     async function loadExploreData() {
-      const [nextTimelines, nextVoices] = await Promise.all([
-        listExploreTimelines(),
-        listCommunityVoices(),
-      ]);
+      const nextTimelines = await listExploreTimelines();
 
       if (!isActive) {
         return;
       }
 
       setExploreTimelines(nextTimelines);
-      setCommunityVoices(nextVoices);
       setIsLoading(false);
     }
 
@@ -68,10 +57,9 @@ export function ExploreDataProvider({ children }) {
   const contextValue = useMemo(
     () => ({
       exploreTimelines,
-      communityVoices,
       isLoading,
     }),
-    [communityVoices, exploreTimelines, isLoading]
+    [exploreTimelines, isLoading]
   );
 
   return (

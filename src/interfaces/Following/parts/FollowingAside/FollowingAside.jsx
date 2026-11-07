@@ -12,7 +12,8 @@ import { NAV_DESTINATIONS } from "@/application/navigation/sections";
  *
  * @param {Object} props
  * @param {Array<Object>} props.topExploreTrends - Trend panel items.
- * @param {Array<Object>} props.suggestedSources - Suggested profiles (handle, displayName, initials, avatarUrl, description).
+ * @param {Array<Object>} props.featuredSources - Featured profiles (handle, displayName, initials, avatarUrl, bio).
+ * @param {boolean} props.featuredSourcesError - Whether featured sources failed to load.
  * @param {Function} props.onNavigate - Section navigation callback.
  * @param {Function} props.onOpenProfile - Profile open callback.
  * @param {Function} props.onAsideSearchSubmit - Global search callback.
@@ -20,7 +21,8 @@ import { NAV_DESTINATIONS } from "@/application/navigation/sections";
  */
 export default function FollowingAside({
   topExploreTrends,
-  suggestedSources,
+  featuredSources,
+  featuredSourcesError,
   onNavigate,
   onOpenProfile,
   onAsideSearchSubmit,
@@ -38,7 +40,8 @@ export default function FollowingAside({
       sources={{
         title: t("following.suggestionsTitle", {}, "Suggestions to follow"),
         titleId: "following-suggestions-title",
-        items: suggestedSources,
+        items: featuredSources,
+        error: featuredSourcesError,
         headerActionLabel: t("following.exploreSources", {}, "Explore sources"),
         headerActionIcon: "fa-solid fa-users",
         onHeaderAction: () => onNavigate(NAV_DESTINATIONS.EXPLORE),

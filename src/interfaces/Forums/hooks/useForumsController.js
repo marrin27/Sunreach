@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { getForumByRouteOrId } from "@/features/forums/repositories";
 import { FORUMS_MAIN_TABS, FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
-import useFeaturedSources from "@/features/lists/hooks/useFeaturedSources";
+import { useFeaturedSources } from "@/features/user";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useRememberState from "@/hooks/useRememberState";

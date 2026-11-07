@@ -1,16 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSharedFeaturedSources } from "../contexts/FeaturedSourcesContext";
-import { listFeaturedSources } from "../repositories/lists.repository";
+import { listFeaturedSources } from "../repositories";
 
-/**
- * Reads featured source profiles for asides.
- *
- * Inside `FeaturedSourcesProvider` it returns the shared selection. Outside it,
- * it falls back to loading its own copy so isolated usages keep working.
- *
- * @returns {{featuredSources: Array<Object>, error: boolean}} Source profiles
- * and whether loading failed.
- */
 export default function useFeaturedSources() {
   const shared = useSharedFeaturedSources();
   const [localState, setLocalState] = useState({ featuredSources: [], error: false });

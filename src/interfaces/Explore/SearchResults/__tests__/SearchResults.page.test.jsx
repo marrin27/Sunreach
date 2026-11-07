@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { ExploreSearchProvider } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
@@ -13,9 +13,15 @@ jest.mock("@/features/search/repositories/search.repository", () => ({
   listSearchNewsResults: jest.fn(() => Promise.resolve([])),
 }));
 
-jest.mock("@/features/explore/repositories/explore.repository", () => ({
-  ...jest.requireActual("@/features/explore/repositories/explore.repository"),
-  listCommunityVoices: jest.fn(() => Promise.resolve([])),
+jest.mock("@/features/user", () => ({
+  useFeaturedSources: () => ({
+    featuredSources: [
+      { id: "source-1", handle: "source-one", displayName: "Source One" },
+      { id: "source-2", handle: "source-two", displayName: "Source Two" },
+      { id: "source-3", handle: "source-three", displayName: "Source Three" },
+    ],
+    error: false,
+  }),
 }));
 
 let mockSearchDataset = {
@@ -218,6 +224,7 @@ describe("SearchResultsView", () => {
     expect(screen.getByTestId("submitted-query")).toHaveTextContent("urban climate");
     expect(Number(screen.getByTestId("people-results-count").textContent)).toBeGreaterThan(0);
     expect(Number(screen.getByTestId("news-results-count").textContent)).toBeGreaterThan(0);
+    expect(screen.getByTestId("featured-sources-count")).toHaveTextContent("3");
   });
 
   it("uses SearchResultsPostAdapter for card-click and preserves originPath", () => {
@@ -250,4 +257,3 @@ describe("SearchResultsView", () => {
     });
   });
 });
-

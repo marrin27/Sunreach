@@ -7,7 +7,7 @@ import {
 } from "react";
 
 import { buildSearchResultsPath } from "@/application/routing/viewPaths";
-import { useExploreData } from "../../ExploreDataProvider";
+import { useFeaturedSources } from "@/features/user";
 import {
   SEARCH_NEWS_RESULTS,
   SEARCH_PEOPLE_RESULTS,
@@ -26,7 +26,6 @@ import useQueryHydration from "@/hooks/useQueryHydration";
 import useRememberState from "@/hooks/useRememberState";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
-import { getInitials } from "@/utils/text";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import {
   buildSearchResultDataset,
@@ -69,7 +68,7 @@ export default function useSearchResultsController() {
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
   const { openPostDetail } = usePostInteraction();
-  const { communityVoices: sharedCommunityVoices } = useExploreData();
+  const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
   const [searchPeopleResults, setSearchPeopleResults] = useState(SEARCH_PEOPLE_RESULTS);
   const [searchNewsResults, setSearchNewsResults] = useState(SEARCH_NEWS_RESULTS);
 
@@ -204,18 +203,6 @@ export default function useSearchResultsController() {
     handleAddPost({ presetPost: news });
   }, [handleAddPost]);
 
-  const featuredSources = useMemo(
-    () =>
-      sharedCommunityVoices.map((voice) => ({
-        id: voice.id,
-        displayName: voice.name,
-        handle: voice.handle,
-        initials: getInitials(voice.name),
-        bio: voice.bio,
-      })),
-    [sharedCommunityVoices]
-  );
-
   const handleOpenProfile = useResolvedProfileNavigation({
     onOpenProfile,
     rememberState: rememberSearchHook,
@@ -262,6 +249,7 @@ export default function useSearchResultsController() {
     },
     aside: {
       featuredSources,
+      featuredSourcesError,
       handleOpenProfile,
     },
   };

@@ -121,7 +121,11 @@ export default function SearchResultsView() {
   );
 
   const searchResultsAside = (
-    <SearchResultsAside featuredSources={aside.featuredSources} onOpenProfile={aside.handleOpenProfile} />
+    <SearchResultsAside
+      featuredSources={aside.featuredSources}
+      featuredSourcesError={aside.featuredSourcesError}
+      onItemClick={aside.handleOpenProfile}
+    />
   );
 
   return (

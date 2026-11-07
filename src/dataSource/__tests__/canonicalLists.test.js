@@ -1,4 +1,5 @@
 import { listCanonicalLists } from "../canonicalLists";
+import { isOwnerActive } from "../canonicalPosts";
 
 describe("listCanonicalLists", () => {
   it("returns an array of lists", () => {
@@ -24,6 +25,7 @@ describe("listCanonicalLists", () => {
       expect(Array.isArray(list.news)).toBe(true);
       list.news.forEach((post) => {
         expect(["draft", "removed"]).not.toContain(post.status);
+        expect(isOwnerActive(post)).toBe(true);
       });
     });
   });

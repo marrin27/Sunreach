@@ -6,6 +6,17 @@ import { PostInteractionProvider, usePostInteraction } from "@/components/posts/
 import { I18nProvider } from "@/i18n/I18nContext";
 import useTrendDetailController from "../useTrendDetailController";
 
+jest.mock("@/features/user", () => ({
+  useFeaturedSources: () => ({
+    featuredSources: [
+      { id: "source-1", handle: "source-one", displayName: "Source One" },
+      { id: "source-2", handle: "source-two", displayName: "Source Two" },
+      { id: "source-3", handle: "source-three", displayName: "Source Three" },
+    ],
+    error: false,
+  }),
+}));
+
 function InteractionBridge({ onReady }) {
   const interaction = usePostInteraction();
 
@@ -39,6 +50,17 @@ function buildWrapper({ openPostDetail = null, onInteractionReady = null } = {})
 }
 
 describe("useTrendDetailController", () => {
+  it("uses the shared featured source selection", () => {
+    const wrapper = buildWrapper();
+    const { result } = renderHook(
+      () => useTrendDetailController({ trendId: "for-you-spotlight", onCloseTrend: jest.fn() }),
+      { wrapper }
+    );
+
+    expect(result.current.featuredSources).toHaveLength(3);
+    expect(result.current.featuredSourcesError).toBe(false);
+  });
+
   it("external opening uses openPostDetail routed", async () => {
     const openPostDetail = jest.fn(() => ({ opened: true }));
     let interactionApi = null;
@@ -49,7 +71,7 @@ describe("useTrendDetailController", () => {
       },
     });
     const { result } = renderHook(
-      () => useTrendDetailController({ trendId: "para-ti-1", onCloseTrend: jest.fn() }),
+      () => useTrendDetailController({ trendId: "for-you-spotlight", onCloseTrend: jest.fn() }),
       { wrapper }
     );
 
@@ -60,9 +82,13 @@ describe("useTrendDetailController", () => {
     const news = result.current.trendNews[0];
 
     act(() => {
-      interactionApi.openNewsDetail(news, {
-        mediaId: "trend-media-1",
-        mediaType: "photo",
+      interactionApi.openPostMedia({
+        entityType: "news",
+        entity: news,
+        options: {
+          mediaId: "trend-media-1",
+          mediaType: "photo",
+        },
       });
     });
 
@@ -71,14 +97,14 @@ describe("useTrendDetailController", () => {
       entity: news,
       options: { mediaId: "trend-media-1", mediaType: "photo" },
     });
-    expect(result.current.selectedNews).toBeNull();
+    expect(result.current.selectedNews).toBeUndefined();
   });
 
   it("internal card-click continues using TrendDetailPostAdapter with trend originPath", async () => {
     const openPostDetail = jest.fn(() => ({ opened: true }));
     const wrapper = buildWrapper({ openPostDetail });
     const { result } = renderHook(
-      () => useTrendDetailController({ trendId: "para-ti-1", onCloseTrend: jest.fn() }),
+      () => useTrendDetailController({ trendId: "for-you-spotlight", onCloseTrend: jest.fn() }),
       { wrapper }
     );
 
@@ -95,7 +121,7 @@ describe("useTrendDetailController", () => {
     expect(openPostDetail).toHaveBeenCalledWith({
       entityType: "news",
       entity: news,
-      options: { originPath: "/explore/trend/para-ti-1" },
+      options: { originPath: "/explore/trend/for-you-spotlight" },
     });
   });
 
@@ -103,7 +129,7 @@ describe("useTrendDetailController", () => {
     const openPostDetail = jest.fn(() => ({ opened: true }));
     const wrapper = buildWrapper({ openPostDetail });
     const { result } = renderHook(
-      () => useTrendDetailController({ trendId: "para-ti-1", onCloseTrend: jest.fn() }),
+      () => useTrendDetailController({ trendId: "for-you-spotlight", onCloseTrend: jest.fn() }),
       { wrapper }
     );
 
@@ -126,7 +152,7 @@ describe("useTrendDetailController", () => {
       options: {
         mediaId: "trend-media-1",
         mediaType: "video",
-        originPath: "/explore/trend/para-ti-1",
+        originPath: "/explore/trend/for-you-spotlight",
       },
     });
   });

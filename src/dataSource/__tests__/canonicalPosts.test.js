@@ -4,6 +4,7 @@ import {
   getCanonicalPostById,
   adaptCanonicalPostToMockNews,
   listCanonicalNews,
+  isOwnerActive,
   canonicalPostsById,
   canonicalCommentsById,
 } from "../canonicalPosts";
@@ -158,7 +159,15 @@ describe("listCanonicalNews", () => {
 
   it("respects limit option", () => {
     const result = listCanonicalNews({ limit: 2 });
-    expect(result.length).toBeLessThanOrEqual(2);
+    expect(result).toHaveLength(2);
+  });
+
+  it("excludes news owned by inactive users before applying the limit", () => {
+    const result = listCanonicalNews({ limit: 3 });
+
+    expect(result).toHaveLength(3);
+    expect(result.map((news) => news.publicId)).not.toContain("KRX3sScb");
+    result.forEach((news) => expect(isOwnerActive(news)).toBe(true));
   });
 
   it("sorts by publishedAt descending", () => {
@@ -168,5 +177,20 @@ describe("listCanonicalNews", () => {
       const last = new Date(result[result.length - 1].publishedAt).getTime();
       expect(first).toBeGreaterThanOrEqual(last);
     }
+  });
+});
+
+describe("isOwnerActive", () => {
+  it("allows posts whose user owner is active or has no inactive marker", () => {
+    expect(isOwnerActive({ container: { type: "user", id: "b1fd84799a3ec9f0c13e300e" } })).toBe(true);
+    expect(isOwnerActive({ container: { type: "user", id: "unknown-user" } })).toBe(true);
+  });
+
+  it("excludes posts whose user owner is inactive", () => {
+    expect(isOwnerActive({ container: { type: "user", id: "7dbac23a6f669340a1d09104" } })).toBe(false);
+  });
+
+  it("does not apply the user-owner check to forum posts", () => {
+    expect(isOwnerActive({ container: { type: "forum", id: "inactive-owner" } })).toBe(true);
   });
 });

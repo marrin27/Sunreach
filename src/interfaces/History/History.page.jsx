@@ -41,6 +41,8 @@ export default function HistoryPage({ onNavigatePath } = {}) {
     handleOpenProfile,
     handleTabChange,
     historyPostBehaviorContract,
+    featuredSources,
+    featuredSourcesError,
     scrollContainerRef,
     topExploreTrends,
   } = useHistoryController({ onNavigatePath });
@@ -109,6 +111,8 @@ export default function HistoryPage({ onNavigatePath } = {}) {
       onAsideSearchSubmit={handleAsideSearchSubmit}
       onNavigate={handleNavigate}
       onOpenProfile={handleOpenProfile}
+      featuredSources={featuredSources}
+      featuredSourcesError={featuredSourcesError}
     />
   );
 

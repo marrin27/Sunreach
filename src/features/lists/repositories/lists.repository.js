@@ -4,10 +4,9 @@
  * This repository hydrates raw list mock data into the shared list and news
  * contracts before any interface consumes it.
  */
-import { LISTS_FEATURED_SOURCES_DATASET } from "./lists.featuredSources.mock";
 import { LISTS_OVERVIEW_DATASET } from "./lists.overview.mock";
 import { isArrayPayload, isObjectPayload,resolveApiOrMock } from "@/api/apiRepository";
-import { hydrateNewsCollection, hydrateUserCollection } from "@/contracts/hydration";
+import { hydrateNewsCollection } from "@/contracts/hydration";
 import { normalizeListShape } from "@/contracts/normalizers";
 import { hydrateUserEntry } from "../../user/repositories/selectors";
 
@@ -70,50 +69,7 @@ export function findListById(id) {
 }
 
 /**
- * Retrieves featured source users used by the Lists aside.
- *
- * @returns {Array<Object>} Hydrated featured source user entries.
- */
-export function getFeaturedSources() {
-  return hydrateUserCollection(
-    LISTS_FEATURED_SOURCES_DATASET,
-    hydrateUserEntry
-  );
-}
-
-/**
- * Retrieves featured list sources from the configured backend or mock data.
- *
- * @returns {Promise<Array<Object>>} Hydrated featured source entries.
- */
-export function listFeaturedSources() {
-  return resolveApiOrMock({
-    path: "/featured-sources",
-    mockResolver: getFeaturedSources,
-    validate: (data) =>
-      isArrayPayload(data) &&
-      data.every(
-        (source) =>
-          isObjectPayload(source) &&
-          (typeof source.id === "string" || typeof source.id === "number") &&
-          typeof source.handle === "string" &&
-          typeof source.displayName === "string" &&
-          typeof source.initials === "string" &&
-          (source.avatarUrl === null || typeof source.avatarUrl === "string") &&
-          typeof source.bio === "string"
-      ),
-    domain: "lists",
-  });
-}
-
-/**
  * Static hydrated Lists overview snapshot for consumers that do not need fresh mapping.
  * @type {Array<Object>}
  */
 export const LISTS_OVERVIEW = getListsOverview();
-
-/**
- * Static hydrated featured source snapshot for the Lists aside.
- * @type {Array<Object>}
- */
-export const LISTS_FEATURED_SOURCES = getFeaturedSources();

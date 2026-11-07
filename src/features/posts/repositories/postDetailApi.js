@@ -1,7 +1,8 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http, { getApiBaseUrl, isMockApiMode } from "@/api/httpClient";
 import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 import { adaptPostComment } from "./postCommentAdapter";
 import { resolvePostRouteEntity } from "./postDocument.repository.mock";
+import { dbg } from "@/utils/debugPost404";
 
 const pendingPostDetailRequests = new Map();
 
@@ -19,7 +20,39 @@ function buildPostDetailPath({ scope, ownerSlug, postType, publicId } = {}) {
     return null;
   }
 
-  return `/posts/${encodeURIComponent(safeScope)}/${encodeURIComponent(safeOwnerSlug)}/${encodeURIComponent(safePostType)}/${encodeURIComponent(safePublicId)}`;
+  const path = `/posts/${encodeURIComponent(safeScope)}/${encodeURIComponent(safeOwnerSlug)}/${encodeURIComponent(safePostType)}/${encodeURIComponent(safePublicId)}`;
+  dbg("fetch:route-path", {
+    input: { scope, ownerSlug, postType, publicId },
+    normalized: {
+      scope: safeScope,
+      ownerSlug: safeOwnerSlug,
+      postType: safePostType,
+      publicId: safePublicId,
+    },
+    path,
+  });
+  return path;
+}
+
+function summarizeErrorPayload(payload) {
+  if (typeof payload === "string") return payload.slice(0, 500);
+  if (!payload || typeof payload !== "object") return payload ?? null;
+
+  const detail = payload.detail;
+  return {
+    keys: Object.keys(payload),
+    detail:
+      typeof detail === "string"
+        ? detail
+        : Array.isArray(detail)
+          ? detail.slice(0, 3).map((item) => ({
+              loc: item?.loc ?? null,
+              msg: item?.msg ?? null,
+              type: item?.type ?? null,
+            }))
+          : null,
+    message: typeof payload.message === "string" ? payload.message : null,
+  };
 }
 
 function adaptPostDetailResponse(data = {}, routeParams = {}) {
@@ -76,7 +109,9 @@ function adaptPostDetailResponse(data = {}, routeParams = {}) {
  * @returns {Promise<{entityType: string, entity: Object}|null>}
  */
 export async function fetchPostRouteDetail(routeParams = {}) {
-  if (isMockApiMode()) {
+  const mock = isMockApiMode();
+  dbg("fetch:start", { routeParams, mock });
+  if (mock) {
     const resolved = resolvePostRouteEntity(routeParams);
     if (!resolved) return null;
     return {
@@ -89,6 +124,12 @@ export async function fetchPostRouteDetail(routeParams = {}) {
   if (!path) {
     return null;
   }
+  dbg("fetch:path", {
+    baseUrl: getApiBaseUrl(),
+    path,
+    requestUrl: `${getApiBaseUrl()}${path}`,
+    routeParams,
+  });
 
   const pendingRequest = pendingPostDetailRequests.get(path);
   if (pendingRequest) {
@@ -102,6 +143,14 @@ export async function fetchPostRouteDetail(routeParams = {}) {
 
   try {
     return await request;
+  } catch (error) {
+    dbg("fetch:error", {
+      path,
+      status: error?.status ?? error?.response?.status ?? null,
+      message: error?.message ?? "Unknown error",
+      payload: summarizeErrorPayload(error?.payload),
+    });
+    throw error;
   } finally {
     if (pendingPostDetailRequests.get(path) === request) {
       pendingPostDetailRequests.delete(path);

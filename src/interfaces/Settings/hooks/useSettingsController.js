@@ -8,7 +8,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import { useUiStore } from "@/application/state/uiStore";
 import useSettingsPreferences from "./useSettingsPreferences";
 import useSettingsSectionState from "./useSettingsSectionState";
-import useFeaturedSources from "@/features/lists/hooks/useFeaturedSources";
+import { useFeaturedSources } from "@/features/user";
 import {
   SETTINGS_BY_SECTION,
   SETTINGS_DRILLDOWN,

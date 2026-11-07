@@ -4,15 +4,11 @@ jest.mock("@/api/apiRepository", () => ({
   resolveApiOrMock: jest.fn(({ mockResolver }) => Promise.resolve(mockResolver())),
 }));
 
-import { resolveApiOrMock } from "@/api/apiRepository";
 import {
   getListsOverview,
   findListById,
-  getFeaturedSources,
-  listFeaturedSources,
   LISTS_OVERVIEW,
 } from "../lists.repository";
-import { getAllUsers } from "@/features/user/repositories";
 
 describe("getListsOverview", () => {
   it("returns an array of lists", () => {
@@ -65,39 +61,6 @@ describe("findListById", () => {
 
   it("returns null for unknown id", () => {
     expect(findListById("unknown-id")).toBeNull();
-  });
-});
-
-describe("getFeaturedSources", () => {
-  it("returns an array of users", () => {
-    const result = getFeaturedSources();
-    expect(Array.isArray(result)).toBe(true);
-  });
-
-  it("returns users with hydrated identity", () => {
-    const sources = getFeaturedSources();
-    sources.forEach((source) => {
-      expect(source.displayName).toBeTruthy();
-      expect(source.handle).toBeTruthy();
-    });
-  });
-
-  it("selects three distinct users from the registered user collection", () => {
-    const sources = getFeaturedSources();
-    const registeredHandles = new Set(getAllUsers().map((user) => user.handle));
-
-    expect(sources).toHaveLength(3);
-    expect(new Set(sources.map((source) => source.handle)).size).toBe(3);
-    sources.forEach((source) => {
-      expect(registeredHandles.has(source.handle)).toBe(true);
-    });
-  });
-
-  it("uses the featured sources endpoint boundary", async () => {
-    await expect(listFeaturedSources()).resolves.toHaveLength(3);
-    expect(resolveApiOrMock).toHaveBeenCalledWith(
-      expect.objectContaining({ path: "/featured-sources" })
-    );
   });
 });
 

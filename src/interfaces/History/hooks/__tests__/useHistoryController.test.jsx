@@ -7,6 +7,17 @@ import { HISTORY_NEWS } from "@/features/history/repositories/history.repository
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
 import useHistoryController from "../useHistoryController";
 
+jest.mock("@/features/user", () => ({
+  useFeaturedSources: () => ({
+    featuredSources: [
+      { id: "source-1", handle: "source-one", displayName: "Source One" },
+      { id: "source-2", handle: "source-two", displayName: "Source Two" },
+      { id: "source-3", handle: "source-three", displayName: "Source Three" },
+    ],
+    error: false,
+  }),
+}));
+
 function InteractionBridge({ onReady }) {
   const interaction = usePostInteraction();
 
@@ -45,6 +56,14 @@ function buildWrapper({
 }
 
 describe("useHistoryController", () => {
+  it("exposes the shared featured source selection for the History aside", () => {
+    const wrapper = buildWrapper();
+    const { result } = renderHook(() => useHistoryController(), { wrapper });
+
+    expect(result.current.featuredSources).toHaveLength(3);
+    expect(result.current.featuredSourcesError).toBe(false);
+  });
+
   it("opens history posts through global openPostDetail (routed)", () => {
     const openPostDetail = jest.fn(() => ({ opened: true }));
     const onNavigatePath = jest.fn();
@@ -104,7 +123,7 @@ describe("useHistoryController", () => {
         interactionApi = api;
       },
     });
-    const { result } = renderHook(() => useHistoryController({ onNavigatePath: jest.fn() }), { wrapper });
+    renderHook(() => useHistoryController({ onNavigatePath: jest.fn() }), { wrapper });
 
     act(() => {
       interactionApi.openPostMedia({

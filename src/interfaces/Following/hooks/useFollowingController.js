@@ -10,11 +10,9 @@ import useFollowingDerivedData from "./useFollowingDerivedData";
 import useFollowingPreferences from "./useFollowingPreferences";
 import useFollowingUserActions from "./useFollowingUserActions";
 import useFollowingNavigation from "./useFollowingNavigation";
+import { useFeaturedSources } from "@/features/user";
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
-import {
-  listFollowingUsers,
-  listFollowingSuggestions,
-} from "@/features/following/repositories/following.repository";
+import { listFollowingUsers } from "@/features/following/repositories/following.repository";
 
 /**
  * Coordinates the Following interface.
@@ -59,7 +57,7 @@ export default function useFollowingController() {
   const [isLoadingFollowingUsers, setIsLoadingFollowingUsers] = useState(true);
   const [followingError, setFollowingError] = useState(null);
   const [reloadToken, setReloadToken] = useState(0);
-  const [suggestedSources, setSuggestedSources] = useState([]);
+  const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
 
   const preferences = useFollowingPreferences({ followingUsers });
   const { seedPreferences } = preferences;
@@ -68,29 +66,6 @@ export default function useFollowingController() {
     setFollowingError(null);
     setIsLoadingFollowingUsers(true);
     setReloadToken((token) => token + 1);
-  }, []);
-
-  useEffect(() => {
-    let isActive = true;
-
-    async function loadFollowingSuggestions() {
-      try {
-        const suggestions = await listFollowingSuggestions();
-        if (isActive) {
-          setSuggestedSources(suggestions);
-        }
-      } catch {
-        if (isActive) {
-          setSuggestedSources([]);
-        }
-      }
-    }
-
-    loadFollowingSuggestions();
-
-    return () => {
-      isActive = false;
-    };
   }, []);
 
   useEffect(() => {
@@ -153,7 +128,8 @@ export default function useFollowingController() {
     followingLimit: derivedData.followingLimit,
     canFollowMore: derivedData.canFollowMore,
     topExploreTrends,
-    suggestedSources,
+    featuredSources,
+    featuredSourcesError,
     navigation,
     detailActions,
   };

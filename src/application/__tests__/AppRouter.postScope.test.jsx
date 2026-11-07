@@ -36,11 +36,6 @@ jest.mock("@/application/appShell/BrowserRouteHost", () => ({
   default: ({ children }) => children,
 }));
 
-jest.mock("@/application/appShell/MockDataIndicator", () => ({
-  __esModule: true,
-  default: () => null,
-}));
-
 jest.mock("@/application/AppBootSplash", () => ({
   __esModule: true,
   default: () => null,

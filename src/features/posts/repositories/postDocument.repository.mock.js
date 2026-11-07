@@ -7,6 +7,7 @@ import { toArray } from "@/dataSource/collectionUtils";
 import { buildNewsReputation } from "../entities/news/normalizers";
 import { getPostRouteParts, normalizePostType, normalizeRouteScope } from "../model/postRouteParams";
 import { isPublicPost } from "../model/postVisibility";
+import { dbg, isPost404DebugEnabled } from "@/utils/debugPost404";
 
 const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
 const forumsBySlug = new Map(forumsCollection.map((forum) => [forum.routeSlug, forum]));
@@ -50,6 +51,16 @@ export function findPostByRoute({ scope, ownerSlug, postType, publicId } = {}) {
   const normalizedPublicId = String(publicId ?? "").trim();
 
   if (!normalizedScope || !normalizedPostType || !normalizedOwnerSlug || !normalizedPublicId) {
+    dbg("findPostByRoute", {
+      input: { scope, ownerSlug, postType, publicId },
+      normalized: {
+        scope: normalizedScope,
+        postType: normalizedPostType,
+        ownerSlug: normalizedOwnerSlug,
+        publicId: normalizedPublicId,
+      },
+      reason: "invalid-route-parameters",
+    });
     return null;
   }
 
@@ -59,10 +70,30 @@ export function findPostByRoute({ scope, ownerSlug, postType, publicId } = {}) {
       : forumsBySlug.get(normalizedOwnerSlug);
 
   if (!owner) {
+    if (isPost404DebugEnabled()) {
+      dbg("findPostByRoute", {
+        input: { scope, ownerSlug, postType, publicId },
+        normalized: {
+          scope: normalizedScope,
+          postType: normalizedPostType,
+          ownerSlug: normalizedOwnerSlug,
+          publicId: normalizedPublicId,
+        },
+        ownerFound: false,
+        ownerId: null,
+        sameIdPosts: postsCollection
+          .filter((post) => post.publicId === normalizedPublicId)
+          .map((post) => ({
+            type: post.type,
+            container: post.container,
+            isPublic: isPublicPost(post),
+          })),
+      });
+    }
     return null;
   }
 
-  return (
+  const resolvedPost =
     postsCollection.find(
       (post) =>
         isPublicPost(post) &&
@@ -70,8 +101,30 @@ export function findPostByRoute({ scope, ownerSlug, postType, publicId } = {}) {
         post.publicId === normalizedPublicId &&
         post.container?.type === (normalizedScope === "u" ? "user" : "forum") &&
         post.container?.id === owner._id
-    ) ?? null
-  );
+    ) ?? null;
+
+  if (!resolvedPost && isPost404DebugEnabled()) {
+    dbg("findPostByRoute", {
+      input: { scope, ownerSlug, postType, publicId },
+      normalized: {
+        scope: normalizedScope,
+        postType: normalizedPostType,
+        ownerSlug: normalizedOwnerSlug,
+        publicId: normalizedPublicId,
+      },
+      ownerFound: Boolean(owner),
+      ownerId: owner?._id ?? null,
+      sameIdPosts: postsCollection
+        .filter((post) => post.publicId === normalizedPublicId)
+        .map((post) => ({
+          type: post.type,
+          container: post.container,
+          isPublic: isPublicPost(post),
+        })),
+    });
+  }
+
+  return resolvedPost;
 }
 
 export function findPostByIdOrPublicId(type, idOrPublicId) {

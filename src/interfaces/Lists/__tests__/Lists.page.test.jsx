@@ -43,9 +43,8 @@ jest.mock("@/features/lists/contexts/ListsUserContext", () => ({
   }),
 }));
 
-jest.mock("@/features/lists/hooks/useFeaturedSources", () => ({
-  __esModule: true,
-  default: () => ({ featuredSources: [], error: false }),
+jest.mock("@/features/user", () => ({
+  useFeaturedSources: () => ({ featuredSources: [], error: false }),
 }));
 
 jest.mock("@/hooks/useScrollRestore", () => {

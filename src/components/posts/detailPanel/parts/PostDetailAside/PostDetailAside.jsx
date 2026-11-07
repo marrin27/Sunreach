@@ -1,7 +1,7 @@
 import StandardAside from "@/components/aside/StandardAside";
 import { useI18n } from "@/i18n/I18nContext";
 import { NAV_DESTINATIONS } from "@/application/navigation/sections";
-import useFeaturedSources from "@/features/lists/hooks/useFeaturedSources";
+import { useFeaturedSources } from "@/features/user";
 import { buildPostDetailAsideTrends } from "./postDetailAsideModel";
 
 /**

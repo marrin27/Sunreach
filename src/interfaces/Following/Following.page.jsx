@@ -30,7 +30,8 @@ export default function FollowingPage() {
     followingLimit,
     canFollowMore,
     topExploreTrends,
-    suggestedSources,
+    featuredSources,
+    featuredSourcesError,
     navigation,
     detailActions,
   } = controller;
@@ -64,7 +65,8 @@ export default function FollowingPage() {
   const followingAside = (
     <FollowingAside
       topExploreTrends={topExploreTrends}
-      suggestedSources={suggestedSources}
+      featuredSources={featuredSources}
+      featuredSourcesError={featuredSourcesError}
       onNavigate={navigation.handleNavigate}
       onOpenProfile={navigation.handleOpenProfile}
       onAsideSearchSubmit={navigation.handleAsideSearchSubmit}

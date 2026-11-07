@@ -27,3 +27,4 @@ export {
 export * from "./hydration";
 export * from "./normalizers";
 export * from "../model/userLimits";
+export { getFeaturedSources, listFeaturedSources } from "./featuredSources.repository";

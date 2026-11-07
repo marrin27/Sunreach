@@ -7,7 +7,7 @@ import useHomePostTabState from "./useHomePostTabState";
 import useHomeInteractions from "./useHomeInteractions";
 import useHomeNavigationState from "./useHomeNavigationState";
 import { buildHomePostPath } from "@/application/routing/viewPaths";
-import useFeaturedSources from "@/features/lists/hooks/useFeaturedSources";
+import { useFeaturedSources } from "@/features/user";
 
 /**
  * Coordinates the Home interface.

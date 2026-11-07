@@ -31,7 +31,8 @@ export default function TrendDetailPage({
     asideRef,
     contentRegionRef,
     detailNarrative,
-    featuredVoices,
+    featuredSources,
+    featuredSourcesError,
     handleAddPost,
     handleBack,
     handleChangeConversationTab,
@@ -129,7 +130,11 @@ export default function TrendDetailPage({
   );
 
   const trendDetailAside = (
-    <TrendDetailAside featuredVoices={featuredVoices} onOpenProfile={handleProfileOpen} />
+    <TrendDetailAside
+      featuredSources={featuredSources}
+      featuredSourcesError={featuredSourcesError}
+      onOpenProfile={handleProfileOpen}
+    />
   );
 
   const sidebarActions = useSidebarActionsValue({

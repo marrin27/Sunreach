@@ -22,6 +22,7 @@ import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { useExploreData } from "./ExploreDataProvider";
+import { useFeaturedSources } from "@/features/user";
 import useExploreController from "./hooks/useExploreController";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import EmptyState from "@/components/feedback/EmptyState";
@@ -104,7 +105,8 @@ export default function ExplorePage({
     didRememberRef,
   } = controller;
 
-  const { exploreTimelines, communityVoices } = useExploreData();
+  const { exploreTimelines } = useExploreData();
+  const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
   const [visibleTrendCount, setVisibleTrendCount] = useState(EXPLORE_LIMITS.trendItemsMax);
 
   useParallelAsideScroll({ asideRef, scrollContainerRef });
@@ -405,7 +407,8 @@ export default function ExplorePage({
 
   const asideContent = (
     <ExploreAside
-      communityVoices={communityVoices}
+      featuredSources={featuredSources}
+      featuredSourcesError={featuredSourcesError}
       onAsideSearchSubmit={onSubmitGlobalSearch}
       onOpenProfile={handleOpenProfileAside}
     />

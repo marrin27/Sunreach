@@ -18,7 +18,7 @@ import useListsDerivedData from "./useListsDerivedData";
 import useAddNewsFlow from "./useAddNewsFlow";
 import useListsNavigation from "./useListsNavigation";
 import useListsRouteState from "./useListsRouteState";
-import useFeaturedSources from "@/features/lists/hooks/useFeaturedSources";
+import { useFeaturedSources } from "@/features/user";
 import { buildListPath } from "@/application/routing/viewPaths";
 import { createAddNewsToListPostBehaviorContract } from "../adapters/AddNewsToListPostAdapter";
 import { createListDetailPostBehaviorContract } from "../adapters/ListDetailPostAdapter";

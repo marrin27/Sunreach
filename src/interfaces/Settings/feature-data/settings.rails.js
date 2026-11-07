@@ -1,5 +1,5 @@
 import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
-import { LISTS_FEATURED_SOURCES } from "@/features/lists/repositories/lists.repository";
+import { getFeaturedSources } from "@/features/user";
 
 /**
  * Trend rail data for Settings, hydrated from Explore repository data.
@@ -13,4 +13,4 @@ export const SETTINGS_TRENDS = getExploreParaTiTopTrends();
  *
  * @type {Array<Object>}
  */
-export const SETTINGS_FEATURED_SOURCES = LISTS_FEATURED_SOURCES;
+export const SETTINGS_FEATURED_SOURCES = getFeaturedSources();

@@ -1,10 +1,9 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
-import { FeaturedSourcesProvider } from "../../contexts/FeaturedSourcesContext";
-import useFeaturedSources from "../useFeaturedSources";
-import { listFeaturedSources } from "../../repositories/lists.repository";
+import { FeaturedSourcesProvider, useFeaturedSources } from "@/features/user";
+import { listFeaturedSources } from "@/features/user/repositories";
 
-jest.mock("../../repositories/lists.repository", () => ({
+jest.mock("@/features/user/repositories", () => ({
   listFeaturedSources: jest.fn(),
 }));
 
