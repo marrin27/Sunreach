@@ -9,6 +9,9 @@
 // - position is 0-based and sequential per list; addedAt goes backwards in
 //   time as position increases (position 0 = most recently added), which
 //   is the ordering the sample data follows.
+// - Every addedAt falls between the list's own createdAt (from
+//   user_lists.json) and 2026-09-19, so no item predates its list. Lists
+//   without createdAt fall back to 2024-01-01.
 // - Each list gets a different, random-sized set of posts (1 to 6 items),
 //   never repeating the same post twice within one list.
 //
@@ -17,7 +20,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { fakerEN: F } = require('@faker-js/faker');
+const { fakerEN: F } = require('node_modules/@faker-js/faker');
 
 const MAX_PER_LIST = parseInt(process.argv[2] || '6', 10);
 const LISTS_PATH = process.argv[3] || 'user_lists.json';
@@ -62,21 +65,23 @@ for (const list of lists) {
     chosenPosts.push(postId);
   }
 
-  // Most-recently-added item is position 0; each earlier position goes
-  // further back in time.
-  let cursor = F.date.between({ from: '2024-01-01T00:00:00.000Z', to: '2026-09-19T00:00:00.000Z' });
+  // Most-recently-added item is position 0; each later position goes
+  // further back in time. Timestamps are drawn inside [createdAt, END] and
+  // sorted newest-first, so the oldest item never predates the list.
+  const from = list.createdAt || '2024-01-01T00:00:00.000Z';
+  const dates = chosenPosts
+    .map(() => F.date.between({ from, to: '2026-09-19T00:00:00.000Z' }))
+    .sort((a, b) => b - a);
 
   chosenPosts.forEach((postId, position) => {
     results.push({
       _id: randomHexId(24),
       position,
-      addedAt: cursor.toISOString(),
+      addedAt: dates[position].toISOString(),
       postId,
       listId: list._id,
       addedByUserId: list.createdByUserId,
     });
-    // Step further back in time for the next (older) position.
-    cursor = new Date(cursor.getTime() - F.number.int({ min: 30, max: 60 * 24 }) * 60000);
   });
 }
 

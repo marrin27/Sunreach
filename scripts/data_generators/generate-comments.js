@@ -22,7 +22,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { fakerEN: F } = require('@faker-js/faker');
+const { fakerEN: F } = require('node_modules/@faker-js/faker');
 
 const TARGET_COUNT = parseInt(process.argv[2] || '50', 10);
 const POSTS_PATH = process.argv[3] || 'posts.json';

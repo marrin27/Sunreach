@@ -20,7 +20,7 @@ function renderDetailActions(overrides = {}) {
     editingList: null,
     isCreatingList: false,
     onNavigatePath: jest.fn(),
-    removeList: jest.fn(),
+    removeList: jest.fn().mockResolvedValue(true),
     rememberSnapshot: jest.fn(),
     selectedListIds: new Set(),
     setActiveListId: jest.fn(),
@@ -93,6 +93,23 @@ describe("useListsDetailActions", () => {
 
     expect(params.removeList).toHaveBeenCalledWith("other-list");
     expect(params.onNavigatePath).not.toHaveBeenCalled();
+  });
+
+  it("keeps the list open and reports a failed API deletion", async () => {
+    const list = { id: "saved-list", name: "Saved" };
+    const { result, params } = renderDetailActions({
+      removeList: jest.fn().mockRejectedValue(new Error("Request failed")),
+    });
+
+    act(() => result.current.confirms.requestDeleteConfirm(list));
+    await act(async () => {
+      await result.current.confirms.confirmDelete();
+    });
+
+    expect(params.onNavigatePath).not.toHaveBeenCalled();
+    expect(params.showFeedback).toHaveBeenCalledWith(
+      expect.objectContaining({ message: "The list action could not be completed." })
+    );
   });
 
   it("removes a bulk selection and leaves the detail only once when it includes the active list", async () => {

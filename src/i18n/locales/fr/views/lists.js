@@ -26,6 +26,9 @@ const lists = {
   },
   errors: {
     titleRequired: "Le titre ne peut pas être vide.",
+    loadFailed: "Impossible de charger les listes.",
+    postsLoadFailed: "Impossible de charger les messages de cette liste.",
+    actionFailed: "L'action sur la liste n'a pas pu être effectuée.",
   },
   unavailableForDelete: "Liste non disponible pour la suppression",
   selectList: "Sélectionner {{name}}",
@@ -39,11 +42,14 @@ const lists = {
   cancelSelection: "Annuler la sélection",
   confirmSelection: "Confirmer la sélection",
   createNew: "Créer une nouvelle liste",
-  deleteLists: "Supprimer les listes",
+  deleteLists: "Retirer les listes",
   backToLists: "Retour à mes listes",
   emptyListDetail: "Vous n'avez pas encore enregistré de messages dans cette liste.",
+  loadingPosts: "Chargement des messages...",
   savedPostsIn: "Messages enregistrés dans {{name}}",
   savedPosts: "Messages enregistrés",
+  movePostUp: "Déplacer le message vers le haut : {{name}}",
+  movePostDown: "Déplacer le message vers le bas : {{name}}",
   sortPosts: "Trier les messages",
   sort: {
     recent: "Les plus récents en premier",
@@ -64,7 +70,9 @@ const lists = {
   removeListTitle: "Retirer la liste \"{{name}}\"",
   removeListDescription:
     "Cette liste n'apparaîtra plus dans votre collection enregistrée. Êtes-vous sûr de vouloir continuer ?",
-  deleteSelectedTitle: "Supprimer les listes sélectionnées",
+  deleteSelectedTitle: "Retirer les listes sélectionnées",
+  removeSelectedDescription:
+    "Vos listes seront supprimées définitivement. Les listes créées par d'autres personnes seront uniquement retirées de vos listes enregistrées.",
   addNewsMainSectionLabel: "Ajouter des news à une liste",
   savedListsMainSectionLabel: "Listes enregistrées",
   savePostLabel: "Enregistrer dans les listes",
@@ -74,6 +82,7 @@ const lists = {
   feedback: {
     deleted: "Liste \"{{name}}\" supprimée",
     removedSaved: "Liste \"{{name}}\" retirée des enregistrées",
+    removedPost: "Message retiré de \"{{name}}\"",
     saved: "Liste \"{{name}}\" enregistrée",
     created: "Liste \"{{name}}\" créée",
     updated: "Liste \"{{name}}\" mise à jour",

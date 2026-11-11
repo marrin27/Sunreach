@@ -331,28 +331,44 @@ export default function PostItemActionsBar({
     setIsSaveMenuOpen((current) => !current);
   };
 
-  const handleSaveToList = (listId) => {
+  const handleSaveToList = async (listId) => {
     if (!postItem?.id) return;
     const isAlreadySaved = isNewsInList(postItem.id, listId);
     const targetList = getListById(listId);
     const listName = targetList?.name ?? "list";
 
-    if (isAlreadySaved) {
-      removeNewsFromList(postItem.id, listId);
+    try {
+      if (isAlreadySaved) {
+        await removeNewsFromList(postItem.id, listId);
+      } else {
+        await addNewsToList(postItem, listId);
+      }
       showFeedback({
-        message: t("lists.feedback.removedSaved", { name: listName }, `List "${listName}" removed from saved`),
+        message: t(
+          isAlreadySaved ? "lists.feedback.removedPost" : "lists.feedback.saved",
+          { name: listName },
+          isAlreadySaved ? `Post removed from "${listName}"` : `Post saved to "${listName}"`
+        ),
         actionLabel: t("buttons.undo", {}, "Undo"),
-        onAction: () => addNewsToList(postItem, listId),
+        onAction: async () => {
+          try {
+            if (isAlreadySaved) {
+              await addNewsToList(postItem, listId);
+            } else {
+              await removeNewsFromList(postItem.id, listId);
+            }
+          } catch (error) {
+            showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
+            // eslint-disable-next-line no-console
+            console.error("List post undo failed", error);
+          }
+        },
       });
-    } else {
-      addNewsToList(postItem, listId);
-      showFeedback({
-        message: t("lists.feedback.saved", { name: listName }, `List "${listName}" saved`),
-        actionLabel: t("buttons.undo", {}, "Undo"),
-        onAction: () => removeNewsFromList(postItem.id, listId),
-      });
+    } catch (error) {
+      showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
+      // eslint-disable-next-line no-console
+      console.error("List post action failed", error);
     }
-
   };
 
   const handleOpenCreateList = () => {
@@ -361,16 +377,22 @@ export default function PostItemActionsBar({
     setIsCreateModalOpen(true);
   };
 
-  const handleConfirmCreateList = () => {
+  const handleConfirmCreateList = async () => {
     if (!listDraft?.name?.trim()) {
       return;
     }
 
-    const createdList = createList(listDraft, postItem);
-    showFeedback({
-      message: t("lists.feedback.created", { name: createdList?.name ?? listDraft.name }, `List "${createdList?.name ?? listDraft.name}" created`),
-    });
-    setIsCreateModalOpen(false);
+    try {
+      const createdList = await createList(listDraft, postItem);
+      showFeedback({
+        message: t("lists.feedback.created", { name: createdList?.name ?? listDraft.name }, `List "${createdList?.name ?? listDraft.name}" created`),
+      });
+      setIsCreateModalOpen(false);
+    } catch (error) {
+      showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
+      // eslint-disable-next-line no-console
+      console.error("List creation failed", error);
+    }
   };
 
   const handleCancelCreateList = () => {

@@ -26,6 +26,9 @@ const lists = {
   },
   errors: {
     titleRequired: "El titulo no se puede dejar vacio.",
+    loadFailed: "No se pudieron cargar las listas.",
+    postsLoadFailed: "No se pudieron cargar las publicaciones de esta lista.",
+    actionFailed: "No se pudo completar la acción de la lista.",
   },
   unavailableForDelete: "Lista no disponible para eliminar",
   selectList: "Seleccionar {{name}}",
@@ -39,11 +42,14 @@ const lists = {
   cancelSelection: "Cancelar selección",
   confirmSelection: "Confirmar selección",
   createNew: "Crear nueva lista",
-  deleteLists: "Eliminar listas",
+  deleteLists: "Quitar listas",
   backToLists: "Volver a tus listas",
   emptyListDetail: "Aún no has guardado publicaciones en esta lista.",
+  loadingPosts: "Cargando publicaciones...",
   savedPostsIn: "Publicaciones guardadas en {{name}}",
   savedPosts: "Publicaciones guardadas",
+  movePostUp: "Mover publicación hacia arriba: {{name}}",
+  movePostDown: "Mover publicación hacia abajo: {{name}}",
   sortPosts: "Ordenar publicaciones",
   sort: {
     recent: "Más recientes primero",
@@ -64,7 +70,9 @@ const lists = {
   removeListTitle: "Quitar lista \"{{name}}\"",
   removeListDescription:
     "Esta lista dejará de aparecer en tu colección guardada. ¿Seguro que quieres continuar?",
-  deleteSelectedTitle: "Eliminar listas seleccionadas",
+  deleteSelectedTitle: "Quitar listas seleccionadas",
+  removeSelectedDescription:
+    "Tus listas se eliminarán permanentemente. Las listas creadas por otras personas solo se quitarán de tus guardadas.",
   addNewsMainSectionLabel: "Añadir noticias a una lista",
   savedListsMainSectionLabel: "Listas guardadas",
   savePostLabel: "Guardar en listas",
@@ -74,6 +82,7 @@ const lists = {
   feedback: {
     deleted: "Lista \"{{name}}\" eliminada",
     removedSaved: "Lista \"{{name}}\" quitada de guardadas",
+    removedPost: "Publicación eliminada de \"{{name}}\"",
     saved: "Lista \"{{name}}\" guardada",
     created: "Lista \"{{name}}\" creada",
     updated: "Lista \"{{name}}\" actualizada",

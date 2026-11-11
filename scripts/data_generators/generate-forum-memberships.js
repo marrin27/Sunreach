@@ -26,7 +26,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { fakerEN: F } = require('@faker-js/faker');
+const { fakerEN: F } = require('node_modules/@faker-js/faker');
 
 const MAX_PER_FORUM = parseInt(process.argv[2] || '8', 10);
 const FORUMS_PATH = process.argv[3] || 'forums.json';

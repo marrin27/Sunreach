@@ -1,14 +1,24 @@
 // generate-user-lists.js
-// Generates plausible saved-list records for Sunreach,
-// matching the schema observed in the sample (name, description,
-// visibility, createdByUserId).
+// Generates plausible user-list records for Sunreach: the lists a user creates
+// to group posts (name, description, visibility, createdByUserId) plus the
+// fields the API's ListResponse requires (defaultSort, createdAt, updatedAt).
+//
+// Design notes:
+// - createdAt is spread across 2023-08-01 .. 2026-06-01. updatedAt equals
+//   createdAt for ~50% of lists (never edited); otherwise it is later, up to
+//   2026-09-19.
+// - defaultSort is mostly "manual" (the ordering the app uses when none is
+//   requested) with a minority using another sort. Adjust DEFAULT_SORT_POOL
+//   below if the backend's enum uses different literals.
+// - generate-list-posts.js and generate-saved-lists.js read createdAt from the
+//   output of this script so their timestamps never predate their list.
 //
 // Usage:
 //   node generate-user-lists.js [count] [usersJsonPath] > user_lists.json
 
 const fs = require('fs');
 const path = require('path');
-const { fakerEN: F } = require('@faker-js/faker');
+const { fakerEN: F } = require('node_modules/@faker-js/faker');
 
 const N = parseInt(process.argv[2] || '12', 10);
 const USERS_PATH = process.argv[3] || 'users.json';
@@ -50,8 +60,15 @@ const LIST_TEMPLATES = [
   ['Neighborhood Digest', 'A rotating shortlist of block-level updates worth sharing with neighbors.', 'public'],
 ];
 
+const DEFAULT_SORT_POOL = ['manual', 'manual', 'manual', 'manual', 'recent', 'oldest', 'addedRecent'];
+
 function randomCreatedAt() {
-  return F.date.between({ from: '2023-08-01T00:00:00.000Z', to: '2026-06-01T00:00:00.000Z' }).toISOString();
+  return F.date.between({ from: '2023-08-01T00:00:00.000Z', to: '2026-06-01T00:00:00.000Z' });
+}
+
+function randomUpdatedAt(createdAt) {
+  if (F.datatype.boolean(0.5)) return createdAt; // never edited after creation
+  return F.date.between({ from: createdAt, to: '2026-09-19T00:00:00.000Z' });
 }
 
 const usedTitles = new Set();
@@ -64,12 +81,17 @@ for (let i = 0; i < N; i++) {
   usedTitles.add(template[0]);
 
   const [name, description, defaultVisibility] = template;
+  const createdAt = randomCreatedAt();
+  const updatedAt = randomUpdatedAt(createdAt);
   results.push({
     _id: randomHexId(24),
     name,
     description,
     // Mostly follow the template's natural default, but flip a minority for variety.
     visibility: F.datatype.boolean(0.8) ? defaultVisibility : (defaultVisibility === 'public' ? 'private' : 'public'),
+    defaultSort: F.helpers.arrayElement(DEFAULT_SORT_POOL),
+    createdAt: createdAt.toISOString(),
+    updatedAt: updatedAt.toISOString(),
     createdByUserId: F.helpers.arrayElement(USER_IDS),
   });
 }

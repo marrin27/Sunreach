@@ -5,7 +5,6 @@ import { resolveMediaSelection } from "@/application/navigation/bridges/post/pos
 import { sanitizeNonMediaReturnPath } from "@/application/navigation/bridges/post/nonMediaReturnPath";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import NotFoundPage from "@/interfaces/NotFound";
-import { dbg } from "@/utils/debugPost404";
 
 export default function PostMediaRoute({ scope, params, searchParams }) {
   const resolvedSearchParams = searchParams ?? {};
@@ -18,17 +17,8 @@ export default function PostMediaRoute({ scope, params, searchParams }) {
 
   useEffect(() => {
     let isMounted = true;
-    dbg("media-route:load-start", {
-      routeKey,
-      scope,
-      ownerSlug,
-      postType,
-      publicId,
-      mediaId,
-    });
 
     if (!mediaId) {
-      dbg("media-route:not-found", { routeKey, reason: "missing-media-id" });
       setRouteState({ routeKey, status: "not-found", resolved: null });
       return () => {
         isMounted = false;
@@ -40,7 +30,6 @@ export default function PostMediaRoute({ scope, params, searchParams }) {
       .then((resolved) => {
         if (!isMounted) return;
         if (!resolved) {
-          dbg("media-route:not-found", { routeKey, reason: "post-not-resolved" });
           setRouteState({ routeKey, status: "not-found", resolved: null });
           return;
         }
@@ -51,27 +40,10 @@ export default function PostMediaRoute({ scope, params, searchParams }) {
           mediaId,
         });
         if (!selection.mediaItems.length || selection.activeIndex < 0) {
-          dbg("media-route:not-found", {
-            routeKey,
-            reason: "media-not-resolved",
-            entityType: resolved.entityType,
-            entityId: resolved.entity?.id ?? null,
-            requestedMediaId: mediaId,
-            availableMediaIds: selection.mediaItems.map((item) => item.id),
-            activeIndex: selection.activeIndex,
-          });
           setRouteState({ routeKey, status: "not-found", resolved: null });
           return;
         }
 
-        dbg("media-route:resolved", {
-          routeKey,
-          entityType: resolved.entityType,
-          entityId: resolved.entity?.id ?? null,
-          requestedMediaId: mediaId,
-          availableMediaIds: selection.mediaItems.map((item) => item.id),
-          activeIndex: selection.activeIndex,
-        });
         setRouteState({
           routeKey,
           status: "ready",
@@ -80,15 +52,6 @@ export default function PostMediaRoute({ scope, params, searchParams }) {
       })
       .catch((error) => {
         if (!isMounted) return;
-        dbg("media-route:error", {
-          routeKey,
-          status: error?.status ?? error?.response?.status ?? null,
-          message: error?.message ?? "Unknown error",
-          payload:
-            typeof error?.payload?.detail === "string"
-              ? error.payload.detail
-              : null,
-        });
         // eslint-disable-next-line no-console
         console.warn("Post media route load failed; rendering not-found", error);
         setRouteState({ routeKey, status: "not-found", resolved: null });

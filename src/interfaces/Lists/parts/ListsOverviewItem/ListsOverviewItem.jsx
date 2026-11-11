@@ -43,7 +43,8 @@ export default function ListsOverviewItem({
   const { t } = useI18n();
   const displayName = getListDisplayName(list, t);
   const { previewNews, previewLineClamp, canShowMediaPreview, metaLabel } = buildListPreviewModel(list, t);
-  const { isWatchLater, ...menuPermissions } = getListPermissions(list);
+  const { isWatchLater, canDelete, ...menuPermissions } = getListPermissions(list);
+  const canRemoveSaved = menuPermissions.canRemoveSaved;
   const handleOpenList = () => onOpenList(list.routeId ?? list.id);
 
   return (
@@ -69,16 +70,15 @@ export default function ListsOverviewItem({
             </div>
             <div className={styles.listHeaderActions}>
               {isBulkDeleteMode ? (
-                // Watch Later is a protected system list and cannot be selected
-                // for bulk deletion.
+                // The endpoint deletes owned lists and unsaves lists owned by others.
                 <label className={styles.listEntryCheckbox} onClick={(event) => event.stopPropagation()}>
                   <input
                     type="checkbox"
                     className={styles.listEntryCheckboxInput}
                     checked={isSelected}
-                    disabled={isWatchLater}
+                    disabled={isWatchLater || (!canDelete && !canRemoveSaved)}
                     onChange={() => onToggleSelection(list)}
-                    aria-label={isWatchLater ? t("lists.unavailableForDelete", {}, "Lists unavailable for deletion") : t("lists.selectList", { name: displayName }, `Select ${displayName}`)}
+                    aria-label={isWatchLater || (!canDelete && !canRemoveSaved) ? t("lists.unavailableForDelete", {}, "Lists unavailable for removal") : t("lists.selectList", { name: displayName }, `Select ${displayName}`)}
                   />
                   <span className={styles.listEntryCheckboxIndicator}></span>
                 </label>

@@ -22,44 +22,6 @@ import PostRouteService from "./postRouteService";
 import { capturePostOriginScroll } from "./postScrollMemory";
 import { postEntityResolver as defaultPostEntityResolver } from "@/features/posts/repositories/postEntity.repository";
 import { HOME_PATH } from "@/application/routing/paths";
-import { dbg } from "@/utils/debugPost404";
-
-function summarizePostForDebug(post) {
-  if (!post || typeof post !== "object") return null;
-
-  const media = Array.isArray(post.attachments?.media) ? post.attachments.media : [];
-  return {
-    id: post.id ?? null,
-    _id: post._id ?? null,
-    entityId: post.entityId ?? null,
-    publicId: post.publicId ?? null,
-    type: post.type ?? null,
-    authorId: post.authorId ?? post.createdBy?.id ?? null,
-    handle: post.handle ?? post.createdBy?.handle ?? null,
-    container: post.container
-      ? {
-          type: post.container.type ?? null,
-          id: post.container.id ?? null,
-          routeId: post.container.routeId ?? null,
-        }
-      : null,
-    forum: post.forum
-      ? {
-          id: post.forum.id ?? null,
-          routeId: post.forum.routeId ?? null,
-          routeSlug: post.forum.routeSlug ?? null,
-        }
-      : null,
-    mediaCount: media.length,
-    firstMedia: media[0]
-      ? {
-          id: media[0].id ?? null,
-          _id: media[0]._id ?? null,
-          type: media[0].type ?? null,
-        }
-      : null,
-  };
-}
 
 /**
  * Builds the state payload used to persist selected post entity data.
@@ -380,28 +342,13 @@ export function createPostNavigationContract({
   const openPostDetail = async ({ entityType, entity, options = {} } = {}) => {
     const normalizedEntityType = sanitizeRouteSegment(entityType);
     const entityId = resolvePostEntityId(normalizedEntityType, entity || options.entity);
-    dbg("navigation:open-request", {
-      requestedType: entityType ?? null,
-      normalizedType: normalizedEntityType || null,
-      resolvedEntityId: entityId || null,
-      requestedPost: summarizePostForDebug(entity || options.entity),
-      mediaId: options.mediaId ?? null,
-      mediaType: options.mediaType ?? null,
-      originPath: options.originPath ?? null,
-    });
 
     if (!normalizedEntityType || !entityId) {
-      dbg("navigation:open-rejected", {
-        reason: "missing-type-or-id",
-        normalizedType: normalizedEntityType || null,
-        resolvedEntityId: entityId || null,
-      });
       return null;
     }
 
     const origin = prepareOrigin({ entityType: normalizedEntityType, entity, options });
     if (!origin) {
-      dbg("navigation:open-rejected", { reason: "origin-unavailable" });
       return null;
     }
 
@@ -414,21 +361,8 @@ export function createPostNavigationContract({
       options,
     });
     if (!canonical) {
-      dbg("navigation:open-rejected", {
-        reason: "canonical-resolution-failed",
-        entityId,
-        originViewKey: origin.originViewKey,
-      });
       return null;
     }
-    dbg("navigation:canonical-resolved", {
-      entityId,
-      originViewKey: origin.originViewKey,
-      routeContext: canonical.routeContext,
-      scopeContext: canonical.scopeContext,
-      requestedPost: summarizePostForDebug(requestedPostEntity),
-      canonicalPost: summarizePostForDebug(canonical.postEntity),
-    });
 
     const targetPath = buildTarget({
       normalizedEntityType,
@@ -441,19 +375,8 @@ export function createPostNavigationContract({
       options,
     });
     if (!targetPath) {
-      dbg("navigation:open-rejected", {
-        reason: "target-path-unavailable",
-        entityId,
-        canonicalPost: summarizePostForDebug(canonical.postEntity),
-      });
       return null;
     }
-    dbg("navigation:target", {
-      entityId,
-      targetPath,
-      mediaId: origin.mediaId,
-      detailOriginPath: origin.originPath,
-    });
 
     navigateToPath(targetPath, {
       state: {
@@ -558,13 +481,6 @@ export function createPostNavigationContract({
       entityId,
       scopeContext
     );
-    dbg("navigation:resolver-result", {
-      entityType: normalizedEntityType,
-      entityId,
-      scopeContext,
-      resolved: Boolean(canonicalPostEntity),
-      canonicalPost: summarizePostForDebug(canonicalPostEntity),
-    });
     const canonicalPublicId = normalizePostEntity(canonicalPostEntity)?.publicId;
     const requestedPublicId = normalizePostEntity(requestedPostEntity)?.publicId;
     const postEntity = {

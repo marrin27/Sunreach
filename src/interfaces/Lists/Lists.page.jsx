@@ -10,6 +10,7 @@ import ListsAddNewsSurface from "./parts/ListsAddNewsSurface/ListsAddNewsSurface
 import ListsDetailSurface from "./parts/ListsDetailSurface/ListsDetailSurface";
 import ListsOverviewSurface from "./parts/ListsOverviewSurface/ListsOverviewSurface";
 import { useListsController } from "./hooks";
+import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Lists interface.
@@ -24,6 +25,7 @@ import { useListsController } from "./hooks";
  */
 export default function ListsPage({ onNavigatePath } = {}) {
   const controller = useListsController({ onNavigatePath });
+  const { t } = useI18n();
 
   const addingNewsForList = controller.addNewsFlow.targetList;
   const activeList = controller.derivedData.activeList;
@@ -74,6 +76,14 @@ export default function ListsPage({ onNavigatePath } = {}) {
       onOpenProfile={controller.navigation.handleOpenProfile}
     />
   );
+  const listsMainWithError = (
+    <>
+      {controller.listsError ? (
+        <p role="alert">{t("lists.errors.loadFailed", {}, "Could not load lists.")}</p>
+      ) : null}
+      {listsMain}
+    </>
+  );
 
   const sidebarActions = useSidebarActionsValue({
     onNavigate: controller.navigation.handleNavigate,
@@ -86,7 +96,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
       <PostProfileProvider onOpenProfile={controller.navigation.handleOpenProfile}>
         <AppThreeColumnScreen
           sidebar={<NavigationSidebar />}
-          main={listsMain}
+          main={listsMainWithError}
           aside={listsAside}
           scrollContainerRef={controller.refs.scrollContainerRef}
           asideRef={controller.refs.asideRef}

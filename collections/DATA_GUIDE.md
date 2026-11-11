@@ -64,7 +64,7 @@ Important relationships include:
 - `comments.parentComment` references `comments._id` for replies.
 - `forumMemberships.userId` and `forumMemberships.forumId` reference users and forums.
 - `listItems.listId` references lists. `listItems.postId` references posts;
-  existing fixtures may use the legacy `feedId` field for that same post
+  existing fixtures may use the legacy `postId` field for that same post
   relationship, which the data-source adapter accepts.
 - `follows.followerId` and `follows.followingId` reference users.
 - `notifications` and `reports` reference their related users, posts, and comments.

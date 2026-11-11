@@ -1146,7 +1146,7 @@
     "email": "hubstranger@news-social.local",
     "emailNormalized": "hubstranger@news-social.local",
     "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fg4ZV1KR/9hjq5xhheZ6Og$JhPx4+U7qEb3Qo/lJ00W6LDCYRVVEXPGD9gXNOhB5Ws",
-    "isActive": false
+    "isActive": true
   },
   {
     "_id": "81363ea1ade0a7c8bb5281ad",

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import styles from "./ListDetail.module.css";
 import { LIST_LIMITS } from "@/features/lists/model/listLimits";
@@ -7,14 +7,31 @@ import { useListDetailContext } from "../contexts/ListDetailContext";
 import { buildListMetaLabel, getListPermissions } from "../model/listPermissionsModel";
 import ListDetailHeader from "./parts/ListDetailHeader/ListDetailHeader";
 import ListDetailNews from "./parts/ListDetailNews/ListDetailNews";
-import { toPublishedTimestamp } from "@/contracts/dateResolution";
+import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 
+const API_SORT_BY_UI_SORT = {
+  recent: "recent",
+  oldest: "oldest",
+  "added-desc": "addedRecent",
+  "added-asc": "addedFirst",
+  popular: "popular",
+  manual: "manual",
+};
+
+const UI_SORT_BY_API_SORT = {
+  recent: "recent",
+  oldest: "oldest",
+  addedRecent: "added-desc",
+  addedFirst: "added-asc",
+  popular: "popular",
+  manual: "manual",
+};
 /**
  * Renders the detailed view for one list.
  *
  * The layout mirrors TrendDetail: fixed header, clean description area, and a
- * full-column news timeline. Sorting is local display state and does not mutate
- * the list's original news order.
+ * full-column news timeline. Sort preferences are sent to the Lists API; manual
+ * reordering is persisted through the list-position endpoint.
  *
  * @param {Object} props - Detail props.
  * @param {Object|null} props.list - Active list entity.
@@ -33,8 +50,30 @@ export default function ListDetail({ list }) {
     onAddNewsToList,
     openMenuListId,
   } = useListDetailContext();
+  const {
+    loadListPosts,
+    listPostsLoadingId,
+    listPostsErrorId,
+    movePostInList,
+  } = useUserLists();
 
-  const [sortMode, setSortMode] = useState("added-desc");
+  const listId = String(list?.id ?? "");
+  const [sortState, setSortState] = useState(() => ({
+    listId,
+    sortMode: UI_SORT_BY_API_SORT[list?.defaultSort] ?? "added-desc",
+  }));
+  const sortMode =
+    sortState.listId === listId
+      ? sortState.sortMode
+      : UI_SORT_BY_API_SORT[list?.defaultSort] ?? "added-desc";
+  const setSortMode = (nextSortMode) =>
+    setSortState({ listId, sortMode: nextSortMode });
+
+  useEffect(() => {
+    if (listId) {
+      loadListPosts(listId, API_SORT_BY_UI_SORT[sortMode] ?? "manual");
+    }
+  }, [listId, loadListPosts, sortMode]);
 
   const limitedNews = useMemo(
     () =>
@@ -44,37 +83,11 @@ export default function ListDetail({ list }) {
     [list?.news]
   );
 
-  const sortedNews = useMemo(() => {
-    const base = [...(Array.isArray(list?.news) ? list.news : [])];
-
-    // Sort only the cloned display array. The repository/list context keeps the
-    // canonical saved order unchanged for manual and add-news flows.
-    switch (sortMode) {
-      case "recent":
-        return base.sort((a, b) => toPublishedTimestamp(b) - toPublishedTimestamp(a)).slice(0, LIST_LIMITS.newsMaxCount);
-      case "oldest":
-        return base.sort((a, b) => toPublishedTimestamp(a) - toPublishedTimestamp(b)).slice(0, LIST_LIMITS.newsMaxCount);
-      case "added-asc":
-        return base.slice(0, LIST_LIMITS.newsMaxCount);
-      case "added-desc":
-        return base.slice().reverse().slice(0, LIST_LIMITS.newsMaxCount);
-      case "popular":
-        return base.sort((a, b) => {
-          const aMetric = a.stats?.likes ?? 0;
-          const bMetric = b.stats?.likes ?? 0;
-          return bMetric - aMetric;
-        }).slice(0, LIST_LIMITS.newsMaxCount);
-      case "manual":
-      default:
-        return base.slice(0, LIST_LIMITS.newsMaxCount);
-    }
-  }, [list?.news, sortMode]);
-
   if (!list) {
     return null;
   }
 
-  const metaLabel = buildListMetaLabel({ ...list, news: limitedNews }, t);
+  const metaLabel = buildListMetaLabel(list, t);
   const permissions = getListPermissions(list);
   const isMenuOpen = openMenuListId === list.id;
 
@@ -111,8 +124,13 @@ export default function ListDetail({ list }) {
       <ListDetailNews
         listName={list.name}
         hasNews={limitedNews.length > 0}
-        news={sortedNews}
+        isLoading={listPostsLoadingId === listId}
+        hasLoadError={listPostsErrorId === listId}
+        listId={listId}
+        news={limitedNews}
         sortMode={sortMode}
+        canReorder={permissions.canEdit}
+        onMovePost={movePostInList}
         onSortChange={setSortMode}
         postBehaviorContract={postBehaviorContract}
         onEditNews={onEditNews}

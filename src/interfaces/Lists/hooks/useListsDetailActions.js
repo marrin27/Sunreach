@@ -98,9 +98,17 @@ export default function useListsDetailActions({
   }, [rememberSnapshot]);
 
   const confirmDeleteList = useCallback(
-    (list) => {
+    async (list) => {
       if (!list) return;
-      removeList(list.id);
+      try {
+        const removed = await removeList(list.id);
+        if (!removed) return;
+      } catch (error) {
+        showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
+        // eslint-disable-next-line no-console
+        console.error("List deletion failed", error);
+        return;
+      }
       closeListIfActive(list.id);
       closeListMenu();
       const listName = getListDisplayName(list, t);
@@ -113,9 +121,17 @@ export default function useListsDetailActions({
   });
 
   const confirmRemoveSavedList = useCallback(
-    (list) => {
+    async (list) => {
       if (!list) return;
-      removeList(list.id);
+      try {
+        const removed = await removeList(list.id);
+        if (!removed) return;
+      } catch (error) {
+        showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
+        // eslint-disable-next-line no-console
+        console.error("Saved list removal failed", error);
+        return;
+      }
       closeListIfActive(list.id);
       closeListMenu();
       const listName = getListDisplayName(list, t);
@@ -127,31 +143,50 @@ export default function useListsDetailActions({
     onConfirm: confirmRemoveSavedList,
   });
 
-  const handleConfirmBulkDelete = useCallback(() => {
+  const handleConfirmBulkDelete = useCallback(async () => {
     if (selectedListIds.size === 0) return;
 
     let removesActiveList = false;
-    selectedListIds.forEach((listId) => {
-      if (listId === "ver-mas-tarde") return;
-      removeList(listId);
-      if (activeListId === listId) removesActiveList = true;
-    });
+    let hasFailures = false;
 
-    rememberSnapshot({ activeListId: null, selectedNewsId: null });
-    if (removesActiveList) leaveListDetail();
+    for (const listId of selectedListIds) {
+      if (listId === "ver-mas-tarde") continue;
+      try {
+        const removed = await removeList(listId);
+        if (removed && activeListId === listId) removesActiveList = true;
+      } catch (error) {
+        hasFailures = true;
+        // eslint-disable-next-line no-console
+        console.error(`List removal failed for ${listId}`, error);
+      }
+    }
+
+    if (removesActiveList) {
+      rememberSnapshot({ activeListId: null, selectedNewsId: null });
+      leaveListDetail();
+    }
+    if (hasFailures) {
+      showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
+    }
     cancelBulkDelete();
-  }, [activeListId, cancelBulkDelete, leaveListDetail, rememberSnapshot, removeList, selectedListIds]);
+  }, [activeListId, cancelBulkDelete, leaveListDetail, rememberSnapshot, removeList, selectedListIds, showFeedback, t]);
   const { isOpen: isBulkDeleteConfirmOpen, requestConfirm: openBulkDeleteConfirm, cancelConfirm: closeBulkDeleteConfirm, confirmAction: confirmBulkDelete } = useConfirmAction({
     onConfirm: handleConfirmBulkDelete,
   });
 
-  const handleSaveList = useCallback(() => {
+  const handleSaveList = useCallback(async () => {
     if (isCreatingList) {
-      const createdList = createList(editValues);
-      const listName = getListDisplayName(createdList, t);
-      showFeedback({ message: t("lists.feedback.created", { name: listName }, `List "${listName}" created`) });
-      setEditValues({ name: "", description: "", visibility: "public" });
-      closeListEditorModal();
+      try {
+        const createdList = await createList(editValues);
+        const listName = getListDisplayName(createdList, t);
+        showFeedback({ message: t("lists.feedback.created", { name: listName }, `List "${listName}" created`) });
+        setEditValues({ name: "", description: "", visibility: "private" });
+        closeListEditorModal();
+      } catch (error) {
+        showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
+        // eslint-disable-next-line no-console
+        console.error("List creation failed", error);
+      }
       return;
     }
 

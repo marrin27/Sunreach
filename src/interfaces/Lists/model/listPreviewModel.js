@@ -43,7 +43,7 @@ export function formatListMeta(list, t) {
  * @returns {{previewNews: object|null, previewLineClamp: number, canShowMediaPreview: boolean, metaLabel: string}}
  */
 export function buildListPreviewModel(list, t) {
-  const previewNews = list.news?.[0] ?? null;
+  const previewNews = list.preview ?? list.news?.[0] ?? null;
   const previewText = previewNews?.text ?? "";
 
   return {

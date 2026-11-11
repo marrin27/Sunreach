@@ -51,7 +51,13 @@ export default function useListsController({ onNavigatePath } = {}) {
     asideRef: useRef(null),
   };
 
-  const { lists, createList, updateList, removeList } = useUserLists();
+  const {
+    lists,
+    createList,
+    updateList,
+    removeList,
+    listsError,
+  } = useUserLists();
   const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
   const { showFeedback } = useFeedback();
   const { openPostDetail } = usePostInteraction();
@@ -300,6 +306,7 @@ export default function useListsController({ onNavigatePath } = {}) {
 
   return {
     activeSection,
+    listsError,
     handleAsideSearchSubmit,
     refs,
     navigation,

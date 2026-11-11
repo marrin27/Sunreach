@@ -65,9 +65,9 @@ export default function ListsModalHost({
 
       <ConfirmationDialog
         isOpen={isBulkDeleteConfirmOpen}
-        title={t("lists.deleteSelectedTitle", {}, "Delete selected lists")}
-        description={t("modals.areYouSure", {}, "Do you want to continue?")}
-        confirmLabel={t("buttons.delete", {}, "Delete")}
+        title={t("lists.deleteSelectedTitle", {}, "Remove selected lists")}
+        description={t("lists.removeSelectedDescription", {}, "Your lists will be permanently deleted. Lists created by others will only be removed from your saved collection.")}
+        confirmLabel={t("buttons.remove", {}, "Remove")}
         cancelLabel={t("buttons.cancel", {}, "Cancel")}
         onCancel={closeBulkDeleteConfirm}
         onConfirm={confirmBulkDelete}

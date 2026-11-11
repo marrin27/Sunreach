@@ -37,6 +37,10 @@ jest.mock("@/components/posts/behavior/context/PostInteractionContext", () => ({
 jest.mock("@/features/lists/contexts/ListsUserContext", () => ({
   useUserLists: () => ({
     lists: [mockList],
+    listsError: false,
+    listPostsLoadingId: null,
+    listPostsErrorId: null,
+    loadListPosts: jest.fn(),
     createList: jest.fn(),
     updateList: jest.fn(),
     removeList: jest.fn(),

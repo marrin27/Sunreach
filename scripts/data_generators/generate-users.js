@@ -23,7 +23,7 @@
 //   node generate-users.js 60 "DevPassword123!" > users.json
 //   node generate-users.js 60 --per-user > users.json 2> credentials.json
 
-const { fakerEN: F } = require('@faker-js/faker');
+const { fakerEN: F } = require('node_modules/@faker-js/faker');
 const { hashPassword } = require('./password-hash');
 const crypto = require('crypto');
 

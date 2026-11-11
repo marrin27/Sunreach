@@ -17,7 +17,7 @@
 // Usage:
 //   node generate-explore-spotlights.js > explore_spotlights.json
 
-const { fakerEN: F } = require('@faker-js/faker');
+const { fakerEN: F } = require('node_modules/@faker-js/faker');
 
 const VOICE_ROSTER = [
   'ines-marsh', 'esteban-cole', 'joel-nakamura', 'andres-vega', 'marina-shaw',

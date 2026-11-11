@@ -19,8 +19,8 @@
 //     (6+, capped by how many public lists exist).
 //   * List popularity is skewed (some lists are saved by many users, others
 //     by almost nobody, and a few by none) via per-list weights.
-// - savedAt is spread across 2024-01-01 .. 2026-09-19 (same window used by
-//   generate-list-posts.js). Per user, records are written newest-first so
+// - savedAt is spread across max(list.createdAt, 2024-01-01) .. 2026-09-19, so a
+//   list is never saved before it existed. Per user, records are written newest-first so
 //   the order matches how a "recently saved" view would read.
 // - Whatever the weights, the output is sorted by (userId order, savedAt desc)
 //   so that diffs between runs are easy to eyeball.
@@ -31,7 +31,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { fakerEN: F } = require('@faker-js/faker');
+const { fakerEN: F } = require('node_modules/@faker-js/faker');
 
 const MAX_PER_USER = parseInt(process.argv[2] || '8', 10);
 const LISTS_PATH = process.argv[3] || 'user_lists.json';
@@ -98,8 +98,12 @@ function savedCountForUser(available) {
   return Math.min(F.number.int({ min: Math.min(min, hi), max: hi }), available);
 }
 
-function randomSavedAt() {
-  return F.date.between({ from: '2024-01-01T00:00:00.000Z', to: '2026-09-19T00:00:00.000Z' });
+const WINDOW_START = new Date('2024-01-01T00:00:00.000Z');
+
+function randomSavedAt(list) {
+  const created = list.createdAt ? new Date(list.createdAt) : WINDOW_START;
+  const from = created > WINDOW_START ? created : WINDOW_START;
+  return F.date.between({ from, to: '2026-09-19T00:00:00.000Z' });
 }
 
 const results = [];
@@ -119,7 +123,7 @@ for (const userId of USER_IDS) {
 
   const userRecords = chosen.map((list) => ({
     _id: randomHexId(24),
-    savedAt: randomSavedAt().toISOString(),
+    savedAt: randomSavedAt(list).toISOString(),
     listId: list._id,
     userId,
   }));

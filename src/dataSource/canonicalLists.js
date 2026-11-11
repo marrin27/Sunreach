@@ -21,10 +21,18 @@ export function listCanonicalLists() {
     const creator = canonicalUsersById.get(list.createdByUserId);
     const news = toArray(listItemsByListId.get(list._id))
       .sort((a, b) => Number(a.position ?? 0) - Number(b.position ?? 0))
-      .map((item) => canonicalPostsById.get(item.postId ?? item.feedId))
-      .filter((post) => post && isPublicPost(post))
-      .filter(isOwnerActive)
-      .map(adaptCanonicalPostToMockNews);
+      .map((item) => ({
+        item,
+        post: canonicalPostsById.get(item.postId ?? item.feedId),
+      }))
+      .filter(({ post }) => post && isPublicPost(post))
+      .filter(({ post }) => isOwnerActive(post))
+      .map(({ item, post }) => ({
+        ...adaptCanonicalPostToMockNews(post),
+        listItemId: item._id,
+        addedAt: item.addedAt,
+        position: item.position,
+      }));
 
     return {
       id: list._id,

@@ -32,7 +32,7 @@ export default function useProfileTimelineController({
   onRememberState,
 }) {
   const { openPostDetail } = usePostInteraction();
-  const { lists: savedLists, saveList, removeList } = useUserLists();
+  const { lists: savedLists, saveList } = useUserLists();
   const { t } = useI18n();
   const { showFeedback } = useFeedback();
 
@@ -123,34 +123,32 @@ export default function useProfileTimelineController({
   );
 
   const handleToggleSaveList = useCallback(
-    (event, list) => {
+    async (event, list) => {
       event?.stopPropagation();
       if (!list?.id) {
         return;
       }
 
       if (savedListIds.has(list.id)) {
-        removeList(list.id);
-        showFeedback({
-          message: t(
-            "lists.feedback.removedSaved",
-            { name: getListDisplayName(list, t) },
-            `List "${getListDisplayName(list, t)}" removed from saved`
-          ),
-        });
         return;
       }
 
-      saveList(list);
-      showFeedback({
-        message: t(
-          "lists.feedback.saved",
-          { name: getListDisplayName(list, t) },
-          `List "${getListDisplayName(list, t)}" saved`
-        ),
-      });
+      try {
+        await saveList(list);
+        showFeedback({
+          message: t(
+            "lists.feedback.saved",
+            { name: getListDisplayName(list, t) },
+            `List "${getListDisplayName(list, t)}" saved`
+          ),
+        });
+      } catch (error) {
+        showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
+        // eslint-disable-next-line no-console
+        console.error("Public list could not be saved", error);
+      }
     },
-    [removeList, saveList, savedListIds, showFeedback, t]
+    [saveList, savedListIds, showFeedback, t]
   );
 
   return {

@@ -12,7 +12,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { fakerEN: F } = require('@faker-js/faker');
+const { fakerEN: F } = require('node_modules/@faker-js/faker');
 
 const USERS_PATH = process.argv[2] || 'users.json';
 

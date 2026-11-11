@@ -13,7 +13,6 @@ import {
   normalizePostType,
   normalizeRouteScope,
 } from "@/features/posts/model/postRouteParams";
-import { dbg } from "@/utils/debugPost404";
 
 /**
  * Normalizes media route type values to the supported route tokens.
@@ -190,29 +189,11 @@ export function deriveScope({ entityType, entity = null, routeContext = null } =
  */
 export function buildDetailPath({ entityType, entityId, routeContext = null, entity = null, commentId = null } = {}) {
   if (!entityType || !entityId) {
-    dbg("buildDetailPath", {
-      entityType: entityType ?? null,
-      entityId: entityId ?? null,
-      containerType: entity?.container?.type ?? null,
-      entityHandle: entity?.handle ?? null,
-      scope: null,
-      path: null,
-      reason: "missing-type-or-id",
-    });
     return null;
   }
 
   const scope = deriveScope({ entityType, entity, routeContext });
   if (!scope?.scopeType || !scope?.ownerSlug) {
-    dbg("buildDetailPath", {
-      entityType,
-      entityId,
-      containerType: entity?.container?.type ?? null,
-      entityHandle: entity?.handle ?? null,
-      scope,
-      path: null,
-      reason: "scope-unavailable",
-    });
     return null;
   }
 
@@ -220,27 +201,10 @@ export function buildDetailPath({ entityType, entityId, routeContext = null, ent
   const publicId = normalizeScopedSegment(entityId);
 
   if (!postType || !publicId) {
-    dbg("buildDetailPath", {
-      entityType,
-      entityId,
-      containerType: entity?.container?.type ?? null,
-      entityHandle: entity?.handle ?? null,
-      scope,
-      path: null,
-      reason: "invalid-post-route-segment",
-    });
     return null;
   }
 
   const path = ROUTE_PATHS.postDetail(scope.scopeType === "forum" ? "f" : "u", scope.ownerSlug, postType, publicId);
-  dbg("buildDetailPath", {
-    entityType,
-    entityId,
-    containerType: entity?.container?.type ?? null,
-    entityHandle: entity?.handle ?? null,
-    scope,
-    path,
-  });
   return commentId ? `${path}?comment=${commentId}` : path;
 }
 

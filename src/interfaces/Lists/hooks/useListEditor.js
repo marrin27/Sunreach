@@ -21,7 +21,7 @@ export default function useListEditor() {
   const [editValues, setEditValues] = useState({
     name: "",
     description: "",
-    visibility: "public",
+    visibility: "private",
   });
 
   const isCreatingList = preset?.mode === "create";
@@ -29,7 +29,7 @@ export default function useListEditor() {
 
   const openCreate = useCallback(() => {
     openModal({ mode: "create" });
-    setEditValues({ name: "", description: "", visibility: "public" });
+    setEditValues({ name: "", description: "", visibility: "private" });
   }, [openModal]);
 
   const openEdit = useCallback((list) => {

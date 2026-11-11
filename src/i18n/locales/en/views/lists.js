@@ -26,6 +26,9 @@ const lists = {
   },
   errors: {
     titleRequired: "Title cannot be empty.",
+    loadFailed: "Could not load lists.",
+    postsLoadFailed: "Could not load this list's posts.",
+    actionFailed: "The list action could not be completed.",
   },
   unavailableForDelete: "List unavailable for deletion",
   selectList: "Select {{name}}",
@@ -39,11 +42,14 @@ const lists = {
   cancelSelection: "Cancel selection",
   confirmSelection: "Confirm selection",
   createNew: "Create new list",
-  deleteLists: "Delete lists",
+  deleteLists: "Remove lists",
   backToLists: "Back to your lists",
   emptyListDetail: "You haven't saved posts in this list yet.",
+  loadingPosts: "Loading posts...",
   savedPostsIn: "Posts saved in {{name}}",
   savedPosts: "Saved posts",
+  movePostUp: "Move post up: {{name}}",
+  movePostDown: "Move post down: {{name}}",
   sortPosts: "Sort posts",
   sort: {
     recent: "Most recent first",
@@ -64,7 +70,9 @@ const lists = {
   removeListTitle: "Remove list \"{{name}}\"",
   removeListDescription:
     "This list will stop appearing in your saved collection. Are you sure you want to continue?",
-  deleteSelectedTitle: "Delete selected lists",
+  deleteSelectedTitle: "Remove selected lists",
+  removeSelectedDescription:
+    "Your lists will be permanently deleted. Lists created by others will only be removed from your saved collection.",
   addNewsMainSectionLabel: "Add news to a list",
   savedListsMainSectionLabel: "Saved lists",
   savePostLabel: "Save to lists",
@@ -74,6 +82,7 @@ const lists = {
   feedback: {
     deleted: "List \"{{name}}\" deleted",
     removedSaved: "List \"{{name}}\" removed from saved",
+    removedPost: "Post removed from \"{{name}}\"",
     saved: "List \"{{name}}\" saved",
     created: "List \"{{name}}\" created",
     updated: "List \"{{name}}\" updated",

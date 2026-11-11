@@ -20,7 +20,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { fakerEN: F } = require('@faker-js/faker');
+const { fakerEN: F } = require('node_modules/@faker-js/faker');
 
 const N = parseInt(process.argv[2] || '15', 10);
 const USERS_PATH = process.argv[3] || 'users.json';

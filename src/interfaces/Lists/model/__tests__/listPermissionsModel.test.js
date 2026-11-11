@@ -1,4 +1,36 @@
-import { buildListMetaLabel } from "../listPermissionsModel";
+import { buildListMetaLabel, getListPermissions } from "../listPermissionsModel";
+
+describe("getListPermissions", () => {
+  it("allows removing another user's saved list", () => {
+    expect(
+      getListPermissions({
+        id: "saved-list",
+        createdBy: { isCurrentUser: false },
+      })
+    ).toEqual({
+      isWatchLater: false,
+      canEdit: false,
+      canDelete: false,
+      canRemoveSaved: true,
+      canAddNews: false,
+    });
+  });
+
+  it("allows deleting owned lists but protects Watch Later", () => {
+    expect(
+      getListPermissions({
+        id: "owned-list",
+        createdBy: { isCurrentUser: true },
+      })
+    ).toMatchObject({ canDelete: true, canRemoveSaved: false });
+    expect(
+      getListPermissions({
+        id: "ver-mas-tarde",
+        createdBy: { isCurrentUser: true },
+      })
+    ).toMatchObject({ canDelete: false, canRemoveSaved: false });
+  });
+});
 
 describe("buildListMetaLabel", () => {
   const baseList = {

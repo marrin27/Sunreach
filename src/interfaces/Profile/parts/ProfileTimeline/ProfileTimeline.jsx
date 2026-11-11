@@ -79,17 +79,22 @@ export default function ProfileTimeline({
                 <h3 className={timelineStyles.listTitle}>{listDisplayName}</h3>
                 <p className={timelineStyles.listMeta}>{newsCountLabel}</p>
               </div>
-              {!isOwnProfile ? (
+              {!isOwnProfile && !isSaved ? (
                 <div className={timelineStyles.listHeaderActions}>
                   <button
                     type="button"
                     className={timelineStyles.listEntryMenuButton}
-                    aria-label={isSaved ? t("lists.removeSavedList", {}, "Remove list from saved") : t("lists.saveList", {}, "Save list")}
+                    aria-label={t("lists.saveList", {}, "Save list")}
                     onClick={(event) => handleToggleSaveList(event, list)}
                   >
-                    <i className={`${isSaved ? "fa-solid" : "fa-regular"} fa-bookmark`}></i>
+                    <i className="fa-regular fa-bookmark"></i>
                   </button>
                 </div>
+              ) : null}
+              {!isOwnProfile && isSaved ? (
+                <span className={timelineStyles.listEntryMenuButton} aria-hidden="true">
+                  <i className="fa-solid fa-bookmark"></i>
+                </span>
               ) : null}
             </div>
             <div className={timelineStyles.previewFrame}>

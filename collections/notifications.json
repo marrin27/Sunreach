@@ -2,8 +2,8 @@
   {
     "_id": "c78615544adbadbcaa834620",
     "source": {
-      "kind": "feed",
-      "feedId": "b09e1f5c807622a82ff91462"
+      "kind": "post",
+      "postId": "b09e1f5c807622a82ff91462"
     },
     "type": "forums",
     "eventText": "New update in your forum",
@@ -14,8 +14,8 @@
   {
     "_id": "63d7933c627f879678fd9b53",
     "source": {
-      "kind": "feed",
-      "feedId": "731d169b6d9d05487fde9e4e"
+      "kind": "post",
+      "postId": "731d169b6d9d05487fde9e4e"
     },
     "type": "forums",
     "eventText": "New thread in your forum",
@@ -26,8 +26,8 @@
   {
     "_id": "45853f5a6e71cdfc4cb845b2",
     "source": {
-      "kind": "feed",
-      "feedId": "fdb4c546ffa9d915d764ab72"
+      "kind": "post",
+      "postId": "fdb4c546ffa9d915d764ab72"
     },
     "type": "mentions",
     "eventText": "Mentioned you in a post",
@@ -38,8 +38,8 @@
   {
     "_id": "9a8678a3ee0a97b52b59ed15",
     "source": {
-      "kind": "feed",
-      "feedId": "b09e1f5c807622a82ff91462"
+      "kind": "post",
+      "postId": "b09e1f5c807622a82ff91462"
     },
     "type": "subscriptions",
     "eventText": "New post in your list",
@@ -50,8 +50,8 @@
   {
     "_id": "f78176249c229c0a67c4bc06",
     "source": {
-      "kind": "feed",
-      "feedId": "a3c44e1d15fe93fa3097a1a1"
+      "kind": "post",
+      "postId": "a3c44e1d15fe93fa3097a1a1"
     },
     "type": "mentions",
     "eventText": "Mentioned you in a post",
@@ -63,7 +63,7 @@
     "_id": "084c9b94a04dffb4eac5d321",
     "source": {
       "kind": "reply",
-      "feedId": "e6a9ca55b5db0fa4ca945661",
+      "postId": "e6a9ca55b5db0fa4ca945661",
       "commentId": "ff40b7642145a5642e1d7424",
       "replyId": "70b4413e759a0af940adc9f3"
     },
@@ -76,8 +76,8 @@
   {
     "_id": "e4c2d004d3382f159cf73901",
     "source": {
-      "kind": "feed",
-      "feedId": "8000d41883a42b99af669d62"
+      "kind": "post",
+      "postId": "8000d41883a42b99af669d62"
     },
     "type": "subscriptions",
     "eventText": "New post in your list",
@@ -88,8 +88,8 @@
   {
     "_id": "a049ec31ff1d2eaaabefc21e",
     "source": {
-      "kind": "feed",
-      "feedId": "8c0d8b474e4e120a7b62d277"
+      "kind": "post",
+      "postId": "8c0d8b474e4e120a7b62d277"
     },
     "type": "forums",
     "eventText": "New thread in your forum",
@@ -100,8 +100,8 @@
   {
     "_id": "bcb0955ceaa3a1ce3d729bdb",
     "source": {
-      "kind": "feed",
-      "feedId": "cb431d73261cb2ee1ad18447"
+      "kind": "post",
+      "postId": "cb431d73261cb2ee1ad18447"
     },
     "type": "subscriptions",
     "eventText": "New post in your list",
@@ -112,8 +112,8 @@
   {
     "_id": "d55a761a0d1222ca257e4572",
     "source": {
-      "kind": "feed",
-      "feedId": "2219153e8b58593ce04a9782"
+      "kind": "post",
+      "postId": "2219153e8b58593ce04a9782"
     },
     "type": "forums",
     "eventText": "New thread in your forum",
@@ -125,7 +125,7 @@
     "_id": "83b9757f6e262f8392ed65b8",
     "source": {
       "kind": "reply",
-      "feedId": "e6a9ca55b5db0fa4ca945661",
+      "postId": "e6a9ca55b5db0fa4ca945661",
       "commentId": "ff40b7642145a5642e1d7424",
       "replyId": "54669c9b5bc8e2a79661ca55"
     },
@@ -139,7 +139,7 @@
     "_id": "dc36b222cb237013331c2823",
     "source": {
       "kind": "reply",
-      "feedId": "e6a9ca55b5db0fa4ca945661",
+      "postId": "e6a9ca55b5db0fa4ca945661",
       "commentId": "f6e205b6cd59dc65fa73f871",
       "replyId": "52f8b0950e6511241354e930"
     },
@@ -152,8 +152,8 @@
   {
     "_id": "5445b4b44be8563a9d4dfde4",
     "source": {
-      "kind": "feed",
-      "feedId": "3adb0b65eb86317692ab962a"
+      "kind": "post",
+      "postId": "3adb0b65eb86317692ab962a"
     },
     "type": "subscriptions",
     "eventText": "New post",
@@ -164,8 +164,8 @@
   {
     "_id": "67d60c7da345ee740ec4e335",
     "source": {
-      "kind": "feed",
-      "feedId": "3adb0b65eb86317692ab962a"
+      "kind": "post",
+      "postId": "3adb0b65eb86317692ab962a"
     },
     "type": "subscriptions",
     "eventText": "New post",
@@ -177,7 +177,7 @@
     "_id": "83876c445b5d80b05ee1ca15",
     "source": {
       "kind": "reply",
-      "feedId": "e6a9ca55b5db0fa4ca945661",
+      "postId": "e6a9ca55b5db0fa4ca945661",
       "commentId": "61225ba5855c507c8c9354a4",
       "replyId": "0b187c95ed1ccf3b05e8b2c0"
     },
@@ -190,8 +190,8 @@
   {
     "_id": "53f5d68f0710d00925c1a909",
     "source": {
-      "kind": "feed",
-      "feedId": "4f765e52fa4089b2b483e74a"
+      "kind": "post",
+      "postId": "4f765e52fa4089b2b483e74a"
     },
     "type": "subscriptions",
     "eventText": "New post in your list",
@@ -202,8 +202,8 @@
   {
     "_id": "b01d06e1816c32a6ad91ec51",
     "source": {
-      "kind": "feed",
-      "feedId": "8000d41883a42b99af669d62"
+      "kind": "post",
+      "postId": "8000d41883a42b99af669d62"
     },
     "type": "forums",
     "eventText": "New thread in your forum",
@@ -214,8 +214,8 @@
   {
     "_id": "9ccd4fcc88ca48c416e7d706",
     "source": {
-      "kind": "feed",
-      "feedId": "4af451ec9f0cf0ac34911764"
+      "kind": "post",
+      "postId": "4af451ec9f0cf0ac34911764"
     },
     "type": "subscriptions",
     "eventText": "New post",
@@ -226,8 +226,8 @@
   {
     "_id": "34e3bf7da6ce0a3b3b25de31",
     "source": {
-      "kind": "feed",
-      "feedId": "8c0d8b474e4e120a7b62d277"
+      "kind": "post",
+      "postId": "8c0d8b474e4e120a7b62d277"
     },
     "type": "subscriptions",
     "eventText": "New post in your list",
@@ -238,8 +238,8 @@
   {
     "_id": "148eb9ca3f203234ac579411",
     "source": {
-      "kind": "feed",
-      "feedId": "8000d41883a42b99af669d62"
+      "kind": "post",
+      "postId": "8000d41883a42b99af669d62"
     },
     "type": "subscriptions",
     "eventText": "New post in your list",
@@ -250,8 +250,8 @@
   {
     "_id": "cfa18aff62eb30a465821be0",
     "source": {
-      "kind": "feed",
-      "feedId": "2219153e8b58593ce04a9782"
+      "kind": "post",
+      "postId": "2219153e8b58593ce04a9782"
     },
     "type": "mentions",
     "eventText": "Mentioned you in a post",
@@ -262,8 +262,8 @@
   {
     "_id": "891738b87074d0662506bbe4",
     "source": {
-      "kind": "feed",
-      "feedId": "8370e50a98de5dc0db20156c"
+      "kind": "post",
+      "postId": "8370e50a98de5dc0db20156c"
     },
     "type": "mentions",
     "eventText": "Mentioned you in a post",
@@ -274,8 +274,8 @@
   {
     "_id": "2bb867057e940e30397bca4f",
     "source": {
-      "kind": "feed",
-      "feedId": "3adb0b65eb86317692ab962a"
+      "kind": "post",
+      "postId": "3adb0b65eb86317692ab962a"
     },
     "type": "subscriptions",
     "eventText": "New post",
@@ -287,7 +287,7 @@
     "_id": "4eb9e896067dc4140c206b94",
     "source": {
       "kind": "reply",
-      "feedId": "4af451ec9f0cf0ac34911764",
+      "postId": "4af451ec9f0cf0ac34911764",
       "commentId": "990f9624370a1eca1a423f2f",
       "replyId": "fcf98b09b67c913f5e4e0e62"
     },
@@ -300,8 +300,8 @@
   {
     "_id": "de4350e503b6c25f6d485964",
     "source": {
-      "kind": "feed",
-      "feedId": "677347777fc5862048f61a68"
+      "kind": "post",
+      "postId": "677347777fc5862048f61a68"
     },
     "type": "subscriptions",
     "eventText": "New post",
@@ -312,8 +312,8 @@
   {
     "_id": "1a4ca12245b8ea7e882d7eb1",
     "source": {
-      "kind": "feed",
-      "feedId": "cb431d73261cb2ee1ad18447"
+      "kind": "post",
+      "postId": "cb431d73261cb2ee1ad18447"
     },
     "type": "subscriptions",
     "eventText": "New post in your list",
@@ -324,8 +324,8 @@
   {
     "_id": "e68719dd616ca6333493f0d3",
     "source": {
-      "kind": "feed",
-      "feedId": "3712135c88adfafb77949c5d"
+      "kind": "post",
+      "postId": "3712135c88adfafb77949c5d"
     },
     "type": "mentions",
     "eventText": "Mentioned you in a post",
@@ -336,8 +336,8 @@
   {
     "_id": "aba42fb9bec4851d92274990",
     "source": {
-      "kind": "feed",
-      "feedId": "318838d3ca329b41fa8685fe"
+      "kind": "post",
+      "postId": "318838d3ca329b41fa8685fe"
     },
     "type": "subscriptions",
     "eventText": "New post",
@@ -349,7 +349,7 @@
     "_id": "0919213af8a07736a39f1f14",
     "source": {
       "kind": "reply",
-      "feedId": "e6a9ca55b5db0fa4ca945661",
+      "postId": "e6a9ca55b5db0fa4ca945661",
       "commentId": "4d47cd417d05d4ccb70b3ed6",
       "replyId": "0068f17a3d01fb909061422a"
     },
@@ -363,7 +363,7 @@
     "_id": "b903a11b49caf4346fe9c591",
     "source": {
       "kind": "reply",
-      "feedId": "68a4ab71131875af86376e9c",
+      "postId": "68a4ab71131875af86376e9c",
       "commentId": "e040df9e3857885ba1a75e2a",
       "replyId": "ce3e1a72f806552e5a7678de"
     },
