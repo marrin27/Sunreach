@@ -7,7 +7,7 @@
 **Sunreach** is a modern social news web application built with **Vite, React 19, and React Router**. The project curates an interactive community experience, organizing modules for user posts, profiles, forums, customized lists, real-time notifications, activity history, and deep search/exploration.
 
 > ⚠️ **Important Notice for Contributors**
-> This project is in an **early, incomplete, and highly active development phase (Early Alpha)**. It currently operates in an isolated *frontend-only* ecosystem utilizing local mock repositories while its architectural backend counterpart is being developed.
+> This project is in an **early, incomplete, and highly active development phase (Early Alpha)**. The frontend is moving from local mock repositories to the real backend API domain by domain: some domains already call the backend, while others still use local mock data. See `docs/MOCK_DATA.md` for the mock/real rules.
 
 ---
 
@@ -52,7 +52,7 @@ To accelerate development and separate concerns cleanly, the ecosystem is decoup
 | `/explore` | Discovery, query search, and trending topics. |
 | `/following` | Activity feeds from followed profiles. |
 | `/forums` | Forums hub, queries, and specific forum viewboards. |
-| `/lists` | User-curated bookmarks and list management. |
+| `/lists` | User-curated bookmarks and list management (overview and per-list detail routes with separate view/scroll state). |
 | `/notifications` | Chronological interactive user notifications. |
 | `/history` | Local user activity and read log history. |
 | `/settings` | User configurations, UI parameters, and accessibility switches. |
@@ -119,14 +119,14 @@ src/utils/                    Pure helper utility matrices.
 
 ## 📊 Mock Data & Future REST Migration
 
-Because this is a frontend-isolated instance, all operational metrics query a local mock engine. **Do not wire ad-hoc remote APIs inside individual views**.
+Mock and real data are selected per domain (see `docs/MOCK_DATA.md` and `VITE_MOCK_DOMAINS` in `.env`). Domains that are still mocked query a local mock engine; the rest call the backend through the shared HTTP client. **Do not wire ad-hoc remote APIs inside individual views**.
 
 * **Canonical data:** Sourced from `src/dataSource/` (posts, comments, notifications, users, lists, follows, trends).
 * **Feature repositories:** Contained within `src/features/*/repositories/`.
 * **Seed collections:** JSON fixtures under `collections/` (posts, post_comments, notifications, users, forums, and more).
 * More details: See `docs/MOCK_DATA.md`.
 
-**The Migration Blueprint:** Once the production REST API backend goes live, local adapters in `src/dataSource/` and `src/features/*/repositories/` will be cleanly replaced with network clients without forcing a rewrite of the visual `src/interfaces/` layouts.
+**The Migration Blueprint:** As each domain's backend endpoint goes live, its local adapters in `src/dataSource/` and `src/features/*/repositories/` will be cleanly replaced with network clients without forcing a rewrite of the visual `src/interfaces/` layouts.
 
 ---
 

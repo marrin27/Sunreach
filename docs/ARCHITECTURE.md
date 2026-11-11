@@ -1,12 +1,12 @@
 # Architecture
 
-This document explains the current frontend architecture of PROJECT_NAME and the intended direction for future development.
+This document explains the current frontend architecture of Sunreach and the intended direction for future development.
 
 ---
 
 ## Overview
 
-PROJECT_NAME is transitioning from local mock repositories to real backend
+Sunreach is transitioning from local mock repositories to real backend
 endpoints. Some flows already call the backend and other flows still use local
 data while their endpoints do not exist.
 
@@ -67,9 +67,9 @@ The UI layer contains visual components and pages.
 Examples:
 
 ```txt
-components/
-pages/
-layouts/
+src/components/
+src/interfaces/
+src/layout/
 ```
 
 Responsibilities:
@@ -91,9 +91,9 @@ This layer contains hooks, state management and view logic.
 Examples:
 
 ```txt
-hooks/
-state/
-contexts/
+src/hooks/
+src/application/        (view state, providers)
+src/features/*/contexts/
 ```
 
 Responsibilities:
@@ -156,9 +156,9 @@ This layer contains local JSON files that simulate backend responses.
 Examples:
 
 ```txt
-mock-data/
-data/
-fixtures/
+collections/
+src/dataSource/
+*.mock.js
 ```
 
 Responsibilities:
@@ -224,6 +224,15 @@ This makes the migration from mock data to real backend easier.
 
 ---
 
+## Domain contract notes
+
+### Lists
+
+- The backend owns the ordering of a list's posts. The frontend sends the selected sort criteria (`manual`, `recent`, `oldest`, `addedRecent`, `addedFirst`, `popular`) and renders the returned order without re-sorting.
+- `GET /lists` returns each list with a denormalized `preview` (the same shape as a list post) and `newsCount`, so the overview does not load every list's posts.
+- A list's posts load on demand from `GET /lists/{listId}/posts`. `newsLoaded` says whether those posts are in memory; it does not say whether counts or previews exist.
+- Mock mode must follow the same contract, so switching a domain to real mode does not change the UI.
+
 ## Component Guidelines
 
 Components should be:
@@ -270,6 +279,10 @@ Authentication state
 
 Authentication state lives in the application auth layer and real protected
 requests go through the shared HTTP client.
+
+View/scroll memory is scoped by page key. Routed list and forum overview/detail
+views use distinct page keys (for example `lists` vs `lists:{id}`) so each view
+restores its own scroll and remembered state instead of sharing one snapshot.
 
 ---
 

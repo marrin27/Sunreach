@@ -182,6 +182,16 @@ Those bugs are the reason this rule exists.
 
 ---
 
+## Adapters for real payloads are not mock code
+
+A function that adapts a **backend payload** to a UI entity is production code, even if it was first written for a mock. Code reachable from a real-mode branch must not import a `*.mock.js` file; otherwise `find src -name "*.mock.js" -delete` breaks real mode instead of only exposing unfinished migration work.
+
+Put shared adapters in a module without the `.mock` suffix (for example `postDocument.adapter.js`) and let the mock resolver call it, not the other way around.
+
+Known exception to remove: `lists.repository.js` imports `adaptPostDocumentToUiEntity` from `postDocument.repository.mock.js` in its real-mode branch (list posts and list preview). Move that adapter before the final purge.
+
+---
+
 ## Forcing a domain to mock independently of the global mode
 
 `VITE_API_MODE` in `.env` is the global switch.
@@ -205,6 +215,12 @@ at each call site.
 Do not copy that list into this document — it will go stale.
 
 Read `.env` directly.
+
+### A card and its detail must resolve from the same source
+
+Interfaces can be mocked per domain while the global mode is real. `fetchPostRouteDetail` currently chooses between mock and API using only the global mode. A post card rendered by a mocked domain (for example Search or History) therefore opens a detail that asks the backend for a fixture id, and fails with a 404 when the backend does not have that user or post.
+
+Until detail resolution takes the origin domain into account, fixtures shown by a mocked domain must also exist in the backend database and follow the backend visibility rules (for example, posts of inactive users are not served).
 
 ---
 
@@ -325,6 +341,8 @@ is empty. Then remove:
 
 Continue with the final mock-infrastructure purge below; removing the badge by
 itself does not mean mock infrastructure has been fully migrated.
+
+`resolveMockDomainForPath` is exported from `MockDataIndicator.jsx`. If production code needs it, move it to a routing utility first: the component is deleted in the final purge.
 
 ### 1. Remove the domain from `VITE_MOCK_DOMAINS`
 
