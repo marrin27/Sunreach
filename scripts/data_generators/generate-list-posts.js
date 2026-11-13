@@ -18,9 +18,9 @@
 // Usage:
 //   node generate-list-posts.js [maxPerList] [listsJsonPath] [postsJsonPath] > list_posts.json
 
-const fs = require('fs');
-const path = require('path');
-const { fakerEN: F } = require('node_modules/@faker-js/faker');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fakerEN as F } from '@faker-js/faker';
 
 const MAX_PER_LIST = parseInt(process.argv[2] || '6', 10);
 const LISTS_PATH = process.argv[3] || 'user_lists.json';

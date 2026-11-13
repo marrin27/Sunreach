@@ -13,7 +13,7 @@
 // and ready to store. This was verified end-to-end: a hash produced here
 // was confirmed to pass generate_password_hash.py's own --verify flag.
 
-const argon2 = require('argon2');
+import argon2 from 'argon2';
 
 // Same parameters as the backend's PasswordHash.recommended() default.
 const DEFAULT_OPTIONS = {
@@ -42,4 +42,4 @@ async function verifyPassword(plainPassword, hashedPassword) {
   }
 }
 
-module.exports = { hashPassword, verifyPassword, reorderArgon2Params, DEFAULT_OPTIONS };
+export { hashPassword, verifyPassword, reorderArgon2Params, DEFAULT_OPTIONS };

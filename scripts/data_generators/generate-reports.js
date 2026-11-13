@@ -6,9 +6,9 @@
 // Usage:
 //   node generate-reports.js [count] [postsJsonPath] [usersJsonPath] > reports.json
 
-const fs = require('fs');
-const path = require('path');
-const { fakerEN: F } = require('node_modules/@faker-js/faker');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fakerEN as F } from '@faker-js/faker';
 
 const N = parseInt(process.argv[2] || '15', 10);
 const POSTS_PATH = process.argv[3] || 'posts.json';

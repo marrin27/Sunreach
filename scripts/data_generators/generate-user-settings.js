@@ -10,9 +10,9 @@
 // Usage:
 //   node generate-user-settings.js [usersJsonPath] > user_settings.json
 
-const fs = require('fs');
-const path = require('path');
-const { fakerEN: F } = require('node_modules/@faker-js/faker');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fakerEN as F } from '@faker-js/faker';
 
 const USERS_PATH = process.argv[2] || 'users.json';
 

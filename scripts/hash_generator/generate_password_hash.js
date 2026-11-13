@@ -30,11 +30,11 @@
 // Do not store plain text passwords in JSON seed files (the credentials
 // file this script writes is for local/dev use only).
 
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-const readline = require('readline');
-const { hashPassword, verifyPassword } = require('./password-hash');
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import readline from 'node:readline';
+import { hashPassword, verifyPassword } from './password-hash.js';
 
 function randomDevPassword() {
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';

@@ -29,9 +29,9 @@
 //   node generate-saved-lists.js [maxPerUser] [listsJsonPath] [usersJsonPath] > saved_lists.json
 //   node generate-saved-lists.js 8 user_lists.json users.json > saved_lists.json
 
-const fs = require('fs');
-const path = require('path');
-const { fakerEN: F } = require('node_modules/@faker-js/faker');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fakerEN as F } from '@faker-js/faker';
 
 const MAX_PER_USER = parseInt(process.argv[2] || '8', 10);
 const LISTS_PATH = process.argv[3] || 'user_lists.json';

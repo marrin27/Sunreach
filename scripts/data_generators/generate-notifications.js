@@ -19,9 +19,9 @@
 // Usage:
 //   node generate-notifications.js [count] [postsJsonPath] [usersJsonPath] [commentsJsonPath] [membershipsJsonPath] > notifications.json
 
-const fs = require('fs');
-const path = require('path');
-const { fakerEN: F } = require('node_modules/@faker-js/faker');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fakerEN as F } from '@faker-js/faker';
 
 const N = parseInt(process.argv[2] || '30', 10);
 const POSTS_PATH = process.argv[3] || 'posts.json';

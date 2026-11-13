@@ -18,9 +18,9 @@
 //   node generate-forums.js [count] [usersJsonPath] > output.json
 //   node generate-forums.js 25 usuarios_generados.json > forums.json
 
-const fs = require('fs');
-const path = require('path');
-const { fakerEN: F } = require('node_modules/@faker-js/faker');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fakerEN as F } from '@faker-js/faker';
 
 const N = parseInt(process.argv[2] || '15', 10);
 const USERS_PATH = process.argv[3] || 'users.json';

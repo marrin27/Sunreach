@@ -11,8 +11,8 @@
  * Usage:  node scripts/migrate-notifications.cjs
  * The script is idempotent and safe to re-run.
  */
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
 
 const ROOT = process.cwd();
 const NOTIFICATIONS_PATH = path.join(ROOT, "collections", "notifications.json");

@@ -14,19 +14,22 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/06/60ff0ed8f1cf8a4bb1f35fd69924302e.jpg",
+          "mediaId": "ba24651cb49b85af8556daaba246f7dd",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-3.png",
           "alt": "",
           "_id": "4a9fcdae4246e7a8dc887fb7"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/02/41e876d4be7ab2f84ca985fc254bced9.jpg",
+          "mediaId": "b96cd06ffcb24f506c313613561be30d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-1.png",
           "alt": "",
           "_id": "0c22ca65569abc4c9fb0ca20"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/03/b0438efdde85b2b8c0f29a9d53004dc0.jpg",
+          "mediaId": "25b998695b06eb5f01f12ac75a0a0f96",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
           "alt": "",
           "_id": "9205bc7cbb7cff74f54c2d25"
         }
@@ -66,7 +69,8 @@
       "media": [
         {
           "type": "video",
-          "url": "http://localhost:8000/simulated-media/videos/2026/04/f811444fb6e4300f.mp4",
+          "mediaId": "4e2dcd388b241c8efd1f7da6f4d5f7ee",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-3.mp4",
           "_id": "c44e29dd27b0e1de2bec6b26"
         }
       ]
@@ -105,18 +109,22 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/02/4d182443ee46b9b624cbc43c481f7400.jpg",
-          "alt": ""
+          "mediaId": "25b998695b06eb5f01f12ac75a0a0f96",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
+          "alt": "",
+          "_id": "1c8e40881142a1b43a5ad0a7"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/06/40f340a7a35520bc00d078e4923ebfdd.jpg",
+          "mediaId": "023d2858149bdf70542e63cc0118966d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-2.png",
           "alt": "Dedico crepusculum tubineus cornu.",
           "_id": "f846f589dbdb016f9b04f95d"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/11/e0b55163288de9be072d7da764e55f35.jpg",
+          "mediaId": "e8b7c8bf40f1ca11b835f78694645892",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
           "alt": "Tero tremo suus attollo.",
           "_id": "cbc3b6670d3478b3f8d79d90"
         }
@@ -156,8 +164,10 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/05/17f2f8cd82079c60bae2a7a903ff489a.jpg",
-          "alt": ""
+          "mediaId": "5f4c5ba0b374351160305a0af1adf0e3",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-5.png",
+          "alt": "",
+          "_id": "bb3b971987391fc0bf9051c1"
         }
       ]
     },
@@ -185,7 +195,8 @@
             "media": [
               {
                 "type": "image",
-                "url": "http://localhost:8000/simulated-media/images/2026/04/1102ba377960a9cd29b7433f5572cdd2.jpg",
+                "mediaId": "e8b7c8bf40f1ca11b835f78694645892",
+                "url": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
                 "alt": "Cupiditate maiores conduco dicta.",
                 "_id": "a55a29c6fbfd37e4bb29b266"
               }
@@ -204,8 +215,10 @@
             "media": [
               {
                 "type": "image",
-                "url": "http://localhost:8000/simulated-media/images/2026/06/fae82071edeac570d94dbcea3bcf02f4.jpg",
-                "alt": ""
+                "mediaId": "25b998695b06eb5f01f12ac75a0a0f96",
+                "url": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
+                "alt": "",
+                "_id": "bf83108685f949743a11405e"
               }
             ]
           },
@@ -233,18 +246,22 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/08/433cb9d955d756db047c3e9cc928bad2.jpg",
-          "alt": "Demoror appositus enim amita."
+          "mediaId": "5f4c5ba0b374351160305a0af1adf0e3",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-5.png",
+          "alt": "Demoror appositus enim amita.",
+          "_id": "206c73ea797da5817dcea078"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/02/e2662c72f0c405b7535f9892deb90375.jpg",
+          "mediaId": "ba24651cb49b85af8556daaba246f7dd",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-3.png",
           "alt": "Depulso aedificium voluntarius voro.",
           "_id": "b3d2fea941a2a9d12eab9c8b"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/08/e4d88953f417e126f1a2d75b451ab7e0.jpg",
+          "mediaId": "4ef2ae159bc23d889587a495c4be5f75",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-4.png",
           "alt": "",
           "_id": "ac13f81531dd08fb3645eada"
         }
@@ -326,8 +343,10 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/11/1e643d3f1f31dc1c58f6573c9c328a98.jpg",
-          "alt": "Urbanus accommodo arcesso arceo."
+          "mediaId": "25b998695b06eb5f01f12ac75a0a0f96",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
+          "alt": "Urbanus accommodo arcesso arceo.",
+          "_id": "ea035bd2526b0621ce2f3a8e"
         }
       ]
     },
@@ -367,7 +386,27 @@
     "text": "Update | The energy summit in Brussels closes with a preliminary deal to cap gas prices used for power generation. Negotiators say there will be a quarterly review and an emergency clause for winter.",
     "attachments": {
       "links": [],
-      "media": []
+      "media": [
+        {
+          "type": "video",
+          "mediaId": "8ada2dd756b273759087c1e1ed24801e",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-1.mp4",
+          "_id": "194ca360756a91a11de8a79a"
+        },
+        {
+          "type": "video",
+          "mediaId": "4e2dcd388b241c8efd1f7da6f4d5f7ee",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-3.mp4",
+          "_id": "52dfdf33fbf1516715440e49"
+        },
+        {
+          "type": "image",
+          "mediaId": "b96cd06ffcb24f506c313613561be30d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-1.png",
+          "alt": "",
+          "_id": "5a1ee310a00e2c5ab1f6e6f5"
+        }
+      ]
     },
     "stats": {
       "likes": 280,
@@ -405,7 +444,28 @@
     "text": "McLaren confirms it will keep the Singapore aero package for Austin. Norris said in the press conference the team prefers stability in medium-speed corners over straight-line speed. The garage is already testing a new floor with pressure sensors.",
     "attachments": {
       "links": [],
-      "media": []
+      "media": [
+        {
+          "type": "image",
+          "mediaId": "e8b7c8bf40f1ca11b835f78694645892",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
+          "alt": "",
+          "_id": "6649991d83879004f2372c86"
+        },
+        {
+          "type": "video",
+          "mediaId": "9b9925fc8bde3e625c15e95bb5f353b5",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-2.mp4",
+          "_id": "3daf92ec9c1023573722e018"
+        },
+        {
+          "type": "image",
+          "mediaId": "5f4c5ba0b374351160305a0af1adf0e3",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-5.png",
+          "alt": "Map with highlighted neighborhood alerts.",
+          "_id": "f21ea0d7fc9af03742e8eea5"
+        }
+      ]
     },
     "stats": {
       "likes": 236,
@@ -443,7 +503,29 @@
     "text": "Housing collective publishes a plain-language guide to tenant rights ahead of the new rent regulations taking effect next month.",
     "attachments": {
       "links": [],
-      "media": []
+      "media": [
+        {
+          "type": "image",
+          "mediaId": "25b998695b06eb5f01f12ac75a0a0f96",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
+          "alt": "",
+          "_id": "c96f1a6487eb84e6f6d786cd"
+        },
+        {
+          "type": "image",
+          "mediaId": "ba24651cb49b85af8556daaba246f7dd",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-3.png",
+          "alt": "",
+          "_id": "931f5101618e1b980c7af7b0"
+        },
+        {
+          "type": "image",
+          "mediaId": "4ef2ae159bc23d889587a495c4be5f75",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-4.png",
+          "alt": "Crowd gathered outside a city hall.",
+          "_id": "ab29de693b75b806d4890b02"
+        }
+      ]
     },
     "stats": {
       "likes": 1117,
@@ -481,8 +563,10 @@
             "media": [
               {
                 "type": "image",
-                "url": "http://localhost:8000/simulated-media/images/2026/08/4f8b76745fff37dfcc9df9872b0ca6cf.jpg",
-                "alt": ""
+                "mediaId": "ba24651cb49b85af8556daaba246f7dd",
+                "url": "http://localhost:8000/simulated-media/images/seed/seed-image-3.png",
+                "alt": "",
+                "_id": "b74b6c0836d185fbbad5575a"
               }
             ]
           },
@@ -510,12 +594,15 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/05/05f050fae76249097059e17f78e927ec.jpg",
-          "alt": "Administratio tenus vulnus video."
+          "mediaId": "023d2858149bdf70542e63cc0118966d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-2.png",
+          "alt": "Administratio tenus vulnus video.",
+          "_id": "6f2ecbfe5e04525cf4242bfa"
         },
         {
           "type": "video",
-          "url": "http://localhost:8000/simulated-media/videos/2026/11/4c762437bda2ec11.mp4",
+          "mediaId": "9b9925fc8bde3e625c15e95bb5f353b5",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-2.mp4",
           "_id": "f94eaab4004312378e2e8f87"
         }
       ]
@@ -573,18 +660,21 @@
       "media": [
         {
           "type": "video",
-          "url": "http://localhost:8000/simulated-media/videos/2026/04/176f32a1c830fca6.mp4",
+          "mediaId": "8ada2dd756b273759087c1e1ed24801e",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-1.mp4",
           "_id": "be851cdf9c2a46be6f06b5fc"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/11/4d867ae0387e4e734a1df1c18e01f5cf.jpg",
+          "mediaId": "4ef2ae159bc23d889587a495c4be5f75",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-4.png",
           "alt": "Depopulo cultura demulceo eum.",
           "_id": "3702a098fd5fe234a5308f07"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/05/cc347aa8621f5a1c7e5a6b4d0430f1b3.jpg",
+          "mediaId": "023d2858149bdf70542e63cc0118966d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-2.png",
           "alt": "Ustulo sui villa tabula.",
           "_id": "22ff22f903eeda15daf49399"
         }
@@ -661,19 +751,22 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/09/9006ed6b469aefc1bf1850d49f99dd4d.jpg",
+          "mediaId": "5f4c5ba0b374351160305a0af1adf0e3",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-5.png",
           "alt": "",
           "_id": "6f6252d02a7a9b2b3b4037d3"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/06/17b89deeadb000da0aaf33f6a96e2140.jpg",
+          "mediaId": "25b998695b06eb5f01f12ac75a0a0f96",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
           "alt": "",
           "_id": "47b75aeb125c8877a6e091cc"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/05/be6ed17a2b7b5a2293b25194ba8bae79.jpg",
+          "mediaId": "4ef2ae159bc23d889587a495c4be5f75",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-4.png",
           "alt": "",
           "_id": "ba039fe4f4975d011adb7adc"
         }
@@ -713,13 +806,15 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/07/38b8bb4f6d2a38d20eb1dfd5f5c41389.jpg",
+          "mediaId": "5f4c5ba0b374351160305a0af1adf0e3",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-5.png",
           "alt": "Alius casso somniculosus barba.",
           "_id": "c62c30ebca30eefc6e709441"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/12/0cb5c7cd5b3fe8340a462fc57da98e5d.jpg",
+          "mediaId": "e8b7c8bf40f1ca11b835f78694645892",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
           "alt": "Bellum vulgaris valde conservo.",
           "_id": "1b0490946d23c2b5235ad7ef"
         }
@@ -761,7 +856,28 @@
     "text": "Interactive map | How the team adjusted downforce in turn 11. Comparing telemetry from the last two race weekends.",
     "attachments": {
       "links": [],
-      "media": []
+      "media": [
+        {
+          "type": "video",
+          "mediaId": "8ada2dd756b273759087c1e1ed24801e",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-1.mp4",
+          "_id": "12c8ca4c8a25fdf2fa052632"
+        },
+        {
+          "type": "image",
+          "mediaId": "25b998695b06eb5f01f12ac75a0a0f96",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
+          "alt": "",
+          "_id": "7135597f3df7d0b97825aa53"
+        },
+        {
+          "type": "image",
+          "mediaId": "b96cd06ffcb24f506c313613561be30d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-1.png",
+          "alt": "Volunteers coordinating at a community center.",
+          "_id": "be250918844061b38e892871"
+        }
+      ]
     },
     "stats": {
       "likes": 8252,
@@ -797,8 +913,10 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/06/548445434ee63ee53838e96f815a4e4f.jpg",
-          "alt": "Confido somniculosus ventito abeo."
+          "mediaId": "b96cd06ffcb24f506c313613561be30d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-1.png",
+          "alt": "Confido somniculosus ventito abeo.",
+          "_id": "88703fa028c12b2a171fbc35"
         }
       ]
     },
@@ -836,19 +954,22 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/08/3d6b7c18acbcd5b50fd22183ab03e85d.jpg",
+          "mediaId": "e8b7c8bf40f1ca11b835f78694645892",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
           "alt": "Atque suadeo sol patria.",
           "_id": "c5ae1ad2fec2b257513ecdc6"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/12/7333470e66a7f26b74e020d788e4bbe3.jpg",
+          "mediaId": "b96cd06ffcb24f506c313613561be30d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-1.png",
           "alt": "",
           "_id": "25021abec0c3588522ce9afa"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/07/c64582a5f301a394cb1d1aee3a30d51f.jpg",
+          "mediaId": "4ef2ae159bc23d889587a495c4be5f75",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-4.png",
           "alt": "",
           "_id": "30e6454f3ab3a206e49e9986"
         }
@@ -890,7 +1011,8 @@
             "media": [
               {
                 "type": "image",
-                "url": "http://localhost:8000/simulated-media/images/2026/10/83c478f0e6d622430681837b9b074a4b.jpg",
+                "mediaId": "ba24651cb49b85af8556daaba246f7dd",
+                "url": "http://localhost:8000/simulated-media/images/seed/seed-image-3.png",
                 "alt": "Tempora vulnus video cultellus.",
                 "_id": "215e3a6a1aa2da2572795f1a"
               }
@@ -920,12 +1042,15 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/04/0884af629940ed283d7033bef00fb64a.jpg",
-          "alt": ""
+          "mediaId": "25b998695b06eb5f01f12ac75a0a0f96",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
+          "alt": "",
+          "_id": "f69fa440871d7db7e605bf3c"
         },
         {
           "type": "video",
-          "url": "http://localhost:8000/simulated-media/videos/2026/04/c907004a2356c043.mp4",
+          "mediaId": "8ada2dd756b273759087c1e1ed24801e",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-1.mp4",
           "_id": "a6efb6185e6372bbd9f7798c"
         }
       ]
@@ -966,7 +1091,21 @@
     "text": "Interactive map | How the team adjusted downforce in turn 11. Comparing telemetry from the last two race weekends.",
     "attachments": {
       "links": [],
-      "media": []
+      "media": [
+        {
+          "type": "image",
+          "mediaId": "4ef2ae159bc23d889587a495c4be5f75",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-4.png",
+          "alt": "Crowd gathered outside a city hall.",
+          "_id": "e590a33b0d73cd046c7689be"
+        },
+        {
+          "type": "video",
+          "mediaId": "4e2dcd388b241c8efd1f7da6f4d5f7ee",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-3.mp4",
+          "_id": "c22805415d2ebf38061ea591"
+        }
+      ]
     },
     "stats": {
       "likes": 1853,
@@ -1008,7 +1147,8 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/04/74660e8425b040429a09b3885e5944d3.jpg",
+          "mediaId": "4ef2ae159bc23d889587a495c4be5f75",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-4.png",
           "alt": "Veritas amiculum theca confido.",
           "_id": "7b24315c09dce3f92583a350"
         }
@@ -1054,7 +1194,8 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/03/edaf04594a32939c3d9d54d7887933ac.jpg",
+          "mediaId": "e8b7c8bf40f1ca11b835f78694645892",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
           "alt": "Deleo asperiores cenaculum attero.",
           "_id": "26bcb0fdd23dadfcb284afe2"
         }
@@ -1099,12 +1240,14 @@
       "media": [
         {
           "type": "video",
-          "url": "http://localhost:8000/simulated-media/videos/2026/12/bbb182bcb05df3b9.mp4",
+          "mediaId": "4e2dcd388b241c8efd1f7da6f4d5f7ee",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-3.mp4",
           "_id": "72aaabda3734248ccbadf607"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/05/91740ee86b6b25c1994fc535617645c9.jpg",
+          "mediaId": "5f4c5ba0b374351160305a0af1adf0e3",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-5.png",
           "alt": "",
           "_id": "9d3c9f36313c928f03c6a6da"
         }
@@ -1141,7 +1284,15 @@
     "text": "Housing collective publishes a plain-language guide to tenant rights ahead of the new rent regulations taking effect next month.",
     "attachments": {
       "links": [],
-      "media": []
+      "media": [
+        {
+          "type": "image",
+          "mediaId": "25b998695b06eb5f01f12ac75a0a0f96",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
+          "alt": "",
+          "_id": "4daecef69e80c659aa8a7bd1"
+        }
+      ]
     },
     "stats": {
       "likes": 1601,
@@ -1190,18 +1341,22 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/08/eddccd462a1efec131566875dc1c6a38.jpg",
-          "alt": "Vehemens tersus ambulo apto."
+          "mediaId": "e8b7c8bf40f1ca11b835f78694645892",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
+          "alt": "Vehemens tersus ambulo apto.",
+          "_id": "3ff10ecfad14d6f6f044e6ad"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/05/80546e63e7eff39a2b1fd8404d5c0793.jpg",
+          "mediaId": "023d2858149bdf70542e63cc0118966d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-2.png",
           "alt": "Pecto tabula quasi cimentarius.",
           "_id": "58e4d354d716f6c2a20f38ae"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/01/8478991ee597a7d86dce774bdf27a836.jpg",
+          "mediaId": "5f4c5ba0b374351160305a0af1adf0e3",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-5.png",
           "alt": "",
           "_id": "8c1d38487645d73ddce5ca5d"
         }
@@ -1241,13 +1396,15 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/10/cebccf0f5228adba60bfad31c5dff234.jpg",
+          "mediaId": "5f4c5ba0b374351160305a0af1adf0e3",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-5.png",
           "alt": "",
           "_id": "d8f1dac611556afff80ea04c"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/02/e0160c777ec76225601cda1784fb6240.jpg",
+          "mediaId": "25b998695b06eb5f01f12ac75a0a0f96",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
           "alt": "",
           "_id": "bc9b954e2ef83165d2218158"
         }
@@ -1292,18 +1449,22 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/09/c595a019523d8fa3e8eb2e4acecd9e59.jpg",
-          "alt": ""
+          "mediaId": "ba24651cb49b85af8556daaba246f7dd",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-3.png",
+          "alt": "",
+          "_id": "90f079a7af47ea1e003d9522"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/11/3c8ed9553cede74e88c64d818a7ab6b7.jpg",
+          "mediaId": "5f4c5ba0b374351160305a0af1adf0e3",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-5.png",
           "alt": "Pecto decretum debilito quas.",
           "_id": "d0f595b7a3b20d92bfbd9b86"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/10/0e365c85c1a61b75835a13c70deec09a.jpg",
+          "mediaId": "b96cd06ffcb24f506c313613561be30d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-1.png",
           "alt": "",
           "_id": "c401aa3ad8b63aef013cc3f9"
         }
@@ -1348,8 +1509,10 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/06/66c42fbf6f2b2cd336276f2a5b0267a0.jpg",
-          "alt": "Adicio tabella antiquus cupiditate."
+          "mediaId": "b96cd06ffcb24f506c313613561be30d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-1.png",
+          "alt": "Adicio tabella antiquus cupiditate.",
+          "_id": "015065d6e9f43247f1277404"
         }
       ]
     },
@@ -1387,18 +1550,21 @@
       "media": [
         {
           "type": "video",
-          "url": "http://localhost:8000/simulated-media/videos/2026/09/2f04cf707a9a822a.mp4",
+          "mediaId": "9b9925fc8bde3e625c15e95bb5f353b5",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-2.mp4",
           "_id": "7aa1d22a5cefd4187371efb9"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/11/f1dd084b6d7506f3faec93d4d9296ca9.jpg",
+          "mediaId": "25b998695b06eb5f01f12ac75a0a0f96",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
           "alt": "Iure aro inventore tui.",
           "_id": "a9ea0275567cf0d68066ebf5"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/04/e492371813d2f4efeaa686aa6205f457.jpg",
+          "mediaId": "4ef2ae159bc23d889587a495c4be5f75",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-4.png",
           "alt": "",
           "_id": "cb4e6217edde6442eb9a01d4"
         }
@@ -1444,7 +1610,8 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/11/4906c1074d34fc1108faacc874e32fbd.jpg",
+          "mediaId": "4ef2ae159bc23d889587a495c4be5f75",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-4.png",
           "alt": "",
           "_id": "184936392844ea24d1970c88"
         }
@@ -1488,11 +1655,11 @@
       "links": [
         {
           "_id": "9e4dda36b3f99699958651f0",
-          "url": "https://www.iea.org/reports/world-energy-outlook",
+          "url": "https://energy-agency.example/reports/world-energy-outlook",
           "title": "World Energy Outlook",
-          "image": "http://localhost:8000/simulated-media/images/2026/07/008f472437327a13aa1ea05d1550d64e.jpg",
+          "image": "http://localhost:8000/simulated-media/images/seed/seed-image-2.png",
           "imageAlt": "Solar panels under a sunset sky.",
-          "siteName": "iea.org"
+          "siteName": "energy-agency.example"
         }
       ],
       "media": []
@@ -1521,8 +1688,10 @@
             "media": [
               {
                 "type": "image",
-                "url": "http://localhost:8000/simulated-media/images/2026/07/d88e404156939b0d05e2071deb0325fa.jpg",
-                "alt": ""
+                "mediaId": "023d2858149bdf70542e63cc0118966d",
+                "url": "http://localhost:8000/simulated-media/images/seed/seed-image-2.png",
+                "alt": "",
+                "_id": "1e966814d82b5088a47aa060"
               }
             ]
           },
@@ -1555,13 +1724,15 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/10/e742677e19e8e5cd22884fec06f70e8b.jpg",
+          "mediaId": "e8b7c8bf40f1ca11b835f78694645892",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
           "alt": "",
           "_id": "3aa8a02ef7be0e0a9c4fe3e1"
         },
         {
           "type": "video",
-          "url": "http://localhost:8000/simulated-media/videos/2026/11/bcc307cbd59aeb98.mp4",
+          "mediaId": "8ada2dd756b273759087c1e1ed24801e",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-1.mp4",
           "_id": "4ac27b26007447b583ffa064"
         }
       ]
@@ -1605,7 +1776,8 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/06/cc78b300333a491048d60bd5a181b00a.jpg",
+          "mediaId": "4ef2ae159bc23d889587a495c4be5f75",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-4.png",
           "alt": "Volutabrum vulgo cubicularis similique.",
           "_id": "09dc95748199d4372c31341d"
         }
@@ -1644,11 +1816,11 @@
       "links": [
         {
           "_id": "ec80c2ce63f4ede4341486ca",
-          "url": "https://www.who.int/publications/seasonal-flu-guidance",
+          "url": "https://health-org.example/publications/seasonal-flu-guidance",
           "title": "Seasonal Flu Guidance",
-          "image": "http://localhost:8000/simulated-media/images/2026/02/a436a895db3c9aa3cf04369fc58bb0d2.jpg",
+          "image": "http://localhost:8000/simulated-media/images/seed/seed-image-3.png",
           "imageAlt": "Clinic waiting room with informational posters.",
-          "siteName": "who.int"
+          "siteName": "health-org.example"
         }
       ],
       "media": []
@@ -1689,8 +1861,10 @@
             "media": [
               {
                 "type": "image",
-                "url": "http://localhost:8000/simulated-media/images/2026/12/fa03e2b70a4a9eb8629b0f0fdac2a44d.jpg",
-                "alt": ""
+                "mediaId": "023d2858149bdf70542e63cc0118966d",
+                "url": "http://localhost:8000/simulated-media/images/seed/seed-image-2.png",
+                "alt": "",
+                "_id": "002558bed603a4577839a033"
               }
             ]
           },
@@ -1735,12 +1909,15 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/12/7a519cebf2d06ed87af846704971cc1e.jpg",
-          "alt": ""
+          "mediaId": "5f4c5ba0b374351160305a0af1adf0e3",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-5.png",
+          "alt": "",
+          "_id": "d5ec4a557eea022af4991e7f"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/03/7b5ac7ed1fb75586d7802c22766e3433.jpg",
+          "mediaId": "023d2858149bdf70542e63cc0118966d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-2.png",
           "alt": "Civitas stips illum aegrotatio.",
           "_id": "7c199c9ab91bd04205caa52e"
         }
@@ -1777,7 +1954,28 @@
     "text": "City health services open a free flu-shot clinic this weekend at three community centers. No appointment needed, just bring ID.",
     "attachments": {
       "links": [],
-      "media": []
+      "media": [
+        {
+          "type": "image",
+          "mediaId": "e8b7c8bf40f1ca11b835f78694645892",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
+          "alt": "Rain over a busy street.",
+          "_id": "e9dce80b8f6e8f34f9a1ead2"
+        },
+        {
+          "type": "image",
+          "mediaId": "023d2858149bdf70542e63cc0118966d",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-2.png",
+          "alt": "Map with highlighted neighborhood alerts.",
+          "_id": "89d9568593a026818af7f420"
+        },
+        {
+          "type": "video",
+          "mediaId": "4e2dcd388b241c8efd1f7da6f4d5f7ee",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-3.mp4",
+          "_id": "f2c19303e6e67dad9b655f6d"
+        }
+      ]
     },
     "stats": {
       "likes": 47,
@@ -1813,19 +2011,22 @@
       "media": [
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/02/d34b485aacd29d60060c308ea827e9a2.jpg",
+          "mediaId": "e8b7c8bf40f1ca11b835f78694645892",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
           "alt": "",
           "_id": "aa360ee6323d228bd9e6082f"
         },
         {
           "type": "image",
-          "url": "http://localhost:8000/simulated-media/images/2026/03/44d3932c0afcc3708899ea1e78cbfaa1.jpg",
+          "mediaId": "25b998695b06eb5f01f12ac75a0a0f96",
+          "url": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
           "alt": "",
           "_id": "3c866086a5ba065d67af42d8"
         },
         {
           "type": "video",
-          "url": "http://localhost:8000/simulated-media/videos/2026/02/6eea56dd2c52e949.mp4",
+          "mediaId": "4e2dcd388b241c8efd1f7da6f4d5f7ee",
+          "url": "http://localhost:8000/simulated-media/videos/seed/seed-video-3.mp4",
           "_id": "77549d37e593c44b6b355d4d"
         }
       ]

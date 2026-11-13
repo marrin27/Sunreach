@@ -16,9 +16,9 @@
 // Usage:
 //   node generate-user-lists.js [count] [usersJsonPath] > user_lists.json
 
-const fs = require('fs');
-const path = require('path');
-const { fakerEN: F } = require('node_modules/@faker-js/faker');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fakerEN as F } from '@faker-js/faker';
 
 const N = parseInt(process.argv[2] || '12', 10);
 const USERS_PATH = process.argv[3] || 'users.json';

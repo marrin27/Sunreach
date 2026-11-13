@@ -23,9 +23,17 @@
 //   node generate-users.js 60 "DevPassword123!" > users.json
 //   node generate-users.js 60 --per-user > users.json 2> credentials.json
 
-const { fakerEN: F } = require('node_modules/@faker-js/faker');
-const { hashPassword } = require('./password-hash');
-const crypto = require('crypto');
+import { fakerEN as F } from '@faker-js/faker';
+import { hashPassword } from '../hash_generator/password-hash.js';
+import crypto from 'node:crypto';
+import { createMediaRegistry } from './media-registry.js';
+
+// Avatars and covers are documents of the backend `media` collection; the
+// user only stores the backend URL (see media-registry.js). They are always
+// picked from the registry's small FIXED pool of images, so many users share
+// the same few files. The pool docs are merged into MEDIA_JSON (default
+// media.json), shared with generate-posts.js.
+const media = createMediaRegistry();
 
 const N = parseInt(process.argv[2] || '30', 10);
 const rawPasswordArg = process.argv[3];
@@ -94,12 +102,6 @@ function randomHexId(len) {
   return s;
 }
 
-function randomImageUrl() {
-  const year = 2026;
-  const month = String(F.number.int({ min: 1, max: 12 })).padStart(2, '0');
-  return `http://localhost:8000/simulated-media/images/${year}/${month}/${randomHexId(32)}.jpg`;
-}
-
 function joinedDate() {
   const months = [
     'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
@@ -127,6 +129,7 @@ function makeDisplayName(handle, rich) {
 }
 
 function makeUser() {
+  const userId = randomHexId(24);
   const handle = makeHandle();
   const handleNormalized = handle.toLowerCase();
 
@@ -181,13 +184,17 @@ function makeUser() {
     },
   };
 
+  // Avatar and cover come from the fixed pool; avoid the same image for both.
+  const avatar = hasAvatar ? media.image() : null;
+  const cover = hasCover ? media.image({ exclude: avatar ? [avatar.id] : [] }) : null;
+
   const record = {
-    _id: randomHexId(24),
+    _id: userId,
     displayName: makeDisplayName(handle, rich),
     handle: `${handle}`,
-    avatarUrl: hasAvatar ? randomImageUrl() : null,
+    avatarUrl: avatar ? avatar.url : null,
     isVerified: verified,
-    coverImage: hasCover ? randomImageUrl() : null,
+    coverImage: cover ? cover.url : null,
     coverAlt: hasCover
       ? F.helpers.arrayElement([
           'Panoramic city skyline under a cloudy sky.',
@@ -224,6 +231,16 @@ function makeUser() {
 
 async function main() {
   const users = Array.from({ length: N }, makeUser);
+  // Deletable test media owned by the first two users, to exercise
+  // DELETE /media/{id} (owner -> 204, other user -> 403) without destroying the
+  // shared pool. See media-registry.js.
+  const sandbox = media.addSandbox(users.map((u) => u._id));
+  const mediaInfo = media.flush();
+  process.stderr.write(`\n${mediaInfo.added} media docs added -> ${mediaInfo.file} (${mediaInfo.total} total)\n`);
+  for (const { ownerId, mediaIds } of sandbox) {
+    const owner = users.find((u) => u._id === ownerId);
+    process.stderr.write(`Sandbox media owned by ${owner.email}: ${mediaIds.join(', ')}\n`);
+  }
 
   if (PER_USER) {
     const credentials = [];

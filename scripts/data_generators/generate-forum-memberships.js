@@ -24,9 +24,9 @@
 //   node generate-forum-memberships.js [maxPerForum] [forumsJsonPath] [usersJsonPath] > output.json
 //   node generate-forum-memberships.js 8 foros_generados.json usuarios_generados.json > memberships.json
 
-const fs = require('fs');
-const path = require('path');
-const { fakerEN: F } = require('node_modules/@faker-js/faker');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fakerEN as F } from '@faker-js/faker';
 
 const MAX_PER_FORUM = parseInt(process.argv[2] || '8', 10);
 const FORUMS_PATH = process.argv[3] || 'forums.json';

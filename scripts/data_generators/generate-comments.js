@@ -20,9 +20,9 @@
 //   node generate-comments.js [count] [postsJsonPath] [usersJsonPath] > output.json
 //   node generate-comments.js 60 posts.json users.json > post-comments.json
 
-const fs = require('fs');
-const path = require('path');
-const { fakerEN: F } = require('node_modules/@faker-js/faker');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fakerEN as F } from '@faker-js/faker';
 
 const TARGET_COUNT = parseInt(process.argv[2] || '50', 10);
 const POSTS_PATH = process.argv[3] || 'posts.json';

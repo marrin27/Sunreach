@@ -4,6 +4,8 @@
 // authorId, container, text, attachments, stats, visibility, status,
 // timestamps, newsData.pages, opinionData, optional reputation).
 //
+// Every news post carries at least one media item or one link attachment.
+//
 // Same principles as the users/forums generators:
 // - All content in English.
 // - Wide variety of field combinations for maximum test-case coverage:
@@ -18,10 +20,23 @@
 // Usage:
 //   node generate-posts.js [count] [usersJsonPath] [forumsJsonPath] > output.json
 //   node generate-posts.js 40 users.json forums.json > posts.json
+//
+// Media (optional env vars, see media-registry.js):
+//   MEDIA_JSON=media.json            -> media docs for the `media` collection
+//   MEDIA_FILES_DIR=../backend/.dev-media -> also write real placeholder PNGs
 
-const fs = require('fs');
-const path = require('path');
-const { fakerEN: F } = require('node_modules/@faker-js/faker');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fakerEN as F } from '@faker-js/faker';
+import { createMediaRegistry, mediaAttachment } from './media-registry.js';
+
+// Every image/video is a document of the backend `media` collection (see
+// media-registry.js). Posts reference it by mediaId and by the backend URL
+// ({PUBLIC_BASE_URL}{LOCAL_MEDIA_ROUTE}/images|videos/seed/{file}). Media is
+// recycled from a small FIXED pool (7 images + 3 videos), so many posts point
+// at the same few files. The pool docs are merged into MEDIA_JSON (default
+// media.json).
+const media = createMediaRegistry();
 
 const N = parseInt(process.argv[2] || '25', 10);
 const USERS_PATH = process.argv[3] || 'users.json';
@@ -61,18 +76,6 @@ const FORUM_IDS = loadJsonIds(FORUMS_PATH);
 if (!USER_IDS || !FORUM_IDS) {
   console.error(`Could not load ids from "${USERS_PATH}" and/or "${FORUMS_PATH}" (resolved against ${process.cwd()}).`);
   process.exit(1);
-}
-
-function randomImageUrl() {
-  const year = 2026;
-  const month = String(F.number.int({ min: 1, max: 12 })).padStart(2, '0');
-  return `http://localhost:8000/simulated-media/images/${year}/${month}/${randomHexId(32)}.jpg`;
-}
-
-function randomVideoUrl() {
-  const year = 2026;
-  const month = String(F.number.int({ min: 1, max: 12 })).padStart(2, '0');
-  return `http://localhost:8000/simulated-media/videos/${year}/${month}/${randomHexId(16)}.mp4`;
 }
 
 // [tone, text] pairs spanning a wide range of post styles/categories, so
@@ -126,10 +129,10 @@ function randomPageText(index) {
 }
 
 const LINK_TEMPLATES = [
-  ['https://www.iea.org/reports/world-energy-outlook', 'World Energy Outlook', 'iea.org', 'Solar panels under a sunset sky.'],
-  ['https://www.who.int/publications/seasonal-flu-guidance', 'Seasonal Flu Guidance', 'who.int', 'Clinic waiting room with informational posters.'],
-  ['https://www.census.gov/housing-report', 'National Housing Report', 'census.gov', 'Aerial view of a residential neighborhood.'],
-  ['https://www.weather.gov/regional-outlook', 'Regional Weather Outlook', 'weather.gov', 'Satellite image of a storm system.'],
+  ['https://energy-agency.example/reports/world-energy-outlook', 'World Energy Outlook', 'energy-agency.example', 'Solar panels under a sunset sky.'],
+  ['https://health-org.example/publications/seasonal-flu-guidance', 'Seasonal Flu Guidance', 'health-org.example', 'Clinic waiting room with informational posters.'],
+  ['https://census-bureau.example/housing-report', 'National Housing Report', 'census-bureau.example', 'Aerial view of a residential neighborhood.'],
+  ['https://weather-service.example/regional-outlook', 'Regional Weather Outlook', 'weather-service.example', 'Satellite image of a storm system.'],
   ['https://www.transit-authority.example/service-updates', 'Service Updates', 'transit-authority.example', 'Subway platform with an arriving train.'],
 ];
 
@@ -178,11 +181,14 @@ function randomReputation(baseDate) {
 
 function randomMedia(count) {
   const items = [];
+  const used = []; // ids already attached to this post, so it never repeats a file
   for (let i = 0; i < count; i++) {
     const isVideo = F.datatype.boolean(0.15);
-    const item = isVideo
-      ? { type: 'video', url: randomVideoUrl() }
-      : { type: 'image', url: randomImageUrl(), alt: F.datatype.boolean(0.4) ? F.lorem.sentence(4) : '' };
+    const doc = isVideo ? media.video({ exclude: used }) : media.image({ exclude: used });
+    used.push(doc.id);
+    const item = mediaAttachment(doc, {
+      alt: F.datatype.boolean(0.4) ? F.lorem.sentence(4) : '',
+    });
     // Mirror a quirk seen in the real seed data: the first media item
     // sometimes has no _id while later ones do.
     if (!(i === 0 && F.datatype.boolean(0.4))) item._id = randomHexId(24);
@@ -198,7 +204,8 @@ function randomLinks() {
       _id: randomHexId(24),
       url,
       title,
-      image: randomImageUrl(),
+      // link preview image is a backend media object (fixed pool), not an external URL
+      image: media.image().url,
       imageAlt,
       siteName,
     },
@@ -240,7 +247,10 @@ function makePost() {
   const [tone, text] = F.helpers.arrayElement(POST_TEMPLATES);
 
   const mediaCount = F.number.int({ min: 0, max: 3 });
-  const hasLinks = mediaCount === 0 && F.datatype.boolean(0.5); // avoid link+media clutter most of the time
+  // A news post must have at least one media item or one link: with no media a
+  // link is mandatory; with media a link only shows up occasionally (so the
+  // dataset also covers the "media + link" combination).
+  const hasLinks = mediaCount === 0 || F.datatype.boolean(0.08);
 
   const tier = F.helpers.arrayElement(['small', 'medium', 'large', 'viral']);
   const status = F.helpers.arrayElement(['published', 'published', 'published', 'published', 'draft', 'removed']);
@@ -275,4 +285,15 @@ function makePost() {
 }
 
 const posts = Array.from({ length: N }, makePost);
+
+// Invariant: every news post has at least one media item or one link.
+for (const p of posts) {
+  if (p.type === 'news' && p.attachments.media.length === 0 && p.attachments.links.length === 0) {
+    throw new Error(`Post ${p._id} has neither media nor links`);
+  }
+}
+
+const mediaInfo = media.flush();
+
 process.stdout.write(JSON.stringify(posts, null, 2));
+process.stderr.write(`\n${posts.length} posts generated. ${mediaInfo.added} media docs added -> ${mediaInfo.file} (${mediaInfo.total} total)\n`);
