@@ -1,88 +1,52 @@
-// generate-list-posts.js
-// Generates plausible list-item records for Sunreach,
-// matching the schema observed in the sample (position, addedAt, postId,
-// listId, addedByUserId).
-//
-// Design notes:
-// - addedByUserId always matches the list's own createdByUserId, exactly
-//   like the sample data (only the list owner adds items to their list).
-// - position is 0-based and sequential per list; addedAt goes backwards in
-//   time as position increases (position 0 = most recently added), which
-//   is the ordering the sample data follows.
-// - Every addedAt falls between the list's own createdAt (from
-//   user_lists.json) and 2026-09-19, so no item predates its list. Lists
-//   without createdAt fall back to 2024-01-01.
-// - Each list gets a different, random-sized set of posts (1 to 6 items),
-//   never repeating the same post twice within one list.
-//
-// Usage:
-//   node generate-list-posts.js [maxPerList] [listsJsonPath] [postsJsonPath] > list_posts.json
-
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
-import { fakerEN as F } from '@faker-js/faker';
+import crypto from 'node:crypto';
 
+const REFERENCE_END_MS = Date.parse('2026-09-19T00:00:00.000Z');
 const MAX_PER_LIST = parseInt(process.argv[2] || '6', 10);
 const LISTS_PATH = process.argv[3] || 'user_lists.json';
 const POSTS_PATH = process.argv[4] || 'posts.json';
 
-function randomHexId(len) {
-  let s = '';
-  const chars = '0123456789abcdef';
-  for (let i = 0; i < len; i++) s += chars[Math.floor(Math.random() * chars.length)];
-  return s;
-}
-
 function loadJson(filePath) {
   try {
-    return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), filePath), 'utf8'));
-  } catch (e) {
+    let b = fs.readFileSync(path.resolve(process.cwd(), filePath));
+    let s;
+    if (b.length >= 2 && b[0] === 0xff && b[1] === 0xfe) s = b.toString('utf16le').replace(/^\uFEFF/, '');
+    else if (b.length >= 2 && b[0] === 0xfe && b[1] === 0xff) { const sw = Buffer.allocUnsafe(b.length - 2); for (let i = 2; i < b.length; i += 2) { sw[i - 2] = b[i + 1]; sw[i - 1] = b[i]; } s = sw.toString('utf16le'); }
+    else s = b.toString('utf8').replace(/^\uFEFF/, '');
+    return JSON.parse(s);
+  } catch {
     return null;
   }
 }
 
+function hashHex(input) { return crypto.createHash('sha256').update(String(input)).digest('hex'); }
+function idFromNaturalKey(key) { return hashHex(`list-post:${key}`).slice(0, 24); }
+function unitFromKey(key) { return parseInt(hashHex(key).slice(0, 8), 16) / 0xffffffff; }
+function pickNDeterministic(sortedIds, n, key) {
+  const scored = sortedIds.map((id) => ({ id, score: hashHex(`${key}|${id}`) }));
+  scored.sort((a, b) => a.score.localeCompare(b.score) || a.id.localeCompare(b.id));
+  return scored.slice(0, n).map((x) => x.id).sort();
+}
+
 const lists = loadJson(LISTS_PATH) || [];
 const posts = loadJson(POSTS_PATH) || [];
-const POST_IDS = posts.filter((f) => !f.status || f.status === 'published').map((f) => f._id);
-
-if (!lists.length || !POST_IDS.length) {
+const postIds = posts.filter((f) => !f.status || f.status === 'published').map((f) => f._id).filter(Boolean).sort();
+if (!lists.length || !postIds.length) {
   console.error('Need at least one list and one published post to generate list items.');
   process.exit(1);
 }
-
 const results = [];
-
 for (const list of lists) {
-  const itemCount = F.number.int({ min: 1, max: MAX_PER_LIST });
-  const usedPosts = new Set();
-  const chosenPosts = [];
-  let tries = 0;
-  while (chosenPosts.length < itemCount && tries < itemCount * 10) {
-    tries++;
-    const postId = F.helpers.arrayElement(POST_IDS);
-    if (usedPosts.has(postId)) continue;
-    usedPosts.add(postId);
-    chosenPosts.push(postId);
-  }
-
-  // Most-recently-added item is position 0; each later position goes
-  // further back in time. Timestamps are drawn inside [createdAt, END] and
-  // sorted newest-first, so the oldest item never predates the list.
-  const from = list.createdAt || '2024-01-01T00:00:00.000Z';
-  const dates = chosenPosts
-    .map(() => F.date.between({ from, to: '2026-09-19T00:00:00.000Z' }))
-    .sort((a, b) => b - a);
-
+  const naturalListKey = String(list._id ?? `${list.createdByUserId}|${list.name}`);
+  const maxForList = Math.min(MAX_PER_LIST, postIds.length);
+  const itemCount = 1 + Math.floor(unitFromKey(`count:${naturalListKey}`) * maxForList);
+  const chosenPosts = pickNDeterministic(postIds, Math.min(itemCount, maxForList), `posts:${naturalListKey}`);
+  const fromMs = Date.parse(list.createdAt || '2024-01-01T00:00:00.000Z');
+  const span = Math.max(1, REFERENCE_END_MS - fromMs);
+  const dates = chosenPosts.map((postId, i) => new Date(fromMs + Math.floor(unitFromKey(`added:${naturalListKey}|${postId}|${i}`) * span))).sort((a, b) => b - a);
   chosenPosts.forEach((postId, position) => {
-    results.push({
-      _id: randomHexId(24),
-      position,
-      addedAt: dates[position].toISOString(),
-      postId,
-      listId: list._id,
-      addedByUserId: list.createdByUserId,
-    });
+    results.push({ _id: idFromNaturalKey(`${naturalListKey}|${postId}|${position}`), position, addedAt: dates[position].toISOString(), postId, listId: list._id, addedByUserId: list.createdByUserId });
   });
 }
-
-process.stdout.write(JSON.stringify(results, null, 2));
+process.stdout.write(`${JSON.stringify(results, null, 2)}\n`);

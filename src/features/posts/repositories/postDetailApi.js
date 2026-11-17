@@ -1,7 +1,6 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http from "@/api/httpClient";
 import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 import { adaptPostComment } from "./postCommentAdapter";
-import { resolvePostRouteEntity } from "./postDocument.repository.mock";
 
 const pendingPostDetailRequests = new Map();
 
@@ -67,25 +66,16 @@ function adaptPostDetailResponse(data = {}, routeParams = {}) {
 }
 
 /**
- * Resolves a canonical post detail route through the backend when available.
+ * Resolves a canonical post detail route through the backend.
  *
- * Mock mode keeps using the local Mongo-like fixtures. Real mode calls the
- * public route resolver endpoint and only adapts DTO fields to the UI contract.
+ * Detail resolution always uses the backend resolver endpoint so cards and
+ * their detail views share the same source of entity identity and visibility,
+ * regardless of mock/real domain mode.
  *
  * @param {Object} routeParams Canonical route params.
  * @returns {Promise<{entityType: string, entity: Object}|null>}
  */
 export async function fetchPostRouteDetail(routeParams = {}) {
-  const mock = isMockApiMode();
-  if (mock) {
-    const resolved = resolvePostRouteEntity(routeParams);
-    if (!resolved) return null;
-    return {
-      entityType: resolved.entityType,
-      entity: resolved.entity,
-    };
-  }
-
   const path = buildPostDetailPath(routeParams);
   if (!path) {
     return null;

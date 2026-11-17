@@ -1,5 +1,3 @@
-import { getUserByIdOrHandle } from "@/features/user/repositories/selectors";
-
 function toObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
@@ -35,30 +33,33 @@ export function adaptPostComment(comment = {}) {
     author?.id,
     createdBy?.id
   );
-  const needsIdentityFallback =
-    authorId && (!author?.displayName || !author?.handle || !(author?.avatarUrl ?? author?.avatar));
-  const canonicalAuthor = needsIdentityFallback
-    ? getUserByIdOrHandle(String(authorId), safeComment)
-    : null;
-  const resolvedAuthor =
-    author || createdBy || canonicalAuthor
+  const topLevelAuthor =
+    !author && !createdBy && firstValue(safeComment.displayName, safeComment.handle)
       ? {
-          ...canonicalAuthor,
+          id: String(authorId ?? ""),
+          displayName: safeComment.displayName ?? "",
+          handle: safeComment.handle ?? "",
+          avatarUrl: safeComment.avatarUrl ?? safeComment.avatar ?? null,
+        }
+      : null;
+  const resolvedAuthor =
+    author || createdBy || topLevelAuthor
+      ? {
+          ...topLevelAuthor,
           ...createdBy,
           ...author,
-          id: String(authorId ?? author?.id ?? createdBy?.id ?? canonicalAuthor?.id ?? ""),
+          id: String(authorId ?? author?.id ?? createdBy?.id ?? ""),
           displayName:
-            firstValue(author?.displayName, createdBy?.displayName, canonicalAuthor?.displayName) ?? "",
+            firstValue(author?.displayName, createdBy?.displayName, topLevelAuthor?.displayName) ?? "",
           handle:
-            firstValue(author?.handle, createdBy?.handle, canonicalAuthor?.handle) ?? "",
+            firstValue(author?.handle, createdBy?.handle, topLevelAuthor?.handle) ?? "",
           avatarUrl:
             firstValue(
               author?.avatarUrl,
               author?.avatar,
               createdBy?.avatarUrl,
               createdBy?.avatar,
-              canonicalAuthor?.avatarUrl,
-              canonicalAuthor?.avatar
+              topLevelAuthor?.avatarUrl
             ) ?? null,
         }
       : null;
@@ -68,7 +69,7 @@ export function adaptPostComment(comment = {}) {
     id: String(safeComment.id ?? safeComment._id ?? ""),
     ...(authorId ? { authorId: String(authorId) } : {}),
     ...(resolvedAuthor ? { author: resolvedAuthor } : {}),
-    publishedAt: safeComment.publishedAt ?? null,
+    publishedAt: safeComment.publishedAt ?? safeComment.createdAt ?? null,
     updatedAt: safeComment.updatedAt ?? null,
     displayName:
       firstValue(

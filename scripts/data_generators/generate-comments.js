@@ -125,7 +125,7 @@ function makeComment(postId, parentComment, depth, timestamp) {
     text: F.helpers.arrayElement(depth === 0 ? ROOT_TEMPLATES : REPLY_TEMPLATES),
     likes,
     dislikes,
-    publishedAt: timestamp.toISOString(),
+    createdAt: timestamp.toISOString(),
     updatedAt: timestamp.toISOString(),
     postId,
     authorId: F.helpers.arrayElement(USER_IDS),

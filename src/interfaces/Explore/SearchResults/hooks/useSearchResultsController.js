@@ -9,8 +9,6 @@ import {
 import { buildSearchResultsPath } from "@/application/routing/viewPaths";
 import { useFeaturedSources } from "@/features/user";
 import {
-  SEARCH_NEWS_RESULTS,
-  SEARCH_PEOPLE_RESULTS,
   listSearchNewsResults,
   listSearchPeopleResults,
 } from "@/features/search/repositories/search.repository";
@@ -69,8 +67,8 @@ export default function useSearchResultsController() {
   const asideRef = useRef(null);
   const { openPostDetail } = usePostInteraction();
   const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
-  const [searchPeopleResults, setSearchPeopleResults] = useState(SEARCH_PEOPLE_RESULTS);
-  const [searchNewsResults, setSearchNewsResults] = useState(SEARCH_NEWS_RESULTS);
+  const [searchPeopleResults, setSearchPeopleResults] = useState([]);
+  const [searchNewsResults, setSearchNewsResults] = useState([]);
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } =
     useScrollRestore({
@@ -88,17 +86,25 @@ export default function useSearchResultsController() {
     let isActive = true;
 
     async function loadSearchData() {
-      const [people, news] = await Promise.all([
-        listSearchPeopleResults(),
-        listSearchNewsResults(),
-      ]);
+      try {
+        const [people, news] = await Promise.all([
+          listSearchPeopleResults({ query: submittedQuery }),
+          listSearchNewsResults({ query: submittedQuery }),
+        ]);
 
-      if (!isActive) {
-        return;
+        if (!isActive) {
+          return;
+        }
+
+        setSearchPeopleResults(people);
+        setSearchNewsResults(news);
+      } catch (error) {
+        if (isActive) {
+          setSearchPeopleResults([]);
+          setSearchNewsResults([]);
+        }
+        throw error;
       }
-
-      setSearchPeopleResults(people);
-      setSearchNewsResults(news);
     }
 
     loadSearchData();
@@ -106,7 +112,7 @@ export default function useSearchResultsController() {
     return () => {
       isActive = false;
     };
-  }, []);
+  }, [submittedQuery]);
 
   const searchDataset = useMemo(
     () =>

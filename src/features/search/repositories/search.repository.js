@@ -9,8 +9,44 @@ import {
   SEARCH_NEWS_RESULTS_DATASET,
 } from "./search.mock";
 import { resolveUserByHandle } from "../../user/repositories/selectors";
-import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
+import http, { isMockApiMode } from "@/api/httpClient";
 import { filterPublicPosts } from "@/features/posts/model/postVisibility";
+import { hydrateNews } from "@/features/posts/entities/news/hydration";
+import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+
+const SEARCH_DOMAIN = "search";
+const SEARCH_RESULTS_LIMIT = 20;
+const SUGGESTION_USERS_LIMIT = 4;
+
+/**
+ * Maps a backend compact profile (`FeaturedSource`) to a search person result.
+ * The backend has no `role` field, so it stays empty.
+ *
+ * @param {Object} source - Compact profile returned by the backend.
+ * @returns {Object} Search person result.
+ */
+function adaptFeaturedSourceToSearchPerson(source = {}) {
+  return {
+    id: String(source.id ?? source._id ?? source.handle ?? ""),
+    name: source.displayName ?? "",
+    displayName: source.displayName ?? "",
+    handle: source.handle ?? "",
+    initials: source.initials ?? "",
+    avatarUrl: source.avatarUrl ?? null,
+    role: "",
+    bio: source.bio ?? "",
+  };
+}
+
+/**
+ * Normalizes a search query to the text sent to the backend.
+ *
+ * @param {*} query - Raw query value.
+ * @returns {string} Trimmed query, or an empty string.
+ */
+function normalizeSearchText(query) {
+  return typeof query === "string" ? query.trim() : "";
+}
 
 /**
  * Hydrates one people-search result from the canonical user repository.
@@ -63,13 +99,30 @@ export function getSearchPeopleResults() {
 /**
  * Retrieves people search results from the backend or mock repository.
  *
- * The /search/people endpoint does not exist on the backend, so this
- * function always resolves from local mock data regardless of API mode.
+ * In real mode it calls `GET /search/people?q=`; an empty query returns no
+ * results without calling the backend, which requires a non-empty `q`.
  *
+ * @param {Object} [options]
+ * @param {string} [options.query] - Submitted search text.
  * @returns {Promise<Array<Object>>} People search results.
  */
-export function listSearchPeopleResults() {
-  return Promise.resolve(getSearchPeopleResults());
+export async function listSearchPeopleResults({ query } = {}) {
+  if (isMockApiMode(SEARCH_DOMAIN)) {
+    return getSearchPeopleResults();
+  }
+
+  const text = normalizeSearchText(query);
+  if (!text) {
+    return [];
+  }
+
+  const params = new URLSearchParams({ q: text, limit: String(SEARCH_RESULTS_LIMIT) });
+  const payload = await http.get(`/search/people?${params}`);
+  if (!Array.isArray(payload?.items)) {
+    throw new Error("Invalid people search response");
+  }
+
+  return payload.items.map(adaptFeaturedSourceToSearchPerson);
 }
 
 /**
@@ -84,10 +137,22 @@ export function getSearchSuggestionUsers() {
 /**
  * Retrieves user suggestions for search autocomplete from the backend or mock repository.
  *
- * @returns {Promise<Array<Object>>} First four people results.
+ * In real mode it calls `GET /users/discover`.
+ *
+ * @returns {Promise<Array<Object>>} Up to four suggested people.
  */
-export function listSearchSuggestionUsers() {
-  return listSearchPeopleResults().then((results) => results.slice(0, 4));
+export async function listSearchSuggestionUsers() {
+  if (isMockApiMode(SEARCH_DOMAIN)) {
+    return getSearchSuggestionUsers();
+  }
+
+  const params = new URLSearchParams({ limit: String(SUGGESTION_USERS_LIMIT) });
+  const payload = await http.get(`/users/discover?${params}`);
+  if (!Array.isArray(payload?.items)) {
+    throw new Error("Invalid user suggestions response");
+  }
+
+  return payload.items.map(adaptFeaturedSourceToSearchPerson);
 }
 
 /**
@@ -102,15 +167,33 @@ export function getSearchNewsResults() {
 /**
  * Retrieves news search results from the backend or mock repository.
  *
+ * In real mode it calls `GET /search/news?q=` and adapts each post envelope
+ * item like the Home feed does; author identity comes from the payload. An
+ * empty query returns no results without calling the backend.
+ *
+ * @param {Object} [options]
+ * @param {string} [options.query] - Submitted search text.
  * @returns {Promise<Array<Object>>} News search results.
  */
-export function listSearchNewsResults() {
-  return resolveApiOrMock({
-    path: "/search/news",
-    mockResolver: getSearchNewsResults,
-    validate: isArrayPayload,
-    domain: "search",
-  }).then(filterPublicPosts);
+export async function listSearchNewsResults({ query } = {}) {
+  if (isMockApiMode(SEARCH_DOMAIN)) {
+    return filterPublicPosts(getSearchNewsResults());
+  }
+
+  const text = normalizeSearchText(query);
+  if (!text) {
+    return [];
+  }
+
+  const params = new URLSearchParams({ q: text, limit: String(SEARCH_RESULTS_LIMIT) });
+  const payload = await http.get(`/search/news?${params}`);
+  if (!Array.isArray(payload?.items)) {
+    throw new Error("Invalid news search response");
+  }
+
+  return filterPublicPosts(
+    payload.items.map((item) => hydrateNews(adaptPostEnvelopeItemToNews(item)))
+  );
 }
 
 /**

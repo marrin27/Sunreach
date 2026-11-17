@@ -378,7 +378,7 @@ describe("schema governance contract", () => {
 
     followsCollection.forEach((follow) => {
       expect(userIds.has(follow.followerId)).toBe(true);
-      expect(userIds.has(follow.followingId)).toBe(true);
+      expect(userIds.has(follow.followedId)).toBe(true);
     });
 
     userSettingsCollection.forEach((settings) => {

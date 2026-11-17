@@ -41,7 +41,7 @@ UI components and interfaces
 | `user_lists.json` | `userLists` | 12 | User-created lists (`createdByUserId`, `name`, `visibility`, `defaultSort`). |
 | `list_posts.json` | `listPosts` | 41 | Items in lists (`listId`, `postId`, `addedByUserId`, `position`, `addedAt`). |
 | `saved_lists.json` | `savedLists` | 130 | Lists saved by users (`userId`, `listId`, `savedAt`). |
-| `follows.json` | `follows` | 18 | Follow relationships (`followerId`, `followingId`, status). |
+| `follows.json` | `follows` | 18 | Follow relationships (`followerId`, `followedId`, `createdAt`). |
 | `notifications.json` | `notifications` | 30 | User notifications. |
 | `trends.json` | `trends` | 35 | Explore/trending topics. |
 | `reports.json` | `reports` | 15 | User/content reports. |
@@ -63,7 +63,7 @@ Important relationships include:
 - `user_lists.createdByUserId` references `users._id`.
 - `list_posts.listId` references `user_lists._id`; `list_posts.postId` references `posts._id`; `list_posts.addedByUserId` references `users._id`.
 - `saved_lists.userId` references `users._id`; `saved_lists.listId` references `user_lists._id`.
-- `follows.followerId` and `follows.followingId` reference users.
+- `follows.followerId` and `follows.followedId` reference users. `follows.createdAt` is a fixed ISO timestamp (contract-aligned; coordinate with B2).
 - `notifications` and `reports` reference related users/posts/comments as applicable.
 
 Do not introduce a second identity scheme in a collection. Update the canonical document and its references together.

@@ -26,7 +26,7 @@ export function adaptCanonicalCommentToMockComment(comment = {}) {
     ...safeComment,
     id: comment._id ?? "",
     ...getUserIdentity(comment.authorId),
-    publishedAt: comment.publishedAt ?? null,
+    publishedAt: comment.createdAt ?? null,
     updatedAt: comment.updatedAt ?? null,
     text: comment.text ?? "",
     likes: Number(comment.likes ?? 0),

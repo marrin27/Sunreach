@@ -216,11 +216,12 @@ Do not copy that list into this document — it will go stale.
 
 Read `.env` directly.
 
-### A card and its detail must resolve from the same source
+### Post detail resolution
 
-Interfaces can be mocked per domain while the global mode is real. `fetchPostRouteDetail` currently chooses between mock and API using only the global mode. A post card rendered by a mocked domain (for example Search or History) therefore opens a detail that asks the backend for a fixture id, and fails with a 404 when the backend does not have that user or post.
-
-Until detail resolution takes the origin domain into account, fixtures shown by a mocked domain must also exist in the backend database and follow the backend visibility rules (for example, posts of inactive users are not served).
+`fetchPostRouteDetail` always resolves canonical post detail routes through the
+backend resolver endpoint (`GET /posts/{scope}/{ownerSlug}/{postType}/{publicId}`),
+regardless of mock/real domain mode. This ensures that a post card and its
+detail view share the same source of entity identity and visibility.
 
 ---
 

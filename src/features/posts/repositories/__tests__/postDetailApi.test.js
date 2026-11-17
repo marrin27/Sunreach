@@ -1,4 +1,4 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http from "@/api/httpClient";
 import { adaptPostDetailResponse, buildPostDetailPath, fetchPostRouteDetail } from "../postDetailApi";
 
 jest.mock("@/api/httpClient", () => ({
@@ -7,14 +7,11 @@ jest.mock("@/api/httpClient", () => ({
     get: jest.fn(),
   },
   getApiBaseUrl: jest.fn(() => "http://localhost:8000/api/v1"),
-  isMockApiMode: jest.fn(),
 }));
 
-describe("post detail api compatibility", () => {
+describe("post detail api", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    sessionStorage.clear();
-    isMockApiMode.mockReturnValue(false);
   });
 
   afterEach(() => {

@@ -6,7 +6,7 @@ export function listCanonicalFollowingForHandle(handle) {
   if (!follower) return [];
 
   return followsCollection
-    .filter((follow) => follow.followerId === follower._id && follow.status === "active")
-    .map((follow) => canonicalUsersById.get(follow.followingId))
+    .filter((follow) => follow.followerId === follower._id)
+    .map((follow) => canonicalUsersById.get(follow.followedId))
     .filter(Boolean);
 }

@@ -6,7 +6,7 @@ import {
 } from "react";
 
 import styles from "./AsideSearch.module.css";
-import { SEARCH_SUGGESTION_USERS, listSearchSuggestionUsers } from "@/features/search/repositories/search.repository";
+import { listSearchSuggestionUsers } from "@/features/search/repositories/search.repository";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "@/features/search/config/searchSuggestionQuickActions";
 import { getInitials, formatDisplayHandle } from "@/utils/text";
 import { buildSearchSuggestionEntries } from "@/features/search/model/searchSuggestions";
@@ -45,7 +45,7 @@ export default function AsideSearch({
   // closes from the input losing focus.
   const blurTimeoutRef = useRef(null);
 
-  const [suggestionUsers, setSuggestionUsers] = useState(SEARCH_SUGGESTION_USERS);
+  const [suggestionUsers, setSuggestionUsers] = useState([]);
 
   useEffect(() => {
     let isActive = true;

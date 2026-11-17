@@ -11,9 +11,9 @@
     "mentionsUnit": null,
     "activityLabel": "National coverage",
     "voices": [
-      "esteban-cole",
-      "marina-shaw",
-      "paula-reyes"
+      "Communitylegging",
+      "Frontlinepile",
+      "Signalshore"
     ]
   },
   {
@@ -28,9 +28,9 @@
     "mentionsUnit": null,
     "activityLabel": "Live coverage",
     "voices": [
-      "andres-vega",
-      "sergio-cruz",
-      "ines-marsh"
+      "Watchbarge",
+      "Cultureviolin",
+      "Relieffinding"
     ]
   },
   {
@@ -45,9 +45,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "santi-duarte",
-      "ximena-ortiz",
-      "rita-hoffman"
+      "Gridmechanic",
+      "Climateplastic",
+      "Climateshipper"
     ]
   },
   {
@@ -62,9 +62,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "esteban-cole",
-      "lina-abara",
-      "joel-nakamura"
+      "Communitylegging",
+      "Climatenudge",
+      "Monitororder"
     ]
   },
   {
@@ -79,9 +79,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "marina-shaw",
-      "paula-reyes",
-      "ricardo-finch"
+      "Frontlinepile",
+      "Signalshore",
+      "Watchbackburn"
     ]
   },
   {
@@ -96,9 +96,9 @@
     "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "gabriela-cortes",
-      "santi-duarte",
-      "andres-vega"
+      "Hubduster",
+      "Gridmechanic",
+      "Watchbarge"
     ]
   },
   {
@@ -113,9 +113,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "santi-duarte",
-      "marina-shaw",
-      "gabriela-cortes"
+      "Gridmechanic",
+      "Frontlinepile",
+      "Hubduster"
     ]
   },
   {
@@ -130,9 +130,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "esteban-cole",
-      "diego-lang",
-      "santi-duarte"
+      "Communitylegging",
+      "Watchbirth",
+      "Gridmechanic"
     ]
   },
   {
@@ -147,9 +147,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "lina-abara",
-      "andres-vega",
-      "joel-nakamura"
+      "Climatenudge",
+      "Watchbarge",
+      "Monitororder"
     ]
   },
   {
@@ -164,9 +164,9 @@
     "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "paula-reyes",
-      "santi-duarte",
-      "laura-bright"
+      "Signalshore",
+      "Gridmechanic",
+      "Reliefgradient"
     ]
   },
   {
@@ -181,9 +181,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "joel-nakamura",
-      "rita-hoffman",
-      "laura-bright"
+      "Monitororder",
+      "Climateshipper",
+      "Reliefgradient"
     ]
   },
   {
@@ -198,9 +198,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "ximena-ortiz",
-      "esteban-cole",
-      "rita-hoffman"
+      "Climateplastic",
+      "Communitylegging",
+      "Climateshipper"
     ]
   },
   {
@@ -215,9 +215,9 @@
     "mentionsUnit": null,
     "activityLabel": "National coverage",
     "voices": [
-      "marina-shaw",
-      "ines-marsh",
-      "diego-lang"
+      "Frontlinepile",
+      "Relieffinding",
+      "Watchbirth"
     ]
   },
   {
@@ -232,9 +232,9 @@
     "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "ximena-ortiz",
-      "sergio-cruz",
-      "ricardo-finch"
+      "Climateplastic",
+      "Cultureviolin",
+      "Watchbackburn"
     ]
   },
   {
@@ -249,9 +249,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "ines-marsh",
-      "gabriela-cortes",
-      "paula-reyes"
+      "Relieffinding",
+      "Hubduster",
+      "Signalshore"
     ]
   },
   {
@@ -266,9 +266,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "diego-lang",
-      "paula-reyes",
-      "joel-nakamura"
+      "Watchbirth",
+      "Signalshore",
+      "Monitororder"
     ]
   },
   {
@@ -283,9 +283,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "gabriela-cortes",
-      "ricardo-finch",
-      "laura-bright"
+      "Hubduster",
+      "Watchbackburn",
+      "Reliefgradient"
     ]
   },
   {
@@ -300,9 +300,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "diego-lang",
-      "sergio-cruz",
-      "ricardo-finch"
+      "Watchbirth",
+      "Cultureviolin",
+      "Watchbackburn"
     ]
   },
   {
@@ -317,9 +317,9 @@
     "mentionsUnit": null,
     "activityLabel": "Minute-by-minute coverage",
     "voices": [
-      "esteban-cole",
-      "joel-nakamura",
-      "marina-shaw"
+      "Communitylegging",
+      "Monitororder",
+      "Frontlinepile"
     ]
   },
   {
@@ -334,9 +334,9 @@
     "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "laura-bright",
-      "joel-nakamura",
-      "paula-reyes"
+      "Reliefgradient",
+      "Monitororder",
+      "Signalshore"
     ]
   },
   {
@@ -351,9 +351,9 @@
     "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "lina-abara",
-      "gabriela-cortes",
-      "esteban-cole"
+      "Climatenudge",
+      "Hubduster",
+      "Communitylegging"
     ]
   },
   {
@@ -368,9 +368,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "gabriela-cortes",
-      "santi-duarte",
-      "lina-abara"
+      "Hubduster",
+      "Gridmechanic",
+      "Climatenudge"
     ]
   },
   {
@@ -385,9 +385,9 @@
     "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "joel-nakamura",
-      "santi-duarte",
-      "laura-bright"
+      "Monitororder",
+      "Gridmechanic",
+      "Reliefgradient"
     ]
   },
   {
@@ -402,9 +402,9 @@
     "mentionsUnit": null,
     "activityLabel": "National coverage",
     "voices": [
-      "lina-abara",
-      "ximena-ortiz",
-      "ines-marsh"
+      "Climatenudge",
+      "Climateplastic",
+      "Relieffinding"
     ]
   },
   {
@@ -419,9 +419,9 @@
     "mentionsUnit": null,
     "activityLabel": "National coverage",
     "voices": [
-      "laura-bright",
-      "joel-nakamura",
-      "rita-hoffman"
+      "Reliefgradient",
+      "Monitororder",
+      "Climateshipper"
     ]
   },
   {
@@ -436,9 +436,9 @@
     "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "joel-nakamura",
-      "diego-lang",
-      "gabriela-cortes"
+      "Monitororder",
+      "Watchbirth",
+      "Hubduster"
     ]
   },
   {
@@ -453,9 +453,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "diego-lang",
-      "laura-bright",
-      "ximena-ortiz"
+      "Watchbirth",
+      "Reliefgradient",
+      "Climateplastic"
     ]
   },
   {
@@ -470,9 +470,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "joel-nakamura",
-      "laura-bright",
-      "rita-hoffman"
+      "Monitororder",
+      "Reliefgradient",
+      "Climateshipper"
     ]
   },
   {
@@ -487,9 +487,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "ricardo-finch",
-      "ines-marsh",
-      "sergio-cruz"
+      "Watchbackburn",
+      "Relieffinding",
+      "Cultureviolin"
     ]
   },
   {
@@ -504,9 +504,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "diego-lang",
-      "ricardo-finch",
-      "marco-villalba"
+      "Watchbirth",
+      "Watchbackburn",
+      "Communitymidwife"
     ]
   },
   {
@@ -521,9 +521,9 @@
     "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "sergio-cruz",
-      "laura-bright",
-      "joel-nakamura"
+      "Cultureviolin",
+      "Reliefgradient",
+      "Monitororder"
     ]
   },
   {
@@ -538,9 +538,9 @@
     "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "joel-nakamura",
-      "marco-villalba",
-      "sergio-cruz"
+      "Monitororder",
+      "Communitymidwife",
+      "Cultureviolin"
     ]
   },
   {
@@ -555,9 +555,9 @@
     "mentionsUnit": null,
     "activityLabel": "National coverage",
     "voices": [
-      "diego-lang",
-      "sergio-cruz",
-      "lina-abara"
+      "Watchbirth",
+      "Cultureviolin",
+      "Climatenudge"
     ]
   },
   {
@@ -572,9 +572,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "gabriela-cortes",
-      "santi-duarte",
-      "andres-vega"
+      "Hubduster",
+      "Gridmechanic",
+      "Watchbarge"
     ]
   },
   {
@@ -589,9 +589,9 @@
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "sergio-cruz",
-      "ximena-ortiz",
-      "ricardo-finch"
+      "Cultureviolin",
+      "Climateplastic",
+      "Watchbackburn"
     ]
   }
 ]

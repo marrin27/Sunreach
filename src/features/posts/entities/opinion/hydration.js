@@ -1,5 +1,6 @@
-import {normalizeNewsStats } from "@/contracts/normalizers";
-import {hydrateUserEntry } from "../../../user/repositories/selectors";
+import { normalizeNewsStats } from "@/contracts/normalizers";
+import { isMockApiMode } from "@/api/httpClient";
+import { hydrateUserEntry } from "../../../user/repositories/selectors";
 import {
   resolveAmaQuestions,
   resolveOpinionConclusions,
@@ -9,14 +10,20 @@ import {
 /**
  * Hydrates one opinion into the canonical opinion post shape.
  *
- * Opinion formats share a base record but differ in positions, conclusions, AMA
- * questions, poll comments, and synthetic engagement stats.
+ * In mock mode, `createdBy` may be a handle resolved via canonical users. In
+ * real mode, author/creator identity must come from the backend payload without
+ * canonical fallback; the creator value is preserved as provided.
  *
  * @param {Object} [opinion={}] - Raw opinion record.
  * @returns {Object} Hydrated opinion record.
  */
 export function hydrateOpinion(opinion = {}) {
-  const createdByUser = hydrateUserEntry({ handle: opinion.createdBy });
+  const createdByValue = opinion.createdBy;
+  const createdByUser =
+    isMockApiMode() && typeof createdByValue === "string"
+      ? hydrateUserEntry({ handle: createdByValue })
+      : createdByValue;
+
   const baseEngagement = Math.max(8, Math.round((opinion.participantCount ?? 0) / 6));
   const views = Math.max(120, Math.round(baseEngagement * 22));
   const hasPoll = Array.isArray(opinion.poll?.options) && opinion.poll.options.length > 0;

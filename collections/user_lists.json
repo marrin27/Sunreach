@@ -1,122 +1,122 @@
-[
+﻿[
   {
-    "_id": "a3396dbc1024431b33057e99",
-    "name": "Energy & Climate",
-    "description": "News and analysis on the energy transition, pricing and climate policy.",
-    "visibility": "public",
-    "defaultSort": "manual",
-    "createdAt": "2025-03-22T06:44:19.365Z",
-    "updatedAt": "2025-04-08T06:19:35.241Z",
-    "createdByUserId": "4c00d8846b9e57bf459f0983"
-  },
-  {
-    "_id": "7be13db8427fc7a6d5964c77",
-    "name": "Weather Watch",
-    "description": "Storm tracking, forecasts and safety advisories for the region.",
-    "visibility": "private",
-    "defaultSort": "manual",
-    "createdAt": "2024-08-28T17:23:29.482Z",
-    "updatedAt": "2024-08-28T17:23:29.482Z",
-    "createdByUserId": "93f595ecc2f496c929a7eb55"
-  },
-  {
-    "_id": "509c7492d6d91cc0634d8e87",
-    "name": "Newsroom Notes",
-    "description": "Internal-style bookmarks for sourcing, verification threads and follow-ups.",
-    "visibility": "private",
-    "defaultSort": "manual",
-    "createdAt": "2024-02-29T20:40:18.890Z",
-    "updatedAt": "2025-01-25T14:59:52.474Z",
-    "createdByUserId": "acfb65c3ce6011e432548b6f"
-  },
-  {
-    "_id": "89a49a99e7ee5b8f66944567",
-    "name": "Housing Watch",
-    "description": "Rent regulation, public housing programs and new development reports.",
-    "visibility": "public",
-    "defaultSort": "oldest",
-    "createdAt": "2026-03-18T13:01:55.272Z",
-    "updatedAt": "2026-05-20T02:05:28.710Z",
-    "createdByUserId": "a723314472ea28e557dc25bf"
-  },
-  {
-    "_id": "afb1ae4a5670d95945107463",
-    "name": "Active Forums",
-    "description": "Tracking list for the forums I’m actively participating in.",
-    "visibility": "private",
-    "defaultSort": "manual",
-    "createdAt": "2024-06-13T08:24:38.340Z",
-    "updatedAt": "2025-10-28T06:11:23.467Z",
-    "createdByUserId": "24eff07b0fdc3d13968d0abf"
-  },
-  {
-    "_id": "58d68b42178be74f1f040c85",
+    "_id": "487f2b26181560a3aa801727",
     "name": "Read Later",
     "description": "Private folder for long-form pieces I want to get back to when I have time.",
     "visibility": "private",
-    "defaultSort": "manual",
-    "createdAt": "2025-03-02T13:23:27.861Z",
-    "updatedAt": "2026-05-08T04:09:31.514Z",
-    "createdByUserId": "46c005ecf6cc525b12401809"
+    "defaultSort": "addedRecent",
+    "createdAt": "2025-01-08T01:13:37.396Z",
+    "updatedAt": "2025-01-08T01:13:37.396Z",
+    "createdByUserId": "009389d6b1336d7e6ae41843"
   },
   {
-    "_id": "73b1a13fa8b61fb33109ebb6",
+    "_id": "9819b5a0ffb4b09a7cb0afed",
+    "name": "Daily Commute",
+    "description": "Transit, bike-share and traffic alerts collected so they’re handy every morning.",
+    "visibility": "public",
+    "defaultSort": "addedRecent",
+    "createdAt": "2024-03-27T15:35:45.470Z",
+    "updatedAt": "2024-03-27T15:35:45.470Z",
+    "createdByUserId": "04e31d44092e1dac1d5a7c07"
+  },
+  {
+    "_id": "6a78280b011297f22d745f3d",
     "name": "Weekend Culture",
     "description": "Events, exhibitions and interviews to go through calmly before Saturday.",
     "visibility": "public",
     "defaultSort": "manual",
-    "createdAt": "2024-01-23T15:01:22.937Z",
-    "updatedAt": "2024-11-05T06:34:23.400Z",
-    "createdByUserId": "85ff1829ed657da385350426"
+    "createdAt": "2026-03-16T20:20:55.112Z",
+    "updatedAt": "2026-03-16T20:20:55.112Z",
+    "createdByUserId": "0bfac37a4f04d0cb4f3369b6"
   },
   {
-    "_id": "e1543267db5170922f07c97d",
-    "name": "Sports Highlights",
-    "description": "Competitions, analysis and standout sports stories.",
-    "visibility": "public",
-    "defaultSort": "manual",
-    "createdAt": "2024-10-02T07:09:03.057Z",
-    "updatedAt": "2026-02-28T10:32:48.393Z",
-    "createdByUserId": "d5305ac817e6a20f67e5f656"
-  },
-  {
-    "_id": "c9ccdc9ad9edfda69c14a31a",
-    "name": "Investigations Tracker",
-    "description": "Dossier of ongoing reporting I need to review and cross-reference with other sources.",
-    "visibility": "public",
-    "defaultSort": "manual",
-    "createdAt": "2025-08-30T20:28:44.507Z",
-    "updatedAt": "2025-12-17T00:57:31.438Z",
-    "createdByUserId": "eb937744bfefdf713c5130a6"
-  },
-  {
-    "_id": "17174d393cedff21aacc2487",
-    "name": "Neighborhood Digest",
-    "description": "A rotating shortlist of block-level updates worth sharing with neighbors.",
-    "visibility": "public",
-    "defaultSort": "manual",
-    "createdAt": "2025-07-02T04:33:10.529Z",
-    "updatedAt": "2025-07-02T04:33:10.529Z",
-    "createdByUserId": "d5305ac817e6a20f67e5f656"
-  },
-  {
-    "_id": "0532195e492e98c29b42e173",
+    "_id": "0485275536809a418cc9fdbd",
     "name": "Local Emergencies",
     "description": "Civil protection alerts and cross-checked reports from fire, police and verified neighbors.",
     "visibility": "public",
     "defaultSort": "manual",
-    "createdAt": "2025-01-07T11:26:00.628Z",
-    "updatedAt": "2025-06-23T01:45:01.731Z",
-    "createdByUserId": "a723314472ea28e557dc25bf"
+    "createdAt": "2026-03-19T08:18:32.988Z",
+    "updatedAt": "2026-03-19T08:18:32.988Z",
+    "createdByUserId": "12601d97db5cdab514e44e5b"
   },
   {
-    "_id": "62d2c6de7564a30f2e9ffa2b",
-    "name": "Deep Dives",
-    "description": "Longer explainers and data-driven stories worth a second read.",
+    "_id": "3c9fe80cd5896c3d7a061b65",
+    "name": "Investigations Tracker",
+    "description": "Dossier of ongoing reporting I need to review and cross-reference with other sources.",
+    "visibility": "public",
+    "defaultSort": "manual",
+    "createdAt": "2024-06-30T21:40:59.822Z",
+    "updatedAt": "2024-10-27T06:40:22.542Z",
+    "createdByUserId": "138fb067587ad58e18769f97"
+  },
+  {
+    "_id": "6c626e006e168b211a38aa3c",
+    "name": "Energy & Climate",
+    "description": "News and analysis on the energy transition, pricing and climate policy.",
+    "visibility": "public",
+    "defaultSort": "manual",
+    "createdAt": "2024-10-12T18:22:43.759Z",
+    "updatedAt": "2024-10-12T18:22:43.759Z",
+    "createdByUserId": "1762d004b5f0c17734ae9fce"
+  },
+  {
+    "_id": "afbdcecdf6791890fff5ac14",
+    "name": "Active Forums",
+    "description": "Tracking list for the forums I’m actively participating in.",
     "visibility": "private",
     "defaultSort": "manual",
-    "createdAt": "2025-03-15T08:44:01.210Z",
-    "updatedAt": "2025-03-15T08:44:01.210Z",
-    "createdByUserId": "b18e49de13d449a66b3038f5"
+    "createdAt": "2025-05-01T08:03:51.803Z",
+    "updatedAt": "2026-08-20T02:01:47.968Z",
+    "createdByUserId": "1d909d1d777756c332628bda"
+  },
+  {
+    "_id": "7a6f143bf011afb762b32323",
+    "name": "Sports Highlights",
+    "description": "Competitions, analysis and standout sports stories.",
+    "visibility": "public",
+    "defaultSort": "manual",
+    "createdAt": "2024-08-06T07:12:27.852Z",
+    "updatedAt": "2025-10-13T12:04:37.028Z",
+    "createdByUserId": "205888af3a3f445fee8e2b7e"
+  },
+  {
+    "_id": "94252b281fbb67bf7988fe30",
+    "name": "Civic Tech",
+    "description": "Local innovation, open government and citizen labs.",
+    "visibility": "public",
+    "defaultSort": "manual",
+    "createdAt": "2025-05-12T01:40:20.960Z",
+    "updatedAt": "2025-10-14T02:54:29.020Z",
+    "createdByUserId": "24eff07b0fdc3d13968d0abf"
+  },
+  {
+    "_id": "43d5b602f5650de12b15c916",
+    "name": "Public Health",
+    "description": "Health alerts, studies and community wellbeing recommendations.",
+    "visibility": "private",
+    "defaultSort": "manual",
+    "createdAt": "2025-05-05T09:26:28.503Z",
+    "updatedAt": "2026-05-24T00:50:55.767Z",
+    "createdByUserId": "2d24943dcdb3f64951d8bfc3"
+  },
+  {
+    "_id": "3b8958247d5ddeff1be91983",
+    "name": "Housing Watch",
+    "description": "Rent regulation, public housing programs and new development reports.",
+    "visibility": "private",
+    "defaultSort": "manual",
+    "createdAt": "2024-02-14T11:08:58.284Z",
+    "updatedAt": "2024-02-14T11:08:58.284Z",
+    "createdByUserId": "3102e7fd655b8f9a4da15136"
+  },
+  {
+    "_id": "79e02dfaea1164dbb4c0ad7e",
+    "name": "Deep Dives",
+    "description": "Longer explainers and data-driven stories worth a second read.",
+    "visibility": "public",
+    "defaultSort": "recent",
+    "createdAt": "2024-09-02T14:59:19.074Z",
+    "updatedAt": "2024-09-02T14:59:19.074Z",
+    "createdByUserId": "3c22e7ea14d341badc70a573"
   }
 ]

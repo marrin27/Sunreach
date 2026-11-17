@@ -1,27 +1,30 @@
-import { hydrateCommentThread, hydrateNewsCollection } from "@/contracts/hydration";
+﻿import { hydrateCommentThread, hydrateNewsCollection } from "@/contracts/hydration";
 import { normalizeNewsShape } from "@/contracts/normalizers";
+import { isMockApiMode } from "@/api/httpClient";
 import { hydrateUserEntry } from "../../../user/repositories/selectors";
 import { getUserIdentity } from "@/dataSource/canonicalUsers";
 
 /**
- * Resolves display identity for a news record from its canonical author id.
+ * Resolves post author display identity for mock-mode hydration only.
  *
- * Post documents reference authors by `authorId`, not by `handle`, so the
- * generic `hydrateUserEntry` (which keys off `entry.handle`) returns empty
- * identity for posts. This resolves through the canonical user map instead,
- * keeping the post card and the post detail panel on the same author data.
- *
- * When no author id is present the record's own identity fields are preserved
- * untouched, so fixtures that carry identity inline still render correctly.
+ * In mock mode, posts may reference authors by id and rely on canonical users
+ * for display fields. In real mode, author identity must come exclusively from
+ * the backend payload (PostItem.author / item.author) mapped upstream; no
+ * canonical fallback is applied.
  *
  * @param {Object} news - Raw or normalized news record.
- * @returns {Object} Identity fields for the post author.
+ * @returns {Object} Identity fields for the post author (mock mode only).
  */
-function resolvePostAuthorIdentity(news) {
+function resolveMockPostAuthorIdentity(news) {
+  if (!isMockApiMode()) {
+    return {};
+  }
+
   const authorId = news?.authorId;
   if (!authorId) {
     return {};
   }
+
   const identity = getUserIdentity(authorId);
   return Object.fromEntries(
     Object.entries(identity).filter(
@@ -33,27 +36,27 @@ function resolvePostAuthorIdentity(news) {
 /**
  * Hydrates one news record into the canonical post shape.
  *
- * This combines global news normalization, profile identity hydration,
- * route ids, comments, and optional page entries. Reputation is resolved
- * upstream by `adaptPostDocumentToUiEntity` — the single shared adapter used
- * by both mock news lists and the routed detail resolver — and is preserved
- * here via spread, not recomputed.
+ * In real mode, post and page author identity is preserved from the normalized
+ * payload without canonical resolution. Comment thread hydration keeps its
+ * current behavior (comments remain out of Paso 2 scope until B-1).
  *
  * @param {Object} news - Raw news record.
  * @returns {Object} Hydrated news record.
  */
 export function hydrateNews(news) {
+  const mockMode = isMockApiMode();
+
   return {
     ...normalizeNewsShape(news),
     routeId: String(news.routeId ?? news.id),
-    ...resolvePostAuthorIdentity(news),
+    ...resolveMockPostAuthorIdentity(news),
     comments: hydrateCommentThread(news.comments, hydrateUserEntry),
     pages: Array.isArray(news.pages)
-      ? hydrateNewsCollection(news.pages, hydrateUserEntry).map((page) => ({
+      ? (mockMode ? hydrateNewsCollection(news.pages, hydrateUserEntry) : news.pages).map((page) => ({
           ...page,
           ...normalizeNewsShape(page),
           routeId: String(page.routeId ?? page.id),
-          ...resolvePostAuthorIdentity(page),
+          ...resolveMockPostAuthorIdentity(page),
           comments: hydrateCommentThread(page.comments, hydrateUserEntry),
         }))
       : [],

@@ -8,10 +8,12 @@
 import {
    FOLLOWING_USERS_DATASET,
    FOLLOWING_SUGGESTIONS_DATASET,
-} from "./following.mock";
+ } from "./following.mock";
 import http, { isMockApiMode } from "@/api/httpClient";
 import { hydrateUserEntry } from "../../user/repositories/selectors";
 import { normalizeUserShape } from "@/contracts/normalizers";
+
+const FOLLOWING_SUGGESTIONS_LIMIT = 10;
 
 /**
  * Retrieves users followed by the current user.
@@ -58,8 +60,20 @@ export function getFollowingSuggestions() {
 /**
  * Retrieves following suggestions from the backend or mock repository.
  *
- * @returns {Promise<Array<Object>>} Hydrated suggested users.
+ * In real mode it calls `GET /users/discover`, which excludes the current
+ * user and the users already followed.
+ *
+ * @returns {Promise<Array<Object>>} Suggested users.
  */
 export async function listFollowingSuggestions() {
-  return getFollowingSuggestions();
+  if (isMockApiMode("following")) {
+    return getFollowingSuggestions();
+  }
+
+  const payload = await http.get(`/users/discover?limit=${FOLLOWING_SUGGESTIONS_LIMIT}`);
+  if (!Array.isArray(payload?.items)) {
+    throw new Error("Invalid user suggestions response");
+  }
+
+  return payload.items.map(normalizeUserShape);
 }

@@ -1,4 +1,4 @@
-import { normalizeNewsShape } from "@/contracts/normalizers";
+﻿import { normalizeNewsShape } from "@/contracts/normalizers";
 
 function toObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
@@ -21,7 +21,7 @@ function normalizePostForum(forum = null) {
 }
 
 function normalizePostAuthor(author = null) {
-  const { initials: _legacyInitials, ...safeAuthor } = toObject(author);
+  const safeAuthor = toObject(author);
   if (!Object.keys(safeAuthor).length) {
     return null;
   }
@@ -31,6 +31,7 @@ function normalizePostAuthor(author = null) {
     id: String(safeAuthor.id ?? safeAuthor._id ?? safeAuthor.userId ?? ""),
     displayName: safeAuthor.displayName ?? "",
     handle: safeAuthor.handle ?? "",
+    initials: safeAuthor.initials ?? "",
     avatarUrl: safeAuthor.avatarUrl ?? null,
     isVerified: safeAuthor.isVerified ?? false,
   };
@@ -163,3 +164,4 @@ export function adaptPostEnvelopeItemToNews(item = {}) {
     forum: normalizePostForum(item.forum ?? entity.forum),
   });
 }
+

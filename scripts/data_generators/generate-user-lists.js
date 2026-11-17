@@ -1,46 +1,37 @@
-// generate-user-lists.js
-// Generates plausible user-list records for Sunreach: the lists a user creates
-// to group posts (name, description, visibility, createdByUserId) plus the
-// fields the API's ListResponse requires (defaultSort, createdAt, updatedAt).
-//
-// Design notes:
-// - createdAt is spread across 2023-08-01 .. 2026-06-01. updatedAt equals
-//   createdAt for ~50% of lists (never edited); otherwise it is later, up to
-//   2026-09-19.
-// - defaultSort is mostly "manual" (the ordering the app uses when none is
-//   requested) with a minority using another sort. Adjust DEFAULT_SORT_POOL
-//   below if the backend's enum uses different literals.
-// - generate-list-posts.js and generate-saved-lists.js read createdAt from the
-//   output of this script so their timestamps never predate their list.
-//
-// Usage:
-//   node generate-user-lists.js [count] [usersJsonPath] > user_lists.json
-
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
-import { fakerEN as F } from '@faker-js/faker';
+import crypto from 'node:crypto';
+
+const REFERENCE_END_MS = Date.parse('2026-09-19T00:00:00.000Z');
+const CREATED_FROM_MS = Date.parse('2023-08-01T00:00:00.000Z');
+const CREATED_TO_MS = Date.parse('2026-06-01T00:00:00.000Z');
 
 const N = parseInt(process.argv[2] || '12', 10);
 const USERS_PATH = process.argv[3] || 'users.json';
 
-function randomHexId(len) {
-  let s = '';
-  const chars = '0123456789abcdef';
-  for (let i = 0; i < len; i++) s += chars[Math.floor(Math.random() * chars.length)];
-  return s;
-}
-
 function loadJson(filePath) {
   try {
-    return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), filePath), 'utf8'));
-  } catch (e) {
+    let b = fs.readFileSync(path.resolve(process.cwd(), filePath));
+    let s;
+    if (b.length >= 2 && b[0] === 0xff && b[1] === 0xfe) s = b.toString('utf16le').replace(/^\uFEFF/, '');
+    else if (b.length >= 2 && b[0] === 0xfe && b[1] === 0xff) { const sw = Buffer.allocUnsafe(b.length - 2); for (let i = 2; i < b.length; i += 2) { sw[i - 2] = b[i + 1]; sw[i - 1] = b[i]; } s = sw.toString('utf16le'); }
+    else s = b.toString('utf8').replace(/^\uFEFF/, '');
+    return JSON.parse(s);
+  } catch {
     return null;
   }
 }
 
+function hashHex(input) {
+  return crypto.createHash('sha256').update(String(input)).digest('hex');
+}
+function idFromNaturalKey(key) { return hashHex(`user-list:${key}`).slice(0, 24); }
+function unitFromKey(key) { return parseInt(hashHex(key).slice(0, 8), 16) / 0xffffffff; }
+function pickByUnit(list, unit) { const idx = Math.min(list.length - 1, Math.floor(unit * list.length)); return list[idx]; }
+function dateBetween(key, fromMs, toMs) { const ms = fromMs + Math.floor(unitFromKey(key) * Math.max(1, toMs - fromMs)); return new Date(ms).toISOString(); }
+
 const users = loadJson(USERS_PATH) || [];
-const USER_IDS = users.map((u) => u._id).filter(Boolean);
-if (!USER_IDS.length) USER_IDS.push(...Array.from({ length: 10 }, () => randomHexId(24)));
+const userIds = users.map((u) => u._id).filter(Boolean).sort();
 
 const LIST_TEMPLATES = [
   ['Read Later', 'Private folder for long-form pieces I want to get back to when I have time.', 'private'],
@@ -61,39 +52,21 @@ const LIST_TEMPLATES = [
 ];
 
 const DEFAULT_SORT_POOL = ['manual', 'manual', 'manual', 'manual', 'recent', 'oldest', 'addedRecent'];
+const VALID_SORTS = new Set(['manual', 'recent', 'oldest', 'addedRecent', 'addedFirst', 'popular']);
 
-function randomCreatedAt() {
-  return F.date.between({ from: '2023-08-01T00:00:00.000Z', to: '2026-06-01T00:00:00.000Z' });
-}
-
-function randomUpdatedAt(createdAt) {
-  if (F.datatype.boolean(0.5)) return createdAt; // never edited after creation
-  return F.date.between({ from: createdAt, to: '2026-09-19T00:00:00.000Z' });
-}
-
-const usedTitles = new Set();
-const results = [];
-for (let i = 0; i < N; i++) {
-  let template;
-  do {
-    template = F.helpers.arrayElement(LIST_TEMPLATES);
-  } while (usedTitles.has(template[0]) && usedTitles.size < LIST_TEMPLATES.length);
-  usedTitles.add(template[0]);
-
+const selectedTemplates = LIST_TEMPLATES.slice(0, Math.min(N, LIST_TEMPLATES.length));
+const results = selectedTemplates.map((template, index) => {
   const [name, description, defaultVisibility] = template;
-  const createdAt = randomCreatedAt();
-  const updatedAt = randomUpdatedAt(createdAt);
-  results.push({
-    _id: randomHexId(24),
-    name,
-    description,
-    // Mostly follow the template's natural default, but flip a minority for variety.
-    visibility: F.datatype.boolean(0.8) ? defaultVisibility : (defaultVisibility === 'public' ? 'private' : 'public'),
-    defaultSort: F.helpers.arrayElement(DEFAULT_SORT_POOL),
-    createdAt: createdAt.toISOString(),
-    updatedAt: updatedAt.toISOString(),
-    createdByUserId: F.helpers.arrayElement(USER_IDS),
-  });
-}
+  const createdByUserId = userIds[index % userIds.length];
+  const naturalKey = `${createdByUserId}|${name}`;
+  const _id = idFromNaturalKey(naturalKey);
+  const createdAt = dateBetween(`created:${naturalKey}`, CREATED_FROM_MS, CREATED_TO_MS);
+  const neverEdited = unitFromKey(`edited:${naturalKey}`) < 0.5;
+  const updatedAt = neverEdited ? createdAt : dateBetween(`updated:${naturalKey}`, Date.parse(createdAt), REFERENCE_END_MS);
+  const visibility = unitFromKey(`visibility:${naturalKey}`) < 0.8 ? defaultVisibility : (defaultVisibility === 'public' ? 'private' : 'public');
+  let defaultSort = pickByUnit(DEFAULT_SORT_POOL, unitFromKey(`sort:${naturalKey}`));
+  if (!VALID_SORTS.has(defaultSort)) defaultSort = 'manual';
+  return { _id, name, description, visibility, defaultSort, createdAt, updatedAt, createdByUserId };
+});
 
-process.stdout.write(JSON.stringify(results, null, 2));
+process.stdout.write(`${JSON.stringify(results, null, 2)}\n`);

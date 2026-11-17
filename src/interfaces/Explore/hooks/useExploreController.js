@@ -12,10 +12,7 @@ import useRememberState from "@/hooks/useRememberState";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useQueryHydration from "@/hooks/useQueryHydration";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
-import {
-  SEARCH_SUGGESTION_USERS as searchSuggestionUsers,
-  listSearchPeopleResults,
-} from "@/features/search/repositories/search.repository";
+import { listSearchSuggestionUsers } from "@/features/search/repositories/search.repository";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "@/features/search/config/searchSuggestionQuickActions";
 import { buildExploreTabPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
 import { buildSearchSuggestionEntries } from "@/features/search/model/searchSuggestions";
@@ -75,7 +72,7 @@ export default function useExploreController({
   const [submittedQuery, setSubmittedQuery] = useState("");
   const [isSearchFocused, setSearchFocused] = useState(false);
   const [highlightedSuggestionIndex, setHighlightedSuggestionIndex] = useState(0);
-  const [suggestionUsers, setSuggestionUsers] = useState(searchSuggestionUsers);
+  const [suggestionUsers, setSuggestionUsers] = useState([]);
   const blurTimeoutRef = useRef(null);
   const latestStateRef = useRef({
     activeTab: initialActiveTab,
@@ -119,9 +116,9 @@ export default function useExploreController({
     let isActive = true;
 
     async function loadSuggestionUsers() {
-      const peopleResults = await listSearchPeopleResults();
+      const users = await listSearchSuggestionUsers();
       if (isActive) {
-        setSuggestionUsers(peopleResults.slice(0, 4));
+        setSuggestionUsers(users);
       }
     }
 
