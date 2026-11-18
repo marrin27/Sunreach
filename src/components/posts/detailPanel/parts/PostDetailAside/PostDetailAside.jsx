@@ -2,7 +2,7 @@ import StandardAside from "@/components/aside/StandardAside";
 import { useI18n } from "@/i18n/I18nContext";
 import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 import { useFeaturedSources } from "@/features/user";
-import { buildPostDetailAsideTrends } from "./postDetailAsideModel";
+import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
 
 /**
  * Aside for PostDetailPanel's standalone route shell.
@@ -18,13 +18,15 @@ export default function PostDetailAside({ searchClassName, onAsideSearchSubmit, 
   const { t } = useI18n();
   const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
 
+  const trendItems = useTopExploreTrends();
+
   return (
     <StandardAside
       search={{ onSubmit: onAsideSearchSubmit, className: searchClassName }}
       trend={{
         title: t("post.trendsTitle", {}, "Trends"),
         titleId: "post-detail-trends-title",
-        items: buildPostDetailAsideTrends(),
+        items: trendItems,
         onAction: () => onNavigate(NAV_DESTINATIONS.EXPLORE),
       }}
       sources={{

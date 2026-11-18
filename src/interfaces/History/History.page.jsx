@@ -45,6 +45,9 @@ export default function HistoryPage({ onNavigatePath } = {}) {
     featuredSourcesError,
     scrollContainerRef,
     topExploreTrends,
+    hasMoreHistory,
+    isLoadingMoreHistory,
+    loadMoreHistory,
   } = useHistoryController({ onNavigatePath });
 
   const hydratedHistoryTabs = useMemo(
@@ -76,6 +79,18 @@ export default function HistoryPage({ onNavigatePath } = {}) {
                 postBehaviorContract={{ ...historyPostBehaviorContract, onOpenProfile: handleOpenProfile }}
                 onEditNews={handleEditPost}
               />
+              {hasMoreHistory ? (
+                <button
+                  type="button"
+                  className={styles.showMore}
+                  onClick={loadMoreHistory}
+                  disabled={isLoadingMoreHistory}
+                >
+                  {isLoadingMoreHistory
+                    ? t("history.loadingMore", {}, "Loading…")
+                    : t("history.loadMore", {}, "Show more")}
+                </button>
+              ) : null}
             </section>
           ) : null}
           {activeTab === "people" ? (

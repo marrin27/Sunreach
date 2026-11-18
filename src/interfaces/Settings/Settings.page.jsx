@@ -1,4 +1,4 @@
-import styles from "./Settings.module.css";
+﻿import styles from "./Settings.module.css";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import SettingsAside from "./parts/SettingsAside/SettingsAside";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
@@ -7,7 +7,7 @@ import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useSettingsController } from "./hooks";
 import { useI18n } from "@/i18n/I18nContext";
 
-function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
+function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown, disabled = false }) {
   if (item.type === "select") {
     return (
       <label className={styles.selectField}>
@@ -16,6 +16,7 @@ function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
           value={item.value}
           onChange={(event) => onSelect(item.id, event.target.value)}
           aria-label={item.label}
+          disabled={disabled}
         >
           {item.options?.map((option) => (
             <option key={option.id} value={option.id}>
@@ -40,6 +41,7 @@ function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
               onClick={() => onSelect(item.id, option.id)}
               aria-pressed={item.value === option.id}
               title={option.label}
+              disabled={disabled}
             >
               {option.icon && <i className={option.icon} aria-hidden="true"></i>}
               <span>{option.label}</span>
@@ -81,6 +83,7 @@ function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
       role="switch"
       aria-checked={Boolean(item.value)}
       aria-label={item.label}
+      disabled={disabled}
     >
       <span className={styles.settingLabel}>{item.label}</span>
       <span className={`${styles.toggleTrack} ${item.value ? styles.toggleTrackActive : ""}`.trim()}>
@@ -111,6 +114,7 @@ export default function SettingsPage({ onNavigatePath } = {}) {
     topExploreTrends,
     featuredSources,
     featuredSourcesError,
+    arePreferencesEditable,
     actions,
   } = useSettingsController({ onNavigatePath });
   const headerTitle =
@@ -157,7 +161,7 @@ export default function SettingsPage({ onNavigatePath } = {}) {
             <div className={styles.detailList}>
               {activeSectionItems.map((item) => (
                 <article key={item.id} className={styles.settingItem}>
-                  <SettingsControl item={item} onToggle={actions.handleToggle} onSelect={actions.handleSelect} onOpenDrilldown={actions.handleOpenDrilldown} />
+                  <SettingsControl item={item} onToggle={actions.handleToggle} onSelect={actions.handleSelect} onOpenDrilldown={actions.handleOpenDrilldown} disabled={!arePreferencesEditable} />
                 </article>
               ))}
             </div>
@@ -168,7 +172,7 @@ export default function SettingsPage({ onNavigatePath } = {}) {
             <div className={styles.detailList}>
               {activeDrilldown.controls.map((item) => (
                 <article key={item.id} className={styles.settingItem}>
-                  <SettingsControl item={item} onToggle={actions.handleToggle} onSelect={actions.handleSelect} onOpenDrilldown={actions.handleOpenDrilldown} />
+                  <SettingsControl item={item} onToggle={actions.handleToggle} onSelect={actions.handleSelect} onOpenDrilldown={actions.handleOpenDrilldown} disabled={!arePreferencesEditable} />
                 </article>
               ))}
             </div>

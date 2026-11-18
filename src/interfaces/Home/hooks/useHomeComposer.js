@@ -1,12 +1,13 @@
 import { useCallback, useMemo } from "react";
 
+import { isMockApiMode } from "@/api/httpClient";
 import useComposerState from "./useComposerState";
 import {
   getForumsByMemberHandle,
   publishForumDraftOpinion,
   publishForumDraftPublication,
 } from "@/features/forums/repositories";
-import { createNews, getCurrentUser, publishHomeComposerDraft } from "../feature-data";
+import { createNews, createOpinion, getCurrentUser, publishHomeComposerDraft } from "../feature-data";
 /**
  * Owns Home composer visibility, presets, forum targets, and publish behavior.
  *
@@ -34,25 +35,30 @@ export default function useHomeComposer({
 }) {
   const currentUser = getCurrentUser();
 
-  const availableForumTargets = useMemo(
-    () =>
-      getForumsByMemberHandle(currentUser?.handle).map((forum) => ({
-        id: forum.id,
-        title: forum.title,
-        bannerUrl: forum.bannerUrl ?? null,
-        bannerAlt: forum.bannerAlt ?? forum.title,
-      })),
-    [currentUser?.handle]
-  );
+  const availableForumTargets = useMemo(() => {
+    // Forum targets come from mock memberships only; the real memberships
+    // endpoint is consumed by the Forums provider instead.
+    if (!isMockApiMode()) {
+      return [];
+    }
+
+    return getForumsByMemberHandle(currentUser?.handle).map((forum) => ({
+      id: forum.id,
+      title: forum.title,
+      bannerUrl: forum.bannerUrl ?? null,
+      bannerAlt: forum.bannerAlt ?? forum.title,
+    }));
+  }, [currentUser?.handle]);
 
   const handlePublishNews = useCallback(
     async (payload) => {
       const result = await publishHomeComposerDraft(payload, {
         createNews,
+        createOpinion,
         currentUser: getCurrentUser(),
         publishForumDraftOpinion,
         publishForumDraftPublication,
-        dispatchPublishedEvent: () => {
+        dispatchForumPublishedEvent: () => {
           window.dispatchEvent(new CustomEvent("forum-content-published"));
         },
       });

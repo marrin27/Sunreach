@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, useEffect } from "react";
+import { useMemo, useRef, useState, useEffect, useCallback } from "react";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
@@ -9,11 +9,12 @@ import { useUiStore } from "@/application/state/uiStore";
 import useSettingsPreferences from "./useSettingsPreferences";
 import useSettingsSectionState from "./useSettingsSectionState";
 import { useFeaturedSources } from "@/features/user";
+import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
+import { isMockApiMode } from "@/api/httpClient";
 import {
   SETTINGS_BY_SECTION,
   SETTINGS_DRILLDOWN,
   SETTINGS_MENU,
-  SETTINGS_TRENDS,
 } from "../feature-data";
 
 /**
@@ -179,10 +180,11 @@ export default function useSettingsController({ onNavigatePath } = {}) {
     };
   }, [activeDrilldownId, settingsState, t]);
 
-  const {
-    handleToggle,
-    handleSelect,
-  } = useSettingsPreferences({
+  // Preferences are not persisted by the backend in v0, so they are read-only
+  // in real mode instead of toggling values that would be lost on reload.
+  const arePreferencesEditable = isMockApiMode("settings");
+
+  const { handleToggle, handleSelect } = useSettingsPreferences({
     setSettingsState,
     setLocale,
     setTheme,
@@ -190,6 +192,28 @@ export default function useSettingsController({ onNavigatePath } = {}) {
     supportedLocales,
     settingsState,
   });
+
+  const guardedHandleToggle = useCallback(
+    (controlId) => {
+      if (!arePreferencesEditable) {
+        return;
+      }
+
+      handleToggle(controlId);
+    },
+    [arePreferencesEditable, handleToggle]
+  );
+
+  const guardedHandleSelect = useCallback(
+    (controlId, value) => {
+      if (!arePreferencesEditable) {
+        return;
+      }
+
+      handleSelect(controlId, value);
+    },
+    [arePreferencesEditable, handleSelect]
+  );
 
   const { handleSelectSection, handleBackToMenu } = useSettingsSectionState({
     setActiveSectionId,
@@ -223,16 +247,17 @@ export default function useSettingsController({ onNavigatePath } = {}) {
     activeSectionItems,
     activeDrilldown,
     activeLevel,
-    topExploreTrends: SETTINGS_TRENDS,
+    topExploreTrends: useTopExploreTrends(),
     featuredSources,
     featuredSourcesError,
+    arePreferencesEditable,
     actions: {
       handleSelectSection,
       handleOpenDrilldown,
       handleCloseDrilldown,
       handleBackToMenu,
-      handleToggle,
-      handleSelect,
+      handleToggle: guardedHandleToggle,
+      handleSelect: guardedHandleSelect,
       handleNavigate: (destination) => onNavigateSection?.(destination),
       handleAddPost: () => onRequestAddPost?.(),
       handleLogout: () => onLogout?.(),

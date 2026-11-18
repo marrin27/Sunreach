@@ -9,6 +9,7 @@ import {
 
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useI18n } from "@/i18n/I18nContext";
+import { isMockApiMode } from "@/api/httpClient";
 import {
   buildComposerDraftFromPost,
   createComposerDraft,
@@ -113,15 +114,25 @@ export function usePostComposerController({
   const isComposerModeLocked = Boolean(forumContext?.lockComposerMode && forcedComposerMode) || isEditingPreset;
   const isForumAudienceLocked = Boolean(forumContext?.lockForumAudience && forumContext?.forumId) || isEditingPreset;
 
-  const opinionTypeOptions = useMemo(
-    () => [
+  const opinionTypeOptions = useMemo(() => {
+    const options = [
       { value: "default", label: t("composer.opinionTypes.default", {}, "Sin formato"), icon: "fa-regular fa-message" },
       { value: "ama", label: t("composer.opinionTypes.ama", {}, "AMA"), icon: "fa-solid fa-microphone-lines" },
       { value: "debate", label: t("composer.opinionTypes.debate", {}, "Debate"), icon: "fa-solid fa-scale-balanced" },
-      { value: "poll", label: t("composer.opinionTypes.poll", {}, "Encuesta"), icon: "fa-solid fa-square-poll-vertical" },
-    ],
-    [t]
-  );
+    ];
+
+    // Polls have no backend representation in v0, so the option is only
+    // offered in mock mode.
+    if (isMockApiMode()) {
+      options.push({
+        value: "poll",
+        label: t("composer.opinionTypes.poll", {}, "Encuesta"),
+        icon: "fa-solid fa-square-poll-vertical",
+      });
+    }
+
+    return options;
+  }, [t]);
 
   const activeOpinionType = useMemo(
     () => opinionTypeOptions.find((opt) => opt.value === opinionType) ?? opinionTypeOptions[0],

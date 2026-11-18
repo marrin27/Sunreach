@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
+import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
 import { buildListsIndex } from "../model/listPreviewModel";
 
 /**
@@ -31,7 +31,7 @@ export default function useListsDerivedData({
   featuredSourcesError = false,
 }) {
   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+  const topExploreTrends = useTopExploreTrends();
 
   const activeList = activeListId ? listsById.get(activeListId) : null;
   const selectedNews = activeList?.news?.find((news) => news.id === selectedNewsId) ?? null;

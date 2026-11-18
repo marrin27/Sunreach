@@ -1,7 +1,30 @@
 import { useMemo } from "react";
 
-import { buildForumHomePostData, getForumById, getForumCommunicationItems, getForumNewsItems, getForumOpinionItems, getForumsForTab, getForumRoleForHandle, MAX_FORUM_RULES } from "@/features/forums/repositories";
+import {
+  buildForumHomePostData,
+  getForumById,
+  getForumCommunicationItems,
+  getForumNewsItems,
+  getForumOpinionItems,
+  getForumsForTab,
+  getForumRoleForHandle,
+  MAX_FORUM_RULES,
+} from "@/features/forums/repositories";
 import { FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
+import useForumsRepositoryData from "./useForumsRepositoryData";
+
+function filterForumsByQuery(forums, query) {
+  const normalizedQuery = String(query ?? "").trim().toLowerCase();
+  if (!normalizedQuery) {
+    return [];
+  }
+
+  return forums.filter((forum) => {
+    const title = forum.title?.toLowerCase() ?? "";
+    const description = forum.description?.toLowerCase() ?? "";
+    return title.includes(normalizedQuery) || description.includes(normalizedQuery);
+  });
+}
 
 /**
  * Derives repository-backed data needed by the Forums interface.
@@ -9,6 +32,10 @@ import { FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
  * This hook centralizes forum post projections, search results, active forum
  * detail data, user role, and bounded rules so the controller
  * does not duplicate repository reads across render branches.
+ *
+ * In real API mode the data comes from `GET /forums`, `GET /forums/{id}/posts`
+ * and `GET /posts?source=forums`. Members, rules and roles have no backend
+ * endpoint yet, so they stay empty instead of falling back to mock data.
  *
  * @param {Object} config - Derived data config.
  * @param {string} config.currentUserHandle - Current profile handle.
@@ -28,37 +55,59 @@ export default function useForumsDerivedData({
   submittedSearchQuery,
   activeForumId,
 }) {
+  const repositoryData = useForumsRepositoryData({ activeForumId });
+  const isRealMode = repositoryData.isRealMode;
+
   const forumHomePostData = useMemo(
     () => buildForumHomePostData({ currentUserHandle, activeForumPostId, nowRef: Date.now() }),
     [activeForumPostId, currentUserHandle]
   );
-  const { forumsHomeForums: forumsHomeForums, activeForumPost, postForumItems, homePostNews } = forumHomePostData;
+
+  const mockForumsHomeForums = forumHomePostData.forumsHomeForums;
+
+  const forumsHomeForums = isRealMode ? repositoryData.forums : mockForumsHomeForums;
 
   const suggestedForums = useMemo(() => {
+    if (isRealMode) {
+      return repositoryData.forums;
+    }
+
     const selectedTopic = FORUMS_TOPIC_FILTERS.find((topic) => topic.id === activeTopicFilter);
     return getForumsForTab(selectedTopic?.sourceTab ?? "for-you");
-  }, [activeTopicFilter]);
+  }, [activeTopicFilter, isRealMode, repositoryData.forums]);
 
   const forumsForSearch = activeTab === "home" || activeTab === "my-forums" ? forumsHomeForums : suggestedForums;
 
-  const searchedForums = useMemo(() => {
-    const normalizedQuery = submittedSearchQuery.trim().toLowerCase();
-    if (!normalizedQuery) {
-      return [];
+  const searchedForums = useMemo(
+    () => filterForumsByQuery(forumsForSearch, submittedSearchQuery),
+    [forumsForSearch, submittedSearchQuery]
+  );
+
+  const activeForum = useMemo(() => {
+    if (isRealMode) {
+      return (
+        repositoryData.forums.find(
+          (forum) =>
+            forum.id === activeForumId || forum.routeId === activeForumId
+        ) ?? null
+      );
     }
 
-    return forumsForSearch.filter((forum) => {
-      const title = forum.title?.toLowerCase() ?? "";
-      const description = forum.description?.toLowerCase() ?? "";
-      return title.includes(normalizedQuery) || description.includes(normalizedQuery);
-    });
-  }, [forumsForSearch, submittedSearchQuery]);
+    return getForumById(activeForumId);
+  }, [activeForumId, isRealMode, repositoryData.forums]);
 
-  const activeForum = useMemo(() => getForumById(activeForumId), [activeForumId]);
-  const activeForumOpinionItems = getForumOpinionItems(activeForumId);
-  const activeForumNews = getForumNewsItems(activeForumId);
-  const activeForumCommunications = getForumCommunicationItems(activeForumId);
-  const currentForumRole = getForumRoleForHandle(activeForumId, currentUserHandle);
+  const activeForumOpinionItems = isRealMode
+    ? repositoryData.forumOpinions
+    : getForumOpinionItems(activeForumId);
+  const activeForumNews = isRealMode
+    ? repositoryData.forumPosts
+    : getForumNewsItems(activeForumId);
+  const activeForumCommunications = isRealMode
+    ? []
+    : getForumCommunicationItems(activeForumId);
+  const currentForumRole = isRealMode
+    ? null
+    : getForumRoleForHandle(activeForumId, currentUserHandle);
   const activeForumRules = useMemo(
     () => (Array.isArray(activeForum?.rules) ? activeForum.rules.slice(0, MAX_FORUM_RULES) : []),
     [activeForum?.rules]
@@ -66,9 +115,9 @@ export default function useForumsDerivedData({
 
   return {
     forumsHomeForums,
-    activeForumPost,
-    postForumItems,
-    homePostNews,
+    activeForumPost: forumHomePostData.activeForumPost,
+    postForumItems: forumHomePostData.postForumItems,
+    homePostNews: isRealMode ? repositoryData.homePosts : forumHomePostData.homePostNews,
     suggestedForums,
     searchedForums,
     activeForum,
@@ -77,5 +126,8 @@ export default function useForumsDerivedData({
     activeForumCommunications,
     currentForumRole,
     activeForumRules,
+    isLoadingForums: repositoryData.isLoadingForums,
+    isLoadingForumPosts: repositoryData.isLoadingForumPosts,
+    forumsError: repositoryData.forumsError ?? repositoryData.homePostsError ?? repositoryData.forumPostsError,
   };
 }

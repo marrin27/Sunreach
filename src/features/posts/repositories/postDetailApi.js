@@ -1,6 +1,7 @@
 import http from "@/api/httpClient";
 import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 import { adaptPostComment } from "./postCommentAdapter";
+import { recordHistoryView } from "@/features/history/repositories/history.repository";
 
 const pendingPostDetailRequests = new Map();
 
@@ -88,7 +89,12 @@ export async function fetchPostRouteDetail(routeParams = {}) {
 
   const request = http
     .get(path, { auth: false, retryOnAuth: false })
-    .then((data) => adaptPostDetailResponse(data, routeParams));
+    .then((data) => {
+      const detail = adaptPostDetailResponse(data, routeParams);
+      // History is a side effect of opening a post: never block or fail the detail.
+      recordHistoryView(detail.entity.entityId).catch(() => {});
+      return detail;
+    });
   pendingPostDetailRequests.set(path, request);
 
   try {

@@ -1,7 +1,8 @@
 import StandardAside from "@/components/aside/StandardAside";
 import styles from "./ProfileAside.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import { buildProfileAsideTrends, mapRelatedUsers } from "./profileAsideModel";
+import { mapRelatedUsers } from "./profileAsideModel";
+import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
 
 
 /**
@@ -21,7 +22,7 @@ import { buildProfileAsideTrends, mapRelatedUsers } from "./profileAsideModel";
 export default function ProfileAside({ profile, onAsideSearchSubmit, onOpenProfile, onNavigate }) {
   const { t } = useI18n();
   const relatedUsers = mapRelatedUsers(profile);
-  const trendItems = buildProfileAsideTrends();
+  const trendItems = useTopExploreTrends();
 
   return (
     <StandardAside

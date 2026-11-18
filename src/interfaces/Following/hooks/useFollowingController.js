@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
@@ -11,7 +11,7 @@ import useFollowingPreferences from "./useFollowingPreferences";
 import useFollowingUserActions from "./useFollowingUserActions";
 import useFollowingNavigation from "./useFollowingNavigation";
 import { useFeaturedSources } from "@/features/user";
-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
+import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
 import { listFollowingUsers } from "@/features/following/repositories/following.repository";
 
 /**
@@ -101,7 +101,7 @@ export default function useFollowingController() {
     profilePreferences: preferences.profilePreferences,
   });
 
-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+  const topExploreTrends = useTopExploreTrends();
 
   const detailActions = useFollowingUserActions({
     preferences,

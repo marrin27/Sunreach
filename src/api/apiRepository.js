@@ -72,6 +72,30 @@ export async function mutateApiOrMock({
 }
 
 /**
+ * Resolves a repository deletion through the real API when enabled, otherwise
+ * through the local mock mutator.
+ *
+ * Delete endpoints answer `204 No Content`, so no payload is expected.
+ *
+ * @param {Object} config
+ * @param {string} config.path API path.
+ * @param {Function} config.mockResolver Local mock mutation resolver.
+ * @param {string} [config.domain] Mock domain override.
+ * @returns {Promise<*>} API payload or mock payload.
+ */
+export async function deleteApiOrMock({ path, mockResolver, domain } = {}) {
+  if (typeof mockResolver !== "function") {
+    throw new Error("mockResolver is required");
+  }
+
+  if (isMockApiMode(domain)) {
+    return mockResolver();
+  }
+
+  return http.delete(path);
+}
+
+/**
  * Checks whether a payload is an array.
  *
  * @param {*} value Payload candidate.

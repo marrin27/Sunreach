@@ -10,6 +10,7 @@
 export async function publishHomeComposerDraft(payload, deps = {}) {
   const {
     createNews,
+    createOpinion,
     currentUser,
     publishForumDraftOpinion,
     publishForumDraftPublication,
@@ -23,29 +24,30 @@ export async function publishHomeComposerDraft(payload, deps = {}) {
   const forumOnly = forumVisibility?.onlyInForum === true;
 
   if (payload?.mode === "opinion") {
-    const publishedAt = new Date().toISOString();
-    const createdOpinion = {
-      id: `draft-opinion-${Date.now()}`,
-      displayName: currentUser.displayName,
-      handle: currentUser.handle,
-      avatarUrl: currentUser.avatarUrl,
-      context: payload?.text ?? "",
-      publishedAt,
-      updatedAt: publishedAt,
-      format: payload?.opinion?.type ?? "default",
-      status: "active",
-      participantCount: 0,
-      comments: [],
-      stats: {
-        replies: 0,
-        retweets: 0,
-        likes: 0,
-        dislikes: 0,
-        views: 0,
-      },
-      media: payload?.media ?? [],
-      links: payload?.links ?? [],
-    };
+    const createdOpinion = createOpinion
+      ? await createOpinion(payload)
+      : {
+          id: `draft-opinion-${Date.now()}`,
+          displayName: currentUser.displayName,
+          handle: currentUser.handle,
+          avatarUrl: currentUser.avatarUrl,
+          context: payload?.text ?? "",
+          publishedAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          format: payload?.opinion?.type ?? "default",
+          status: "active",
+          participantCount: 0,
+          comments: [],
+          stats: {
+            replies: 0,
+            retweets: 0,
+            likes: 0,
+            dislikes: 0,
+            views: 0,
+          },
+          media: payload?.media ?? [],
+          links: payload?.links ?? [],
+        };
 
     if (targetForumIds.length) {
       targetForumIds.forEach((forumId) => {

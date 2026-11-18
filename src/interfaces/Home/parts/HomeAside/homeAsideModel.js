@@ -1,14 +1,3 @@
-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
-
-/**
- * Returns the standard trend items used in the Home aside .
- *
- * @returns {Array<Object>} Explore trend items.
- */
-export function buildProfileAsideTrends() {
-  return getExploreParaTiTopTrends();
-}
-
 /**
  * Maps home recommendations into aside panel items.
  *

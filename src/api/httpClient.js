@@ -203,14 +203,23 @@ const httpClient = {
   },
 
   /**
-   * Sends a DELETE request and returns the parsed JSON body when present.
+   * Sends a DELETE request.
+   *
+   * `204 No Content` and empty bodies resolve to `null` instead of failing,
+   * because delete endpoints answer without a JSON payload.
    *
    * @param {string} path Relative API path or absolute URL.
    * @param {Object} [config] Request config.
-   * @returns {Promise<Object|Array>}
+   * @returns {Promise<Object|Array|null>}
    */
   async delete(path, config = {}) {
     const response = await request(path, { ...config, method: "DELETE" });
+    const contentType = response.headers?.get ? response.headers.get("content-type") : null;
+
+    if (response.status === 204 || !contentType || !String(contentType).includes("application/json")) {
+      return null;
+    }
+
     return parseJson(response);
   },
 };

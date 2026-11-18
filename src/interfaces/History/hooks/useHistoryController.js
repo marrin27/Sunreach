@@ -3,7 +3,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
+import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
 import { HISTORY_LIMITS } from "../feature-data/history.limits";
 import { resolveUserByHandle } from "@/features/user/repositories";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
@@ -14,9 +14,7 @@ import { usePostInteraction } from "@/components/posts/behavior/context/PostInte
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import {
-  HISTORY_PEOPLE,
-  HISTORY_NEWS,
-  listHistoryNews,
+  listHistoryNewsPage,
   listHistoryPeople,
 } from "@/features/history/repositories/history.repository";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
@@ -70,8 +68,12 @@ export function useHistoryController({ onNavigatePath } = {}) {
   const routeIdentity = viewStateScope?.routeKey ?? "history";
 
   const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
-  const [historyNews, setHistoryNews] = useState(HISTORY_NEWS);
-  const [historyPeople, setHistoryPeople] = useState(HISTORY_PEOPLE);
+  const [historyNews, setHistoryNews] = useState([]);
+  const [historyPeople, setHistoryPeople] = useState([]);
+  const [historyCursor, setHistoryCursor] = useState(null);
+  const [hasMoreHistory, setHasMoreHistory] = useState(false);
+  const [isLoadingMoreHistory, setIsLoadingMoreHistory] = useState(false);
+  const [historyLoadError, setHistoryLoadError] = useState(null);
   const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
 
   const { openPostDetail } = usePostInteraction();
@@ -102,23 +104,31 @@ export function useHistoryController({ onNavigatePath } = {}) {
 
   const hydratedRouteRef = useRef(null);
   const snapshotSignatureRef = useRef(null);
-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+  const topExploreTrends = useTopExploreTrends();
 
   useEffect(() => {
     let isActive = true;
 
     async function loadHistoryData() {
-      const [nextNews, nextPeople] = await Promise.all([
-        listHistoryNews(),
-        listHistoryPeople(),
-      ]);
+      try {
+        const [nextNewsPage, nextPeople] = await Promise.all([
+          listHistoryNewsPage(),
+          listHistoryPeople(),
+        ]);
 
-      if (!isActive) {
-        return;
+        if (!isActive) {
+          return;
+        }
+
+        setHistoryNews(nextNewsPage.items);
+        setHistoryCursor(nextNewsPage.nextCursor);
+        setHasMoreHistory(nextNewsPage.hasMore);
+        setHistoryPeople(nextPeople);
+      } catch (error) {
+        if (isActive) {
+          setHistoryLoadError(error ?? new Error("Unable to load history"));
+        }
       }
-
-      setHistoryNews(nextNews);
-      setHistoryPeople(nextPeople);
     }
 
     loadHistoryData();
@@ -127,6 +137,33 @@ export function useHistoryController({ onNavigatePath } = {}) {
       isActive = false;
     };
   }, []);
+
+  const loadMoreHistory = useCallback(async () => {
+    if (!hasMoreHistory || isLoadingMoreHistory) {
+      return;
+    }
+
+    setIsLoadingMoreHistory(true);
+
+    try {
+      const nextPage = await listHistoryNewsPage({ cursor: historyCursor });
+
+      setHistoryNews((previous) => {
+        const seen = new Set(previous.map((item) => String(item.id)));
+        const appended = nextPage.items.filter(
+          (item) => !seen.has(String(item.id))
+        );
+
+        return appended.length ? [...previous, ...appended] : previous;
+      });
+      setHistoryCursor(nextPage.nextCursor);
+      setHasMoreHistory(nextPage.hasMore);
+    } catch (error) {
+      setHistoryLoadError(error ?? new Error("Unable to load more history"));
+    } finally {
+      setIsLoadingMoreHistory(false);
+    }
+  }, [hasMoreHistory, historyCursor, isLoadingMoreHistory]);
 
   useEffect(() => {
     if (hydratedRouteRef.current === routeIdentity) {
@@ -259,6 +296,10 @@ export function useHistoryController({ onNavigatePath } = {}) {
     topExploreTrends,
     featuredSources,
     featuredSourcesError,
+    hasMoreHistory,
+    isLoadingMoreHistory,
+    loadMoreHistory,
+    historyLoadError,
   };
 }
 

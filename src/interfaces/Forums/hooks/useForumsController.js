@@ -14,7 +14,7 @@ import { resolveViewStateScopeInitials } from "@/application/state/context/viewS
 import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { resolveUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
+import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
 import { useI18n } from "@/i18n/I18nContext";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import {
@@ -105,7 +105,7 @@ export default function useForumsController({
   const hydratedRouteRef = useRef(null);
 
   const currentUserHandle = useMemo(() => normalizeUserHandle(getCurrentUser()?.handle), []);
-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+  const topExploreTrends = useTopExploreTrends();
   const localizedMainTabs = useMemo(
     () =>
       FORUMS_MAIN_TABS.map((tab) => ({

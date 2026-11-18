@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useReducer } from "react";
 
+import { isMockApiMode } from "@/api/httpClient";
+
 /**
  * Manages follow and notification state for a single Profile page.
  *
@@ -61,25 +63,41 @@ export function useFollowState(profileInitialFollowing = false, profileNotificat
   );
   const { isFollowing, notificationsEnabled, isUnfollowConfirmOpen } = state;
 
+  // The backend has no follow or notification-preference endpoints in v0, so
+  // these controls are disabled in real mode instead of pretending to persist.
+  const canManageFollow = isMockApiMode("user");
+
   const handleToggleFollow = useCallback(() => {
+    if (!canManageFollow) {
+      return;
+    }
+
     if (isFollowing) {
       dispatch({ type: "REQUEST_UNFOLLOW" });
       return;
     }
     dispatch({ type: "FOLLOW" });
-  }, [isFollowing]);
+  }, [canManageFollow, isFollowing]);
 
   const handleCancelUnfollow = useCallback(() => {
     dispatch({ type: "CANCEL_UNFOLLOW" });
   }, []);
 
   const handleConfirmUnfollow = useCallback(() => {
+    if (!canManageFollow) {
+      return;
+    }
+
     dispatch({ type: "CONFIRM_UNFOLLOW" });
-  }, []);
+  }, [canManageFollow]);
 
   const handleToggleNotifications = useCallback(() => {
+    if (!canManageFollow) {
+      return;
+    }
+
     dispatch({ type: "TOGGLE_NOTIFICATIONS" });
-  }, []);
+  }, [canManageFollow]);
 
   // Reset local state when the underlying profile identity changes (new profile
   // passed via props). Uses a key-based remount at the parent for a clean slate;
@@ -96,6 +114,7 @@ export function useFollowState(profileInitialFollowing = false, profileNotificat
     isFollowing,
     notificationsEnabled,
     isUnfollowConfirmOpen,
+    canManageFollow,
     handleToggleFollow,
     handleCancelUnfollow,
     handleConfirmUnfollow,

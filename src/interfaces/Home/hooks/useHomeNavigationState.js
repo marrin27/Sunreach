@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useRef } from "react";
 
 import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useRememberState from "@/hooks/useRememberState";
@@ -7,7 +7,7 @@ import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useProfileNavigation from "@/hooks/useProfileNavigation";
 import useResolvedProfileNavigation from "@/hooks/useResolvedProfileNavigation";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
+import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
 import { clearClientAuthSession } from "@/application/auth/authSession";
 import { NAV_DESTINATIONS } from "@/application/navigation/sections";
 
@@ -69,7 +69,7 @@ export default function useHomeNavigationState({
     persist: rememberHomeState,
   });
 
-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+  const topExploreTrends = useTopExploreTrends();
 
   const { handleNavigate, handleAsideSearchSubmit } = useViewNavigationActions({
     rememberState: rememberHomeState,

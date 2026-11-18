@@ -21,6 +21,7 @@ import { formatDisplayHandle } from "@/utils/text";
  * @param {Function} props.onTabChange - Parent tab change callback.
  * @param {Function} props.onRememberState - Parent state persistence callback.
  * @param {Object} props.profile - Current profile entity.
+ * @param {string} [props.profileUserId] - Backend user id used to page the timeline.
  * @param {boolean} props.isOwnProfile - Whether this timeline belongs to the auth user.
  * @param {Function} props.onEditNews - News/opinion edit callback.
  * @param {Function} props.onOpenProfile - Profile navigation callback.
@@ -31,6 +32,7 @@ export default function ProfileTimeline({
   onTabChange,
   onRememberState,
   profile,
+  profileUserId,
   isOwnProfile: profileIsOwnProfile,
   onEditNews,
   onOpenProfile,
@@ -46,8 +48,15 @@ export default function ProfileTimeline({
     profileOpinionPostBehaviorContract,
     handleTabChange,
     handleToggleSaveList,
+    hasMoreTimeline,
+    isLoadingTimeline,
+    timelineError,
+    isLoadingOpinions,
+    opinionsError,
+    loadMoreTimeline,
   } = useProfileTimelineController({
     profile,
+    profileUserId,
     isOwnProfile: profileIsOwnProfile,
     activeTab,
     onTabChange,
@@ -206,6 +215,23 @@ export default function ProfileTimeline({
             ) : (
               <div className={timelineStyles.emptyMessage}>{t("profile.emptyActivity")}</div>
             )}
+            {hasMoreTimeline ? (
+              <button
+                type="button"
+                className={timelineStyles.showMore}
+                onClick={loadMoreTimeline}
+                disabled={isLoadingTimeline}
+              >
+                {isLoadingTimeline
+                  ? t("profile.loadingMore", {}, "Loading…")
+                  : t("profile.loadMore", {}, "Show more")}
+              </button>
+            ) : null}
+            {timelineError ? (
+              <div className={timelineStyles.emptyMessage}>
+                {t("profile.timelineError", {}, "This timeline could not be loaded.")}
+              </div>
+            ) : null}
           </section>
         ) : activeTab === "opinions" ? (
           <section
@@ -225,7 +251,13 @@ export default function ProfileTimeline({
                 onEditNews={onEditNews}
               />
             ) : (
-              <div className={timelineStyles.emptyMessage}>{t("profile.emptyActivity")}</div>
+              <div className={timelineStyles.emptyMessage}>
+                {isLoadingOpinions
+                  ? t("profile.loadingMore", {}, "Loading…")
+                  : opinionsError
+                    ? t("profile.timelineError", {}, "This timeline could not be loaded.")
+                    : t("profile.emptyActivity")}
+              </div>
             )}
           </section>
         ) : (

@@ -1,0 +1,840 @@
+--- /dev/null
++++ b/src/features/explore/hooks/useTopExploreTrends.js
+@@ -0,0 +1,36 @@
++import { useEffect, useState } from "react";
++
++import { listExploreParaTiTopTrends } from "../repositories/explore.repository";
++
++/**
++ * Loads the compact top trends shown in the asides.
++ *
++ * Starts empty and fills in once the repository resolves, so no fixture data
++ * is rendered while the real request is in flight.
++ *
++ * @param {number} [limit=3] - Maximum number of trends to load.
++ * @returns {Array<Object>} Trend records with `id`, `topic` and `meta`.
++ */
++export default function useTopExploreTrends(limit = 3) {
++  const [trends, setTrends] = useState([]);
++
++  useEffect(() => {
++    let isActive = true;
++
++    async function loadTrends() {
++      const nextTrends = await listExploreParaTiTopTrends(limit);
++
++      if (isActive) {
++        setTrends(nextTrends);
++      }
++    }
++
++    loadTrends();
++
++    return () => {
++      isActive = false;
++    };
++  }, [limit]);
++
++  return trends;
++}
+--- a/src/features/explore/repositories/explore.repository.js
++++ b/src/features/explore/repositories/explore.repository.js
+@@ -7,11 +7,43 @@
+  */
+ import { exploreTimelines as exploreTimelinesSource } from "./explore.timelines";
+ import { COMMUNITY_VOICE_BLUEPRINTS } from "./explore.communityVoices";import { resolveUserByHandle } from "../../user/repositories/selectors";
+-import {
+-  isArrayPayload,
+-  isObjectPayload,
+-  resolveApiOrMock,
+-} from "@/api/apiRepository";
++import http, { isMockApiMode } from "@/api/httpClient";
++
++const EXPLORE_DOMAIN = "explore";
++const EXPLORE_TAB_IDS = ["for-you", "international", "national", "society", "culture", "sports"];
++const EXPLORE_TIMELINES_LIMIT = 50;
++
++/**
++ * Empty timelines with one empty entry list per tab, used as the initial
++ * state while the real timelines load.
++ *
++ * @type {Record<string, { entries: Array<Object> }>}
++ */
++export const EMPTY_EXPLORE_TIMELINES = Object.fromEntries(
++  EXPLORE_TAB_IDS.map((tabId) => [tabId, { entries: [] }])
++);
++
++/**
++ * Maps a backend trend to the Explore UI trend shape.
++ *
++ * `voices` are compact profiles resolved by the backend.
++ *
++ * @param {Object} trend - Trend returned by the backend.
++ * @returns {Object} Trend with `id`, `topic`, `activity`, mentions and voices.
++ */
++function adaptApiTrendToUiTrend(trend = {}) {
++  return {
++    id: String(trend._id ?? trend.id ?? ""),
++    topic: trend.topic ?? "",
++    description: trend.description ?? "",
++    media: trend.media ?? undefined,
++    mediaAlt: trend.mediaAlt ?? undefined,
++    activity: trend.activityLabel ?? null,
++    mentionsCount: trend.mentionsCount ?? undefined,
++    mentionsUnit: trend.mentionsUnit ?? "mentions",
++    voices: Array.isArray(trend.voices) ? trend.voices : [],
++  };
++}
+ 
+ export const exploreVoiceUsers = new Proxy(
+   {},
+@@ -32,15 +64,33 @@
+ /**
+  * Retrieves Explore timelines from the backend or mock repository.
+  *
++ * In real mode it calls `GET /explore/timelines` and groups the trends by tab.
++ *
+  * @returns {Promise<Object<string, Object>>} Explore timelines by tab id.
+  */
+-export function listExploreTimelines() {
+-  return resolveApiOrMock({
+-    path: "/explore/timelines",
+-    mockResolver: getExploreTimelines,
+-    validate: isObjectPayload,
+-    domain: "explore",
++export async function listExploreTimelines() {
++  if (isMockApiMode(EXPLORE_DOMAIN)) {
++    return getExploreTimelines();
++  }
++
++  const payload = await http.get(`/explore/timelines?limit=${EXPLORE_TIMELINES_LIMIT}`);
++  if (!Array.isArray(payload?.items)) {
++    throw new Error("Invalid explore timelines response");
++  }
++
++  const timelines = Object.fromEntries(
++    EXPLORE_TAB_IDS.map((tabId) => [tabId, { entries: [] }])
++  );
++
++  payload.items.forEach((trend) => {
++    const tabId = trend.tabId;
++    if (!timelines[tabId]) {
++      timelines[tabId] = { entries: [] };
++    }
++    timelines[tabId].entries.push(adaptApiTrendToUiTrend(trend));
+   });
++
++  return timelines;
+ }
+ 
+ 
+@@ -104,13 +154,21 @@
+  * @param {number} [limit=3] Maximum number of trends to return.
+  * @returns {Promise<Array<Object>>} Compact trend records.
+  */
+-export function listExploreParaTiTopTrends(limit = 3) {
+-  return resolveApiOrMock({
+-    path: `/explore/top-trends?limit=${encodeURIComponent(limit)}`,
+-    mockResolver: () => getExploreParaTiTopTrends(limit),
+-    validate: isArrayPayload,
+-    domain: "explore",
+-  });
++export async function listExploreParaTiTopTrends(limit = 3) {
++  if (isMockApiMode(EXPLORE_DOMAIN)) {
++    return getExploreParaTiTopTrends(limit);
++  }
++
++  const payload = await http.get(`/explore/top-trends?limit=${encodeURIComponent(limit)}`);
++  if (!Array.isArray(payload?.items)) {
++    throw new Error("Invalid top trends response");
++  }
++
++  return payload.items.map((trend) => ({
++    id: String(trend._id ?? trend.id ?? ""),
++    topic: trend.topic ?? "",
++    meta: trend.activityLabel ?? trend.description ?? "",
++  }));
+ }
+ 
+ export const exploreTimelines = exploreTimelinesSource;
+--- a/src/features/history/repositories/history.repository.js
++++ b/src/features/history/repositories/history.repository.js
+@@ -5,7 +5,13 @@
+ } from "./history.mock";
+ import { hydrateUserEntry } from "../../user/repositories/selectors";
+ import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
++import http, { isMockApiMode } from "@/api/httpClient";
+ import { filterPublicPosts } from "@/features/posts/model/postVisibility";
++import { hydrateNews } from "@/features/posts/entities/news/hydration";
++import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
++
++const HISTORY_DOMAIN = "history";
++const HISTORY_PAGE_LIMIT = 50;
+ 
+ /**
+  * Hydrates a user-backed history entry.
+@@ -66,15 +72,43 @@
+ /**
+  * Retrieves history news from the backend or mock repository.
+  *
++ * In real mode it calls `GET /history`, newest view first. Entries whose post
++ * is no longer visible come back with `post: null` and are left out.
++ *
+  * @returns {Promise<Array<Object>>} History news entries.
+  */
+-export function listHistoryNews() {
+-  return resolveApiOrMock({
+-    path: "/history/news",
+-    mockResolver: getHistoryNews,
+-    validate: isArrayPayload,
+-    domain: "history",
+-  }).then(filterPublicPosts);
++export async function listHistoryNews() {
++  if (isMockApiMode(HISTORY_DOMAIN)) {
++    return filterPublicPosts(getHistoryNews());
++  }
++
++  const payload = await http.get(`/history?limit=${HISTORY_PAGE_LIMIT}`);
++  if (!Array.isArray(payload?.items)) {
++    throw new Error("Invalid history response");
++  }
++
++  return filterPublicPosts(
++    payload.items
++      .filter((entry) => entry?.post)
++      .map((entry) => hydrateNews(adaptPostEnvelopeItemToNews(entry.post)))
++  );
++}
++
++/**
++ * Records that the authenticated user viewed a post.
++ *
++ * It does nothing in mock mode. Callers should not wait for it or fail when
++ * it fails, because history is a side effect of opening a post.
++ *
++ * @param {string|number} postId - Post `_id` (the envelope `entityId`).
++ * @returns {Promise<void>}
++ */
++export async function recordHistoryView(postId) {
++  if (isMockApiMode(HISTORY_DOMAIN) || !postId) {
++    return;
++  }
++
++  await http.post("/history", { postId: String(postId) });
+ }
+ 
+ /**
+@@ -89,15 +123,17 @@
+ /**
+  * Retrieves history people from the backend or mock repository.
+  *
++ * The backend history only records viewed posts, so in real mode there are no
++ * viewed people.
++ *
+  * @returns {Promise<Array<Object>>} Recently viewed user entries.
+  */
+-export function listHistoryPeople() {
+-  return resolveApiOrMock({
+-    path: "/history/people",
+-    mockResolver: getHistoryPeople,
+-    validate: isArrayPayload,
+-    domain: "history",
+-  });
++export async function listHistoryPeople() {
++  if (isMockApiMode(HISTORY_DOMAIN)) {
++    return getHistoryPeople();
++  }
++
++  return [];
+ }
+ 
+ /**
+--- a/src/features/notifications/repositories/notification.repository.js
++++ b/src/features/notifications/repositories/notification.repository.js
+@@ -17,10 +17,87 @@
+ } from "./notification.mock";
+ import { hydrateUserCollection } from "@/contracts/hydration";
+ import { normalizeNotificationShape } from "@/contracts/normalizers";
+-import { isArrayPayload, resolveApiOrMock } from "@/api/apiRepository";
++import http, { isMockApiMode } from "@/api/httpClient";
+ import { resolveUserByHandle, hydrateUserEntry } from "../../user/repositories/selectors";
+ import { resolveOccurredAt } from "@/contracts/dateResolution";
+ import { filterPublicPosts, isPublicPost } from "@/features/posts/model/postVisibility";
++import { hydrateNews } from "@/features/posts/entities/news/hydration";
++import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
++
++const NOTIFICATIONS_DOMAIN = "notifications";
++const NOTIFICATIONS_PAGE_LIMIT = 50;
++
++let pendingNotificationRecords = null;
++
++/**
++ * Maps a backend notification to a notification record plus its news target.
++ *
++ * Identity comes from the payload: the reply author for replies, the actor for
++ * forum notifications and the post author otherwise. The occurrence date falls
++ * back to the reply date and then to the post publication date, because the
++ * seeded notifications may not carry one.
++ *
++ * @param {Object} item - Notification returned by the backend.
++ * @returns {{notification: Object, news: Object|null}} Notification and news.
++ */
++function adaptApiNotification(item = {}) {
++  const source = item.source ?? {};
++  const news = item.post ? hydrateNews(adaptPostEnvelopeItemToNews(item.post)) : null;
++  const reply = item.reply ?? null;
++  const isReply = source.kind === "reply";
++  const isForums = item.type === "forums";
++  const newsPerson = news
++    ? { handle: news.handle, displayName: news.displayName, avatarUrl: news.avatarUrl }
++    : null;
++  const person = isReply
++    ? reply?.author
++    : isForums
++      ? (item.actor ?? newsPerson)
++      : (newsPerson ?? item.actor);
++
++  const notification = normalizeNotificationShape({
++    id: item._id ?? item.id,
++    type: item.type,
++    handle: person?.handle,
++    displayName: person?.displayName ?? "",
++    initials: person?.initials ?? "",
++    avatarUrl: person?.avatarUrl ?? null,
++    occurredAt: item.occurredAt ?? reply?.createdAt ?? news?.publishedAt ?? null,
++    eventText: item.eventText,
++    contentText: isReply ? reply?.text : news?.text,
++    targetNewsId: isForums ? null : (news?.id ?? null),
++    ...(isReply ? { targetCommentId: source.commentId ?? null } : {}),
++  });
++
++  return { notification, news };
++}
++
++/**
++ * Loads the notifications of the user once for concurrent callers.
++ *
++ * Items and news are read from the same response, so requests made in the same
++ * tick share one `GET /notifications`.
++ *
++ * @returns {Promise<Array<{notification: Object, news: Object|null}>>}
++ */
++function fetchNotificationRecords() {
++  if (!pendingNotificationRecords) {
++    pendingNotificationRecords = http
++      .get(`/notifications?limit=${NOTIFICATIONS_PAGE_LIMIT}`)
++      .then((payload) => {
++        if (!Array.isArray(payload?.items)) {
++          throw new Error("Invalid notifications response");
++        }
++
++        return payload.items.map(adaptApiNotification);
++      })
++      .finally(() => {
++        pendingNotificationRecords = null;
++      });
++  }
++
++  return pendingNotificationRecords;
++}
+ 
+ /**
+  * Finds a news item by id in a provided collection.
+@@ -177,15 +254,26 @@
+ /**
+  * Retrieves notification-linked news from the backend or mock repository.
+  *
++ * In real mode the news are the posts of the notifications returned by
++ * `GET /notifications`.
++ *
+  * @returns {Promise<Array<Object>>} Notification news pool.
+  */
+-export function listNotificationNews() {
+-  return resolveApiOrMock({
+-    path: "/notifications/news",
+-    mockResolver: getNotificationNews,
+-    validate: isArrayPayload,
+-    domain: "notifications",
+-  }).then(filterPublicPosts);
++export async function listNotificationNews() {
++  if (isMockApiMode(NOTIFICATIONS_DOMAIN)) {
++    return filterPublicPosts(getNotificationNews());
++  }
++
++  const records = await fetchNotificationRecords();
++  const newsById = new Map();
++
++  records.forEach(({ news }) => {
++    if (news) {
++      newsById.set(String(news.id), news);
++    }
++  });
++
++  return filterPublicPosts([...newsById.values()]);
+ }
+ 
+ /**
+@@ -204,15 +292,19 @@
+ /**
+  * Retrieves notifications from the backend or mock repository.
+  *
++ * In real mode it calls `GET /notifications` (read-only, newest first) and
++ * keeps only the notifications that point to navigable content.
++ *
+  * @returns {Promise<Array<Object>>} Hydrated notification records.
+  */
+-export function listNotificationItems() {
+-  return resolveApiOrMock({
+-    path: "/notifications",
+-    mockResolver: getNotificationItems,
+-    validate: isArrayPayload,
+-    domain: "notifications",
+-  });
++export async function listNotificationItems() {
++  if (isMockApiMode(NOTIFICATIONS_DOMAIN)) {
++    return getNotificationItems();
++  }
++
++  const records = await fetchNotificationRecords();
++
++  return records.map(({ notification }) => notification).filter(isNotificationValid);
+ }
+ 
+ /**
+@@ -240,15 +332,28 @@
+ /**
+  * Retrieves notification source users from the backend or mock repository.
+  *
++ * In real mode they are the backend featured sources.
++ *
+  * @returns {Promise<Array<Object>>} Hydrated notification source entries.
+  */
+-export function listNotificationSources() {
+-  return resolveApiOrMock({
+-    path: "/notifications/sources",
+-    mockResolver: getNotificationSources,
+-    validate: isArrayPayload,
+-    domain: "notifications",
+-  });
++export async function listNotificationSources() {
++  if (isMockApiMode(NOTIFICATIONS_DOMAIN)) {
++    return getNotificationSources();
++  }
++
++  const payload = await http.get("/featured-sources");
++  if (!Array.isArray(payload)) {
++    throw new Error("Invalid notification sources response");
++  }
++
++  return payload.map((source) => ({
++    id: String(source.id ?? ""),
++    displayName: source.displayName ?? "",
++    handle: String(source.handle ?? "").replace(/^@/, ""),
++    initials: source.initials ?? "",
++    avatarUrl: source.avatarUrl ?? null,
++    bio: source.bio ?? "",
++  }));
+ }
+ 
+ /**
+--- a/src/features/posts/repositories/postDetailApi.js
++++ b/src/features/posts/repositories/postDetailApi.js
+@@ -1,6 +1,7 @@
+ import http from "@/api/httpClient";
+ import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
+ import { adaptPostComment } from "./postCommentAdapter";
++import { recordHistoryView } from "@/features/history/repositories/history.repository";
+ 
+ const pendingPostDetailRequests = new Map();
+ 
+@@ -88,7 +89,12 @@
+ 
+   const request = http
+     .get(path, { auth: false, retryOnAuth: false })
+-    .then((data) => adaptPostDetailResponse(data, routeParams));
++    .then((data) => {
++      const detail = adaptPostDetailResponse(data, routeParams);
++      // History is a side effect of opening a post: never block or fail the detail.
++      recordHistoryView(detail.entity.entityId).catch(() => {});
++      return detail;
++    });
+   pendingPostDetailRequests.set(path, request);
+ 
+   try {
+--- a/src/interfaces/Explore/ExploreDataProvider.jsx
++++ b/src/interfaces/Explore/ExploreDataProvider.jsx
+@@ -7,12 +7,12 @@
+ } from "react";
+ 
+ import {
+-  exploreTimelines as INITIAL_EXPLORE_TIMELINES,
++  EMPTY_EXPLORE_TIMELINES,
+   listExploreTimelines,
+ } from "@/features/explore/repositories/explore.repository";
+ 
+ const defaultExploreData = {
+-  exploreTimelines: INITIAL_EXPLORE_TIMELINES,
++  exploreTimelines: EMPTY_EXPLORE_TIMELINES,
+   isLoading: false,
+   refresh: async () => {},
+ };
+@@ -29,7 +29,7 @@
+  */
+ export function ExploreDataProvider({ children }) {
+   const [exploreTimelines, setExploreTimelines] = useState(
+-    INITIAL_EXPLORE_TIMELINES
++    EMPTY_EXPLORE_TIMELINES
+   );
+   const [isLoading, setIsLoading] = useState(true);
+ 
+@@ -37,14 +37,19 @@
+     let isActive = true;
+ 
+     async function loadExploreData() {
+-      const nextTimelines = await listExploreTimelines();
++      try {
++        const nextTimelines = await listExploreTimelines();
+ 
+-      if (!isActive) {
+-        return;
++        if (!isActive) {
++          return;
++        }
++
++        setExploreTimelines(nextTimelines);
++      } finally {
++        if (isActive) {
++          setIsLoading(false);
++        }
+       }
+-
+-      setExploreTimelines(nextTimelines);
+-      setIsLoading(false);
+     }
+ 
+     loadExploreData();
+--- a/src/interfaces/Explore/TrendDetail/TrendDetail.page.jsx
++++ b/src/interfaces/Explore/TrendDetail/TrendDetail.page.jsx
+@@ -40,6 +40,7 @@
+     handleLogout,
+     handleNavigate,
+     handleProfileOpen,
++    isLoadingTrend,
+     orderedNews,
+     resolvedTrend,
+     scrollAreaRef,
+@@ -71,7 +72,11 @@
+           />
+           <div className={styles.headerContent}>
+             <h1 className={styles.detailTitle}>
+-              {resolvedTrend ? resolvedTrend.topic : t("explore.trendNotFoundTitle", {}, "Trend not found")}
++              {resolvedTrend
++                ? resolvedTrend.topic
++                : isLoadingTrend
++                  ? ""
++                  : t("explore.trendNotFoundTitle", {}, "Trend not found")}
+             </h1>
+             {resolvedTrend ? (
+               <div className={styles.detailMeta}>
+@@ -89,7 +94,7 @@
+               <p key={`${resolvedTrend.id}-paragraph-${index}`}>{paragraph}</p>
+             ))}
+           </div>
+-        ) : (
++        ) : isLoadingTrend ? null : (
+           <p className={styles.detailBodyFallback}>
+             {t("explore.trendNotFoundMessage", {}, "We couldn't find information about the selected trend.")}
+           </p>
+--- a/src/interfaces/Explore/TrendDetail/feature-data/trendDetail.news.js
++++ b/src/interfaces/Explore/TrendDetail/feature-data/trendDetail.news.js
+@@ -3,6 +3,8 @@
+   listPostDocuments,
+ } from "@/features/posts/repositories";
+ import { isPublicPost } from "@/features/posts/model/postVisibility";
++import { isMockApiMode } from "@/api/httpClient";
++import { listSearchNewsResults } from "@/features/search/repositories/search.repository";
+ 
+ /**
+  * Builds a deterministic numeric seed from a trend identifier.
+@@ -63,3 +65,35 @@
+     };
+   }).filter(Boolean);
+ }
++
++/**
++ * Loads the conversation posts of a trend.
++ *
++ * In real mode the trend topic is used as a news search, because the backend
++ * has no relation between trends and posts. The first post inherits the trend
++ * media, like the mock projection does.
++ *
++ * @param {Object|null|undefined} trend Trend descriptor from Explore data.
++ * @returns {Promise<Array<Object>>} News rows for the trend.
++ */
++export async function loadTrendNews(trend) {
++  if (!trend) {
++    return [];
++  }
++
++  if (isMockApiMode("explore")) {
++    return buildTrendNews(trend);
++  }
++
++  const news = await listSearchNewsResults({ query: trend.topic });
++
++  return news.map((item, position) =>
++    position === 0
++      ? {
++          ...item,
++          media: trend.media ?? item.media ?? null,
++          mediaAlt: trend.mediaAlt ?? item.mediaAlt ?? null,
++        }
++      : item
++  );
++}
+--- a/src/interfaces/Explore/TrendDetail/hooks/useTrendDetailController.js
++++ b/src/interfaces/Explore/TrendDetail/hooks/useTrendDetailController.js
+@@ -15,7 +15,7 @@
+   formatTrendActivityLabel,
+   resolveTrendUpdatedAt,
+ } from "../../feature-data/explore.trends";
+-import { buildTrendNews } from "../feature-data/trendDetail.news";
++import { loadTrendNews } from "../feature-data/trendDetail.news";
+ import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
+ import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
+ import useViewSnapshot from "@/hooks/useViewSnapshot";
+@@ -65,7 +65,7 @@
+   const { openPostDetail } = usePostInteraction();
+   const contentRegionRef = useRef(null);
+   const asideRef = useRef(null);
+-  const { exploreTimelines } = useExploreData();
++  const { exploreTimelines, isLoading: isLoadingTimelines } = useExploreData();
+   const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
+   const scrollAreaRef = useRef(null);
+ 
+@@ -84,7 +84,7 @@
+     }
+ 
+     const voiceUsers = (trendContext.trend.voices ?? [])
+-      .map((id) => exploreVoiceUsers[id])
++      .map((voice) => (typeof voice === "string" ? exploreVoiceUsers[voice] : voice))
+       .filter(Boolean);
+ 
+     return {
+@@ -92,10 +92,25 @@
+       voiceUsers,
+     };
+   }, [trendContext]);
+-const trendNews = useMemo(
+-    () => buildTrendNews(resolvedTrend).slice(0, EXPLORE_LIMITS.trendDetailMaxNews),
+-    [resolvedTrend]
+-  );
++  const [trendNews, setTrendNews] = useState([]);
++
++  useEffect(() => {
++    let isActive = true;
++
++    async function loadNews() {
++      const news = await loadTrendNews(resolvedTrend);
++
++      if (isActive) {
++        setTrendNews(news.slice(0, EXPLORE_LIMITS.trendDetailMaxNews));
++      }
++    }
++
++    loadNews();
++
++    return () => {
++      isActive = false;
++    };
++  }, [resolvedTrend]);
+ 
+   const { buildSnapshot, didRememberRef } = useViewSnapshot({
+     scrollContainerRef: scrollAreaRef,
+@@ -207,6 +222,7 @@
+     handleLogout,
+     handleNavigate,
+     handleProfileOpen,
++    isLoadingTrend: isLoadingTimelines && !resolvedTrend,
+     orderedNews,
+     resolvedTrend,
+     scrollAreaRef,
+--- a/src/interfaces/Following/hooks/useFollowingController.js
++++ b/src/interfaces/Following/hooks/useFollowingController.js
+@@ -1,4 +1,4 @@
+-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
++import { useCallback, useEffect, useRef, useState } from "react";
+ 
+ import { useAppShell } from "@/application/appShell/context/AppShellContext";
+ import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
+@@ -11,7 +11,7 @@
+ import useFollowingUserActions from "./useFollowingUserActions";
+ import useFollowingNavigation from "./useFollowingNavigation";
+ import { useFeaturedSources } from "@/features/user";
+-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
++import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
+ import { listFollowingUsers } from "@/features/following/repositories/following.repository";
+ 
+ /**
+@@ -101,7 +101,7 @@
+     profilePreferences: preferences.profilePreferences,
+   });
+ 
+-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
++  const topExploreTrends = useTopExploreTrends();
+ 
+   const detailActions = useFollowingUserActions({
+     preferences,
+--- a/src/interfaces/Forums/hooks/useForumsController.js
++++ b/src/interfaces/Forums/hooks/useForumsController.js
+@@ -14,7 +14,7 @@
+ import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+ import { getCurrentUser } from "@/features/user/repositories/currentUser";
+ import { resolveUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
+-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
++import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
+ import { useI18n } from "@/i18n/I18nContext";
+ import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
+ import {
+@@ -105,7 +105,7 @@
+   const hydratedRouteRef = useRef(null);
+ 
+   const currentUserHandle = useMemo(() => normalizeUserHandle(getCurrentUser()?.handle), []);
+-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
++  const topExploreTrends = useTopExploreTrends();
+   const localizedMainTabs = useMemo(
+     () =>
+       FORUMS_MAIN_TABS.map((tab) => ({
+--- a/src/interfaces/History/hooks/useHistoryController.js
++++ b/src/interfaces/History/hooks/useHistoryController.js
+@@ -3,7 +3,7 @@
+  */
+ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+ 
+-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
++import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
+ import { HISTORY_LIMITS } from "../feature-data/history.limits";
+ import { resolveUserByHandle } from "@/features/user/repositories";
+ import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
+@@ -14,8 +14,6 @@
+ import { useAppShell } from "@/application/appShell/context/AppShellContext";
+ import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
+ import {
+-  HISTORY_PEOPLE,
+-  HISTORY_NEWS,
+   listHistoryNews,
+   listHistoryPeople,
+ } from "@/features/history/repositories/history.repository";
+@@ -70,8 +68,8 @@
+   const routeIdentity = viewStateScope?.routeKey ?? "history";
+ 
+   const [activeTab, setActiveTab] = useState(resolvedInitialActiveTab);
+-  const [historyNews, setHistoryNews] = useState(HISTORY_NEWS);
+-  const [historyPeople, setHistoryPeople] = useState(HISTORY_PEOPLE);
++  const [historyNews, setHistoryNews] = useState([]);
++  const [historyPeople, setHistoryPeople] = useState([]);
+   const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
+ 
+   const { openPostDetail } = usePostInteraction();
+@@ -102,7 +100,7 @@
+ 
+   const hydratedRouteRef = useRef(null);
+   const snapshotSignatureRef = useRef(null);
+-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
++  const topExploreTrends = useTopExploreTrends();
+ 
+   useEffect(() => {
+     let isActive = true;
+--- a/src/interfaces/Home/hooks/useHomeNavigationState.js
++++ b/src/interfaces/Home/hooks/useHomeNavigationState.js
+@@ -1,4 +1,4 @@
+-import { useCallback, useMemo, useRef } from "react";
++import { useCallback, useRef } from "react";
+ 
+ import { useScrollRestore } from "@/hooks/useScrollRestore";
+ import useRememberState from "@/hooks/useRememberState";
+@@ -7,7 +7,7 @@
+ import useProfileNavigation from "@/hooks/useProfileNavigation";
+ import useResolvedProfileNavigation from "@/hooks/useResolvedProfileNavigation";
+ import useViewNavigationActions from "@/hooks/useViewNavigationActions";
+-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
++import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
+ import { clearClientAuthSession } from "@/application/auth/authSession";
+ import { NAV_DESTINATIONS } from "@/application/navigation/sections";
+ 
+@@ -69,7 +69,7 @@
+     persist: rememberHomeState,
+   });
+ 
+-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
++  const topExploreTrends = useTopExploreTrends();
+ 
+   const { handleNavigate, handleAsideSearchSubmit } = useViewNavigationActions({
+     rememberState: rememberHomeState,
+--- a/src/interfaces/Home/parts/HomeAside/homeAsideModel.js
++++ b/src/interfaces/Home/parts/HomeAside/homeAsideModel.js
+@@ -1,14 +1,3 @@
+-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
+-
+-/**
+- * Returns the standard trend items used in the Home aside .
+- *
+- * @returns {Array<Object>} Explore trend items.
+- */
+-export function buildProfileAsideTrends() {
+-  return getExploreParaTiTopTrends();
+-}
+-
+ /**
+  * Maps home recommendations into aside panel items.
+  *
+--- a/src/interfaces/Lists/hooks/useListsDerivedData.js
++++ b/src/interfaces/Lists/hooks/useListsDerivedData.js
+@@ -1,6 +1,6 @@
+ import { useMemo } from "react";
+ 
+-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
++import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
+ import { buildListsIndex } from "../model/listPreviewModel";
+ 
+ /**
+@@ -31,7 +31,7 @@
+   featuredSourcesError = false,
+ }) {
+   const listsById = useMemo(() => buildListsIndex(lists), [lists]);
+-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
++  const topExploreTrends = useTopExploreTrends();
+ 
+   const activeList = activeListId ? listsById.get(activeListId) : null;
+   const selectedNews = activeList?.news?.find((news) => news.id === selectedNewsId) ?? null;
+--- a/src/interfaces/Notifications/hooks/useNotificationsDerivedData.js
++++ b/src/interfaces/Notifications/hooks/useNotificationsDerivedData.js
+@@ -1,10 +1,7 @@
+ import { useEffect, useMemo, useState } from "react";
+ 
+-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
++import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
+ import {
+-  NOTIFICATION_ITEMS,
+-  NOTIFICATION_NEWS,
+-  NOTIFICATION_SOURCES,
+   listNotificationItems,
+   listNotificationNews,
+   listNotificationSources,
+@@ -26,12 +23,12 @@
+  * @returns {{newsById: Map<string, Object>, filteredNotifications: Array<Object>, topExploreTrends: Array<Object>, notificationSources: Array<Object>}} Derived notification data.
+  */
+ export default function useNotificationsDerivedData({ activeTab }) {
+-  const [notificationNews, setNotificationNews] = useState(NOTIFICATION_NEWS);
+-  const [notificationItems, setNotificationItems] = useState(NOTIFICATION_ITEMS);
+-  const [notificationSources, setNotificationSources] = useState(NOTIFICATION_SOURCES);
++  const [notificationNews, setNotificationNews] = useState([]);
++  const [notificationItems, setNotificationItems] = useState([]);
++  const [notificationSources, setNotificationSources] = useState([]);
+   const newsById = useMemo(() => buildNewsById(notificationNews), [notificationNews]);
+   const timeReference = useMemo(() => Date.now(), []);
+-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
++  const topExploreTrends = useTopExploreTrends();
+ 
+   useEffect(() => {
+     let isActive = true;

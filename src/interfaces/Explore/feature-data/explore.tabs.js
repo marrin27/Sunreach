@@ -7,11 +7,19 @@
  *
  * @type {Array<Object>}
  */
-export const EXPLORE_TABS = [
-  { id: "for-you", labelKey: "explore.tabs.forYou" },
-  { id: "international", labelKey: "explore.tabs.international" },
-  { id: "national", labelKey: "explore.tabs.national" },
-  { id: "society", labelKey: "explore.tabs.society" },
-  { id: "culture", labelKey: "explore.tabs.culture" },
-  { id: "sports", labelKey: "explore.tabs.sports" },
-];
+import { EXPLORE_TAB_IDS } from "@/features/explore/model/exploreTabs";
+
+const EXPLORE_TAB_LABEL_KEYS = {
+  "for-you": "explore.tabs.forYou",
+  sports: "explore.tabs.sports",
+  culture: "explore.tabs.culture",
+  tech: "explore.tabs.tech",
+  business: "explore.tabs.business",
+  health: "explore.tabs.health",
+  world: "explore.tabs.world",
+};
+
+export const EXPLORE_TABS = EXPLORE_TAB_IDS.map((id) => ({
+  id,
+  labelKey: EXPLORE_TAB_LABEL_KEYS[id] ?? `explore.tabs.${id}`,
+}));

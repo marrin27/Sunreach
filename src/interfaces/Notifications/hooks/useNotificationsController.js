@@ -58,8 +58,16 @@ export default function useNotificationsController() {
     hydratedRouteRef.current = routeIdentity;
   }, [resolvedInitialActiveTab, routeIdentity]);
 
-  const { newsById, filteredNotifications, topExploreTrends, notificationSources } =
-    useNotificationsDerivedData({ activeTab });
+  const {
+    newsById,
+    filteredNotifications,
+    topExploreTrends,
+    notificationSources,
+    hasMoreNotifications,
+    isLoadingMore,
+    loadMoreNotifications,
+    loadError,
+  } = useNotificationsDerivedData({ activeTab });
 
   const { rememberState, didRememberRef } = useScrollRestore({
     scrollContainerRef,
@@ -157,6 +165,10 @@ export default function useNotificationsController() {
     seenNotificationIds,
     topExploreTrends,
     notificationSources,
+    hasMoreNotifications,
+    isLoadingMore,
+    loadMoreNotifications,
+    loadError,
     navigation,
     detailActions: {
       handleOpenNotification,

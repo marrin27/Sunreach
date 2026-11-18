@@ -22,6 +22,10 @@ const notifications = {
   emptyIconAria: "Notificaciones",
   exploreTopics: "Explorar temas",
   backToNotifications: "Volver a notificaciones",
+  loadMore: "Mostrar más",
+  loadingMore: "Cargando…",
+  errorTitle: "No se pudieron cargar las notificaciones.",
+  errorDescription: "Vuelve a intentarlo más tarde para ver tu actividad reciente.",
   events: {
     subscriptions: "Nueva publicación",
     replies: "Respondió a tu comentario",

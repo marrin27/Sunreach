@@ -18,6 +18,8 @@ import { formatDisplayHandle } from "@/utils/text";
  * @param {boolean} props.isOwnProfile - Whether the profile belongs to the current user.
  * @param {boolean} props.isFollowing - Current follow state.
  * @param {boolean} props.notificationsEnabled - Current notification state.
+ * @param {boolean} [props.canManageFollow=true] - Whether follow and notification
+ * controls are available (disabled in real API mode, which has no endpoints).
  * @param {Array<Object>} props.profileMenuItems - Secondary menu items.
  * @param {boolean} props.hasProfileTags - Whether highlight tags exist.
  * @param {Array<string>} props.profileTags - Highlight tags.
@@ -41,6 +43,7 @@ export default function ProfileHeader({
   isOwnProfile,
   isFollowing,
   notificationsEnabled,
+  canManageFollow = true,
   profileMenuItems,
   hasProfileTags,
   profileTags,
@@ -126,7 +129,7 @@ export default function ProfileHeader({
               >
                 <i className="fa-solid fa-pen" aria-hidden="true"></i> {t("profile.editProfile", {}, "Edit profile")}
               </button>
-            ) : (
+            ) : canManageFollow ? (
               <ProfileActionGroup
                 notificationsEnabled={notificationsEnabled}
                 onToggleNotifications={onToggleNotifications}
@@ -142,7 +145,7 @@ export default function ProfileHeader({
                      : t("profile.followAria", { name: profileDisplayName }, `Follow ${profileDisplayName}`)
                 }
               />
-            )}
+            ) : null}
           </div>
         </div>
 

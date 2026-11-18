@@ -22,6 +22,10 @@ const notifications = {
   emptyIconAria: "Notifications",
   exploreTopics: "Explore topics",
   backToNotifications: "Back to notifications",
+  loadMore: "Show more",
+  loadingMore: "Loading…",
+  errorTitle: "Notifications could not be loaded.",
+  errorDescription: "Try again later to see your latest activity.",
   events: {
     subscriptions: "New post",
     replies: "Replied to your comment",

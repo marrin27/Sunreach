@@ -1,11 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { getExploreParaTiTopTrends } from "@/features/explore/repositories/explore.repository";
+import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
 import {
-  NOTIFICATION_ITEMS,
-  NOTIFICATION_NEWS,
-  NOTIFICATION_SOURCES,
-  listNotificationItems,
+  listNotificationItemsPage,
   listNotificationNews,
   listNotificationSources,
 } from "@/features/notifications/repositories/notification.repository";
@@ -19,37 +16,51 @@ import {
  * Builds memoized notification view data for the active tab.
  *
  * The time reference is captured once per mount so relative notification labels
- * stay stable while the user scrolls or opens detail panels.
+ * stay stable while the user scrolls or opens detail panels. Notifications are
+ * loaded page by page with the backend cursor; `loadMoreNotifications` appends
+ * the next page instead of replacing the list.
  *
  * @param {Object} options - Derived data inputs.
  * @param {string} options.activeTab - Current notification tab id.
- * @returns {{newsById: Map<string, Object>, filteredNotifications: Array<Object>, topExploreTrends: Array<Object>, notificationSources: Array<Object>}} Derived notification data.
+ * @returns {Object} Derived notification data, pagination state and loader.
  */
 export default function useNotificationsDerivedData({ activeTab }) {
-  const [notificationNews, setNotificationNews] = useState(NOTIFICATION_NEWS);
-  const [notificationItems, setNotificationItems] = useState(NOTIFICATION_ITEMS);
-  const [notificationSources, setNotificationSources] = useState(NOTIFICATION_SOURCES);
+  const [notificationNews, setNotificationNews] = useState([]);
+  const [notificationItems, setNotificationItems] = useState([]);
+  const [notificationSources, setNotificationSources] = useState([]);
+  const [nextCursor, setNextCursor] = useState(null);
+  const [hasMoreNotifications, setHasMoreNotifications] = useState(false);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [loadError, setLoadError] = useState(null);
   const newsById = useMemo(() => buildNewsById(notificationNews), [notificationNews]);
   const timeReference = useMemo(() => Date.now(), []);
-  const topExploreTrends = useMemo(() => getExploreParaTiTopTrends(), []);
+  const topExploreTrends = useTopExploreTrends();
 
   useEffect(() => {
     let isActive = true;
 
     async function loadNotificationsData() {
-      const [nextNews, nextItems, nextSources] = await Promise.all([
-        listNotificationNews(),
-        listNotificationItems(),
-        listNotificationSources(),
-      ]);
+      try {
+        const [nextNews, nextPage, nextSources] = await Promise.all([
+          listNotificationNews(),
+          listNotificationItemsPage(),
+          listNotificationSources(),
+        ]);
 
-      if (!isActive) {
-        return;
+        if (!isActive) {
+          return;
+        }
+
+        setNotificationNews(nextNews);
+        setNotificationItems(nextPage.items);
+        setNotificationSources(nextSources);
+        setNextCursor(nextPage.nextCursor);
+        setHasMoreNotifications(nextPage.hasMore);
+      } catch (error) {
+        if (isActive) {
+          setLoadError(error ?? new Error("Unable to load notifications"));
+        }
       }
-
-      setNotificationNews(nextNews);
-      setNotificationItems(nextItems);
-      setNotificationSources(nextSources);
     }
 
     loadNotificationsData();
@@ -58,6 +69,32 @@ export default function useNotificationsDerivedData({ activeTab }) {
       isActive = false;
     };
   }, []);
+
+  const loadMoreNotifications = useCallback(async () => {
+    if (!hasMoreNotifications || isLoadingMore) {
+      return;
+    }
+
+    setIsLoadingMore(true);
+
+    try {
+      const nextPage = await listNotificationItemsPage({ cursor: nextCursor });
+      setNotificationItems((previous) => {
+        const seen = new Set(previous.map((item) => String(item.id)));
+        const appended = nextPage.items.filter(
+          (item) => !seen.has(String(item.id))
+        );
+
+        return appended.length ? [...previous, ...appended] : previous;
+      });
+      setNextCursor(nextPage.nextCursor);
+      setHasMoreNotifications(nextPage.hasMore);
+    } catch (error) {
+      setLoadError(error ?? new Error("Unable to load more notifications"));
+    } finally {
+      setIsLoadingMore(false);
+    }
+  }, [hasMoreNotifications, isLoadingMore, nextCursor]);
 
   const notifications = useMemo(
     () => buildNotifications(notificationItems, timeReference),
@@ -74,5 +111,9 @@ export default function useNotificationsDerivedData({ activeTab }) {
     filteredNotifications,
     topExploreTrends,
     notificationSources,
+    hasMoreNotifications,
+    isLoadingMore,
+    loadMoreNotifications,
+    loadError,
   };
 }

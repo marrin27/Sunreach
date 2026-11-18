@@ -40,6 +40,7 @@ export default function TrendDetailPage({
     handleLogout,
     handleNavigate,
     handleProfileOpen,
+    isLoadingTrend,
     orderedNews,
     resolvedTrend,
     scrollAreaRef,
@@ -71,7 +72,11 @@ export default function TrendDetailPage({
           />
           <div className={styles.headerContent}>
             <h1 className={styles.detailTitle}>
-              {resolvedTrend ? resolvedTrend.topic : t("explore.trendNotFoundTitle", {}, "Trend not found")}
+              {resolvedTrend
+                ? resolvedTrend.topic
+                : isLoadingTrend
+                  ? ""
+                  : t("explore.trendNotFoundTitle", {}, "Trend not found")}
             </h1>
             {resolvedTrend ? (
               <div className={styles.detailMeta}>
@@ -89,7 +94,7 @@ export default function TrendDetailPage({
               <p key={`${resolvedTrend.id}-paragraph-${index}`}>{paragraph}</p>
             ))}
           </div>
-        ) : (
+        ) : isLoadingTrend ? null : (
           <p className={styles.detailBodyFallback}>
             {t("explore.trendNotFoundMessage", {}, "We couldn't find information about the selected trend.")}
           </p>

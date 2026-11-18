@@ -4,6 +4,7 @@ import PostDetailRow from "../PostDetailRow/PostDetailRow";
 import PostDetailCommentComposer from "../PostDetailCommentComposer/PostDetailCommentComposer";
 import PostDetailContentBlock from "../PostDetailContentBlock/PostDetailContentBlock";
 import PostDetailPagesList from "../PostDetailPagesList/PostDetailPagesList";
+import { isMockApiMode } from "@/api/httpClient";
 
 /**
  * Composes the major content sections of a post detail panel.
@@ -131,7 +132,9 @@ export default function PostDetailContentComposer({
     />
   );
 
-  const commentComposer = (
+  // Comment creation has no backend endpoint in v0, so the composer is only
+  // offered in mock mode instead of accepting text that cannot be published.
+  const commentComposer = isMockApiMode("post-comments") ? (
     <PostDetailCommentComposer
       currentUserAvatarUrl={currentUserAvatarUrl}
       currentUserInitials={currentUserInitials}
@@ -148,7 +151,7 @@ export default function PostDetailContentComposer({
       handleInlineCommentSubmit={handleInlineCommentSubmit}
       composerSubmitLabel={composerSubmitLabel}
     />
-  );
+  ) : null;
 
   return (
     <PostDetailBody

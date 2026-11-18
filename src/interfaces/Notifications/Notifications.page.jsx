@@ -30,6 +30,10 @@ export default function NotificationsPage() {
     seenNotificationIds,
     topExploreTrends,
     notificationSources,
+    hasMoreNotifications,
+    isLoadingMore,
+    loadMoreNotifications,
+    loadError,
     navigation,
     detailActions,
   } = controller;
@@ -57,6 +61,10 @@ export default function NotificationsPage() {
           activeTab={activeTab}
           notifications={filteredNotifications}
           seenNotificationIds={seenNotificationIds}
+          hasMoreNotifications={hasMoreNotifications}
+          isLoadingMore={isLoadingMore}
+          onLoadMore={loadMoreNotifications}
+          loadError={loadError}
           onOpenNotification={detailActions.handleOpenNotification}
           onOpenProfile={navigation.handleOpenProfile}
           onNotificationKeyDown={detailActions.handleNotificationKeyDown}

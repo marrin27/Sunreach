@@ -27,6 +27,8 @@ const history = {
   exploreLive: "Explore live",
   followedTrendsTitle: "Trends you follow",
   sourcesTitle: "Sources keeping you updated",
+  loadMore: "Show more",
+  loadingMore: "Loading…",
 };
 
 export default history;

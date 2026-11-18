@@ -24,7 +24,10 @@ export function NavigationSidebar({
   navItems = NAV_ITEMS,
   className,
   homeHasUpdates = true,
-  unreadNotificationsCount = 3,
+  // The backend has no unread metadata in v0 (`GET /notifications` returns no
+  // read state and there is no unread-count endpoint), so the badge is not
+  // synthesized with a placeholder count.
+  unreadNotificationsCount = 0,
 }) {
   const appShellContext = useContext(AppShellContext);
   const { t } = useI18n();

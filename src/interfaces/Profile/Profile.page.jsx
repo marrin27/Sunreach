@@ -123,6 +123,7 @@ export default function ProfilePage({
             isOwnProfile={derivedData.isOwnProfile}
             isFollowing={detailActions.isFollowing}
             notificationsEnabled={detailActions.notificationsEnabled}
+            canManageFollow={detailActions.canManageFollow}
             hasProfileTags={derivedData.hasProfileTags}
             profileTags={derivedData.profileTags}
             reputationValue={derivedData.reputationValue}
@@ -144,6 +145,7 @@ export default function ProfilePage({
           onTabChange={handlers.handleTimelineTabChange}
           onRememberState={rememberProfileState}
           profile={profile}
+          profileUserId={derivedData.resolvedUserId}
           isOwnProfile={derivedData.isOwnProfile}
           onEditNews={handlers.handleEditTimelineEntry}
           onOpenProfile={navigation.handleProfileOpen}

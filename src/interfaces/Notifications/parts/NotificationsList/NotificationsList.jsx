@@ -102,6 +102,10 @@ function NotificationItem({
  * @param {Function} props.onOpenNotification - Row activation handler.
  * @param {Function} props.onOpenProfile - Profile activation handler.
  * @param {Function} props.onNotificationKeyDown - Keyboard activation handler.
+ * @param {boolean} [props.hasMoreNotifications] - Whether another page can be loaded.
+ * @param {boolean} [props.isLoadingMore] - Whether the next page is being fetched.
+ * @param {Function} [props.onLoadMore] - Loads the next page.
+ * @param {Object|null} [props.loadError] - Error raised while loading a page.
  * @returns {import("react").ReactElement} Notification tab panel.
  */
 export default function NotificationsList({
@@ -113,6 +117,10 @@ export default function NotificationsList({
   onNotificationKeyDown,
   emptyActionLabel,
   onEmptyAction,
+  hasMoreNotifications = false,
+  isLoadingMore = false,
+  onLoadMore,
+  loadError = null,
 }) {
   const { t } = useI18n();
   return (
@@ -141,12 +149,28 @@ export default function NotificationsList({
           <EmptyState
             icon="fa-solid fa-bell"
             iconLabel={t("notifications.emptyIconAria", {}, "Notifications")}
-            title={t("notifications.emptyByCategory", {}, "No notifications in this category yet.")}
-            description={t("notifications.emptyDescription", {}, "Turn on notifications for the sources you follow to stay updated.")}
+            title={loadError
+              ? t("notifications.errorTitle", {}, "Notifications could not be loaded.")
+              : t("notifications.emptyByCategory", {}, "No notifications in this category yet.")}
+            description={loadError
+              ? t("notifications.errorDescription", {}, "Try again later to see your latest activity.")
+              : t("notifications.emptyDescription", {}, "Turn on notifications for the sources you follow to stay updated.")}
             actionLabel={emptyActionLabel}
             onAction={onEmptyAction}
           />
         )}
+        {hasMoreNotifications ? (
+          <button
+            type="button"
+            className={styles.showMore}
+            onClick={onLoadMore}
+            disabled={isLoadingMore}
+          >
+            {isLoadingMore
+              ? t("notifications.loadingMore", {}, "Loading…")
+              : t("notifications.loadMore", {}, "Show more")}
+          </button>
+        ) : null}
       </section>
     </div>
   );

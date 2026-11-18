@@ -55,3 +55,4 @@ export {
 } from "./forums.content";
 
 export { buildForumHomePostData, decorateForumNewsForPost } from "./forums.homePost";
+export { listForumHomePosts, listForumPosts, listJoinedForums, mapForumSummary } from "./forums.api";
