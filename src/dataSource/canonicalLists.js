@@ -1,6 +1,7 @@
 import listsCollection from "@collections/user_lists.json";
 import listItemsCollection from "@collections/list_posts.json";
-import { canonicalUsersById } from "./canonicalUsers";
+import { canonicalUsersById, normalizeCanonicalHandle } from "./canonicalUsers";
+import { CURRENT_USER_HANDLE } from "@/features/user/repositories/user.mock";
 import {
   canonicalPostsById,
   adaptCanonicalPostToMockNews,
@@ -42,7 +43,9 @@ export function listCanonicalLists() {
       visibility: list.visibility,
       createdBy: {
         handle: creator?.handle ?? "",
-        isCurrentUser: creator?.handle === "@tu_redaccion",
+        isCurrentUser:
+          normalizeCanonicalHandle(creator?.handle) ===
+          normalizeCanonicalHandle(CURRENT_USER_HANDLE),
       },
       news,
     };

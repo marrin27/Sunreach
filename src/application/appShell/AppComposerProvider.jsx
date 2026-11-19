@@ -74,13 +74,3 @@ export function useAppComposer() {
 }
 
 export default AppComposerProvider;
-
-export function useAppComposer() {
-  const ctx = useContext(AppComposerContext);
-  if (!ctx) {
-    throw new Error("useAppComposer must be used within AppComposerProvider");
-  }
-  return ctx;
-}
-
-export default AppComposerProvider;

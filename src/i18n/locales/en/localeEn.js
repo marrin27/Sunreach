@@ -51,7 +51,6 @@ const localeEn = {
   history,
   notifications,
   post,
-  post: post,
   timeline: post,
   search,
   forum,

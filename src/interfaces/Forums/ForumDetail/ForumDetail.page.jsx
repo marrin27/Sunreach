@@ -1,7 +1,7 @@
 import styles from "./ForumDetail.module.css";
 import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
 import { FORUM_DETAIL_TABS } from "./feature-data";
-import { reportForumContent } from "@/features/forums/repositories";
+import { canWriteForums, reportForumContent } from "@/features/forums/repositories";
 import { useForumProfileAction } from "../contexts/ForumProfileContext";
 import { useForumDetailContext } from "../contexts/ForumDetailContext";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
@@ -187,7 +187,7 @@ export default function ForumDetailView({
                 ...opinionPostBehaviorContract,
                 onOpenProfile: resolvedOpenProfile,
               }}
-              onReportToForum={handleReportOpinion}
+              onReportToForum={canWriteForums() ? handleReportOpinion : undefined}
               canModerateForumContent={canModerateForum}
             />
           </PostProfileProvider>
@@ -201,7 +201,7 @@ export default function ForumDetailView({
               ...newsPostBehaviorContract,
               onOpenProfile: resolvedOpenProfile,
             }}
-            onReportToForum={handleReportNews}
+            onReportToForum={canWriteForums() ? handleReportNews : undefined}
             canModerateForumContent={canModerateForum}
           />
         ) : activeTab === "communications" ? (

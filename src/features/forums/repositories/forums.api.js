@@ -7,6 +7,7 @@ import { getForumsForTab } from "./forums.selectors";
 
 const FORUMS_DOMAIN = "forums";
 const FORUM_POSTS_PAGE_LIMIT = 20;
+const FORUM_WRITES_DOMAIN = "forum-writes";
 
 /**
  * Maps a backend forum summary to the Forums UI entity.
@@ -31,6 +32,18 @@ export function mapForumSummary(forum = {}) {
     members: [],
     rules: [],
   };
+}
+
+/**
+ * Reports whether forum writes (create, edit, join, roles, moderation) can run.
+ *
+ * The backend has no forum write endpoints yet, so writes only run in mock
+ * mode; real mode must not present in-memory changes as saved.
+ *
+ * @returns {boolean} Whether forum write actions are available.
+ */
+export function canWriteForums() {
+  return isMockApiMode(FORUM_WRITES_DOMAIN) || isMockApiMode(FORUMS_DOMAIN);
 }
 
 /**

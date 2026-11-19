@@ -24,6 +24,7 @@ const forums = {
   emptyNameError: "Forum name cannot be empty.",
   updateError: "Failed to edit forum.",
   updated: "Forum updated.",
+  writesUnavailable: "Forum changes are not available yet.",
   openFilters: "Open forum filters",
   searchForums: "Search forums",
   sections: "Forum sections",

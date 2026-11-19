@@ -165,7 +165,11 @@ export default function ExplorePage({
     () => {
       return entriesToDisplay.map((trend, index) => {
         const voiceUsers = (trend.voices ?? [])
-          .map((handle) => resolveUserByHandle(handle, { allowFallback: true, fallbackUser: {} }))
+          .map((voice) =>
+            typeof voice === "string"
+              ? resolveUserByHandle(voice, { allowFallback: true, fallbackUser: {} })
+              : voice
+          )
           .filter(Boolean);
         const firstSeenLabelKey = getTrendSinceLabelKey(trend, index);
         const firstSeenLabel = t(firstSeenLabelKey, {}, "");

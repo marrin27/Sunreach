@@ -11,7 +11,7 @@ export const PROFILE_TIMELINE_PAGE_LIMIT = 20;
  * `GET /users/{userId}/posts` is the only paginated per-user post feed, so the
  * profile timeline is completed with it instead of rendering mock fixtures.
  *
- * @param {string} userId - Backend user id (not a handle).
+ * @param {string} userId - Backend user id or public handle.
  * @param {Object} [options] - Pagination and type options.
  * @param {string} [options.cursor] - Cursor returned by the previous page.
  * @param {number} [options.limit] - Page size.

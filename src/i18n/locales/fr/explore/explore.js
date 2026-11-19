@@ -6,12 +6,11 @@
 const explore = {
   tabs: {
     forYou: "Pour vous",
+    national: "National",
+    international: "International",
     sports: "Sports",
     culture: "Culture",
-    tech: "Tech",
-    business: "Économie",
-    health: "Santé",
-    world: "Monde",
+    society: "Société",
   },
   sectionsAria: "Sections d'exploration",
   viewAllRecommendations: "Voir toutes les recommandations",

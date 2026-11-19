@@ -1,7 +1,7 @@
 import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
 import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
 import { ForumDetailItemPanel } from "../ForumDetailItemPanel/ForumDetailItemPanel";
-import { reportForumContent } from "@/features/forums/repositories";
+import { canWriteForums, reportForumContent } from "@/features/forums/repositories";
 import { formatNumber } from "@/utils/numbers";
 import { useI18n } from "@/i18n/I18nContext";
 import { useForumProfileAction } from "../../../contexts/ForumProfileContext";
@@ -44,8 +44,10 @@ export default function ForumDetailCommunicationOverlay({
             ...opinionPostBehaviorContract,
             onOpenProfile: resolvedOpenProfile,
           }}
-          onReportToForum={(opinion) =>
-            reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
+          onReportToForum={
+            canWriteForums()
+              ? (opinion) => reportForumContent({ forumId: forum.id, contentId: opinion.id, contentType: "opinion" })
+              : undefined
           }
           canModerateForumContent={canModerateForum}
         />

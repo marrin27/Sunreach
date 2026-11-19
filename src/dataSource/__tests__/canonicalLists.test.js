@@ -1,5 +1,7 @@
 import { listCanonicalLists } from "../canonicalLists";
 import { isOwnerActive } from "../canonicalPosts";
+import { normalizeCanonicalHandle } from "../canonicalUsers";
+import { CURRENT_USER_HANDLE } from "@/features/user/repositories/user.mock";
 
 describe("listCanonicalLists", () => {
   it("returns an array of lists", () => {
@@ -37,11 +39,16 @@ describe("listCanonicalLists", () => {
     });
   });
 
-  it("identifies current user correctly", () => {
+  it("marks only the mock current user's lists as current user", () => {
     const lists = listCanonicalLists();
-    const currentUserList = lists.find((l) => l.createdBy.handle === "@tu_redaccion");
-    if (currentUserList) {
-      expect(currentUserList.createdBy.isCurrentUser).toBe(true);
-    }
+    const currentHandle = normalizeCanonicalHandle(CURRENT_USER_HANDLE);
+    const ownLists = lists.filter(
+      (list) => normalizeCanonicalHandle(list.createdBy.handle) === currentHandle
+    );
+
+    expect(ownLists.length).toBeGreaterThan(0);
+    lists.forEach((list) => {
+      expect(list.createdBy.isCurrentUser).toBe(ownLists.includes(list));
+    });
   });
 });

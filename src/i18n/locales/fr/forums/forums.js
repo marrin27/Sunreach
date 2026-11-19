@@ -24,6 +24,7 @@ const forums = {
   emptyNameError: "Le nom du forum ne peut pas être vide.",
   updateError: "Impossible de modifier le forum.",
   updated: "Forum mis à jour.",
+  writesUnavailable: "Les modifications des forums ne sont pas encore disponibles.",
   openFilters: "Ouvrir les filtres du forum",
   searchForums: "Rechercher dans les forums",
   sections: "Sections du forum",

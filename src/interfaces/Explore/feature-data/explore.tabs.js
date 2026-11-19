@@ -11,12 +11,6 @@ import { EXPLORE_TAB_IDS } from "@/features/explore/model/exploreTabs";
 
 const EXPLORE_TAB_LABEL_KEYS = {
   "for-you": "explore.tabs.forYou",
-  sports: "explore.tabs.sports",
-  culture: "explore.tabs.culture",
-  tech: "explore.tabs.tech",
-  business: "explore.tabs.business",
-  health: "explore.tabs.health",
-  world: "explore.tabs.world",
 };
 
 export const EXPLORE_TABS = EXPLORE_TAB_IDS.map((id) => ({

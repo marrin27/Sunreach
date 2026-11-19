@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { canCreateOrJoinMoreForums, createForum, getForumById, getForumMemberLimit, MAX_FORUM_RULES, updateForum } from "@/features/forums/repositories";
+import { canCreateOrJoinMoreForums, canWriteForums, createForum, getForumById, getForumMemberLimit, MAX_FORUM_RULES, updateForum } from "@/features/forums/repositories";
 import { useI18n } from "@/i18n/I18nContext";
 import { EMPTY_FORUM_DRAFT, FORUM_BANNER_ASPECTS } from "../feature-data/forums.config";
 import { isMockApiMode } from "@/api/httpClient";
@@ -45,6 +45,10 @@ export default function useForumEditorController({
   const [createForumCropState, setCreateForumCropState] = useState(null);
   const [createForumDraft, setCreateForumDraft] = useState(EMPTY_FORUM_DRAFT);
 
+  const notifyWritesUnavailable = useCallback(() => {
+    showFeedback?.({ message: t("forums.writesUnavailable", {}, "Forum changes are not available yet.") });
+  }, [showFeedback, t]);
+
   const forumEditorFields = useMemo(
     () => [
       {
@@ -69,6 +73,11 @@ export default function useForumEditorController({
   );
 
   const handleOpenCreateForumModal = useCallback(() => {
+    if (!canWriteForums()) {
+      notifyWritesUnavailable();
+      return;
+    }
+
     setForumEditorMode("create");
     setEditingForumId(null);
     if (!canCreateOrJoinMoreForums(currentUserHandle)) {
@@ -79,7 +88,7 @@ export default function useForumEditorController({
     setCreateForumDraft(EMPTY_FORUM_DRAFT);
     setCreateForumCropState(null);
     setIsForumEditorModalOpen(true);
-  }, [currentUserHandle, t]);
+  }, [currentUserHandle, notifyWritesUnavailable, t]);
 
   const handleCloseForumEditorModal = useCallback(() => {
     setIsForumEditorModalOpen(false);
@@ -148,6 +157,11 @@ export default function useForumEditorController({
 
   const handleOpenForumEditModal = useCallback(
     (forumId) => {
+      if (!canWriteForums()) {
+        notifyWritesUnavailable();
+        return;
+      }
+
       const forum = getForumById(forumId);
       if (!forum) {
         showFeedback?.({ message: t("forums.notFound", {}, "Forum not found.") });
@@ -167,11 +181,16 @@ export default function useForumEditorController({
       setForumLimitNotice("");
       setIsForumEditorModalOpen(true);
     },
-    [showFeedback, t]
+    [notifyWritesUnavailable, showFeedback, t]
   );
 
   const handleSaveForum = useCallback(async () => {
     if (isSavingForum) {
+      return;
+    }
+
+    if (!canWriteForums()) {
+      notifyWritesUnavailable();
       return;
     }
 
@@ -255,6 +274,7 @@ export default function useForumEditorController({
     forumEditorMode,
     handleCloseForumEditorModal,
     isSavingForum,
+    notifyWritesUnavailable,
     rememberForumsState,
     setActiveForumId,
     setActiveTab,

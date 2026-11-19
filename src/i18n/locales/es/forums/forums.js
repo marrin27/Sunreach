@@ -24,6 +24,7 @@ const forums = {
   emptyNameError: "El nombre del foro no puede estar vacío.",
   updateError: "No se pudo editar el foro.",
   updated: "Foro actualizado.",
+  writesUnavailable: "Los cambios en foros aún no están disponibles.",
   openFilters: "Abrir filtros de foros",
   searchForums: "Buscar foros",
   sections: "Secciones de foros",
