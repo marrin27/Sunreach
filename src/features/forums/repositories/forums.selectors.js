@@ -1,153 +1,50 @@
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { normalizeUserHandle } from "../../user/repositories/normalizers";
-import { isArrayPayload, isObjectPayload, resolveApiOrMock } from "@/api/apiRepository";
-import { MAX_FORUM_RULES } from "./forums.constants";
-import { FORUMS_BY_TAB, FORUMS_INDEX, FORUM_ROLE, FORUM_MEMBER_LIMIT } from "./forums.mock";
+import { FORUM_MEMBER_LIMIT, MAX_FORUM_RULES } from "./forums.constants";
+import {
+  findCachedForumById,
+  findCachedForumByRoute,
+  listCachedForums,
+} from "./forums.cache";
 
 /**
- * Normalizes a forum route token for route/id comparisons.
+ * Retrieves every forum the backend has returned in this session.
  *
- * Route values can arrive URL-encoded or with plus separators from text-token
- * routing. This keeps selectors tolerant without changing stored forum ids.
- *
- * @param {string} value - Raw route token or forum id candidate.
- * @returns {string} Lowercase comparable token, or an empty string.
+ * @returns {Array<Object>} Cached forum records.
  */
-function normalizeForumRouteToken(value) {
-  const decodedValue = decodeURIComponent(String(value ?? "").trim().toLowerCase());
-  if (!decodedValue) return "";
-  return decodedValue.replace(/\+/g, "-");
-}
+export const getAllForums = () => listCachedForums();
 
 /**
- * Retrieves forums ordered for a specific Forums tab.
+ * Finds a cached forum by its backend id.
  *
- * Falls back to every forum when the tab does not define an explicit order.
- *
- * @param {string} tabId - Forum tab identifier such as `for-you` or `national`.
- * @returns {Array<Object>} Hydrated forum records for the requested tab.
+ * @param {string} forumId - Backend forum id.
+ * @returns {Object|null} Forum record, or null when it was not loaded yet.
  */
-export const getForumsForTab = (tabId) => {
-  const orderedIds = FORUMS_BY_TAB[tabId] ?? [];
-  if (orderedIds.length) {
-    return orderedIds.map((id) => FORUMS_INDEX.get(id)).filter(Boolean);
-  }
-
-  return Array.from(FORUMS_INDEX.values());
-};
+export const getForumById = (forumId) => findCachedForumById(forumId);
 
 /**
- * Retrieves forums for a tab from the backend or mock repository.
- *
- * @param {string} tabId Forum tab id.
- * @returns {Promise<Array<Object>>} Forum records.
- */
-export const listForumsForTab = (tabId) =>
-  resolveApiOrMock({
-    path: `/forums/tabs/${encodeURIComponent(tabId ?? "")}`,
-    mockResolver: () => getForumsForTab(tabId),
-    validate: isArrayPayload,
-    domain: "forums",
-  });
-
-/**
- * Retrieves every hydrated forum in repository order.
- *
- * @returns {Array<Object>} All forum records from the simulated backend index.
- */
-export const getAllForums = () => Array.from(FORUMS_INDEX.values());
-
-/**
- * Retrieves every forum from the backend or mock repository.
- *
- * @returns {Promise<Array<Object>>} Forum records.
- */
-export const listAllForums = () =>
-  resolveApiOrMock({
-    path: "/forums",
-    mockResolver: getAllForums,
-    validate: isArrayPayload,
-    domain: "forums",
-  });
-
-/**
- * Finds a forum by its canonical repository id.
- *
- * @param {string} forumId - Canonical forum id.
- * @returns {Object|null} Forum record, or null when no forum exists.
- */
-export const getForumById = (forumId) => {
-  if (!forumId) {
-    return null;
-  }
-  return FORUMS_INDEX.get(forumId) ?? null;
-};
-
-/**
- * Retrieves one forum by id from the backend or mock repository.
- *
- * @param {string} forumId Canonical forum id.
- * @returns {Promise<Object|null>} Forum record or null.
- */
-export const fetchForumById = (forumId) => {
-  if (!forumId) {
-    return Promise.resolve(null);
-  }
-
-  return resolveApiOrMock({
-    path: `/forums/${encodeURIComponent(forumId)}`,
-    mockResolver: () => getForumById(forumId),
-    validate: (payload) => payload === null || isObjectPayload(payload),
-    domain: "forums",
-  });
-};
-
-/**
- * Finds a forum by its route id or route-like id variant.
- *
- * Supports decoded route ids and normalized plus/hyphen variants so route
- * consumers can resolve forum detail pages consistently.
+ * Finds a cached forum by its route slug or id variant.
  *
  * @param {string} forumRouteId - Route id candidate from navigation.
  * @returns {Object|null} Matching forum record, or null when unresolved.
  */
-export const getForumByRouteId = (forumRouteId) => {
-  if (!forumRouteId) {
-    return null;
-  }
-
-  const normalizedCandidate = normalizeForumRouteToken(forumRouteId);
-
-  return (
-    Array.from(FORUMS_INDEX.values()).find((forum) => {
-      const normalizedRouteId = normalizeForumRouteToken(forum.routeId);
-      const normalizedForumId = normalizeForumRouteToken(forum.id);
-      return normalizedRouteId === normalizedCandidate || normalizedForumId === normalizedCandidate;
-    }) ?? null
-  );
-};
+export const getForumByRouteId = (forumRouteId) => findCachedForumByRoute(forumRouteId);
 
 /**
- * Resolves a forum from either a route id or canonical id.
+ * Resolves a cached forum from either a route slug or a backend id.
  *
- * Route lookup is attempted first because public URLs are allowed to use
- * normalized title tokens that differ from the stored repository id.
+ * Cold navigation (direct link) can run before any forum was loaded; callers
+ * that need the forum in that case must use `fetchForumById`.
  *
- * @param {string} forumRouteIdOrId - Route id or canonical id candidate.
+ * @param {string} forumRouteIdOrId - Route id or backend id candidate.
  * @returns {Object|null} Matching forum record, or null when unresolved.
  */
-export const getForumByRouteOrId = (forumRouteIdOrId) => {
-  if (!forumRouteIdOrId) {
-    return null;
-  }
-
-  return getForumByRouteId(forumRouteIdOrId) ?? getForumById(forumRouteIdOrId) ?? null;
-};
+export const getForumByRouteOrId = (forumRouteIdOrId) => findCachedForumByRoute(forumRouteIdOrId);
 
 /**
  * Retrieves the bounded rules list for a forum.
  *
- * @param {string} forumId - Canonical forum id.
+ * @param {string} forumId - Backend forum id.
  * @returns {Array<string>} Forum rules trimmed to `MAX_FORUM_RULES`.
  */
 export const getForumRules = (forumId) => {
@@ -158,9 +55,12 @@ export const getForumRules = (forumId) => {
 /**
  * Finds a member role for a handle in a forum.
  *
- * @param {string} forumId - Canonical forum id.
+ * The backend does not expose member lists yet, so this resolves to null until
+ * forum entities carry `members`.
+ *
+ * @param {string} forumId - Backend forum id.
  * @param {string} [handle] - User handle to resolve; defaults to the current user's handle.
- * @returns {string|null} Forum role id, or null when the handle is not a member.
+ * @returns {string|null} Forum role id, or null when unknown.
  */
 export const getForumRoleForHandle = (forumId, handle = getCurrentUser()?.handle) => {
   const forum = getForumById(forumId);
@@ -168,26 +68,20 @@ export const getForumRoleForHandle = (forumId, handle = getCurrentUser()?.handle
   if (!forum || !normalizedHandle) return null;
 
   return (
-    forum.members.find((member) => normalizeUserHandle(member.handle) === normalizedHandle)?.role ?? null
+    (forum.members ?? []).find((member) => normalizeUserHandle(member.handle) === normalizedHandle)
+      ?.role ?? null
   );
 };
 
 /**
- * Retrieves forums where a user handle is currently a member.
+ * Retrieves the cached forums the authenticated user belongs to.
  *
- * @param {string} handle - User handle to search for.
- * @returns {Array<Object>} Forums containing the handle in their members list.
+ * Membership comes from the backend `isMember` flag; the handle is accepted for
+ * API compatibility and only the authenticated user has membership data.
+ *
+ * @returns {Array<Object>} Forums with `isMember` true.
  */
-export const getForumsByMemberHandle = (handle) => {
-  const normalizedHandle = normalizeUserHandle(handle);
-  if (!normalizedHandle) {
-    return [];
-  }
-
-  return Array.from(FORUMS_INDEX.values()).filter((forum) =>
-    forum.members.some((member) => normalizeUserHandle(member.handle) === normalizedHandle)
-  );
-};
+export const getForumsByMemberHandle = () => listCachedForums().filter((forum) => forum.isMember);
 
 /**
  * Returns the per-user forum membership limit.
@@ -197,12 +91,8 @@ export const getForumsByMemberHandle = (handle) => {
 export const getForumMemberLimit = () => FORUM_MEMBER_LIMIT;
 
 /**
- * Checks whether a handle can create or join another forum.
+ * Checks whether the user can create or join another forum.
  *
- * @param {string} [handle] - User handle to check; defaults to the current user's handle.
  * @returns {boolean} True when the user has not reached the forum limit.
  */
-export const canCreateOrJoinMoreForums = (handle = getCurrentUser()?.handle) =>
-  getForumsByMemberHandle(handle).length < FORUM_MEMBER_LIMIT;
-
-export { FORUM_ROLE };
+export const canCreateOrJoinMoreForums = () => getForumsByMemberHandle().length < FORUM_MEMBER_LIMIT;

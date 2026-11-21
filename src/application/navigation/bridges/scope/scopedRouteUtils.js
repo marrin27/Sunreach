@@ -77,8 +77,14 @@ export function resolveScopeContext(scopeParam, scopeType = "profile") {
     const normalizedForumScope = normalizeForumScope(scopeParam);
     if (!normalizedForumScope) return null;
 
-    const forum = getForumByRouteId(normalizedForumScope);
-    if (!forum) return null;
+    // Cold navigation (direct link) happens before any forum was loaded, so an
+    // unresolved forum keeps the route slug and the Forums page loads it from
+    // `GET /forums/{idOrSlug}`.
+    const forum =
+      getForumByRouteId(normalizedForumScope) ?? {
+        id: normalizedForumScope,
+        routeId: normalizedForumScope,
+      };
 
     return {
       scopeType: "forum",

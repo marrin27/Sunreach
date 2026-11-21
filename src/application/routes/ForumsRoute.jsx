@@ -48,7 +48,9 @@ export function ForumsViewRouteView({ pathname, search = "", tab, forumId, forum
   const resolvedRouteForum = forumId ? getForumByRouteOrId(forumId) : null;
   // The URL is the single source of truth for the open forum: rehydrating it from
   // memory would reopen a forum on overview routes.
-  const resolvedForumId = resolvedRouteForum?.id ?? null;
+  // A cold direct link has no cached forum yet: the route slug stands in until
+  // the Forums page loads the forum from the backend.
+  const resolvedForumId = resolvedRouteForum?.id ?? (forumId ? String(forumId) : null);
   const resolvedForumTab = normalizeForumDetailTab(forumTab ?? memory.activeForumTab);
   const searchParams = new URLSearchParams(search);
   const routeTopic = searchParams.get("topic") ?? undefined;

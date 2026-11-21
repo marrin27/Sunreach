@@ -1,23 +1,30 @@
-import { buildTrendNews } from "../trendDetail.news";
+import { listSearchNewsResults } from "@/features/search/repositories/search.repository";
+import { listTrendNews } from "../trendDetail.news";
 
-describe("buildTrendNews", () => {
-  it("adapts canonical post documents before returning them to the post cards", () => {
-    const posts = buildTrendNews({ id: "trend-author-hydration" });
+jest.mock("@/features/search/repositories/search.repository", () => ({
+  listSearchNewsResults: jest.fn(),
+}));
 
-    expect(posts).toHaveLength(3);
-    posts.forEach((post) => {
-      expect(post.id).toBeTruthy();
-      expect(post.authorId).toBeTruthy();
-      expect(post.displayName).toBeTruthy();
-      expect(post.handle).toBeTruthy();
-      expect(post.createdBy).toEqual(
-        expect.objectContaining({
-          id: post.authorId,
-          displayName: post.displayName,
-          handle: post.handle,
-        })
-      );
-    });
+describe("listTrendNews", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
+  it("returns no news without a trend topic", async () => {
+    await expect(listTrendNews({ id: "trend-1" })).resolves.toEqual([]);
+    expect(listSearchNewsResults).not.toHaveBeenCalled();
+  });
+
+  it("searches the trend topic and gives the trend media to the first row", async () => {
+    listSearchNewsResults.mockResolvedValue([
+      { id: "news-1", media: null },
+      { id: "news-2", media: "news-2.jpg" },
+    ]);
+
+    const result = await listTrendNews({ topic: "Elections", media: "trend.jpg", mediaAlt: "Trend" });
+
+    expect(listSearchNewsResults).toHaveBeenCalledWith({ query: "Elections" });
+    expect(result[0]).toEqual(expect.objectContaining({ id: "news-1", media: "trend.jpg", mediaAlt: "Trend" }));
+    expect(result[1]).toEqual({ id: "news-2", media: "news-2.jpg" });
+  });
 });

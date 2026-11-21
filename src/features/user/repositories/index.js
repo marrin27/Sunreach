@@ -7,8 +7,8 @@
  * - This module centralizes canonical user utilities.
  *
  * Public exports (examples):
- * - `CURRENT_USER_HANDLE`, `CURRENT_USER`
- * - `getAllUsers()`, `resolveUserByHandle(handle)`, `findUserById(id)`
+ * - `getCurrentUser()`
+ * - `resolveUserByHandle(handle, { allowFallback, fallbackUser })`
  * - `hydrateUserEntry(entry)`, normalizers and limits (`userLimits`)
  *
  * Import rule:
@@ -16,15 +16,12 @@
  *   from `@/repositories/user/selectors` or other sub-modules.
  */
 
-export { MOCK_CURRENT_USER_HANDLE, getCurrentUser } from "./currentUser";
+export { getCurrentUser } from "./currentUser";
 export {
-  getAllUsers,
   hydrateUserEntry,
-  findUserById,
-  hasUserHandle,
   resolveUserByHandle,
 } from "./selectors";
 export * from "./hydration";
 export * from "./normalizers";
 export * from "../model/userLimits";
-export { getFeaturedSources, listFeaturedSources } from "./featuredSources.repository";
+export { listFeaturedSources } from "./featuredSources.repository";

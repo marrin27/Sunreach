@@ -3,9 +3,10 @@ import { act, renderHook } from "@testing-library/react";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { PostInteractionProvider, usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
-import { HISTORY_NEWS } from "@/features/history/repositories/history.repository";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
 import useHistoryController from "../useHistoryController";
+
+const HISTORY_NEWS = [{ id: "history-news-1", publicId: "history-news-1", text: "History news" }];
 
 jest.mock("@/features/user", () => ({
   useFeaturedSources: () => ({
@@ -139,4 +140,4 @@ describe("useHistoryController", () => {
       options: { mediaId: "history-media-1", mediaType: "photo" },
     });
   });
-});
+});

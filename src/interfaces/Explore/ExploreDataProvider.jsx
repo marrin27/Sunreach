@@ -7,12 +7,12 @@ import {
 } from "react";
 
 import {
-  exploreTimelines as INITIAL_EXPLORE_TIMELINES,
+  EMPTY_EXPLORE_TIMELINES,
   listExploreTimelines,
 } from "@/features/explore/repositories/explore.repository";
 
 const defaultExploreData = {
-  exploreTimelines: INITIAL_EXPLORE_TIMELINES,
+  exploreTimelines: EMPTY_EXPLORE_TIMELINES,
   isLoading: false,
   refresh: async () => {},
 };
@@ -29,7 +29,7 @@ const ExploreDataCtx = createContext(defaultExploreData);
  */
 export function ExploreDataProvider({ children }) {
   const [exploreTimelines, setExploreTimelines] = useState(
-    INITIAL_EXPLORE_TIMELINES
+    EMPTY_EXPLORE_TIMELINES
   );
   const [isLoading, setIsLoading] = useState(true);
 

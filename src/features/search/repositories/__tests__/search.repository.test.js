@@ -1,77 +1,82 @@
+import http from "@/api/httpClient";
 import {
-  getSearchPeopleResults,
-  getSearchNewsResults,
-  getSearchSuggestionUsers,
-  SEARCH_PEOPLE_RESULTS,
-  SEARCH_NEWS_RESULTS,
+  listSearchNewsResults,
+  listSearchPeopleResults,
+  listSearchSuggestionUsers,
 } from "../search.repository";
 
-describe("getSearchPeopleResults", () => {
-  it("returns an array", () => {
-    const result = getSearchPeopleResults();
-    expect(Array.isArray(result)).toBe(true);
+jest.mock("@/api/httpClient", () => ({
+  __esModule: true,
+  default: { get: jest.fn() },
+}));
+
+describe("search repository", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
-  it("has people with required fields when not empty", () => {
-    const results = getSearchPeopleResults();
-    if (results.length > 0) {
-      results.forEach((person) => {
-        expect(person.id).toBeTruthy();
-        expect(person.displayName).toBeTruthy();
-        expect(person.handle).toBeTruthy();
-        expect(person.initials).toBeTruthy();
-      });
-    }
+  it("skips the backend for an empty people query", async () => {
+    await expect(listSearchPeopleResults({ query: "   " })).resolves.toEqual([]);
+    expect(http.get).not.toHaveBeenCalled();
   });
 
-  it("includes role field when not empty", () => {
-    const results = getSearchPeopleResults();
-    if (results.length > 0) {
-      results.forEach((person) => {
-        expect(person.role).toBeTruthy();
-      });
-    }
-  });
-});
-
-describe("getSearchNewsResults", () => {
-  it("returns an array of news results", () => {
-    const result = getSearchNewsResults();
-    expect(Array.isArray(result)).toBe(true);
-  });
-
-  it("hydrates news with user identity", () => {
-    const results = getSearchNewsResults();
-    results.forEach((news) => {
-      expect(news.displayName).toBeDefined();
-      expect(news.handle).toBeDefined();
+  it("maps backend people results", async () => {
+    http.get.mockResolvedValue({
+      items: [
+        {
+          id: "user-1",
+          handle: "reporter",
+          displayName: "Reporter One",
+          initials: "RO",
+          avatarUrl: null,
+          bio: "Desk reporter",
+        },
+      ],
     });
-  });
-});
 
-describe("getSearchSuggestionUsers", () => {
-  it("returns at most 4 suggestions", () => {
-    const result = getSearchSuggestionUsers();
-    expect(result.length).toBeLessThanOrEqual(4);
+    const result = await listSearchPeopleResults({ query: "reporter" });
+
+    expect(http.get).toHaveBeenCalledWith("/search/people?q=reporter&limit=20");
+    expect(result).toEqual([
+      expect.objectContaining({
+        id: "user-1",
+        handle: "reporter",
+        displayName: "Reporter One",
+        role: "",
+      }),
+    ]);
   });
 
-  it("returns a subset of people results", () => {
-    const suggestions = getSearchSuggestionUsers();
-    const allPeople = getSearchPeopleResults();
-    if (allPeople.length > 0) {
-      expect(suggestions[0]).toEqual(allPeople[0]);
-    }
-  });
-});
+  it("rejects a malformed people payload", async () => {
+    http.get.mockResolvedValue({ results: [] });
 
-describe("SEARCH_PEOPLE_RESULTS", () => {
-  it("is an array", () => {
-    expect(Array.isArray(SEARCH_PEOPLE_RESULTS)).toBe(true);
+    await expect(listSearchPeopleResults({ query: "reporter" })).rejects.toThrow(
+      "Invalid people search response"
+    );
   });
-});
 
-describe("SEARCH_NEWS_RESULTS", () => {
-  it("is an array", () => {
-    expect(Array.isArray(SEARCH_NEWS_RESULTS)).toBe(true);
+  it("skips the backend for an empty news query", async () => {
+    await expect(listSearchNewsResults({ query: "" })).resolves.toEqual([]);
+    expect(http.get).not.toHaveBeenCalled();
+  });
+
+  it("rejects a malformed news payload", async () => {
+    http.get.mockResolvedValue({ results: [] });
+
+    await expect(listSearchNewsResults({ query: "news" })).rejects.toThrow(
+      "Invalid news search response"
+    );
+  });
+
+  it("loads suggestion users from the discover endpoint", async () => {
+    http.get.mockResolvedValue({
+      items: [{ id: "user-2", handle: "editor", displayName: "Editor Two" }],
+    });
+
+    const result = await listSearchSuggestionUsers();
+
+    expect(http.get).toHaveBeenCalledWith("/users/discover?limit=4");
+    expect(result).toHaveLength(1);
+    expect(result[0].handle).toBe("editor");
   });
 });

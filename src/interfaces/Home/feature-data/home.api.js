@@ -1,5 +1,4 @@
 import http, { isMockApiMode } from "@/api/httpClient";
-import { buildMockNews } from "@/features/posts/entities/news";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
 import { buildPostListPath } from "@/features/posts/repositories/postPaginationApi";
 import { isPublicPost } from "@/features/posts/model/postVisibility";
@@ -157,16 +156,12 @@ export async function fetchStatus() {
 /**
  * Lists Home news.
  *
- * Mock mode uses canonical mock news. Real mode calls the backend post endpoint
- * and surfaces backend/contract failures to the Home loading state.
+ * Calls the backend post endpoint and surfaces backend/contract failures to the
+ * Home loading state.
  *
  * @returns {Promise<Array<Object>>} News entities for the Home post.
  */
 export async function listNews(options = {}) {
-  if (isMockApiMode()) {
-    return buildMockNews();
-  }
-
   const data = await http.get(
     buildPostListPath({
       source: HOME_POST_SOURCE,

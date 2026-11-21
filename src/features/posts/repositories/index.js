@@ -5,20 +5,11 @@
  * Keep consumers importing from `@/features/posts/repositories`.
  */
 
-export * from "./postDocument.repository.mock";
-export * from "./postEntity.repository";
 export * from "./postEnvelopeAdapter";
 export * from "./postPaginationApi";
 export * from "./postReactionsApi";
 export * from "./postDetailApi";
 
-export {
-	adaptPostDocumentToUiEntity as adaptPostDocumentToUiEntity,
-	findPostByIdOrPublicId as findPostByIdOrPublicId,
-	findPostByRoute as findPostByRoute,
-	listPostDocuments as listPostDocuments,
-	resolvePostRouteEntity as resolvePostRouteEntity,
-} from "./postDocument.repository.mock";
 export { adaptPostEnvelopeItemToNews as adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 export {
 	adaptPostDetailResponse as adaptPostDetailResponse,
@@ -36,4 +27,4 @@ export {
 	normalizePostReactionResponse as normalizePostReactionResponse,
 	repostPost as repostPostItem,
 	votePost as votePostItem,
-} from "./postReactionsApi";
+} from "./postReactionsApi";

@@ -1,39 +1,41 @@
-jest.mock("@/api/apiRepository", () => ({
-  isArrayPayload: (data) => Array.isArray(data),
-  isObjectPayload: (data) => data && typeof data === "object" && !Array.isArray(data),
-  resolveApiOrMock: jest.fn(({ mockResolver }) => Promise.resolve(mockResolver())),
+import http from "@/api/httpClient";
+import { listFeaturedSources } from "../featuredSources.repository";
+
+jest.mock("@/api/httpClient", () => ({
+  __esModule: true,
+  default: { get: jest.fn() },
 }));
 
-import { resolveApiOrMock } from "@/api/apiRepository";
-import { getAllUsers } from "../selectors";
-import { getFeaturedSources, listFeaturedSources } from "../featuredSources.repository";
+const VALID_SOURCE = {
+  id: "user-1",
+  handle: "reporter",
+  displayName: "Reporter One",
+  initials: "RO",
+  avatarUrl: null,
+  bio: "",
+};
 
-describe("getFeaturedSources", () => {
-  it("selects three distinct users from the registered user collection", () => {
-    const sources = getFeaturedSources();
-    const registeredHandles = new Set(getAllUsers().map((user) => user.handle));
-
-    expect(sources).toHaveLength(3);
-    expect(new Set(sources.map((source) => source.handle)).size).toBe(3);
-    sources.forEach((source) => {
-      expect(registeredHandles.has(source.handle)).toBe(true);
-    });
+describe("listFeaturedSources", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
-  it("hydrates source identities", () => {
-    getFeaturedSources().forEach((source) => {
-      expect(source.displayName).toBeTruthy();
-      expect(source.handle).toBeTruthy();
-    });
+  it("loads featured sources from the backend", async () => {
+    http.get.mockResolvedValue([VALID_SOURCE]);
+
+    await expect(listFeaturedSources()).resolves.toEqual([VALID_SOURCE]);
+    expect(http.get).toHaveBeenCalledWith("/featured-sources");
   });
 
-  it("uses its own API domain", async () => {
-    await expect(listFeaturedSources()).resolves.toHaveLength(3);
-    expect(resolveApiOrMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        path: "/featured-sources",
-        domain: "featuredSources",
-      })
-    );
+  it("rejects a payload that is not an array", async () => {
+    http.get.mockResolvedValue({ items: [VALID_SOURCE] });
+
+    await expect(listFeaturedSources()).rejects.toThrow("Invalid API response");
+  });
+
+  it("rejects a source with missing fields", async () => {
+    http.get.mockResolvedValue([{ id: "user-1", handle: "reporter" }]);
+
+    await expect(listFeaturedSources()).rejects.toThrow("Invalid API response");
   });
 });

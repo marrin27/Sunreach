@@ -5,7 +5,6 @@ import {
   useState,
 } from "react";
 
-import { exploreVoiceUsers } from "@/features/explore/repositories/explore.repository";
 import { useExploreData } from "../../ExploreDataProvider";
 import { useFeaturedSources } from "@/features/user";
 
@@ -15,7 +14,7 @@ import {
   formatTrendActivityLabel,
   resolveTrendUpdatedAt,
 } from "../../feature-data/explore.trends";
-import { buildTrendNews } from "../feature-data/trendDetail.news";
+import { listTrendNews } from "../feature-data/trendDetail.news";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import useViewSnapshot from "@/hooks/useViewSnapshot";
@@ -83,19 +82,42 @@ export default function useTrendDetailController({
       return null;
     }
 
-    const voiceUsers = (trendContext.trend.voices ?? [])
-      .map((id) => exploreVoiceUsers[id])
-      .filter(Boolean);
+    // The backend already resolves each voice to a compact profile.
+    const voiceUsers = (trendContext.trend.voices ?? []).filter(
+      (voice) => voice && typeof voice === "object"
+    );
 
     return {
       ...trendContext.trend,
       voiceUsers,
     };
   }, [trendContext]);
-const trendNews = useMemo(
-    () => buildTrendNews(resolvedTrend).slice(0, EXPLORE_LIMITS.trendDetailMaxNews),
-    [resolvedTrend]
-  );
+  const [trendNews, setTrendNews] = useState([]);
+
+  useEffect(() => {
+    let isActive = true;
+
+    if (!resolvedTrend) {
+      setTrendNews([]);
+      return undefined;
+    }
+
+    listTrendNews(resolvedTrend)
+      .then((news) => {
+        if (isActive) {
+          setTrendNews(news.slice(0, EXPLORE_LIMITS.trendDetailMaxNews));
+        }
+      })
+      .catch(() => {
+        if (isActive) {
+          setTrendNews([]);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [resolvedTrend]);
 
   const { buildSnapshot, didRememberRef } = useViewSnapshot({
     scrollContainerRef: scrollAreaRef,
@@ -213,4 +235,4 @@ const trendNews = useMemo(
     trendPostBehaviorContract,
     trendNews,
   };
-}
+}

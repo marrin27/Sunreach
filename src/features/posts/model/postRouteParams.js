@@ -1,11 +1,5 @@
-import usersCollection from "@collections/users.json";
-import forumsCollection from "@collections/forums.json";
-
 const POST_TYPES = new Set(["news", "opinion"]);
 const ROUTE_SCOPES = new Set(["u", "f"]);
-
-const usersById = new Map(usersCollection.map((profile) => [profile._id, profile]));
-const forumsById = new Map(forumsCollection.map((forum) => [forum._id, forum]));
 
 export function normalizePostType(value) {
   const postType = String(value ?? "").trim().toLowerCase();
@@ -19,11 +13,17 @@ export function normalizeRouteScope(value) {
 
 export function getPostOwnerSlug(post = {}) {
   if (post.container?.type === "user") {
-    return usersById.get(post.container.id)?.handleNormalized ?? null;
+    return normalizeUserOwnerSlug(
+      post.createdBy?.handleNormalized ??
+        post.createdBy?.handle ??
+        post.author?.handleNormalized ??
+        post.author?.handle ??
+        post.handle
+    );
   }
 
   if (post.container?.type === "forum") {
-    return forumsById.get(post.container.id)?.routeSlug ?? null;
+    return String(post.forum?.routeSlug ?? post.forum?.routeId ?? "").trim() || null;
   }
 
   return null;

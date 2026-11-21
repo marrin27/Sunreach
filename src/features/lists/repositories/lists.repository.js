@@ -1,17 +1,9 @@
-import http, { isMockApiMode, request } from "@/api/httpClient";
-import {
-  isArrayPayload,
-  isObjectPayload,
-  resolveApiOrMock,
-  mutateApiOrMock,
-} from "@/api/apiRepository";
-import { hydrateNewsCollection } from "@/contracts/hydration";
+import http, { request } from "@/api/httpClient";
+import { isArrayPayload, isObjectPayload } from "@/api/apiRepository";
 import { normalizeListShape, normalizeNewsShape } from "@/contracts/normalizers";
-import { findUserById, getCurrentUser, hydrateUserEntry } from "@/features/user/repositories";
-import { adaptPostDocumentToUiEntity } from "@/features/posts/repositories/postDocument.repository.mock";
-import { LISTS_OVERVIEW_DATASET } from "./lists.overview.mock";
+import { getCurrentUser, hydrateUserEntry } from "@/features/user/repositories";
+import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
 
-const LISTS_DOMAIN = "lists";
 const PAGE_SIZE = 50;
 
 async function requestListMutation(_label, path, options, _details) {
@@ -24,34 +16,21 @@ function isListPayload(list) {
     typeof (list.title ?? list.name) === "string";
 }
 
-function hydrateListEntry(list) {
-  const hydratedList = {
-    ...list,
-    routeId: String(list.routeId ?? list._id ?? list.id),
-    createdBy: {
-      ...list.createdBy,
-      ...hydrateUserEntry(list.createdBy ?? {}),
-    },
-    news: hydrateNewsCollection(list.news, hydrateUserEntry),
-  };
-
-  return normalizeListShape(hydratedList);
-}
-
-function mapApiListPreview(preview, _listId) {
+/**
+ * Adapts the post envelope the backend embeds in a list overview as its preview.
+ *
+ * @param {Object|null} preview Post envelope (`entityType`, `entity`, `author`, `forum`).
+ * @returns {Object|null} UI news entity or null when the payload is not usable.
+ */
+function mapApiListPreview(preview) {
   if (preview == null) return null;
 
   try {
-    if (
-      !isObjectPayload(preview) ||
-      typeof (preview._id ?? preview.publicId) !== "string" ||
-      typeof preview.authorId !== "string" ||
-      typeof preview.text !== "string"
-    ) {
-      throw new Error("Preview does not match the post document shape");
+    if (!isObjectPayload(preview) || !isObjectPayload(preview.entity)) {
+      throw new Error("Preview does not match the post envelope shape");
     }
 
-    const adapted = normalizeNewsShape(adaptPostDocumentToUiEntity(preview));
+    const adapted = normalizeNewsShape(adaptPostEnvelopeItemToNews(preview));
     return { ...adapted, ...hydrateUserEntry(adapted) };
   } catch {
     return null;
@@ -66,11 +45,11 @@ function mapApiList(list) {
   const creator = isCurrentUser
     ? { ...currentUser, isCurrentUser: true }
     : {
-        ...(findUserById(creatorId) ?? {}),
+        ...(list.createdBy ?? {}),
         id: creatorId,
         isCurrentUser: false,
       };
-  const preview = mapApiListPreview(list.preview, id);
+  const preview = mapApiListPreview(list.preview);
 
   return normalizeListShape({
     ...list,
@@ -95,12 +74,10 @@ function mapApiListPost(item) {
     throw new Error("Invalid list post response");
   }
 
-  const adapted = post._id || post.publicId
-    ? adaptPostDocumentToUiEntity(post)
-    : post;
+  const adapted = adaptPostEnvelopeItemToNews(post);
   const entity = normalizeNewsShape({
     ...adapted,
-    id: post.publicId ?? post.id ?? adapted.id ?? item.postId ?? item._id,
+    id: adapted.id ?? item.postId ?? item._id,
     _id: adapted._id ?? item.postId,
     postId: item.postId ?? adapted._id ?? adapted.id,
     listItemId: item._id,
@@ -114,106 +91,21 @@ function mapApiListPost(item) {
   };
 }
 
-function getTimestamp(value) {
-  const timestamp = new Date(value ?? 0).getTime();
-  return Number.isFinite(timestamp) ? timestamp : 0;
-}
-
-function getPostPopularity(post) {
-  const stats = post?.stats ?? {};
-  return Number(stats.likes ?? 0) +
-    Number(stats.replies ?? 0) +
-    Number(stats.retweets ?? 0) +
-    Number(stats.views ?? 0);
-}
-
-function sortMockListPosts(posts, sort) {
-  const items = [...posts];
-  const compareByPosition = (a, b) => Number(a.position ?? 0) - Number(b.position ?? 0);
-  const compareByAddedAt = (direction) => (a, b) =>
-    direction * (
-      getTimestamp(a.addedAt ?? a.post?.addedAt) -
-      getTimestamp(b.addedAt ?? b.post?.addedAt)
-    );
-
-  switch (sort) {
-    case "addedRecent":
-      return items.sort((a, b) => compareByAddedAt(-1)(a, b) || compareByPosition(a, b));
-    case "addedFirst":
-      return items.sort((a, b) => compareByAddedAt(1)(a, b) || compareByPosition(a, b));
-    case "recent":
-      return items.sort((a, b) =>
-        getTimestamp(b.post?.publishedAt ?? b.publishedAt) -
-          getTimestamp(a.post?.publishedAt ?? a.publishedAt) ||
-        compareByPosition(a, b)
-      );
-    case "oldest":
-      return items.sort((a, b) =>
-        getTimestamp(a.post?.publishedAt ?? a.publishedAt) -
-          getTimestamp(b.post?.publishedAt ?? b.publishedAt) ||
-        compareByPosition(a, b)
-      );
-    case "popular":
-      return items.sort((a, b) =>
-        getPostPopularity(b.post ?? b) - getPostPopularity(a.post ?? a) ||
-        compareByPosition(a, b)
-      );
-    case "manual":
-    default:
-      return items.sort(compareByPosition);
-  }
-}
-
-function mockListById(listId) {
-  return getListsOverview().find(
-    (list) => String(list.id) === String(listId) || String(list.routeId) === String(listId)
-  ) ?? null;
-}
-
-export function getListsOverview() {
-  return LISTS_OVERVIEW_DATASET.map(hydrateListEntry);
-}
-
 export async function listListsOverview() {
-  const mock = isMockApiMode(LISTS_DOMAIN);
-  const payload = await resolveApiOrMock({
-    path: "/lists",
-    mockResolver: getListsOverview,
-    validate: (data) =>
-      (isArrayPayload(data) && data.every(isListPayload)) ||
-      (isObjectPayload(data) && isArrayPayload(data.items) && data.items.every(isListPayload)),
-    domain: LISTS_DOMAIN,
-  });
+  const payload = await http.get("/lists");
+  const isValid =
+    (isArrayPayload(payload) && payload.every(isListPayload)) ||
+    (isObjectPayload(payload) &&
+      isArrayPayload(payload.items) &&
+      payload.items.every(isListPayload));
+  if (!isValid) throw new Error("Invalid API response");
 
   const rawLists = Array.isArray(payload) ? payload : payload.items;
-  return mock ? rawLists : rawLists.map(mapApiList);
+  return rawLists.map(mapApiList);
 }
 
 export async function listListPosts(listId, { sort = "manual", limit = 20, skip = 0 } = {}) {
   if (!listId) throw new Error("listId is required");
-
-  if (isMockApiMode(LISTS_DOMAIN)) {
-    const list = mockListById(listId);
-    if (!list) {
-      return { items: [], count: 0, limit, skip };
-    }
-    const news = Array.isArray(list.news) ? list.news : [];
-    const listItems = news.map((post, index) => ({
-      _id: post.listItemId ?? `${list.id}-${post.id}`,
-      listId: list.id,
-      postId: post._id ?? post.id,
-      addedAt: post.addedAt ?? post.publishedAt ?? null,
-      position: post.position ?? index,
-      post,
-    }));
-    const sortedItems = sortMockListPosts(listItems, sort);
-    return {
-      items: sortedItems.slice(skip, skip + limit),
-      count: news.length,
-      limit,
-      skip,
-    };
-  }
 
   const query = new URLSearchParams({
     sort,
@@ -257,47 +149,25 @@ export async function createList(values = {}) {
     defaultSort: values.defaultSort ?? "manual",
   };
 
-  const result = await mutateApiOrMock({
-    path: "/lists",
-    payload,
-    mockResolver: () => ({
-      _id: `mock-list-${Date.now()}`,
-      ...payload,
-      createdByUserId: getCurrentUser()?.id ?? "",
-      createdAt: new Date().toISOString(),
-    }),
-    validate: isListPayload,
-    domain: LISTS_DOMAIN,
-  });
+  const result = await http.post("/lists", payload);
+  if (!isListPayload(result)) throw new Error("Invalid API response");
   return mapApiList(result);
 }
 
 export async function savePublicList(listId) {
   if (!listId) throw new Error("listId is required");
-  if (isMockApiMode(LISTS_DOMAIN)) {
-    return;
-  }
-
   const path = `/lists/${encodeURIComponent(listId)}`;
   await requestListMutation("list:save", path, { method: "POST" }, { listId });
 }
 
 export async function removeList(listId) {
   if (!listId) throw new Error("listId is required");
-  if (isMockApiMode(LISTS_DOMAIN)) {
-    return;
-  }
-
   const path = `/lists/${encodeURIComponent(listId)}`;
   await requestListMutation("list:remove", path, { method: "DELETE" }, { listId });
 }
 
 export async function addPostToList(listId, postId) {
   if (!listId || !postId) throw new Error("listId and postId are required");
-  if (isMockApiMode(LISTS_DOMAIN)) {
-    return;
-  }
-
   const path = `/lists/${encodeURIComponent(listId)}/posts/${encodeURIComponent(postId)}`;
   await requestListMutation("post:add", path, { method: "POST" }, { listId, postId });
 }
@@ -306,10 +176,6 @@ export async function updateListPostPosition(listId, postId, position) {
   if (!listId || !postId || !Number.isFinite(position)) {
     throw new Error("listId, postId, and a valid position are required");
   }
-  if (isMockApiMode(LISTS_DOMAIN)) {
-    return;
-  }
-
   const path = `/lists/${encodeURIComponent(listId)}/posts/${encodeURIComponent(postId)}/position`;
   await requestListMutation(
     "post:position",
@@ -321,18 +187,6 @@ export async function updateListPostPosition(listId, postId, position) {
 
 export async function removePostFromList(listId, postId) {
   if (!listId || !postId) throw new Error("listId and postId are required");
-  if (isMockApiMode(LISTS_DOMAIN)) {
-    return;
-  }
-
   const path = `/lists/${encodeURIComponent(listId)}/posts/${encodeURIComponent(postId)}`;
   await requestListMutation("post:remove", path, { method: "DELETE" }, { listId, postId });
 }
-
-export function findListById(id) {
-  if (!id) return null;
-
-  return getListsOverview().find((list) => String(list.id) === String(id)) ?? null;
-}
-
-export const LISTS_OVERVIEW = getListsOverview();

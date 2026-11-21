@@ -1,36 +1,14 @@
-import { getCurrentUser } from "@/features/user/repositories/currentUser";
-import { getNewsPool } from "@/features/posts/repositories/news-source";
-import { hydrateUserEntry } from "@/features/user/repositories";
+import http from "@/api/httpClient";
+import { normalizePaginatedResponse } from "@/api/pagination";
 import { toPublishedTimestamp } from "@/contracts/dateResolution";
+import { isPublicPost } from "@/features/posts/model/postVisibility";
+import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { listSearchNewsResults } from "@/features/search/repositories/search.repository";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
 
 /**
- * Builds add-news candidates from the current user's own timeline.
- *
- * @returns {Array<Object>} Profile-hydrated news entries.
- */
-function normalizeUserTimelineNews() {
-  const profile = getCurrentUser();
-  const timeline = Array.isArray(profile?.timeline) ? profile.timeline : [];
-
-  return timeline.map((news) => {
-    const resolvedNews = {
-      ...news,
-      displayName: profile?.displayName ?? news.displayName,
-      handle: profile?.handle ?? news.handle,
-      initials: profile?.initials ?? news.initials,
-      avatarUrl: profile?.avatarUrl ?? news.avatarUrl,
-    };
-
-    return {
-      ...resolvedNews,
-      ...hydrateUserEntry(resolvedNews),
-    };
-  });
-}
-
-/**
- * Sorts news by lightweight mock engagement score.
+ * Sorts news by engagement score.
  *
  * @param {Array<Object>} news - News entries to sort.
  * @returns {Array<Object>} Sorted copy by likes plus renews.
@@ -44,11 +22,6 @@ function sortByEngagement(news) {
   });
 }
 
-const hydrateNewsEntry = (news) => ({
-  ...news,
-  ...hydrateUserEntry(news),
-});
-
 /**
  * Sorts news by the global `publishedAt` date contract.
  *
@@ -60,28 +33,59 @@ function sortByRecency(news) {
 }
 
 /**
- * Builds the default add-news dataset for the current user's timeline.
+ * Builds the tabbed add-news dataset from a list of news.
  *
+ * @param {Array<Object>} news - News entries.
  * @returns {{top: {news: Array<Object>}, recientes: {news: Array<Object>}}} Tabbed news dataset.
  */
-export function buildUserDefaultDataset() {
-  const normalized = normalizeUserTimelineNews();
+function buildDataset(news) {
+  const limit = ADD_NEWS_TO_LIST_LIMITS.searchResultsMaxNews;
 
   return {
-    top: { news: sortByEngagement(normalized).slice(0, ADD_NEWS_TO_LIST_LIMITS.searchResultsMaxNews) },
-    recientes: { news: sortByRecency(normalized).slice(0, ADD_NEWS_TO_LIST_LIMITS.searchResultsMaxNews) },
+    top: { news: sortByEngagement(news).slice(0, limit) },
+    recientes: { news: sortByRecency(news).slice(0, limit) },
   };
 }
 
-const algorithmicBaseNews = getNewsPool().map(hydrateNewsEntry);
-const algorithmicRecentNews = sortByRecency(algorithmicBaseNews);
-
 /**
- * Algorithmic add-news dataset used when browsing beyond the user's own posts.
+ * Empty add-news dataset used before the first load finishes.
  *
  * @type {{top: {news: Array<Object>}, recientes: {news: Array<Object>}}}
  */
-export const ADD_NEWS_SEARCH_DATASET = {
-  top: { news: sortByEngagement(algorithmicBaseNews) },
-  recientes: { news: algorithmicRecentNews },
-};
+export const EMPTY_ADD_NEWS_DATASET = buildDataset([]);
+
+/**
+ * Loads the add-news dataset made of the current user's own news.
+ *
+ * It calls `GET /users/{userId}/posts` for the authenticated user.
+ *
+ * @returns {Promise<{top: {news: Array<Object>}, recientes: {news: Array<Object>}}>} Tabbed news dataset.
+ */
+export async function listAddNewsDefaultDataset() {
+  const userId = String(getCurrentUser()?.id ?? "").trim();
+  if (!userId) {
+    return EMPTY_ADD_NEWS_DATASET;
+  }
+
+  const params = new URLSearchParams({
+    limit: String(ADD_NEWS_TO_LIST_LIMITS.searchResultsMaxNews),
+  });
+  params.append("types", "news");
+
+  const payload = await http.get(`/users/${encodeURIComponent(userId)}/posts?${params.toString()}`);
+  const page = normalizePaginatedResponse(payload, adaptPostEnvelopeItemToNews);
+
+  return buildDataset(page.items.filter(isPublicPost));
+}
+
+/**
+ * Loads the add-news dataset for a search query.
+ *
+ * @param {string} query - Submitted search text.
+ * @returns {Promise<{top: {news: Array<Object>}, recientes: {news: Array<Object>}}>} Tabbed news dataset.
+ */
+export async function listAddNewsSearchDataset(query) {
+  const news = await listSearchNewsResults({ query });
+
+  return buildDataset(news);
+}

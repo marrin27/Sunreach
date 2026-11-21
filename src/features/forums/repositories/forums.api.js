@@ -1,21 +1,21 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http from "@/api/httpClient";
 import { normalizePaginatedResponse } from "@/api/pagination";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
 import { hydrateNews } from "@/features/posts/entities/news/hydration";
 import { isPublicPost } from "@/features/posts/model/postVisibility";
-import { getForumsForTab } from "./forums.selectors";
+import { rememberForums } from "./forums.cache";
 
-const FORUMS_DOMAIN = "forums";
 const FORUM_POSTS_PAGE_LIMIT = 20;
-const FORUM_WRITES_DOMAIN = "forum-writes";
+const FORUM_LIST_LIMIT = 50;
 
 /**
  * Maps a backend forum summary to the Forums UI entity.
  *
- * The backend exposes identity and banner data only: members and rules have no
- * endpoint in v0, so they stay empty instead of being invented.
+ * The backend exposes identity, description, member count and the caller's
+ * membership flag: member lists and rules have no endpoint yet, so they stay
+ * empty instead of being invented.
  *
- * @param {Object} forum - Forum summary returned by `GET /forums`.
+ * @param {Object} forum - Forum returned by the forum endpoints.
  * @returns {Object} Forum UI entity.
  */
 export function mapForumSummary(forum = {}) {
@@ -29,6 +29,8 @@ export function mapForumSummary(forum = {}) {
     description: forum.description ?? "",
     bannerUrl: forum.bannerUrl ?? null,
     bannerAlt: forum.bannerAlt ?? "",
+    memberCount: Number(forum.memberCount ?? 0),
+    isMember: Boolean(forum.isMember),
     members: [],
     rules: [],
   };
@@ -37,29 +39,87 @@ export function mapForumSummary(forum = {}) {
 /**
  * Reports whether forum writes (create, edit, join, roles, moderation) can run.
  *
- * The backend has no forum write endpoints yet, so writes only run in mock
- * mode; real mode must not present in-memory changes as saved.
+ * The backend has no forum write endpoints yet, so this is false. Flip it (or
+ * derive it from backend capabilities) when those endpoints exist.
  *
  * @returns {boolean} Whether forum write actions are available.
  */
 export function canWriteForums() {
-  return isMockApiMode(FORUM_WRITES_DOMAIN) || isMockApiMode(FORUMS_DOMAIN);
+  return false;
 }
 
 /**
- * Lists the forums joined by the authenticated user.
+ * Maps and caches a backend forum list response.
+ *
+ * @param {Object} payload - Response of a forum list endpoint.
+ * @returns {Array<Object>} Forum entities.
+ */
+function readForumList(payload) {
+  const items = Array.isArray(payload?.items) ? payload.items : [];
+
+  return rememberForums(items.map(mapForumSummary).filter((forum) => forum.id));
+}
+
+/**
+ * Lists the forums joined by the authenticated user (`GET /forums`).
  *
  * @returns {Promise<Array<Object>>} Forum entities.
  */
 export async function listJoinedForums() {
-  if (isMockApiMode(FORUMS_DOMAIN)) {
-    return getForumsForTab("for-you");
+  return readForumList(await http.get("/forums"));
+}
+
+/**
+ * Lists forums the user has not joined yet (`GET /forums/discover`).
+ *
+ * @param {Object} [options] - Query options.
+ * @param {number} [options.limit] - Maximum number of forums.
+ * @returns {Promise<Array<Object>>} Forum entities.
+ */
+export async function listDiscoverForums({ limit = FORUM_LIST_LIMIT } = {}) {
+  return readForumList(await http.get(`/forums/discover?limit=${encodeURIComponent(limit)}`));
+}
+
+/**
+ * Searches every forum by title, slug or description (`GET /search/forums`).
+ *
+ * @param {string} query - Search text.
+ * @param {Object} [options] - Query options.
+ * @param {number} [options.limit] - Maximum number of forums.
+ * @returns {Promise<Array<Object>>} Forum entities.
+ */
+export async function searchForums(query, { limit = FORUM_LIST_LIMIT } = {}) {
+  const text = String(query ?? "").trim();
+  if (!text) {
+    return [];
   }
 
-  const payload = await http.get("/forums");
-  const items = Array.isArray(payload?.items) ? payload.items : [];
+  const params = new URLSearchParams({ q: text, limit: String(limit) });
+  return readForumList(await http.get(`/search/forums?${params.toString()}`));
+}
 
-  return items.map(mapForumSummary).filter((forum) => forum.id);
+/**
+ * Loads one forum by backend id or route slug (`GET /forums/{idOrSlug}`).
+ *
+ * @param {string} forumIdOrSlug - Backend id or route slug.
+ * @returns {Promise<Object|null>} Forum entity, or null when it does not exist.
+ */
+export async function fetchForumById(forumIdOrSlug) {
+  const safeId = String(forumIdOrSlug ?? "").trim();
+  if (!safeId) {
+    return null;
+  }
+
+  try {
+    const payload = await http.get(`/forums/${encodeURIComponent(safeId)}`);
+    const [forum] = rememberForums([mapForumSummary(payload)]);
+    return forum?.id ? forum : null;
+  } catch (error) {
+    if (error?.status === 404) {
+      return null;
+    }
+    throw error;
+  }
 }
 
 /**
@@ -74,10 +134,6 @@ export async function listJoinedForums() {
  * @returns {Promise<{items: Array<Object>, nextCursor: string|null, hasMore: boolean}>} Forum news page.
  */
 export async function listForumHomePosts({ cursor, limit = 20 } = {}) {
-  if (isMockApiMode(FORUMS_DOMAIN)) {
-    return { items: [], nextCursor: null, hasMore: false };
-  }
-
   const params = new URLSearchParams({
     source: "forums",
     limit: String(limit),
@@ -117,7 +173,7 @@ export async function listForumPosts(
 ) {
   const safeForumId = String(forumId ?? "").trim();
 
-  if (isMockApiMode(FORUMS_DOMAIN) || !safeForumId) {
+  if (!safeForumId) {
     return { items: [], nextCursor: null, hasMore: false };
   }
 

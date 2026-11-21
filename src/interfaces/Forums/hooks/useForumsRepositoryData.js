@@ -1,30 +1,51 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { isMockApiMode } from "@/api/httpClient";
 import {
+  fetchForumById,
+  listDiscoverForums,
   listForumHomePosts,
   listForumPosts,
   listJoinedForums,
 } from "@/features/forums/repositories";
 
-const FORUMS_DOMAIN = "forums";
+/**
+ * Finds a forum by backend id or route slug.
+ *
+ * @param {Array<Object>} forums - Forum entities.
+ * @param {string|null} forumIdOrSlug - Backend id or route slug.
+ * @returns {Object|null} Matching forum or null.
+ */
+function findForum(forums, forumIdOrSlug) {
+  if (!forumIdOrSlug) {
+    return null;
+  }
+
+  return (
+    forums.find((forum) => forum.id === forumIdOrSlug || forum.routeId === forumIdOrSlug) ?? null
+  );
+}
 
 /**
- * Loads Forums data from the backend when real API mode is enabled.
+ * Loads Forums data from the backend.
  *
- * Mock mode keeps the synchronous repository selectors untouched: this hook
- * reports empty state and `isRealMode` false so callers keep their existing
- * code path.
+ * Sources: `GET /forums` (joined forums), `GET /forums/discover` (suggested
+ * forums), `GET /forums/{idOrSlug}` (the open forum, which also resolves direct
+ * links to forums the user has not joined), `GET /forums/{id}/posts` and
+ * `GET /posts?source=forums`.
  *
  * @param {Object} config
- * @param {string|null} config.activeForumId - Forum currently opened, if any.
+ * @param {string|null} config.activeForumId - Forum id or route slug currently opened, if any.
  * @returns {Object} Forums, forum posts, opinions and loading/error state.
  */
 export default function useForumsRepositoryData({ activeForumId } = {}) {
-  const isRealMode = !isMockApiMode(FORUMS_DOMAIN);
   const [forums, setForums] = useState([]);
   const [forumsError, setForumsError] = useState(null);
-  const [isLoadingForums, setIsLoadingForums] = useState(isRealMode);
+  const [isLoadingForums, setIsLoadingForums] = useState(true);
+
+  const [discoverForums, setDiscoverForums] = useState([]);
+
+  const [fetchedForum, setFetchedForum] = useState(null);
+  const [isFetchingForum, setIsFetchingForum] = useState(false);
 
   const [forumPosts, setForumPosts] = useState([]);
   const [forumOpinions, setForumOpinions] = useState([]);
@@ -33,31 +54,34 @@ export default function useForumsRepositoryData({ activeForumId } = {}) {
 
   const [homePosts, setHomePosts] = useState([]);
   const [homePostsError, setHomePostsError] = useState(null);
-  const [isLoadingHomePosts, setIsLoadingHomePosts] = useState(isRealMode);
+  const [isLoadingHomePosts, setIsLoadingHomePosts] = useState(true);
+
+  const joinedForum = useMemo(() => findForum(forums, activeForumId), [activeForumId, forums]);
+  const discoveredForum = useMemo(
+    () => findForum(discoverForums, activeForumId),
+    [activeForumId, discoverForums]
+  );
+  const needsForumFetch = Boolean(activeForumId) && !joinedForum && !discoveredForum && !isLoadingForums;
 
   // Routes expose forum slugs, while `GET /forums/{forumId}/posts` expects the
-  // backend id. Resolve the slug as soon as the forum list is available.
-  const resolvedForumId = useMemo(() => {
-    const match = forums.find(
-      (forum) =>
-        forum.id === activeForumId || forum.routeId === activeForumId
-    );
-
-    return match?.id ?? null;
-  }, [activeForumId, forums]);
+  // backend id.
+  const activeForum =
+    joinedForum ??
+    discoveredForum ??
+    (findForum(fetchedForum ? [fetchedForum] : [], activeForumId) ?? null);
+  const resolvedForumId = activeForum?.id ?? null;
+  const isResolvingActiveForum =
+    Boolean(activeForumId) && !activeForum && (isLoadingForums || isFetchingForum || needsForumFetch);
 
   useEffect(() => {
-    if (!isRealMode) {
-      return undefined;
-    }
-
     let isActive = true;
     setIsLoadingForums(true);
 
-    listJoinedForums()
-      .then((nextForums) => {
+    Promise.all([listJoinedForums(), listDiscoverForums()])
+      .then(([joined, discover]) => {
         if (isActive) {
-          setForums(nextForums);
+          setForums(joined);
+          setDiscoverForums(discover);
         }
       })
       .catch((error) => {
@@ -74,13 +98,39 @@ export default function useForumsRepositoryData({ activeForumId } = {}) {
     return () => {
       isActive = false;
     };
-  }, [isRealMode]);
+  }, []);
 
   useEffect(() => {
-    if (!isRealMode) {
+    if (!needsForumFetch) {
       return undefined;
     }
 
+    let isActive = true;
+    setIsFetchingForum(true);
+
+    fetchForumById(activeForumId)
+      .then((forum) => {
+        if (isActive) {
+          setFetchedForum(forum);
+        }
+      })
+      .catch((error) => {
+        if (isActive) {
+          setForumsError(error ?? new Error("Unable to load the forum"));
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setIsFetchingForum(false);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [activeForumId, needsForumFetch]);
+
+  useEffect(() => {
     let isActive = true;
     setIsLoadingHomePosts(true);
 
@@ -104,10 +154,10 @@ export default function useForumsRepositoryData({ activeForumId } = {}) {
     return () => {
       isActive = false;
     };
-  }, [isRealMode]);
+  }, []);
 
   useEffect(() => {
-    if (!isRealMode || !resolvedForumId) {
+    if (!resolvedForumId) {
       setForumPosts([]);
       setForumOpinions([]);
       setForumPostsError(null);
@@ -144,11 +194,13 @@ export default function useForumsRepositoryData({ activeForumId } = {}) {
     return () => {
       isActive = false;
     };
-  }, [resolvedForumId, isRealMode]);
+  }, [resolvedForumId]);
 
   return {
-    isRealMode,
     forums,
+    discoverForums,
+    activeForum,
+    isResolvingActiveForum,
     forumsError,
     isLoadingForums,
     forumPosts,

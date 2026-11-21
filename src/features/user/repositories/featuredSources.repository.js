@@ -1,32 +1,30 @@
-import {
-  isArrayPayload,
-  isObjectPayload,
-  resolveApiOrMock,
-} from "@/api/apiRepository";
-import { hydrateUserCollection } from "@/contracts/hydration";
-import { hydrateUserEntry } from "./selectors";
-import { FEATURED_SOURCES_DATASET } from "./featuredSources.mock";
+import http from "@/api/httpClient";
+import { isArrayPayload, isObjectPayload } from "@/api/apiRepository";
 
-export function getFeaturedSources() {
-  return hydrateUserCollection(FEATURED_SOURCES_DATASET, hydrateUserEntry);
-}
+/**
+ * Retrieves the featured sources from the backend.
+ *
+ * @returns {Promise<Array<Object>>} Featured sources.
+ */
+export async function listFeaturedSources() {
+  const data = await http.get("/featured-sources");
 
-export function listFeaturedSources() {
-  return resolveApiOrMock({
-    path: "/featured-sources",
-    mockResolver: getFeaturedSources,
-    validate: (data) =>
-      isArrayPayload(data) &&
-      data.every(
-        (source) =>
-          isObjectPayload(source) &&
-          (typeof source.id === "string" || typeof source.id === "number") &&
-          typeof source.handle === "string" &&
-          typeof source.displayName === "string" &&
-          typeof source.initials === "string" &&
-          (source.avatarUrl === null || typeof source.avatarUrl === "string") &&
-          typeof source.bio === "string"
-      ),
-    domain: "featuredSources",
-  });
+  const isValid =
+    isArrayPayload(data) &&
+    data.every(
+      (source) =>
+        isObjectPayload(source) &&
+        (typeof source.id === "string" || typeof source.id === "number") &&
+        typeof source.handle === "string" &&
+        typeof source.displayName === "string" &&
+        typeof source.initials === "string" &&
+        (source.avatarUrl === null || typeof source.avatarUrl === "string") &&
+        typeof source.bio === "string"
+    );
+
+  if (!isValid) {
+    throw new Error("Invalid API response");
+  }
+
+  return data;
 }

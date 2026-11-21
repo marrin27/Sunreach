@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
-import { isMockApiMode } from "@/api/httpClient";
 import { getCurrentUser } from "@/features/user/repositories";
 import {
   addPostToList as addPostToListRequest,
@@ -13,11 +12,7 @@ import {
   updateListPostPosition,
 } from "../repositories/lists.repository";
 import { LIST_LIMITS } from "../model/listLimits";
-import {
-  ensureReadLaterList,
-  READ_LATER_LIST_ID,
-} from "../model/ensureReadLaterList";
-import { LISTS_OVERVIEW } from "../repositories/lists.repository";
+import { READ_LATER_LIST_ID } from "../model/ensureReadLaterList";
 
 const ListsUserContext = createContext();
 
@@ -45,13 +40,7 @@ function findList(lists, id) {
 
 export function UserListsProvider({ children }) {
   const currentUser = useMemo(() => getCurrentUser(), []);
-  const [lists, setLists] = useState(() =>
-    isMockApiMode("lists")
-      ? ensureReadLaterList(LISTS_OVERVIEW, currentUser)
-          .slice(0, LIST_LIMITS.maxCount)
-          .map(normalizeList)
-      : []
-  );
+  const [lists, setLists] = useState([]);
   const [listsError, setListsError] = useState(false);
   const [listPostsLoadingId, setListPostsLoadingId] = useState(null);
   const [listPostsErrorId, setListPostsErrorId] = useState(null);
@@ -64,11 +53,9 @@ export function UserListsProvider({ children }) {
       try {
         const repositoryLists = await listListsOverview();
         if (!isActive) return;
-        const nextLists = isMockApiMode("lists")
-          ? ensureReadLaterList(repositoryLists, currentUser)
-              .slice(0, LIST_LIMITS.maxCount)
-              .map(normalizeList)
-          : repositoryLists.slice(0, LIST_LIMITS.maxCount).map(normalizeList);
+        const nextLists = repositoryLists
+          .slice(0, LIST_LIMITS.maxCount)
+          .map(normalizeList);
         setLists(nextLists);
         setListsError(false);
       } catch (error) {
@@ -114,9 +101,6 @@ export function UserListsProvider({ children }) {
 
   const loadListPosts = useCallback(async (listId, sort = "manual") => {
     if (!listId) return;
-    if (isMockApiMode("lists")) {
-      return;
-    }
     const sequence = ++loadSequence.current;
     setListPostsLoadingId(String(listId));
     setListPostsErrorId(null);
@@ -148,8 +132,6 @@ export function UserListsProvider({ children }) {
   }, []);
 
   const refreshListOverview = useCallback(async () => {
-    if (isMockApiMode("lists")) return;
-
     const overviewLists = await listListsOverview();
     setLists((previousLists) => {
       const previousById = new Map(previousLists.map((list) => [getListId(list), list]));

@@ -1,16 +1,6 @@
 import { useMemo } from "react";
 
-import {
-  buildForumHomePostData,
-  getForumById,
-  getForumCommunicationItems,
-  getForumNewsItems,
-  getForumOpinionItems,
-  getForumsForTab,
-  getForumRoleForHandle,
-  MAX_FORUM_RULES,
-} from "@/features/forums/repositories";
-import { FORUMS_TOPIC_FILTERS } from "../feature-data/forums.config";
+import { buildForumHomePostData, MAX_FORUM_RULES } from "@/features/forums/repositories";
 import useForumsRepositoryData from "./useForumsRepositoryData";
 
 function filterForumsByQuery(forums, query) {
@@ -33,48 +23,34 @@ function filterForumsByQuery(forums, query) {
  * detail data, user role, and bounded rules so the controller
  * does not duplicate repository reads across render branches.
  *
- * In real API mode the data comes from `GET /forums`, `GET /forums/{id}/posts`
- * and `GET /posts?source=forums`. Members, rules and roles have no backend
- * endpoint yet, so they stay empty instead of falling back to mock data.
+ * Data comes from `GET /forums`, `GET /forums/discover`, `GET /forums/{id}`,
+ * `GET /forums/{id}/posts` and `GET /posts?source=forums`. Members, rules and
+ * roles have no backend endpoint yet, so they stay empty.
  *
  * @param {Object} config - Derived data config.
- * @param {string} config.currentUserHandle - Current profile handle.
- * @param {number} config.forumContentVersion - Version token for repository mutations.
  * @param {string|null} config.activeForumPostId - Active Home post forum filter.
- * @param {string} config.activeTopicFilter - Active suggested-forums topic id.
  * @param {string} config.activeTab - Active Forums overview tab.
  * @param {string} config.submittedSearchQuery - Submitted forum search query.
  * @param {string|null} config.activeForumId - Active forum detail id.
  * @returns {Object} Derived forum collections and active forum metadata.
  */
 export default function useForumsDerivedData({
-  currentUserHandle,
   activeForumPostId,
-  activeTopicFilter,
   activeTab,
   submittedSearchQuery,
   activeForumId,
 }) {
   const repositoryData = useForumsRepositoryData({ activeForumId });
-  const isRealMode = repositoryData.isRealMode;
 
   const forumHomePostData = useMemo(
-    () => buildForumHomePostData({ currentUserHandle, activeForumPostId, nowRef: Date.now() }),
-    [activeForumPostId, currentUserHandle]
+    () => buildForumHomePostData({ forums: repositoryData.forums, activeForumPostId }),
+    [activeForumPostId, repositoryData.forums]
   );
 
-  const mockForumsHomeForums = forumHomePostData.forumsHomeForums;
-
-  const forumsHomeForums = isRealMode ? repositoryData.forums : mockForumsHomeForums;
-
-  const suggestedForums = useMemo(() => {
-    if (isRealMode) {
-      return repositoryData.forums;
-    }
-
-    const selectedTopic = FORUMS_TOPIC_FILTERS.find((topic) => topic.id === activeTopicFilter);
-    return getForumsForTab(selectedTopic?.sourceTab ?? "for-you");
-  }, [activeTopicFilter, isRealMode, repositoryData.forums]);
+  const forumsHomeForums = forumHomePostData.forumsHomeForums;
+  // The backend has no topic taxonomy: suggestions are the forums the user has
+  // not joined yet, whatever the topic filter.
+  const suggestedForums = repositoryData.discoverForums;
 
   const forumsForSearch = activeTab === "home" || activeTab === "my-forums" ? forumsHomeForums : suggestedForums;
 
@@ -83,31 +59,12 @@ export default function useForumsDerivedData({
     [forumsForSearch, submittedSearchQuery]
   );
 
-  const activeForum = useMemo(() => {
-    if (isRealMode) {
-      return (
-        repositoryData.forums.find(
-          (forum) =>
-            forum.id === activeForumId || forum.routeId === activeForumId
-        ) ?? null
-      );
-    }
+  const activeForum = repositoryData.activeForum;
 
-    return getForumById(activeForumId);
-  }, [activeForumId, isRealMode, repositoryData.forums]);
-
-  const activeForumOpinionItems = isRealMode
-    ? repositoryData.forumOpinions
-    : getForumOpinionItems(activeForumId);
-  const activeForumNews = isRealMode
-    ? repositoryData.forumPosts
-    : getForumNewsItems(activeForumId);
-  const activeForumCommunications = isRealMode
-    ? []
-    : getForumCommunicationItems(activeForumId);
-  const currentForumRole = isRealMode
-    ? null
-    : getForumRoleForHandle(activeForumId, currentUserHandle);
+  const activeForumOpinionItems = repositoryData.forumOpinions;
+  const activeForumNews = repositoryData.forumPosts;
+  const activeForumCommunications = [];
+  const currentForumRole = null;
   const activeForumRules = useMemo(
     () => (Array.isArray(activeForum?.rules) ? activeForum.rules.slice(0, MAX_FORUM_RULES) : []),
     [activeForum?.rules]
@@ -117,7 +74,7 @@ export default function useForumsDerivedData({
     forumsHomeForums,
     activeForumPost: forumHomePostData.activeForumPost,
     postForumItems: forumHomePostData.postForumItems,
-    homePostNews: isRealMode ? repositoryData.homePosts : forumHomePostData.homePostNews,
+    homePostNews: repositoryData.homePosts,
     suggestedForums,
     searchedForums,
     activeForum,
@@ -126,6 +83,7 @@ export default function useForumsDerivedData({
     activeForumCommunications,
     currentForumRole,
     activeForumRules,
+    isResolvingActiveForum: repositoryData.isResolvingActiveForum,
     isLoadingForums: repositoryData.isLoadingForums,
     isLoadingForumPosts: repositoryData.isLoadingForumPosts,
     forumsError: repositoryData.forumsError ?? repositoryData.homePostsError ?? repositoryData.forumPostsError,

@@ -144,21 +144,19 @@ export default function useForumsController({
     activeForumCommunications,
     currentForumRole,
     activeForumRules,
+    isResolvingActiveForum,
   } = useForumsDerivedData({
-    currentUserHandle,
-    forumContentVersion,
     activeForumPostId,
-    activeTopicFilter,
     activeTab,
     submittedSearchQuery,
     activeForumId,
   });
 
   useEffect(() => {
-    if (activeForumId && !activeForum) {
+    if (activeForumId && !activeForum && !isResolvingActiveForum) {
       setActiveForumId(null);
     }
-  }, [activeForum, activeForumId, routeIdentity]);
+  }, [activeForum, activeForumId, isResolvingActiveForum, routeIdentity]);
 
   useEffect(() => {
     const handleForumContentPublished = () => {

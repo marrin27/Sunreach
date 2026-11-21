@@ -1,82 +1,60 @@
-jest.mock("@/api/apiRepository", () => ({
-  isArrayPayload: (data) => Array.isArray(data),
-  isObjectPayload: (data) => data && typeof data === "object" && !Array.isArray(data),
-  resolveApiOrMock: ({ mockResolver }) => Promise.resolve(mockResolver()),
-}));
-
+import http from "@/api/httpClient";
 import {
-  getNotificationNews,
-  getNotificationItems,
-  getNotificationSources,
-  findNotificationById,
-  NOTIFICATION_ITEMS,
+  listNotificationItemsPage,
+  listNotificationSources,
 } from "../notification.repository";
 
-describe("getNotificationNews", () => {
-  it("returns an array of news items", () => {
-    const result = getNotificationNews();
-    expect(Array.isArray(result)).toBe(true);
-    expect(result.length).toBeGreaterThan(0);
-  });
-});
+jest.mock("@/api/httpClient", () => ({
+  __esModule: true,
+  default: { get: jest.fn() },
+}));
 
-describe("getNotificationItems", () => {
-  it("returns an array of notifications", () => {
-    const result = getNotificationItems();
-    expect(Array.isArray(result)).toBe(true);
+describe("notification repository", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
-  it("returns notifications with required fields", () => {
-    const notifications = getNotificationItems();
-    notifications.forEach((notification) => {
-      expect(notification.id).toBeTruthy();
-      expect(notification.type).toBeTruthy();
-      expect(notification.handle).toBeTruthy();
-      expect(notification.eventText).toBeTruthy();
-    });
+  it("requests notifications with the page limit and cursor", async () => {
+    http.get.mockResolvedValue({ items: [], nextCursor: null, hasMore: false });
+
+    await listNotificationItemsPage({ cursor: "cursor-1", limit: 10 });
+
+    expect(http.get).toHaveBeenCalledWith("/notifications?limit=10&cursor=cursor-1");
   });
 
-  it("includes content text", () => {
-    const notifications = getNotificationItems();
-    notifications.forEach((notification) => {
-      expect(notification.contentText).toBeTruthy();
-    });
-  });
-});
+  it("rejects a malformed notifications payload", async () => {
+    http.get.mockResolvedValue({ results: [] });
 
-describe("getNotificationSources", () => {
-  it("returns an array of source users", () => {
-    const result = getNotificationSources();
-    expect(Array.isArray(result)).toBe(true);
+    await expect(listNotificationItemsPage()).rejects.toThrow(
+      "Invalid notifications response"
+    );
   });
 
-  it("returns users with hydrated identity", () => {
-    const sources = getNotificationSources();
-    sources.forEach((source) => {
-      expect(source.displayName).toBeTruthy();
-      expect(source.handle).toBeTruthy();
-    });
-  });
-});
+  it("maps featured sources and strips the leading @ from handles", async () => {
+    http.get.mockResolvedValue([
+      {
+        id: "user-1",
+        handle: "@dailyobject",
+        displayName: "Daily Object",
+        initials: "DO",
+        avatarUrl: null,
+        bio: "",
+      },
+    ]);
 
-describe("findNotificationById", () => {
-  it("returns null for empty id", () => {
-    expect(findNotificationById("")).toBeNull();
-    expect(findNotificationById(null)).toBeNull();
+    const result = await listNotificationSources();
+
+    expect(http.get).toHaveBeenCalledWith("/featured-sources");
+    expect(result).toEqual([
+      expect.objectContaining({ id: "user-1", handle: "dailyobject" }),
+    ]);
   });
 
-  it("finds notification by id", () => {
-    const notifications = getNotificationItems();
-    if (notifications.length > 0) {
-      const result = findNotificationById(notifications[0].id);
-      expect(result).toBeTruthy();
-      expect(result.id).toBe(notifications[0].id);
-    }
-  });
-});
+  it("rejects a malformed sources payload", async () => {
+    http.get.mockResolvedValue({ items: [] });
 
-describe("NOTIFICATION_ITEMS", () => {
-  it("is an array", () => {
-    expect(Array.isArray(NOTIFICATION_ITEMS)).toBe(true);
+    await expect(listNotificationSources()).rejects.toThrow(
+      "Invalid notification sources response"
+    );
   });
 });

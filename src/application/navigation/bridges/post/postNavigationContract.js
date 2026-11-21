@@ -20,7 +20,6 @@ import {
 } from "@/application/navigation/originViewPaths";
 import PostRouteService from "./postRouteService";
 import { capturePostOriginScroll } from "./postScrollMemory";
-import { postEntityResolver as defaultPostEntityResolver } from "@/features/posts/repositories/postEntity.repository";
 import { HOME_PATH } from "@/application/routing/paths";
 
 /**
@@ -143,6 +142,18 @@ function resolveBrowserCurrentPath(getCurrentPath) {
  * @property {Object} [resolveScoped.scopeContext] - Route/scope context.
  * @returns {Promise<Object|null>} Resolved entity or null.
  */
+
+/**
+ * Default resolver port.
+ *
+ * Opened entities already carry the data the backend returned for them, so
+ * there is no extra local lookup to merge over them.
+ *
+ * @type {PostEntityResolverPort}
+ */
+const DEFAULT_POST_ENTITY_RESOLVER = Object.freeze({
+  resolveScoped: async () => null,
+});
 
 /**
  * Returns true only for defined, non-empty values.
@@ -322,7 +333,7 @@ export function createDisabledPostNavigationResult() {
  * @param {Function} config.rememberViewState - Persists view state by key.
  * @param {Function} config.navigateToPath - Navigation function used by the app shell.
  * @param {PostEntityResolverPort} [config.postEntityResolver] - Post entity resolver port.
- *   Defaults to the shared `postEntityResolver` singleton.
+ *   Defaults to a resolver that finds nothing, so the opened entity is used as is.
  * @returns {Object} Post detail/media open and close handlers.
  */
 export function createPostNavigationContract({
@@ -333,7 +344,7 @@ export function createPostNavigationContract({
   rememberViewState,
   navigateToPath,
   getCurrentPath,
-  postEntityResolver = defaultPostEntityResolver,
+  postEntityResolver = DEFAULT_POST_ENTITY_RESOLVER,
 } = {}) {
   if (typeof navigateToPath !== "function") {
     return createDisabledPostNavigationResult();
@@ -555,4 +566,4 @@ export function createPostNavigationContract({
   };
 }
 
-export default createPostNavigationContract;
+export default createPostNavigationContract;

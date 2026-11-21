@@ -1,49 +1,58 @@
+import http from "@/api/httpClient";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
+import { listSearchNewsResults } from "@/features/search/repositories/search.repository";
+import {
+  EMPTY_ADD_NEWS_DATASET,
+  listAddNewsDefaultDataset,
+  listAddNewsSearchDataset,
+} from "../addNewsToList.repository";
+
 jest.mock("@/api/httpClient", () => ({
-  isMockApiMode: () => true,
+  __esModule: true,
+  default: { get: jest.fn() },
 }));
 
-jest.mock("@/application/auth/authSession", () => ({
-  readClientAuthUser: () => null,
+jest.mock("@/features/user/repositories/currentUser", () => ({
+  getCurrentUser: jest.fn(),
 }));
 
-import { buildUserDefaultDataset, ADD_NEWS_SEARCH_DATASET } from "../addNewsToList.repository";
+jest.mock("@/features/search/repositories/search.repository", () => ({
+  listSearchNewsResults: jest.fn(),
+}));
 
-describe("buildUserDefaultDataset", () => {
-  it("returns dataset with top and recientes", () => {
-    const result = buildUserDefaultDataset();
-    expect(result.top).toBeDefined();
-    expect(result.recientes).toBeDefined();
-    expect(Array.isArray(result.top.news)).toBe(true);
-    expect(Array.isArray(result.recientes.news)).toBe(true);
+describe("add news to list repository", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
-  it("top news are sorted by engagement", () => {
-    const result = buildUserDefaultDataset();
-    const { news } = result.top;
-    if (news.length > 1) {
-      const firstScore = (news[0].stats?.likes ?? 0) + (news[0].stats?.retweets ?? 0);
-      const lastScore = (news[news.length - 1].stats?.likes ?? 0) + (news[news.length - 1].stats?.retweets ?? 0);
-      expect(firstScore).toBeGreaterThanOrEqual(lastScore);
-    }
+  it("returns the empty dataset when there is no authenticated user", async () => {
+    getCurrentUser.mockReturnValue(null);
+
+    await expect(listAddNewsDefaultDataset()).resolves.toBe(EMPTY_ADD_NEWS_DATASET);
+    expect(http.get).not.toHaveBeenCalled();
   });
 
-  it("recientes news are sorted by recency", () => {
-    const result = buildUserDefaultDataset();
-    expect(result.recientes.news).toBeDefined();
-  });
-});
+  it("loads the news of the authenticated user", async () => {
+    getCurrentUser.mockReturnValue({ id: "user-1" });
+    http.get.mockResolvedValue({ items: [], nextCursor: null, hasMore: false });
 
-describe("ADD_NEWS_SEARCH_DATASET", () => {
-  it("has top and recientes sections", () => {
-    expect(ADD_NEWS_SEARCH_DATASET.top).toBeDefined();
-    expect(ADD_NEWS_SEARCH_DATASET.recientes).toBeDefined();
-  });
+    const result = await listAddNewsDefaultDataset();
 
-  it("top contains news array", () => {
-    expect(Array.isArray(ADD_NEWS_SEARCH_DATASET.top.news)).toBe(true);
+    expect(http.get).toHaveBeenCalledWith("/users/user-1/posts?limit=50&types=news");
+    expect(result.top.news).toEqual([]);
+    expect(result.recientes.news).toEqual([]);
   });
 
-  it("recientes contains news array", () => {
-    expect(Array.isArray(ADD_NEWS_SEARCH_DATASET.recientes.news)).toBe(true);
+  it("sorts search results by engagement and by recency", async () => {
+    listSearchNewsResults.mockResolvedValue([
+      { id: "old-popular", publishedAt: "2026-01-01T00:00:00.000Z", stats: { likes: 10, retweets: 5 } },
+      { id: "new-quiet", publishedAt: "2026-02-01T00:00:00.000Z", stats: { likes: 1, retweets: 0 } },
+    ]);
+
+    const result = await listAddNewsSearchDataset("news");
+
+    expect(listSearchNewsResults).toHaveBeenCalledWith({ query: "news" });
+    expect(result.top.news.map((item) => item.id)).toEqual(["old-popular", "new-quiet"]);
+    expect(result.recientes.news.map((item) => item.id)).toEqual(["new-quiet", "old-popular"]);
   });
 });

@@ -1,42 +1,24 @@
 /**
  * User hydration helpers for canonical user-backed records.
  *
- * This module sits below selectors so fallback generation, registered-user
- * normalization, and lightweight identity hydration share one user contract
- * without making UI surfaces read mock datasets directly.
+ * This module sits below selectors so fallback generation and lightweight
+ * identity hydration share one user contract.
  */
-import { USER_DATASET } from "./user.mock";
-import { normalizeCanonicalHandle } from "@/dataSource/canonicalUsers";
-import { normalizeUserShape } from "@/contracts/normalizers";
 import { getInitials } from "@/utils/text";
+
 /**
- * Maps a stable string to a bounded numeric range.
+ * Removes the leading `@` characters from a handle.
  *
- * Used only to derive deterministic mock user stats when a dataset entry
- * does not provide the value explicitly.
- *
- * @param {string} input - Stable hash input.
- * @param {number} maxExclusive - Exclusive upper bound.
- * @returns {number} Deterministic integer in range.
+ * @param {string} [handle=""] - Handle candidate.
+ * @returns {string} Handle without the `@` prefix.
  */
-const hashToRange = (input, maxExclusive) => {
-  let hash = 0;
-
-  // This is not security-sensitive; it only makes generated mock stats stable
-  // enough that user cards do not change between renders or test runs.
-  for (let index = 0; index < input.length; index += 1) {
-    hash = (hash * 31 + input.charCodeAt(index)) >>> 0;
-  }
-
-  return maxExclusive === 0 ? 0 : hash % maxExclusive;
-};
+const stripHandlePrefix = (handle = "") => String(handle ?? "").replace(/^@+/, "");
 
 /**
  * Ensures user stats include the complete user stats contract.
  *
- * `forumMemberships` is derived from the handle only when missing so older
- * user fixtures can remain valid without making the value change on every
- * render or test run.
+ * `forumMemberships` defaults to 0 when the source record does not provide it;
+ * it is never invented.
  *
  * @param {Object} [user={}] - Raw user record.
  * @returns {Object} User with complete stats fields.
@@ -52,9 +34,7 @@ export function withForumMemberships(user = {}) {
       news: stats.news ?? 0,
       highlights: stats.highlights ?? 0,
       forumMemberships:
-        typeof stats.forumMemberships === "number"
-          ? stats.forumMemberships
-          : hashToRange(user.handle ?? "", 7),
+        typeof stats.forumMemberships === "number" ? stats.forumMemberships : 0,
     },
   };
 }
@@ -63,28 +43,34 @@ export function withForumMemberships(user = {}) {
  * Builds a complete fallback user for an unknown handle.
  *
  * Fallbacks keep UI flows resilient while preserving the canonical user
- * shape. Registered users should still be resolved from `users.js`.
+ * shape. Identity fields come from `fallbackUser` (the backend payload of the
+ * entry being rendered); missing text fields stay empty instead of showing
+ * invented copy.
  *
  * @param {string} normalizedHandle - Normalized user handle.
  * @param {Object} [fallbackUser={}] - Optional fallback fields.
  * @returns {Object} Complete fallback user.
  */
 export function buildFallbackUser(normalizedHandle, fallbackUser = {}) {
-  // Fallback users are intentionally complete so user UI can render while
-  // still making the missing backend registration visible through generic copy.
+  // Fallback users are intentionally complete so user UI can render from the
+  // identity carried by the entry itself.
+  const normalizedBare = stripHandlePrefix(normalizedHandle);
+  const fallbackBare = stripHandlePrefix(fallbackUser.handle);
+  const visibleHandle =
+    fallbackBare && fallbackBare.toLowerCase() === normalizedBare ? fallbackBare : normalizedBare;
+
   const displayName =
     fallbackUser.displayName ||
-    normalizedHandle
-      .slice(1)
+    normalizedBare
       .replace(/[-_]/g, " ")
       .replace(/\b\w/g, (char) => char.toUpperCase());
 
   const initials = getInitials(displayName);
 
   return withForumMemberships({
-    id: normalizedHandle.slice(1),
+    id: fallbackUser.id ?? fallbackUser.userId ?? fallbackUser._id ?? normalizedBare,
     displayName,
-    handle: normalizeCanonicalHandle(normalizedHandle),
+    handle: visibleHandle,
     initials,
     avatarUrl: fallbackUser.avatarUrl || null,
     coverImage:
@@ -93,12 +79,10 @@ export function buildFallbackUser(normalizedHandle, fallbackUser = {}) {
     coverAlt:
       fallbackUser.coverAlt ||
       "Abstract photograph used as profile header.",
-    bio:
-      fallbackUser.bio ||
-      "This user does not exist",
-    location: fallbackUser.location || "Location not specified",
+    bio: fallbackUser.bio || "",
+    location: fallbackUser.location || "",
     website: fallbackUser.website || null,
-    joined: fallbackUser.joined || "No visible join date",
+    joined: fallbackUser.joined || "",
     stats: {
       following: fallbackUser.stats?.following ?? 0,
       followers: fallbackUser.stats?.followers ?? 0,
@@ -112,21 +96,6 @@ export function buildFallbackUser(normalizedHandle, fallbackUser = {}) {
     recommendedUsers: fallbackUser.recommendedUsers || [],
     timeline: fallbackUser.timeline || [],
   });
-}
-
-/**
- * Resolves and normalizes a registered user by normalized handle.
- *
- * @param {string} normalizedHandle - Normalized user handle.
- * @returns {Object|null} Canonical user or null when not registered.
- */
-export function resolveRegisteredUser(normalizedHandle) {
-  const registryEntry =
-    USER_DATASET[normalizedHandle] ??
-    USER_DATASET[normalizeCanonicalHandle(normalizedHandle)] ??
-    USER_DATASET[normalizeCanonicalHandle(normalizedHandle.replace(/^@/, ""))];
-
-  return registryEntry ? normalizeUserShape(withForumMemberships(registryEntry)) : null;
 }
 
 /**

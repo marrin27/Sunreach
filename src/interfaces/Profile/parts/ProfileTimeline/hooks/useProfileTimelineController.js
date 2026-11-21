@@ -4,9 +4,7 @@ import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useI18n } from "@/i18n/I18nContext";
-import { LISTS_OVERVIEW } from "@/features/lists/repositories/lists.repository";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
-import { getOpinionsByUserHandle } from "@/features/posts/entities/opinion";
 import { getListDisplayName } from "@/features/lists/model/listFormatting";
 import { fetchProfileTimelinePage } from "../../../feature-data/profile.timeline.api";
 import { createProfilePostBehaviorContract } from "../../../adapters/ProfilePostAdapter";
@@ -144,32 +142,16 @@ export default function useProfileTimelineController({
   }, [activeTab, normalizedProfileUserId, profileKey]);
 
   const profileOpinions = useMemo(() => {
-    if (normalizedProfileUserId) {
-      return opinionEntries;
-    }
-
-    if (!normalizedUserHandle) {
-      return [];
-    }
-
-    return getOpinionsByUserHandle(normalizedUserHandle);
-  }, [normalizedProfileUserId, normalizedUserHandle, opinionEntries]);
+    return normalizedProfileUserId ? opinionEntries : [];
+  }, [normalizedProfileUserId, opinionEntries]);
 
   const profileLists = useMemo(() => {
     if (isOwnProfile) {
       return savedLists.filter((list) => list.createdBy?.isCurrentUser);
     }
 
-    if (!normalizedProfileUserId) {
-      return LISTS_OVERVIEW.filter(
-        (list) =>
-          list.visibility === "public" &&
-          list.createdBy?.handle?.toLowerCase() === normalizedUserHandle
-      );
-    }
-
     return [];
-  }, [isOwnProfile, normalizedProfileUserId, normalizedUserHandle, savedLists]);
+  }, [isOwnProfile, savedLists]);
 
   const buildProfileRouteContext = useCallback(
     (entry) => {

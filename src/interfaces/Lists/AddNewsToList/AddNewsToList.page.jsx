@@ -6,7 +6,13 @@ import {
 } from "react";
 
 import styles from "./AddNewsToList.module.css";
-import { ADD_NEWS_SEARCH_DATASET, ADD_NEWS_TO_LIST_LIMITS, ADD_NEWS_TO_LIST_TABS, buildUserDefaultDataset } from "./feature-data";
+import {
+  ADD_NEWS_TO_LIST_LIMITS,
+  ADD_NEWS_TO_LIST_TABS,
+  EMPTY_ADD_NEWS_DATASET,
+  listAddNewsDefaultDataset,
+  listAddNewsSearchDataset,
+} from "./feature-data";
 import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
 import { TabsNav } from "@/components/menus/TabsNav";
 import IconButton from "@/components/uiUtils/IconButton";
@@ -36,7 +42,7 @@ export default function AddNewsToListView({
 
   const resultsScrollRef = useRef(null);
 
-  const defaultDataset = useMemo(() => buildUserDefaultDataset(), []);
+  const [datasetByMode, setDatasetByMode] = useState(EMPTY_ADD_NEWS_DATASET);
   const localizedTabs = useMemo(
     () =>
       ADD_NEWS_TO_LIST_TABS.map((tab) => ({
@@ -46,13 +52,31 @@ export default function AddNewsToListView({
     [t]
   );
   const isSearchMode = submittedQuery.trim().length > 0;
-  const datasetByMode = isSearchMode ? ADD_NEWS_SEARCH_DATASET : defaultDataset;
 
   const activeResultSet = useMemo(() => {
     const dataset = datasetByMode[activeTab] ?? datasetByMode.top;
     const limitedNews = (dataset.news ?? []).slice(0, ADD_NEWS_TO_LIST_LIMITS.searchResultsMaxNews);
     return { ...dataset, news: limitedNews };
   }, [activeTab, datasetByMode]);
+
+  // Loads the user's own news, or the search results once a query is submitted.
+  useEffect(() => {
+    let isActive = true;
+    const query = submittedQuery.trim();
+    const request = query ? listAddNewsSearchDataset(query) : listAddNewsDefaultDataset();
+
+    request
+      .then((dataset) => {
+        if (isActive) setDatasetByMode(dataset);
+      })
+      .catch(() => {
+        if (isActive) setDatasetByMode(EMPTY_ADD_NEWS_DATASET);
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [submittedQuery]);
 
   // New searches always start from the top tab and top scroll position.
   useEffect(() => {

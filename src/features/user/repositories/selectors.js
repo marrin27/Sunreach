@@ -1,34 +1,20 @@
-import { USER_DATASET } from "./user.mock";
 import { normalizeUserShape } from "@/contracts/normalizers";
-import {
-  buildFallbackUser,
-  hydrateUserEntryWithResolver,
-  resolveRegisteredUser,
-  withForumMemberships,
-} from "./hydration";
+import { buildFallbackUser, hydrateUserEntryWithResolver } from "./hydration";
 import { normalizeUserHandle } from "./normalizers";
 
 /**
- * Retrieves every registered user in canonical shape.
+ * Builds a user from a handle and the identity fields of the entry that
+ * references it.
  *
- * @returns {Array<Object>} Normalized users from the user dataset.
- */
-export function getAllUsers() {
-  return Object.values(USER_DATASET).map((user) =>
-    normalizeUserShape(withForumMemberships(user))
-  );
-}
-
-/**
- * Resolves a user by handle with explicit fallback control.
- *
- * Registered users win. Unknown handles return null unless `allowFallback` is true.
+ * There is no local user registry: identity comes from the backend payload
+ * carried in `fallbackUser`. Without `allowFallback` there is nothing to
+ * resolve and the result is null.
  *
  * @param {string} handle - User handle candidate.
  * @param {Object} [options={}] - Options.
- * @param {boolean} [options.allowFallback=false] - Whether to return a fallback user for unknown handles.
- * @param {Object} [options.fallbackUser={}] - Fallback fields for unknown handles (used when allowFallback=true).
- * @returns {Object|null} Canonical user, fallback user (if allowed), or null.
+ * @param {boolean} [options.allowFallback=false] - Whether to build a user for the handle.
+ * @param {Object} [options.fallbackUser={}] - Identity fields of the referencing entry.
+ * @returns {Object|null} Canonical user shape, or null.
  */
 export function resolveUserByHandle(handle, options = {}) {
   const { allowFallback = false, fallbackUser = {} } = options;
@@ -37,14 +23,6 @@ export function resolveUserByHandle(handle, options = {}) {
 
   if (!normalizedHandle) {
     return null;
-  }
-
-  const registryEntry = resolveRegisteredUser(normalizedHandle);
-  if (registryEntry) {
-    if (!registryEntry.avatarUrl && safeFallback.avatarUrl) {
-      return normalizeUserShape({ ...registryEntry, avatarUrl: safeFallback.avatarUrl });
-    }
-    return registryEntry;
   }
 
   if (allowFallback) {
@@ -58,7 +36,7 @@ export function resolveUserByHandle(handle, options = {}) {
  * Hydrates display identity fields for a user-backed entry.
  *
  * @param {Object} [entry={}] - Entry containing a user handle.
- * @returns {Object} Display identity and profile fields resolved from the canonical user dataset.
+ * @returns {Object} Display identity and profile fields resolved from the entry.
  */
 export function hydrateUserEntry(entry = {}) {
   return hydrateUserEntryWithResolver(entry, (handle, fallback) =>
@@ -67,56 +45,24 @@ export function hydrateUserEntry(entry = {}) {
 }
 
 /**
- * Resolves a user by canonical id, falling back to handle when no id is
- * present. Post documents reference authors by `authorId`, so this is the
- * single entry point both the post card and the post detail panel use to
- * resolve author identity — it never keys off `handle` alone.
+ * Resolves the author of an entry from the identity it carries.
  *
- * @param {string|number|null} [authorId] - Canonical user id.
- * @param {Object} [fallback={}] - Fallback fields when no id is present.
- * @returns {Object|null} Canonical or fallback user, or null for invalid input.
+ * Post payloads reference authors by id, but identity fields (handle, display
+ * name, avatar) come inline from the backend, so the lookup keys off the
+ * `handle` of `fallback`. `authorId` is kept in the signature for call sites
+ * that still pass it.
+ *
+ * @param {string|number|null} [_authorId] - Author id (unused; identity is inline).
+ * @param {Object} [fallback={}] - Entry carrying the author identity.
+ * @returns {Object|null} User built from the entry, or null for invalid input.
  */
-export function getUserByIdOrHandle(authorId, fallback = {}) {
-  if (authorId) {
-    const byId = findUserById(authorId);
-    if (byId) return byId;
-  }
-
+export function getUserByIdOrHandle(_authorId, fallback = {}) {
   const handle = fallback?.handle ?? fallback?.author?.handle ?? fallback?.createdBy?.handle;
   if (handle) {
     return resolveUserByHandle(handle, { allowFallback: true, fallbackUser: fallback });
   }
 
   return null;
-}
-
-/**
- * Finds a registered user by canonical id.
- *
- * @param {string|number} id - User id candidate.
- * @returns {Object|null} Matching user or null.
- */
-export function findUserById(id) {
-  if (!id) return null;
-  return getAllUsers().find((user) => user.id === String(id)) ?? null;
-}
-
-/**
- * Checks whether a handle exists in the registered user dataset.
- *
- * @param {string} handle - User handle candidate.
- * @returns {boolean} True when the handle is registered.
- */
-export function hasUserHandle(handle) {
-  const normalizedHandle = normalizeUserHandle(handle);
-  if (!normalizedHandle) {
-    return false;
-  }
-
-  return (
-    Object.prototype.hasOwnProperty.call(USER_DATASET, normalizedHandle) ||
-    Object.prototype.hasOwnProperty.call(USER_DATASET, normalizedHandle.replace(/^@/, ""))
-  );
 }
 
 /**

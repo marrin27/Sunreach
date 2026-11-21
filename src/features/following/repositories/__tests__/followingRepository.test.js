@@ -1,12 +1,7 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http from "@/api/httpClient";
 import { normalizeUserShape } from "@/contracts/normalizers";
 import { CANONICAL_USERS } from "@/dataSource/canonicalUsers";
-import {
-  getFollowingSuggestions,
-  getFollowingUsers,
-  listFollowingUsers,
-  listFollowingSuggestions,
-} from "../following.repository";
+import { listFollowingUsers, listFollowingSuggestions } from "../following.repository";
 import { hydrateUserEntry } from "../../../user/repositories/selectors";
 
 jest.mock("@/api/httpClient", () => ({
@@ -14,13 +9,11 @@ jest.mock("@/api/httpClient", () => ({
   default: {
     get: jest.fn(),
   },
-  isMockApiMode: jest.fn(),
 }));
 
 describe("followingRepository", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    isMockApiMode.mockReturnValue(false);
   });
 
   it("loads followed users from the backend users endpoint in real mode", async () => {
@@ -70,13 +63,6 @@ describe("followingRepository", () => {
     );
   });
 
-  it("uses local profiles only in explicit mock mode", async () => {
-    isMockApiMode.mockReturnValue(true);
-
-    await expect(listFollowingUsers()).resolves.toEqual(getFollowingUsers());
-    expect(http.get).not.toHaveBeenCalled();
-  });
-
   it("stores canonical user handles without the backend @ prefix", () => {
     const bilbaoUser = CANONICAL_USERS.find((user) => user.handle === "BilbaoVigilante");
 
@@ -117,17 +103,20 @@ describe("followingRepository", () => {
     expect(normalized.handle).toBe("BilbaoVigilante");
   });
 
-  it("hydrates suggestions with canonical summaries from the docs-backed dataset", () => {
-    const suggestions = getFollowingSuggestions();
-    const firstSuggestion = suggestions[0];
+  it("loads following suggestions from the discover endpoint", async () => {
+    http.get.mockResolvedValue({
+      items: [{ _id: "user-2", displayName: "Editor Two", handle: "editor" }],
+    });
 
-    expect(firstSuggestion).toBeDefined();
-    expect(firstSuggestion.displayName).toBeTruthy();
-    expect(firstSuggestion.handle).toBeTruthy();
+    const result = await listFollowingSuggestions();
+
+    expect(http.get).toHaveBeenCalledWith("/users/discover?limit=10");
+    expect(result).toEqual([expect.objectContaining({ id: "user-2", handle: "editor" })]);
   });
 
-  it("keeps suggestions local because there is no backend endpoint yet", async () => {
-    await expect(listFollowingSuggestions()).resolves.toEqual(expect.any(Array));
-    expect(http.get).not.toHaveBeenCalled();
+  it("rejects malformed suggestion payloads", async () => {
+    http.get.mockResolvedValue({ results: [] });
+
+    await expect(listFollowingSuggestions()).rejects.toThrow("Invalid user suggestions response");
   });
 });
