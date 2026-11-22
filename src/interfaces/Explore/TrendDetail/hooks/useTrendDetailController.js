@@ -64,7 +64,7 @@ export default function useTrendDetailController({
   const { openPostDetail } = usePostInteraction();
   const contentRegionRef = useRef(null);
   const asideRef = useRef(null);
-  const { exploreTimelines } = useExploreData();
+  const { exploreTimelines, isLoading: isLoadingTimelines } = useExploreData();
   const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
   const scrollAreaRef = useRef(null);
 
@@ -229,6 +229,7 @@ export default function useTrendDetailController({
     handleLogout,
     handleNavigate,
     handleProfileOpen,
+    isLoadingTrend: isLoadingTimelines && !resolvedTrend,
     orderedNews,
     resolvedTrend,
     scrollAreaRef,

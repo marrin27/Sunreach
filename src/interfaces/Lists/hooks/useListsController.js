@@ -57,6 +57,7 @@ export default function useListsController({ onNavigatePath } = {}) {
     updateList,
     removeList,
     listsError,
+    isLoadingLists,
   } = useUserLists();
   const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
   const { showFeedback } = useFeedback();
@@ -307,6 +308,7 @@ export default function useListsController({ onNavigatePath } = {}) {
   return {
     activeSection,
     listsError,
+    isLoadingLists,
     handleAsideSearchSubmit,
     refs,
     navigation,

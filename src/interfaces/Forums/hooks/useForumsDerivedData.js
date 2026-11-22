@@ -3,19 +3,6 @@ import { useMemo } from "react";
 import { buildForumHomePostData, MAX_FORUM_RULES } from "@/features/forums/repositories";
 import useForumsRepositoryData from "./useForumsRepositoryData";
 
-function filterForumsByQuery(forums, query) {
-  const normalizedQuery = String(query ?? "").trim().toLowerCase();
-  if (!normalizedQuery) {
-    return [];
-  }
-
-  return forums.filter((forum) => {
-    const title = forum.title?.toLowerCase() ?? "";
-    const description = forum.description?.toLowerCase() ?? "";
-    return title.includes(normalizedQuery) || description.includes(normalizedQuery);
-  });
-}
-
 /**
  * Derives repository-backed data needed by the Forums interface.
  *
@@ -29,18 +16,16 @@ function filterForumsByQuery(forums, query) {
  *
  * @param {Object} config - Derived data config.
  * @param {string|null} config.activeForumPostId - Active Home post forum filter.
- * @param {string} config.activeTab - Active Forums overview tab.
  * @param {string} config.submittedSearchQuery - Submitted forum search query.
  * @param {string|null} config.activeForumId - Active forum detail id.
  * @returns {Object} Derived forum collections and active forum metadata.
  */
 export default function useForumsDerivedData({
   activeForumPostId,
-  activeTab,
   submittedSearchQuery,
   activeForumId,
 }) {
-  const repositoryData = useForumsRepositoryData({ activeForumId });
+  const repositoryData = useForumsRepositoryData({ activeForumId, searchQuery: submittedSearchQuery });
 
   const forumHomePostData = useMemo(
     () => buildForumHomePostData({ forums: repositoryData.forums, activeForumPostId }),
@@ -52,12 +37,8 @@ export default function useForumsDerivedData({
   // not joined yet, whatever the topic filter.
   const suggestedForums = repositoryData.discoverForums;
 
-  const forumsForSearch = activeTab === "home" || activeTab === "my-forums" ? forumsHomeForums : suggestedForums;
-
-  const searchedForums = useMemo(
-    () => filterForumsByQuery(forumsForSearch, submittedSearchQuery),
-    [forumsForSearch, submittedSearchQuery]
-  );
+  // Search covers every forum (joined or not), straight from the backend.
+  const searchedForums = repositoryData.searchedForums;
 
   const activeForum = repositoryData.activeForum;
 
@@ -85,7 +66,9 @@ export default function useForumsDerivedData({
     activeForumRules,
     isResolvingActiveForum: repositoryData.isResolvingActiveForum,
     isLoadingForums: repositoryData.isLoadingForums,
+    isSearchingForums: repositoryData.isSearchingForums,
     isLoadingForumPosts: repositoryData.isLoadingForumPosts,
+    isLoadingHomePosts: repositoryData.isLoadingHomePosts,
     forumsError: repositoryData.forumsError ?? repositoryData.homePostsError ?? repositoryData.forumPostsError,
   };
 }

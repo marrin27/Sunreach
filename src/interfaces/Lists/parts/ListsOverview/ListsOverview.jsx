@@ -8,6 +8,7 @@ import { useI18n } from "@/i18n/I18nContext";
  *
  * @param {Object} props - Overview props.
  * @param {Array<Object>} props.lists - Filtered list previews.
+ * @param {boolean} [props.isLoading=false] - Shows a loading status instead of the empty state while lists load.
  * @param {boolean} props.isBulkDeleteMode - Whether bulk delete selection is active.
  * @param {Set<string>} props.selectedListIds - Selected list ids.
  * @param {string|null} props.openMenuListId - List id with an open context menu.
@@ -15,6 +16,7 @@ import { useI18n } from "@/i18n/I18nContext";
  */
 export default function ListsOverview({
   lists,
+  isLoading = false,
   isBulkDeleteMode,
   selectedListIds,
   openMenuListId,
@@ -30,6 +32,10 @@ export default function ListsOverview({
   onEmptyAction,
 }) {
   const { t } = useI18n();
+
+  if (isLoading && !lists.length) {
+    return <p role="status">{t("messages.loadingContent", {}, "Loading content...")}</p>;
+  }
 
   if (!lists.length) {
     return (

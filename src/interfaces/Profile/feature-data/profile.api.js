@@ -1,6 +1,5 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http from "@/api/httpClient";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
-import { resolveUserByHandle } from "@/features/user/repositories";
 import { normalizeUserShape } from "@/contracts";
 import { isObjectPayload } from "@/api/apiRepository";
 import { isPublicPost } from "@/features/posts/model/postVisibility";
@@ -29,17 +28,12 @@ function mapUserDetailPayload(payload) {
  * reached only by `/u/:handle`), without needing two separate call paths.
  *
  * @param {string} identifier Backend user id or handle (with or without `@`).
- * @param {Object} [fallbackProfile={}] Mock-mode profile fallback.
  * @returns {Promise<Object|null>} Profile UI entity with an initial timeline.
  */
-export async function fetchProfilePage(identifier, fallbackProfile = {}) {
+export async function fetchProfilePage(identifier) {
   const safeIdentifier = String(identifier ?? "").replace(/^@+/, "").trim();
   if (!safeIdentifier) {
     return null;
-  }
-
-  if (isMockApiMode()) {
-    return resolveUserByHandle(fallbackProfile?.handle ?? identifier, { allowFallback: true, fallbackUser: fallbackProfile ?? {} });
   }
 
   const payload = await http.get(`/users/${encodeURIComponent(safeIdentifier)}`);

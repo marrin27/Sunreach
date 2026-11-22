@@ -37,14 +37,20 @@ export function ExploreDataProvider({ children }) {
     let isActive = true;
 
     async function loadExploreData() {
-      const nextTimelines = await listExploreTimelines();
+      try {
+        const nextTimelines = await listExploreTimelines();
 
-      if (!isActive) {
-        return;
+        if (isActive) {
+          setExploreTimelines(nextTimelines);
+        }
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.error("Explore timelines failed to load", error);
+      } finally {
+        if (isActive) {
+          setIsLoading(false);
+        }
       }
-
-      setExploreTimelines(nextTimelines);
-      setIsLoading(false);
     }
 
     loadExploreData();

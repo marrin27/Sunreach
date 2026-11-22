@@ -10,7 +10,6 @@ import useSettingsPreferences from "./useSettingsPreferences";
 import useSettingsSectionState from "./useSettingsSectionState";
 import { useFeaturedSources } from "@/features/user";
 import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";
-import { isMockApiMode } from "@/api/httpClient";
 import {
   SETTINGS_BY_SECTION,
   SETTINGS_DRILLDOWN,
@@ -181,8 +180,8 @@ export default function useSettingsController({ onNavigatePath } = {}) {
   }, [activeDrilldownId, settingsState, t]);
 
   // Preferences are not persisted by the backend in v0, so they are read-only
-  // in real mode instead of toggling values that would be lost on reload.
-  const arePreferencesEditable = isMockApiMode("settings");
+  // instead of toggling values that would be lost on reload.
+  const arePreferencesEditable = false;
 
   const { handleToggle, handleSelect } = useSettingsPreferences({
     setSettingsState,

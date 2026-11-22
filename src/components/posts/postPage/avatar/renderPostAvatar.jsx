@@ -1,10 +1,10 @@
-import { getInitials } from "@/utils/text";
+import Avatar, { getAvatarInitials } from "@/components/uiUtils/Avatar";
 
 
 /**
- * Renders the shared avatar visual (photo or initials fallback) used by both
- * post cards and post detail views, so the avatar-vs-initials decision lives
- * in one place instead of being reimplemented per surface.
+ * Renders the shared avatar for post cards, details and comments. It is a thin
+ * wrapper over the app-wide `Avatar` component, which owns the photo / blue
+ * initials / load-error behaviour.
  *
  * @param {object} params
  * @param {string} [params.avatarUrl] Author photo URL.
@@ -23,27 +23,15 @@ export function renderPostAvatar({
   avatarImageClassName,
   avatarInitialsClassName,
 }) {
-  if (avatarUrl) {
-    return (
-      <span className={avatarClassName}>
-        <img
-          className={avatarImageClassName}
-          src={avatarUrl}
-          alt={displayName ?? ""}
-          loading="lazy"
-        />
-      </span>
-    );
-  }
-
-  // No avatarUrl: falls back to the wrapper's own CSS default
-  // (var(--avatar-color, var(--color-brand-primary))) — one unified blue for
-  // every user without a custom photo. Never pass a per-entity color here.
-
   return (
-     <span className={avatarClassName}>
-      <span className={avatarInitialsClassName}>{getPostAuthorInitials(displayName, handle)}</span>
-    </span>
+    <Avatar
+      avatarUrl={avatarUrl}
+      displayName={displayName}
+      handle={handle}
+      className={avatarClassName}
+      imageClassName={avatarImageClassName}
+      initialsClassName={avatarInitialsClassName}
+    />
   );
 }
 
@@ -61,7 +49,5 @@ export function renderPostAvatar({
  * @returns {string}
  */
 export function getPostAuthorInitials(displayName, handle) {
-  const base = (displayName || handle || "").replace(/^@/, "").trim();
-  const initials = getInitials(base);
-  return initials || "??";
+  return getAvatarInitials(displayName, handle);
 }

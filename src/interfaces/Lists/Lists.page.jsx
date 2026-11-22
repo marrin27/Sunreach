@@ -49,6 +49,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
       selectedListIds={controller.selectedListIds}
       openMenuListId={controller.openMenuListId}
       lists={controller.derivedData.filteredLists}
+      isLoading={controller.isLoadingLists}
       onCancelBulkDelete={controller.handleCancelBulkDelete}
       onConfirmBulkDelete={controller.handleRequestBulkDeleteConfirmation}
       onOpenCreateList={controller.openCreate}

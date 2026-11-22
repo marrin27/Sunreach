@@ -1,4 +1,5 @@
 import { SecondaryOptionsMenu } from "@/components/menus/SecondaryOptionsMenu";
+import Avatar from "@/components/uiUtils/Avatar";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumDetailMembersPanel.module.css";
 
@@ -31,16 +32,12 @@ export function ForumDetailMembersPanel({ forumId, sections, onOpenProfile, getM
                     className={styles.memberIdentityButton}
                     onClick={() => onOpenProfile?.(member.profile)}
                   >
-                    {member.profile?.avatarUrl ? (
-                      <img
-                        className={styles.memberListAvatar}
-                        src={member.profile.avatarUrl}
-                        alt={member.profile.displayName}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span className={styles.memberListAvatar} aria-hidden="true" />
-                    )}
+                    <Avatar
+                      avatarUrl={member.profile?.avatarUrl}
+                      displayName={member.profile?.displayName}
+                      handle={member.profile?.handle ?? member.handle}
+                      className={styles.memberListAvatar}
+                    />
                     <span className={styles.memberText}>
                       <span className={styles.memberName}>{member.profile?.displayName}</span>
                       <span className={styles.memberHandle}>{member.profile?.handle}</span>

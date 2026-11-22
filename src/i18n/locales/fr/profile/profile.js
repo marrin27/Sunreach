@@ -46,7 +46,7 @@ const profile = {
   recognitionPlaceholder: "Reconnaissance obtenue",
   removeRecognition: "Retirer la reconnaissance",
   emptyCoverTags: "Ajoutez votre couverture la plus pertinente.",
-  emptyActivity: "Aucune activité publique à afficher pour l'instant.",
+  emptyActivity: "Aucune publication à afficher pour l'instant.",
   emptyLists: "Aucune liste publique à afficher pour l'instant.",
   loadMore: "Afficher plus",
   loadingMore: "Chargement…",

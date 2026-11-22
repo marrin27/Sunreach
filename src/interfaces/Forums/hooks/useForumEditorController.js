@@ -3,7 +3,6 @@ import { useCallback, useMemo, useState } from "react";
 import { canCreateOrJoinMoreForums, canWriteForums, createForum, getForumById, getForumMemberLimit, MAX_FORUM_RULES, updateForum } from "@/features/forums/repositories";
 import { useI18n } from "@/i18n/I18nContext";
 import { EMPTY_FORUM_DRAFT, FORUM_BANNER_ASPECTS } from "../feature-data/forums.config";
-import { isMockApiMode } from "@/api/httpClient";
 import { uploadMediaFile } from "@/features/media/repositories";
 
 /**
@@ -205,7 +204,7 @@ export default function useForumEditorController({
     setIsSavingForum(true);
     let persistedBannerUrl = createForumDraft.bannerPreview ?? createForumDraft.bannerUrl;
     try {
-      if (!isMockApiMode() && typeof fetch === "function" && createForumDraft.bannerFile) {
+      if (typeof fetch === "function" && createForumDraft.bannerFile) {
         const media = await uploadMediaFile(createForumDraft.bannerFile);
         persistedBannerUrl = media?.url ?? persistedBannerUrl;
       }

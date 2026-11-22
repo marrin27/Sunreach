@@ -25,6 +25,17 @@ import { useI18n } from "@/i18n/I18nContext";
  */
 export default function ForumsMainContent({ detailSelection, filters, forumsMainTabs, forumsTopicFilters, navigation, refs }) {
   const { t } = useI18n();
+
+  // A direct link to a forum is resolved from the backend; show loading instead
+  // of flashing the overview until the forum arrives.
+  if (detailSelection.isResolvingActiveForum) {
+    return (
+      <div className={styles.mainContent}>
+        <p role="status">{t("messages.loadingContent", {}, "Loading content...")}</p>
+      </div>
+    );
+  }
+
   if (detailSelection.activeForum) {
     return (
       <ForumDetailProvider value={detailSelection.forumDetailContextValue}>
@@ -61,6 +72,7 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
       {filters.submittedSearchQuery ? (
         <ForumList
           forums={detailSelection.searchedForums}
+          isLoading={detailSelection.isSearchingForums}
           showRoleChip={filters.activeTab !== "suggested"}
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
@@ -75,6 +87,7 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
           postBehaviorContract={filters.homePostBehaviorContract}
           handleSelectTab={filters.handleSelectTab}
           homePostNews={detailSelection.homePostNews}
+          isLoading={detailSelection.isLoadingHomePosts}
           setActiveForumPostId={filters.setActiveForumPostId}
           onOpenProfile={navigation.handleOpenProfile}
           emptyMessage={t("forums.emptyHomeNews", {}, "No news yet in your forums.")}
@@ -87,6 +100,7 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
       ) : filters.activeTab === "my-forums" ? (
         <ForumList
           forums={detailSelection.forumsHomeForums}
+          isLoading={detailSelection.isLoadingForums}
           showRoleChip
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
@@ -101,6 +115,7 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
       ) : (
         <ForumList
           forums={detailSelection.suggestedForums}
+          isLoading={detailSelection.isLoadingForums}
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
           handleOpenProfile={navigation.handleOpenProfile}

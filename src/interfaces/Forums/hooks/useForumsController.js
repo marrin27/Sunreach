@@ -30,7 +30,6 @@ import { getForumRoleLabel } from "../model/forumRoleLabels";
 import {
   buildForumsTabPath,
   buildForumPath,
-  buildForumsSearchPath,
 } from "@/application/routing/viewPaths";
 import { appendReturnToQuery } from "@/application/routing/query";
 
@@ -145,9 +144,12 @@ export default function useForumsController({
     currentForumRole,
     activeForumRules,
     isResolvingActiveForum,
+    isLoadingForums,
+    isSearchingForums,
+    isLoadingForumPosts,
+    isLoadingHomePosts,
   } = useForumsDerivedData({
     activeForumPostId,
-    activeTab,
     submittedSearchQuery,
     activeForumId,
   });
@@ -265,15 +267,6 @@ export default function useForumsController({
     [activeForum, activeForumId, onNavigatePath]
   );
 
-  const handleSearchRouteChange = useCallback((query) => {
-    const targetPath = buildForumsSearchPath(query, {
-      queryParams: {
-        source: "forums",
-      },
-    });
-    onNavigatePath?.(targetPath);
-  }, [onNavigatePath]);
-
 const {
     handleOpenForumDetail,
     handleCloseForumDetail,
@@ -289,7 +282,6 @@ const {
     rememberForumsState,
     onForumRouteChange: handleForumRouteChange,
     onTabRouteChange: handleTabRouteChange,
-    onSearchRouteChange: handleSearchRouteChange,
     activeForum,
     activeTopicFilter,
   });
@@ -341,6 +333,7 @@ const {
     ? {
         opinionItems: activeForumOpinionItems,
         newsItems: activeForumNews,
+        isLoadingPosts: isLoadingForumPosts,
         communicationItems: activeForumCommunications,
         currentUserForumRole: currentForumRole,
         onBack: handleCloseForumDetail,
@@ -411,6 +404,10 @@ const {
       suggestedForums,
       searchedForums,
       homePostNews,
+      isLoadingForums,
+      isSearchingForums,
+      isLoadingHomePosts,
+      isResolvingActiveForum,
       forumDetailContextValue,
       handleOpenForumDetail,
       handleOpenCreateForumModal,

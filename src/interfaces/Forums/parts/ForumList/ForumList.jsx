@@ -1,3 +1,4 @@
+import Avatar from "@/components/uiUtils/Avatar";
 import TagChip from "@/components/uiUtils/TagChip";
 import { formatNumber } from "@/utils/numbers";
 import { useI18n } from "@/i18n/I18nContext";
@@ -17,6 +18,7 @@ import styles from "./ForumList.module.css";
  * @param {Function} props.handleOpenForumDetail - Opens forum detail.
  * @param {Function} props.handleOpenProfile - Opens a member profile.
  * @param {boolean} [props.showRoleChip=false] - Whether to show current-user role chips.
+ * @param {boolean} [props.isLoading=false] - Shows a loading status instead of the empty state while forums load.
  * @returns {import("react").ReactElement} Forum card list.
  */
 export default function ForumList({
@@ -25,11 +27,16 @@ export default function ForumList({
   handleOpenForumDetail,
   handleOpenProfile,
   showRoleChip = false,
+  isLoading = false,
   emptyMessage,
   emptyActionLabel,
   onEmptyAction,
 }) {
   const { t } = useI18n();
+
+  if (isLoading && !forums.length) {
+    return <p role="status">{t("messages.loadingContent", {}, "Loading content...")}</p>;
+  }
 
   if (!forums.length) {
     return (
@@ -88,11 +95,11 @@ export default function ForumList({
                             handleOpenProfile(member.profile);
                           }}
                         >
-                          <img
+                          <Avatar
+                            avatarUrl={member.profile?.avatarUrl}
+                            displayName={member.profile?.displayName}
+                            handle={member.profile?.handle ?? member.handle}
                             className={styles.memberAvatar}
-                            src={member.profile?.avatarUrl}
-                            alt={member.profile?.displayName ?? ""}
-                            loading="lazy"
                           />
                         </button>
                       ))}

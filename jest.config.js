@@ -5,7 +5,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const moduleNameMapper = {
   "^@/(.*)$": "<rootDir>/src/$1",
-  "^@collections/(.*)$": "<rootDir>/collections/$1",
   "\\.(css|less|sass|scss)$": "<rootDir>/src/test-utils/styleMock.js",
   "^../news/NewsCard$": path.resolve(__dirname, "src/components/posts/news/NewsCard.jsx"),
   "^import.meta.env$": "<rootDir>/src/test-utils/__mocks__/importMetaEnv.js",

@@ -1,4 +1,4 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http from "@/api/httpClient";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
 import { buildPostListPath } from "@/features/posts/repositories/postPaginationApi";
 import { isPublicPost } from "@/features/posts/model/postVisibility";
@@ -178,167 +178,41 @@ export async function listNews(options = {}) {
 }
 
 /**
- * Creates a news post through `POST /posts`, or through local data only when
- * mock mode is explicitly enabled.
+ * Creates a news post through `POST /posts`.
  *
- * Real mode maps the composer payload to the backend `PostCreateRequest` and
- * adapts the returned envelope with the shared post adapter, so the author
- * identity always comes from the response.
+ * Maps the composer payload to the backend `PostCreateRequest` and adapts the
+ * returned envelope with the shared post adapter, so the author identity always
+ * comes from the response.
  *
  * @param {Object} payload Composer payload.
  * @returns {Promise<Object>} Created news entity.
  */
 export async function createNews(payload) {
-  if (!isMockApiMode()) {
-    const requestBody = buildPostCreateRequest(payload);
-    const response = await http.post("/posts", requestBody);
-    const item = response?.item ?? response;
+  const requestBody = buildPostCreateRequest(payload);
+  const response = await http.post("/posts", requestBody);
+  const item = response?.item ?? response;
 
-    if (!item) {
-      throw new Error("Invalid post creation response");
-    }
-
-    return adaptPostEnvelopeItemToNews(item);
+  if (!item) {
+    throw new Error("Invalid post creation response");
   }
 
-  const currentUser = getCurrentUser();
-  const publishedAt = new Date().toISOString();
-  // Keep mock-created records aligned with the repository contract so they can
-  // be rendered by any post surface without adapter-specific branches.
-  const mockNews = {
-    id: `mock-news-${Date.now()}`,
-    displayName: currentUser.displayName,
-    handle: currentUser.handle,
-    initials: currentUser.initials,
-    avatarUrl: currentUser.avatarUrl,
-    tone: payload?.topic ?? null,
-    text: payload?.text ?? "",
-    publishedAt,
-    updatedAt: publishedAt,
-    media: null,
-    stats: {
-      replies: 0,
-      retweets: 0,
-      likes: 0,
-      dislikes: 0,
-      views: 0,
-    },
-    comments: [],
-    attachments: {
-      media: payload?.media ?? [],
-      links: payload?.links ?? [],
-    },
-    pages: Array.isArray(payload?.pages)
-      ? payload.pages.map((page, index) => ({
-          id: page.id ?? `mock-news-${Date.now()}-page-${index}`,
-          displayName: currentUser.displayName,
-          handle: currentUser.handle,
-          initials: currentUser.initials,
-          avatarUrl: currentUser.avatarUrl,
-          tone: page?.topic ?? null,
-          text: page?.text ?? "",
-          publishedAt,
-          updatedAt: publishedAt,
-          media: null,
-          stats: {
-            replies: 0,
-            retweets: 0,
-            likes: 0,
-            dislikes: 0,
-            views: 0,
-          },
-          comments: [],
-          attachments: {
-            media: page?.media ?? [],
-            links: page?.links ?? [],
-          },
-        }))
-      : [],
-  };
-
-  return mockNews;
+  return adaptPostEnvelopeItemToNews(item);
 }
 
 /**
- * Creates an opinion through `POST /posts`, or through local data only when
- * mock mode is explicitly enabled.
+ * Creates an opinion through `POST /posts`.
  *
  * @param {Object} payload Composer payload.
  * @returns {Promise<Object>} Created opinion entity.
  */
 export async function createOpinion(payload) {
-  if (!isMockApiMode()) {
-    const requestBody = buildPostCreateRequest({ ...payload, mode: "opinion" });
-    const response = await http.post("/posts", requestBody);
-    const item = response?.item ?? response;
+  const requestBody = buildPostCreateRequest({ ...payload, mode: "opinion" });
+  const response = await http.post("/posts", requestBody);
+  const item = response?.item ?? response;
 
-    if (!item) {
-      throw new Error("Invalid post creation response");
-    }
-
-    return adaptPostEnvelopeItemToNews(item);
+  if (!item) {
+    throw new Error("Invalid post creation response");
   }
 
-  const currentUser = getCurrentUser();
-  const publishedAt = new Date().toISOString();
-
-  return {
-    id: `draft-opinion-${Date.now()}`,
-    displayName: currentUser.displayName,
-    handle: currentUser.handle,
-    avatarUrl: currentUser.avatarUrl,
-    context: payload?.text ?? "",
-    publishedAt,
-    updatedAt: publishedAt,
-    format: payload?.opinion?.type ?? "default",
-    status: "active",
-    participantCount: 0,
-    comments: [],
-    stats: {
-      replies: 0,
-      retweets: 0,
-      likes: 0,
-      dislikes: 0,
-      views: 0,
-    },
-    media: payload?.media ?? [],
-    links: payload?.links ?? [],
-  };
-}
-
-/**
- * Creates a comment for a news item through the configured API or mock mode.
- *
- * @param {string} newsId Target news identifier.
- * @param {Object} payload Comment composer payload.
- * @returns {Promise<Object>} Created comment entity.
- */
-export async function createNewsComment(newsId, payload) {
-  if (!isMockApiMode()) {
-    throw new Error("La creacion de comments no esta conectada a un endpoint backend vigente.");
-  }
-
-  const currentUser = getCurrentUser();
-  const publishedAt = new Date().toISOString();
-  const mockComment = {
-    id: `mock-comment-${Date.now()}`,
-    displayName: currentUser.displayName,
-    handle: currentUser.handle,
-    initials: currentUser.initials,
-    avatarUrl: currentUser.avatarUrl,
-    text: payload?.text ?? "",
-    publishedAt,
-    updatedAt: publishedAt,
-    intent: payload?.intent,
-    mode: payload?.mode ?? "comments",
-    likes: 0,
-    dislikes: 0,
-    replies: [],
-    attachments: {
-      media: payload?.attachments?.media ?? [],
-      links: payload?.attachments?.links ?? [],
-    },
-  };
-
-  return mockComment;
+  return adaptPostEnvelopeItemToNews(item);
 }

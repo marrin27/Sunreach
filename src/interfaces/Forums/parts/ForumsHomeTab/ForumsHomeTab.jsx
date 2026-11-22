@@ -16,6 +16,7 @@ export default function ForumsHomeTab({
   postForumItems,
   handleSelectTab,
   homePostNews,
+  isLoading = false,
   setActiveForumPostId,
   onOpenProfile,
   emptyMessage,
@@ -34,6 +35,7 @@ export default function ForumsHomeTab({
       setActiveForumPostId={setActiveForumPostId}
       handleSelectForumsTab={handleSelectTab}
       homePostNews={homePostNews}
+      isLoading={isLoading}
       emptyMessage={emptyMessage}
       emptyDescription={emptyDescription}
       emptyIcon={emptyIcon}

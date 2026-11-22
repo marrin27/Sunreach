@@ -32,6 +32,7 @@ export default function useNotificationsDerivedData({ activeTab }) {
   const [hasMoreNotifications, setHasMoreNotifications] = useState(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [loadError, setLoadError] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
   const newsById = useMemo(() => buildNewsById(notificationNews), [notificationNews]);
   const timeReference = useMemo(() => Date.now(), []);
   const topExploreTrends = useTopExploreTrends();
@@ -59,6 +60,10 @@ export default function useNotificationsDerivedData({ activeTab }) {
       } catch (error) {
         if (isActive) {
           setLoadError(error ?? new Error("Unable to load notifications"));
+        }
+      } finally {
+        if (isActive) {
+          setIsLoading(false);
         }
       }
     }
@@ -112,6 +117,7 @@ export default function useNotificationsDerivedData({ activeTab }) {
     topExploreTrends,
     notificationSources,
     hasMoreNotifications,
+    isLoading,
     isLoadingMore,
     loadMoreNotifications,
     loadError,

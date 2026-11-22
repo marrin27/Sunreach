@@ -6,6 +6,7 @@ import {
   listForumHomePosts,
   listForumPosts,
   listJoinedForums,
+  searchForums,
 } from "@/features/forums/repositories";
 
 /**
@@ -35,14 +36,21 @@ function findForum(forums, forumIdOrSlug) {
  *
  * @param {Object} config
  * @param {string|null} config.activeForumId - Forum id or route slug currently opened, if any.
+ * @param {string} [config.searchQuery] - Submitted forum search text (`GET /search/forums`).
  * @returns {Object} Forums, forum posts, opinions and loading/error state.
  */
-export default function useForumsRepositoryData({ activeForumId } = {}) {
+export default function useForumsRepositoryData({ activeForumId, searchQuery = "" } = {}) {
   const [forums, setForums] = useState([]);
   const [forumsError, setForumsError] = useState(null);
   const [isLoadingForums, setIsLoadingForums] = useState(true);
 
   const [discoverForums, setDiscoverForums] = useState([]);
+
+  const [searchedForums, setSearchedForums] = useState([]);
+  const [settledSearchQuery, setSettledSearchQuery] = useState("");
+  const normalizedSearchQuery = String(searchQuery ?? "").trim();
+  // Derived so the first render after a new query already reports loading.
+  const isSearchingForums = Boolean(normalizedSearchQuery) && settledSearchQuery !== normalizedSearchQuery;
 
   const [fetchedForum, setFetchedForum] = useState(null);
   const [isFetchingForum, setIsFetchingForum] = useState(false);
@@ -50,7 +58,7 @@ export default function useForumsRepositoryData({ activeForumId } = {}) {
   const [forumPosts, setForumPosts] = useState([]);
   const [forumOpinions, setForumOpinions] = useState([]);
   const [forumPostsError, setForumPostsError] = useState(null);
-  const [isLoadingForumPosts, setIsLoadingForumPosts] = useState(false);
+  const [loadedPostsForumId, setLoadedPostsForumId] = useState(null);
 
   const [homePosts, setHomePosts] = useState([]);
   const [homePostsError, setHomePostsError] = useState(null);
@@ -70,8 +78,15 @@ export default function useForumsRepositoryData({ activeForumId } = {}) {
     discoveredForum ??
     (findForum(fetchedForum ? [fetchedForum] : [], activeForumId) ?? null);
   const resolvedForumId = activeForum?.id ?? null;
+  // Derived (not a state flag) so the very first render after the forum id is
+  // known already reports loading, instead of flashing an empty list.
+  const isLoadingForumPosts = Boolean(resolvedForumId) && loadedPostsForumId !== resolvedForumId;
+  // One loading phase for the whole forum detail (forum + its first posts), so
+  // the page appears once, complete, instead of loading in two steps.
   const isResolvingActiveForum =
-    Boolean(activeForumId) && !activeForum && (isLoadingForums || isFetchingForum || needsForumFetch);
+    Boolean(activeForumId) &&
+    ((!activeForum && (isLoadingForums || isFetchingForum || needsForumFetch)) ||
+      (Boolean(activeForum) && isLoadingForumPosts));
 
   useEffect(() => {
     let isActive = true;
@@ -99,6 +114,39 @@ export default function useForumsRepositoryData({ activeForumId } = {}) {
       isActive = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!normalizedSearchQuery) {
+      setSearchedForums([]);
+      setSettledSearchQuery("");
+      return undefined;
+    }
+
+    let isActive = true;
+
+    // Forum search covers every forum, not only the ones already loaded.
+    searchForums(normalizedSearchQuery)
+      .then((results) => {
+        if (isActive) {
+          setSearchedForums(results);
+        }
+      })
+      .catch((error) => {
+        if (isActive) {
+          setSearchedForums([]);
+          setForumsError(error ?? new Error("Unable to search forums"));
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setSettledSearchQuery(normalizedSearchQuery);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [normalizedSearchQuery]);
 
   useEffect(() => {
     if (!needsForumFetch) {
@@ -161,12 +209,11 @@ export default function useForumsRepositoryData({ activeForumId } = {}) {
       setForumPosts([]);
       setForumOpinions([]);
       setForumPostsError(null);
-      setIsLoadingForumPosts(false);
+      setLoadedPostsForumId(null);
       return undefined;
     }
 
     let isActive = true;
-    setIsLoadingForumPosts(true);
 
     Promise.all([
       listForumPosts(resolvedForumId, { types: ["news"] }),
@@ -187,7 +234,7 @@ export default function useForumsRepositoryData({ activeForumId } = {}) {
       })
       .finally(() => {
         if (isActive) {
-          setIsLoadingForumPosts(false);
+          setLoadedPostsForumId(resolvedForumId);
         }
       });
 
@@ -199,6 +246,8 @@ export default function useForumsRepositoryData({ activeForumId } = {}) {
   return {
     forums,
     discoverForums,
+    searchedForums,
+    isSearchingForums,
     activeForum,
     isResolvingActiveForum,
     forumsError,

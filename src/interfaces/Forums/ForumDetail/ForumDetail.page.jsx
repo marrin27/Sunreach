@@ -34,6 +34,7 @@ export default function ForumDetailView({
   const {
     opinionItems = [],
     newsItems = [],
+    isLoadingPosts = false,
     communicationItems = [],
     currentUserForumRole = null,
     onBack,
@@ -182,7 +183,8 @@ export default function ForumDetailView({
           <PostProfileProvider onOpenProfile={resolvedOpenProfile}>
             <PostItemList
               type={POST_ITEM_TYPE.opinion}
-              items={opinionItems.flatMap((item) => item.opinions ?? [])}
+              items={opinionItems}
+              isLoading={isLoadingPosts}
               postBehaviorContract={{
                 ...opinionPostBehaviorContract,
                 onOpenProfile: resolvedOpenProfile,
@@ -197,6 +199,7 @@ export default function ForumDetailView({
           <PostItemList
             type={POST_ITEM_TYPE.news}
             items={newsNews}
+            isLoading={isLoadingPosts}
             postBehaviorContract={{
               ...newsPostBehaviorContract,
               onOpenProfile: resolvedOpenProfile,

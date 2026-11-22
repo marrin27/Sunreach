@@ -21,6 +21,7 @@ export default function ForumHomePostSection({
   setActiveForumPostId,
   handleSelectForumsTab,
   homePostNews,
+  isLoading = false,
   emptyMessage,
   emptyDescription,
   emptyIcon,
@@ -63,7 +64,7 @@ export default function ForumHomePostSection({
       <PostItemList
         type={POST_ITEM_TYPE.news}
         items={homePostNews}
-        isLoading={false}
+        isLoading={isLoading}
         error={null}
         emptyMessage={emptyMessage}
         emptyDescription={emptyDescription}

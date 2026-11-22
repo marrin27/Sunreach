@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useReducer } from "react";
 
-import { isMockApiMode } from "@/api/httpClient";
 
 /**
  * Manages follow and notification state for a single Profile page.
@@ -64,8 +63,8 @@ export function useFollowState(profileInitialFollowing = false, profileNotificat
   const { isFollowing, notificationsEnabled, isUnfollowConfirmOpen } = state;
 
   // The backend has no follow or notification-preference endpoints in v0, so
-  // these controls are disabled in real mode instead of pretending to persist.
-  const canManageFollow = isMockApiMode("user");
+  // these controls stay disabled instead of pretending to persist.
+  const canManageFollow = false;
 
   const handleToggleFollow = useCallback(() => {
     if (!canManageFollow) {

@@ -9,7 +9,6 @@ import {
 
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useI18n } from "@/i18n/I18nContext";
-import { isMockApiMode } from "@/api/httpClient";
 import {
   buildComposerDraftFromPost,
   createComposerDraft,
@@ -121,16 +120,7 @@ export function usePostComposerController({
       { value: "debate", label: t("composer.opinionTypes.debate", {}, "Debate"), icon: "fa-solid fa-scale-balanced" },
     ];
 
-    // Polls have no backend representation in v0, so the option is only
-    // offered in mock mode.
-    if (isMockApiMode()) {
-      options.push({
-        value: "poll",
-        label: t("composer.opinionTypes.poll", {}, "Encuesta"),
-        icon: "fa-solid fa-square-poll-vertical",
-      });
-    }
-
+    // Polls have no backend representation in v0, so the option is not offered.
     return options;
   }, [t]);
 

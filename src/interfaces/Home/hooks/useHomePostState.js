@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { HOME_LIMITS } from "../feature-data/home.limits";
-import { listFollowingUsers } from "@/features/following/repositories/following.repository";
+import { listFollowingUserSummaries } from "@/features/following/repositories/following.repository";
 import { normalizeUserHandle } from "@/features/user/repositories";
 import {
   HOME_POST_TAB_IDS,
@@ -10,6 +10,7 @@ import {
 import {
   buildFollowingUserIndex,
   buildSubscriptions,
+  findFollowedProfile,
   decorateNews,
   filterTimelineNews,
 } from "../feature-data";
@@ -69,31 +70,15 @@ export default function useHomePostState({
 
   const userNewsFromFollowedUsers = useMemo(
     () =>
-      userNewsCollection.filter((entry) => {
-        const normalizedHandle = entry.handle
-          ? normalizeUserHandle(entry.handle, entry.id)
-          : null;
-
-        return Boolean(
-          (normalizedHandle && followingUserIndex.get(normalizedHandle)) ||
-            followingUserIndex.get(entry.authorId) ||
-            followingUserIndex.get(entry.id) ||
-            (entry.displayName
-              ? followingUserIndex.get(String(entry.displayName).toLowerCase())
-              : null)
-        );
-      }),
+      userNewsCollection.filter((entry) =>
+        Boolean(findFollowedProfile(entry, followingUserIndex, normalizeUserHandle))
+      ),
     [followingUserIndex, userNewsCollection]
   );
 
   const subscriptions = useMemo(
-    () =>
-      buildSubscriptions(
-        userNewsFromFollowedUsers,
-        followingUserIndex,
-        normalizeUserHandle
-      ),
-    [userNewsFromFollowedUsers, followingUserIndex]
+    () => buildSubscriptions(followingUsers),
+    [followingUsers]
   );
 
   const activeSubscription = useMemo(
@@ -105,9 +90,11 @@ export default function useHomePostState({
     () =>
       filterTimelineNews(
         userNewsFromFollowedUsers.map((news) => decorateNews(news, timeReference)),
-        activeSubscriptionId
+        activeSubscriptionId,
+        followingUserIndex,
+        normalizeUserHandle
       ),
-    [activeSubscriptionId, timeReference, userNewsFromFollowedUsers]
+    [activeSubscriptionId, timeReference, userNewsFromFollowedUsers, followingUserIndex]
   );
 
   const postForumItems = useMemo(() => {
@@ -171,7 +158,7 @@ export default function useHomePostState({
 
     const loadFollowingUsers = async () => {
       try {
-        const profiles = await listFollowingUsers();
+        const profiles = await listFollowingUserSummaries();
         if (!isActive) {
           return;
         }

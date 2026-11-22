@@ -1,33 +1,9 @@
-import http, { isMockApiMode } from "@/api/httpClient";
-
-/**
- * Builds a browser-local media metadata object for mock mode.
- *
- * @param {File} file Media file selected by the user.
- * @returns {Object} Media metadata compatible with the backend response.
- */
-function buildMockMediaMetadata(file) {
-  const id = `mock-media-${Date.now()}-${file.name}`;
-  const url = URL.createObjectURL(file);
-
-  return {
-    id,
-    original_filename: file.name,
-    content_type: file.type,
-    size_bytes: file.size,
-    sha256: "",
-    url,
-    status: "ready",
-    created_at: new Date().toISOString(),
-  };
-}
+import http from "@/api/httpClient";
 
 /**
  * Uploads one media file through the backend media endpoint.
  *
- * The backend owns storage, object keys, hashes, and the final public URL. In
- * mock mode this returns a local object URL so existing UI previews continue to
- * work without a running API.
+ * The backend owns storage, object keys, hashes, and the final public URL.
  *
  * @param {File} file Browser file object.
  * @returns {Promise<Object>} Media metadata returned by the backend.
@@ -37,8 +13,8 @@ export async function uploadMediaFile(file) {
     throw new Error("No media file provided");
   }
 
-  if (isMockApiMode() || typeof fetch !== "function") {
-    return buildMockMediaMetadata(file);
+  if (typeof fetch !== "function") {
+    throw new Error("Media upload requires fetch support");
   }
 
   const formData = new FormData();
@@ -58,10 +34,6 @@ export function getMedia(mediaId) {
     return Promise.resolve(null);
   }
 
-  if (isMockApiMode()) {
-    return Promise.resolve(null);
-  }
-
   return http.get(`/media/${encodeURIComponent(mediaId)}`);
 }
 
@@ -73,10 +45,6 @@ export function getMedia(mediaId) {
  */
 export function deleteMedia(mediaId) {
   if (!mediaId) {
-    return Promise.resolve(null);
-  }
-
-  if (isMockApiMode()) {
     return Promise.resolve(null);
   }
 

@@ -2,6 +2,7 @@ import styles from "./Home.module.css";
 import { PostItemList } from "@/components/posts";
 import ForumHomePostSection from "@/components/posts/forumHome/ForumHomePostSection";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
+import Avatar from "@/components/uiUtils/Avatar";
 import PostComposerModal from "@/components/modals/PostComposerModal";
 import EntityFilterBar from "@/components/bars/EntityFilterBar/EntityFilterBar";
 import ContextNoticeBar from "@/components/bars/ContextNoticeBar";
@@ -128,17 +129,12 @@ export default function HomePage({
           onClick={handleOpenComposer}
           aria-label={t("composer.openLabel", {}, "Open post Composer")}
         >
-        {currentUser?.avatarUrl ? (
-            <img
-              src={currentUser.avatarUrl}
-              alt={currentUser.displayName}
-              className={styles.composerLauncherAvatar}
-            />
-          ) : (
-            <span className={styles.composerLauncherAvatar}>
-              {currentUser?.initials ?? "TU"}
-            </span>
-          )}
+          <Avatar
+            avatarUrl={currentUser?.avatarUrl}
+            displayName={currentUser?.displayName}
+            handle={currentUser?.handle}
+            className={styles.composerLauncherAvatar}
+          />
           <span className={styles.composerLauncherText}>
             {t("composer.whatsHappening", {}, "What's happening?")}
           </span>

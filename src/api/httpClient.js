@@ -18,47 +18,6 @@ export class HttpRequestError extends Error {
   }
 }
 
-let warnedAboutUnsetApiMode = false;
-
-/**
- * Resolves the public API mode used by repository adapters.
- *
- * @returns {string} Normalized API mode. Defaults to `mock`.
- */
-export function getApiMode() {
-  const rawMode = getEnv("VITE_API_MODE", null);
-  const normalizedMode = String(rawMode ?? "mock").trim().toLowerCase();
-
-  if (!rawMode && !warnedAboutUnsetApiMode) {
-    warnedAboutUnsetApiMode = true;
-    console.warn(
-      "VITE_API_MODE is unset or empty; falling back to mock mode (local data). Set VITE_API_MODE in the deployment environment to serve the real API."
-    );
-  }
-
-  return normalizedMode;
-}
-
-const MOCK_DOMAIN_OVERRIDES = new Set(
-  String(getEnv("VITE_MOCK_DOMAINS", ""))
-    .split(",")
-    .map((domain) => domain.trim().toLowerCase())
-    .filter(Boolean)
-);
-
-/**
- * Reports whether repositories should use local mock behavior.
- *
- * @param {string} [domain] Optional domain key (e.g. "following", "settings").
- * @returns {boolean}
- */
-export function isMockApiMode(domain) {
-  if (domain && MOCK_DOMAIN_OVERRIDES.has(domain.toLowerCase())) {
-    return true;
-  }
-  return getApiMode() === "mock";
-}
-
 /**
  * Resolves the configured API base URL.
  *

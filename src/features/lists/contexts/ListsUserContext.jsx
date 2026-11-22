@@ -42,6 +42,7 @@ export function UserListsProvider({ children }) {
   const currentUser = useMemo(() => getCurrentUser(), []);
   const [lists, setLists] = useState([]);
   const [listsError, setListsError] = useState(false);
+  const [isLoadingLists, setIsLoadingLists] = useState(true);
   const [listPostsLoadingId, setListPostsLoadingId] = useState(null);
   const [listPostsErrorId, setListPostsErrorId] = useState(null);
   const loadSequence = useRef(0);
@@ -63,6 +64,10 @@ export function UserListsProvider({ children }) {
         // eslint-disable-next-line no-console
         console.error("Lists failed to load", error);
         setListsError(true);
+      } finally {
+        if (isActive) {
+          setIsLoadingLists(false);
+        }
       }
     }
 
@@ -357,6 +362,7 @@ export function UserListsProvider({ children }) {
       lists,
       ownedLists,
       listsError,
+      isLoadingLists,
       listPostsLoadingId,
       listPostsErrorId,
       loadListPosts,
@@ -377,6 +383,7 @@ export function UserListsProvider({ children }) {
       isNewsSaved,
       lists,
       listsError,
+      isLoadingLists,
       listPostsErrorId,
       listPostsLoadingId,
       loadListPosts,

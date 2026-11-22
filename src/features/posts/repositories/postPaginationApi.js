@@ -1,4 +1,4 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http from "@/api/httpClient";
 
 import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 import { adaptPostComment } from "./postCommentAdapter";
@@ -74,10 +74,6 @@ function buildPostCommentRepliesPath(routeParams = {}, commentId, options = {}) 
 }
 
 export async function fetchPostPage(options = {}) {
-  if (isMockApiMode()) {
-    return { items: [], nextCursor: null, hasMore: false };
-  }
-
   const data = await http.get(buildPostListPath(options));
   const publicData = Array.isArray(data?.items)
     ? { ...data, items: filterPublicPosts(data.items) }
@@ -87,10 +83,6 @@ export async function fetchPostPage(options = {}) {
 }
 
 export async function fetchPostParentCommentsPage(routeParams = {}, options = {}) {
-  if (isMockApiMode()) {
-    return { items: [], nextCursor: null, hasMore: false };
-  }
-
   const path = buildPostCommentsPath(routeParams, options);
   if (!path) {
     return { items: [], nextCursor: null, hasMore: false };
@@ -101,10 +93,6 @@ export async function fetchPostParentCommentsPage(routeParams = {}, options = {}
 }
 
 export async function fetchPostCommentRepliesPage(routeParams = {}, commentId, options = {}) {
-  if (isMockApiMode()) {
-    return { items: [], nextCursor: null, hasMore: false };
-  }
-
   const path = buildPostCommentRepliesPath(routeParams, commentId, options);
   if (!path) {
     return { items: [], nextCursor: null, hasMore: false };

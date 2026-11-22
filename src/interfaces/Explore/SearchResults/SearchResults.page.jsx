@@ -46,6 +46,7 @@ export default function SearchResultsView() {
   const {
     activeResultSet,
     activeSections,
+    isLoadingSearch,
   } = results;
   const {
     postBehaviorContract,
@@ -105,7 +106,9 @@ export default function SearchResultsView() {
             />
           ) : null}
 
-          {activeSections.isEmpty ? (
+          {isLoadingSearch && activeSections.isEmpty ? (
+            <p role="status">{t("messages.loadingContent", {}, "Loading content...")}</p>
+          ) : activeSections.isEmpty ? (
             <EmptyState
               icon="fa-solid fa-magnifying-glass"
               iconLabel={t("search.emptyIconAria", {}, "Search")}

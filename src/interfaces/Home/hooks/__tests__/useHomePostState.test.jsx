@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 
 import useHomePostState from "../useHomePostState";
 import { listNews } from "../../feature-data/home.api";
-import { listFollowingUsers } from "@/features/following/repositories/following.repository";
+import { listFollowingUserSummaries } from "@/features/following/repositories/following.repository";
 
 jest.mock("../../feature-data/home.api", () => ({
   __esModule: true,
@@ -11,14 +11,14 @@ jest.mock("../../feature-data/home.api", () => ({
 
 jest.mock("@/features/following/repositories/following.repository", () => ({
   __esModule: true,
-  listFollowingUsers: jest.fn(),
+  listFollowingUserSummaries: jest.fn(),
 }));
 
 describe("useHomePostState", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     listNews.mockResolvedValue([]);
-    listFollowingUsers.mockResolvedValue([]);
+    listFollowingUserSummaries.mockResolvedValue([]);
   });
 
   it("loads the users post when Home opens on following", async () => {
@@ -39,7 +39,7 @@ describe("useHomePostState", () => {
     });
 
     await waitFor(() => {
-      expect(listFollowingUsers).toHaveBeenCalledTimes(1);
+      expect(listFollowingUserSummaries).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -74,7 +74,7 @@ describe("useHomePostState", () => {
   });
 
   it("does not show authors outside the authenticated following list", async () => {
-    listFollowingUsers.mockResolvedValue([
+    listFollowingUserSummaries.mockResolvedValue([
       {
         id: "followed-user",
         displayName: "Fuente Seguida",

@@ -1,4 +1,4 @@
-import httpClient, { isMockApiMode } from "@/api/httpClient";
+import httpClient from "@/api/httpClient";
 import { getPostRouteParts, normalizePostType, normalizeRouteScope } from "../model/postRouteParams";
 
 const SUPPORTED_ENTITY_TYPES = new Set(["news", "opinion"]);
@@ -114,18 +114,6 @@ export async function votePostItem(options = {}) {
   const routeParams = resolveRouteParams(options);
   const safeValue = resolveVoteValue(options.value);
 
-  if (isMockApiMode()) {
-    // PostItemActionsBar already applies the vote optimistically before this
-    // resolves; mock mode just echoes the requested value back so the
-    // reconciliation step in toggleInteraction doesn't fight that local state.
-    return normalizePostReactionResponse({
-      postId: routeParams.publicId,
-      entityType: routeParams.postType,
-      kind: "vote",
-      value: safeValue,
-    });
-  }
-
   const payload = await httpClient.post(buildPostReactionPath(routeParams, "vote"), {
     value: safeValue,
   });
@@ -136,9 +124,7 @@ export async function votePostItem(options = {}) {
 export async function deletePostItemVote(options = {}) {
   const routeParams = resolveRouteParams(options);
 
-  if (!isMockApiMode()) {
-    await httpClient.delete(buildPostReactionPath(routeParams, "vote"));
-  }
+  await httpClient.delete(buildPostReactionPath(routeParams, "vote"));
 
   return normalizePostReactionResponse({
     postId: routeParams.publicId,
@@ -150,18 +136,6 @@ export async function deletePostItemVote(options = {}) {
 
 export async function repostPostItem(options = {}) {
   const routeParams = resolveRouteParams(options);
-
-  if (isMockApiMode()) {
-    // Reposts are idempotent server-side (backend README: "increments stats
-    // only when the repost becomes active for the first time"), so the mock
-    // always echoes back the active state.
-    return normalizePostReactionResponse({
-      postId: routeParams.publicId,
-      entityType: routeParams.postType,
-      kind: "repost",
-      value: 1,
-    });
-  }
 
   const payload = await httpClient.post(buildPostReactionPath(routeParams, "repost"));
 

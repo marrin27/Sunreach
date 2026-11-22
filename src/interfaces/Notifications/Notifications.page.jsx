@@ -31,6 +31,7 @@ export default function NotificationsPage() {
     topExploreTrends,
     notificationSources,
     hasMoreNotifications,
+    isLoading,
     isLoadingMore,
     loadMoreNotifications,
     loadError,
@@ -62,6 +63,7 @@ export default function NotificationsPage() {
           notifications={filteredNotifications}
           seenNotificationIds={seenNotificationIds}
           hasMoreNotifications={hasMoreNotifications}
+          isLoading={isLoading}
           isLoadingMore={isLoadingMore}
           onLoadMore={loadMoreNotifications}
           loadError={loadError}

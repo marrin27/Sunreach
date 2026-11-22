@@ -12,10 +12,15 @@ import styles from "./HistoryPeoplePanel.module.css";
  * @param {Object} props - Panel props.
  * @param {Array<Object>} props.people - Profile entries visible in History.
  * @param {Function} props.onOpenProfile - Profile navigation callback.
+ * @param {boolean} [props.isLoading=false] - Shows a loading status instead of the empty state while history loads.
  * @returns {import("react").ReactElement} People history panel.
  */
-export default function HistoryPeoplePanel({ people, onOpenProfile, emptyActionLabel, onEmptyAction }) {
+export default function HistoryPeoplePanel({ people, isLoading = false, onOpenProfile, emptyActionLabel, onEmptyAction }) {
   const { t } = useI18n();
+  if (isLoading && !people.length) {
+    return <p role="status">{t("messages.loadingContent", {}, "Loading content...")}</p>;
+  }
+
   if (!people.length) {
     return (
       <EmptyState

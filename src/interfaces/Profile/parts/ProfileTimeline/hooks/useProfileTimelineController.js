@@ -73,6 +73,7 @@ export default function useProfileTimelineController({
   const [opinionsError, setOpinionsError] = useState(null);
   const [isLoadingOpinions, setIsLoadingOpinions] = useState(false);
   const opinionsLoadedRef = useRef(false);
+  const [opinionsLoaded, setOpinionsLoaded] = useState(false);
 
   useEffect(() => {
     setTimelineEntries(Array.isArray(profile?.timeline) ? profile.timeline : []);
@@ -82,6 +83,7 @@ export default function useProfileTimelineController({
     setOpinionEntries([]);
     setOpinionsError(null);
     opinionsLoadedRef.current = false;
+    setOpinionsLoaded(false);
   }, [profileKey]);
 
   const loadMoreTimeline = useCallback(async () => {
@@ -133,6 +135,7 @@ export default function useProfileTimelineController({
       .finally(() => {
         if (isActive) {
           setIsLoadingOpinions(false);
+          setOpinionsLoaded(true);
         }
       });
 
@@ -249,7 +252,10 @@ export default function useProfileTimelineController({
     hasMoreTimeline,
     isLoadingTimeline,
     timelineError,
-    isLoadingOpinions,
+    // Derived so the first render of the opinions tab already reports loading.
+    isLoadingOpinions:
+      isLoadingOpinions ||
+      (activeTab === "opinions" && Boolean(normalizedProfileUserId) && !opinionsLoaded),
     opinionsError,
     loadMoreTimeline,
     profileNewsPostBehaviorContract,

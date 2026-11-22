@@ -1,4 +1,5 @@
 import AvatarPresenceIndicator from "../../uiUtils/AvatarPresenceIndicator";
+import Avatar from "../../uiUtils/Avatar";
 import styles from "./EntityFilterBar.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
@@ -82,16 +83,13 @@ export default function EntityFilterBar({
                       </span>
                     )}
                   </span>
-                ) : item.avatarUrl ? (
-                  <img
-                    src={item.avatarUrl}
-                    alt={item.displayName}
+                ) : (
+                  <Avatar
+                    avatarUrl={item.avatarUrl}
+                    displayName={item.displayName}
+                    handle={item.handle}
                     className={styles.avatarImage}
                   />
-                ) : (
-                  <span className={styles.avatar} aria-hidden="true">
-                    {item.initials}
-                  </span>
                 )}
               </AvatarPresenceIndicator>
               <span className={styles.label} title={item.displayName}>

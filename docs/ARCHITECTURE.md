@@ -6,13 +6,13 @@ This document explains the current frontend architecture of Sunreach and the int
 
 ## Overview
 
-Sunreach is transitioning from local mock repositories to real backend
-endpoints. Some flows already call the backend and other flows still use local
-data while their endpoints do not exist.
+Sunreach reads all of its data from the backend API. The local mock layer
+(mock mode, `*.mock.js` files, `src/dataSource/`) was removed; screens show
+explicit loading, empty and error states while real data is requested.
 
-The architecture must make each transition explicit: a real endpoint replaces
-the equivalent frontend simulation at its data boundary, while temporary mock
-responsibilities stay documented in `docs/MOCK_DATA.md`.
+Flows whose backend endpoint does not exist yet (forum writes, follow/unfollow,
+preference persistence) are disabled or reported as unavailable instead of being
+simulated on the client.
 
 ---
 
@@ -25,11 +25,10 @@ The application should avoid mixing:
 - UI rendering
 - Data loading
 - Business rules
-- Mock data structure
 - Future API integration logic
 
-A component should not need to know whether the data comes from mock data, an
-API endpoint or another data source.
+A component should not need to know which endpoint, cache or adapter provides
+its data.
 
 The directory structure must also reveal ownership. A developer should be able
 to locate where a responsibility is added, changed or removed from directory
@@ -45,7 +44,6 @@ The frontend can be organized into these layers:
 UI Layer
 Application Logic Layer
 Data Access Layer
-Mock Data Layer
 ```
 
 ---
@@ -84,7 +82,6 @@ src/application/             Routing shell, view states, boundary providers, cor
 |-- appShell/
 |   |-- AppShellLayout.jsx   3-column scaffold host (BrowserRouteHost + layout shell).
 |   |-- BrowserRouteHost.jsx Route host wrapper.
-|   |-- MockDataIndicator.jsx Temporary migration badge while any domain is mocked.
 |   |-- AppComposerProvider.jsx
 |   |-- context/AppShellContext.jsx
 |   `-- resolveActiveSection.js
@@ -97,7 +94,6 @@ src/application/             Routing shell, view states, boundary providers, cor
 |   `-- context/ViewStateScopeContext.jsx
 src/components/              Reusable components and complex modal systems.
 src/contracts/               Unified entity contracts, timestamp resolution, and normalizers.
-src/dataSource/              Canonical adapters deriving JS entities from collections/*.json; strips backend-only fields.
 src/features/*/              Domain-driven workflows: repositories, hooks, contexts.
 src/hooks/                   Cross-cutting structural custom React hooks.
 src/i18n/                    Translation engines, schemas, context, interpolation helpers, locales.
@@ -107,20 +103,19 @@ src/styles/                  Shared tokens, variable tables, base CSS variables.
 src/test-utils/              Shared test mocks, providers, assertion helpers.
 src/utils/                   Pure helper utility matrices.
 src/api/
-|-- httpClient.js            Shared HTTP client: getApiMode, isMockApiMode, getApiBaseUrl, 401 refresh interceptor.
-`-- apiRepository.js         resolveApiOrMock / mutateApiOrMock repository boundary.
+|-- httpClient.js            Shared HTTP client: getApiBaseUrl, 401 refresh interceptor.
+`-- apiRepository.js         Payload shape guards (isArrayPayload, isObjectPayload).
 src/config/env.js            getEnv helper for VITE_* variables.
 vite.config.mjs              Vite config: /api proxy, CSP headers, path aliases, manualChunks.
-collections/                 JSON seed fixtures. See collections/DATA_GUIDE.md.
-docs/                        Architecture blueprints, accessibility matrix, mock contracts.
+collections/                 JSON seed fixtures kept until they move to the backend repo. See collections/DATA_GUIDE.md.
+docs/                        Architecture blueprints and accessibility matrix.
 public/                      Static asset binaries directly served by Vite.
 scripts/                     Data generators, collection migrations, contract tooling, validation utilities.
 ```
 
 **Cross-references:**
 - README.md **📂 Repository Structure** (high-level directory table + key files).
-- `collections/DATA_GUIDE.md` (collection schemas, relationships, import instructions).
-- `docs/MOCK_DATA.md` (mock/real rules, repository boundary, migration order).
+- `collections/DATA_GUIDE.md` (seed collection schemas and relationships; backend-owned data).
 
 ---
 
@@ -138,13 +133,13 @@ src/layout/
 
 Responsibilities:
 
-- Render interface elements
+- Render interface elements (avatars always go through `components/uiUtils/Avatar`)
 - Receive data through props or hooks
 - Trigger user actions
 - Show loading, empty and error states
 - Stay as reusable as possible
 
-The UI layer should not directly depend on the exact mock JSON structure when avoidable.
+The UI layer should not depend on raw backend payloads: repositories adapt them first.
 
 ### Styling architecture
 
@@ -206,61 +201,54 @@ api/apiRepository.js
 
 Responsibilities:
 
-- Load mock JSON data
-- Prepare data for the UI
-- Simulate future API functions
+- Request data from the backend
+- Adapt payloads (post envelopes, forums, trends) to UI entities
+- Keep small in-memory caches filled only from API responses (for example forums)
 - Centralize data access
-- Make future backend integration easier
 
 Example:
 
 ```js
 // interfaces/Home/feature-data/home.api.js
 export async function listNews() {
-  // Mock mode may read local data.
-  // Real mode calls the post endpoint.
+  // Calls the post endpoint and adapts the envelopes.
 }
 ```
 
-The UI should call the data boundary instead of importing mock datasets or
-transport clients directly.
+The UI should call the data boundary instead of importing transport clients
+directly.
 
 ### Repository/API boundary
 
-Every domain exposes its mock-or-real behavior through exactly one boundary:
+Every domain exposes its data through exactly one boundary:
 
 - a `*.repository.js` file; or
 - a `*.api.js` file.
 
-The boundary uses `resolveApiOrMock` / `mutateApiOrMock` from
-`src/api/apiRepository.js`, or a direct `isMockApiMode()` check from
-`src/api/httpClient.js`.
+The boundary calls `http` from `src/api/httpClient.js` and validates the payload
+shape (`isArrayPayload` / `isObjectPayload` from `src/api/apiRepository.js`)
+before adapting it. UI code only calls the async functions the boundary
+exports, such as `listX()` / `getX()`.
 
-`resolveApiOrMock` and `mutateApiOrMock` take `{ path, mockResolver, validate, domain }`.
-When `isMockApiMode(domain)` is true, the mock resolver runs. Otherwise the
-real API path is fetched via `http.get` / `http.post`, optionally validated.
+Backend payloads are adapted in the data layer, not in components. Post
+envelopes (`PostItem`) become UI posts through
+`features/posts/repositories/postEnvelopeAdapter.js`.
 
-An eslint `no-restricted-imports` rule forbids files under
-`src/interfaces/`, `src/components/`, `src/application/`, and
-`src/features/*/hooks/` from importing a `*.mock.js` file, directly or
-transitively through a sync mock-only function. UI code must only call the
-gated async functions exported by the repository, such as `listX()` /
-`getX()`.
+Backend writes that do not exist yet are exposed as functions that fail with a
+dedicated error (for example `ForumWritesUnavailableError`) and are hidden or
+disabled in the UI through capability flags (`canWriteForums()`,
+`canManageFollow`).
 
-Adapters for real payloads are production code, even if first written for a
-mock. Code reachable from a real-mode branch must not import a `*.mock.js`
-file; otherwise the eventual `find src -name "*.mock.js" -delete` purge breaks
-real mode. Put shared adapters in a module without the `.mock` suffix and let
-the mock resolver call it, not the other way around.
+### Loading, empty and error states
 
-Known exception to remove: `lists.repository.js` imports
-`adaptPostDocumentToUiEntity` from `postDocument.repository.mock.js` in its
-real-mode branch (list posts and list preview). Move that adapter before the
-final purge.
+Lists never render their empty state while the first request is pending. The
+shared `PostItemList` takes `isLoading`, and the other lists show a
+`role="status"` loading message. Loading is derived (the requested key differs
+from the last settled key) so the first render after a navigation already
+reports loading instead of flashing "nothing here". The forum detail waits for
+the forum and its first posts together, so it appears once, complete.
 
 **Cross-references:**
-- `docs/MOCK_DATA.md` "The repository/API boundary" and "Mock import
-  restriction" (authoritative mock rules).
 - README.md `📂 Repository Structure` key-files table
   (`src/api/httpClient.js`, `src/api/apiRepository.js`).
 
@@ -289,15 +277,13 @@ must match the backend's `PUBLIC_BASE_URL` exactly (cross-repo coupling), and
 it is reflected in the Vite CSP `img-src`, `media-src`, and `connect-src`
 directives.
 
-Mock media uses local `simulated-media/images`, `simulated-media/videos`, and
-`simulated-media/audios` URLs (see `collections/DATA_GUIDE.md`). Allowed MIME
+Allowed MIME
 types and `MAX_MEDIA_SIZE_BYTES` are backend concerns documented in the
 backend README **🖼️ Media Storage** section.
 
 **Cross-references:**
 - README.md `🌐 Environment Variables` (`VITE_MEDIA_ORIGIN`) and
   `🔌 Backend API Consumed` (media rows).
-- `collections/DATA_GUIDE.md` "Media".
 - Backend README **🖼️ Media Storage**.
 
 ---
@@ -364,7 +350,6 @@ do not.
 - README.md `🔐 Authentication` (frontend summary).
 - Backend README **🔐 Authentication Endpoints**, **Login**, **Refresh**,
   **Logout**, **Current User** (payloads and cookie behavior).
-- `docs/MOCK_DATA.md` (auth is a real domain, not mocked).
 
 ---
 
@@ -379,7 +364,6 @@ whose fallback is `AppBootSplash`. `AppRouter.jsx` registers the route tree:
   viewport wrapper and 3-column scaffold.
 - An `AppRouteErrorBoundary` wraps routes so a render failure in one page does
   not blank the whole shell; it resets when the pathname changes.
-- `MockDataIndicator` renders below the shell while any domain is mocked.
 
 ### Route hosts and connectors
 
@@ -429,7 +413,6 @@ Navigation sections, scopes, and origin view paths live in
 **Cross-references:**
 - README.md `🚦 Application Routes` (route table).
 - `docs/ThreeColumnScreenPolicy.md` (scaffold policy and exceptions).
-- `docs/MOCK_DATA.md` "Mock-data indicator removal" (MockDataIndicator).
 
 ---
 
@@ -463,11 +446,9 @@ Three CSP variants are applied based on mode:
 ### Path aliases and environment
 
 - `@` → `src`
-- `@collections` → `collections`
 
 `__VITE_ENV__` exposes only the whitelisted client env vars
-(`VITE_API_MODE`, `VITE_API_URL`, `VITE_DEFAULT_LANGUAGE`, `VITE_MOCK_DOMAINS`)
-to the browser. `VITE_MEDIA_ORIGIN` and `VITE_API_PROXY_TARGET` are
+(`VITE_API_URL`, `VITE_DEFAULT_LANGUAGE`) to the browser. `VITE_MEDIA_ORIGIN` and `VITE_API_PROXY_TARGET` are
 server-only (used by Vite config, not exposed to client code).
 
 ### Bundle splitting
@@ -483,42 +464,12 @@ server-only (used by Vite config, not exposed to client code).
 
 ---
 
-## Mock Data Layer
+## Data ownership
 
-This layer contains local JSON files that simulate backend responses.
-
-Examples:
-
-```txt
-collections/
-src/dataSource/
-*.mock.js
-```
-
-Responsibilities:
-
-- Simulate users
-- Simulate posts
-- Simulate comments
-- Simulate post lists
-- Simulate settings
-- Simulate notifications
-
-Mock data should be realistic enough to test UI behavior, but it must not
-include real personal data.
-
-The mock/real split is provisional and designed to be deleted in full — env
-vars, `isMockApiMode()`, every `.mock.js` file — once the backend covers 100%
-of the app. The forced-override list lives in `VITE_MOCK_DOMAINS` and is the
-single source of truth; do not duplicate it here. Read `.env` directly.
-
-**Cross-references:**
-- `docs/MOCK_DATA.md` (authoritative mock rules, `.mock.js` convention,
-  repository boundary, migration/purge order, featured-sources contract).
-- `collections/DATA_GUIDE.md` (collection schemas, relationships, import).
-- README.md `📊 Mock Data & Future REST Migration` (domain status table).
-
----
+The frontend owns no application data. Users, posts, forums, lists, trends,
+notifications and history live in the backend database; seed fixtures
+(`collections/`) belong to the backend seed workflow and are not read at
+runtime. See `collections/DATA_GUIDE.md`.
 
 ## Domain contract notes
 
@@ -533,8 +484,6 @@ single source of truth; do not duplicate it here. Read `.env` directly.
 - A list's posts load on demand from `GET /lists/{listId}/posts`. `newsLoaded`
   says whether those posts are in memory; it does not say whether counts or
   previews exist.
-- Mock mode must follow the same contract, so switching a domain to real mode
-  does not change the UI.
 
 ### Posts
 
@@ -562,6 +511,9 @@ single source of truth; do not duplicate it here. Read `.env` directly.
 
 - `GET /users` returns the public profiles followed by the authenticated user
   (`items`, `count`).
+- `GET /users/following` returns the same users in compact form (`id`,
+  `handle`, `displayName`, `avatarUrl`). The Home filter bar uses it so the
+  bar always lists every followed user, independently of loaded posts.
 - `GET /users/{user_id}` returns the public profile plus a preview of up to 10
   recent public news documents (`recentNews`, `hasMoreNews`,
   `recentNewsLimit`).
@@ -577,10 +529,27 @@ single source of truth; do not duplicate it here. Read `.env` directly.
 
 ### Forums
 
+- All forums are public to authenticated users: they can be found by search
+  (`GET /search/forums`, the Forums search box, which covers every forum) or in
+  discovery (`GET /forums/discover`).
 - `GET /forums` lists forums joined by the authenticated user.
+- `GET /forums/{idOrSlug}` returns one forum (used by direct links).
 - `GET /forums/{forumId}/posts` lists visible posts published in a forum,
-  cursor-paginated. Forum-only posts are included only if the authenticated
-  user belongs to the post's forum.
+  cursor-paginated. News are visible to everyone entering the forum detail;
+  forum-only opinions are included only if the authenticated user belongs to
+  the forum.
+- Forum posts never appear in the global feed or in news search. They appear in
+  the forum detail and, for forums the user belongs to, in Home › Forums and
+  Forums › Home.
+
+### Explore and trends
+
+- `GET /explore/timelines` and `GET /explore/top-trends` return trends.
+- `GET /explore/trends/{trendId}/posts` returns the news of a trend. Trends do
+  not store their posts yet (they will be AI-generated), so the backend picks
+  them: posts listed in the trend's optional `postIds`, then posts mentioning
+  words of its topic, then recent public news. The detail is never empty while
+  public news exist.
 
 ### Featured Sources
 
@@ -596,9 +565,6 @@ single source of truth; do not duplicate it here. Read `.env` directly.
   `DELETE /media/{media_id}`. All require Bearer authentication. The frontend
   consumes the `url` field from responses; never builds local file paths.
   Allowed MIME types and size limits are backend concerns.
-
-Mock mode must follow the same contract as real mode for every domain above,
-so switching a domain to real mode does not change the UI.
 
 **Cross-references:**
 - Backend README endpoint sections (**📰 Posts Feed**, **✍️ Post Creation**,
@@ -616,7 +582,7 @@ Components should be:
 - Reusable
 - Easy to test
 - Accessible
-- Not tightly coupled to mock data
+- Not tightly coupled to raw backend payloads
 - Not responsible for API details
 
 Example:
@@ -624,7 +590,7 @@ Example:
 ```txt
 PostCard
 PostList
-UserAvatar
+Avatar (components/uiUtils/Avatar)
 CommentItem
 FeedTabs
 SettingsPanel
@@ -676,7 +642,7 @@ requests go through the shared HTTP client.
 
 ## Error Handling
 
-Even while using mock data, the UI should be designed to support:
+The UI supports:
 
 - Loading states
 - Empty states
@@ -725,7 +691,6 @@ Recommended practices:
 - Lazy-load heavy routes when useful (React Router `lazy` + `Suspense` with
   `AppBootSplash` fallback).
 - Optimize images and media.
-- Avoid importing large mock datasets in unrelated components.
 - Keep bundle size under control (`manualChunks` for vendor/i18n/app-state).
 
 ---
@@ -756,8 +721,7 @@ Internationalization should be centralized.
 The application should not hardcode interface text across components. All
 client-facing copy must use the `t(...)` hook engine provided in
 `src/i18n/`. Only static UI text should be translated. User-generated content
-and mock data that represents backend data should not be translated by the
-frontend i18n system.
+and backend-provided data should not be translated by the frontend i18n system.
 
 Translation keys and locale resources live under `src/i18n/locales/`.
 
@@ -765,50 +729,22 @@ Translation keys and locale resources live under `src/i18n/locales/`.
 
 ---
 
-## Future Backend Integration
+## Pending backend work
 
-When the backend is implemented, the ideal migration path should be:
+Frontend screens already exist for the following, but the backend has no
+endpoint yet, so the UI keeps them unavailable:
 
-1. Keep most UI components unchanged.
-2. Replace mock data services with API calls.
-3. Add authentication and authorization logic.
-4. Add real error handling.
-5. Add loading states where necessary.
-6. Add integration tests.
-
-The frontend should be prepared for backend responses such as:
-
-```txt
-GET /posts
-GET /posts/:id
-GET /users/:id
-GET /comments?postId=:id
-GET /posts?source=home
-GET /settings
-```
-
-This is only an example. Final API routes may be different.
-
----
+1. Forum writes: create, edit, join, leave, roles, moderation, reports, rules and
+   member lists.
+2. Follow / unfollow and notification preferences.
+3. AI-generated trends and their post association.
 
 ## Recommended Data Flow
 
-Example data flow:
-
 ```txt
 Page
   -> Hook
-    -> Service
-      -> Mock JSON file
+    -> Repository / *.api.js
+      -> http client
+        -> Backend API
 ```
-
-Future data flow:
-
-```txt
-Page
-  -> Hook
-    -> Service
-      -> Backend API
-```
-
-This makes the migration from mock data to real backend easier.

@@ -68,62 +68,85 @@ export function buildFollowingUserIndex(followingUsers) {
 }
 
 /**
- * Builds subscription filter entries from Home news authors.
+ * Finds the followed profile that authored a Home post item.
  *
- * @param {Array<object>} newsCollection Raw Home news collection.
+ * Post items can carry different author identifiers (handle, author id, item
+ * id, display name), so every known key is tried against the index.
+ *
+ * @param {object} entry Home post item.
  * @param {Map<string, object>} followingUserIndex Followed profile index.
  * @param {Function} normalizeUserHandle Handle normalizer.
- * @returns {Array<object>} Subscription filter items.
+ * @returns {object|null} Followed profile or null when the author is not followed.
  */
-export function buildSubscriptions(
-  newsCollection,
-  followingUserIndex,
-  normalizeUserHandle
-) {
-  const map = new Map();
+export function findFollowedProfile(entry, followingUserIndex, normalizeUserHandle) {
+  const normalizedHandle = entry.handle
+    ? normalizeUserHandle(entry.handle, entry.id)
+    : null;
 
-  newsCollection.forEach((entry) => {
-    const key = entry.handle ?? entry.displayName ?? entry.id;
-    if (!key || map.has(key)) {
-      return;
-    }
-
-    const normalizedHandle = entry.handle
-      ? normalizeUserHandle(entry.handle, entry.id)
-      : null;
-
-    const datasetUser =
-      (normalizedHandle && followingUserIndex.get(normalizedHandle)) ||
-      followingUserIndex.get(entry.id) ||
-      (entry.displayName
-        ? followingUserIndex.get(entry.displayName.toLowerCase())
-        : null);
-
-    map.set(key, {
-      id: key,
-      displayName: entry.displayName ?? entry.handle ?? "Account",
-      handle: entry.handle ?? null,
-      hasUnseenContent: datasetUser?.hasUnseenContent ?? false,
-    });
-  });
-
-  return Array.from(map.values());
+  return (
+    (normalizedHandle && followingUserIndex.get(normalizedHandle)) ||
+    followingUserIndex.get(entry.authorId) ||
+    followingUserIndex.get(entry.id) ||
+    (entry.displayName
+      ? followingUserIndex.get(String(entry.displayName).toLowerCase())
+      : null) ||
+    null
+  );
 }
 
 /**
- * Filters Home timeline news by active subscription id.
+ * Builds the Home "following" filter bar from the real followed-users list.
+ *
+ * The bar must not depend on which posts happen to be loaded, otherwise it
+ * would show fewer people than the Following page. Only the fields the bar
+ * renders are kept.
+ *
+ * @param {Array<object>} followingUsers Followed profile records.
+ * @returns {Array<object>} Subscription filter items.
+ */
+export function buildSubscriptions(followingUsers) {
+  const seen = new Set();
+
+  return followingUsers.reduce((items, profile) => {
+    const id = profile.id ?? profile.handle;
+    if (!id || seen.has(id)) {
+      return items;
+    }
+
+    seen.add(id);
+    items.push({
+      id,
+      displayName: profile.displayName ?? profile.handle ?? "Account",
+      handle: profile.handle ?? null,
+      avatarUrl: profile.avatarUrl ?? null,
+      hasUnseenContent: profile.hasUnseenContent ?? false,
+    });
+    return items;
+  }, []);
+}
+
+/**
+ * Filters Home timeline news by the active followed profile id.
  *
  * @param {Array<object>} news Decorated Home news items.
- * @param {string|null} activeSubscriptionId Active subscription id.
+ * @param {string|null} activeSubscriptionId Active followed profile id.
+ * @param {Map<string, object>} followingUserIndex Followed profile index.
+ * @param {Function} normalizeUserHandle Handle normalizer.
  * @returns {Array<object>} Filtered news items.
  */
-export function filterTimelineNews(news, activeSubscriptionId) {
+export function filterTimelineNews(
+  news,
+  activeSubscriptionId,
+  followingUserIndex,
+  normalizeUserHandle
+) {
   if (!activeSubscriptionId) {
     return news;
   }
 
-  return news.filter((news) => {
-    const key = news.handle ?? news.displayName ?? news.id;
-    return key === activeSubscriptionId;
-  });
+  return news.filter(
+    (entry) =>
+      findFollowedProfile(entry, followingUserIndex, normalizeUserHandle)?.id ===
+      activeSubscriptionId
+  );
 }

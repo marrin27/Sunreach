@@ -105,7 +105,7 @@ export default function ExplorePage({
     didRememberRef,
   } = controller;
 
-  const { exploreTimelines } = useExploreData();
+  const { exploreTimelines, isLoading: isLoadingTimelines } = useExploreData();
   const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
   const [visibleTrendCount, setVisibleTrendCount] = useState(EXPLORE_LIMITS.trendItemsMax);
 
@@ -292,7 +292,9 @@ export default function ExplorePage({
         <div className={styles.timeline}>
           <div className={styles.mainColumn}>
             <section className={styles.trendSection} aria-label={t("explore.trendsSectionLabel", {}, "Featured topics")}>
-              {availableEntries.length === 0 ? (
+              {isLoadingTimelines && availableEntries.length === 0 ? (
+                <p role="status">{t("messages.loadingContent", {}, "Loading content...")}</p>
+              ) : availableEntries.length === 0 ? (
                 <EmptyState
                   icon="fa-solid fa-compass"
                   iconLabel={t("explore.emptyIconAria", {}, "Explore")}

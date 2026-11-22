@@ -1,3 +1,4 @@
+import Avatar from "@/components/uiUtils/Avatar";
 import TagChip from "@/components/uiUtils/TagChip";
 import ProfileActionGroup from "@/components/uiUtils/ProfileActionGroup/ProfileActionGroup";
 import { formatCreatedMonthYear } from "@/utils/date";
@@ -71,16 +72,12 @@ export function ForumDetailInfoPanel({
               onClick={() => onOpenProfile?.(member.profile)}
               style={{ "--avatar-index": index }}
             >
-              {member.profile?.avatarUrl ? (
-                <img
-                  className={styles.memberAvatar}
-                  src={member.profile.avatarUrl}
-                  alt={member.profile.displayName}
-                  loading="lazy"
-                />
-              ) : (
-                <span className={styles.memberListAvatar} aria-hidden="true" />
-              )}
+              <Avatar
+                avatarUrl={member.profile?.avatarUrl}
+                displayName={member.profile?.displayName}
+                handle={member.profile?.handle ?? member.handle}
+                className={styles.memberAvatar}
+              />
             </button>
           ))}
           <span className={styles.memberCountButton}>

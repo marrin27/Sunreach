@@ -1,5 +1,4 @@
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
-import { isMockApiMode } from "@/api/httpClient";
 /**
  * Controls grouped by Settings section.
  *
@@ -426,11 +425,7 @@ export const SETTINGS_BY_SECTION = {
       id: "data-source",
       labelKey: "settings.items.dataSource",
       type: "static",
-      get valueKey() {
-        return isMockApiMode()
-          ? "settings.values.simulatedBackend"
-          : "settings.values.liveBackend";
-      },
+      valueKey: "settings.values.liveBackend",
     },
     { id: "release-notes", labelKey: "settings.items.releaseNotes", type: "drilldown", defaultValue: null },
     { id: "legal-info", labelKey: "settings.items.legalInfo", type: "drilldown", defaultValue: null },

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import IconButton from "../../uiUtils/IconButton/IconButton";
+import Avatar from "../../uiUtils/Avatar";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "@/utils/date";
 import { resolveUserByHandle } from "@/features/user/repositories/selectors";
@@ -8,8 +10,6 @@ import { usePostProfileAction } from "@/components/posts/context/PostProfileCont
 import { useI18n } from "@/i18n/I18nContext";
 import { resolvePublishedAt } from "@/contracts/dateResolution";
 
-const CURRENT_USER_INITIALS = "TU";
-const CURRENT_USER_AVATAR_URL = "";
 
 /**
  * Renders the modal composer used for replies and evidence-backed contributions.
@@ -39,6 +39,7 @@ export default function ReplyModal({
   initialMode = "comments",
 }) {
   const { t } = useI18n();
+  const currentUser = getCurrentUser();
   const [mode, setMode] = useState("comments");
   const [text, setText] = useState("");
   const [contributionIntent, setContributionIntent] = useState("aclarar");
@@ -157,11 +158,12 @@ const contextOpenProfile = usePostProfileAction();
               }}
               aria-label={`Open profile of ${newsAuthor}`}
             >
-              {newsAvatar ? (
-                <img src={newsAvatar} alt={`Avatar of ${newsAuthor}`} className={styles.replyPreviewAvatarImage} />
-              ) : (
-                <span>{newsAuthor?.[0]}</span>
-              )}
+              <Avatar
+                avatarUrl={newsAvatar}
+                displayName={newsAuthor}
+                handle={newsHandle}
+                className={styles.replyPreviewAvatarImage}
+              />
             </button>
             <div className={styles.replyPreviewContent}>
               <div className={styles.replyPreviewMeta}>
@@ -181,15 +183,12 @@ const contextOpenProfile = usePostProfileAction();
           <section className={composerClassName} aria-label={t("post.replyComposerLabel", {}, "Reply composer")}>
             <div className={styles.replyComposerBody}>
               <div className={styles.replyComposerAvatar} aria-hidden="true">
-                {CURRENT_USER_AVATAR_URL ? (
-                  <img
-                    src={CURRENT_USER_AVATAR_URL}
-                    alt={t("profile.avatarAlt", { name: t("nav.items.profile", {}, "profile") }, "Avatar of {{name}}")}
-                    className={styles.replyComposerAvatarImage}
-                  />
-                ) : (
-                  <span>{CURRENT_USER_INITIALS}</span>
-                )}
+                <Avatar
+                  avatarUrl={currentUser?.avatarUrl}
+                  displayName={currentUser?.displayName}
+                  handle={currentUser?.handle}
+                  className={styles.replyComposerAvatarImage}
+                />
               </div>
               <div className={styles.replyComposerFields}>
                 {allowContribution ? (

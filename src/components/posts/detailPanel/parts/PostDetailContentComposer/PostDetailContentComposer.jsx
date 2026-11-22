@@ -1,10 +1,8 @@
 import PostDetailBody from "../PostDetailBody/PostDetailBody";
 import PostDetailConversationHeader from "../PostDetailConversationHeader/PostDetailConversationHeader";
 import PostDetailRow from "../PostDetailRow/PostDetailRow";
-import PostDetailCommentComposer from "../PostDetailCommentComposer/PostDetailCommentComposer";
 import PostDetailContentBlock from "../PostDetailContentBlock/PostDetailContentBlock";
 import PostDetailPagesList from "../PostDetailPagesList/PostDetailPagesList";
-import { isMockApiMode } from "@/api/httpClient";
 
 /**
  * Composes the major content sections of a post detail panel.
@@ -132,26 +130,9 @@ export default function PostDetailContentComposer({
     />
   );
 
-  // Comment creation has no backend endpoint in v0, so the composer is only
-  // offered in mock mode instead of accepting text that cannot be published.
-  const commentComposer = isMockApiMode("post-comments") ? (
-    <PostDetailCommentComposer
-      currentUserAvatarUrl={currentUserAvatarUrl}
-      currentUserInitials={currentUserInitials}
-      inlineComposerRef={inlineComposerRef}
-      inlineCommentValue={inlineCommentValue}
-      setInlineCommentValue={setInlineCommentValue}
-      composerPlaceholder={composerPlaceholder}
-      composerAriaLabel={composerAriaLabel}
-      resolvedAllowContribution={resolvedAllowContribution}
-      isContributionMode={isContributionMode}
-      renderContributionToolbar={renderContributionToolbar}
-      resolvedCommentComposerExtras={resolvedCommentComposerExtras}
-      isComposerSubmitDisabled={isComposerSubmitDisabled}
-      handleInlineCommentSubmit={handleInlineCommentSubmit}
-      composerSubmitLabel={composerSubmitLabel}
-    />
-  ) : null;
+  // Comment creation has no backend endpoint in v0, so no composer is offered
+  // instead of accepting text that cannot be published.
+  const commentComposer = null;
 
   return (
     <PostDetailBody

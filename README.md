@@ -7,13 +7,14 @@
 **Sunreach** is a modern social news web application built with **Vite, React 19, and React Router**. The project curates an interactive community experience, organizing modules for user posts, profiles, forums, customized lists, real-time notifications, activity history, and deep search/exploration.
 
 > ⚠️ **Important Notice for Contributors**
-> This project is in an **early, incomplete, and highly active development phase (Early Alpha)**. The frontend is moving from local mock repositories to the real backend API domain by domain: some domains already call the backend, while others still use local mock data. See `docs/MOCK_DATA.md` for the mock/real rules.
+> This project is in an **early, incomplete, and highly active development phase (Early Alpha)**. Every read now goes through the real backend API. Some write flows are not available yet (forum create/edit/join/leave, follow/unfollow, notification and preference persistence) and are shown as unavailable instead of being simulated.
 
 ## ✨ Features
 
 - Vite + React 19 + React Router SPA
 - Hybrid CSS architecture (Global CSS, CSS Modules, and isolated interface stylesheets)
-- Mock-to-real domain migration (`VITE_API_MODE`, `VITE_MOCK_DOMAINS`)
+- Backend-driven data: every read goes through one shared HTTP client, with explicit loading, empty and error states
+- One shared `Avatar` component (photo, or blue initials when there is no photo or it fails to load)
 - Cursor-based pagination UI support
 - Internationalization via custom localized context provider (`src/i18n/`)
 - WCAG 2.2 Level AA accessibility targets (`docs/ACCESSIBILITY.md`)
@@ -28,7 +29,7 @@ See the backend README **✨ Features** section for the sibling backend feature 
 
 To accelerate development and separate concerns cleanly, the ecosystem is decoupled into two dedicated repositories:
 
-1. **Frontend (This Repo):** User interface layers, routing mechanics, view styling, and local feature simulation.
+1. **Frontend (This Repo):** User interface layers, routing mechanics, view styling, and client-side state.
 2. **Backend (Sister Repo):** [SunreachBackend](https://github.com/marrin27/SunreachBackend) Manages database orchestration, persistent authentication, media handling, and core business logic.
 
 ```mermaid
@@ -40,7 +41,6 @@ flowchart TD
   Hooks["src/hooks/ +<br/>src/features/*/repositories/"]
   Boundary["src/api/httpClient.js<br/>(Shared HTTP client)"]
   Backend["Backend API<br/>http://127.0.0.1:8000/api/v1"]
-  Mock["src/dataSource/<br/>collections/*.json"]
   Mongo[("MongoDB")]:::external
 
   Browser --> Vite
@@ -49,15 +49,14 @@ flowchart TD
   UI --> Hooks
   Hooks --> Boundary
 
-  Boundary -. real .-> Backend
-  Boundary -. mock .-> Mock
+  Boundary --> Backend
 
   Backend --> Mongo
 
   classDef external fill:#f9f,stroke:#333,stroke-width:2px;
 ```
 
-Flow summary: the browser loads the Vite-served SPA. React Router renders pages from `src/interfaces/`, which read data through hooks and domain repositories in `src/features/*/repositories/`. All data traffic passes through `src/api/httpClient.js`, which resolves real vs. mock per domain via `isMockApiMode(domain)` (`VITE_API_MODE` / `VITE_MOCK_DOMAINS`). Real mode calls the backend API; mock mode reads local canonical data from `src/dataSource/` and `collections/`.
+Flow summary: the browser loads the Vite-served SPA. React Router renders pages from `src/interfaces/`, which read data through hooks and domain repositories in `src/features/*/repositories/`. All data traffic passes through `src/api/httpClient.js`, which calls the backend API, attaches the access token and refreshes it on `401`.
 
 See the backend README **🗺️ System Architecture** section for the sibling backend diagram, and `docs/ARCHITECTURE.md` for layer descriptions and data-flow guidelines.
 
@@ -69,7 +68,7 @@ See the backend README **🗺️ System Architecture** section for the sibling b
 * **Build Engine:** Vite.
 * **Routing:** React Router (`src/application`).
 * **Styling:** Hybrid CSS architecture (Global CSS, CSS Modules, and isolated interface stylesheets).
-* **Mock Repositories:** Isolated data providers (`src/dataSource/`, `src/features/`, and `collections/`).
+* **Data access:** Domain repositories in `src/features/*/repositories/` over the shared HTTP client.
 * **Internationalization:** Custom localized context provider (`src/i18n/`).
 * **Testing Suite:** Jest + `jest-environment-jsdom` + React Testing Library.
 * **Package Manager:** npm.
@@ -98,10 +97,6 @@ Create a `.env` file in the frontend root by copying `.env.example` and adjustin
 # and adjust the values to match your local setup. Only place non-sensitive,
 # public-safe values here. Never commit secrets, tokens, or private URLs.
 
-# 🚦 Operational Mode
-# Options: 'mock' (uses local mock repositories) or 'real' (connects to the backend API)
-VITE_API_MODE=real
-
 # 🌐 API Orchestration
 # Relative path used by the frontend; proxied to the backend below during
 # local dev (see vite.config.mjs). Keep this relative so it also works as-is
@@ -119,26 +114,19 @@ VITE_MEDIA_ORIGIN=http://localhost:8000
 
 # 🌍 Localization Default
 VITE_DEFAULT_LANGUAGE=en
-
-# Comma-separated domains forced into mock mode even when VITE_API_MODE=real,
-# for backend surfaces that are not live yet.
-VITE_MOCK_DOMAINS=following,history,notifications,search,explore
 ```
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `VITE_API_MODE` | `mock` | `mock` or `real`. Global switch between local mock repositories and the backend API. |
 | `VITE_API_URL` | `/api/v1` | Relative API path, proxied to the backend during dev via Vite. |
 | `VITE_API_PROXY_TARGET` | `http://127.0.0.1:8000` | Dev proxy target for backend requests. Requires a running backend for real mode. |
 | `VITE_MEDIA_ORIGIN` | `http://localhost:8000` | Media URL origin. ⚠️ Must match the backend's `PUBLIC_BASE_URL` exactly (cross-repo coupling). |
 | `VITE_DEFAULT_LANGUAGE` | `en` | Default i18n language. |
-| `VITE_MOCK_DOMAINS` | `following,history,notifications,search,explore` | Comma-separated domains forced to mock even in real mode. |
 
 The full set of variables with defaults is also available in `.env.example`. Copy it to `.env` and adjust the values to match your local setup. Never commit `.env` with real credentials.
 
 **Cross-references:**
 - Backend README **🌱 Environment Variables** for the matching `PUBLIC_BASE_URL`, `CORS_ALLOWED_ORIGINS`, and `STORAGE_DRIVER` variables.
-- `docs/MOCK_DATA.md` "Forcing a domain to mock independently of the global mode" for `VITE_MOCK_DOMAINS`.
 - `vite.config.mjs` — `/api` is proxied to `VITE_API_PROXY_TARGET` during `npm run dev`.
 
 ---
@@ -193,14 +181,26 @@ The following backend endpoints are consumed by the frontend. Full request/respo
 | `/api/v1/posts/{...}/comments` | GET | Bearer | Parent comments for a post |
 | `/api/v1/posts/{...}/comments/{commentId}/replies` | GET | Bearer | Replies to a comment |
 | `/api/v1/posts` | POST | Bearer | Post creation |
-| `/api/v1/users` | GET | Bearer | Followed users |
+| `/api/v1/users` | GET | Bearer | Followed users (full profiles, Following page) |
+| `/api/v1/users/following` | GET | Bearer | Followed users, compact (`id`, `handle`, `displayName`, `avatarUrl`) for the Home filter bar |
 | `/api/v1/users/{user_id}` | GET | Bearer | User detail |
 | `/api/v1/users/{userId}/posts` | GET | Bearer | User posts |
+| `/api/v1/users/discover` | GET | Bearer | People discovery |
 | `/api/v1/lists` | GET | Bearer | Lists overview (with `preview` and `newsCount`) |
 | `/api/v1/lists` | POST | Bearer | Create list |
 | `/api/v1/lists/{listId}/posts` | GET | Bearer | List posts (cursor-paginated) |
-| `/api/v1/forums` | GET | Bearer | Forums hub |
+| `/api/v1/forums` | GET | Bearer | Forums joined by the user |
+| `/api/v1/forums/discover` | GET | Bearer | Forums the user can discover |
+| `/api/v1/forums/{idOrSlug}` | GET | Bearer | One forum (direct links) |
 | `/api/v1/forums/{forumId}/posts` | GET | Bearer | Forum posts |
+| `/api/v1/search/news` | GET | Bearer | News search |
+| `/api/v1/search/people` | GET | Bearer | People search |
+| `/api/v1/search/forums` | GET | Bearer | Forum search (all forums, used by the Forums search box) |
+| `/api/v1/explore/timelines` | GET | Bearer | Trends per tab |
+| `/api/v1/explore/top-trends` | GET | Bearer | Top trends |
+| `/api/v1/explore/trends/{trendId}/posts` | GET | Bearer | News shown in a trend detail |
+| `/api/v1/notifications` | GET | Bearer | Notifications |
+| `/api/v1/history` | GET / POST / DELETE | Bearer | Viewing history |
 | `/api/v1/featured-sources` | GET | Bearer | Featured sources rail |
 | `/api/v1/media` | POST | Bearer | Media upload |
 | `/api/v1/media/{media_id}` | GET | Bearer | Media metadata |
@@ -224,7 +224,7 @@ Media URLs are consumed as the `url` field returned by the backend; the frontend
 
 ### Backend Dependency
 
-Real mode (`VITE_API_MODE=real`) requires a running backend at `VITE_API_PROXY_TARGET` (`http://127.0.0.1:8000` by default). Start the backend first — see the backend README **🚀 Run the API** section. During `npm run dev`, Vite proxies `/api` requests to `VITE_API_PROXY_TARGET` (see `vite.config.mjs`).
+The app requires a running backend at `VITE_API_PROXY_TARGET` (`http://127.0.0.1:8000` by default). Start the backend first — see the backend README **🚀 Run the API** section. During `npm run dev`, Vite proxies `/api` requests to `VITE_API_PROXY_TARGET` (see `vite.config.mjs`).
 
 ### Installation
 
@@ -255,13 +255,12 @@ Vite will serve the local instance, usually pointing to: `http://localhost:5173`
 ## 📂 Repository Structure
 
 ```txt
-docs/                        Architecture blueprints, accessibility matrix, and mock contracts.
+docs/                        Architecture blueprints and accessibility matrix.
 public/                      Static asset binaries directly served by Vite.
 scripts/                     Data generators, collection migrations, contract tooling, and validation utilities.
 src/application/             Global routers, view states, boundary providers, and core application shell.
 src/contracts/               Unified entity contracts, timestamp resolution, and normalizers.
 src/components/              Highly reusable components and complex modal systems.
-src/dataSource/              Canonical data adapters, collection utilities, and schema governance.
 src/features/                 Domain-driven workflows and isolated feature repositories.
 src/hooks/                    Cross-cutting structural custom React hooks.
 src/i18n/                     Translation engines, schemas, context, and interpolation helpers.
@@ -276,49 +275,33 @@ Key files:
 
 | File | Role |
 |---|---|
-| `src/api/httpClient.js` | Shared HTTP client; `getApiMode()`, `isMockApiMode(domain)`, `getApiBaseUrl()`, and the 401 refresh interceptor. |
-| `src/api/apiRepository.js` | `resolveApiOrMock` / `mutateApiOrMock` repository boundary between real API and mock. |
-| `src/application/AppRouter.jsx` | Routing shell; renders `MockDataIndicator` while any domain is mocked. |
+| `src/api/httpClient.js` | Shared HTTP client; `getApiBaseUrl()` and the 401 refresh interceptor. |
+| `src/api/apiRepository.js` | Payload shape guards (`isArrayPayload`, `isObjectPayload`). |
+| `src/application/AppRouter.jsx` | Routing shell and route error boundary. |
 | `src/application/auth/authSession.js` | Client access-token read/persist/clear (session state, never `localStorage`). |
-| `src/dataSource/` | Canonical adapters deriving JS entities from `collections/*.json`; strips backend-only fields. |
-| `collections/` | JSON seed fixtures (users, posts, lists, forums, etc.). See `collections/DATA_GUIDE.md`. |
-| `vite.config.mjs` | Vite config: `/api` proxy to backend, CSP headers, path aliases. |
+| `src/components/uiUtils/Avatar/` | The single avatar component used by every surface. |
+| `collections/` | JSON seed fixtures kept only until they move to the backend repository (see `collections/DATA_GUIDE.md`); the frontend does not read them. |
+| `vite.config.mjs` | Vite config: `/api` proxy to backend, CSP headers, `@` path alias. |
 
 ---
 
-## 📊 Mock Data & Future REST Migration
+## 📊 Data Sources
 
-Mock and real data are selected per domain (see `docs/MOCK_DATA.md` and `VITE_MOCK_DOMAINS` in `.env`). Domains that are still mocked query a local mock engine; the rest call the backend through the shared HTTP client. **Do not wire ad-hoc remote APIs inside individual views**.
+All domains are served by the backend: posts, users, auth, lists, forums, featured sources, media, following, history, notifications, search and explore. There is no mock mode and no local fixture layer; screens show a loading state while data is requested, then either the data, an empty state or an error.
 
-| Domain | Status | Backed by |
-|---|---|---|
-| posts | Real | Backend API |
-| users | Real | Backend API |
-| auth | Real | Backend API |
-| lists | Real | Backend API |
-| forums | Real | Backend API |
-| featured sources | Real | Backend API |
-| media | Real | Backend API |
-| following | Mock | Local mock (in `VITE_MOCK_DOMAINS`) |
-| history | Mock | Local mock |
-| notifications | Mock | Local mock |
-| search | Mock | Local mock |
-| explore | Mock | Local mock |
+Known gaps, handled as unavailable rather than simulated:
 
-The `VITE_MOCK_DOMAINS` value in `.env` is the single source of truth for the mock split. Do not duplicate that list here — it will go stale. Read `.env` directly (see `docs/MOCK_DATA.md` "Forcing a domain to mock independently of the global mode").
+* Forum writes (create, edit, join, leave, roles, moderation, reports) — `canWriteForums()` is `false`.
+* Follow / unfollow and notification preferences — no endpoint yet.
+* Trends: `GET /explore/trends/{trendId}/posts` uses a temporary selection (posts attached to the trend, then topic matches, then recent public news) until trends are AI-generated.
 
-* **Canonical data:** Sourced from `src/dataSource/` (posts, comments, notifications, users, lists, follows, trends).
-* **Feature repositories:** Contained within `src/features/*/repositories/`.
-* **Seed collections:** JSON fixtures under `collections/` (posts, post_comments, notifications, users, forums, and more).
-* More details: See `docs/MOCK_DATA.md`.
-
-**The Migration Blueprint:** As each domain's backend endpoint goes live, its local adapters in `src/dataSource/` and `src/features/*/repositories/` will be cleanly replaced with network clients without forcing a rewrite of the visual `src/interfaces/` layouts.
+**Do not wire ad-hoc remote APIs inside individual views**: every request goes through a domain repository in `src/features/*/repositories/` (or an interface-level `feature-data/*.api.js`) and the shared HTTP client.
 
 ---
 
 ## 🌐 Internationalization (i18n)
 
-All client-facing copy must use the `t(...)` hook engine provided in `src/i18n/`. **Hardcoded UI string tokens in components are strictly prohibited**. Raw backend mockup data text fields are excluded from this client translation layer.
+All client-facing copy must use the `t(...)` hook engine provided in `src/i18n/`. **Hardcoded UI string tokens in components are strictly prohibited**. Backend-provided text fields (user content) are excluded from this client translation layer.
 
 * Translation keys and locale resources live under `src/i18n/locales/`.
 
@@ -348,7 +331,7 @@ For implementation details, development guidelines and reusable accessibility pa
 ## 🔒 Security Notes
 
 * `VITE_*` variables are public and exposed to the browser — never put secrets, tokens, or private URLs in them.
-* Never hardcode external avatar/CDN URLs (see `docs/MOCK_DATA.md` "Do not hardcode external avatar URLs").
+* Never hardcode external avatar/CDN URLs; avatars come from the backend `avatarUrl` through the shared `Avatar` component.
 * Tokens are held in client session state (`src/application/auth/authSession`); refresh uses the backend's HttpOnly cookie via `credentials: "include"`.
 * Content Security Policy is configured in `vite.config.mjs` (dev, strict, and preview variants).
 * Password hashes and refresh-token hashes are stored only by the backend; see the backend README **🔒 Security Notes** for backend-side rules (never commit `.env`, strong `JWT_SECRET_KEY`, short access tokens, refresh-token rotation).
@@ -366,10 +349,9 @@ Additional documentation is available in the `docs/` directory.
 * DCO
 * LICENSE
 * docs/ARCHITECTURE.md
-* docs/MOCK_DATA.md
 * docs/ACCESSIBILITY.md
 * docs/ThreeColumnScreenPolicy.md
-* collections/DATA_GUIDE.md
+* collections/DATA_GUIDE.md (seed data, pending move to the backend repository)
 
 ---
 

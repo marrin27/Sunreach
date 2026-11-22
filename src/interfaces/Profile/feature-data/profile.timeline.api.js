@@ -1,4 +1,4 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http from "@/api/httpClient";
 import { normalizePaginatedResponse } from "@/api/pagination";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
 import { isPublicPost } from "@/features/posts/model/postVisibility";
@@ -24,7 +24,7 @@ export async function fetchProfileTimelinePage(
 ) {
   const safeUserId = String(userId ?? "").trim();
 
-  if (isMockApiMode() || !safeUserId) {
+  if (!safeUserId) {
     return { items: [], nextCursor: null, hasMore: false };
   }
 

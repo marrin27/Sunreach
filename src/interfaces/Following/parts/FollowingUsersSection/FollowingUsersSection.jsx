@@ -1,3 +1,4 @@
+import Avatar from "@/components/uiUtils/Avatar";
 import AvatarPresenceIndicator, { VisuallyHidden } from "@/components/uiUtils/AvatarPresenceIndicator";
 import EmptyState from "@/components/feedback/EmptyState";
 import styles from "./FollowingUsersSection.module.css";
@@ -127,21 +128,12 @@ export default function FollowingUsersSection({
                     hasIndicator={profile.hasUnseenContent && profile.isFollowing}
                     indicatorLabel={t("following.hasNewPosts", { name: profile.displayName }, `${profile.displayName} has new posts`)}
                   >
-                    {profile.avatarUrl ? (
-                      <img
-                        className={styles.profileAvatarImage}
-                        src={profile.avatarUrl}
-                        alt={t("following.avatarAlt", { name: profile.displayName }, `${profile.displayName} Avatar`)}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span
-                        className={styles.profileAvatarInitials}
-                        aria-hidden="true"
-                      >
-                        {profile.initials}
-                      </span>
-                    )}
+                    <Avatar
+                      avatarUrl={profile.avatarUrl}
+                      displayName={profile.displayName}
+                      handle={profile.handle}
+                      className={styles.profileAvatarImage}
+                    />
 
                   </AvatarPresenceIndicator>
 

@@ -17,8 +17,8 @@ import { normalizeUserHandle } from "@/features/user/repositories";
  * @param {object} options
  * @param {object|null} options.forum Forum repository entity currently opened.
  * @param {string} [options.initialActiveTab="opinions"] Tab to use when the forum identity changes.
- * @param {Array<object>} [options.opinionItems=[]] Opinion groups rendered in the opinion tab.
- * @param {Array<object>} [options.newsItems=[]] News groups rendered in the news tab.
+ * @param {Array<object>} [options.opinionItems=[]] Opinions rendered in the opinion tab.
+ * @param {Array<object>} [options.newsItems=[]] News rendered in the news tab.
  * @param {Array<object>} [options.communicationItems=[]] Moderator communication groups.
  * @param {string|null} [options.currentUserForumRole=null] Role override for the current profile.
  * @param {string|null} [options.selectedOpinionId] Route-selected opinion id.
@@ -77,10 +77,8 @@ export function useForumDetailController({
     }
   }, [activeTab, selectedNewsId]);
 
-  const opinions = useMemo(
-    () => opinionItems.flatMap((item) => item.opinions ?? []),
-    [opinionItems]
-  );
+  // The repository returns flat post lists (one entry per post).
+  const opinions = opinionItems;
 
   const selectedCommunicationItem = useMemo(
     () => communicationItems.find((entry) => entry.id === selectedCommunicationItemId) ?? null,
@@ -97,10 +95,7 @@ export function useForumDetailController({
     [opinions, communicationOpinions, selectedOpinionId]
   );
 
-  const newsNews = useMemo(
-    () => newsItems.flatMap((item) => item.news ?? []),
-    [newsItems]
-  );
+  const newsNews = newsItems;
 
   const isCurrentUserMember = useMemo(() => {
     const currentHandle = normalizeUserHandle(getCurrentUser()?.handle);

@@ -1,8 +1,8 @@
 # Collections Data Guide
 
-The `collections/` directory contains the canonical Mongo-style JSON datasets used by the frontend mock layer and by backend seed or import workflows.
+The `collections/` directory contains the canonical Mongo-style JSON datasets used by the backend seed workflow (`scripts/seed_database.py` in the backend repository).
 
-For the application-wide mock architecture, repository boundaries, and mock-to-API migration process, see [Mock Data](../docs/MOCK_DATA.md).
+The frontend no longer reads these files: there is no mock mode and `src/dataSource/` was removed. The directory stays here only until it is moved to the backend repository (see the backend README, "Seed Migration Plan").
 
 This directory is data, not application documentation. General project documentation remains under `docs/`.
 
@@ -12,19 +12,12 @@ This directory is data, not application documentation. General project documenta
 collections/*.json
         |
         v
-src/dataSource/
-        |
-        v
-src/features/*/repositories/*.mock.js
-        |
-        v
-UI components and interfaces
+backend scripts/seed_database.py  ->  MongoDB  ->  backend API  ->  frontend
 ```
 
 - `collections/` stores canonical documents and relationships.
-- `src/dataSource/` imports the JSON, builds indexes, strips backend-only fields where needed, and adapts documents to frontend entities.
-- Domain repositories expose mock data through the repository/API boundary.
-- UI code must not import collection JSON directly.
+- The backend seed script imports them into MongoDB in dependency order.
+- The frontend only sees them through the API; UI code must not import collection JSON.
 
 ## Files
 
@@ -63,7 +56,7 @@ Important relationships include:
 - `user_lists.createdByUserId` references `users._id`.
 - `list_posts.listId` references `user_lists._id`; `list_posts.postId` references `posts._id`; `list_posts.addedByUserId` references `users._id`.
 - `saved_lists.userId` references `users._id`; `saved_lists.listId` references `user_lists._id`.
-- `follows.followerId` and `follows.followedId` reference users. `follows.createdAt` is a fixed ISO timestamp (contract-aligned; coordinate with B2).
+- `follows.followerId` and `follows.followedId` reference users (never `followingId`: the backend unique index is on `followerId` + `followedId`). `follows.createdAt` is a fixed ISO timestamp.
 - `notifications` and `reports` reference related users/posts/comments as applicable.
 
 Do not introduce a second identity scheme in a collection. Update the canonical document and its references together.
@@ -73,7 +66,7 @@ Do not introduce a second identity scheme in a collection. Update the canonical 
 `posts.json` combines news and opinion documents (`type`: `news` or `opinion`).
 
 - Each document is an individual post. Collection/field names such as `posts` and `postId` are compatibility contracts.
-- News posts use global visibility and contain `newsData`.
+- News posts use global visibility and contain `newsData`. A news post with `container.type: "forum"` is exclusive to that forum: it is shown in the forum detail (and in the forums feed of its members), never in the global feed or in news search.
 - Opinion posts use `followers` or `forum` visibility and contain `opinionData`.
 - A user-owned opinion uses `container.type: "user"`; a forum-owned opinion uses `container.type: "forum"`.
 - Nested pages inherit parent post identity/engagement; they are not independent posts.
@@ -100,7 +93,7 @@ Do not introduce a second identity scheme in a collection. Update the canonical 
 
 ## Media
 
-Mock media uses local simulated-media URLs such as:
+Seed media uses local simulated-media URLs served by the backend, such as:
 
 ```text
 http://localhost:8000/simulated-media/images/<...>
@@ -108,23 +101,20 @@ http://localhost:8000/simulated-media/videos/<...>
 http://localhost:8000/simulated-media/audios/<...>
 ```
 
-External URLs may remain in link attachments because they represent source links rather than hosted mock media.
+External URLs may remain in link attachments because they represent source links rather than hosted media.
 
 ## Backend-Only / Sensitive Fields
 
-`credentials.json` is backend-only. If profile/user collections contain backend-only fields (e.g. `passwordHash`, normalized email/handle, `isActive`), the sanitization boundary is in `src/dataSource/` (e.g. `canonicalUsers.js`). Do not bypass it by importing raw documents into UI code.
-
-Backend visibility rules must be mirrored in `src/dataSource/` **before** backend-only fields are stripped. For example, the backend resolves user-owned posts only for active owners (`isActive`). Posts whose owner is inactive must not appear in canonical lists such as `listCanonicalNews()`, or the UI would show cards that open a 404.
+`credentials.json` is backend-only. User documents may carry backend-only fields (`passwordHash`, normalized email/handle, `isActive`); the backend never returns them in API responses.
 
 ## Adding Or Updating Data
 
 1. Preserve `_id` values when changing an existing document.
 2. Update every related document when changing an ID or relationship.
 3. Keep collection filenames and this guide synchronized (including counts/relationships).
-4. Run schema-governance and data-source tests, lint, and the production build before sharing the change.
-5. Update the relevant repository/data-source adapter rather than adding data transformation in a component.
+4. Re-run `scripts/seed_database.py` (backend) and check the affected screens against the API.
 
-Do not create a parallel hand-authored dataset when the required collection already exists. If a domain has no suitable collection, use a domain-local `*.mock.js` file behind its repository boundary.
+Do not create a parallel hand-authored dataset when the required collection already exists.
 
 ## MongoDB Import
 
@@ -141,13 +131,6 @@ Import related collections in an order that satisfies the target database's vali
 1. Replace `user_lists`, `list_posts` and `saved_lists` together (delete the existing documents, then import all three).
 2. Run the backend backfill that computes each list's `preview` and `newsCount` (`scripts/backfill_list_previews.py` in the backend repository; see the script for its options). Until it runs, the Lists overview shows lists without a preview or post count.
 
-## Planned Removal
+## Planned Move
 
-The collections are mock and seed infrastructure. For each domain:
-
-1. Enable and verify the live repository/API branch.
-2. Remove the domain from mock configuration.
-3. Delete the domain-specific mock adapter when unused.
-4. Remove its collection only after no runtime or test code depends on it.
-5. Delete `src/dataSource/` and remaining collection infrastructure once all domains use the backend.
-
+These collections are seed infrastructure. They move to the backend repository as the canonical seed source and are then deleted from the frontend repository, together with the `@collections` alias.

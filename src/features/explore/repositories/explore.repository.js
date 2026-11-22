@@ -3,6 +3,9 @@
  */
 import { createEmptyExploreTimelines } from "../model/exploreTabs";
 import http from "@/api/httpClient";
+import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { hydrateNews } from "@/features/posts/entities/news/hydration";
+import { filterPublicPosts } from "@/features/posts/model/postVisibility";
 
 const EXPLORE_TIMELINES_LIMIT = 50;
 
@@ -79,4 +82,34 @@ export async function listExploreParaTiTopTrends(limit = 3) {
     topic: trend.topic ?? "",
     meta: trend.activityLabel ?? trend.description ?? "",
   }));
+}
+
+/**
+ * Retrieves the news shown under a trend (`GET /explore/trends/{id}/posts`).
+ *
+ * The backend decides the selection (attached posts, then topic matches, then
+ * recent public news), so the detail is not empty while trends have no real
+ * post association yet.
+ *
+ * @param {string} trendId Trend id.
+ * @param {Object} [options] Query options.
+ * @param {number} [options.limit=20] Maximum number of posts.
+ * @returns {Promise<Array<Object>>} News entities.
+ */
+export async function listExploreTrendPosts(trendId, { limit = 20 } = {}) {
+  const safeTrendId = String(trendId ?? "").trim();
+  if (!safeTrendId) {
+    return [];
+  }
+
+  const payload = await http.get(
+    `/explore/trends/${encodeURIComponent(safeTrendId)}/posts?limit=${encodeURIComponent(limit)}`
+  );
+  if (!Array.isArray(payload?.items)) {
+    throw new Error("Invalid trend posts response");
+  }
+
+  return filterPublicPosts(
+    payload.items.map((item) => hydrateNews(adaptPostEnvelopeItemToNews(item)))
+  );
 }

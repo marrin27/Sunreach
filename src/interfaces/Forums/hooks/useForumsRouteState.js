@@ -22,7 +22,6 @@ import { getForumByRouteOrId } from "@/features/forums/repositories";
  * `true` when it navigated, in which case the route remounts the page and local
  * state must not be touched first.
  * @param {Function} params.onTabRouteChange Overview tab route callback.
- * @param {Function} params.onSearchRouteChange Search route callback.
  * @param {string} params.activeTopicFilter Active topic filter id.
  * @returns {object} Route-orchestrated forum handlers.
  */
@@ -35,7 +34,6 @@ export default function useForumsRouteState({
   rememberForumsState,
   onForumRouteChange,
   onTabRouteChange,
-  onSearchRouteChange,
   activeTopicFilter,
 }) {
   const handleOpenForumDetail = useCallback(
@@ -94,14 +92,10 @@ export default function useForumsRouteState({
     (event, searchValue) => {
       event.preventDefault();
       const normalizedQuery = searchValue.trim();
+      // Forum search stays inside Forums: results are rendered by the page itself.
       setSubmittedSearchQuery(normalizedQuery);
-      if (!normalizedQuery) {
-        return;
-      }
-
-      onSearchRouteChange?.(normalizedQuery);
     },
-    [onSearchRouteChange, setSubmittedSearchQuery]
+    [setSubmittedSearchQuery]
   );
 
   const handleSelectTopicFilter = useCallback(

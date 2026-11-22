@@ -12,7 +12,6 @@ import {
   syncProfilePreviews,
 } from "../profileEditorModel";
 import { AVATAR_CROP_OPTIONS, COVER_CROP_OPTIONS, PROFILE_EDITOR_LIMITS } from "../profileEditorConfig";
-import { isMockApiMode } from "@/api/httpClient";
 import { uploadMediaFile } from "@/features/media/repositories";
 
 /**
@@ -33,7 +32,7 @@ function buildSavedUser(profile, editableProfile) {
     ? editableProfile.tags.map((tag) => tag.trim()).filter(Boolean)
     : [];
   const { avatarPreview, coverPreview, avatarFile, coverFile, ...profileFields } = editableProfile;
-  const shouldUploadMedia = !isMockApiMode() && typeof fetch === "function";
+  const shouldUploadMedia = typeof fetch === "function";
   if (shouldUploadMedia && (avatarFile || coverFile)) {
     return Promise.all([
       avatarFile ? uploadMediaFile(avatarFile) : Promise.resolve(null),

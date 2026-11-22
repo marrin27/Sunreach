@@ -69,6 +69,10 @@ export default function useSearchResultsController() {
   const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
   const [searchPeopleResults, setSearchPeopleResults] = useState([]);
   const [searchNewsResults, setSearchNewsResults] = useState([]);
+  // Query whose results were last settled; derived loading avoids flashing the
+  // empty state on the first render of a new query.
+  const [settledQuery, setSettledQuery] = useState(null);
+  const isLoadingSearch = settledQuery !== submittedQuery;
 
   const { rememberState: rememberSearchHook, didRememberRef, latestScrollTopRef } =
     useScrollRestore({
@@ -98,12 +102,15 @@ export default function useSearchResultsController() {
 
         setSearchPeopleResults(people);
         setSearchNewsResults(news);
+        setSettledQuery(submittedQuery);
       } catch (error) {
         if (isActive) {
           setSearchPeopleResults([]);
           setSearchNewsResults([]);
+          setSettledQuery(submittedQuery);
         }
-        throw error;
+        // eslint-disable-next-line no-console
+        console.error("Search results failed to load", error);
       }
     }
 
@@ -244,6 +251,7 @@ export default function useSearchResultsController() {
     results: {
       activeResultSet,
       activeSections,
+      isLoadingSearch,
     },
     post: {
       postBehaviorContract,

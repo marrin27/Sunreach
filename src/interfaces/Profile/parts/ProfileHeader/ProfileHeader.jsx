@@ -1,3 +1,4 @@
+import Avatar from "@/components/uiUtils/Avatar";
 import ProfileActionGroup from "@/components/uiUtils/ProfileActionGroup/ProfileActionGroup";
 import TagChip, { TagChipList } from "@/components/uiUtils/TagChip";
 import ProfileHeaderBar from "../ProfileHeaderBar";
@@ -103,21 +104,21 @@ export default function ProfileHeader({
                 onClick={onOpenAvatar}
                 aria-label={t("aria.openAvatarProfile", { name: profile.displayName }, `View avatar of ${profile.displayName}`)}
               >
-                <img
+                <Avatar
+                  avatarUrl={profile.avatarUrl}
+                  displayName={profile.displayName}
+                  handle={profile.handle}
                   className={styles.avatarImage}
-                  src={profile.avatarUrl}
-                  alt={avatarAlt}
-                  style={buildCropImageStyle(profile.avatarCrop)}
-                  loading="lazy"
+                  imageStyle={buildCropImageStyle(profile.avatarCrop)}
                 />
               </button>
             ) : (
-              <div
-                className={styles.avatarInitials}
-                aria-hidden="true"
-              >
-                {profile.initials}
-              </div>
+              <Avatar
+                avatarUrl={null}
+                displayName={profile.displayName}
+                handle={profile.handle}
+                className={styles.avatarImage}
+              />
             )}
           </div>
           <div className={styles.summaryActions}>

@@ -46,6 +46,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
     scrollContainerRef,
     topExploreTrends,
     hasMoreHistory,
+    isLoadingHistory,
     isLoadingMoreHistory,
     loadMoreHistory,
   } = useHistoryController({ onNavigatePath });
@@ -70,6 +71,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
               <PostItemList
                 type={POST_ITEM_TYPE.news}
                 items={activeNews}
+                isLoading={isLoadingHistory}
                 emptyMessage={t("history.emptyNews", {}, "You haven't saved any posts here yet.")}
                 emptyDescription={t("history.emptyDescriptionNews", {}, "Save posts while reading to build your personal news history.")}
                 emptyIcon="fa-regular fa-newspaper"
@@ -97,6 +99,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
             <section id="history-panel-personas" aria-label={t("history.followedUsersLabel", {}, "Recently followed profiles")} role="tabpanel" tabIndex={0}>
               <HistoryPeoplePanel
                 people={activePeople}
+                isLoading={isLoadingHistory}
                 onOpenProfile={handleOpenProfile}
                 emptyActionLabel={t("history.explorePeople", {}, "Explore people")}
                 onEmptyAction={() => handleNavigate?.("Explore")}

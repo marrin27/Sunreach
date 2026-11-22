@@ -8,7 +8,6 @@ import {
 } from "@/application/routing/clientNavigation";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import AppShellLayout from "@/application/appShell/AppShellLayout";
-import MockDataIndicator from "@/application/appShell/MockDataIndicator";
 import { HOME_PATH, ROUTE_PATHS, SIGNUP_PATH } from "@/application/routing/paths";
 import { buildHomePostPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
 import AppBootSplash from "@/application/AppBootSplash";
@@ -294,7 +293,6 @@ export default function AppRouter() {
         </Route>
         <Route path="*" element={<HostedRoute><NotFoundPage /></HostedRoute>} />
       </Routes>
-      <MockDataIndicator pathname={location.pathname} />
       </Suspense>
     </AppRouteErrorBoundary>
   );

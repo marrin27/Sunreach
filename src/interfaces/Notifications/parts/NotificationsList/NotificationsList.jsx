@@ -1,4 +1,5 @@
 import styles from "./NotificationsList.module.css";
+import Avatar from "@/components/uiUtils/Avatar";
 import { useI18n } from "@/i18n/I18nContext";
 import { formatDisplayHandle } from "@/utils/text";
 import EmptyState from "@/components/feedback/EmptyState";
@@ -55,13 +56,12 @@ function NotificationItem({
           }}
           aria-label={t("aside.openProfileAria", { name: notification.displayName }, `Open ${notification.displayName} Profile`)}
         >
-          {notification.avatarUrl ? (
-            <img src={notification.avatarUrl} alt="" className={styles.notificationAvatarImage} />
-          ) : (
-            <span className={styles.notificationAvatarFallback} aria-hidden="true">
-              {notification.initials}
-            </span>
-          )}
+          <Avatar
+            avatarUrl={notification.avatarUrl}
+            displayName={notification.displayName}
+            handle={notification.handle}
+            className={styles.notificationAvatarImage}
+          />
         </button>
 
         <div className={styles.notificationContent}>
@@ -103,6 +103,7 @@ function NotificationItem({
  * @param {Function} props.onOpenProfile - Profile activation handler.
  * @param {Function} props.onNotificationKeyDown - Keyboard activation handler.
  * @param {boolean} [props.hasMoreNotifications] - Whether another page can be loaded.
+ * @param {boolean} [props.isLoading] - Whether the first page is still loading.
  * @param {boolean} [props.isLoadingMore] - Whether the next page is being fetched.
  * @param {Function} [props.onLoadMore] - Loads the next page.
  * @param {Object|null} [props.loadError] - Error raised while loading a page.
@@ -118,6 +119,7 @@ export default function NotificationsList({
   emptyActionLabel,
   onEmptyAction,
   hasMoreNotifications = false,
+  isLoading = false,
   isLoadingMore = false,
   onLoadMore,
   loadError = null,
@@ -131,7 +133,9 @@ export default function NotificationsList({
         tabIndex={0}
         aria-label={t("notifications.listLabel", {}, "Notifications list")}
       >
-        {notifications.length > 0 ? (
+        {isLoading && notifications.length === 0 ? (
+          <p role="status">{t("messages.loadingContent", {}, "Loading content...")}</p>
+        ) : notifications.length > 0 ? (
           <ul className={styles.notificationsList}>
             {notifications.map((notification) => (
               <NotificationItem

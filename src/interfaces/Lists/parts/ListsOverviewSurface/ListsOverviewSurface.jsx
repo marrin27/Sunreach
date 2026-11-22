@@ -10,6 +10,7 @@ export default function ListsOverviewSurface({
   selectedListIds,
   openMenuListId,
   lists,
+  isLoading = false,
   onCancelBulkDelete,
   onConfirmBulkDelete,
   onOpenCreateList,
@@ -41,6 +42,7 @@ export default function ListsOverviewSurface({
           />
           <ListsOverview
             lists={lists}
+            isLoading={isLoading}
             isBulkDeleteMode={isBulkDeleteMode}
             selectedListIds={selectedListIds}
             openMenuListId={openMenuListId}

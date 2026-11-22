@@ -74,6 +74,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
   const [hasMoreHistory, setHasMoreHistory] = useState(false);
   const [isLoadingMoreHistory, setIsLoadingMoreHistory] = useState(false);
   const [historyLoadError, setHistoryLoadError] = useState(null);
+  const [isLoadingHistory, setIsLoadingHistory] = useState(true);
   const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
 
   const { openPostDetail } = usePostInteraction();
@@ -127,6 +128,10 @@ export function useHistoryController({ onNavigatePath } = {}) {
       } catch (error) {
         if (isActive) {
           setHistoryLoadError(error ?? new Error("Unable to load history"));
+        }
+      } finally {
+        if (isActive) {
+          setIsLoadingHistory(false);
         }
       }
     }
@@ -297,6 +302,7 @@ export function useHistoryController({ onNavigatePath } = {}) {
     featuredSources,
     featuredSourcesError,
     hasMoreHistory,
+    isLoadingHistory,
     isLoadingMoreHistory,
     loadMoreHistory,
     historyLoadError,
