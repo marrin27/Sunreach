@@ -20,9 +20,8 @@
 //   node generate-comments.js [count] [postsJsonPath] [usersJsonPath] > output.json
 //   node generate-comments.js 60 posts.json users.json > post-comments.json
 
-import fs from 'node:fs';
-import path from 'node:path';
 import { fakerEN as F } from '@faker-js/faker';
+import { readJson } from './json-io.js';
 
 const TARGET_COUNT = parseInt(process.argv[2] || '50', 10);
 const POSTS_PATH = process.argv[3] || 'posts.json';
@@ -35,14 +34,7 @@ function randomHexId(len) {
   return s;
 }
 
-function loadJson(filePath) {
-  try {
-    const resolved = path.resolve(process.cwd(), filePath);
-    return JSON.parse(fs.readFileSync(resolved, 'utf8'));
-  } catch (e) {
-    return null;
-  }
-}
+const loadJson = (filePath) => readJson(filePath);
 
 const posts = loadJson(POSTS_PATH);
 const users = loadJson(USERS_PATH);

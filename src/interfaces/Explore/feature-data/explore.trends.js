@@ -108,9 +108,8 @@ export function buildTrendDetailNarrative(trend) {
 
   const topic = trend.topic ?? "the trend";
   const extended = `${base} Redacciones especializadas y organismos consultados aportan detalles contrastados sobre ${topic.toLowerCase()}.`;
-  const callToAction = `Los equipos de verificacion del medio siguen monitorizando fuentes oficiales para mantener al dia cada novedad sobre ${topic.toLowerCase()}.`;
 
-  return [extended, callToAction];
+  return [extended];
 }
 
 /**

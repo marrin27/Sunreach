@@ -49,6 +49,7 @@ function mapApiList(list) {
         id: creatorId,
         isCurrentUser: false,
       };
+
   const preview = mapApiListPreview(list.preview);
 
   return normalizeListShape({

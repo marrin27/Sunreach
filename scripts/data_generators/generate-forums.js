@@ -18,9 +18,8 @@
 //   node generate-forums.js [count] [usersJsonPath] > output.json
 //   node generate-forums.js 25 usuarios_generados.json > forums.json
 
-import fs from 'node:fs';
-import path from 'node:path';
 import { fakerEN as F } from '@faker-js/faker';
+import { readCollection } from './json-io.js';
 
 const N = parseInt(process.argv[2] || '15', 10);
 const USERS_PATH = process.argv[3] || 'users.json';
@@ -33,16 +32,8 @@ function randomHexId(len) {
 }
 
 function loadUserIds() {
-  try {
-    const resolved = path.resolve(process.cwd(), USERS_PATH);
-    const raw = fs.readFileSync(resolved, 'utf8');
-    const users = JSON.parse(raw);
-    const ids = users.map((u) => u._id).filter(Boolean);
-    if (ids.length) return ids;
-  } catch (e) {
-    // fall through to synthetic ids
-  }
-  return Array.from({ length: 20 }, () => randomHexId(24));
+  // Strict: invented ids would not exist in users.json and break every relation.
+  return readCollection(USERS_PATH).map((u) => u._id).filter(Boolean);
 }
 
 const USER_IDS = loadUserIds();

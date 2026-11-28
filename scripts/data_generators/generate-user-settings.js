@@ -10,9 +10,8 @@
 // Usage:
 //   node generate-user-settings.js [usersJsonPath] > user_settings.json
 
-import fs from 'node:fs';
-import path from 'node:path';
 import { fakerEN as F } from '@faker-js/faker';
+import { readJson } from './json-io.js';
 
 const USERS_PATH = process.argv[2] || 'users.json';
 
@@ -23,13 +22,7 @@ function randomHexId(len) {
   return s;
 }
 
-function loadJson(filePath) {
-  try {
-    return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), filePath), 'utf8'));
-  } catch (e) {
-    return null;
-  }
-}
+const loadJson = (filePath) => readJson(filePath);
 
 const users = loadJson(USERS_PATH) || [];
 if (!users.length) {

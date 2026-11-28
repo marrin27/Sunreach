@@ -33,6 +33,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { readJson } from './json-io.js';
 import { createMediaRegistry, mediaAttachment } from './media-registry.js';
 
 const args = process.argv.slice(2);
@@ -223,7 +224,7 @@ function walk(value, file) {
 
 // ---- run -------------------------------------------------------------------
 const loaded = FILES.map((file) => {
-  const data = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), file), 'utf8'));
+  const data = readJson(file);
   return { file, data, base: path.basename(file).toLowerCase() };
 });
 

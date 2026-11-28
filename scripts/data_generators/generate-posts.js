@@ -18,17 +18,23 @@
 //   datasets stay referentially consistent.
 //
 // Usage:
-//   node generate-posts.js [count] [usersJsonPath] [forumsJsonPath] > output.json
-//   node generate-posts.js 40 users.json forums.json > posts.json
+//   node generate-posts.js [count] [usersJsonPath] [forumsJsonPath] [membershipsJsonPath] > output.json
+//   node generate-posts.js 40 users.json forums.json forum_memberships.json > posts.json
+//
+// Run it AFTER generate-users, generate-forums and generate-forum-memberships.
+//
+// Authorship rules (same ones the backend enforces when a post is created):
+// - a post inside a forum is authored by an ACTIVE member of that forum;
+// - ~30% of the posts are "opinion" posts (no media, no pages): followers-scope
+//   on the author's own timeline, or forum-scope inside a forum.
 //
 // Media (optional env vars, see media-registry.js):
 //   MEDIA_JSON=media.json            -> media docs for the `media` collection
 //   MEDIA_FILES_DIR=../backend/.dev-media -> also write real placeholder PNGs
 
-import fs from 'node:fs';
-import path from 'node:path';
 import { fakerEN as F } from '@faker-js/faker';
 import { createMediaRegistry, mediaAttachment } from './media-registry.js';
+import { readCollection } from './json-io.js';
 
 // Every image/video is a document of the backend `media` collection (see
 // media-registry.js). Posts reference it by mediaId and by the backend URL
@@ -41,6 +47,8 @@ const media = createMediaRegistry();
 const N = parseInt(process.argv[2] || '25', 10);
 const USERS_PATH = process.argv[3] || 'users.json';
 const FORUMS_PATH = process.argv[4] || 'forums.json';
+const MEMBERSHIPS_PATH = process.argv[5] || 'forum_memberships.json';
+const OPINION_RATIO = 0.3;
 
 function randomHexId(len) {
   let s = '';
@@ -56,27 +64,19 @@ function randomPublicId() {
   return s;
 }
 
-function loadJsonIds(filePath, field = '_id') {
-  try {
-    const resolved = path.resolve(process.cwd(), filePath);
-    const raw = fs.readFileSync(resolved, 'utf8');
-    const data = JSON.parse(raw);
-    const ids = data.map((d) => d[field]).filter(Boolean);
-    if (ids.length) return ids;
-  } catch (e) {
-    // fall through
-  }
-  return null;
-}
+const ACTIVE_USERS = readCollection(USERS_PATH).filter((u) => u._id && u.isActive !== false);
+const USER_IDS = ACTIVE_USERS.map((u) => u._id);
+const ACTIVE_USER_IDS = new Set(USER_IDS);
+const FORUM_IDS = readCollection(FORUMS_PATH).map((f) => f._id).filter(Boolean);
 
-const USER_IDS = loadJsonIds(USERS_PATH);
-const FORUM_IDS = loadJsonIds(FORUMS_PATH);
-
-// Fail loudly instead of inventing ids that would not exist in the other collections.
-if (!USER_IDS || !FORUM_IDS) {
-  console.error(`Could not load ids from "${USERS_PATH}" and/or "${FORUMS_PATH}" (resolved against ${process.cwd()}).`);
-  process.exit(1);
+// forumId -> ids of its active members (active users only).
+const MEMBERS_BY_FORUM = new Map();
+for (const m of readCollection(MEMBERSHIPS_PATH)) {
+  if (m.status !== 'active' || !ACTIVE_USER_IDS.has(m.userId)) continue;
+  if (!MEMBERS_BY_FORUM.has(m.forumId)) MEMBERS_BY_FORUM.set(m.forumId, []);
+  MEMBERS_BY_FORUM.get(m.forumId).push(m.userId);
 }
+const FORUM_IDS_WITH_MEMBERS = FORUM_IDS.filter((id) => (MEMBERS_BY_FORUM.get(id) ?? []).length > 0);
 
 // [tone, text] pairs spanning a wide range of post styles/categories, so
 // generated data exercises many different newsroom "tones" and lengths.
@@ -107,6 +107,21 @@ const POST_TEMPLATES = [
   ['Health', 'City health services open a free flu-shot clinic this weekend at three community centers. No appointment needed, just bring ID.'],
   ['', 'Housing collective publishes a plain-language guide to tenant rights ahead of the new rent regulations taking effect next month.'],
   ['Context', 'Explainer: what the new zoning proposal actually changes for mid-rise housing near transit corridors, in five bullet points.'],
+];
+
+const OPINION_TEXTS = [
+  'The new bus lane is overdue, but the rollout plan ignores the neighborhoods that depend on line 6 the most.',
+  'Unpopular take: free flu shots are the best public-health spend this year and every city should copy the weekend clinics.',
+  'Housing policy keeps focusing on supply while enforcement of existing tenant rights stays underfunded.',
+  'Local reporting works best when the community can challenge it. Corrections should be as visible as the original story.',
+  'The storm response was good, the communication was not. Alerts reached half the affected streets too late.',
+  'I would rather read three verified paragraphs than a viral thread with no sources attached.',
+  'Congestion charges only work if transit improves first. Doing it in the other order punishes commuters.',
+  'The festival lineup is great, but the free archive of past sessions is the real contribution to the neighborhood.',
+  'Open data dashboards are only useful when someone maintains them. Abandoned dashboards erode trust faster than no dashboard.',
+  'Moderation transparency reports should list what was removed and why, not only how many items were removed.',
+  'A four-day week sounds radical until you look at what meetings actually cost every team.',
+  'Public libraries remain the most underrated civic infrastructure we have.',
 ];
 
 const PAGE_SENTENCES = [
@@ -233,16 +248,50 @@ function randomPages(baseDate) {
   return pages;
 }
 
-function makePost() {
-  const baseDate = randomTimestampBase();
+// Picks container + author together so a forum post is always written by an
+// active member of that forum.
+function pickContainerAndAuthor() {
+  // ~30% of posts live inside a forum rather than on the author's own timeline.
+  const inForum = FORUM_IDS_WITH_MEMBERS.length > 0 && F.datatype.boolean(0.3);
+  if (inForum) {
+    const forumId = F.helpers.arrayElement(FORUM_IDS_WITH_MEMBERS);
+    return {
+      authorId: F.helpers.arrayElement(MEMBERS_BY_FORUM.get(forumId)),
+      container: { type: 'forum', id: forumId },
+    };
+  }
   const authorId = F.helpers.arrayElement(USER_IDS);
+  return { authorId, container: { type: 'user', id: authorId } };
+}
 
-  // ~30% of posts live inside a forum/community rather than directly on
-  // the author's own timeline.
-  const inForum = F.datatype.boolean(0.3);
-  const container = inForum
-    ? { type: 'forum', id: F.helpers.arrayElement(FORUM_IDS) }
-    : { type: 'user', id: authorId };
+function makeOpinion() {
+  const baseDate = randomTimestampBase();
+  const { authorId, container } = pickContainerAndAuthor();
+  const tier = F.helpers.arrayElement(['small', 'medium', 'large']);
+
+  return {
+    _id: randomHexId(24),
+    publicId: randomPublicId(),
+    type: 'opinion',
+    authorId,
+    container,
+    text: F.helpers.arrayElement(OPINION_TEXTS),
+    attachments: { links: [], media: [] },
+    stats: statsForTier(tier),
+    visibility: { scope: container.type === 'forum' ? 'forum' : 'followers' },
+    status: 'published',
+    publishedAt: baseDate.toISOString(),
+    updatedAt: baseDate.toISOString(),
+    newsData: null,
+    opinionData: { tone: 'Opinion' },
+  };
+}
+
+function makePost() {
+  if (F.datatype.boolean(OPINION_RATIO)) return makeOpinion();
+
+  const baseDate = randomTimestampBase();
+  const { authorId, container } = pickContainerAndAuthor();
 
   const [tone, text] = F.helpers.arrayElement(POST_TEMPLATES);
 

@@ -57,6 +57,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
+import { readJson } from './json-io.js';
 
 const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || 'http://localhost:8000').replace(/\/+$/, '');
 const MEDIA_ROUTE = '/' + (process.env.LOCAL_MEDIA_ROUTE || '/simulated-media').replace(/^\/+|\/+$/g, '');
@@ -287,7 +288,7 @@ function createMediaRegistry() {
       const target = path.resolve(process.cwd(), MEDIA_JSON);
       let existing = [];
       try {
-        existing = JSON.parse(fs.readFileSync(target, 'utf8'));
+        existing = fs.existsSync(target) ? readJson(target) : [];
       } catch (e) {
         // first run or unreadable file: start fresh
       }

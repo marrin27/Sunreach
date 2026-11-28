@@ -20,15 +20,7 @@ export async function listTrendNews(trend) {
 
   const news = await listExploreTrendPosts(trendId);
 
-  return news.map((item, position) => {
-    if (position !== 0) {
+  return news.map((item) => {
       return item;
-    }
-
-    return {
-      ...item,
-      media: trend.media ?? item.media ?? null,
-      mediaAlt: trend.mediaAlt ?? item.mediaAlt ?? null,
-    };
   });
 }

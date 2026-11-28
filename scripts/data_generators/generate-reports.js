@@ -6,9 +6,8 @@
 // Usage:
 //   node generate-reports.js [count] [postsJsonPath] [usersJsonPath] > reports.json
 
-import fs from 'node:fs';
-import path from 'node:path';
 import { fakerEN as F } from '@faker-js/faker';
+import { readJson } from './json-io.js';
 
 const N = parseInt(process.argv[2] || '15', 10);
 const POSTS_PATH = process.argv[3] || 'posts.json';
@@ -21,13 +20,7 @@ function randomHexId(len) {
   return s;
 }
 
-function loadJson(filePath) {
-  try {
-    return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), filePath), 'utf8'));
-  } catch (e) {
-    return null;
-  }
-}
+const loadJson = (filePath) => readJson(filePath);
 
 const posts = loadJson(POSTS_PATH) || [];
 const users = loadJson(USERS_PATH) || [];

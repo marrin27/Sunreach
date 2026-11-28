@@ -50,7 +50,7 @@ export function buildListPreviewModel(list, t) {
     previewNews,
     previewLineClamp: Math.min(14, Math.max(3, Math.ceil(previewText.length / 70))),
     canShowMediaPreview: Boolean(
-      (previewNews?.media || previewNews?.video || previewNews?.links?.length) &&
+      (previewNews?.media || !previewNews?.video || previewNews?.links?.length) &&
         previewText.length < 650
     ),
     metaLabel: formatListMeta(list, t),

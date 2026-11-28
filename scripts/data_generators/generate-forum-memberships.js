@@ -24,9 +24,8 @@
 //   node generate-forum-memberships.js [maxPerForum] [forumsJsonPath] [usersJsonPath] > output.json
 //   node generate-forum-memberships.js 8 foros_generados.json usuarios_generados.json > memberships.json
 
-import fs from 'node:fs';
-import path from 'node:path';
 import { fakerEN as F } from '@faker-js/faker';
+import { readJson } from './json-io.js';
 
 const MAX_PER_FORUM = parseInt(process.argv[2] || '8', 10);
 const FORUMS_PATH = process.argv[3] || 'forums.json';
@@ -39,14 +38,7 @@ function randomHexId(len) {
   return s;
 }
 
-function loadJson(filePath) {
-  try {
-    const resolved = path.resolve(process.cwd(), filePath);
-    return JSON.parse(fs.readFileSync(resolved, 'utf8'));
-  } catch (e) {
-    return null;
-  }
-}
+const loadJson = (filePath) => readJson(filePath);
 
 const forums = loadJson(FORUMS_PATH) || [];
 const users = loadJson(USERS_PATH) || [];

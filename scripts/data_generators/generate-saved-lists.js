@@ -1,24 +1,12 @@
-﻿import fs from 'node:fs';
-import path from 'node:path';
-import crypto from 'node:crypto';
+﻿import crypto from 'node:crypto';
+import { readJson } from './json-io.js';
 
 const REFERENCE_END_MS = Date.parse('2026-09-19T00:00:00.000Z');
 const MAX_PER_USER = parseInt(process.argv[2] || '8', 10);
 const LISTS_PATH = process.argv[3] || 'user_lists.json';
 const USERS_PATH = process.argv[4] || 'users.json';
 
-function loadJson(filePath) {
-  try {
-    let b = fs.readFileSync(path.resolve(process.cwd(), filePath));
-    let s;
-    if (b.length >= 2 && b[0] === 0xff && b[1] === 0xfe) s = b.toString('utf16le').replace(/^\uFEFF/, '');
-    else if (b.length >= 2 && b[0] === 0xfe && b[1] === 0xff) { const sw = Buffer.allocUnsafe(b.length - 2); for (let i = 2; i < b.length; i += 2) { sw[i - 2] = b[i + 1]; sw[i - 1] = b[i]; } s = sw.toString('utf16le'); }
-    else s = b.toString('utf8').replace(/^\uFEFF/, '');
-    return JSON.parse(s);
-  } catch {
-    return null;
-  }
-}
+const loadJson = (filePath) => readJson(filePath);
 function hashHex(input) { return crypto.createHash('sha256').update(String(input)).digest('hex'); }
 function idFromNaturalKey(key) { return hashHex(`saved-list:${key}`).slice(0, 24); }
 function unitFromKey(key) { return parseInt(hashHex(key).slice(0, 8), 16) / 0xffffffff; }

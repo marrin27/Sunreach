@@ -21,9 +21,8 @@
 //   node generate-post-interactions.js [count] [postsJsonPath] [usersJsonPath] > output.json
 //   node generate-post-interactions.js 80 posts.json users.json > interactions.json
 
-import fs from 'node:fs';
-import path from 'node:path';
 import { fakerEN as F } from '@faker-js/faker';
+import { readJson } from './json-io.js';
 
 const TARGET_COUNT = parseInt(process.argv[2] || '60', 10);
 const POSTS_PATH = process.argv[3] || 'posts.json';
@@ -36,14 +35,7 @@ function randomHexId(len) {
   return s;
 }
 
-function loadJson(filePath) {
-  try {
-    const resolved = path.resolve(process.cwd(), filePath);
-    return JSON.parse(fs.readFileSync(resolved, 'utf8'));
-  } catch (e) {
-    return null;
-  }
-}
+const loadJson = (filePath) => readJson(filePath);
 
 const posts = loadJson(POSTS_PATH);
 const users = loadJson(USERS_PATH);

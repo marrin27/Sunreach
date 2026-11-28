@@ -1,22 +1,11 @@
-﻿import fs from 'node:fs';
-import path from 'node:path';
-import crypto from 'node:crypto';
+﻿import crypto from 'node:crypto';
+import { readJson } from './json-io.js';
 
 const REFERENCE_END_MS = Date.parse('2026-09-19T00:00:00.000Z');
 const START_MS = Date.parse('2024-01-01T00:00:00.000Z');
 const USERS_PATH = process.argv[2] || 'users.json';
 
-function loadJson(filePath) {
-  try {
-    let b = fs.readFileSync(path.resolve(process.cwd(), filePath));
-    let s;
-    if (b.length >= 2 && b[0] === 0xff && b[1] === 0xfe) s = b.toString('utf16le').replace(/^\uFEFF/, '');
-    else s = b.toString('utf8').replace(/^\uFEFF/, '');
-    return JSON.parse(s);
-  } catch {
-    return null;
-  }
-}
+const loadJson = (filePath) => readJson(filePath);
 
 function hashHex(input) {
   return crypto.createHash('sha256').update(String(input)).digest('hex');

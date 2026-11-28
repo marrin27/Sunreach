@@ -19,14 +19,13 @@
 // Usage:
 //   node generate-notifications.js [count] [postsJsonPath] [usersJsonPath] [commentsJsonPath] [membershipsJsonPath] > notifications.json
 
-import fs from 'node:fs';
-import path from 'node:path';
 import { fakerEN as F } from '@faker-js/faker';
+import { readJson } from './json-io.js';
 
 const N = parseInt(process.argv[2] || '30', 10);
 const POSTS_PATH = process.argv[3] || 'posts.json';
 const USERS_PATH = process.argv[4] || 'users.json';
-const COMMENTS_PATH = process.argv[5] || 'comments.json';
+const COMMENTS_PATH = process.argv[5] || 'post_comments.json';
 const MEMBERSHIPS_PATH = process.argv[6] || 'forum_memberships.json';
 
 function randomHexId(len) {
@@ -36,13 +35,7 @@ function randomHexId(len) {
   return s;
 }
 
-function loadJson(filePath) {
-  try {
-    return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), filePath), 'utf8'));
-  } catch (e) {
-    return null;
-  }
-}
+const loadJson = (filePath) => readJson(filePath);
 
 const posts = loadJson(POSTS_PATH) || [];
 const users = loadJson(USERS_PATH) || [];
@@ -50,7 +43,7 @@ const comments = loadJson(COMMENTS_PATH) || [];
 const memberships = loadJson(MEMBERSHIPS_PATH) || [];
 
 const PUBLISHED_POST_IDS = posts.filter((f) => !f.status || f.status === 'published').map((f) => f._id);
-const USER_IDS = users.map((u) => u._id).filter(Boolean);
+const USER_IDS = users.filter((u) => u.isActive !== false).map((u) => u._id).filter(Boolean);
 const FORUM_POSTS = posts.filter((f) => f.container && f.container.type === 'forum' && (!f.status || f.status === 'published'));
 
 const commentsById = Object.fromEntries(comments.map((c) => [c._id, c]));
@@ -58,6 +51,7 @@ const REPLY_COMMENTS = comments.filter((c) => c.parentComment && commentsById[c.
 
 const membershipsByForum = {};
 for (const m of memberships) {
+  if (m.status !== 'active') continue; // only active members receive/trigger forum notifications
   if (!membershipsByForum[m.forumId]) membershipsByForum[m.forumId] = [];
   membershipsByForum[m.forumId].push(m.userId);
 }

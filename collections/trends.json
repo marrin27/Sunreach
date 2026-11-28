@@ -5,15 +5,15 @@
     "order": 1,
     "topic": "Personalized morning digest",
     "description": "Covers the markets open, today's institutional agenda and the weather forecast for your configured city.",
-    "media": "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-2.png",
     "mediaAlt": "Journalist checking headlines on a tablet next to printed financial charts.",
-    "mentionsCount": null,
-    "mentionsUnit": null,
-    "activityLabel": "National coverage",
+    "mentionsCount": 6403,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
     "voices": [
-      "Communitylegging",
-      "Frontlinepile",
-      "Signalshore"
+      "Radiostep",
+      "Communitytarragon",
+      "Climatenudge"
     ]
   },
   {
@@ -24,13 +24,13 @@
     "description": "Transit and municipal services report closures on the main ring road, the north highway and station access.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": null,
-    "mentionsUnit": null,
-    "activityLabel": "Live coverage",
+    "mentionsCount": 19448,
+    "mentionsUnit": "updates",
+    "activityLabel": null,
     "voices": [
-      "Watchbarge",
-      "Cultureviolin",
-      "Relieffinding"
+      "Signalbasket",
+      "Reliefcoliseum",
+      "Hubcoin"
     ]
   },
   {
@@ -41,13 +41,13 @@
     "description": "The housing ministry details the rental-assistance calendar for under-35s and the expanded youth voucher.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 17737,
+    "mentionsCount": 8924,
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Gridmechanic",
-      "Climateplastic",
-      "Climateshipper"
+      "Dailyobject",
+      "Reliefcoliseum",
+      "Monitorscrap"
     ]
   },
   {
@@ -58,13 +58,13 @@
     "description": "The local public university opens enrollment for digital verification and multimedia production workshops.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 3748,
+    "mentionsCount": 13217,
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Communitylegging",
-      "Climatenudge",
-      "Monitororder"
+      "Climatebathrobe",
+      "Hubcoin",
+      "Communitylegging"
     ]
   },
   {
@@ -75,13 +75,13 @@
     "description": "Two research groups publish analysis on self-consumption and smart grids.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 20817,
-    "mentionsUnit": "mentions",
+    "mentionsCount": 13548,
+    "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "Frontlinepile",
-      "Signalshore",
-      "Watchbackburn"
+      "Climateshipper",
+      "Monitorpuppet",
+      "Dataravioli"
     ]
   },
   {
@@ -92,13 +92,13 @@
     "description": "The central bank and market regulator release updated forecasts on inflation and interest rates.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 26238,
-    "mentionsUnit": "updates",
+    "mentionsCount": 11883,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Hubduster",
-      "Gridmechanic",
-      "Watchbarge"
+      "Radiomilestone",
+      "Climatenudge",
+      "Hubcoin"
     ]
   },
   {
@@ -107,15 +107,15 @@
     "order": 7,
     "topic": "Council approves energy relief plan",
     "description": "Heads of state agree on joint gas purchases and an extension to industrial price caps.",
-    "media": "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-4.png",
     "mediaAlt": "European leaders talking in a conference room with EU flags.",
-    "mentionsCount": 12095,
-    "mentionsUnit": "mentions",
-    "activityLabel": null,
+    "mentionsCount": null,
+    "mentionsUnit": null,
+    "activityLabel": "Live coverage",
     "voices": [
-      "Gridmechanic",
-      "Frontlinepile",
-      "Hubduster"
+      "Signalbasket",
+      "Dataravioli",
+      "Climatebathrobe"
     ]
   },
   {
@@ -126,13 +126,13 @@
     "description": "Finance ministers are drafting a common framework for taxing major tech platforms.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 26627,
+    "mentionsCount": 15125,
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Communitylegging",
-      "Watchbirth",
-      "Gridmechanic"
+      "Gridsandbar",
+      "Reliefgradient",
+      "Forumbarracks"
     ]
   },
   {
@@ -141,15 +141,15 @@
     "order": 9,
     "topic": "Municipal elections in the capital",
     "description": "The electoral commission confirms record turnout and details the vote-count schedule.",
-    "media": "https://images.unsplash.com/photo-1520952527973-8b3a62ad6f27?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-3.png",
     "mediaAlt": "Voting booths set up in a sports hall.",
-    "mentionsCount": 19414,
+    "mentionsCount": 7487,
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Climatenudge",
-      "Watchbarge",
-      "Monitororder"
+      "Signalbasket",
+      "Gridmechanic",
+      "Climatebathrobe"
     ]
   },
   {
@@ -160,13 +160,13 @@
     "description": "The education ministry adds scholarships for bilingual schools in peri-urban neighborhoods.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 23757,
+    "mentionsCount": 9531,
     "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "Signalshore",
-      "Gridmechanic",
-      "Reliefgradient"
+      "Gridsandbar",
+      "Communitytarragon",
+      "Signaltesting"
     ]
   },
   {
@@ -175,15 +175,15 @@
     "order": 11,
     "topic": "City expands refugee shelter network",
     "description": "Local authorities and the refugee agency open 1,200 temporary spots for displaced families.",
-    "media": "https://images.unsplash.com/photo-1460472178825-e5240623afd5?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
     "mediaAlt": "Aid workers handing out paperwork to families at a reception center.",
-    "mentionsCount": 5919,
+    "mentionsCount": 25496,
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Monitororder",
-      "Climateshipper",
-      "Reliefgradient"
+      "Mobilitystrait",
+      "Signaltesting",
+      "Climatenudge"
     ]
   },
   {
@@ -192,15 +192,15 @@
     "order": 12,
     "topic": "Rapid bus corridors expand downtown",
     "description": "Transit authority announces a tender for 35 km of dedicated lanes and smart stations.",
-    "media": "https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
     "mediaAlt": "Passengers boarding an articulated bus at a modern stop.",
-    "mentionsCount": 16427,
-    "mentionsUnit": "mentions",
+    "mentionsCount": 13056,
+    "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "Climateplastic",
-      "Communitylegging",
-      "Climateshipper"
+      "Forumeggplant",
+      "Gridsandbar",
+      "Reliefcoliseum"
     ]
   },
   {
@@ -209,15 +209,15 @@
     "order": 13,
     "topic": "Emergency crews coordinate river flooding",
     "description": "Regional authorities deploy 400 responders and monitoring drones to track the overflow.",
-    "media": "https://images.unsplash.com/photo-1582719478173-2cf4e7c2ed4c?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
     "mediaAlt": "Emergency staff reviewing weather maps at a forward command post.",
-    "mentionsCount": null,
-    "mentionsUnit": null,
-    "activityLabel": "National coverage",
+    "mentionsCount": 7386,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
     "voices": [
-      "Frontlinepile",
-      "Relieffinding",
-      "Watchbirth"
+      "Radiomilestone",
+      "Signalbasket",
+      "Climatenudge"
     ]
   },
   {
@@ -228,13 +228,13 @@
     "description": "The cabinet approves major funding to back mortgages and expand the youth rental voucher.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 7128,
-    "mentionsUnit": "updates",
+    "mentionsCount": 15055,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Climateplastic",
-      "Cultureviolin",
-      "Watchbackburn"
+      "Climatenudge",
+      "Dailyobject",
+      "Signaltesting"
     ]
   },
   {
@@ -245,13 +245,13 @@
     "description": "The weather service keeps an orange alert in place for the northwest coast, with gusts above 120 km/h.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 21284,
-    "mentionsUnit": "mentions",
+    "mentionsCount": 20617,
+    "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "Relieffinding",
-      "Hubduster",
-      "Signalshore"
+      "Alerthoof",
+      "Reliefgradient",
+      "Climateshipper"
     ]
   },
   {
@@ -260,15 +260,15 @@
     "order": 16,
     "topic": "Four-day workweek pilot",
     "description": "Labor authorities publish preliminary results from the companies enrolled and the impact on productivity.",
-    "media": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-5.png",
     "mediaAlt": "Office team reviewing reports around a shared desk.",
-    "mentionsCount": 14800,
+    "mentionsCount": 4865,
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Watchbirth",
-      "Signalshore",
-      "Monitororder"
+      "Mobilitystrait",
+      "Dailyobject",
+      "Radiostep"
     ]
   },
   {
@@ -277,15 +277,15 @@
     "order": 17,
     "topic": "Mobile health clinics expand",
     "description": "Regional health services add two mobile units for cancer screenings in rural areas.",
-    "media": "https://images.unsplash.com/photo-1600959907703-125ba1374a12?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-1.png",
     "mediaAlt": "Medical staff checking equipment inside a mobile health unit.",
-    "mentionsCount": 10697,
+    "mentionsCount": 8640,
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Hubduster",
-      "Watchbackburn",
-      "Reliefgradient"
+      "Monitorscrap",
+      "Forumbarracks",
+      "Climatenudge"
     ]
   },
   {
@@ -296,13 +296,13 @@
     "description": "City hall opens public comment on a low-emissions zone for the historic center.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 21392,
-    "mentionsUnit": "mentions",
+    "mentionsCount": 19306,
+    "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "Watchbirth",
-      "Cultureviolin",
-      "Watchbackburn"
+      "Dailyobject",
+      "Gridmechanic",
+      "Hubcoin"
     ]
   },
   {
@@ -311,15 +311,15 @@
     "order": 19,
     "topic": "National long-term care plan",
     "description": "Social services announce staffing increases and a new tracking platform for dependents.",
-    "media": "https://images.unsplash.com/photo-1526662092594-e98c1e356d6a?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-2.png",
     "mediaAlt": "Care worker accompanying an elderly resident at a day center.",
     "mentionsCount": null,
     "mentionsUnit": null,
-    "activityLabel": "Minute-by-minute coverage",
+    "activityLabel": "Live coverage",
     "voices": [
-      "Communitylegging",
-      "Monitororder",
-      "Frontlinepile"
+      "Gridsandbar",
+      "Radiostep",
+      "Communitytarragon"
     ]
   },
   {
@@ -330,13 +330,13 @@
     "description": "Education signs agreements with municipalities to guarantee safe spaces after class.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 11011,
+    "mentionsCount": 4023,
     "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "Reliefgradient",
-      "Monitororder",
-      "Signalshore"
+      "Forumeggplant",
+      "Monitorpuppet",
+      "Climatenudge"
     ]
   },
   {
@@ -347,13 +347,13 @@
     "description": "Agriculture ministry backs traveling markets with locally sourced goods in provincial capitals.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 3925,
-    "mentionsUnit": "updates",
+    "mentionsCount": 19691,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Climatenudge",
-      "Hubduster",
-      "Communitylegging"
+      "Hubcoin",
+      "Climatebathrobe",
+      "Reliefgradient"
     ]
   },
   {
@@ -362,15 +362,15 @@
     "order": 22,
     "topic": "Regional bookmobiles launch routes",
     "description": "Local governments unveil bookmobile routes carrying more than 50,000 titles.",
-    "media": "https://images.unsplash.com/photo-1502139214982-d0ad755818d8?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-3.png",
     "mediaAlt": "Librarians organizing books at an outdoor book fair.",
-    "mentionsCount": 5633,
-    "mentionsUnit": "mentions",
-    "activityLabel": null,
+    "mentionsCount": null,
+    "mentionsUnit": null,
+    "activityLabel": "National coverage",
     "voices": [
-      "Hubduster",
-      "Gridmechanic",
-      "Climatenudge"
+      "Dataravioli",
+      "Frontlineboyfriend",
+      "Monitorscrap"
     ]
   },
   {
@@ -381,13 +381,13 @@
     "description": "Health authorities launch a campaign to strengthen psychological support at general clinics.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 6836,
-    "mentionsUnit": "updates",
+    "mentionsCount": 15653,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Monitororder",
-      "Gridmechanic",
-      "Reliefgradient"
+      "Hubcoin",
+      "Gridsandbar",
+      "Radiomilestone"
     ]
   },
   {
@@ -396,15 +396,15 @@
     "order": 24,
     "topic": "Theater revives former factory space",
     "description": "A leading performing-arts institute opens a permanent stage inside a restored industrial building.",
-    "media": "https://images.unsplash.com/photo-1529158062015-cad636e69505?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-5.png",
     "mediaAlt": "A cast bowing to the audience inside a converted industrial hall.",
-    "mentionsCount": null,
-    "mentionsUnit": null,
-    "activityLabel": "National coverage",
+    "mentionsCount": 10362,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
     "voices": [
-      "Climatenudge",
-      "Climateplastic",
-      "Relieffinding"
+      "Hubcoin",
+      "Dataravioli",
+      "Radiostep"
     ]
   },
   {
@@ -415,13 +415,13 @@
     "description": "The festival announces its official selection with 60 international premieres.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": null,
-    "mentionsUnit": null,
-    "activityLabel": "National coverage",
+    "mentionsCount": 18447,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
     "voices": [
-      "Reliefgradient",
-      "Monitororder",
-      "Climateshipper"
+      "Hubcoin",
+      "Climatebathrobe",
+      "Frontlineboyfriend"
     ]
   },
   {
@@ -430,15 +430,15 @@
     "order": 26,
     "topic": "Virtual book club launches",
     "description": "The public library network schedules monthly sessions on Latin American fiction.",
-    "media": "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-6.png",
     "mediaAlt": "People on a video call together while reading at home.",
-    "mentionsCount": 8367,
-    "mentionsUnit": "updates",
+    "mentionsCount": 19085,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Monitororder",
-      "Watchbirth",
-      "Hubduster"
+      "Radiomilestone",
+      "Reliefgradient",
+      "Communitylegging"
     ]
   },
   {
@@ -449,13 +449,13 @@
     "description": "The city books acoustic sets on landmark rooftop terraces through the season.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 5217,
-    "mentionsUnit": "mentions",
+    "mentionsCount": 17603,
+    "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "Watchbirth",
-      "Reliefgradient",
-      "Climateplastic"
+      "Radiomilestone",
+      "Communitytarragon",
+      "Hubcoin"
     ]
   },
   {
@@ -466,13 +466,13 @@
     "description": "The city adds ten pieces to its street-art route honoring historic journalists.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 4272,
-    "mentionsUnit": "mentions",
+    "mentionsCount": 26001,
+    "mentionsUnit": "updates",
     "activityLabel": null,
     "voices": [
-      "Monitororder",
-      "Reliefgradient",
-      "Climateshipper"
+      "Forumbarracks",
+      "Hubcoin",
+      "Climatenudge"
     ]
   },
   {
@@ -481,15 +481,15 @@
     "order": 29,
     "topic": "Neighborhood audiovisual archive",
     "description": "A local archive digitizes resident interviews and folds them into the municipal collection.",
-    "media": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-7.png",
     "mediaAlt": "Archivists reviewing photographic material in an archive room.",
-    "mentionsCount": 7992,
+    "mentionsCount": 24961,
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Watchbackburn",
-      "Relieffinding",
-      "Cultureviolin"
+      "Reliefgradient",
+      "Alerthoof",
+      "Hubcoin"
     ]
   },
   {
@@ -498,15 +498,15 @@
     "order": 30,
     "topic": "Women's futsal league final",
     "description": "The federation streams the final in full HD with live stats and commentary.",
-    "media": "https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-2.png",
     "mediaAlt": "A women's team celebrating a goal in front of their fans.",
-    "mentionsCount": 10230,
+    "mentionsCount": 15946,
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Watchbirth",
-      "Watchbackburn",
-      "Communitymidwife"
+      "Communitylegging",
+      "Reliefcoliseum",
+      "Radiostep"
     ]
   },
   {
@@ -517,13 +517,13 @@
     "description": "The home club claims the title with a 3-2 win in a closely fought final.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 6014,
-    "mentionsUnit": "updates",
+    "mentionsCount": 23169,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Cultureviolin",
-      "Reliefgradient",
-      "Monitororder"
+      "Signalbasket",
+      "Mobilitystrait",
+      "Dataravioli"
     ]
   },
   {
@@ -532,15 +532,15 @@
     "order": 32,
     "topic": "Charity cycling route",
     "description": "More than 2,000 riders complete the mountain route to raise funds for pediatric cancer research.",
-    "media": "https://images.unsplash.com/photo-1525104885119-8806dd94ad58?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-3.png",
     "mediaAlt": "A pack of cyclists riding along a mountain road.",
-    "mentionsCount": 14204,
-    "mentionsUnit": "updates",
+    "mentionsCount": 25475,
+    "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Monitororder",
-      "Communitymidwife",
-      "Cultureviolin"
+      "Monitorpuppet",
+      "Frontlineboyfriend",
+      "Gridmechanic"
     ]
   },
   {
@@ -549,15 +549,15 @@
     "order": 33,
     "topic": "Youth academy promotion",
     "description": "The women's youth squad moves up a division after an unbeaten season.",
-    "media": "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=400&q=80",
+    "media": "http://localhost:8000/simulated-media/images/seed/seed-image-3.png",
     "mediaAlt": "Young players gathered around their coach.",
-    "mentionsCount": null,
-    "mentionsUnit": null,
-    "activityLabel": "National coverage",
+    "mentionsCount": 14661,
+    "mentionsUnit": "mentions",
+    "activityLabel": null,
     "voices": [
-      "Watchbirth",
-      "Cultureviolin",
-      "Climatenudge"
+      "Frontlineboyfriend",
+      "Gridsandbar",
+      "Forumbarracks"
     ]
   },
   {
@@ -568,13 +568,13 @@
     "description": "The regional authority extends evening access for school clubs and municipal leagues.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 11623,
+    "mentionsCount": 5971,
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Hubduster",
-      "Gridmechanic",
-      "Watchbarge"
+      "Monitorscrap",
+      "Signaltesting",
+      "Communitylegging"
     ]
   },
   {
@@ -585,13 +585,13 @@
     "description": "League users are sharing crowd-sourced stats and matchday projections.",
     "media": null,
     "mediaAlt": null,
-    "mentionsCount": 26679,
+    "mentionsCount": 13348,
     "mentionsUnit": "mentions",
     "activityLabel": null,
     "voices": [
-      "Cultureviolin",
-      "Climateplastic",
-      "Watchbackburn"
+      "Radiostep",
+      "Forumeggplant",
+      "Frontlineboyfriend"
     ]
   }
 ]
