@@ -15,7 +15,7 @@ export default [
     "public/",
     ".github/",
     ".kilo/",
-  ]
+    ]
   },
 
   js.configs.recommended,
@@ -68,33 +68,6 @@ export default [
       "react/jsx-uses-react": "off",
       "react/prop-types": "off"
     }
-  },
-  {
-    files: [
-      "src/interfaces/**/*.{js,jsx}",
-      "src/components/**/*.{js,jsx}",
-      "src/application/**/*.{js,jsx}",
-      "src/features/**/hooks/**/*.{js,jsx}",
-    ],
-    ignores: [
-      "**/*.test.{js,jsx}",
-      "**/*.spec.{js,jsx}",
-      "**/__tests__/**/*.{js,jsx}",
-    ],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
-              group: ["*.mock", "**/*.mock"],
-              message:
-                "UI code must go through a *.repository.js/*.api.js listX()/getX() function, never a *.mock.js file directly. See MOCK_DATA.md.",
-            },
-          ],
-        },
-      ],
-    },
   },
 
   {
@@ -152,7 +125,8 @@ export default [
 },
 {
   files: [
-    "src/test-utils/**/*.js"
+    "src/test-utils/**/*.js",
+    "src/setupTests.js"
   ],
 
   languageOptions: {

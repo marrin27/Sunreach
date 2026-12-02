@@ -30,6 +30,6 @@ export const CONTRIBUTION_INTENT_OPTIONS = [
     id: "refutar",
     labelKey: "post.contributionIntentRefute",
     fallbackLabel: "Refutar",
-    icon: "fa-regular fa-shield-halved",
+    icon: "fa-solid fa-shield-halved",
   },
 ];

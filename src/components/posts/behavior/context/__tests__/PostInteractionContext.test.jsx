@@ -92,7 +92,7 @@ describe("PostInteractionContext", () => {
     );
 
     act(() => {
-      const result = interactionApi.closePostSelection({ fallbackPath: "/home" });
+      interactionApi.closePostSelection({fallbackPath: "/home"})
     });
 
     expect(closePostSelection).toHaveBeenCalledWith({ fallbackPath: "/home" });

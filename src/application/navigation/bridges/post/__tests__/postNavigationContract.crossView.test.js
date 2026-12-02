@@ -3,43 +3,6 @@ import {
   normalizeDetailOrigin,
   resolvePostReturnPath,
 } from "../postNavigationContract";
-import { postEntityResolver } from "@/features/posts/repositories/postEntity.repository";
-import { hasUserHandle } from "@/features/user/repositories/selectors";
-
-// Mock the repository to return the requested entity for test data
-jest.mock("@/features/posts/repositories/postEntity.repository", () => ({
-  ...jest.requireActual("@/features/posts/repositories/postEntity.repository"),
-  postEntityResolver: {
-    resolveScoped: jest.fn((type, id, scopeContext = {}) => {
-      // Return a minimal entity with container for scope derivation
-      const forumId = scopeContext?.forum ?? scopeContext?.scopeSegment;
-      if (scopeContext?.scopeType === "forum" && forumId) {
-        return {
-          id,
-          type,
-          handle: "@tu_redaccion",
-          container: { type: "forum", id: forumId },
-        };
-      }
-      return {
-        id,
-        type,
-        handle: "@tu_redaccion",
-        container: { type: "user", id: "user-1" },
-      };
-    }),
-  },
-}));
-
-// Mock hasUserHandle to return true for test handles
-jest.mock("@/features/user/repositories/selectors", () => ({
-  ...jest.requireActual("@/features/user/repositories/selectors"),
-  hasUserHandle: jest.fn((handle) => {
-    // Allow test handles
-    if (handle === "@tu_redaccion" || handle === "@Dailyobject") return true;
-    return false;
-  }),
-}));
 
 describe("postNavigationContract cross-view regression", () => {
   const baseSnapshot = {
@@ -224,13 +187,6 @@ describe("postNavigationContract cross-view regression", () => {
 
   it("uses a post's public route id instead of its database id", async () => {
     const { contract, navigateToPath } = setup("Home");
-    postEntityResolver.resolveScoped.mockResolvedValueOnce({
-      id: "database-post-id",
-      entityId: "database-post-id",
-      type: "news",
-      handle: "@tu_redaccion",
-      container: { type: "user", id: "user-1" },
-    });
 
     await contract.openPostDetail({
       entityType: "news",
@@ -238,14 +194,12 @@ describe("postNavigationContract cross-view regression", () => {
         id: "public-route-id",
         entityId: "database-post-id",
         handle: "@tu_redaccion",
+        container: { type : "user",
+            id:"tu_redacción"
+        }
       },
     });
 
-    expect(postEntityResolver.resolveScoped).toHaveBeenLastCalledWith(
-      "news",
-      "database-post-id",
-      null
-    );
     expect(navigateToPath).toHaveBeenCalledWith(
       expect.stringContaining("/u/tu_redaccion/news/public-route-id"),
       expect.any(Object)

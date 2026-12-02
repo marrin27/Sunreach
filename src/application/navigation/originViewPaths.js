@@ -13,7 +13,6 @@ import {
   buildListPath,
   buildNotificationsTabPath,
   buildProfileTabPath,
-  buildSearchResultsPath,
   buildTrendPath,
 } from "@/application/routing/viewPaths";
 import { FOLLOWING_PATH, HOME_PATH } from "@/application/routing/paths";

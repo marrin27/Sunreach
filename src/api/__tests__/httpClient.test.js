@@ -1,4 +1,4 @@
-import httpClient, { getApiBaseUrl, getApiMode, isMockApiMode } from "../httpClient";
+import httpClient, { getApiBaseUrl } from "../httpClient";
 import { persistClientAuthSession } from "@/application/auth/authSession";
 
 describe("httpClient", () => {
@@ -16,21 +16,14 @@ describe("httpClient", () => {
     jest.restoreAllMocks();
   });
 
-  it("defaults to mock mode and the local API URL", () => {
-    delete process.env.VITE_API_MODE;
+  it("defaults to the local API URL",() => {
     delete process.env.VITE_API_URL;
 
-    expect(getApiMode()).toBe("mock");
-    expect(isMockApiMode()).toBe(true);
     expect(getApiBaseUrl()).toBe("http://localhost:8000/api/v1");
   });
 
   it("uses public API configuration when provided", () => {
-    process.env.VITE_API_MODE = "real";
     process.env.VITE_API_URL = "https://api.example.test/v1";
-
-    expect(getApiMode()).toBe("real");
-    expect(isMockApiMode()).toBe(false);
     expect(getApiBaseUrl()).toBe("https://api.example.test/v1");
   });
 

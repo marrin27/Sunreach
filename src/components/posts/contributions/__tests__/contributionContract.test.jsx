@@ -103,7 +103,7 @@ describe("ContributionList", () => {
 describe("PostDetailContributionToolbar contract", () => {
   const intentOptions = [
     { id: "aclarar", label: "Aclarar", icon: "fa-regular fa-lightbulb" },
-    { id: "refutar", label: "Refutar", icon: "fa-regular fa-shield-halved" },
+    { id: "refutar", label: "Refutar", icon: "fa-solid fa-shield-halved" },
   ];
 
   test("receives contribution* props only (no discussion* props)", () => {

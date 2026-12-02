@@ -1,7 +1,5 @@
 import PostRouteService from "../postRouteService";
-import { adaptPostDocumentToUiEntity } from "@/features/posts/repositories/postDocument.repository.mock";
 import { getPostRouteParts } from "@/features/posts/model/postRouteParams";
-import { CANONICAL_USERS } from "@/dataSource/canonicalUsers";
 
 const entity = {
   id: "news-1",
@@ -11,23 +9,13 @@ const entity = {
 
 describe("PostRouteService", () => {
   it("builds canonical post routes from container and publicId", () => {
-    const userId = CANONICAL_USERS[0]._id;
-    const post = adaptPostDocumentToUiEntity({
-      _id: "test-1",
+    const post = {
+      id: "test-public-id",
+      entityId: "test-1",
       publicId: "test-public-id",
       type: "news",
-      authorId: userId,
-      container: { type: "user", id: userId },
-      text: "test",
-      attachments: { links: [], media: [] },
-      stats: { likes: 0, dislikes: 0, comments: 0, reposts: 0, views: 0 },
-      visibility: { scope: "global" },
-      status: "published",
-      updatedAt: "2024-01-01T00:00:00.000Z",
-      publishedAt: "2024-01-01T00:00:00.000Z",
-      newsData: { tone: "", pages: [] },
-      opinionData: null,
-    });
+      container: {type:"user",id: "Javier"},
+    };
     const routeParts = getPostRouteParts(post);
 
     expect(routeParts).toBeTruthy();
@@ -41,7 +29,8 @@ describe("PostRouteService", () => {
   });
 
   it("uses the enriched user-container route id instead of the author's handle", () => {
-    const [owner, author] = CANONICAL_USERS;
+    const owner = {_id:"user-owner", handle:"@Owner"}
+    const author = {_id: "user-author", handle:"@Author"}
     const path = PostRouteService.buildDetailPath({
       entityType: "news",
       entityId: "post-owned-by-another-user",

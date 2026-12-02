@@ -1,16 +1,6 @@
-import { parseRouteTextToken, buildRouteTextToken } from "@/application/routing/textTokens";
+import {buildRouteTextToken } from "@/application/routing/textTokens";
 import { normalizeUserHandle } from "@/features/user/repositories/normalizers";
 import { getForumByRouteOrId } from "@/features/forums/repositories";
-
-/**
- * Decodes a route text token into normalized display text.
- *
- * @param {*} value - Route token candidate.
- * @returns {string} Decoded and trimmed text.
- */
-function toNormalizedText(value) {
-  return parseRouteTextToken(String(value ?? "")).trim();
-}
 
 /**
  * Builds a forum slug compatible with forum route ids.

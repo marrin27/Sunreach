@@ -53,7 +53,7 @@ const contextOpenProfile = usePostProfileAction();
   const contributionIntentOptions = useMemo(
     () => [
       { id: "aclarar", label: t("post.contributionIntentClarify", {}, "Aclarar"), icon: "fa-regular fa-lightbulb" },
-      { id: "refutar", label: t("post.contributionIntentRefute", {}, "Refutar"), icon: "fa-regular fa-shield-halved" },
+      { id: "refutar", label: t("post.contributionIntentRefute", {}, "Refutar"), icon: "fa-solid fa-shield-halved" },
     ],
     [t]
   );

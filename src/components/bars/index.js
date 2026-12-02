@@ -4,7 +4,7 @@
  * Exports filter and search bar components.
  */
 
-export { ContextNoticeBar } from "./ContextNoticeBar/ContextNoticeBar";
-export { EntityFilterBar } from "./EntityFilterBar/EntityFilterBar";
-export { ExploreSearchBar } from "./ExploreSearchBar/ExploreSearchBar";
-export { SecondaryTopicFilterBar } from "./SecondaryTopicFilterBar/SecondaryTopicFilterBar";
+export { default as ContextNoticeBar } from "./ContextNoticeBar/ContextNoticeBar";
+export { default as EntityFilterBar } from "./EntityFilterBar/EntityFilterBar";
+export { default as ExploreSearchBar } from "./ExploreSearchBar/ExploreSearchBar";
+export { default as SecondaryTopicFilterBar } from "./SecondaryTopicFilterBar/SecondaryTopicFilterBar";

@@ -218,9 +218,6 @@ export function normalizeDetailOrigin(detailOrigin, options = {}) {
     return null;
   }
 
-  const entityType = sanitizeRouteSegment(
-    hasValue(options.entityType) ? options.entityType : hasValue(base.entityType) ? base.entityType : ""
-  );
   const rawOriginPath =
     hasValue(options.originPath) ? options.originPath : hasValue(base.originPath) ? base.originPath : "";
   const originPath = rawOriginPath && String(rawOriginPath).trim() ? normalizeRoutePath(rawOriginPath, HOME_PATH) : "";
@@ -566,4 +563,4 @@ export function createPostNavigationContract({
   };
 }
 
-export default createPostNavigationContract;
+export default createPostNavigationContract;

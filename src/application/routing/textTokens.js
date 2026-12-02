@@ -1,10 +1,5 @@
 const DEFAULT_SPACE_TOKEN = "-";
 
-function encodeSpaceForToken(value, spaceToken) {
-  if (!spaceToken) return value.replace(/\s+/g, " ");
-  return value.replace(/\s+/g, spaceToken);
-}
-
 function decodeSpaceFromToken(value, spaceToken) {
   if (!spaceToken) return value;
   // Avoid corrupting '+' unless explicitly used as space token
@@ -83,7 +78,7 @@ export function buildRouteTextToken(value, options = {}) {
   }
 
   if (stripInvalidChars) {
-    normalized = normalized.replace(/[^\p{L}\p{N}\s@_\-]+/gu, " ");
+    normalized = normalized.replace(/[^\p{L}\p{N}\s@_-]+/gu, " ");
   }
 
   normalized = normalized.replace(/\s+/g, " ").trim();

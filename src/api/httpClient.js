@@ -107,7 +107,7 @@ export async function parseJson(response) {
     try {
       const data = await response.json();
       return data;
-    } catch (error) {
+    } catch {
       throw new HttpRequestError("Invalid JSON response", {
         status: response.status,
         payload: null,
@@ -126,7 +126,7 @@ export async function parseJson(response) {
 
   try {
     return JSON.parse(text);
-  } catch (error) {
+  } catch {
     throw new HttpRequestError("Invalid JSON response", {
       status: response.status,
       payload: text,
@@ -250,7 +250,7 @@ export async function request(path, { method = "GET", headers = {}, body, timeou
     try {
       await refreshClientAuthSessionOnce(timeout);
       return request(path, { method, headers, body, timeout, auth, _retry: true });
-    } catch (refreshError) {
+    } catch{
       const payload = await parseJson(response);
       throw new HttpRequestError(resolveErrorMessage(response.status, payload), {
         status: response.status,
