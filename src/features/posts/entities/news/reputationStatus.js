@@ -102,6 +102,6 @@ export function getNewsReputationSeverity(status) {
  * belongs, and NEWS_REPUTATION_STATUS.status should stop being stored data
  * entirely - the score becomes the only field written by the algorithm.
  */
-export function resolveNewsReputationStatusFromScore(score, thresholds) {
+export function resolveNewsReputationStatusFromScore(_score, _thresholds) {
   throw new Error("Score thresholds not yet defined — see reputationStatus.js TODO");
 }

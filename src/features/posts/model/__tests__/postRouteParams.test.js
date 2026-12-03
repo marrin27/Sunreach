@@ -90,10 +90,8 @@ describe("getPostRouteParts", () => {
       publicId: "news-1",
     };
     const result = getPostRouteParts(post);
-    if (result) {
-      expect(result.scope).toBe("u");
-      expect(result.postType).toBe("news");
-      expect(result.publicId).toBe("news-1");
-    }
+    expect(result).toEqual(
+      expect.objectContaining({ scope: "u", postType: "news", publicId: "news-1" })
+    );
   });
 });

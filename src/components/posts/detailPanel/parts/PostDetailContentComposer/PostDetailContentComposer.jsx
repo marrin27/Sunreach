@@ -8,7 +8,8 @@ import PostDetailPagesList from "../PostDetailPagesList/PostDetailPagesList";
  * Composes the major content sections of a post detail panel.
  *
  * This part converts controller state into concrete JSX blocks for the body:
- * primary post, optional pages, conversation header, and inline composer.
+ * primary post, optional pages and the conversation header. No inline comment
+ * composer is rendered because comment creation has no backend endpoint yet.
  *
  * Page ordinals are not derived here. Each row is told which page it is via
  * `ordinal`, and `PostDetailRow` owns the label rule, so the primary row and the
@@ -28,7 +29,6 @@ export default function PostDetailContentComposer({
   entityType,
   resolvedAllowContribution,
   resolvedHideConversation,
-  resolvedCommentComposerExtras,
   resolvedRenderAfterNews,
   preparedComments,
   parentCommentsPaginationSentinelRef,
@@ -51,17 +51,6 @@ export default function PostDetailContentComposer({
   onMediaPlaybackStateChange,
   contributionShortcutProps,
   handleOpenReplyModal,
-  currentUserAvatarUrl,
-  currentUserInitials,
-  inlineComposerRef,
-  inlineCommentValue,
-  setInlineCommentValue,
-  composerPlaceholder,
-  composerAriaLabel,
-  renderContributionToolbar,
-  isComposerSubmitDisabled,
-  handleInlineCommentSubmit,
-  composerSubmitLabel,
   onConversationModeToggle,
   onCommentOrderChange,
   onOpenContributionSection,

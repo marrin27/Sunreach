@@ -1,4 +1,4 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http from "@/api/httpClient";
 import { deleteMedia, getMedia, uploadMediaFile } from "../mediaApi";
 
 jest.mock("@/api/httpClient", () => ({
@@ -8,7 +8,6 @@ jest.mock("@/api/httpClient", () => ({
     get: jest.fn(),
     post: jest.fn(),
   },
-  isMockApiMode: jest.fn(),
 }));
 
 describe("mediaApi", () => {
@@ -16,7 +15,6 @@ describe("mediaApi", () => {
     http.delete.mockReset();
     http.get.mockReset();
     http.post.mockReset();
-    isMockApiMode.mockReturnValue(false);
     global.fetch = jest.fn();
   });
 

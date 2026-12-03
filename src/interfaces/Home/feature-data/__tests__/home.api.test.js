@@ -1,6 +1,5 @@
 describe("home post api", () => {
   let http;
-  let isMockApiMode;
   let listNews;
   let adaptPostItemToNews;
 
@@ -11,12 +10,10 @@ describe("home post api", () => {
       default: {
         get: jest.fn(),
       },
-      isMockApiMode: jest.fn(() => false),
     }));
 
     const httpClient = require("@/api/httpClient");
     http = httpClient.default;
-    isMockApiMode = httpClient.isMockApiMode;
 
     const homeApi = require("../home.api");
     listNews = homeApi.listNews;

@@ -141,12 +141,6 @@ describe("shared media grid caller propagation", () => {
   it("passes playback state and callbacks from PostCard to the shared grid", () => {
     const handleMediaClick = jest.fn();
     const onMediaPlaybackStateChange = jest.fn();
-    const styles = {
-      body: "body",
-      bodyText: "bodyText",
-      actionsRow: "actionsRow",
-      mediaClasses,
-    };
 
     renderWithI18n(
       <PostPage

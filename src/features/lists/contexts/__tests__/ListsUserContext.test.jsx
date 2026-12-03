@@ -1,5 +1,4 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { isMockApiMode } from "@/api/httpClient";
 import {
   addPostToList,
   getAllListPosts,
@@ -11,7 +10,6 @@ import {
 import { UserListsProvider, useUserLists } from "../ListsUserContext";
 
 jest.mock("@/api/httpClient", () => ({
-  isMockApiMode: jest.fn(() => false),
 }));
 
 jest.mock("@/features/user/repositories", () => ({
@@ -32,7 +30,6 @@ jest.mock("../../repositories/lists.repository", () => ({
 describe("ListsUserProvider API-backed state", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    isMockApiMode.mockReturnValue(false);
     listListsOverview.mockResolvedValue([
       {
         id: "list-1",

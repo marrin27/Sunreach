@@ -18,7 +18,6 @@ export function createHomePostBehaviorContract({
   entityType = "news",
   openPostDetail,
   rememberHomeState,
-  updateNewsInCollection,
 } = {}) {
   const openDetail = (entity, options = {}) => {
     if (!entity?.id) return null;

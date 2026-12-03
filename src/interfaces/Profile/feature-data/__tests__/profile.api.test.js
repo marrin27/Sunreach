@@ -1,4 +1,4 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http from "@/api/httpClient";
 import { fetchProfilePage } from "../profile.api";
 
 jest.mock("@/api/httpClient", () => ({
@@ -6,13 +6,11 @@ jest.mock("@/api/httpClient", () => ({
   default: {
     get: jest.fn(),
   },
-  isMockApiMode: jest.fn(),
 }));
 
 describe("fetchProfilePage", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    isMockApiMode.mockReturnValue(false);
   });
 
   it("loads the backend Profile payload and adapts recent post news", async () => {

@@ -1,4 +1,4 @@
-import http, { isMockApiMode } from "@/api/httpClient";
+import http from "@/api/httpClient";
 import {
   buildPostCommentRepliesPath,
   buildPostCommentsPath,
@@ -13,13 +13,11 @@ jest.mock("@/api/httpClient", () => ({
   default: {
     get: jest.fn(),
   },
-  isMockApiMode: jest.fn(),
 }));
 
 describe("post pagination api", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    isMockApiMode.mockReturnValue(false);
   });
 
   it("builds backend post list paths with cursor pagination", () => {

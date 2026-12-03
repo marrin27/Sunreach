@@ -75,7 +75,7 @@ describe("buildSearchSuggestionEntries", () => {
       { labelKeyTemplate: "search.action", labelTemplate: "Search {query}", queryTemplate: "{query}" },
     ];
 
-    const t = (key, vars, fallback) => `translated:${vars?.query || ""}`;
+    const t = (_key, vars) => `translated:${vars?.query || ""}`;
 
     const result = buildSearchSuggestionEntries({
       query: "test",

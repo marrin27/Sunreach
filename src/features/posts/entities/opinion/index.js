@@ -1,8 +1,7 @@
 /**
  * Public barrel for opinion repository.
  *
- * Exports canonical opinion queries and hydration functions.
+ * Exports canonical opinion queries.
  */
 
-export * from "./hydration";
 export * from "./normalizers";

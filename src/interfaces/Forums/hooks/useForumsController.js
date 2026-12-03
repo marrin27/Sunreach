@@ -87,7 +87,6 @@ export default function useForumsController({
   const resolvedRememberState = scopedInitials.onRememberState;
 
   const routeIdentity = viewStateScope?.routeKey ?? "forums";
-  const hydratedTabRef = useRef(null);
 
   const scrollContainerRef = useRef(null);
   const asideRef = useRef(null);
@@ -99,9 +98,7 @@ export default function useForumsController({
   const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
   const [activeTopicFilter, setActiveTopicFilter] = useState(resolvedInitialActiveTopicFilter);
   const [activeForumPostId, setActiveForumPostId] = useState(null);
-  const [forumContentVersion, setForumContentVersion] = useState(0);
-
-  const hydratedRouteRef = useRef(null);
+  const [, setForumContentVersion] = useState(0);
 
   const currentUserHandle = useMemo(() => normalizeUserHandle(getCurrentUser()?.handle), []);
   const topExploreTrends = useTopExploreTrends();
@@ -291,7 +288,6 @@ const {
     handleUpdateMemberRole,
     handleTransferAdmin,
     handleModerateMember,
-    buildLimitMessage,
   } = useForumsForumActions({
     currentUserHandle,
     setForumContentVersion,

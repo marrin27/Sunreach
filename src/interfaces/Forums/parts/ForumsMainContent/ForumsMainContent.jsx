@@ -20,10 +20,9 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {Array<Object>} props.forumsMainTabs - Main tab definitions.
  * @param {Array<Object>} props.forumsTopicFilters - Topic filter definitions.
  * @param {Object} props.navigation - Navigation handlers.
- * @param {Object} props.refs - Controller refs.
  * @returns {import("react").ReactElement} Active Forums main content.
  */
-export default function ForumsMainContent({ detailSelection, filters, forumsMainTabs, forumsTopicFilters, navigation, refs }) {
+export default function ForumsMainContent({ detailSelection, filters, forumsMainTabs, forumsTopicFilters, navigation }) {
   const { t } = useI18n();
 
   // A direct link to a forum is resolved from the backend; show loading instead

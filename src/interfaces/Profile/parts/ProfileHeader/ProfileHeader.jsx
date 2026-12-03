@@ -62,7 +62,7 @@ export default function ProfileHeader({
   buildCropImageStyle,
 }) {
   const { t } = useI18n();
-  const { profileDisplayName, coverAlt, avatarAlt, bio, location, hasWebsite, websiteLabel, websiteHref, hasEmail, emailLabel, statsItems, joinedLabel } =
+  const { profileDisplayName, coverAlt, bio, location, hasWebsite, websiteLabel, websiteHref, hasEmail, emailLabel, statsItems, joinedLabel } =
   buildProfileHeaderData(profile, t);
 
   return (

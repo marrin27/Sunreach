@@ -12,7 +12,6 @@ jest.mock("@/api/httpClient", () => ({
     delete: jest.fn(),
     post: jest.fn(),
   },
-  isMockApiMode: jest.fn(),
 }));
 
 describe("post reactions api compatibility", () => {

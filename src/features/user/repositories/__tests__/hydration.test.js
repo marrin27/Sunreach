@@ -1,16 +1,15 @@
 import {
   withForumMemberships,
   buildFallbackUser,
-  resolveRegisteredUser,
   hydrateUserEntryWithResolver,
 } from "../hydration";
 
 describe("withForumMemberships", () => {
-  it("adds forumMemberships when missing", () => {
+  it("defaults forumMemberships to 0 when the source record omits it", () => {
     const user = { handle: "@test", stats: { following: 10 } };
     const result = withForumMemberships(user);
-    expect(result.stats.forumMemberships).toBeDefined();
-    expect(typeof result.stats.forumMemberships).toBe("number");
+    expect(result.stats.forumMemberships).toBe(0);
+    expect(result.stats.following).toBe(10);
   });
 
   it("preserves existing forumMemberships", () => {
@@ -26,13 +25,6 @@ describe("withForumMemberships", () => {
     expect(result.stats.news).toBe(0);
     expect(result.stats.highlights).toBe(0);
   });
-
-  it("generates deterministic forumMemberships from handle", () => {
-    const user = { handle: "@testuser" };
-    const result1 = withForumMemberships(user);
-    const result2 = withForumMemberships(user);
-    expect(result1.stats.forumMemberships).toBe(result2.stats.forumMemberships);
-  });
 });
 
 describe("buildFallbackUser", () => {
@@ -40,10 +32,11 @@ describe("buildFallbackUser", () => {
     const result = buildFallbackUser("@unknownuser");
     expect(result.id).toBe("unknownuser");
     expect(result.handle).toBe("unknownuser");
-    expect(result.displayName).toBeTruthy();
+    expect(result.displayName).toBe("Unknownuser");
     expect(result.initials).toBeTruthy();
     expect(result.avatarUrl).toBeNull();
-    expect(result.bio).toBe("This user does not exist");
+    // Fallback users never show invented copy.
+    expect(result.bio).toBe("");
   });
 
   it("uses provided fallback fields", () => {
@@ -64,27 +57,6 @@ describe("buildFallbackUser", () => {
     const result = buildFallbackUser("@unknown");
     expect(result.coverImage).toBeTruthy();
     expect(result.coverAlt).toBeTruthy();
-  });
-});
-
-describe("resolveRegisteredUser", () => {
-  it("returns null for unknown handle", () => {
-    expect(resolveRegisteredUser("@unknownuser123")).toBeNull();
-  });
-
-  it("resolves registered user by handle", () => {
-    const result = resolveRegisteredUser("@BilbaoVigilante");
-    if (result) {
-      expect(result.handle).toBeTruthy();
-      expect(result.displayName).toBeTruthy();
-    }
-  });
-
-  it("handles handle without @ prefix", () => {
-    const result = resolveRegisteredUser("BilbaoVigilante");
-    if (result) {
-      expect(result.handle).toBeTruthy();
-    }
   });
 });
 

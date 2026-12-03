@@ -20,10 +20,7 @@ import { createHomePostBehaviorContract } from "../adapters/HomePostAdapter";
  * @returns {object} Behavior contract and detail handlers.
  */
 export default function useHomeInteractions({
-  news,
   rememberHomeState,
-  latestScrollTopRef,
-  scrollContainerRef,
   updateNewsInCollection,
 }) {
   const { openPostDetail } = usePostInteraction();
