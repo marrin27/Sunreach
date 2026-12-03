@@ -8,9 +8,9 @@ import AuthSessionRouter from "@/application/auth/AuthSessionRouter";
 // uses the fa-solid and fa-regular styles; fontawesome.min.css holds the shared
 // fa-* rules and the other two files declare the @font-face for each style.
 
-import "fortawesome/fontawesome-free/css/fontawesome.min.css"
-import "fortawesome/fontawesome-free/css/solid.min.css"
-import "fortawesome/fontawesome-free/css/regular.min.css"
+import "@fortawesome/fontawesome-free/css/fontawesome.min.css"
+import "@fortawesome/fontawesome-free/css/solid.min.css"
+import "@fortawesome/fontawesome-free/css/regular.min.css"
 
 import "@/styles/globals.css";
 

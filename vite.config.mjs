@@ -5,8 +5,8 @@ import path from "node:path";
 const DEV_CSP =
   "default-src 'self'; " +
   "script-src 'self' 'unsafe-inline' 'unsafe-eval'; " +
-  "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; " +
-  "font-src 'self' https://cdnjs.cloudflare.com data:; " +
+  "style-src 'self' 'unsafe-inline' " +
+  "font-src 'self' data:; " +
   "img-src 'self' data: https: blob: http://localhost:* http://127.0.0.1:*; " +
   "media-src 'self' blob: http://localhost:* http://127.0.0.1:*; " +
   "connect-src 'self' ws: wss: http: https:; " +
@@ -37,7 +37,7 @@ const STRICT_CSP = (mediaOrigin) => {
     "frame-ancestors 'none'",
     `img-src ${imgSrc.join(" ")}`,
     `media-src ${mediaSrc.join(" ")}`,
-    "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com",
+    "style-src 'self' 'unsafe-inline'",
     "font-src 'self' https://cdnjs.cloudflare.com",
     "script-src 'self'",
     `connect-src ${connectSrc.join(" ")}`,
@@ -61,7 +61,7 @@ const PREVIEW_CSP = (mediaOrigin) => {
     "frame-ancestors 'none'",
     `img-src ${imgSrc.join(" ")}`,
     `media-src ${mediaSrc.join(" ")}`,
-    "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com",
+    "style-src 'self' 'unsafe-inline'",
     "font-src 'self' https://cdnjs.cloudflare.com",
     "script-src 'self'",
     "connect-src 'self' https: wss:",
@@ -72,10 +72,8 @@ const PREVIEW_CSP = (mediaOrigin) => {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const clientEnv = {
-    VITE_API_MODE: env.VITE_API_MODE,
     VITE_API_URL: env.VITE_API_URL,
     VITE_DEFAULT_LANGUAGE: env.VITE_DEFAULT_LANGUAGE,
-    VITE_MOCK_DOMAINS: env.VITE_MOCK_DOMAINS,
   };
 
   const isDev = mode !== "production";
@@ -115,10 +113,11 @@ export default defineConfig(({ mode }) => {
       },
     },
     resolve: {
-      alias: {
-        "@": path.resolve(__dirname, "src"),
-        "@collections": path.resolve(__dirname, "collections"),
-      },
+      alias: [
+        // Only "@/..." maps to src. A bare "@" key also swallows scoped packages
+        // such as "@fortawesome/fontawesome-free".
+        { find: /^@\//, replacement: `${path.resolve(import.meta.dirname, "src")}/` },
+      ],
     },
     build: {
       rollupOptions: {
