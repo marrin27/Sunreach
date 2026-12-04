@@ -14,18 +14,6 @@ import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 import { resolvePublishedAt } from "@/contracts/dateResolution";
 
 /**
- * Initials for current/authenticated user in threads.
- * @type {string}
- */
-export const CURRENT_USER_INITIALS = "TU";
-
-/**
- * Avatar URL for current/authenticated user in threads.
- * @type {string}
- */
-export const CURRENT_USER_AVATAR_URL = "";
-
-/**
  * Empty array constant for reply collections to avoid unnecessary allocations.
  * @type {Array}
  */

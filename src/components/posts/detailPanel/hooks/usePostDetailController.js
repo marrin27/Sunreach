@@ -12,9 +12,6 @@ import { usePostDetailComposer } from "./usePostDetailComposer";
 import { usePostDetailCommentPagination } from "./usePostDetailCommentPagination";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { normalizeUserHandle } from "@/features/user/repositories/normalizers";
-const CURRENT_USER_INITIALS = "TU";
-const CURRENT_USER_AVATAR_URL =
-  "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=200&q=80";
 
 /**
  * Owns post detail state, comments, composer, media viewer, and routing.
@@ -465,8 +462,6 @@ export function usePostDetailController({
     },
     derived: {
       contributionIntentOptions: localizedContributionIntentOptions,
-      currentUserAvatarUrl: CURRENT_USER_AVATAR_URL,
-      currentUserInitials: CURRENT_USER_INITIALS,
       isContributionMode,
       hasContributionEvidence,
       composerPlaceholder,

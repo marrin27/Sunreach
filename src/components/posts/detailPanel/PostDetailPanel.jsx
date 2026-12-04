@@ -357,8 +357,6 @@ export function PostDetailPanel({
             onMediaPlaybackStateChange={actions.updateInlineViewerMediaPlaybackState}
             contributionShortcutProps={derived.contributionShortcutProps}
             handleOpenReplyModal={actions.handleOpenReplyModal}
-            currentUserAvatarUrl={derived.currentUserAvatarUrl}
-            currentUserInitials={derived.currentUserInitials}
             inlineComposerRef={refs.inlineComposerRef}
             inlineCommentValue={state.inlineCommentValue}
             setInlineCommentValue={actions.setInlineCommentValue}

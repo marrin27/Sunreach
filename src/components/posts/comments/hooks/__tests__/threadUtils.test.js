@@ -1,6 +1,4 @@
 import {
-  CURRENT_USER_INITIALS,
-  CURRENT_USER_AVATAR_URL,
   EMPTY_REPLIES,
   combineClassNames,
   resolveUserForEntry,
@@ -24,14 +22,6 @@ jest.mock("@/features/user/repositories/selectors", () => ({
 import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 
 describe("constants", () => {
-  it("CURRENT_USER_INITIALS is TU", () => {
-    expect(CURRENT_USER_INITIALS).toBe("TU");
-  });
-
-  it("CURRENT_USER_AVATAR_URL is empty string", () => {
-    expect(CURRENT_USER_AVATAR_URL).toBe("");
-  });
-
   it("EMPTY_REPLIES is an empty array", () => {
     expect(EMPTY_REPLIES).toEqual([]);
   });

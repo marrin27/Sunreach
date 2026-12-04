@@ -3,13 +3,13 @@ import PostDetailConversationHeader from "../PostDetailConversationHeader/PostDe
 import PostDetailRow from "../PostDetailRow/PostDetailRow";
 import PostDetailContentBlock from "../PostDetailContentBlock/PostDetailContentBlock";
 import PostDetailPagesList from "../PostDetailPagesList/PostDetailPagesList";
+import PostDetailCommentComposer from "../PostDetailCommentComposer/PostDetailCommentComposer";
 
 /**
  * Composes the major content sections of a post detail panel.
  *
  * This part converts controller state into concrete JSX blocks for the body:
- * primary post, optional pages and the conversation header. No inline comment
- * composer is rendered because comment creation has no backend endpoint yet.
+ * primary post, optional pages, conversation header, and inline composer.
  *
  * Page ordinals are not derived here. Each row is told which page it is via
  * `ordinal`, and `PostDetailRow` owns the label rule, so the primary row and the
@@ -29,6 +29,7 @@ export default function PostDetailContentComposer({
   entityType,
   resolvedAllowContribution,
   resolvedHideConversation,
+  resolvedCommentComposerExtras,
   resolvedRenderAfterNews,
   preparedComments,
   parentCommentsPaginationSentinelRef,
@@ -51,6 +52,15 @@ export default function PostDetailContentComposer({
   onMediaPlaybackStateChange,
   contributionShortcutProps,
   handleOpenReplyModal,
+  inlineComposerRef,
+  inlineCommentValue,
+  setInlineCommentValue,
+  composerPlaceholder,
+  composerAriaLabel,
+  renderContributionToolbar,
+  isComposerSubmitDisabled,
+  handleInlineCommentSubmit,
+  composerSubmitLabel,
   onConversationModeToggle,
   onCommentOrderChange,
   onOpenContributionSection,
@@ -119,9 +129,22 @@ export default function PostDetailContentComposer({
     />
   );
 
-  // Comment creation has no backend endpoint in v0, so no composer is offered
-  // instead of accepting text that cannot be published.
-  const commentComposer = null;
+  const commentComposer = (
+    <PostDetailCommentComposer
+      inlineComposerRef={inlineComposerRef}
+      inlineCommentValue={inlineCommentValue}
+      setInlineCommentValue={setInlineCommentValue}
+      composerPlaceholder={composerPlaceholder}
+      composerAriaLabel={composerAriaLabel}
+      resolvedAllowContribution={resolvedAllowContribution}
+      isContributionMode={isContributionMode}
+      renderContributionToolbar={renderContributionToolbar}
+      resolvedCommentComposerExtras={resolvedCommentComposerExtras}
+      isComposerSubmitDisabled={isComposerSubmitDisabled}
+      handleInlineCommentSubmit={handleInlineCommentSubmit}
+      composerSubmitLabel={composerSubmitLabel}
+    />
+  );
 
   return (
     <PostDetailBody

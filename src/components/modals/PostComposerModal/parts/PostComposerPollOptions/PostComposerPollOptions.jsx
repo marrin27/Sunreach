@@ -1,5 +1,6 @@
 import { usePostComposerActions, usePostComposerState } from "../../context/PostComposerContext";
 import styles from "./PostComposerPollOptions.module.css";
+import PendingFeatureNotice from "@/components/uiUtils/PendingFeatureNotice";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
@@ -45,6 +46,13 @@ export default function PostComposerPollOptions(props) {
 
   return (
     <div className={styles.composerPollContainer}>
+      <PendingFeatureNotice
+        message={t(
+          "composer.pollPendingEndpoint",
+          {},
+          "Polls are still under development: the backend endpoint is not available yet."
+        )}
+      />
       <div className={styles.composerPollList}>
         <label className={styles.composerPollToggle}>
           <input

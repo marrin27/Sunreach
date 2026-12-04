@@ -1,9 +1,7 @@
-import {
-  CURRENT_USER_AVATAR_URL,
-  CURRENT_USER_INITIALS,
-  buildTargetKey,
-  combineClassNames,
-} from "../../hooks/threadUtils";
+import { buildTargetKey, combineClassNames } from "../../hooks/threadUtils";
+import Avatar from "@/components/uiUtils/Avatar";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
+import PendingFeatureNotice from "@/components/uiUtils/PendingFeatureNotice";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostCommentComposer.module.css";
 
@@ -45,6 +43,7 @@ export default function PostCommentComposer({
 }) {
   const { t } = useI18n();
   const composerKey = buildTargetKey(target);
+  const currentUser = getCurrentUser();
 
   return (
     <div
@@ -53,15 +52,12 @@ export default function PostCommentComposer({
     >
       <div className={styles.inlineReplyComposerBody} data-target-key={composerKey}>
         <div className={styles.inlineReplyComposerAvatar} aria-hidden="true">
-          {CURRENT_USER_AVATAR_URL ? (
-              <img
-                src={CURRENT_USER_AVATAR_URL}
-                alt={t("profile.avatarAlt", { name: t("nav.items.profile", {}, "profile") }, "Avatar of {{name}}")}
-                className={styles.inlineReplyComposerAvatarImage}
-              />
-          ) : (
-            <span>{CURRENT_USER_INITIALS}</span>
-          )}
+          <Avatar
+            avatarUrl={currentUser?.avatarUrl}
+            displayName={currentUser?.displayName}
+            handle={currentUser?.handle}
+            className={styles.inlineReplyComposerAvatarImage}
+          />
         </div>
         <div className={styles.inlineReplyComposerFields}>
           <div className={styles.inlineReplyComposerField}>
@@ -76,6 +72,7 @@ export default function PostCommentComposer({
               rows={2}
             ></textarea>
           </div>
+          <PendingFeatureNotice message={t("comments.pendingEndpoint", {}, "Replies are not saved yet: the backend endpoint is still under development.")} />
           <div className={styles.inlineReplyComposerFooter}>
             <div className={styles.inlineReplyComposerActions}>
               <button

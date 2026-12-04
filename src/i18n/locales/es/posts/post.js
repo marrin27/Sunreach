@@ -31,7 +31,7 @@ const post = {
   replyModalLabel: "Responder publicación",
   originalPostLabel: "Publicación original",
   replyComposerLabel: "Compositor de respuesta",
-  editPostLabel: "Editar noticia",
+  editPostLabel: "Editar publicación",
   editOpinionLabel: "Editar opinión",
   addContributionLabel: "Añadir aportacion",
   trendsTitle: "Tendencias",

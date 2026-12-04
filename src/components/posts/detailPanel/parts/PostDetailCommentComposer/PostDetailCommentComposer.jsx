@@ -1,5 +1,8 @@
 import styles from "./PostDetailCommentComposer.module.css";
+import Avatar from "@/components/uiUtils/Avatar";
+import PendingFeatureNotice from "@/components/uiUtils/PendingFeatureNotice";
 import { useI18n } from "@/i18n/I18nContext";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 
 /**
  * Renders the inline composer used by post detail conversations.
@@ -12,8 +15,6 @@ import { useI18n } from "@/i18n/I18nContext";
  * @returns {JSX.Element}
  */
 export default function PostDetailCommentComposer({
-  currentUserAvatarUrl,
-  currentUserInitials,
   inlineComposerRef,
   inlineCommentValue,
   setInlineCommentValue,
@@ -28,19 +29,17 @@ export default function PostDetailCommentComposer({
   composerSubmitLabel,
 }) {
   const { t } = useI18n();
+  const currentUser = getCurrentUser();
   return (
     <section className={styles.commentComposer}>
       <div className={styles.commentComposerTop}>
         <div className={styles.commentComposerAvatar} aria-hidden="true">
-          {currentUserAvatarUrl ? (
-            <img
-              src={currentUserAvatarUrl}
-              alt={t("profile.avatarAlt", { name: t("nav.items.profile", {}, "profile") }, "Avatar of {{name}}")}
-              className={styles.commentComposerAvatarImage}
-            />
-          ) : (
-            <span aria-hidden="true">{currentUserInitials}</span>
-          )}
+          <Avatar
+            avatarUrl={currentUser?.avatarUrl}
+            displayName={currentUser?.displayName}
+            handle={currentUser?.handle}
+            className={styles.commentComposerAvatarImage}
+          />
         </div>
         <div className={styles.commentComposerFields}>
           <div className={styles.commentComposerField}>
@@ -63,6 +62,7 @@ export default function PostDetailCommentComposer({
           </div>
         </div>
       </div>
+      <PendingFeatureNotice message={t("comments.pendingEndpoint", {}, "Comments are not saved yet: the backend endpoint is still under development.")} />
       <div className={styles.commentComposerFooter}>
         <div className={styles.commentComposerActions}>
           {resolvedAllowContribution && isContributionMode ? renderContributionToolbar() : null}

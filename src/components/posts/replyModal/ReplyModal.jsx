@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import IconButton from "../../uiUtils/IconButton/IconButton";
 import Avatar from "../../uiUtils/Avatar";
+import VisuallyHidden from "../../uiUtils/VisuallyHidden/VisuallyHidden";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "@/utils/date";
@@ -242,7 +243,7 @@ placeholder={
                       <label className={`${styles.composerActionButton} ${styles.composerActionButtonRequired}`.trim()}>
                         <input className={styles.hiddenInput} type="file" accept="image/*,video/*" multiple />
                         <i className="fa-regular fa-image" aria-hidden="true"></i>
-                        <span className="sr-only">{t("composer.attachMediaLabel", {}, "Attach media")}</span>
+                        <VisuallyHidden>{t("composer.attachMediaLabel", {}, "Attach media")}</VisuallyHidden>
                       </label>
                       <button
                         type="button"
@@ -251,7 +252,7 @@ placeholder={
                         onClick={() => setIsAddingLink((prev) => !prev)}
                       >
                         <i className="fa-solid fa-link" aria-hidden="true"></i>
-                        <span className="sr-only">{t("composer.addLink", {}, "Add link")}</span>
+                        <VisuallyHidden>{t("composer.addLink", {}, "Add link")}</VisuallyHidden>
                       </button>
                       <div className={styles.contributionToggleGroup}>
                         {contributionIntentOptions.map((option) => {
@@ -284,14 +285,14 @@ placeholder={
                           multiple
                         />
                         <i className="fa-regular fa-image" aria-hidden="true"></i>
-                        <span className="sr-only">{t("composer.attachMediaLabel", {}, "Attach media")}</span>
+                        <VisuallyHidden>{t("composer.attachMediaLabel", {}, "Attach media")}</VisuallyHidden>
                       </label>
                       <button
                         type="button"
                         className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}
                       >
                         <i className="fa-solid fa-link" aria-hidden="true"></i>
-                        <span className="sr-only">{t("composer.addLink", {}, "Add link")}</span>
+                        <VisuallyHidden>{t("composer.addLink", {}, "Add link")}</VisuallyHidden>
                       </button>
                       {hasStanceOptions ? (
                         <div className={styles.replyComposerStanceRow}>

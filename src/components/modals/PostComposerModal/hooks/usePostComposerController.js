@@ -118,9 +118,9 @@ export function usePostComposerController({
       { value: "default", label: t("composer.opinionTypes.default", {}, "Sin formato"), icon: "fa-regular fa-message" },
       { value: "ama", label: t("composer.opinionTypes.ama", {}, "AMA"), icon: "fa-solid fa-microphone-lines" },
       { value: "debate", label: t("composer.opinionTypes.debate", {}, "Debate"), icon: "fa-solid fa-scale-balanced" },
+      { value: "poll", label: t("composer.opinionTypes.poll", {}, "Encuesta"), icon: "fa-solid fa-square-poll-vertical" },
     ];
 
-    // Polls have no backend representation in v0, so the option is not offered.
     return options;
   }, [t]);
 
@@ -280,8 +280,7 @@ export function usePostComposerController({
     }
 
     textarea.style.height = "";
-    const nextHeight = Math.max(44, textarea.scrollHeight);
-    textarea.style.height = `${nextHeight}px`;
+    textarea.style.height = `${textarea.scrollHeight}px`;
   }, []);
 
   useLayoutEffect(() => {

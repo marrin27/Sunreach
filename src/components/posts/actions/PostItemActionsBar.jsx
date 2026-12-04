@@ -425,7 +425,7 @@ export default function PostItemActionsBar({
   const editLabelFallback =
     String(postItem?.type ?? "").toLowerCase() === "opinion"
       ? "Edit opinion"
-      : "Edit news";
+      : "Edit post";
 
   return (
     <div className={rowClassName}>

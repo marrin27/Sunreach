@@ -4,6 +4,7 @@
  * @type {Record<string, unknown>}
  */
 const comments = {
+  pendingEndpoint: "Los comentarios y respuestas aún no se guardan: el endpoint del backend está todavía en desarrollo.",
   replyPlaceholder: "Responder a este comentario...",
   replyToUser: "Responder a {{name}}",
   replyToUserPlaceholder: "Responder a {{name}}...",

@@ -11,6 +11,8 @@ import PostComposerEntriesList from "./parts/PostComposerEntriesList/PostCompose
 import PostComposerHeaderBar from "./parts/PostComposerHeaderBar/PostComposerHeaderBar";
 import PostComposerModalShell from "./parts/PostComposerModalShell/PostComposerModalShell";
 import { useI18n } from "@/i18n/I18nContext";
+import Avatar from "@/components/uiUtils/Avatar";
+import { getCurrentUser } from "@/features/user/repositories/currentUser";
 
 /**
  * Renders the complete post composer modal.
@@ -47,6 +49,7 @@ export default function PostComposerModal({
   availableForums = [],
 }) {
   const { t } = useI18n();
+  const sessionUser = getCurrentUser() ?? currentUser;
   const isEditingPreset = Boolean(presetPost?.id);
   const isOpinionEditPreset = isEditingPreset && isOpinionPresetPost(presetPost);
   const resolvedTitle =
@@ -54,7 +57,7 @@ export default function PostComposerModal({
     (isEditingPreset
       ? isOpinionEditPreset
         ? t("composer.editOpinionTitle", {}, "Edit opinion")
-        : t("composer.editNewsTitle", {}, "Edit news")
+        : t("composer.editNewsTitle", {}, "Edit post")
       : t(POST_COMPOSER_MODAL_TITLE, {}, "Create post"));
   const resolvedAriaLabel =
     ariaLabel ?? t(POST_COMPOSER_MODAL_ARIA_LABEL, {}, "Create post");
@@ -91,9 +94,12 @@ export default function PostComposerModal({
         <PostComposerModalShell ariaLabel={resolvedAriaLabel} title={resolvedTitle} onClose={handleClose}>
           <form className={composerClassNames.join(" ")} onSubmit={handleModalSubmit}>
             <div className={styles.composerBody}>
-              <span className={styles.composerAvatar} aria-hidden="true">
-                {currentUser?.initials ?? "TU"}
-              </span>
+              <Avatar
+                className={styles.composerAvatar}
+                avatarUrl={sessionUser?.avatarUrl}
+                displayName={sessionUser?.displayName}
+                handle={sessionUser?.handle}
+              />
               <div className={styles.composerFields}>
                 <PostComposerHeaderBar
                   state={state}

@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import VisuallyHidden from "../../../uiUtils/VisuallyHidden/VisuallyHidden";
 
 import styles from "./OpinionDetailPanel.module.css";
 import secondaryMetaStyles from "../../postPage/styles/PostSecondaryMeta.module.css";
@@ -122,7 +123,7 @@ const contextOpenProfile = usePostProfileAction();
         <label className={`${styles.composerActionButton} ${styles.composerActionButtonBlue}`.trim()}>
           <input className={styles.hiddenInput} type="file" accept="image/*,video/*" multiple />
           <i className="fa-regular fa-image" aria-hidden="true"></i>
-          <span className="sr-only">{t("composer.attachMediaLabel", {}, "Attach media")}</span>
+          <VisuallyHidden>{t("composer.attachMediaLabel", {}, "Attach media")}</VisuallyHidden>
         </label>
         <button
           type="button"
@@ -130,7 +131,7 @@ const contextOpenProfile = usePostProfileAction();
           aria-pressed={false}
         >
           <i className="fa-solid fa-link" aria-hidden="true"></i>
-          <span className="sr-only">{t("composer.addLink", {}, "Add link")}</span>
+          <VisuallyHidden>{t("composer.addLink", {}, "Add link")}</VisuallyHidden>
         </button>
         {stanceSelectOptions.length ? (
           <div className={styles.commentComposerStanceRow}>

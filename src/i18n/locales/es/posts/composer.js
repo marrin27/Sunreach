@@ -4,8 +4,9 @@
  * @type {Record<string, unknown>}
  */
 const composer = {
+  pollPendingEndpoint: "Las encuestas están aún en desarrollo: el endpoint del backend todavía no está disponible.",
   createNewsTitle: "Crear publicación",
-  editNewsTitle: "Editar noticia",
+  editNewsTitle: "Editar publicación",
   editOpinionTitle: "Editar opinión",
   addNewsAriaLabel: "Crear publicación",
   multipleAnswer: "Respuesta múltiple",

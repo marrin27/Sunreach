@@ -4,10 +4,11 @@
  * @type {Record<string, unknown>}
  */
 const composer = {
-  createNewsTitle: "Créer une news",
-  editNewsTitle: "Modifier la news",
+  pollPendingEndpoint: "Les sondages sont encore en développement : le endpoint du backend n'est pas encore disponible.",
+  createNewsTitle: "Créer une publication",
+  editNewsTitle: "Modifier la publication",
   editOpinionTitle: "Modifier l'opinion",
-  addNewsAriaLabel: "Ajouter une news",
+  addNewsAriaLabel: "Créer une publication",
   multipleAnswer: "Réponse multiple",
   optionNumber: "Option {{number}}",
   durationDays: "Durée (jours)",
