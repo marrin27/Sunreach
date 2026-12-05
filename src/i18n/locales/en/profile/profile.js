@@ -15,7 +15,7 @@ const profile = {
   unfollowAria: "Unfollow {{name}}",
   joinedOn: "Joined in {{month}} {{year}}",
   stats: {
-    news: "Posts",
+    posts: "Posts",
     following: "Following",
     followerSingular: "Follower",
     followerPlural: "Followers",

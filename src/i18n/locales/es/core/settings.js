@@ -40,7 +40,7 @@ const settings = {
     accountType: "Tipo de cuenta",
     profileWebsite: "Sitio web del perfil",
     accountArchive: "Descargar archivo de cuenta",
-    ownNewsExport: "News publicadas",
+    ownPostsExport: "Publicaciones publicadas",
     accountDeactivation: "Desactivar o eliminar cuenta",
     twoFactorAuth: "Autenticación en dos pasos",
     contentVisibility: "Quién puede ver tus news",

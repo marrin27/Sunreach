@@ -136,8 +136,7 @@ export function normalizeUserShape(user = {}) {
     stats: {
       following: Number(safeUser.stats?.following ?? 0),
       followers: Number(safeUser.stats?.followers ?? 0),
-      news: Number(safeUser.stats?.news ?? 0),
-      highlights: Number(safeUser.stats?.highlights ?? 0),
+      posts: Number(safeUser.stats?.posts ?? 0),
       forumMemberships: Number(safeUser.stats?.forumMemberships ?? 0),
     },
     highlights: toArray(safeUser.highlights),

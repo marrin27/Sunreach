@@ -13,9 +13,8 @@
   "stats": {
     "following": 495,
     "followers": 226094,
-    "news": 3747,
-    "highlights": 43,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 3747
   },
   "reputation": 82,
   "highlights": [
@@ -52,9 +51,8 @@
   "stats": {
     "following": 39,
     "followers": 90,
-    "news": 32,
-    "highlights": 0,
-    "forumMemberships": 2
+    "forumMemberships": 2,
+    "posts": 32
   },
   "reputation": 7,
   "highlights": [
@@ -91,9 +89,8 @@
   "stats": {
     "following": 26,
     "followers": 101,
-    "news": 17,
-    "highlights": 1,
-    "forumMemberships": 2
+    "forumMemberships": 2,
+    "posts": 17
   },
   "reputation": 34,
   "highlights": [],
@@ -124,9 +121,8 @@
   "stats": {
     "following": 379,
     "followers": 71764,
-    "news": 1128,
-    "highlights": 20,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 1128
   },
   "reputation": 32,
   "highlights": [
@@ -157,9 +153,8 @@
   "stats": {
     "following": 954,
     "followers": 183573,
-    "news": 5593,
-    "highlights": 25,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 5593
   },
   "reputation": 58,
   "highlights": [
@@ -193,9 +188,8 @@
   "stats": {
     "following": 39,
     "followers": 98,
-    "news": 24,
-    "highlights": 1,
-    "forumMemberships": 2
+    "forumMemberships": 2,
+    "posts": 24
   },
   "reputation": 79,
   "highlights": [],
@@ -228,9 +222,8 @@
   "stats": {
     "following": 91,
     "followers": 9402,
-    "news": 267,
-    "highlights": 7,
-    "forumMemberships": 7
+    "forumMemberships": 7,
+    "posts": 267
   },
   "reputation": 70,
   "highlights": [
@@ -268,9 +261,8 @@
   "stats": {
     "following": 138,
     "followers": 7724,
-    "news": 103,
-    "highlights": 7,
-    "forumMemberships": 7
+    "forumMemberships": 7,
+    "posts": 103
   },
   "reputation": 83,
   "highlights": [
@@ -307,9 +299,8 @@
   "stats": {
     "following": 18,
     "followers": 216,
-    "news": 41,
-    "highlights": 1,
-    "forumMemberships": 2
+    "forumMemberships": 2,
+    "posts": 41
   },
   "reputation": 82,
   "highlights": [
@@ -346,9 +337,8 @@
   "stats": {
     "following": 197,
     "followers": 17297,
-    "news": 2325,
-    "highlights": 31,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 2325
   },
   "reputation": 19,
   "highlights": [
@@ -383,9 +373,8 @@
   "stats": {
     "following": 239,
     "followers": 10016,
-    "news": 449,
-    "highlights": 15,
-    "forumMemberships": 0
+    "forumMemberships": 0,
+    "posts": 449
   },
   "reputation": 21,
   "highlights": [
@@ -419,9 +408,8 @@
   "stats": {
     "following": 61,
     "followers": 2192,
-    "news": 87,
-    "highlights": 4,
-    "forumMemberships": 7
+    "forumMemberships": 7,
+    "posts": 87
   },
   "reputation": 34,
   "highlights": [],
@@ -452,9 +440,8 @@
   "stats": {
     "following": 247,
     "followers": 14609,
-    "news": 323,
-    "highlights": 13,
-    "forumMemberships": 7
+    "forumMemberships": 7,
+    "posts": 323
   },
   "reputation": 66,
   "highlights": [
@@ -487,9 +474,8 @@
   "stats": {
     "following": 155,
     "followers": 3938,
-    "news": 131,
-    "highlights": 5,
-    "forumMemberships": 7
+    "forumMemberships": 7,
+    "posts": 131
   },
   "reputation": 31,
   "highlights": [
@@ -525,9 +511,8 @@
   "stats": {
     "following": 187,
     "followers": 13987,
-    "news": 413,
-    "highlights": 12,
-    "forumMemberships": 7
+    "forumMemberships": 7,
+    "posts": 413
   },
   "reputation": 4,
   "highlights": [
@@ -560,9 +545,8 @@
   "stats": {
     "following": 0,
     "followers": 0,
-    "news": 0,
-    "highlights": 0,
-    "forumMemberships": 0
+    "forumMemberships": 0,
+    "posts": 0
   },
   "reputation": 0,
   "highlights": [],
@@ -591,9 +575,8 @@
   "stats": {
     "following": 31,
     "followers": 148,
-    "news": 38,
-    "highlights": 2,
-    "forumMemberships": 2
+    "forumMemberships": 2,
+    "posts": 38
   },
   "reputation": 98,
   "highlights": [],
@@ -624,9 +607,8 @@
   "stats": {
     "following": 214,
     "followers": 9439,
-    "news": 786,
-    "highlights": 15,
-    "forumMemberships": 0
+    "forumMemberships": 0,
+    "posts": 786
   },
   "reputation": 54,
   "highlights": [],
@@ -658,9 +640,8 @@
   "stats": {
     "following": 209,
     "followers": 40657,
-    "news": 520,
-    "highlights": 17,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 520
   },
   "reputation": 115,
   "highlights": [
@@ -697,9 +678,8 @@
   "stats": {
     "following": 447,
     "followers": 213196,
-    "news": 3618,
-    "highlights": 55,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 3618
   },
   "reputation": 26,
   "highlights": [],
@@ -733,9 +713,8 @@
   "stats": {
     "following": 383,
     "followers": 47636,
-    "news": 763,
-    "highlights": 33,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 763
   },
   "reputation": 72,
   "highlights": [
@@ -771,9 +750,8 @@
   "stats": {
     "following": 14,
     "followers": 53,
-    "news": 9,
-    "highlights": 0,
-    "forumMemberships": 2
+    "forumMemberships": 2,
+    "posts": 9
   },
   "reputation": 68,
   "highlights": [
@@ -807,9 +785,8 @@
   "stats": {
     "following": 226,
     "followers": 11182,
-    "news": 249,
-    "highlights": 4,
-    "forumMemberships": 7
+    "forumMemberships": 7,
+    "posts": 249
   },
   "reputation": 70,
   "highlights": [
@@ -843,9 +820,8 @@
   "stats": {
     "following": 315,
     "followers": 54334,
-    "news": 1397,
-    "highlights": 25,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 1397
   },
   "reputation": 117,
   "highlights": [
@@ -880,9 +856,8 @@
   "stats": {
     "following": 34,
     "followers": 216,
-    "news": 23,
-    "highlights": 4,
-    "forumMemberships": 0
+    "forumMemberships": 0,
+    "posts": 23
   },
   "reputation": 33,
   "highlights": [
@@ -915,9 +890,8 @@
   "stats": {
     "following": 176,
     "followers": 75357,
-    "news": 1627,
-    "highlights": 28,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 1627
   },
   "reputation": 65,
   "highlights": [],
@@ -949,9 +923,8 @@
   "stats": {
     "following": 167,
     "followers": 32160,
-    "news": 1033,
-    "highlights": 15,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 1033
   },
   "reputation": 85,
   "highlights": [
@@ -989,9 +962,8 @@
   "stats": {
     "following": 379,
     "followers": 77073,
-    "news": 1538,
-    "highlights": 10,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 1538
   },
   "reputation": 32,
   "highlights": [],
@@ -1022,9 +994,8 @@
   "stats": {
     "following": 880,
     "followers": 271280,
-    "news": 2061,
-    "highlights": 43,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 2061
   },
   "reputation": 60,
   "highlights": [
@@ -1056,9 +1027,8 @@
   "stats": {
     "following": 212,
     "followers": 7226,
-    "news": 474,
-    "highlights": 5,
-    "forumMemberships": 7
+    "forumMemberships": 7,
+    "posts": 474
   },
   "reputation": 91,
   "highlights": [],
@@ -1090,9 +1060,8 @@
   "stats": {
     "following": 79,
     "followers": 7188,
-    "news": 97,
-    "highlights": 8,
-    "forumMemberships": 7
+    "forumMemberships": 7,
+    "posts": 97
   },
   "reputation": 100,
   "highlights": [
@@ -1126,9 +1095,8 @@
   "stats": {
     "following": 766,
     "followers": 94692,
-    "news": 3395,
-    "highlights": 76,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 3395
   },
   "reputation": 73,
   "highlights": [
@@ -1159,9 +1127,8 @@
   "stats": {
     "following": 49,
     "followers": 7581,
-    "news": 608,
-    "highlights": 11,
-    "forumMemberships": 7
+    "forumMemberships": 7,
+    "posts": 608
   },
   "reputation": 27,
   "highlights": [
@@ -1198,9 +1165,8 @@
   "stats": {
     "following": 810,
     "followers": 257091,
-    "news": 3523,
-    "highlights": 36,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 3523
   },
   "reputation": 94,
   "highlights": [
@@ -1237,9 +1203,8 @@
   "stats": {
     "following": 290,
     "followers": 22181,
-    "news": 2074,
-    "highlights": 29,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 2074
   },
   "reputation": 31,
   "highlights": [
@@ -1270,9 +1235,8 @@
   "stats": {
     "following": 230,
     "followers": 177533,
-    "news": 4462,
-    "highlights": 40,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 4462
   },
   "reputation": 97,
   "highlights": [
@@ -1306,9 +1270,8 @@
   "stats": {
     "following": 841,
     "followers": 287063,
-    "news": 5524,
-    "highlights": 59,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 5524
   },
   "reputation": 77,
   "highlights": [],
@@ -1341,9 +1304,8 @@
   "stats": {
     "following": 297,
     "followers": 70376,
-    "news": 723,
-    "highlights": 32,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 723
   },
   "reputation": 59,
   "highlights": [
@@ -1382,9 +1344,8 @@
   "stats": {
     "following": 107,
     "followers": 10164,
-    "news": 426,
-    "highlights": 7,
-    "forumMemberships": 7
+    "forumMemberships": 7,
+    "posts": 426
   },
   "reputation": 82,
   "highlights": [
@@ -1419,9 +1380,8 @@
   "stats": {
     "following": 66,
     "followers": 8005,
-    "news": 372,
-    "highlights": 11,
-    "forumMemberships": 7
+    "forumMemberships": 7,
+    "posts": 372
   },
   "reputation": 87,
   "highlights": [
@@ -1455,9 +1415,8 @@
   "stats": {
     "following": 0,
     "followers": 0,
-    "news": 0,
-    "highlights": 0,
-    "forumMemberships": 0
+    "forumMemberships": 0,
+    "posts": 0
   },
   "reputation": 0,
   "highlights": [],
@@ -1486,9 +1445,8 @@
   "stats": {
     "following": 389,
     "followers": 47528,
-    "news": 1684,
-    "highlights": 18,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 1684
   },
   "reputation": 100,
   "highlights": [
@@ -1525,9 +1483,8 @@
   "stats": {
     "following": 453,
     "followers": 62085,
-    "news": 1547,
-    "highlights": 32,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 1547
   },
   "reputation": 51,
   "highlights": [
@@ -1555,9 +1512,8 @@
   "stats": {
     "following": 916,
     "followers": 168445,
-    "news": 5418,
-    "highlights": 36,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 5418
   },
   "reputation": 75,
   "highlights": [
@@ -1594,9 +1550,8 @@
   "stats": {
     "following": 417,
     "followers": 59237,
-    "news": 1862,
-    "highlights": 32,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 1862
   },
   "reputation": 8,
   "highlights": [
@@ -1632,9 +1587,8 @@
   "stats": {
     "following": 280,
     "followers": 26043,
-    "news": 2483,
-    "highlights": 34,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 2483
   },
   "reputation": 39,
   "highlights": [
@@ -1669,9 +1623,8 @@
   "stats": {
     "following": 210,
     "followers": 6862,
-    "news": 621,
-    "highlights": 15,
-    "forumMemberships": 0
+    "forumMemberships": 0,
+    "posts": 621
   },
   "reputation": 25,
   "highlights": [
@@ -1703,9 +1656,8 @@
   "stats": {
     "following": 0,
     "followers": 0,
-    "news": 0,
-    "highlights": 0,
-    "forumMemberships": 0
+    "forumMemberships": 0,
+    "posts": 0
   },
   "reputation": 0,
   "highlights": [],
@@ -1734,9 +1686,8 @@
   "stats": {
     "following": 471,
     "followers": 22264,
-    "news": 2304,
-    "highlights": 16,
-    "forumMemberships": 11
+    "forumMemberships": 11,
+    "posts": 2304
   },
   "reputation": 65,
   "highlights": [
@@ -1770,9 +1721,8 @@
   "stats": {
     "following": 898,
     "followers": 149592,
-    "news": 5105,
-    "highlights": 40,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 5105
   },
   "reputation": 102,
   "highlights": [
@@ -1804,9 +1754,8 @@
   "stats": {
     "following": 868,
     "followers": 199229,
-    "news": 1921,
-    "highlights": 49,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 1921
   },
   "reputation": 104,
   "highlights": [
@@ -1840,9 +1789,8 @@
   "stats": {
     "following": 280,
     "followers": 285072,
-    "news": 5331,
-    "highlights": 50,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 5331
   },
   "reputation": 85,
   "highlights": [
@@ -1878,9 +1826,8 @@
   "stats": {
     "following": 341,
     "followers": 123653,
-    "news": 2777,
-    "highlights": 39,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 2777
   },
   "reputation": 18,
   "highlights": [
@@ -1908,9 +1855,8 @@
   "stats": {
     "following": 710,
     "followers": 221760,
-    "news": 5380,
-    "highlights": 25,
-    "forumMemberships": 19
+    "forumMemberships": 19,
+    "posts": 5380
   },
   "reputation": 65,
   "highlights": [
@@ -1940,9 +1886,8 @@
   "stats": {
     "following": 0,
     "followers": 0,
-    "news": 0,
-    "highlights": 0,
-    "forumMemberships": 0
+    "forumMemberships": 0,
+    "posts": 0
   },
   "reputation": 0,
   "highlights": [],
@@ -1968,9 +1913,8 @@
   "stats": {
     "following": 0,
     "followers": 0,
-    "news": 0,
-    "highlights": 0,
-    "forumMemberships": 0
+    "forumMemberships": 0,
+    "posts": 0
   },
   "reputation": 0,
   "highlights": [],
@@ -1999,9 +1943,8 @@
   "stats": {
     "following": 37,
     "followers": 280,
-    "news": 29,
-    "highlights": 1,
-    "forumMemberships": 2
+    "forumMemberships": 2,
+    "posts": 29
   },
   "reputation": 96,
   "highlights": [
@@ -2034,9 +1977,8 @@
   "stats": {
     "following": 0,
     "followers": 0,
-    "news": 0,
-    "highlights": 0,
-    "forumMemberships": 0
+    "forumMemberships": 0,
+    "posts": 0
   },
   "reputation": 0,
   "highlights": [],
@@ -2062,9 +2004,8 @@
   "stats": {
     "following": 0,
     "followers": 0,
-    "news": 0,
-    "highlights": 0,
-    "forumMemberships": 0
+    "forumMemberships": 0,
+    "posts": 0
   },
   "reputation": 0,
   "highlights": [],
@@ -2093,9 +2034,8 @@
   "stats": {
     "following": 27,
     "followers": 140,
-    "news": 1,
-    "highlights": 3,
-    "forumMemberships": 2
+    "forumMemberships": 2,
+    "posts": 1
   },
   "reputation": 44,
   "highlights": [

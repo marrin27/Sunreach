@@ -40,7 +40,7 @@ const settings = {
     accountType: "Account type",
     profileWebsite: "Profile website",
     accountArchive: "Download account archive",
-    ownNewsExport: "Published news",
+    ownPostsExport: "Published posts",
     accountDeactivation: "Deactivate or delete account",
     twoFactorAuth: "Two-factor authentication",
     contentVisibility: "Who can see your news",

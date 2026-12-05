@@ -137,8 +137,7 @@ describe("normalizeUserShape", () => {
       stats: {
         following: 10,
         followers: 20,
-        news: 5,
-        highlights: 2,
+        posts: 5,
         forumMemberships: 3,
       },
     };
@@ -147,6 +146,7 @@ describe("normalizeUserShape", () => {
     expect(result.handle).toBe("testuser");
     expect(result.initials).toBe("TU");
     expect(result.stats.following).toBe(10);
+    expect(result.stats.posts).toBe(5);
     expect(result.stats.forumMemberships).toBe(3);
   });
 

@@ -48,9 +48,9 @@ export function buildProfileHeaderData(profile, t) {
     joinedLabel: joinedText || notSpecifiedLabel,
     statsItems: [
       {
-        id: "news",
-        value: formatNumber(stats.news ?? 0),
-        label: t("profile.stats.news", {}, "Posts"),
+        id: "posts",
+        value: formatNumber(stats.posts ?? 0),
+        label: t("profile.stats.posts", {}, "Posts"),
       },
       {
         id: "following",

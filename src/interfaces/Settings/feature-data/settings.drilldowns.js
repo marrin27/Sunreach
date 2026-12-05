@@ -351,11 +351,11 @@ export const SETTINGS_DRILLDOWN = {
         valueKey: "settings.values.availableAction",
       },
       {
-        id: "own-news-export",
-        labelKey: "settings.items.ownNewsExport",
+        id: "own-posts-export",
+        labelKey: "settings.items.ownPostsExport",
         type: "static",
         get value() {
-          return String(getCurrentUser()?.stats?.news ?? 0);
+          return String(getCurrentUser()?.stats?.posts ?? 0);
         },
       },
       {

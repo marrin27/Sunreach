@@ -13,8 +13,7 @@
  * @property {Object} stats - User statistics
  * @property {number} stats.following - Count of users followed
  * @property {number} stats.followers - Count of followers
- * @property {number} stats.news - Count of news posted
- * @property {number} stats.highlights - Count of highlighted items
+ * @property {number} stats.posts - Count of posts published (news and opinions)
  * @property {Array<Object>} [highlights] - Highlighted content
  * @property {Array<Object>} [mutualConnections] - Mutual connections
  * @property {Array<Object>} [recommendedUsers] - Recommended users

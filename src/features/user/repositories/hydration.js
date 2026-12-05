@@ -31,8 +31,7 @@ export function withForumMemberships(user = {}) {
     stats: {
       following: stats.following ?? 0,
       followers: stats.followers ?? 0,
-      news: stats.news ?? 0,
-      highlights: stats.highlights ?? 0,
+      posts: stats.posts ?? 0,
       forumMemberships:
         typeof stats.forumMemberships === "number" ? stats.forumMemberships : 0,
     },
@@ -86,8 +85,7 @@ export function buildFallbackUser(normalizedHandle, fallbackUser = {}) {
     stats: {
       following: fallbackUser.stats?.following ?? 0,
       followers: fallbackUser.stats?.followers ?? 0,
-      news: fallbackUser.stats?.news ?? 0,
-      highlights: fallbackUser.stats?.highlights ?? 0,
+      posts: fallbackUser.stats?.posts ?? 0,
       forumMemberships: fallbackUser.stats?.forumMemberships,
     },
     reputation: fallbackUser.reputation ?? 0,

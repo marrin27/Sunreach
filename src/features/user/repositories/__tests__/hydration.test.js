@@ -22,8 +22,8 @@ describe("withForumMemberships", () => {
     const result = withForumMemberships({});
     expect(result.stats.following).toBe(0);
     expect(result.stats.followers).toBe(0);
-    expect(result.stats.news).toBe(0);
-    expect(result.stats.highlights).toBe(0);
+    expect(result.stats.posts).toBe(0);
+    expect(result.stats).not.toHaveProperty("highlights");
   });
 });
 

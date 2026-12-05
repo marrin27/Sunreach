@@ -10,8 +10,7 @@ describe("isValidUser", () => {
       stats: {
         following: 10,
         followers: 20,
-        news: 5,
-        highlights: 2,
+        posts: 5,
       },
     };
     expect(isValidUser(user)).toBe(true);
@@ -120,8 +119,7 @@ describe("isValidUser", () => {
       stats: {
         following: 10,
         followers: 20,
-        news: 5,
-        highlights: 2,
+        posts: 5,
       },
     };
     expect(isValidUser(user)).toBe(true);

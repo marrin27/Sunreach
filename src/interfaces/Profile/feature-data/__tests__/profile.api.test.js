@@ -23,8 +23,7 @@ describe("fetchProfilePage", () => {
         stats: {
           following: 1,
           followers: 2,
-          news: 3,
-          highlights: 4,
+          posts: 3,
         },
       },
       recentNews: [
