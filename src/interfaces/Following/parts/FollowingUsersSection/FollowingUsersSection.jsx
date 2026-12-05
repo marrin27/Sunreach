@@ -3,7 +3,8 @@ import AvatarPresenceIndicator, { VisuallyHidden } from "@/components/uiUtils/Av
 import EmptyState from "@/components/feedback/EmptyState";
 import styles from "./FollowingUsersSection.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import { formatDisplayHandle } from "@/utils/text";
+import UserHandle from "@/components/uiUtils/UserHandle";
+import YouBadge from "@/components/uiUtils/YouBadge";
 
 /**
  * Renders the empty state shown when the user isn't following anyone yet.
@@ -138,8 +139,8 @@ export default function FollowingUsersSection({
                   </AvatarPresenceIndicator>
 
                   <span className={styles.profileText}>
-                    <span className={styles.profileName}>{profile.displayName}</span>
-                    <span className={styles.profileHandle}>{formatDisplayHandle(profile.handle)}</span>
+                    <span className={styles.profileName}>{profile.displayName}<YouBadge handle={profile.handle} /></span>
+                    <UserHandle handle={profile.handle} className={styles.profileHandle} />
                     {profile.bio ? (
                       <span className={styles.profileBio}>{profile.bio}</span>
                     ) : null}

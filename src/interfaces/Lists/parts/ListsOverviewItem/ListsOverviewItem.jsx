@@ -1,6 +1,7 @@
 import { getLinkLabel } from "@/features/lists/model/linkLabels";
 import { getListDisplayName } from "@/features/lists/model/listFormatting";
-import { formatDisplayHandle } from "@/utils/text";
+import UserHandle from "@/components/uiUtils/UserHandle";
+import YouBadge from "@/components/uiUtils/YouBadge";
 import { useI18n } from "@/i18n/I18nContext";
 import { getListPermissions } from "../../model/listPermissionsModel";
 import { buildListPreviewModel } from "../../model/listPreviewModel";
@@ -118,8 +119,8 @@ export default function ListsOverviewItem({
             {previewNews ? (
               <>
                 <div className={styles.previewHeadline}>
-                  <span className={styles.previewSource}>{previewNews.displayName}</span>
-                  <span className={styles.previewHandle}>{formatDisplayHandle(previewNews.handle)}</span>
+                  <span className={styles.previewSource}>{previewNews.displayName}<YouBadge handle={previewNews.handle} /></span>
+                  <UserHandle handle={previewNews.handle} className={styles.previewHandle} />
                 </div>
                 <p className={styles.previewExcerpt} style={{ WebkitLineClamp: previewLineClamp }}>{previewNews.text}</p>
                 {canShowMediaPreview && (

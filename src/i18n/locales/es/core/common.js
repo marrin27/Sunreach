@@ -4,6 +4,7 @@
  * @type {Record<string, unknown>}
  */
 const common = {
+  you: "Tú",
   moreOptions: "Más opciones",
   newsCount_one: "{{count}} noticia",
   newsCount_other: "{{count}} noticias",

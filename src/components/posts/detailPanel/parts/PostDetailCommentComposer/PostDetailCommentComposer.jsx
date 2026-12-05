@@ -1,7 +1,7 @@
 import styles from "./PostDetailCommentComposer.module.css";
 import Avatar from "@/components/uiUtils/Avatar";
 import PendingFeatureNotice from "@/components/uiUtils/PendingFeatureNotice";
-import { useI18n } from "@/i18n/I18nContext";
+import { useOptionalI18n } from "@/i18n/I18nContext";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 
 /**
@@ -28,7 +28,7 @@ export default function PostDetailCommentComposer({
   handleInlineCommentSubmit,
   composerSubmitLabel,
 }) {
-  const { t } = useI18n();
+  const { t } = useOptionalI18n();
   const currentUser = getCurrentUser();
   return (
     <section className={styles.commentComposer}>

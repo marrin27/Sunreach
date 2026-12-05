@@ -4,6 +4,8 @@
  * @type {Record<string, unknown>}
  */
 const settings = {
+  pendingNotice: "Settings marked as in development can be changed but are not saved yet: the backend endpoint is still under development.",
+  pendingTag: "In development",
   pageTitle: "Settings",
   back: "Back",
   menuAria: "Settings menu",

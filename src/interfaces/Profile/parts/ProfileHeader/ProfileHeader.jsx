@@ -5,7 +5,8 @@ import ProfileHeaderBar from "../ProfileHeaderBar";
 import { buildProfileHeaderData } from "./profileHeaderModel";
 import styles from "./ProfileHeader.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import { formatDisplayHandle } from "@/utils/text";
+import UserHandle from "@/components/uiUtils/UserHandle";
+import YouBadge from "@/components/uiUtils/YouBadge";
 
 /**
  * Renders the profile cover, identity summary, stats, actions, and reputation.
@@ -153,7 +154,7 @@ export default function ProfileHeader({
         <div className={styles.summaryInfo}>
           <div className={styles.profileLocationRow}>
             <div className={styles.displayRow}>
-              <h1 className={styles.profileName}>{profile.displayName}</h1>
+              <h1 className={styles.profileName}>{profile.displayName}<YouBadge handle={profile.handle} /></h1>
               {profile.isVerified ? (
                 <i
                   className={`fa-solid fa-circle-check ${styles.verifiedIcon}`.trim()}
@@ -161,7 +162,7 @@ export default function ProfileHeader({
                 ></i>
               ) : null}
             </div>
-            <span className={styles.profileHandle}>{formatDisplayHandle(profile.handle)}</span>
+            <UserHandle handle={profile.handle} className={styles.profileHandle} />
           </div>
           <div className={styles.profilePronouns}>
             <p className={styles.profileBio}>{bio}</p>

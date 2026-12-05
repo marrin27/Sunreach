@@ -1,7 +1,9 @@
 import { useMemo } from "react";
+import UserHandle from "@/components/uiUtils/UserHandle";
+import YouBadge from "@/components/uiUtils/YouBadge";
 
 import IconButton from "../../uiUtils/IconButton";
-import { getInitials, formatDisplayHandle } from "@/utils/text";
+import { getInitials } from "@/utils/text";
 import localStyles from "./ExploreSearchBar.module.css";
 import { buildSearchSegments, hasCommandSegments } from "./ExploreSearchBar.helpers";
 import { useI18n } from "@/i18n/I18nContext";
@@ -144,10 +146,9 @@ export default function ExploreSearchBar({
                         <>
                           <span className={classNames.suggestionTitle}>
                             {suggestion.name}
+                            <YouBadge handle={suggestion.handle} />
                           </span>
-                          <span className={classNames.suggestionSubtitle}>
-                            {formatDisplayHandle(suggestion.handle)}
-                          </span>
+                          <UserHandle handle={suggestion.handle} className={classNames.suggestionSubtitle} />
                           <span className={classNames.suggestionMeta}>
                             {suggestion.role}
                           </span>

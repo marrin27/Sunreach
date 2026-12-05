@@ -1,6 +1,7 @@
 import styles from "./FeaturedSourcesPanel.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import { formatDisplayHandle } from "@/utils/text";
+import UserHandle from "@/components/uiUtils/UserHandle";
+import YouBadge from "@/components/uiUtils/YouBadge";
 
 /**
  * Reusable panel for featured profile sources in asides.
@@ -66,8 +67,8 @@ export default function FeaturedSourcesPanel({
                 {item.initials}
               </span>
               <div className={styles.meta}>
-                <span className={styles.name}>{item.displayName}</span>
-                <span className={styles.handle}>{formatDisplayHandle(item.handle)}</span>
+                <span className={styles.name}>{item.displayName}<YouBadge handle={item.handle} /></span>
+                <UserHandle handle={item.handle} className={styles.handle} />
                 {item.bio ? (
                   <p className={styles.bio}>{item.bio}</p>
                 ) : null}

@@ -1,3 +1,4 @@
+import HighlightedText from "@/components/uiUtils/HighlightedText";
 import PostItemHeader from "./parts/PostItemHeader/PostItemHeader";
 import PostItemMediaGrid from "./parts/PostItemMediaGrid/PostItemMediaGrid";
 import PostItemLinkPreviews from "./parts/PostItemLinkPreviews/PostItemLinkPreviews";
@@ -96,7 +97,11 @@ export default function PostPage({
       </div>
 
       <div className={bodyClassName || undefined}>
-        {bodyText ? <p className={bodyTextClassName || undefined}>{bodyText}</p> : null}
+        {bodyText ? (
+          <p className={bodyTextClassName || undefined}>
+            <HighlightedText text={bodyText} />
+          </p>
+        ) : null}
         {bodyExtra}
         <PostItemMediaGrid
           mediaItems={mediaItems}

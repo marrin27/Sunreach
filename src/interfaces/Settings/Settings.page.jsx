@@ -5,9 +5,29 @@ import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
 import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useSettingsController } from "./hooks";
+import { isSettingApplied } from "./hooks/useSettingsPreferences";
+import PendingFeatureNotice from "@/components/uiUtils/PendingFeatureNotice";
 import { useI18n } from "@/i18n/I18nContext";
 
-function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown, disabled = false }) {
+const PENDING_TAG_STYLE = {
+  display: "block",
+  marginTop: 2,
+  fontSize: "0.75rem",
+  opacity: 0.7,
+};
+
+/**
+ * Tells whether an item is an editable control whose value is not applied yet.
+ *
+ * @param {{id: string, type?: string}} item Settings item descriptor.
+ * @returns {boolean} True for editable controls without an app-wide effect.
+ */
+function isPendingSetting(item) {
+  const isEditable = item.type !== "static" && item.type !== "drilldown";
+  return isEditable && !isSettingApplied(item.id);
+}
+
+function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown }) {
   if (item.type === "select") {
     return (
       <label className={styles.selectField}>
@@ -16,8 +36,7 @@ function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown, disabled =
           value={item.value}
           onChange={(event) => onSelect(item.id, event.target.value)}
           aria-label={item.label}
-          disabled={disabled}
-        >
+            >
           {item.options?.map((option) => (
             <option key={option.id} value={option.id}>
               {option.label}
@@ -41,7 +60,6 @@ function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown, disabled =
               onClick={() => onSelect(item.id, option.id)}
               aria-pressed={item.value === option.id}
               title={option.label}
-              disabled={disabled}
             >
               {option.icon && <i className={option.icon} aria-hidden="true"></i>}
               <span>{option.label}</span>
@@ -83,7 +101,6 @@ function SettingsControl({ item, onToggle, onSelect, onOpenDrilldown, disabled =
       role="switch"
       aria-checked={Boolean(item.value)}
       aria-label={item.label}
-      disabled={disabled}
     >
       <span className={styles.settingLabel}>{item.label}</span>
       <span className={`${styles.toggleTrack} ${item.value ? styles.toggleTrackActive : ""}`.trim()}>
@@ -114,7 +131,6 @@ export default function SettingsPage({ onNavigatePath } = {}) {
     topExploreTrends,
     featuredSources,
     featuredSourcesError,
-    arePreferencesEditable,
     actions,
   } = useSettingsController({ onNavigatePath });
   const headerTitle =
@@ -128,7 +144,35 @@ export default function SettingsPage({ onNavigatePath } = {}) {
     ? actions.handleCloseDrilldown
     : actions.handleBackToMenu;
 
-    const settingsMain = (
+  const renderSettingItems = (items) => {
+    const hasPendingItems = items.some(isPendingSetting);
+
+    return (
+      <div className={styles.detailList}>
+        {hasPendingItems ? (
+          <PendingFeatureNotice
+            message={t(
+              "settings.pendingNotice",
+              {},
+              "Settings marked as in development can be changed but are not saved yet: the backend endpoint is still under development."
+            )}
+          />
+        ) : null}
+        {items.map((item) => (
+          <article key={item.id} className={styles.settingItem}>
+            <SettingsControl item={item} onToggle={actions.handleToggle} onSelect={actions.handleSelect} onOpenDrilldown={actions.handleOpenDrilldown} />
+            {isPendingSetting(item) ? (
+              <span className={styles.settingLabel} style={PENDING_TAG_STYLE}>
+                {t("settings.pendingTag", {}, "In development")}
+              </span>
+            ) : null}
+          </article>
+        ))}
+      </div>
+    );
+  };
+
+  const settingsMain = (
     <section className={styles.settingsMain} aria-label={t("settings.pageTitle", {}, "Settings")}>
       <header className={styles.header}>
         {shouldShowHeaderBack ? (
@@ -158,24 +202,12 @@ export default function SettingsPage({ onNavigatePath } = {}) {
         ) : null}
         {activeLevel === "detail" ? (
           <section className={styles.detailScreen} aria-label={t("settings.sectionAria", { section: activeSection?.label ?? t("settings.sectionFallback", {}, "section") }, `${activeSection?.label ?? "Section"} settings`)}>
-            <div className={styles.detailList}>
-              {activeSectionItems.map((item) => (
-                <article key={item.id} className={styles.settingItem}>
-                  <SettingsControl item={item} onToggle={actions.handleToggle} onSelect={actions.handleSelect} onOpenDrilldown={actions.handleOpenDrilldown} disabled={!arePreferencesEditable} />
-                </article>
-              ))}
-            </div>
+            {renderSettingItems(activeSectionItems)}
           </section>
         ) : null}
         {activeLevel === "drilldown" && activeDrilldown ? (
           <section className={styles.detailScreen} aria-label={activeDrilldown.title}>
-            <div className={styles.detailList}>
-              {activeDrilldown.controls.map((item) => (
-                <article key={item.id} className={styles.settingItem}>
-                  <SettingsControl item={item} onToggle={actions.handleToggle} onSelect={actions.handleSelect} onOpenDrilldown={actions.handleOpenDrilldown} disabled={!arePreferencesEditable} />
-                </article>
-              ))}
-            </div>
+            {renderSettingItems(activeDrilldown.controls)}
           </section>
         ) : null}
       </div>

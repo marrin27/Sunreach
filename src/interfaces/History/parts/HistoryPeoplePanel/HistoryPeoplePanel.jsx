@@ -1,5 +1,6 @@
 import { useI18n } from "@/i18n/I18nContext";
-import { formatDisplayHandle } from "@/utils/text";
+import UserHandle from "@/components/uiUtils/UserHandle";
+import YouBadge from "@/components/uiUtils/YouBadge";
 import EmptyState from "@/components/feedback/EmptyState";
 import styles from "./HistoryPeoplePanel.module.css";
 
@@ -49,8 +50,8 @@ export default function HistoryPeoplePanel({ people, isLoading = false, onOpenPr
                 {person.initials}
               </span>
               <div className={styles.personInfo}>
-                <span className={styles.personName}>{person.displayName}</span>
-                <span className={styles.personHandle}>{formatDisplayHandle(person.handle)}</span>
+                <span className={styles.personName}>{person.displayName}<YouBadge handle={person.handle} /></span>
+                <UserHandle handle={person.handle} className={styles.personHandle} />
                 <p className={styles.personBio}>{person.bio}</p>
               </div>
             </button>

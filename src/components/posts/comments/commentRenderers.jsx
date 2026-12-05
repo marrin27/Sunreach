@@ -1,6 +1,8 @@
 import { getLinkPreviewData } from "../postPage/links/linkPreviewData";
 import { formatMention, resolveUserForEntry, combineClassNames } from "./hooks/threadUtils";
 import styles from "./PostComments.module.css";
+import UserHandle from "@/components/uiUtils/UserHandle";
+import YouBadge from "@/components/uiUtils/YouBadge";
 
 /**
  * Renders comment media using the compact grid rules shared by post comments.
@@ -99,7 +101,7 @@ export function renderCommentMeta(comment, resolvedOpenProfile, t) {
         }}
         aria-label={t("aside.openProfileAria", { name: profileName }, `Open profile of ${profileName}`)}
       >
-        <span className={styles.commentDisplayName}>{commentUser?.displayName ?? comment.displayName}</span>
+        <span className={styles.commentDisplayName}>{commentUser?.displayName ?? comment.displayName}<YouBadge handle={resolvedHandle} /></span>
       </button>
       {comment.isVerified ? (
         <i
@@ -116,7 +118,7 @@ export function renderCommentMeta(comment, resolvedOpenProfile, t) {
         }}
         aria-label={t("aside.openProfileAria", { name: profileName }, `Open profile of ${profileName}`)}
       >
-        <span className={styles.commentHandle}>{resolvedHandle}</span>
+        <UserHandle handle={resolvedHandle} className={styles.commentHandle} />
       </button>
       <span aria-hidden="true">·</span>
       <span className={styles.commentTime}>{resolvedTime}</span>

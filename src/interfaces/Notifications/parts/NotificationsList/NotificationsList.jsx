@@ -1,7 +1,8 @@
 import styles from "./NotificationsList.module.css";
 import Avatar from "@/components/uiUtils/Avatar";
 import { useI18n } from "@/i18n/I18nContext";
-import { formatDisplayHandle } from "@/utils/text";
+import UserHandle from "@/components/uiUtils/UserHandle";
+import YouBadge from "@/components/uiUtils/YouBadge";
 import EmptyState from "@/components/feedback/EmptyState";
 
 /**
@@ -74,8 +75,8 @@ function NotificationItem({
                 onOpenProfile(notification);
               }}
             >
-              <span className={styles.notificationName}>{notification.displayName}</span>
-              <span className={styles.notificationHandle}>{formatDisplayHandle(notification.handle)}</span>
+              <span className={styles.notificationName}>{notification.displayName}<YouBadge handle={notification.handle} /></span>
+              <UserHandle handle={notification.handle} className={styles.notificationHandle} />
             </button>
             <span className={styles.notificationTime}>{notification.time}</span>
           </div>

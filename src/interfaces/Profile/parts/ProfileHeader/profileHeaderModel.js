@@ -12,14 +12,18 @@ export function buildProfileHeaderData(profile, t) {
   const safeProfile = profile ?? {};
   const stats = safeProfile.stats ?? {};
   const followersCount = stats.followers ?? 0;
-  const forumMembershipsCount = formatNumber(stats.forumMemberships ?? 0);
+  const forumMembershipsRaw = Number(stats.forumMemberships ?? 0);
+  const forumMembershipsCount = formatNumber(forumMembershipsRaw);
+  // The count must stay numeric so `_one`/`_other` plural variants are resolved;
+  // a pre-formatted string would fall back to the bare "{{count}} forums" text.
   const forumMembershipsLabel = t(
     "profile.stats.forumsMembership",
-    { count: forumMembershipsCount },
-    "{{count}} forums"
+    { count: forumMembershipsRaw },
+    "In {{count}} forums"
   );
   const [forumMembershipsLabelPrefix = "", forumMembershipsLabelSuffix = ""] =
-    forumMembershipsLabel.split(forumMembershipsCount);
+    forumMembershipsLabel.split(String(forumMembershipsRaw));
+  const forumMembershipsDisplayLabel = `${forumMembershipsLabelPrefix}${forumMembershipsCount}${forumMembershipsLabelSuffix}`;
 
   const notSpecifiedLabel = t("profile.notSpecified", {}, "Not specified");
   const hasBio = Boolean(String(safeProfile.bio ?? "").trim());
@@ -63,7 +67,7 @@ export function buildProfileHeaderData(profile, t) {
       {
         id: "forums",
         value: null,
-        label: forumMembershipsLabel,
+        label: forumMembershipsDisplayLabel,
         emphasizedValue: forumMembershipsCount,
         labelPrefix: forumMembershipsLabelPrefix,
         labelSuffix: forumMembershipsLabelSuffix,

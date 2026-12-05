@@ -1,5 +1,6 @@
 import exploreSharedStyles from "../shared/ExploreShared.module.css";
 import styles from "./SearchResults.module.css";
+import { SearchHighlightProvider } from "@/components/uiUtils/HighlightedText";
 import { SEARCH_RESULT_TABS } from "./feature-data/searchResults.selectors";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import SearchResultsAside from "./parts/SearchResultsAside/SearchResultsAside";
@@ -54,6 +55,7 @@ export default function SearchResultsView() {
   } = post;
 
   const searchResultsMain = (
+    <SearchHighlightProvider query={submittedQuery}>
     <section
       className={`${exploreSharedStyles.explorePost} ${styles.searchResults}`.trim()}
       aria-label={t("search.searchResults", {}, "Search results")}
@@ -121,6 +123,7 @@ export default function SearchResultsView() {
         </div>
       </div>
     </section>
+    </SearchHighlightProvider>
   );
 
   const searchResultsAside = (

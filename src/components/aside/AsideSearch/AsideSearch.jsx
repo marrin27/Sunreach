@@ -4,11 +4,13 @@ import {
   useRef,
   useState,
 } from "react";
+import UserHandle from "@/components/uiUtils/UserHandle";
+import YouBadge from "@/components/uiUtils/YouBadge";
 
 import styles from "./AsideSearch.module.css";
 import { listSearchSuggestionUsers } from "@/features/search/repositories/search.repository";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "@/features/search/config/searchSuggestionQuickActions";
-import { getInitials, formatDisplayHandle } from "@/utils/text";
+import { getInitials } from "@/utils/text";
 import { buildSearchSuggestionEntries } from "@/features/search/model/searchSuggestions";
 import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
 import { useI18n } from "@/i18n/I18nContext";
@@ -203,10 +205,9 @@ export default function AsideSearch({
                         <>
                           <span className={styles.suggestionTitle}>
                             {suggestion.name}
+                            <YouBadge handle={suggestion.handle} />
                           </span>
-                          <span className={styles.suggestionSubtitle}>
-                            {formatDisplayHandle(suggestion.handle)}
-                          </span>
+                          <UserHandle handle={suggestion.handle} className={styles.suggestionSubtitle} />
                           <span className={styles.suggestionMeta}>
                             {suggestion.role}
                           </span>

@@ -157,30 +157,34 @@ function makeUser() {
     ? F.helpers.arrayElement(['starter', 'growing', 'established', 'major'])
     : 'none';
   const statsByTier = {
-    none: { following: 0, followers: 0, news: 0, highlights: 0 },
+    none: { following: 0, followers: 0, news: 0, highlights: 0, forumMemberships: 0 },
     starter: {
       following: F.number.int({ min: 0, max: 40 }),
       followers: F.number.int({ min: 0, max: 300 }),
       news: F.number.int({ min: 0, max: 50 }),
       highlights: F.number.int({ min: 0, max: 4 }),
+      forumMemberships: F.number.int({ min: 0, max: 5 }),
     },
     growing: {
       following: F.number.int({ min: 40, max: 250 }),
       followers: F.number.int({ min: 300, max: 15000 }),
       news: F.number.int({ min: 50, max: 800 }),
       highlights: F.number.int({ min: 4, max: 15 }),
+      forumMemberships: F.number.int({ min: 2, max: 12 }),
     },
     established: {
       following: F.number.int({ min: 100, max: 500 }),
       followers: F.number.int({ min: 15000, max: 80000 }),
       news: F.number.int({ min: 500, max: 2500 }),
       highlights: F.number.int({ min: 10, max: 35 }),
+      forumMemberships: F.number.int({ min: 5, max: 18 }),
     },
     major: {
       following: F.number.int({ min: 200, max: 1000 }),
       followers: F.number.int({ min: 80000, max: 300000 }),
       news: F.number.int({ min: 1500, max: 6000 }),
       highlights: F.number.int({ min: 25, max: 80 }),
+      forumMemberships: F.number.int({ min: 8, max: 30 }),
     },
   };
 

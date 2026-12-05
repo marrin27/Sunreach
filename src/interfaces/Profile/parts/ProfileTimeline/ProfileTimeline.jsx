@@ -8,7 +8,8 @@ import timelineStyles from "./ProfileTimeline.module.css";
 import useProfileTimelineController from "./hooks/useProfileTimelineController";
 import { useI18n } from "@/i18n/I18nContext";
 import { getListDisplayName } from "@/features/lists/model/listFormatting";
-import { formatDisplayHandle } from "@/utils/text";
+import UserHandle from "@/components/uiUtils/UserHandle";
+import YouBadge from "@/components/uiUtils/YouBadge";
 
 /**
  * Renders Profile timeline tabs and embedded post/list content.
@@ -110,8 +111,8 @@ export default function ProfileTimeline({
               {previewNews ? (
                 <>
                   <div className={timelineStyles.previewHeadline}>
-                    <span className={timelineStyles.previewSource}>{previewNews.displayName}</span>
-                    <span className={timelineStyles.previewHandle}>{formatDisplayHandle(previewNews.handle)}</span>
+                    <span className={timelineStyles.previewSource}>{previewNews.displayName}<YouBadge handle={previewNews.handle} /></span>
+                    <UserHandle handle={previewNews.handle} className={timelineStyles.previewHandle} />
                   </div>
                   <p
                     className={timelineStyles.previewExcerpt}

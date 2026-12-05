@@ -7,7 +7,7 @@
 **Sunreach** is a modern social news web application built with **Vite, React 19, and React Router**. The project curates an interactive community experience, organizing modules for user posts, profiles, forums, customized lists, real-time notifications, activity history, and deep search/exploration.
 
 > ⚠️ **Important Notice for Contributors**
-> This project is in an **early, incomplete, and highly active development phase (Early Alpha)**. Every read now goes through the real backend API. Some write flows are not available yet (forum create/edit/join/leave, follow/unfollow, notification and preference persistence) and are shown as unavailable instead of being simulated.
+> This project is in an **early, incomplete, and highly active development phase (Early Alpha)**. Every read now goes through the real backend API. Some write flows have no backend endpoint yet (forum create/edit/join/leave, follow/unfollow, notification and preference persistence, comment/reply creation, polls). They are never simulated: forum, follow and preference actions are reported as unavailable, while the comment, reply and poll composers stay visible and show a "pending endpoint" notice.
 
 ## ✨ Features
 
@@ -15,6 +15,7 @@
 - Hybrid CSS architecture (Global CSS, CSS Modules, and isolated interface stylesheets)
 - Backend-driven data: every read goes through one shared HTTP client, with explicit loading, empty and error states
 - One shared `Avatar` component (photo, or blue initials when there is no photo or it fails to load)
+- Shared UI helpers in `components/uiUtils/`: `VisuallyHidden`, `PendingFeatureNotice`, `YouBadge` (marks the logged-in user's own content) and `HighlightedText` (bold search matches)
 - Cursor-based pagination UI support
 - Internationalization via custom localized context provider (`src/i18n/`)
 - WCAG 2.2 Level AA accessibility targets (`docs/ACCESSIBILITY.md`)
@@ -64,14 +65,14 @@ See the backend README **🗺️ System Architecture** section for the sibling b
 
 ## 🛠️ Tech Stack
 
-* **Core UI:** React 19 + JavaScript (JSX).
-* **Build Engine:** Vite.
-* **Routing:** React Router (`src/application`).
-* **Styling:** Hybrid CSS architecture (Global CSS, CSS Modules, and isolated interface stylesheets).
-* **Data access:** Domain repositories in `src/features/*/repositories/` over the shared HTTP client.
-* **Internationalization:** Custom localized context provider (`src/i18n/`).
-* **Testing Suite:** Jest + `jest-environment-jsdom` + React Testing Library.
-* **Package Manager:** npm.
+- **Core UI:** React 19 + JavaScript (JSX).
+- **Build Engine:** Vite.
+- **Routing:** React Router (`src/application`).
+- **Styling:** Hybrid CSS architecture (Global CSS, CSS Modules, and isolated interface stylesheets).
+- **Data access:** Domain repositories in `src/features/*/repositories/` over the shared HTTP client.
+- **Internationalization:** Custom localized context provider (`src/i18n/`).
+- **Testing Suite:** Jest + `jest-environment-jsdom` + React Testing Library.
+- **Package Manager:** npm.
 
 ---
 
@@ -117,7 +118,7 @@ VITE_DEFAULT_LANGUAGE=en
 ```
 
 | Variable | Default | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `VITE_API_URL` | `/api/v1` | Relative API path, proxied to the backend during dev via Vite. |
 | `VITE_API_PROXY_TARGET` | `http://127.0.0.1:8000` | Dev proxy target for backend requests. Requires a running backend for real mode. |
 | `VITE_MEDIA_ORIGIN` | `http://localhost:8000` | Media URL origin. ⚠️ Must match the backend's `PUBLIC_BASE_URL` exactly (cross-repo coupling). |
@@ -126,6 +127,7 @@ VITE_DEFAULT_LANGUAGE=en
 The full set of variables with defaults is also available in `.env.example`. Copy it to `.env` and adjust the values to match your local setup. Never commit `.env` with real credentials.
 
 **Cross-references:**
+
 - Backend README **🌱 Environment Variables** for the matching `PUBLIC_BASE_URL`, `CORS_ALLOWED_ORIGINS`, and `STORAGE_DRIVER` variables.
 - `vite.config.mjs` — `/api` is proxied to `VITE_API_PROXY_TARGET` during `npm run dev`.
 
@@ -169,7 +171,7 @@ Protected routes (feed, posts, lists, forums, followed users, media) require a v
 The following backend endpoints are consumed by the frontend. Full request/response contracts, query-parameter semantics, and error codes live in the backend README; this table maps each endpoint to its frontend use.
 
 | Endpoint | Method | Auth | Frontend use |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `/api/v1/auth/login` | POST | No | Login |
 | `/api/v1/auth/refresh` | POST | Cookie (HttpOnly) | Access-token refresh |
 | `/api/v1/auth/logout` | POST | Cookie (HttpOnly) | Logout / refresh-token revocation |
@@ -178,12 +180,12 @@ The following backend endpoints are consumed by the frontend. Full request/respo
 | `/api/v1/posts/{scope}/{ownerSlug}/{postType}/{postId}` | GET | No | Public post detail |
 | `/api/v1/posts/{...}/vote` | POST / DELETE | Bearer | Like / dislike |
 | `/api/v1/posts/{...}/repost` | POST | Bearer | Repost |
-| `/api/v1/posts/{...}/comments` | GET | Bearer | Parent comments for a post |
+| `/api/v1/posts/{...}/comments` | GET | Bearer | Parent comments for a post (each embeds a preview of its replies) |
 | `/api/v1/posts/{...}/comments/{commentId}/replies` | GET | Bearer | Replies to a comment |
 | `/api/v1/posts` | POST | Bearer | Post creation |
 | `/api/v1/users` | GET | Bearer | Followed users (full profiles, Following page) |
 | `/api/v1/users/following` | GET | Bearer | Followed users, compact (`id`, `handle`, `displayName`, `avatarUrl`) for the Home filter bar |
-| `/api/v1/users/{user_id}` | GET | Bearer | User detail |
+| `/api/v1/users/{user_id}` | GET | Bearer | User detail (profile, own-container `recentNews`, `stats.forumMemberships`) |
 | `/api/v1/users/{userId}/posts` | GET | Bearer | User posts |
 | `/api/v1/users/discover` | GET | Bearer | People discovery |
 | `/api/v1/lists` | GET | Bearer | Lists overview (with `preview` and `newsCount`) |
@@ -218,8 +220,8 @@ Media URLs are consumed as the `url` field returned by the backend; the frontend
 
 ### System Prerequisites
 
-* Node.js `>=20.9.0`
-* npm `>=10.0.0`
+- Node.js `>=20.9.0`
+- npm `>=10.0.0`
 *(Engine limits are declared natively inside `package.json`).*
 
 ### Backend Dependency
@@ -242,13 +244,13 @@ Vite will serve the local instance, usually pointing to: `http://localhost:5173`
 
 ### Operational Scripts
 
-* `npm run build`: Compiles production-optimized bundles into `dist/`.
-* `npm run preview`: Locally serves the production build.
-* `npm run lint`: Runs ESLint and project-specific validation scripts.
-* `npm run test`: Fires the Jest suite sequentially.
-* `npm run test:watch`: Runs Jest in active listener/watch mode.
-* `npm run test:ci`: Executes testing pipelines optimized for CI/CD runners.
-* `npm run check:profile-css-boundaries`: Programmatic test to check that profile layout styles do not couple across modules.
+- `npm run build`: Compiles production-optimized bundles into `dist/`.
+- `npm run preview`: Locally serves the production build.
+- `npm run lint`: Runs ESLint and project-specific validation scripts.
+- `npm run test`: Fires the Jest suite sequentially.
+- `npm run test:watch`: Runs Jest in active listener/watch mode.
+- `npm run test:ci`: Executes testing pipelines optimized for CI/CD runners.
+- `npm run check:profile-css-boundaries`: Programmatic test to check that profile layout styles do not couple across modules.
 
 ---
 
@@ -274,12 +276,13 @@ src/utils/                    Pure helper utility matrices.
 Key files:
 
 | File | Role |
-|---|---|
+| --- | --- |
 | `src/api/httpClient.js` | Shared HTTP client; `getApiBaseUrl()` and the 401 refresh interceptor. |
 | `src/api/apiRepository.js` | Payload shape guards (`isArrayPayload`, `isObjectPayload`). |
 | `src/application/AppRouter.jsx` | Routing shell and route error boundary. |
 | `src/application/auth/authSession.js` | Client access-token read/persist/clear (session state, never `localStorage`). |
 | `src/components/uiUtils/Avatar/` | The single avatar component used by every surface. |
+| `src/components/uiUtils/PendingFeatureNotice/` | Inline notice for features whose backend endpoint does not exist yet. |
 | `collections/` | JSON seed fixtures kept only until they move to the backend repository (see `collections/DATA_GUIDE.md`); the frontend does not read them. |
 | `vite.config.mjs` | Vite config: `/api` proxy to backend, CSP headers, `@` path alias. |
 
@@ -291,9 +294,10 @@ All domains are served by the backend: posts, users, auth, lists, forums, featur
 
 Known gaps, handled as unavailable rather than simulated:
 
-* Forum writes (create, edit, join, leave, roles, moderation, reports) — `canWriteForums()` is `false`.
-* Follow / unfollow and notification preferences — no endpoint yet.
-* Trends: `GET /explore/trends/{trendId}/posts` uses a temporary selection (posts attached to the trend, then topic matches, then recent public news) until trends are AI-generated.
+- Forum writes (create, edit, join, leave, roles, moderation, reports) — `canWriteForums()` is `false`.
+- Follow / unfollow and notification preferences — no endpoint yet.
+- Comment and reply creation, and poll publishing — no endpoint yet; the composers stay visible with a `PendingFeatureNotice` and nothing typed there is saved.
+- Trends: `GET /explore/trends/{trendId}/posts` uses a temporary selection (posts attached to the trend, then topic matches, then recent public news) until trends are AI-generated.
 
 **Do not wire ad-hoc remote APIs inside individual views**: every request goes through a domain repository in `src/features/*/repositories/` (or an interface-level `feature-data/*.api.js`) and the shared HTTP client.
 
@@ -303,7 +307,7 @@ Known gaps, handled as unavailable rather than simulated:
 
 All client-facing copy must use the `t(...)` hook engine provided in `src/i18n/`. **Hardcoded UI string tokens in components are strictly prohibited**. Backend-provided text fields (user content) are excluded from this client translation layer.
 
-* Translation keys and locale resources live under `src/i18n/locales/`.
+- Translation keys and locale resources live under `src/i18n/locales/`.
 
 ---
 
@@ -315,12 +319,12 @@ The project aims to conform to **WCAG 2.2 Level AA** wherever applicable and inc
 
 Current accessibility goals include:
 
-* Full keyboard navigation.
-* Consistent focus management across the SPA.
-* Screen reader compatibility through semantic HTML and appropriate ARIA usage.
-* Configurable accessibility preferences (contrast, text size, reduced motion, feed density and more).
-* Accessible multimedia (alternative text, captions and playback controls).
-* Responsive and device-independent interactions.
+- Full keyboard navigation.
+- Consistent focus management across the SPA.
+- Screen reader compatibility through semantic HTML and appropriate ARIA usage.
+- Configurable accessibility preferences (contrast, text size, reduced motion, feed density and more).
+- Accessible multimedia (alternative text, captions and playback controls).
+- Responsive and device-independent interactions.
 
 Accessibility is considered a cross-cutting concern and should be taken into account when developing every new feature or reusable component.
 
@@ -330,11 +334,11 @@ For implementation details, development guidelines and reusable accessibility pa
 
 ## 🔒 Security Notes
 
-* `VITE_*` variables are public and exposed to the browser — never put secrets, tokens, or private URLs in them.
-* Never hardcode external avatar/CDN URLs; avatars come from the backend `avatarUrl` through the shared `Avatar` component.
-* Tokens are held in client session state (`src/application/auth/authSession`); refresh uses the backend's HttpOnly cookie via `credentials: "include"`.
-* Content Security Policy is configured in `vite.config.mjs` (dev, strict, and preview variants).
-* Password hashes and refresh-token hashes are stored only by the backend; see the backend README **🔒 Security Notes** for backend-side rules (never commit `.env`, strong `JWT_SECRET_KEY`, short access tokens, refresh-token rotation).
+- `VITE_*` variables are public and exposed to the browser — never put secrets, tokens, or private URLs in them.
+- Never hardcode external avatar/CDN URLs; avatars come from the backend `avatarUrl` through the shared `Avatar` component.
+- Tokens are held in client session state (`src/application/auth/authSession`); refresh uses the backend's HttpOnly cookie via `credentials: "include"`.
+- Content Security Policy is configured in `vite.config.mjs` (dev, strict, and preview variants).
+- Password hashes and refresh-token hashes are stored only by the backend; see the backend README **🔒 Security Notes** for backend-side rules (never commit `.env`, strong `JWT_SECRET_KEY`, short access tokens, refresh-token rotation).
 
 ---
 
@@ -342,16 +346,16 @@ For implementation details, development guidelines and reusable accessibility pa
 
 Additional documentation is available in the `docs/` directory.
 
-* CONTRIBUTING.md
-* CODE_OF_CONDUCT.md
-* SECURITY.md
-* AUTHORS.md
-* DCO
-* LICENSE
-* docs/ARCHITECTURE.md
-* docs/ACCESSIBILITY.md
-* docs/ThreeColumnScreenPolicy.md
-* collections/DATA_GUIDE.md (seed data, pending move to the backend repository)
+- CONTRIBUTING.md
+- CODE_OF_CONDUCT.md
+- SECURITY.md
+- AUTHORS.md
+- DCO
+- LICENSE
+- docs/ARCHITECTURE.md
+- docs/ACCESSIBILITY.md
+- docs/ThreeColumnScreenPolicy.md
+- collections/DATA_GUIDE.md (seed data, pending move to the backend repository)
 
 ---
 
@@ -359,12 +363,12 @@ Additional documentation is available in the `docs/` directory.
 
 We welcome community collaboration to scale this project rapidly! To participate, please note:
 
-* **Branch Security:** Direct pushes to `main` are restricted. All alterations require an open Pull Request.
-* **Pre-flight Checks:** You must run `npm run lint` and `npm run test` cleanly before opening your PR. Failing pipelines or residual debugging flags (`console.log`) will get flagged automatically.
-* **Developer Certificate of Origin (DCO):** Every commit must be signed off using `git commit -s`. The DCO certifies that you have the right to submit your contribution under the project's license.
-* Ready to contribute? Please read `CONTRIBUTING.md`, review the open Issues, and feel free to submit a Pull Request.
-* Please follow our `CODE_OF_CONDUCT.md` to help maintain a welcoming and respectful community.
-* Security vulnerabilities should be reported according to the instructions in `SECURITY.md`.
+- **Branch Security:** Direct pushes to `main` are restricted. All alterations require an open Pull Request.
+- **Pre-flight Checks:** You must run `npm run lint` and `npm run test` cleanly before opening your PR. Failing pipelines or residual debugging flags (`console.log`) will get flagged automatically.
+- **Developer Certificate of Origin (DCO):** Every commit must be signed off using `git commit -s`. The DCO certifies that you have the right to submit your contribution under the project's license.
+- Ready to contribute? Please read `CONTRIBUTING.md`, review the open Issues, and feel free to submit a Pull Request.
+- Please follow our `CODE_OF_CONDUCT.md` to help maintain a welcoming and respectful community.
+- Security vulnerabilities should be reported according to the instructions in `SECURITY.md`.
 
 ---
 
@@ -372,7 +376,7 @@ We welcome community collaboration to scale this project rapidly! To participate
 
 This project is open-source software distributed under the terms of the **GNU AGPL v3 (Affero General Public License)**.
 
-* **Authorship Rights:** You maintain individual ownership of your specific contributions, and your profile will be recorded inside `AUTHORS.md`.
-* **Contributions:** By contributing to this project, you agree that your contributions will be licensed under the GNU AGPL v3 (or any later version), while retaining copyright over your own contributions.
-* **Copyleft Security:** Under AGPL v3 terms, anyone hosting a modified version of this frontend or its companion backend as a network service **is legally bound to make their source code adjustments publicly available**.
-* Full text documentation can be read inside the `LICENSE` file.
+- **Authorship Rights:** You maintain individual ownership of your specific contributions, and your profile will be recorded inside `AUTHORS.md`.
+- **Contributions:** By contributing to this project, you agree that your contributions will be licensed under the GNU AGPL v3 (or any later version), while retaining copyright over your own contributions.
+- **Copyleft Security:** Under AGPL v3 terms, anyone hosting a modified version of this frontend or its companion backend as a network service **is legally bound to make their source code adjustments publicly available**.
+- Full text documentation can be read inside the `LICENSE` file.

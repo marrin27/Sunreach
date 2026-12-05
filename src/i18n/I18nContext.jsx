@@ -79,6 +79,22 @@ export function I18nProvider({ children }) {
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
+const FALLBACK_I18N = {
+  locale: "en",
+  t: (key, _params, fallback) => fallback ?? key,
+};
+
+/**
+ * Like `useI18n`, but returns an inert translator (fallback text only) when no
+ * `I18nProvider` is mounted. Use it in small shared leaves that may render in
+ * isolation, such as notices and badges.
+ *
+ * @returns {{locale: string, t: Function}} Context value or the fallback translator.
+ */
+export function useOptionalI18n() {
+  return useContext(I18nContext) ?? FALLBACK_I18N;
+}
+
 export function useI18n() {
   const context = useContext(I18nContext);
   if (!context) {

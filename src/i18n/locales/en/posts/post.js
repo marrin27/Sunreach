@@ -4,6 +4,9 @@
  * @type {Record<string, unknown>}
  */
 const post = {
+  loadErrorTitle: "Unable to load this post",
+  loadErrorDescription: "Please try again.",
+  loadErrorRetry: "Try again",
   actions: {
     reply: "Reply",
     renews: "Renew",

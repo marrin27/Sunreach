@@ -1,7 +1,8 @@
 import IconButton from "@/components/uiUtils/IconButton";
 import styles from "./ProfileHeaderBar.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import { formatDisplayHandle } from "@/utils/text";
+import UserHandle from "@/components/uiUtils/UserHandle";
+import YouBadge from "@/components/uiUtils/YouBadge";
 
 /**
  * Sticky top bar shared by the loaded profile header and the "unavailable"
@@ -33,8 +34,8 @@ export default function ProfileHeaderBar({ title, handle, showBackButton, onBack
         />
       ) : null}
       <div className={styles.headerMeta}>
-        <span className={styles.headerTitle}>{title}</span>
-        {handle ? <span className={styles.headerHandle}>{formatDisplayHandle(handle)}</span> : null}
+        <span className={styles.headerTitle}>{title}<YouBadge handle={handle} /></span>
+        {handle ? <UserHandle handle={handle} className={styles.headerHandle} /> : null}
       </div>
 
       {onHeaderSearch ? (

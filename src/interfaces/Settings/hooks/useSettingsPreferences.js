@@ -1,6 +1,23 @@
 import { useCallback } from "react";
 
 /**
+ * Setting ids that already have an app-wide effect (language, theme, font size).
+ * Every other setting is interactive but not persisted yet: the backend has no
+ * preferences endpoint, so the UI labels them as under development.
+ */
+const APPLIED_SETTING_IDS = new Set(["interface-language", "theme", "font-size"]);
+
+/**
+ * Tells whether a setting already has a real effect in the app.
+ *
+ * @param {string} settingId Setting control id.
+ * @returns {boolean} True when changing it applies immediately.
+ */
+export function isSettingApplied(settingId) {
+  return APPLIED_SETTING_IDS.has(settingId);
+}
+
+/**
  * Owns Settings preference updates: local form state plus the global UI
  * preferences that affect the whole app.
  *

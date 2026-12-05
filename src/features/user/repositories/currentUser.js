@@ -2,6 +2,21 @@ import { readClientAuthUser } from "@/application/auth/authSession";
 import { getInitials } from "@/utils/text";
 
 /**
+ * Returns whether a handle belongs to the logged-in user.
+ *
+ * Compares normalized handles (case-insensitive, without a leading `@`).
+ *
+ * @param {string|null|undefined} handle - Handle to test.
+ * @returns {boolean} True when the handle is the current user's.
+ */
+export function isCurrentUserHandle(handle) {
+  const normalize = (value) => String(value ?? "").trim().replace(/^@+/, "").toLowerCase();
+  const target = normalize(handle);
+  if (!target) return false;
+  return normalize(readClientAuthUser()?.handle) === target;
+}
+
+/**
  * Resolves the current user identity.
  *
  * It reads the authenticated session snapshot populated by

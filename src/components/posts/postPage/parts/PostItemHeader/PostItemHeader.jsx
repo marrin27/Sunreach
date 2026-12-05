@@ -1,5 +1,6 @@
 import partStyles from "./PostItemHeader.module.css";
-import { formatDisplayHandle } from "@/utils/text";
+import UserHandle from "@/components/uiUtils/UserHandle";
+import YouBadge from "@/components/uiUtils/YouBadge";
 
 /**
  * Renders the shared author/header block for post cards.
@@ -54,7 +55,9 @@ export default function PostItemHeader({
     onOpenProfile?.(profile);
   };
 
-  const displayHandle = formatDisplayHandle(handle);
+  const identityExtra = (
+    <UserHandle handle={handle} className={`${handleClass} ${partStyles.handle}`.trim()} />
+  );
 
   return (
     <div className={container}>
@@ -76,13 +79,13 @@ export default function PostItemHeader({
               onClick={handleProfileOpen}
               aria-label={profileAriaLabel}
             >
-              <span className={`${displayNameClass} ${partStyles.displayName}`.trim()}>{displayName}</span>
-              {displayHandle ? <span className={`${handleClass} ${partStyles.handle}`.trim()}>{displayHandle}</span> : null}
+              <span className={`${displayNameClass} ${partStyles.displayName}`.trim()}>{displayName}<YouBadge handle={handle} /></span>
+              {identityExtra}
             </button>
           ) : (
             <>
-              <span className={`${displayNameClass} ${partStyles.displayName}`.trim()}>{displayName}</span>
-              {displayHandle ? <span className={`${handleClass} ${partStyles.handle}`.trim()}>{displayHandle}</span> : null}
+              <span className={`${displayNameClass} ${partStyles.displayName}`.trim()}>{displayName}<YouBadge handle={handle} /></span>
+              {identityExtra}
             </>
           )}
           {showTime && timeLabel ? <span className={time}>· {timeLabel}</span> : null}

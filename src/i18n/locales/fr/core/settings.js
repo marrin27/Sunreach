@@ -4,6 +4,8 @@
  * @type {Record<string, unknown>}
  */
 const settings = {
+  pendingNotice: "Les paramètres marqués « en développement » peuvent être modifiés mais ne sont pas encore enregistrés : le endpoint du backend est encore en développement.",
+  pendingTag: "En développement",
   pageTitle: "Paramètres",
   back: "Retour",
   menuAria: "Menu des paramètres",

@@ -11,8 +11,10 @@ Sunreach reads all of its data from the backend API. The local mock layer
 explicit loading, empty and error states while real data is requested.
 
 Flows whose backend endpoint does not exist yet (forum writes, follow/unfollow,
-preference persistence) are disabled or reported as unavailable instead of being
-simulated on the client.
+preference persistence, comment/reply creation, polls) are never simulated on
+the client. Depending on the flow they are reported as unavailable, or they stay
+visible with a `PendingFeatureNotice` that says the endpoint is still under
+development (see **Pending backend work**).
 
 ---
 
@@ -114,6 +116,7 @@ scripts/                     Data generators, collection migrations, contract to
 ```
 
 **Cross-references:**
+
 - README.md **📂 Repository Structure** (high-level directory table + key files).
 - `collections/DATA_GUIDE.md` (seed collection schemas and relationships; backend-owned data).
 
@@ -159,6 +162,7 @@ verifies that profile layout styles do not couple across modules.
 exceptions: Explore, Profile, and `PostDetailPanel` with `withThreeColumnLayout`.
 
 **Cross-references:**
+
 - README.md `🛠️ Tech Stack` (hybrid CSS summary).
 - `docs/ThreeColumnScreenPolicy.md` (scaffold policy and exceptions).
 - `scripts/check_profile_css_boundaries.mjs` (boundary validation script).
@@ -237,7 +241,9 @@ envelopes (`PostItem`) become UI posts through
 Backend writes that do not exist yet are exposed as functions that fail with a
 dedicated error (for example `ForumWritesUnavailableError`) and are hidden or
 disabled in the UI through capability flags (`canWriteForums()`,
-`canManageFollow`).
+`canManageFollow`). Composer-style features (comments, replies, polls) are not
+hidden: they stay usable and render a `PendingFeatureNotice` instead, so the
+limitation is visible rather than silent.
 
 ### Loading, empty and error states
 
@@ -249,6 +255,7 @@ reports loading instead of flashing "nothing here". The forum detail waits for
 the forum and its first posts together, so it appears once, complete.
 
 **Cross-references:**
+
 - README.md `📂 Repository Structure` key-files table
   (`src/api/httpClient.js`, `src/api/apiRepository.js`).
 
@@ -265,6 +272,7 @@ does not indicate whether `preview` or `newsCount` exist. Those are
 denormalized on the list overview from `GET /lists`.
 
 **Cross-references:**
+
 - Backend README **📰 Posts Feed** and **Lists** (cursor semantics, sort
   values, `preview`, `newsCount`).
 - README.md `🔌 Backend API Consumed` (cursor pagination in the posts row).
@@ -279,9 +287,11 @@ directives.
 
 Allowed MIME
 types and `MAX_MEDIA_SIZE_BYTES` are backend concerns documented in the
+
 backend README **🖼️ Media Storage** section.
 
 **Cross-references:**
+
 - README.md `🌐 Environment Variables` (`VITE_MEDIA_ORIGIN`) and
   `🔌 Backend API Consumed` (media rows).
 - Backend README **🖼️ Media Storage**.
@@ -343,10 +353,12 @@ parameter, router state, or a fallback (home). Every candidate passes through
 `resolveSafeReturnPath` to prevent open redirects.
 
 Protected routes (feed, posts, lists, forums, followed users, media) require a
+
 valid access token. Public routes (login, public post detail, health/readiness)
 do not.
 
 **Cross-references:**
+
 - README.md `🔐 Authentication` (frontend summary).
 - Backend README **🔐 Authentication Endpoints**, **Login**, **Refresh**,
   **Logout**, **Current User** (payloads and cookie behavior).
@@ -411,6 +423,7 @@ Navigation sections, scopes, and origin view paths live in
 `src/application/navigation/sections.js`, `scopes.js`, and `originViewPaths.js`.
 
 **Cross-references:**
+
 - README.md `🚦 Application Routes` (route table).
 - `docs/ThreeColumnScreenPolicy.md` (scaffold policy and exceptions).
 
@@ -458,6 +471,7 @@ server-only (used by Vite config, not exposed to client code).
 `src/application/routeShell/`) into separate chunks.
 
 **Cross-references:**
+
 - README.md `⚙️ Development Setup` (Vite proxy note) and
   `🌐 Environment Variables` (`VITE_MEDIA_ORIGIN`, `VITE_API_PROXY_TARGET`).
 - `vite.config.mjs`.
@@ -494,14 +508,17 @@ runtime. See `collections/DATA_GUIDE.md`.
 - Public post detail: `GET /posts/{scope}/{ownerSlug}/{postType}/{publicId}`
   requires no authentication. `scope` is `u` (user-owned) or `f` (forum-owned).
   `ownerSlug` is the owner's handle without `@` (case-insensitive) for `u`, or
-  the forum route slug for `f`. A missing/inactive owner answers 404
+  the forum route slug **or its `_id`** for `f` (the API emits the `_id` as the
+  route segment when a forum has no slug). A missing/inactive owner answers 404
   (`User not found.`); a missing or non-public post answers 404
   (`Post not found.`).
 - Interactions: `POST`/`DELETE /posts/{...}/vote` (`value: 1` like, `-1`
   dislike) and `POST /posts/{...}/repost` (idempotent per user/post).
 - Comments: `GET /posts/{...}/comments` and
   `GET /posts/{...}/comments/{commentId}/replies`, cursor-paginated
-  (limit 1–50, default 10).
+  (limit 1–50, default 10). Each parent comment embeds a preview of its replies
+  (`replies`, `repliesLimit`, `repliesNextCursor`, `hasMoreReplies`). There is
+  no endpoint to create comments or replies yet.
 - Creation: `POST /posts` with `{ type, text, container, visibility,
   attachments, status }`.
 - The frontend renders the returned order without re-sorting; backend owns
@@ -514,9 +531,12 @@ runtime. See `collections/DATA_GUIDE.md`.
 - `GET /users/following` returns the same users in compact form (`id`,
   `handle`, `displayName`, `avatarUrl`). The Home filter bar uses it so the
   bar always lists every followed user, independently of loaded posts.
-- `GET /users/{user_id}` returns the public profile plus a preview of up to 10
-  recent public news documents (`recentNews`, `hasMoreNews`,
-  `recentNewsLimit`).
+- `GET /users/{user_id}` returns the public profile plus a preview of up to 10 recent public news
+  documents published in the user's own container (`recentNews`,
+  `hasMoreNews`, `recentNewsLimit`). News written inside a forum belongs to that
+  forum and never appears on the public profile.
+  Whenever a card is shown in one view, its other views (detail, media) must
+  stay reachable.
 - `GET /users/{userId}/posts` lists visible posts in a user's profile
   container, cursor-paginated.
 
@@ -567,6 +587,7 @@ runtime. See `collections/DATA_GUIDE.md`.
   Allowed MIME types and size limits are backend concerns.
 
 **Cross-references:**
+
 - Backend README endpoint sections (**📰 Posts Feed**, **✍️ Post Creation**,
   **💬 Post Comments**, **🏛️ Forums**, **⭐ Featured Sources**, **👤 User
   Posts**, **🖼️ Media Storage**, **🔐 Authentication Endpoints**).
@@ -584,6 +605,30 @@ Components should be:
 - Accessible
 - Not tightly coupled to raw backend payloads
 - Not responsible for API details
+
+### Shared UI helpers
+
+- `PendingFeatureNotice` (`components/uiUtils/PendingFeatureNotice`): inline
+  `role="note"` message for features whose backend endpoint does not exist yet.
+  Used by the comment composer, the reply composer and poll options. Remove it
+  when the endpoint ships.
+- `YouBadge` + `isCurrentUserHandle` (`features/user/repositories/currentUser`):
+  content that belongs to the logged-in user shows a "You" badge instead of its
+  handle (post header, comments, profile header).
+- `HighlightedText` + `SearchHighlightProvider`
+  (`components/uiUtils/HighlightedText`): `SearchResults.page` provides the
+  submitted query; post bodies and people rows render matches in bold. Outside
+  a provider the text renders unchanged.
+- `VisuallyHidden` (`components/uiUtils/VisuallyHidden`): text for assistive
+  technology only; its hiding rules live in its own CSS module because no global
+  `.sr-only` utility exists.
+- `useOptionalI18n` (`i18n/I18nContext`): like `useI18n` but returns an inert
+  translator outside an `I18nProvider`; used by small leaves that can render in
+  isolation.
+
+Profile stat labels that use plural i18n keys (for example
+`profile.stats.forumsMembership`) must receive a **number** as `count`; a
+pre-formatted string skips the `_one`/`_other` variants.
 
 Example:
 
@@ -626,6 +671,7 @@ Authentication state
 - `src/application/state/PageViewStateScope.jsx` and
   `src/application/state/context/ViewStateScopeContext.jsx` — page-view state
   scope context.
+
 - `src/application/auth/authSession.js` — authentication state
   (`AUTH_STATE`: in-memory access token + user, subscribers); never
   `localStorage`.
@@ -634,6 +680,7 @@ Authentication state lives in the application auth layer and real protected
 requests go through the shared HTTP client.
 
 **Cross-references:**
+
 - `🧭 Routing Architecture` (page-keyed view/scroll memory, `lists` vs
   `lists:{id}`).
 - `🔐 Authentication Architecture` (AUTH_STATE, HttpOnly cookie).
@@ -664,6 +711,7 @@ This content is no longer available.
 - `src/api/httpClient.js` defines `HttpRequestError` (with `status`,
   `payload`, `response`) and `resolveErrorMessage`, which extracts a
   human-readable message from backend payloads (`detail` string, `detail[].msg`,
+
   or `message`).
 - `src/application/AppRouter.jsx` wraps routes in `AppRouteErrorBoundary`, so a
   render failure in one page does not blank the shell; the boundary resets when
@@ -673,6 +721,7 @@ This content is no longer available.
   original error.
 
 **Cross-references:**
+
 - `src/api/httpClient.js` (`HttpRequestError`, `resolveErrorMessage`, 401
   refresh interceptor).
 - `src/application/AppRouter.jsx` (`AppRouteErrorBoundary`).
@@ -738,6 +787,8 @@ endpoint yet, so the UI keeps them unavailable:
    member lists.
 2. Follow / unfollow and notification preferences.
 3. AI-generated trends and their post association.
+4. Comment and reply creation (`POST .../comments`) and poll publishing. These
+   composers stay visible with a `PendingFeatureNotice`; nothing typed is saved.
 
 ## Recommended Data Flow
 

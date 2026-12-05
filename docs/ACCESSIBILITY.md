@@ -12,7 +12,7 @@ SunReach aims to conform to **WCAG 2.2 Level AA** wherever reasonably applicable
 
 ---
 
-# Guiding Principles
+## Guiding Principles
 
 SunReach follows the four accessibility principles defined by WCAG.
 
@@ -72,7 +72,7 @@ Examples include:
 
 ---
 
-# Accessibility Features
+## Accessibility Features
 
 ## Post and Timeline Semantics
 
@@ -155,6 +155,12 @@ Developers should provide:
 
 Avoid redundant or misleading ARIA attributes.
 
+Icon-only controls get their accessible name through the shared
+`VisuallyHidden` component (`components/uiUtils/VisuallyHidden`), never through
+ad-hoc classes. Features that are still waiting for a backend endpoint announce
+that through `PendingFeatureNotice`, which renders `role="note"` with a visible
+message instead of silently disabling the control.
+
 ---
 
 ## Visual Accessibility
@@ -229,7 +235,7 @@ Touch interfaces should provide sufficiently large interactive targets.
 
 ---
 
-# Development Guidelines
+## Development Guidelines
 
 When implementing new features developers should:
 
@@ -248,7 +254,7 @@ Accessibility should be considered from the beginning of development rather than
 
 ---
 
-# Reusable Accessibility Patterns
+## Reusable Accessibility Patterns
 
 Reusable components should expose accessibility by default.
 
@@ -264,12 +270,14 @@ Examples include:
 - Dialog
 - PostCard
 - MediaViewer
+- VisuallyHidden
+- PendingFeatureNotice
 
 Shared accessibility behaviour should be implemented once and reused throughout the application.
 
 ---
 
-# Testing Accessibility
+## Testing Accessibility
 
 Accessibility testing should become part of normal development.
 
@@ -287,7 +295,7 @@ Accessibility should be reviewed before merging significant UI changes.
 
 ---
 
-# Future Improvements
+## Future Improvements
 
 Potential future improvements include:
 
@@ -299,7 +307,7 @@ Potential future improvements include:
 
 ---
 
-# References
+## References
 
 - WCAG 2.2
 - WAI-ARIA Authoring Practices

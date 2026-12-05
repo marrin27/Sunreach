@@ -1,3 +1,5 @@
+import HighlightedText from "@/components/uiUtils/HighlightedText";
+import YouBadge from "@/components/uiUtils/YouBadge";
 import { getInitials } from "@/utils/text";
 import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 import { useI18n } from "@/i18n/I18nContext";
@@ -44,9 +46,9 @@ export default function PeopleResultsList({ people, onOpenProfile }) {
                   {getInitials(person.name)}
                 </span>
                 <div className={styles.personInfo}>
-                  <span className={styles.personName}>{person.name}</span>
-                  <span className={styles.personHandle}>{person.handle}</span>
-                  <p className={styles.personBio}>{person.bio}</p>
+                  <span className={styles.personName}><HighlightedText text={person.name} /><YouBadge handle={person.handle} /></span>
+                  <span className={styles.personHandle}><HighlightedText text={person.handle} /></span>
+                  <p className={styles.personBio}><HighlightedText text={person.bio} /></p>
                 </div>
               </button>
               <button type="button" className={styles.followButton}>

@@ -5,6 +5,8 @@ import { resolveDetailBackPathFromSearchParams } from "@/application/navigation/
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import { fetchPostRouteDetail } from "@/features/posts/repositories";
 import NotFoundPage from "@/interfaces/NotFound";
+import EmptyState from "@/components/feedback/EmptyState";
+import { useOptionalI18n } from "@/i18n/I18nContext";
 
 /**
  * Common resolver for canonical post detail routes.
@@ -13,6 +15,7 @@ import NotFoundPage from "@/interfaces/NotFound";
  * files stay thin and validation is identical for user and forum containers.
  */
 export default function PostEntityRoute({ scope, params }) {
+  const { t } = useOptionalI18n();
   const searchParams = useClientSearchParams();
   const [resolved, setResolved] = useState(null);
   const [status, setStatus] = useState("loading");
@@ -54,17 +57,28 @@ export default function PostEntityRoute({ scope, params }) {
 
   if (status === "error") {
     return (
-      <section role="alert">
-        <p>Unable to load this post. Please try again.</p>
-        <button type="button" onClick={() => setRetryCount((count) => count + 1)}>
-          Try again
-        </button>
+      <section
+        role="alert"
+        style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "60vh" }}
+      >
+        <EmptyState
+          icon="fa-solid fa-triangle-exclamation"
+          iconLabel={t("messages.error", {}, "Error")}
+          title={t("post.loadErrorTitle", {}, "Unable to load this post")}
+          description={t("post.loadErrorDescription", {}, "Please try again.")}
+          actionLabel={t("post.loadErrorRetry", {}, "Try again")}
+          onAction={() => setRetryCount((count) => count + 1)}
+        />
       </section>
     );
   }
 
   if (!resolved) {
-    return <NotFoundPage />;
+    return (
+      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "60vh" }}>
+        <NotFoundPage />
+      </div>
+    );
   }
 
   return (

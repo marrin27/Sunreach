@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, useEffect, useCallback } from "react";
+import { useMemo, useRef, useState, useEffect } from "react";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
@@ -179,10 +179,6 @@ export default function useSettingsController({ onNavigatePath } = {}) {
     };
   }, [activeDrilldownId, settingsState, t]);
 
-  // Preferences are not persisted by the backend in v0, so they are read-only
-  // instead of toggling values that would be lost on reload.
-  const arePreferencesEditable = false;
-
   const { handleToggle, handleSelect } = useSettingsPreferences({
     setSettingsState,
     setLocale,
@@ -191,28 +187,6 @@ export default function useSettingsController({ onNavigatePath } = {}) {
     supportedLocales,
     settingsState,
   });
-
-  const guardedHandleToggle = useCallback(
-    (controlId) => {
-      if (!arePreferencesEditable) {
-        return;
-      }
-
-      handleToggle(controlId);
-    },
-    [arePreferencesEditable, handleToggle]
-  );
-
-  const guardedHandleSelect = useCallback(
-    (controlId, value) => {
-      if (!arePreferencesEditable) {
-        return;
-      }
-
-      handleSelect(controlId, value);
-    },
-    [arePreferencesEditable, handleSelect]
-  );
 
   const { handleSelectSection, handleBackToMenu } = useSettingsSectionState({
     setActiveSectionId,
@@ -249,14 +223,13 @@ export default function useSettingsController({ onNavigatePath } = {}) {
     topExploreTrends: useTopExploreTrends(),
     featuredSources,
     featuredSourcesError,
-    arePreferencesEditable,
     actions: {
       handleSelectSection,
       handleOpenDrilldown,
       handleCloseDrilldown,
       handleBackToMenu,
-      handleToggle: guardedHandleToggle,
-      handleSelect: guardedHandleSelect,
+      handleToggle,
+      handleSelect,
       handleNavigate: (destination) => onNavigateSection?.(destination),
       handleAddPost: () => onRequestAddPost?.(),
       handleLogout: () => onLogout?.(),
