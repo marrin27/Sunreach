@@ -1,8 +1,12 @@
-import http from "@/api/httpClient";
+﻿import http from "@/api/httpClient";
 import { normalizePaginatedResponse } from "@/api/pagination";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
 import { isPublicPost } from "@/features/posts/model/postVisibility";
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const PROFILE_TIMELINE_PAGE_LIMIT = 20;
 
 /**

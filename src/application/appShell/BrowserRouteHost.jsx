@@ -60,6 +60,18 @@ function createDisabledPostNavigationContractFallback() {
 
 const BrowserRouteHostPresenceContext = createContext(false);
 
+/**
+ * Keeps the persistent application shell synchronized with the active route.
+ *
+ * Centralizes sidebar navigation, profile actions, trends, search, and the
+ * post navigation contract. Callbacks remain stable when pathname or query
+ * parameters change; `latestRouteRef` supplies the newest route value without
+ * reinitializing complete shell consumers.
+ *
+ * @param {Object} props Component props.
+ * @param {import("react").ReactNode} props.children Route rendered by the host.
+ * @returns {import("react").ReactElement} Shell provider and route content.
+ */
 function BrowserRouteHostRoot({ children }) {
   const location = useClientLocation();
   const routerNavigate = useClientNavigate();
@@ -246,6 +258,16 @@ function BrowserRouteHostRoot({ children }) {
   );
 }
 
+/**
+ * Public browser-route host boundary.
+ *
+ * If a host provider is already present in the React tree, this component
+ * avoids creating a nested provider and renders the children unchanged.
+ *
+ * @param {Object} props Component props.
+ * @param {import("react").ReactNode} props.children Content that uses app-shell state.
+ * @returns {import("react").ReactElement} Existing or newly created route host content.
+ */
 export default function BrowserRouteHost({ children }) {
   const isNested = useContext(BrowserRouteHostPresenceContext);
   if (isNested) return <>{children}</>;

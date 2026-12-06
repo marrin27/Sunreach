@@ -168,6 +168,8 @@ export function usePostDetailCommentPagination({
   });
 
   const resetForNews = useCallback((nextResolvedNews) => {
+    // Cursor state belongs to the resolved post identity. Resetting here prevents
+    // a comment page from the previous entity from being requested or merged.
     setParentCommentsPagination({
       nextCursor: nextResolvedNews?.parentCommentsNextCursor ?? null,
       hasMore: Boolean(nextResolvedNews?.hasMoreParentComments),

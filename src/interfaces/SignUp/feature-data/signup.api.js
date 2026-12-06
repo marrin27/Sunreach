@@ -1,4 +1,4 @@
-import { normalizeUserShape } from "@/contracts";
+﻿import { normalizeUserShape } from "@/contracts";
 import http from "@/api/httpClient";
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -6,6 +6,10 @@ const MAX_PASSWORD_LENGTH = 128;
 const HANDLE_REGEX = /^@?[a-zA-Z0-9_-]{3,30}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const SIGNUP_ERROR_KEYS = {
   emptyFields: "signup.errors.emptyFields",
   invalidEmail: "signup.errors.invalidEmail",
@@ -18,6 +22,10 @@ export const SIGNUP_ERROR_KEYS = {
   registration: "signup.errors.registration",
 };
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const SIGNUP_VALIDATION_RULES = {
   handle: {
     minLength: 3,

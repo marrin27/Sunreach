@@ -1,6 +1,10 @@
-import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/routing/query";
+﻿import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/routing/query";
 import { ROUTE_PATHS } from "@/application/routing/paths";
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const AUTH_FROM_QUERY_KEY = "from";
 
 const AUTH_STATE = {
@@ -20,6 +24,12 @@ function notifyAuthSubscribers() {
   });
 }
 
+/**
+ * Subscribes to in-memory auth session mutations.
+ *
+ * @param {Function} callback Auth change listener.
+ * @returns {Function} Unsubscribe callback.
+ */
 export function subscribeClientAuthSession(callback) {
   if (typeof callback !== "function") return () => {};
   authSubscribers.add(callback);

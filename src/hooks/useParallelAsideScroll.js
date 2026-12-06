@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
@@ -38,6 +38,10 @@ const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
  * @param {import("react").RefObject<HTMLElement>} params.scrollContainerRef
  * Main scroll container ref.
  * @returns {void}
+ */
+/**
+ * Exported React hook that provides the current module state or behavior.
+ * @returns {Object} Hook state, derived values, and actions where applicable.
  */
 export default function useParallelAsideScroll({ asideRef, scrollContainerRef }) {
   useEffect(() => {

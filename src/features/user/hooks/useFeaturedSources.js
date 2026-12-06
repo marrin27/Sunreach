@@ -1,7 +1,11 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useSharedFeaturedSources } from "../contexts/FeaturedSourcesContext";
 import { listFeaturedSources } from "../repositories";
 
+/**
+ * Exported React hook that provides the current module state or behavior.
+ * @returns {Object} Hook state, derived values, and actions where applicable.
+ */
 export default function useFeaturedSources() {
   const shared = useSharedFeaturedSources();
   const [localState, setLocalState] = useState({ featuredSources: [], error: false });

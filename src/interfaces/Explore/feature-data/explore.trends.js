@@ -1,4 +1,4 @@
-import { formatNumber } from "@/utils/numbers";
+﻿import { formatNumber } from "@/utils/numbers";
 
 const DEFAULT_SINCE_LABELS_KEYS = [
   "time.ago.eightHours",
@@ -19,6 +19,10 @@ const ACTIVITY_UNIT_KEYS = {
   actualizaciones: "updates",
 };
 
+/**
+ * Exported frontend helper for formatTrendActivityLabel.
+ * @returns {*} Module-specific result.
+ */
 export function formatTrendActivityLabel({ count, unit = "mentions", locale, t }) {
   if (count === null || count === undefined || count === "") return "";
   const numericCount = typeof count === "number" ? count : Number(count);
@@ -54,6 +58,10 @@ const TREND_AGE_HOURS = {
   "time.ago.thirtyMinutes": 0.5,
 };
 
+/**
+ * Exported frontend helper for resolveTrendUpdatedAt.
+ * @returns {*} Module-specific result.
+ */
 export function resolveTrendUpdatedAt(trend, position = 0, now = Date.now()) {
   if (trend?.updatedAt || trend?.lastUpdatedAt) {
     return trend.updatedAt ?? trend.lastUpdatedAt;

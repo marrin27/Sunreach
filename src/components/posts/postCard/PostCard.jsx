@@ -197,9 +197,13 @@ const contextOpenProfile = usePostProfileAction();
 const mediaViewer = usePostItemMediaViewer(aggregatedViewerMediaItems, item?.id);
 const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
 const [replyModalInitialMode, setReplyModalInitialMode] = useState("comments");
-const handlePrimarySelect = typeof openPostDetail === "function"
-  ? (entity, options = {}) => openPostDetail({ entityType: itemType, entity, options })
-  : null;
+const handlePrimarySelect = useMemo(
+  () =>
+    typeof openPostDetail === "function"
+      ? (entity, options = {}) => openPostDetail({ entityType: itemType, entity, options })
+      : null,
+  [openPostDetail, itemType]
+);
   const hasContractDetailHandler = typeof postBehaviorContract?.onOpenDetail === "function";
   const isInteractive = hasContractDetailHandler || typeof handlePrimarySelect === "function";
   const behaviorContract = useMemo(
@@ -247,6 +251,9 @@ const handlePrimarySelect = typeof openPostDetail === "function"
     .join(" ");
 
   const executeDetailOpen = (context = {}) => {
+    // Resolve capabilities at interaction time rather than trusting route
+    // availability from presentation props. This keeps keyboard, click, and
+    // adapter behavior on the same contract.
     const interaction = resolvePostInteraction({
       action: POST_INTERACTION_ACTION.card,
       entity: item,
@@ -342,6 +349,8 @@ const handlePrimarySelect = typeof openPostDetail === "function"
       mediaInteraction.type === POST_INTERACTION_RESULT.openMedia &&
       typeof mediaInteraction.contract.onOpenMedia === "function"
     ) {
+      // Use the routed media contract when detail navigation is available.
+      // Otherwise, the viewer remains a local fallback for isolated cards.
       const mediaType = selectedMediaItem?.type === "video" ? "video" : "photo";
       mediaInteraction.contract.onOpenMedia(item, selectedMediaItem, {
         mediaId: selectedMediaItem.id,

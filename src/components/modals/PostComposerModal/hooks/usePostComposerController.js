@@ -137,6 +137,9 @@ export function usePostComposerController({
     setComposerDraft((previous) => recipe(previous));
   }, []);
 
+  // Root content and additional pages share the same entry shape. Updating
+  // the active index therefore keeps root/page handlers identical while the
+  // draft state remains a single source of truth.
   const updateComposerEntry = useCallback((recipe) => {
     setComposerDraft((previous) => {
       const activeIndex = previous.activePageIndex;
@@ -244,6 +247,8 @@ export function usePostComposerController({
       return;
     }
 
+    // Editing preserves context fixed by the post. Creation adopts only explicit
+    // restrictions supplied by the current forum.
     if (presetPost) {
       const isOpinionPreset = isOpinionPresetPost(presetPost);
       const nextOpinionType = isOpinionPreset
@@ -399,6 +404,8 @@ export function usePostComposerController({
       return {
         ...current,
         pages: nextPages,
+        // Make the new page active to avoid visual jumps when the user starts
+        // typing immediately after adding it.
         activePageIndex: nextPages.length - 1,
       };
     });
@@ -429,6 +436,13 @@ export function usePostComposerController({
 
   const shouldRequireAttachments = composerMode === "noticia";
 
+  /**
+   * Runs validation for the complete draft before building the public payload.
+   * Polls are validated separately because they belong to opinion mode and are
+   * not part of regular content entries.
+   *
+   * @returns {Promise<boolean>} `true` only when publishing completes successfully.
+   */
   const publishComposer = async () => {
     const entries = getComposerEntries(composerDraft);
     const hasErrors = hasInvalidComposerEntries(entries, { shouldRequireAttachments });

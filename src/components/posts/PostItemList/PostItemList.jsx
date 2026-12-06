@@ -1,9 +1,13 @@
-import NewsCard from "../news/NewsCard";
+﻿import NewsCard from "../news/NewsCard";
 import OpinionCard from "../opinion/card/OpinionCard";
 import EmptyState from "@/components/feedback/EmptyState";
 import styles from "./PostItemList.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Exported frontend helper for PostItemList.
+ * @returns {*} Module-specific result.
+ */
 export default function PostItemList({
   type,
   items,

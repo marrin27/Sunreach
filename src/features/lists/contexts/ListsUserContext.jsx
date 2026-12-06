@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+﻿import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import { getCurrentUser } from "@/features/user/repositories";
 import {
@@ -38,8 +38,22 @@ function findList(lists, id) {
   ) ?? null;
 }
 
+/**
+ * Maintains the current user's list overview and loaded post snapshots.
+ *
+ * The provider keeps overview data and detailed list posts in separate stages:
+ * initial loading obtains names and counts, while `loadListPosts` loads visible
+ * posts on demand. A sequence guard prevents an older request from overwriting
+ * state after the user changes lists.
+ *
+ * @param {Object} props Component props.
+ * @param {import("react").ReactNode} props.children Descendant components.
+ * @returns {import("react").ReactElement} Lists context provider.
+ */
 export function UserListsProvider({ children }) {
   const currentUser = useMemo(() => getCurrentUser(), []);
+  // `lists` is the provider's optimistic source of truth: it combines summaries,
+  // details loaded on demand, and immediate results from local mutations.
   const [lists, setLists] = useState([]);
   const [listsError, setListsError] = useState(false);
   const [isLoadingLists, setIsLoadingLists] = useState(true);
@@ -106,6 +120,8 @@ export function UserListsProvider({ children }) {
 
   const loadListPosts = useCallback(async (listId, sort = "manual") => {
     if (!listId) return;
+    // This counter identifies the latest load. If the user changes lists while
+    // a request is in flight, the older result is ignored.
     const sequence = ++loadSequence.current;
     setListPostsLoadingId(String(listId));
     setListPostsErrorId(null);
@@ -159,6 +175,8 @@ export function UserListsProvider({ children }) {
       if (!news || !listId) return false;
       const target = findList(lists, listId);
       if (!target) throw new Error("Target list was not found");
+      // Check for duplicates before calling the backend to keep UI operations
+      // idempotent and avoid adding the same entity twice.
       if ((target.news ?? []).some((item) => item.id === news.id)) return false;
 
       const postId = getPostId(news);
@@ -233,6 +251,9 @@ export function UserListsProvider({ children }) {
       const nextIndex = direction === "up" ? currentIndex - 1 : currentIndex + 1;
       if (currentIndex < 0 || nextIndex < 0 || nextIndex >= news.length) return false;
 
+      // The backend uses numeric positions, not array indexes. Reaching an edge
+      // increments or decrements a neighbor position; otherwise, the midpoint
+      // avoids rewriting every position in the list.
       const currentPost = news[currentIndex];
       const neighbor = news[nextIndex];
       const neighborPosition = Number(neighbor.position ?? nextIndex * 1000);
@@ -403,6 +424,10 @@ export function UserListsProvider({ children }) {
   );
 }
 
+/**
+ * Exported React hook that provides the current module state or behavior.
+ * @returns {Object} Hook state, derived values, and actions where applicable.
+ */
 export function useUserLists() {
   const context = useContext(ListsUserContext);
   if (!context) throw new Error("useUserLists must be used within UserListsProvider");

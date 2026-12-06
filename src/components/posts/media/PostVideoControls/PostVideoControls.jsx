@@ -1,4 +1,4 @@
-import { useI18n } from "@/i18n/I18nContext";
+﻿import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostVideoControls.module.css";
 import { formatVideoTime } from "../PostVideoPlayer/PostVideoPlayer.utils";
 
@@ -36,6 +36,10 @@ import { formatVideoTime } from "../PostVideoPlayer/PostVideoPlayer.utils";
  * @param {number} props.volume Raw volume value.
  * @param {number} props.volumeProgress Volume progress percentage.
  * @returns {import("react").ReactElement} Video controls.
+ */
+/**
+ * Exported frontend helper for PostVideoControls.
+ * @returns {*} Module-specific result.
  */
 export default function PostVideoControls({
   className,

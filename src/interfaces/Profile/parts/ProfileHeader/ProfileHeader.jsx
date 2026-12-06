@@ -1,4 +1,4 @@
-import Avatar from "@/components/uiUtils/Avatar";
+﻿import Avatar from "@/components/uiUtils/Avatar";
 import ProfileActionGroup from "@/components/uiUtils/ProfileActionGroup/ProfileActionGroup";
 import TagChip, { TagChipList } from "@/components/uiUtils/TagChip";
 import ProfileHeaderBar from "../ProfileHeaderBar";
@@ -38,6 +38,10 @@ import YouBadge from "@/components/uiUtils/YouBadge";
  * @param {Function} props.onOpenReputationDialog - Reputation dialog callback.
  * @param {Function} props.buildCropImageStyle - Crop-to-CSS helper.
  * @returns {import("react").ReactElement} Profile header.
+ */
+/**
+ * Exported frontend helper for ProfileHeader.
+ * @returns {*} Module-specific result.
  */
 export default function ProfileHeader({
   profile,

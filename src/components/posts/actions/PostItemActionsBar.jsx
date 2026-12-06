@@ -280,6 +280,8 @@ export default function PostItemActionsBar({
       return;
     }
 
+    // Apply the interaction optimistically for immediate feedback. The
+    // rollback below restores the complete previous state if persistence fails.
     const previousInteractions = interactions;
     const nextInteractions = buildNextInteractionState(previousInteractions, key);
     setInteractions(nextInteractions);

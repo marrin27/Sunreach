@@ -28,6 +28,17 @@ function AuthBootstrapGate({ children }) {
   return children;
 }
 
+/**
+ * Composes the application-wide providers in dependency order.
+ *
+ * Locale and UI preferences initialize first, auth bootstrap gates protected
+ * providers until startup completes, and media, feedback, list, source, and
+ * page-memory state become available to descendant routes.
+ *
+ * @param {Object} props Provider props.
+ * @param {import("react").ReactNode} props.children Application route tree.
+ * @returns {import("react").ReactElement} Fully composed provider tree.
+ */
 export default function AppProviders({ children }) {
   return (
     <I18nProvider>

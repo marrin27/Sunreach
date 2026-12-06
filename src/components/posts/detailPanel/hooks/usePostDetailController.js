@@ -229,6 +229,8 @@ export function usePostDetailController({
     const el = scrollRef.current;
     if (!el) return;
 
+    // Restore the position once per route/post. Later scroll events only persist
+    // it, preventing jumps as replies mount or comments are paginated.
     if (!restoredScrollKeysRef.current.has(scrollKey)) {
       restoredScrollKeysRef.current.add(scrollKey);
 
@@ -311,6 +313,8 @@ export function usePostDetailController({
     setSelectedCommentId(null);
     setReplyDrafts({});
     setLocalReplies({});
+    // Changing posts also resets pagination and local notices. Preserving them
+    // would expose comments or banners belonging to the previous post.
     resetCommentPagination(resolvedNews);
     setThreadNotice(null);
     if (autoFocusComposer && nextComposerMode === "contribution") {

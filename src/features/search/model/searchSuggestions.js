@@ -9,7 +9,7 @@ const replaceQueryToken = (template, queryValue) =>
 /**
  * Builds the mixed action/profile suggestion list for the global search UI.
  *
- * Action templates receive both a displaand thebel and a query value, while
+ * Action templates receive both a display label and a query value, while
  * profiles keep their handle as the executable query. Missing query text falls
  * back to a localized label so quick actions can still render before typing.
  *

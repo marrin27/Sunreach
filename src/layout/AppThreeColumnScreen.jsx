@@ -1,4 +1,4 @@
-import {
+﻿import {
   createContext,
   useCallback,
   useContext,
@@ -24,6 +24,10 @@ const DEFAULT_FRAME_CONFIG = {
   hasSidebar: true,
 };
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const AppThreeColumnShellContext = createContext(null);
 
 function joinClassNames(...classNames) {

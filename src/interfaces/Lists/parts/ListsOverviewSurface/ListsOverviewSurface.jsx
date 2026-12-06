@@ -1,8 +1,12 @@
-import { useI18n } from "@/i18n/I18nContext";
+﻿import { useI18n } from "@/i18n/I18nContext";
 import ListsOverviewToolbar from "../ListsOverviewToolbar/ListsOverviewToolbar";
 import ListsOverview from "../ListsOverview/ListsOverview";
 import styles from "../../Lists.module.css";
 
+/**
+ * Exported frontend helper for ListsOverviewSurface.
+ * @returns {*} Module-specific result.
+ */
 export default function ListsOverviewSurface({
   listSearchValue,
   setListSearchValue,

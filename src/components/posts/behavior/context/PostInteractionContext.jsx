@@ -1,5 +1,9 @@
-import { createContext, useCallback, useContext, useMemo } from "react";
+﻿import { createContext, useCallback, useContext, useMemo } from "react";
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const PostInteractionContext = createContext({
   openPostDetail: null,
   openPostMedia: null,

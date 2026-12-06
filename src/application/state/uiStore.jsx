@@ -144,7 +144,7 @@ export function UiStoreProvider({ children }) {
       fontSize,
       setFontSize,
     }),
-    [isAuthenticated, theme, fontSize, setFontSize]
+    [isAuthenticated, setIsAuthenticated, theme, setTheme, fontSize, setFontSize]
   );
 
   return <UiStoreContext.Provider value={value}>{children}</UiStoreContext.Provider>;

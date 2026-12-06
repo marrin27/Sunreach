@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+﻿import { useMemo } from "react";
 
 import { formatAbsoluteTime, formatRelativeTime } from "@/utils/date";
 import { getUserByIdOrHandle } from "@/features/user/repositories/selectors";
@@ -52,6 +52,10 @@ function firstNonEmptyValue(...values) {
  * normalized media pipeline.
  * @param {number} [params.entryIndex=0] Page index passed to `buildMediaItems`.
  * @returns {object} Render model for one post surface.
+ */
+/**
+ * Exported React hook that provides the current module state or behavior.
+ * @returns {Object} Hook state, derived values, and actions where applicable.
  */
 export default function usePostPageModel({
   entity,

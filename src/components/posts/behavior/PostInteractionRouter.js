@@ -1,8 +1,12 @@
-import {
+﻿import {
   createPostBehaviorContract,
   createPostInteractionCapabilities,
 } from "./PostBehaviorContract";
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const POST_INTERACTION_ACTION = {
   card: "card",
   media: "media",
@@ -10,6 +14,10 @@ export const POST_INTERACTION_ACTION = {
   link: "link",
 };
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const POST_INTERACTION_RESULT = {
   openMedia: "OPEN_MEDIA",
   openDetail: "OPEN_DETAIL",

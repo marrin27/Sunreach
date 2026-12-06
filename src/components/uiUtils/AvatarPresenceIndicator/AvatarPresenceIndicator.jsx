@@ -1,9 +1,17 @@
-import styles from "./AvatarPresenceIndicator.module.css";
+﻿import styles from "./AvatarPresenceIndicator.module.css";
 
+/**
+ * Exported frontend helper for VisuallyHidden.
+ * @returns {*} Module-specific result.
+ */
 export function VisuallyHidden({ children }) {
   return <span className={styles.visuallyHidden}>{children}</span>;
 }
 
+/**
+ * Exported frontend helper for AvatarPresenceIndicator.
+ * @returns {*} Module-specific result.
+ */
 export default function AvatarPresenceIndicator({
   children,
   className = "",

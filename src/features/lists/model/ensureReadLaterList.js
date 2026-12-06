@@ -1,3 +1,7 @@
+﻿/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const READ_LATER_LIST_ID = "ver-mas-tarde";
 
 /**

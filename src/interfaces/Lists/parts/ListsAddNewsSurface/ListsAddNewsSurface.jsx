@@ -1,9 +1,13 @@
-import styles from "../../Lists.module.css";
+﻿import styles from "../../Lists.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 import { NewsDetailPanel } from "@/components/posts";
 import { AddNewsToListProvider } from "../../contexts/AddNewsToListContext";
 import AddNewsToListView from "../../AddNewsToList";
 
+/**
+ * Exported frontend helper for ListsAddNewsSurface.
+ * @returns {*} Module-specific result.
+ */
 export default function ListsAddNewsSurface({
   targetList,
   previewNews,

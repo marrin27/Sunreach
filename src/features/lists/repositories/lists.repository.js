@@ -10,6 +10,15 @@ async function requestListMutation(_label, path, options, _details) {
   return request(path, options);
 }
 
+/**
+ * Checks the minimum list contract before normalization.
+ *
+ * This validation distinguishes partial objects or API errors from a real list
+ * that can feed navigation and forms.
+ *
+ * @param {*} list - Candidate received from the backend.
+ * @returns {boolean} `true` when the candidate contains identity and title fields.
+ */
 function isListPayload(list) {
   return isObjectPayload(list) &&
     (typeof list._id === "string" || typeof list.id === "string") &&
@@ -92,6 +101,12 @@ function mapApiListPost(item) {
   };
 }
 
+/**
+ * Loads the overview of every visible list.
+ *
+ * @returns {Promise<Array<Object>>} Lists normalized for the interface.
+ * @throws {Error} When the payload violates the array/item contract.
+ */
 export async function listListsOverview() {
   const payload = await http.get("/lists");
   const isValid =
@@ -105,6 +120,17 @@ export async function listListsOverview() {
   return rawLists.map(mapApiList);
 }
 
+/**
+ * Retrieves one page of posts belonging to a list.
+ *
+ * @param {string} listId - Backend identifier or route id.
+ * @param {Object} [options] - Pagination and sorting options.
+ * @param {"manual"|string} [options.sort="manual"] - Requested sort mode.
+ * @param {number} [options.limit=20] - Maximum page size.
+ * @param {number} [options.skip=0] - Number of skipped elements.
+ * @returns {Promise<Object>} Normalized payload containing an `items` array.
+ * @throws {Error} When the id is missing or the backend contract is invalid.
+ */
 export async function listListPosts(listId, { sort = "manual", limit = 20, skip = 0 } = {}) {
   if (!listId) throw new Error("listId is required");
 
@@ -125,6 +151,17 @@ export async function listListPosts(listId, { sort = "manual", limit = 20, skip 
   };
 }
 
+/**
+ * Retrieves every list page up to the reported item count.
+ *
+ * The API paginates with `skip` and does not expose a stable cursor. This
+ * function preserves backend order and stops on an empty intermediate page,
+ * preventing infinite loops when inconsistent data is returned.
+ *
+ * @param {string} listId - List identifier or slug.
+ * @param {"manual"|string} [sort="manual"] - Requested sort mode.
+ * @returns {Promise<{items:Array<Object>,count:number}>} All posts and the reported count.
+ */
 export async function getAllListPosts(listId, sort = "manual") {
   const firstPage = await listListPosts(listId, { sort, limit: PAGE_SIZE, skip: 0 });
   const items = [...firstPage.items];
@@ -139,6 +176,13 @@ export async function getAllListPosts(listId, sort = "manual") {
   return { items, count };
 }
 
+/**
+ * Creates a private or public list from values validated by the caller.
+ *
+ * @param {Object} [values={}] - Creation form values.
+ * @returns {Promise<Object>} List normalized from the backend response.
+ * @throws {Error} When the title is missing or the response is not a valid list.
+ */
 export async function createList(values = {}) {
   const title = String(values.title ?? values.name ?? "").trim();
   if (!title) throw new Error("List title is required");
@@ -155,24 +199,51 @@ export async function createList(values = {}) {
   return mapApiList(result);
 }
 
+/**
+ * Saves a public list into the user's collections.
+ *
+ * @param {string} listId - List identifier.
+ * @returns {Promise<void>}
+ */
 export async function savePublicList(listId) {
   if (!listId) throw new Error("listId is required");
   const path = `/lists/${encodeURIComponent(listId)}`;
   await requestListMutation("list:save", path, { method: "POST" }, { listId });
 }
 
+/**
+ * Deletes a list owned by the user.
+ *
+ * @param {string} listId - List identifier.
+ * @returns {Promise<void>}
+ */
 export async function removeList(listId) {
   if (!listId) throw new Error("listId is required");
   const path = `/lists/${encodeURIComponent(listId)}`;
   await requestListMutation("list:remove", path, { method: "DELETE" }, { listId });
 }
 
+/**
+ * Adds a post to a list.
+ *
+ * @param {string} listId - Destination list identifier.
+ * @param {string} postId - Public/backend post identifier.
+ * @returns {Promise<void>}
+ */
 export async function addPostToList(listId, postId) {
   if (!listId || !postId) throw new Error("listId and postId are required");
   const path = `/lists/${encodeURIComponent(listId)}/posts/${encodeURIComponent(postId)}`;
   await requestListMutation("post:add", path, { method: "POST" }, { listId, postId });
 }
 
+/**
+ * Updates a post's manual position inside a list.
+ *
+ * @param {string} listId - List identifier.
+ * @param {string} postId - Post identifier.
+ * @param {number} position - Numeric position selected by the caller.
+ * @returns {Promise<void>}
+ */
 export async function updateListPostPosition(listId, postId, position) {
   if (!listId || !postId || !Number.isFinite(position)) {
     throw new Error("listId, postId, and a valid position are required");
@@ -186,6 +257,13 @@ export async function updateListPostPosition(listId, postId, position) {
   );
 }
 
+/**
+ * Removes a post from a list.
+ *
+ * @param {string} listId - List identifier.
+ * @param {string} postId - Post identifier.
+ * @returns {Promise<void>}
+ */
 export async function removePostFromList(listId, postId) {
   if (!listId || !postId) throw new Error("listId and postId are required");
   const path = `/lists/${encodeURIComponent(listId)}/posts/${encodeURIComponent(postId)}`;

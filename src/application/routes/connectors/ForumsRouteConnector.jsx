@@ -1,4 +1,4 @@
-import { Navigate } from "react-router-dom";
+﻿import { Navigate } from "react-router-dom";
 import { useClientLocation, useClientNavigate, useClientParams } from "@/application/routing/clientNavigation";
 import BrowserRouteHost from "@/application/appShell/BrowserRouteHost";
 import { ROUTE_PATHS } from "@/application/routing/paths";
@@ -14,6 +14,10 @@ function useCurrentRoute() {
   };
 }
 
+/**
+ * Exported frontend helper for ForumsRoute.
+ * @returns {*} Module-specific result.
+ */
 export default function ForumsRoute({ mode }) {
   const navigate = useClientNavigate();
   const route = useCurrentRoute();

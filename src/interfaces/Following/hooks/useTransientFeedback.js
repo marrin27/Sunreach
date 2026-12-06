@@ -1,5 +1,9 @@
-import { useCallback, useEffect, useReducer, useRef } from "react";
+﻿import { useCallback, useEffect, useReducer, useRef } from "react";
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const TRANSIENT_FEEDBACK_DURATION_MS = 700;
 
 function buildFeedbackKey(entityId, key) {

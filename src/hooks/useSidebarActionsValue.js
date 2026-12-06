@@ -1,5 +1,9 @@
-import { useMemo } from "react";
+﻿import { useMemo } from "react";
 
+/**
+ * Exported React hook that provides the current module state or behavior.
+ * @returns {Object} Hook state, derived values, and actions where applicable.
+ */
 export function useSidebarActionsValue(handlers) {
   const onNavigate = handlers?.onNavigate;
   const onAddPost = handlers?.onAddPost;

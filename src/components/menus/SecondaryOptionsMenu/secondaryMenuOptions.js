@@ -7,7 +7,7 @@
  *
  * @param {Object} [config={}] - Menu config.
  * @param {string} [config.contentLabel="contenido"] - Content label for i18n params.
- * @param {string} [config.authorLabel="usuario"] - Author label for i18n params.
+ * @param {string} [config.authorLabel="user"] - Author label for i18n params.
  * @param {Function} config.onClose - Menu close handler.
  * @returns {Array<Object>} Secondary menu item definitions.
  */

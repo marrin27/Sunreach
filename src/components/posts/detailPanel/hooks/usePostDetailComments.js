@@ -157,8 +157,9 @@ export function usePostDetailComments({
   const orderedComments = useMemo(() => {
     const base = [...filteredComments];
     if (commentOrder === "top") {
-      // "Top" is intentionally deterministic: reputation first, conversation
-      // activity second, and recencand thest to keep ties stable for users.
+      // "Top" uses deterministic ranking: reputation balance, conversation
+      // activity, and age. The final tie-breaker prevents arbitrary reordering
+      // when two comments have identical metrics.
       return base.sort((a, b) => {
         const aScore = (a.likes ?? 0) - (a.dislikes ?? 0);
         const bScore = (b.likes ?? 0) - (b.dislikes ?? 0);

@@ -153,6 +153,8 @@ export default function useForumsController({
 
   useEffect(() => {
     if (activeForumId && !activeForum && !isResolvingActiveForum) {
+      // A route with an obsolete resolved id must not permanently turn the panel
+      // into an empty state. Clear the selection but preserve the rest of the view.
       setActiveForumId(null);
     }
   }, [activeForum, activeForumId, isResolvingActiveForum, routeIdentity]);

@@ -1,13 +1,29 @@
-import { translateStatic } from "@/i18n/translation";
+﻿import { translateStatic } from "@/i18n/translation";
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const POST_COMPOSER_MODAL_TITLE = "composer.createNewsTitle";
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const POST_COMPOSER_MODAL_ARIA_LABEL = "composer.addNewsAriaLabel";
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const POST_COMPOSER_LIMITS = {
   contentMaxLength: 1000,
   mediaMaxItems: 4,
 };
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const CROP_RATIO_OPTIONS = [
   {
     id: "square",

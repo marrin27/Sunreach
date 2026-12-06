@@ -90,7 +90,7 @@ function PostCommentsContent({
   const onReplyDislike = onReplyDislikeProp ?? threadContext?.onReplyDislike;
   const renderReactionButtons = renderReactionButtonsProp ?? threadContext?.renderReactionButtons;
 
-const contextOpenProfile = usePostProfileAction();
+  const contextOpenProfile = usePostProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
 
   const {

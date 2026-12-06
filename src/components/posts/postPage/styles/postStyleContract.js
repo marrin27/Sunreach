@@ -1,6 +1,10 @@
-import styles from "./PostPageHeader.module.css";
+﻿import styles from "./PostPageHeader.module.css";
 import secondaryMetaStyles from "./PostSecondaryMeta.module.css";
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const headerClasses = {
   container: styles.headerContainer,
   avatarButton: styles.avatarButton,
@@ -14,12 +18,20 @@ export const headerClasses = {
   forumRoleBadge: styles.forumRoleBadge,
 };
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const avatarClasses = {
   avatarClassName: styles.avatar,
   avatarImageClassName: styles.avatarImage,
   avatarInitialsClassName: styles.avatarInitials,
 };
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const secondaryMetaClasses = {
   row: secondaryMetaStyles.row,
   statusGroup: secondaryMetaStyles.statusGroup,
@@ -27,6 +39,10 @@ export const secondaryMetaClasses = {
   pages: secondaryMetaStyles.pages,
 };
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const postStyleContract = {
   headerClasses,
   avatarClasses,

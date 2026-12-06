@@ -8,6 +8,11 @@ import { getEnv } from "@/config/env";
 const DEFAULT_BASE_URL = "http://localhost:8000/api/v1";
 const DEFAULT_TIMEOUT = 15000;
 
+/**
+ * HTTP and API error carrying status and response context.
+ *
+ * @augments Error
+ */
 export class HttpRequestError extends Error {
   constructor(message, { status = 0, payload = null, response = null } = {}) {
     super(message);
@@ -185,6 +190,15 @@ const httpClient = {
 
 let refreshPromise = null;
 
+/**
+ * Renews the session through the HTTP-only cookie and persists the received
+ * access token. The session is cleared if the server rejects refresh or does
+ * not return a usable token.
+ *
+ * @param {number} timeout Refresh timeout in milliseconds.
+ * @returns {Promise<string>} Renewed access token.
+ * @throws {HttpRequestError} When refresh fails or the response is invalid.
+ */
 async function refreshClientAuthSession(timeout) {
   const response = await withTimeout(
     fetch(`${getApiBaseUrl()}/auth/refresh`, {
@@ -217,6 +231,13 @@ async function refreshClientAuthSession(timeout) {
   return payload.accessToken;
 }
 
+/**
+ * Deduplicates concurrent renewals. Multiple 401 responses share one refresh
+ * promise, and each original request retries exactly once.
+ *
+ * @param {number} timeout Shared refresh timeout.
+ * @returns {Promise<string>} Renewed access token.
+ */
 function refreshClientAuthSessionOnce(timeout) {
   if (!refreshPromise) {
     refreshPromise = refreshClientAuthSession(timeout).finally(() => {
@@ -226,6 +247,15 @@ function refreshClientAuthSessionOnce(timeout) {
   return refreshPromise;
 }
 
+/**
+ * Executes an authenticated request with timeout handling, JSON serialization,
+ * and a single session refresh attempt after a 401 response.
+ *
+ * @param {string} path Relative API path or absolute URL.
+ * @param {Object} [config] Request configuration.
+ * @returns {Promise<Response>} Successful HTTP response.
+ * @throws {HttpRequestError} On timeout, HTTP failure, or invalid JSON.
+ */
 export async function request(path, { method = "GET", headers = {}, body, timeout, auth = true, _retry = false } = {}) {
   const url = path.startsWith("http") ? path : `${getApiBaseUrl()}${path}`;
   const hasBody = body !== undefined && body !== null;
@@ -268,6 +298,12 @@ export async function request(path, { method = "GET", headers = {}, body, timeou
   });
 }
 
+/**
+ * Bootstraps an authenticated browser session through the refresh cookie.
+ *
+ * @param {number} [timeout=DEFAULT_TIMEOUT] Refresh timeout in milliseconds.
+ * @returns {Promise<boolean>} `true` after a valid session is persisted.
+ */
 export async function bootstrapClientAuthSession(timeout = DEFAULT_TIMEOUT) {
   await refreshClientAuthSessionOnce(timeout);
   return true;

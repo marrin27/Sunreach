@@ -13,6 +13,9 @@ import { buildHomePostPath, buildSearchResultsPath } from "@/application/routing
 import AppBootSplash from "@/application/AppBootSplash";
 import PostEntityRouteHost from "@/application/routes/connectors/PostEntityRouteHostConnector";
 
+// Views are lazy-loaded to separate complete screens and load the base shell
+// early. `_Standalone` routes receive their own parameters so they can work
+// inside React Router without depending on the browser route host.
 const HomeViewRoute = lazy(() => import("@/application/routes/HomeRoute"));
 const HomeViewRouteStandalone = lazy(() =>
   import("@/application/routes/HomeRoute").then((module) => ({ default: module.HomeViewRouteStandalone }))
@@ -253,6 +256,15 @@ class AppRouteErrorBoundary extends React.Component {
   }
 }
 
+/**
+ * Top-level React Router composition for the application.
+ *
+ * Routes are split between standalone lazy views, the persistent app shell,
+ * and canonical post entity/media resolution. An error boundary isolates
+ * route-render failures from the rest of the shell.
+ *
+ * @returns {import("react").ReactElement} Application route tree.
+ */
 export default function AppRouter() {
   const location = useLocation();
 

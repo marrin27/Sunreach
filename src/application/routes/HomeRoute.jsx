@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file Application route for HomePage.
  */
 import HomePage from "@/interfaces/Home";
@@ -30,10 +30,18 @@ scope={{
   );
 }
 
+/**
+ * Exported frontend helper for HomeViewRouteStandalone.
+ * @returns {*} Module-specific result.
+ */
 export function HomeViewRouteStandalone({ pathname = HOME_PATH, tab } = {}) {
   return <HomeViewRouteView pathname={pathname} tab={tab} />;
 }
 
+/**
+ * Exported frontend helper for HomeRoute.
+ * @returns {*} Module-specific result.
+ */
 export default function HomeRoute() {
   return <HomeViewRouteStandalone />;
 }

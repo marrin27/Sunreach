@@ -18,6 +18,18 @@ import {
  * The image is panned underneath the frame, zoomed as needed, and constrained
  * to always cover the crop area. Confirming returns crop pixels for the
  * original image dimensions.
+ *
+ * @param {Object} props Component props.
+ * @param {boolean} props.isOpen Whether the crop dialog is open.
+ * @param {string} props.previewUrl Image preview URL.
+ * @param {string} props.name Accessible/source name for the image.
+ * @param {Array<Object>} [props.aspectOptions=[]] Available crop ratios.
+ * @param {Object|null} [props.autoOption=null] Initially selected ratio.
+ * @param {"rect"|"circle"} [props.selectionShape="rect"] Crop frame shape.
+ * @param {string} [props.title] Optional dialog title.
+ * @param {Function} props.onConfirm Returns normalized crop data.
+ * @param {Function} props.onClose Closes the dialog.
+ * @returns {import("react").ReactElement|null} Crop dialog or null.
  */
 
 export default function MediaCropModal({

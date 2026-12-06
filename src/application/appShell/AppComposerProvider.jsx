@@ -4,6 +4,19 @@ import PostComposerModal from "@/components/modals/PostComposerModal";
 
 const AppComposerContext = createContext(null);
 
+/**
+ * Owns global post-composer modal state and publishing callbacks.
+ *
+ * Shells and route adapters open the same composer instance instead of
+ * mounting independent drafts, allowing preset posts, forum constraints, and
+ * available audiences to be supplied dynamically.
+ *
+ * @param {Object} props Provider props.
+ * @param {import("react").ReactNode} props.children Descendant components.
+ * @param {Object|null} props.currentUser Authenticated user used by the composer.
+ * @param {Function} props.onPublish Publish callback.
+ * @returns {import("react").ReactElement} Composer context provider and modal.
+ */
 export function AppComposerProvider({ children, currentUser, onPublish }) {
   const [isComposerOpen, setIsComposerOpen] = useState(false);
   const [composerPreset, setComposerPreset] = useState(null);
@@ -65,6 +78,12 @@ export function AppComposerProvider({ children, currentUser, onPublish }) {
   );
 }
 
+/**
+ * Reads the shared app composer state and actions.
+ *
+ * @returns {Object} Composer context value.
+ * @throws {Error} When used outside `AppComposerProvider`.
+ */
 export function useAppComposer() {
   const ctx = useContext(AppComposerContext);
   if (!ctx) {

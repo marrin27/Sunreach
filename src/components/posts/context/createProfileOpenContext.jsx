@@ -1,4 +1,4 @@
-import { createCascadingActionContext } from "./createCascadingActionContext";
+﻿import { createCascadingActionContext } from "./createCascadingActionContext";
 
 /**
  * Factory for creating specialized profile opening contexts.
@@ -34,6 +34,10 @@ import { createCascadingActionContext } from "./createCascadingActionContext";
  *     </button>
  *   );
  * }
+ */
+/**
+ * Exported frontend helper for createProfileOpenContext.
+ * @returns {*} Module-specific result.
  */
 export function createProfileOpenContext() {
   const {

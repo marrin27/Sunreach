@@ -57,7 +57,7 @@ const {
 const buildRatioValue = (ratio) => ratio.width / ratio.height;
 
 /**
- * Builds the displaand thebel stored with normalized media metadata.
+ * Builds the ratio label stored with normalized media metadata.
  *
  * @param {Object} ratio - Ratio descriptor.
  * @returns {string} Ratio label.

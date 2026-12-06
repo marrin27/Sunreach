@@ -9,6 +9,20 @@ function isMongoObjectId(value) {
   return /^[a-f0-9]{24}$/i.test(String(value ?? "").trim());
 }
 
+/**
+ * Resolves Profile page identity and derives the complete profile read model.
+ *
+ * The hook combines route/query identity, local fallback projections, and a
+ * backend profile load. It also derives ownership, reputation, tags, menu items,
+ * loading/error state, and retry behavior for the Profile page and its header.
+ *
+ * @param {Object} options Hook inputs.
+ * @param {string|null} options.profileHandle Public profile handle.
+ * @param {string|null} options.profileUserId Backend user id, when available.
+ * @param {Object|null} options.fallbackProfile Route-provided fallback projection.
+ * @param {Function} options.showFeedback Feedback dispatcher.
+ * @returns {Object} Resolved identity and profile-derived page state.
+ */
 export default function useProfileDerivedData({
   profileHandle,
   profileUserId,

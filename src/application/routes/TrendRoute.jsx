@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file Application route for TrendPage.
  */
 import TrendDetailPage from "@/interfaces/Explore/TrendDetail";
@@ -44,6 +44,10 @@ export function TrendViewRouteView({ trendId, onCloseTrend } = {}) {
   );
 }
 
+/**
+ * Exported frontend helper for TrendViewRouteStandalone.
+ * @returns {*} Module-specific result.
+ */
 export function TrendViewRouteStandalone({ trendId, search = "", onNavigatePath } = {}) {
   const handleCloseTrend = () => {
     onNavigatePath?.(resolveTrendReturnPath(search));

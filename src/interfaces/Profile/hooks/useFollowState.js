@@ -1,21 +1,5 @@
 import { useCallback, useEffect, useReducer } from "react";
 
-
-/**
- * Manages follow and notification state for a single Profile page.
- *
- * Notifications remember their last enabled value while the user is following.
- * Unfollowing disables notifications but stores the preference so following the
- * same profile again can restore it.
- *
- * State is owned by a single reducer so there is exactly one writer for the
- * follow/notification preference — no shared mutable ref that can race between
- * effects and handlers.
- *
- * @param {boolean} [profileInitialFollowing=false] - Initial follow state.
- * @param {boolean} [profileNotificationsEnabled=false] - Initial notifications state.
- * @returns {Object} Follow state, notification state, confirmation state, and handlers.
- */
 const initialState = (profileInitialFollowing, profileNotificationsEnabled) => ({
   isFollowing: Boolean(profileInitialFollowing),
   notificationsEnabled: Boolean(profileNotificationsEnabled),
@@ -54,6 +38,17 @@ function followReducer(state, action) {
   }
 }
 
+/**
+ * Manages follow and notification state for a single Profile page.
+ *
+ * Notifications remember their last enabled value while the user is following.
+ * Unfollowing disables notifications but stores the preference so following the
+ * same profile again can restore it. State is owned by one reducer.
+ *
+ * @param {boolean} [profileInitialFollowing=false] Initial follow state.
+ * @param {boolean} [profileNotificationsEnabled=false] Initial notifications state.
+ * @returns {Object} Follow state, confirmation state, and handlers.
+ */
 export function useFollowState(profileInitialFollowing = false, profileNotificationsEnabled = false) {
   const [state, dispatch] = useReducer(
     followReducer,

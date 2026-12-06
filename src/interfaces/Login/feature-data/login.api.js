@@ -1,8 +1,12 @@
-import { normalizeUserShape } from "@/contracts";
+﻿import { normalizeUserShape } from "@/contracts";
 import http from "@/api/httpClient";
 
 const MIN_PASSWORD_LENGTH = 8;
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const LOGIN_ERROR_KEYS = {
   emptyFields: "login.errors.emptyFields",
   invalidCredentials: "login.errors.invalidCredentials",

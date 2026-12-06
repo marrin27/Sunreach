@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+﻿import { useMemo } from "react";
 
 import { useI18n } from "@/i18n/I18nContext";
 import PostPage from "../../../postPage/PostPage";
@@ -58,6 +58,10 @@ import { secondaryMetaClasses } from "../../../postPage/styles/postStyleContract
  * @param {Function} [props.onDeletePostItemVote] Vote removal.
  * @param {Function} [props.onRepostPostItem] Repost mutation.
  * @returns {import("react").ReactElement|null} Post detail row.
+ */
+/**
+ * Exported frontend helper for PostDetailRow.
+ * @returns {*} Module-specific result.
  */
 export default function PostDetailRow({
   news,

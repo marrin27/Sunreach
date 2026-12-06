@@ -125,6 +125,9 @@ export function usePostDetailComposer({
       return;
     }
 
+    // A comment is optimistic from the UI: when no async callback is supplied,
+    // create a session-local comment and update the entity once. When a callback
+    // exists, it owns persistence and supplies the canonical comment shape.
     setIsSubmittingInlineComment(true);
     try {
       let newComment = null;

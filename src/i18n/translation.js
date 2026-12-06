@@ -1,11 +1,19 @@
-import { DEFAULT_LOCALE, i18nResources } from "./resources";
+﻿import { DEFAULT_LOCALE, i18nResources } from "./resources";
 
+/**
+ * Exported frontend helper for getNestedValue.
+ * @returns {*} Module-specific result.
+ */
 export function getNestedValue(target, key) {
   return String(key)
     .split(".")
     .reduce((current, chunk) => (current && chunk in current ? current[chunk] : undefined), target);
 }
 
+/**
+ * Exported frontend helper for interpolate.
+ * @returns {*} Module-specific result.
+ */
 export function interpolate(message, params = {}) {
   return String(message).replace(/\{\{\s*(\w+)\s*\}\}/g, (_, key) => params[key] ?? "");
 }

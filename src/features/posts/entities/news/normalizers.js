@@ -1,4 +1,4 @@
-import { resolvePublishedAt } from "@/contracts/dateResolution";
+﻿import { resolvePublishedAt } from "@/contracts/dateResolution";
 import {
   DEFAULT_NEWS_REPUTATION_STATUS,
   isCompletedReputationStatus,
@@ -6,6 +6,10 @@ import {
 } from "./reputationStatus";
 
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const NEWS_REFERENCE_DATE = "2024-10-18T12:00:00.000Z";
 
 const MINUTE_MS = 60 * 1000;

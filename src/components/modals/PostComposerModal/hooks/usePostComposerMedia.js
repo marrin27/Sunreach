@@ -104,6 +104,8 @@ export default function usePostComposerMedia({
       const uploadedFiles = uploadResults.filter(Boolean);
 
       updateComposerEntry((draft) => {
+        // Media validation may yield several valid files at once, but draft
+        // state must still enforce the same item limit as the rendered composer.
         const remainingSlots = Math.max(0, POST_COMPOSER_LIMITS.mediaMaxItems - draft.mediaItems.length);
         const filesToInclude = uploadedFiles.slice(0, remainingSlots);
 

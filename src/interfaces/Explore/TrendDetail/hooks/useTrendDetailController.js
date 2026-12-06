@@ -1,4 +1,4 @@
-import {
+﻿import {
   useEffect,
   useMemo,
   useRef,
@@ -29,6 +29,10 @@ import { ROUTE_PATHS } from "@/application/routing/paths";
 import { createTrendDetailPostBehaviorContract } from "../adapters/trendDetailPostAdapter";
 import { formatRelativeTime } from "@/utils/date";
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const TREND_DETAIL_CONVERSATION_TABS = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },
   { id: "recent", label: translateStatic("tabs.recent", {}, "Recent") },

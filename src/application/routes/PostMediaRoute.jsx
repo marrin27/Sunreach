@@ -6,6 +6,15 @@ import { sanitizeNonMediaReturnPath } from "@/application/navigation/bridges/pos
 import { ROUTE_PATHS } from "@/application/routing/paths";
 import NotFoundPage from "@/interfaces/NotFound";
 
+/**
+ * Resolves a canonical post media route and renders the media browser.
+ *
+ * @param {Object} props Route props.
+ * @param {string} props.scope User or forum route scope.
+ * @param {Object} props.params Canonical route parameters.
+ * @param {Object} [props.searchParams={}] Preserved navigation query state.
+ * @returns {import("react").ReactElement|null} Media browser or not-found state.
+ */
 export default function PostMediaRoute({ scope, params, searchParams }) {
   const resolvedSearchParams = searchParams ?? {};
   const ownerSlug = params?.ownerSlug;

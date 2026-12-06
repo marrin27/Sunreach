@@ -1,5 +1,9 @@
-import styles from "./EditorPatterns.module.css";
+﻿import styles from "./EditorPatterns.module.css";
 
+/**
+ * Exported frontend helper for EditorFieldHeader.
+ * @returns {*} Module-specific result.
+ */
 export function EditorFieldHeader({ label, children, className = "" }) {
   return (
     <div className={`${styles.fieldLabelRow} ${className}`.trim()}>
@@ -9,6 +13,10 @@ export function EditorFieldHeader({ label, children, className = "" }) {
   );
 }
 
+/**
+ * Exported frontend helper for EditorAddButton.
+ * @returns {*} Module-specific result.
+ */
 export function EditorAddButton({ children, onClick, disabled = false }) {
   return (
     <button
@@ -23,22 +31,42 @@ export function EditorAddButton({ children, onClick, disabled = false }) {
   );
 }
 
+/**
+ * Exported frontend helper for EditorEditableList.
+ * @returns {*} Module-specific result.
+ */
 export function EditorEditableList({ children }) {
   return <ul className={styles.editableList}>{children}</ul>;
 }
 
+/**
+ * Exported frontend helper for EditorEditableItem.
+ * @returns {*} Module-specific result.
+ */
 export function EditorEditableItem({ children }) {
   return <li className={styles.editableItem}>{children}</li>;
 }
 
+/**
+ * Exported frontend helper for EditorEditableInput.
+ * @returns {*} Module-specific result.
+ */
 export function EditorEditableInput(props) {
   return <input {...props} className={`${styles.editableInput} ${props.className ?? ""}`.trim()} />;
 }
 
+/**
+ * Exported frontend helper for EditorEditableActions.
+ * @returns {*} Module-specific result.
+ */
 export function EditorEditableActions({ children }) {
   return <div className={styles.editableActions}>{children}</div>;
 }
 
+/**
+ * Exported frontend helper for EditorRemoveButton.
+ * @returns {*} Module-specific result.
+ */
 export function EditorRemoveButton({ label, onClick }) {
   return (
     <button type="button" className={styles.removeItemButton} onClick={onClick} aria-label={label}>
@@ -47,10 +75,18 @@ export function EditorRemoveButton({ label, onClick }) {
   );
 }
 
+/**
+ * Exported frontend helper for EditorEmptyMessage.
+ * @returns {*} Module-specific result.
+ */
 export function EditorEmptyMessage({ children, as: Component = "li" }) {
   return <Component className={styles.editableEmpty}>{children}</Component>;
 }
 
+/**
+ * Exported frontend helper for EditorMediaSection.
+ * @returns {*} Module-specific result.
+ */
 export function EditorMediaSection({ children, fullBleed = false, className = "", ariaLabel }) {
   const classNames = [
     styles.mediaEditor,
@@ -67,10 +103,18 @@ export function EditorMediaSection({ children, fullBleed = false, className = ""
   );
 }
 
+/**
+ * Exported frontend helper for EditorMediaStage.
+ * @returns {*} Module-specific result.
+ */
 export function EditorMediaStage({ children }) {
   return <div className={styles.mediaPreviewStage}>{children}</div>;
 }
 
+/**
+ * Exported frontend helper for EditorCoverUpload.
+ * @returns {*} Module-specific result.
+ */
 export function EditorCoverUpload({
   previewUrl,
   previewAlt,
@@ -113,6 +157,10 @@ export function EditorCoverUpload({
   );
 }
 
+/**
+ * Exported frontend helper for EditorAvatarUploadButton.
+ * @returns {*} Module-specific result.
+ */
 export function EditorAvatarUploadButton({ onRequestFile, fileInputRef, onFileChange, actionLabel }) {
   return (
     <>

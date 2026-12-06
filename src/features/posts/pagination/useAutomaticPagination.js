@@ -16,6 +16,18 @@ function resolveRoot(root) {
  * The hook is intentionally UI-agnostic: consumers render the sentinel where
  * the next page should begin, and provide the backend-backed `loadNextPage`.
  */
+/**
+ * Cursor pagination hook for intersection-observer sentinels.
+ *
+ * @param {Object} [options] Pagination options.
+ * @param {boolean} [options.enabled=true] Whether observation is enabled.
+ * @param {boolean} [options.hasMore=false] Whether another page exists.
+ * @param {boolean} [options.isLoading=false] Whether a page is in flight.
+ * @param {string|null} [options.cursor=null] Cursor passed to the loader.
+ * @param {Function} options.loadNextPage Loader receiving `{ cursor }`.
+ * @param {HTMLElement|Object|Function|null} [options.root=null] Observer root.
+ * @returns {Object} Sentinel ref, manual loader, and guard reset.
+ */
 export default function useAutomaticPagination({
   enabled = true,
   hasMore = false,

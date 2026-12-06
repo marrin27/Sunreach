@@ -34,6 +34,8 @@ function buildSavedUser(profile, editableProfile) {
   const { avatarPreview, coverPreview, avatarFile, coverFile, ...profileFields } = editableProfile;
   const shouldUploadMedia = typeof fetch === "function";
   if (shouldUploadMedia && (avatarFile || coverFile)) {
+    // Upload avatar and cover independently and merge their final URLs only
+    // after both promises settle, so a later save cannot publish partial media.
     return Promise.all([
       avatarFile ? uploadMediaFile(avatarFile) : Promise.resolve(null),
       coverFile ? uploadMediaFile(coverFile) : Promise.resolve(null),

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * App-layer media normalization utilities.
  *
  * Pure functions for normalizing post media items and building viewer media
@@ -62,6 +62,10 @@ function isSameMedia(first, second) {
   return firstIdentity !== null && firstIdentity === getMediaIdentity(second);
 }
 
+/**
+ * Exported frontend helper for resolveMediaUrl.
+ * @returns {*} Module-specific result.
+ */
 export function resolveMediaUrl(candidate) {
   if (!isObject(candidate)) {
     throw new Error("Media candidate must be an object with a `url` field");
@@ -74,6 +78,10 @@ export function resolveMediaUrl(candidate) {
   return candidate.url;
 }
 
+/**
+ * Exported frontend helper for normalizeMediaItem.
+ * @returns {*} Module-specific result.
+ */
 export function normalizeMediaItem(candidate, options = {}) {
   const { defaultAlt = "Contenido adjunto", id } = options;
 
@@ -100,6 +108,10 @@ export function normalizeMediaItem(candidate, options = {}) {
   };
 }
 
+/**
+ * Exported frontend helper for normalizeMediaCollection.
+ * @returns {*} Module-specific result.
+ */
 export function normalizeMediaCollection(input, options = {}) {
   const { idFactory } = options;
   const mediaItems = Array.isArray(input) ? input : input ? [input] : [];
@@ -118,6 +130,10 @@ export function normalizeMediaCollection(input, options = {}) {
     .filter(Boolean);
 }
 
+/**
+ * Exported frontend helper for buildInlineMediaItems.
+ * @returns {*} Module-specific result.
+ */
 export function buildInlineMediaItems(entry, entryIndex = 0) {
   if (!entry) return [];
 
@@ -164,6 +180,10 @@ export function buildInlineMediaItems(entry, entryIndex = 0) {
   return items;
 }
 
+/**
+ * Exported frontend helper for buildAggregatedViewerMediaItems.
+ * @returns {*} Module-specific result.
+ */
 export function buildAggregatedViewerMediaItems(targetNews) {
   if (!targetNews) return [];
 

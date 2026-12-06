@@ -98,6 +98,12 @@ function resolveVoteValue(value) {
   return numericValue;
 }
 
+/**
+ * Normalizes a vote or repost response into the shared reaction shape.
+ *
+ * @param {Object} [payload={}] Backend reaction payload.
+ * @returns {Object} Reaction identity and value fields.
+ */
 export function normalizePostReactionResponse(payload = {}) {
   return {
     postId: payload?.postId ?? null,
@@ -110,6 +116,14 @@ export function normalizePostReactionResponse(payload = {}) {
   };
 }
 
+/**
+ * Sets or updates a post vote.
+ *
+ * @param {Object} [options={}] Route identity and vote options.
+ * @param {number} options.value Supported vote value: `1` or `-1`.
+ * @returns {Promise<Object>} Normalized reaction response.
+ * @throws {Error} When the route or vote value is invalid.
+ */
 export async function votePostItem(options = {}) {
   const routeParams = resolveRouteParams(options);
   const safeValue = resolveVoteValue(options.value);
@@ -121,6 +135,12 @@ export async function votePostItem(options = {}) {
   return normalizePostReactionResponse(payload);
 }
 
+/**
+ * Removes the current user's vote from a post.
+ *
+ * @param {Object} [options={}] Canonical route and entity options.
+ * @returns {Promise<Object>} Locally normalized cleared-vote response.
+ */
 export async function deletePostItemVote(options = {}) {
   const routeParams = resolveRouteParams(options);
 
@@ -134,6 +154,12 @@ export async function deletePostItemVote(options = {}) {
   });
 }
 
+/**
+ * Adds or toggles a repost through the canonical post route.
+ *
+ * @param {Object} [options={}] Canonical route and entity options.
+ * @returns {Promise<Object>} Normalized backend reaction response.
+ */
 export async function repostPostItem(options = {}) {
   const routeParams = resolveRouteParams(options);
 

@@ -3,12 +3,27 @@ import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 import { adaptPostComment } from "./postCommentAdapter";
 import { recordHistoryView } from "@/features/history/repositories/history.repository";
 
+// Deduplicate detail resolution for the same canonical route. Cards and
+// panels can request the same entity concurrently before the first response
+// has reached a loading UI state.
 const pendingPostDetailRequests = new Map();
 
+/**
+ * Trims route segment values before URL construction.
+ *
+ * @param {*} value - Raw route segment.
+ * @returns {string} Trimmed string.
+ */
 function normalizeRouteSegment(value) {
   return String(value ?? "").trim();
 }
 
+/**
+ * Builds the backend detail-resolution path for canonical route segments.
+ *
+ * @param {Object} [options] Canonical route segments.
+ * @returns {string|null} Encoded resolver path or null for incomplete routes.
+ */
 function buildPostDetailPath({ scope, ownerSlug, postType, publicId } = {}) {
   const safeScope = normalizeRouteSegment(scope);
   const safeOwnerSlug = normalizeRouteSegment(ownerSlug);
@@ -22,6 +37,17 @@ function buildPostDetailPath({ scope, ownerSlug, postType, publicId } = {}) {
   return `/posts/${encodeURIComponent(safeScope)}/${encodeURIComponent(safeOwnerSlug)}/${encodeURIComponent(safePostType)}/${encodeURIComponent(safePublicId)}`;
 }
 
+/**
+ * Adapts a backend detail envelope into the UI entity contract.
+ *
+ * It also attaches route parameters and parent-comment pagination metadata
+ * without requiring downstream detail components to reconstruct that state.
+ *
+ * @param {Object} [data={}] Backend detail payload.
+ * @param {Object} [routeParams={}] Route segments used to open the entity.
+ * @returns {{entityType:string,entity:Object}} Normalized detail result.
+ * @throws {Error} When the payload does not contain a usable post item.
+ */
 function adaptPostDetailResponse(data = {}, routeParams = {}) {
   const item = data?.item;
   if (!item || typeof item !== "object") {

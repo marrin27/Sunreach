@@ -24,6 +24,13 @@ import { resolvePublishedAt } from "@/contracts/dateResolution";
  * @param {Function} [props.onClose] Close callback.
  * @param {Function} [props.onSubmit] Submit callback.
  * @param {Object} [props.news] Target news/opinion-shaped entity.
+ * @param {Function} [props.onOpenProfile] Profile navigation callback.
+ * @param {boolean} [props.allowContribution=true] Whether contribution mode is available.
+ * @param {boolean} [props.showComposerAttachments=false] Whether attachment controls appear.
+ * @param {Array<Object>} [props.stanceOptions=[]] Opinion stance choices.
+ * @param {string|null} [props.stanceValue=null] Current stance id.
+ * @param {Function} [props.onStanceChange] Stance change callback.
+ * @param {"comments"|"contribution"} [props.initialMode="comments"] Initial composer mode.
  * @returns {JSX.Element|null}
  */
 export default function ReplyModal({

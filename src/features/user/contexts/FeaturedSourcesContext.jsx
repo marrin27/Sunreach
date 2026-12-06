@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+﻿import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 import { listFeaturedSources } from "../repositories";
 
@@ -12,6 +12,10 @@ function loadFeaturedSourcesOnce() {
   return featuredSourcesRequest;
 }
 
+/**
+ * Exported frontend helper for FeaturedSourcesProvider.
+ * @returns {*} Module-specific result.
+ */
 export function FeaturedSourcesProvider({ children }) {
   const [state, setState] = useState({ featuredSources: [], error: false });
 
@@ -45,6 +49,10 @@ export function FeaturedSourcesProvider({ children }) {
   );
 }
 
+/**
+ * Exported React hook that provides the current module state or behavior.
+ * @returns {Object} Hook state, derived values, and actions where applicable.
+ */
 export function useSharedFeaturedSources() {
   return useContext(FeaturedSourcesContext);
 }

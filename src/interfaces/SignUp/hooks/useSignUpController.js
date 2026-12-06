@@ -33,7 +33,7 @@ export function useSignUpController({ onSignUp, onNavigateToLogin } = {}) {
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
 
-  // Validaciones locales para feedback en tiempo real
+  // Run local validation for real-time field feedback.
   const handleValidation = useMemo(
     () => (handle ? validateHandle(handle) : { valid: true }),
     [handle]
@@ -57,7 +57,7 @@ export function useSignUpController({ onSignUp, onNavigateToLogin } = {}) {
     [password, passwordConfirm]
   );
 
-  // Check if the form is valid for submission
+  // Check all fields and password agreement before enabling submission.
   const canSubmit = useMemo(
     () =>
       Boolean(

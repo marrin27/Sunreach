@@ -108,6 +108,9 @@ const contextOpenProfile = usePostProfileAction();
       return;
     }
 
+    // This state preserves the post origin and position within a page. It gives
+    // navigation and selection callbacks enough context to distinguish news,
+    // opinion, and page-owned media.
     const derivedOrigin =
       currentItem.origin ??
       (currentItem.pageId != null || currentItem.pageIndex != null ? "page" : "news");

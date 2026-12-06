@@ -1,4 +1,4 @@
-import { REPUTATION_SEVERITY } from "../reputationSeverity";
+﻿import { REPUTATION_SEVERITY } from "../reputationSeverity";
 
 /**
  * Canonical news reputation statuses.
@@ -32,10 +32,18 @@ export const NEWS_REPUTATION_STATUS = Object.freeze({
   UNAVAILABLE: "unavailable",
 });
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const NEWS_REPUTATION_STATUS_VALUES = Object.freeze(
   Object.values(NEWS_REPUTATION_STATUS)
 );
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const DEFAULT_NEWS_REPUTATION_STATUS = NEWS_REPUTATION_STATUS.PENDING;
 
 /**

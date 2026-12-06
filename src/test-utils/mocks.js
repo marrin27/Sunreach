@@ -1,3 +1,7 @@
+﻿/**
+ * Exported frontend helper for createMockPostBehaviorContract.
+ * @returns {*} Module-specific result.
+ */
 export function createMockPostBehaviorContract(overrides = {}) {
   return {
     onOpenDetail: jest.fn(),
@@ -6,6 +10,10 @@ export function createMockPostBehaviorContract(overrides = {}) {
   };
 }
 
+/**
+ * Exported frontend helper for createMockAppShell.
+ * @returns {*} Module-specific result.
+ */
 export function createMockAppShell(overrides = {}) {
   return {
     onNavigateSection: jest.fn(),
@@ -16,6 +24,10 @@ export function createMockAppShell(overrides = {}) {
   };
 }
 
+/**
+ * Exported frontend helper for createMockSearchContext.
+ * @returns {*} Module-specific result.
+ */
 export function createMockSearchContext(overrides = {}) {
   return {
     searchValue: "",

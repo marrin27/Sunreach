@@ -1,6 +1,10 @@
-import { translateStatic } from "@/i18n/translation";
+﻿import { translateStatic } from "@/i18n/translation";
 import { toPublishedTimestamp } from "@/contracts/dateResolution";
 
+/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const SEARCH_RESULT_TABS = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },
   { id: "recent", label: translateStatic("tabs.recent", {}, "Recent") },

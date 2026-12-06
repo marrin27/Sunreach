@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+﻿import { useCallback } from "react";
 
 import useConfirmAction from "@/hooks/useConfirmAction";
 import { useI18n } from "@/i18n/I18nContext";
@@ -35,6 +35,10 @@ import { buildListPath } from "@/application/routing/viewPaths";
  * @param {Function} params.cancelBulkDelete Leaves bulk-delete mode.
  * @returns {object} Confirmation state and mutation handlers used by Lists
  * detail views.
+ */
+/**
+ * Exported React hook that provides the current module state or behavior.
+ * @returns {Object} Hook state, derived values, and actions where applicable.
  */
 export default function useListsDetailActions({
   activeListId,

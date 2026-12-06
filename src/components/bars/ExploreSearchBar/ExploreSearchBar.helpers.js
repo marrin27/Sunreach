@@ -1,3 +1,7 @@
+﻿/**
+ * Exported shared constant used by frontend consumers.
+ * @type {*}
+ */
 export const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
 
 /**

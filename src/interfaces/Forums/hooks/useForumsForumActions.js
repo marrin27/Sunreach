@@ -1,8 +1,12 @@
-import { useCallback } from "react";
+﻿import { useCallback } from "react";
 
 import { canWriteForums, getForumMemberLimit, moderateForumMember, setForumMemberRole, toggleForumMembership, transferForumAdmin } from "@/features/forums/repositories";
 import { useI18n } from "@/i18n/I18nContext";
 
+/**
+ * Exported React hook that provides the current module state or behavior.
+ * @returns {Object} Hook state, derived values, and actions where applicable.
+ */
 export default function useForumsForumActions({
   currentUserHandle,
   setForumContentVersion,

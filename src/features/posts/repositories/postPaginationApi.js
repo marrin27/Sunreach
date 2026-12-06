@@ -13,6 +13,13 @@ import {
 } from "../pagination";
 import { buildPostDetailPath } from "./postDetailApi";
 
+/**
+ * Appends normalized cursor and limit query parameters.
+ *
+ * @param {string} path - API path.
+ * @param {Object} [options] - Pagination options.
+ * @returns {string} Path with an optional query string.
+ */
 function appendCursorParams(path, { cursor, limit } = {}) {
   const params = new URLSearchParams();
   const safeCursor = normalizeCursor(cursor);
@@ -73,6 +80,12 @@ function buildPostCommentRepliesPath(routeParams = {}, commentId, options = {}) 
   });
 }
 
+/**
+ * Loads one public post feed page.
+ *
+ * @param {Object} [options] Feed and pagination options.
+ * @returns {Promise<{items:Array<Object>,nextCursor:string|null,hasMore:boolean}>}
+ */
 export async function fetchPostPage(options = {}) {
   const data = await http.get(buildPostListPath(options));
   const publicData = Array.isArray(data?.items)
@@ -82,6 +95,13 @@ export async function fetchPostPage(options = {}) {
   return { ...page, items: filterPublicPosts(page.items) };
 }
 
+/**
+ * Loads one page of parent comments for a canonical post route.
+ *
+ * @param {Object} [routeParams={}] Canonical post route parameters.
+ * @param {Object} [options={}] Cursor and limit options.
+ * @returns {Promise<{items:Array<Object>,nextCursor:string|null,hasMore:boolean}>}
+ */
 export async function fetchPostParentCommentsPage(routeParams = {}, options = {}) {
   const path = buildPostCommentsPath(routeParams, options);
   if (!path) {
@@ -92,6 +112,14 @@ export async function fetchPostParentCommentsPage(routeParams = {}, options = {}
   return normalizePaginatedResponse(data, adaptPostComment);
 }
 
+/**
+ * Loads one page of replies for a specific parent comment.
+ *
+ * @param {Object} [routeParams={}] Canonical post route parameters.
+ * @param {string|number} commentId Parent comment id.
+ * @param {Object} [options={}] Cursor and limit options.
+ * @returns {Promise<{items:Array<Object>,nextCursor:string|null,hasMore:boolean}>}
+ */
 export async function fetchPostCommentRepliesPage(routeParams = {}, commentId, options = {}) {
   const path = buildPostCommentRepliesPath(routeParams, commentId, options);
   if (!path) {

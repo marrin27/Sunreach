@@ -1,4 +1,4 @@
-import {
+﻿import {
   appendReturnToQuery,
   resolveSafeReturnPath,
 } from "@/application/routing/query";
@@ -12,6 +12,10 @@ function normalizeHandle(value) {
   return trimmed.replace(/^@+/, "");
 }
 
+/**
+ * Exported frontend helper for buildProfileNavigationPath.
+ * @returns {*} Module-specific result.
+ */
 export function buildProfileNavigationPath(profile, options = {}) {
   const rawHandle = normalizeHandle(profile?.handle ?? profile?.createdBy?.handle ?? null);
   const normalizedHandle = normalizeUserHandle(rawHandle);

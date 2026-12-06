@@ -234,6 +234,8 @@ export function buildMediaPath({
   entity = null,
   basePath = null,
 } = {}) {
+  // Reusing the base path avoids reconstructing scope from post data and
+  // preserves the exact destination and segments already validated by the caller.
   if (basePath) {
     return buildMediaPathFromDetailPath(basePath, mediaId, mediaType);
   }

@@ -38,6 +38,17 @@ import { createListDetailPostBehaviorContract } from "../adapters/ListDetailPost
  * @returns {object} Lists page state, refs, handlers, modal state, and post
  * behavior contracts consumed by the page and its detail contexts.
  */
+/**
+ * Coordinates the Lists interface and the page-memory boundary for list detail.
+ *
+ * Route state, selection, editor, confirmations, and add-news flows remain
+ * separate hooks. This controller composes them and exposes a stable context
+ * contract to the Lists page and detail surfaces.
+ *
+ * @param {Object} [options] Controller options.
+ * @param {Function} [options.onNavigatePath] Path navigation callback.
+ * @returns {Object} List state, handlers, modal state, and behavior contracts.
+ */
 export default function useListsController({ onNavigatePath } = {}) {
   const { activeSection, onNavigateSection, onLogout, onRequestAddPost, onOpenProfile, onSubmitGlobalSearch } =
     useAppShell();
