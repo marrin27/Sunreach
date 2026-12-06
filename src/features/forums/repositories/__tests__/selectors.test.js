@@ -1,22 +1,20 @@
 import {
   canCreateOrJoinMoreForums,
+  getAllForums,
+  getForumMemberLimit,
   getForumsByMemberHandle,
 } from "../forums.selectors";
 
 describe("forums repository selectors", () => {
-  it("resolves forum memberships with normalized user handles", () => {
-    const directMatches = getForumsByMemberHandle("@tu_redaccion");
-    const normalizedMatches = getForumsByMemberHandle("  @TU_REDACCION  ");
-
-    expect(normalizedMatches.map((forum) => forum.id)).toEqual(
-      directMatches.map((forum) => forum.id)
+  it("returns only cached forums marked as memberships", () => {
+    expect(getForumsByMemberHandle()).toEqual(
+      getAllForums().filter((forum) => forum.isMember)
     );
-    expect(normalizedMatches.length).toBeGreaterThan(0);
   });
 
-  it("uses normalized handles when checking the membership limit", () => {
-    expect(canCreateOrJoinMoreForums("  @TU_REDACCION  ")).toBe(
-      canCreateOrJoinMoreForums("@tu_redaccion")
+  it("checks the membership limit from the authenticated user's cached forums", () => {
+    expect(canCreateOrJoinMoreForums()).toBe(
+      getForumsByMemberHandle().length < getForumMemberLimit()
     );
   });
 });

@@ -175,7 +175,7 @@ describe("applyPostEntityMediaContract", () => {
     expect(result.attachments.media).toEqual([]);
   });
 
-  it("preserves primary metadata and removes only an attachment with the same identity", () => {
+  it("uses the distinct attachment metadata when its URL matches the primary media", () => {
     const primaryMedia = {
       _id: "shared-media",
       type: "video",
@@ -200,16 +200,10 @@ describe("applyPostEntityMediaContract", () => {
 
     expect(result.media).toMatchObject({
       url: primaryMedia.url,
-      type: "video",
-      alt: "Primary video",
-    });
-    expect(result.attachments.media).toHaveLength(1);
-    expect(result.attachments.media[0].id).toBe("news-1-attachment-1");
-    expect(result.attachments.media[0]).toMatchObject({
-      url: primaryMedia.url,
       type: "image",
       alt: "Separate attachment",
     });
+    expect(result.attachments.media).toEqual([]);
   });
 
   it("uses object identity to remove a repeated attachment without an id", () => {

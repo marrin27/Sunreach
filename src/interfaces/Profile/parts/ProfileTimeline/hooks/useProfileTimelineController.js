@@ -84,7 +84,7 @@ export default function useProfileTimelineController({
     setOpinionsError(null);
     opinionsLoadedRef.current = false;
     setOpinionsLoaded(false);
-  }, [profileKey]);
+  }, [profile?.hasMoreNews, profile.timeline, profileKey]);
 
   const loadMoreTimeline = useCallback(async () => {
     if (!normalizedProfileUserId || !hasMoreTimeline || isLoadingTimeline) {

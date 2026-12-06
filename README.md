@@ -20,7 +20,7 @@
 - Internationalization via custom localized context provider (`src/i18n/`)
 - WCAG 2.2 Level AA accessibility targets (`docs/ACCESSIBILITY.md`)
 - Jest + React Testing Library test suite
-- ESLint and `check:profile-css-boundaries` validation
+- ESLint validation
 
 See the backend README **✨ Features** section for the sibling backend feature list.
 
@@ -250,7 +250,6 @@ Vite will serve the local instance, usually pointing to: `http://localhost:5173`
 - `npm run test`: Fires the Jest suite sequentially.
 - `npm run test:watch`: Runs Jest in active listener/watch mode.
 - `npm run test:ci`: Executes testing pipelines optimized for CI/CD runners.
-- `npm run check:profile-css-boundaries`: Programmatic test to check that profile layout styles do not couple across modules.
 
 ---
 

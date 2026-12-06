@@ -14,7 +14,8 @@ describe("PostRouteService", () => {
       entityId: "test-1",
       publicId: "test-public-id",
       type: "news",
-      container: {type:"user",id: "Javier"},
+      handle: "Javier",
+      container: { type: "user", id: "Javier", routeId: "Javier" },
     };
     const routeParts = getPostRouteParts(post);
 
@@ -40,7 +41,7 @@ describe("PostRouteService", () => {
       },
     });
 
-    expect(path).toBe(`/u/${owner.handle.toLowerCase()}/news/post-owned-by-another-user`);
+    expect(path).toBe("/u/owner/news/post-owned-by-another-user");
   });
 
   it("builds canonical backend envelope routes without local container data", () => {

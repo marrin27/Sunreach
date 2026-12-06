@@ -1,10 +1,12 @@
 import { useEffect } from "react";
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook } from "@testing-library/react";
 
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { PostInteractionProvider, usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
 import { I18nProvider } from "@/i18n/I18nContext";
 import useTrendDetailController from "../useTrendDetailController";
+
+const mockTrendNewsResolvers = [];
 
 jest.mock("@/features/user", () => ({
   useFeaturedSources: () => ({
@@ -15,6 +17,27 @@ jest.mock("@/features/user", () => ({
     ],
     error: false,
   }),
+}));
+
+jest.mock("../../../ExploreDataProvider", () => {
+  const exploreTimelines = {
+    "for-you": {
+      entries: [{ id: "for-you-spotlight", voices: [] }],
+    },
+  };
+
+  return {
+    useExploreData: () => ({ exploreTimelines, isLoading: false }),
+  };
+});
+
+jest.mock("../../feature-data/trendDetail.news", () => ({
+  listTrendNews: jest.fn(
+    () =>
+      new Promise((resolve) => {
+        mockTrendNewsResolvers.push(resolve);
+      })
+  ),
 }));
 
 function InteractionBridge({ onReady }) {
@@ -49,11 +72,23 @@ function buildWrapper({ openPostDetail = null, onInteractionReady = null } = {})
   };
 }
 
+async function resolveTrendNews() {
+  const resolve = mockTrendNewsResolvers.shift();
+  if (!resolve) {
+    throw new Error("Expected the trend controller to request news.");
+  }
+
+  await act(async () => {
+    resolve([{ id: "news-1", media: null, attachments: { media: [], links: [] } }]);
+    await Promise.resolve();
+  });
+}
+
 describe("useTrendDetailController", () => {
   it("uses the shared featured source selection", () => {
     const wrapper = buildWrapper();
     const { result } = renderHook(
-      () => useTrendDetailController({ trendId: "for-you-spotlight", onCloseTrend: jest.fn() }),
+      () => useTrendDetailController({ trendId: "not-loaded", onCloseTrend: jest.fn() }),
       { wrapper }
     );
 
@@ -75,9 +110,8 @@ describe("useTrendDetailController", () => {
       { wrapper }
     );
 
-    await waitFor(() => {
-      expect(result.current.trendNews.length).toBeGreaterThan(0);
-    });
+    await resolveTrendNews();
+    expect(result.current.trendNews).toHaveLength(1);
 
     const news = result.current.trendNews[0];
 
@@ -108,9 +142,8 @@ describe("useTrendDetailController", () => {
       { wrapper }
     );
 
-    await waitFor(() => {
-      expect(result.current.trendNews.length).toBeGreaterThan(0);
-    });
+    await resolveTrendNews();
+    expect(result.current.trendNews).toHaveLength(1);
 
     const news = result.current.trendNews[0];
 
@@ -133,9 +166,8 @@ describe("useTrendDetailController", () => {
       { wrapper }
     );
 
-    await waitFor(() => {
-      expect(result.current.trendNews.length).toBeGreaterThan(0);
-    });
+    await resolveTrendNews();
+    expect(result.current.trendNews).toHaveLength(1);
 
     const news = result.current.trendNews[0];
 

@@ -152,9 +152,6 @@ The project uses a hybrid CSS architecture:
 - **CSS Modules** — component-scoped styles (`*.module.css`).
 - **Isolated interface stylesheets** — per-view styles under `src/interfaces/`.
 
-`scripts/check_profile_css_boundaries.mjs` (`npm run check:profile-css-boundaries`)
-verifies that profile layout styles do not couple across modules.
-
 3-column views must use `AppThreeColumnScreen` as the single source of truth for
 `layoutStyles.page`, `layoutStyles.layout`, `layoutStyles.contentRegion`, and
 `AppThreeColumnScreen.module.css` classes (`threeColumnLayout`,
@@ -165,7 +162,6 @@ exceptions: Explore, Profile, and `PostDetailPanel` with `withThreeColumnLayout`
 
 - README.md `🛠️ Tech Stack` (hybrid CSS summary).
 - `docs/ThreeColumnScreenPolicy.md` (scaffold policy and exceptions).
-- `scripts/check_profile_css_boundaries.mjs` (boundary validation script).
 
 ---
 

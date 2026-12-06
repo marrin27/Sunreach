@@ -1,6 +1,6 @@
 import { getMediaValidationMessage } from "../mediaValidation";
 
-jest.mock("@/i18n/translateStatic", () => ({
+jest.mock("@/i18n/translation", () => ({
   translateStatic: (key, vars, fallback) => {
     if (key === "media.validation.defaultFileName") return "The file";
     if (vars && vars.name) {

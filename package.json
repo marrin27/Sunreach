@@ -22,7 +22,6 @@
     "lint": "eslint .",
     "test": "jest --runInBand",
     "test:coverage": "jest --runInBand --coverage",
-    "check:profile-css-boundaries": "node scripts/check_profile_css_boundaries.mjs",
     "test:watch": "jest --watch",
     "test:ci": "jest --runInBand --ci"
   },

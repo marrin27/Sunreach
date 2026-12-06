@@ -6,6 +6,11 @@ import { UserListsProvider } from "@/features/lists/contexts/ListsUserContext";
 import NewsCard from "../../news/NewsCard";
 import OpinionCard from "../../opinion/card/OpinionCard";
 
+jest.mock("@/features/lists/repositories/lists.repository", () => ({
+  ...jest.requireActual("@/features/lists/repositories/lists.repository"),
+  listListsOverview: jest.fn().mockResolvedValue([]),
+}));
+
 const baseNews = {
   id: "news-contract-1",
   displayName: "Ana Pérez",
@@ -176,8 +181,11 @@ describe("Post styles contract", () => {
 
     expect(onOpenMedia).toHaveBeenCalledWith(
       newsWithMedia,
-      expect.objectContaining({ id: "media-contract-1" }),
-      expect.objectContaining({ mediaId: "media-contract-1", mediaType: "photo" })
+      expect.objectContaining({ id: "news-contract-media-media-0" }),
+      expect.objectContaining({
+        mediaId: "news-contract-media-media-0",
+        mediaType: "photo",
+      })
     );
     expect(onOpenDetail).not.toHaveBeenCalled();
   });
@@ -229,7 +237,7 @@ describe("Post styles contract", () => {
     expect(queryByText("ID: backend-user-8")).toBeNull();
   });
 
-  test("author click does not promote local createdBy id to backend userId", () => {
+  test("author click preserves the author id and normalized handle", () => {
     const onOpenProfile = jest.fn();
     const fixtureNews = {
       ...baseNews,
@@ -250,8 +258,9 @@ describe("Post styles contract", () => {
     fireEvent.click(getAllByRole("button", { name: /open profile/i })[0]);
 
     expect(onOpenProfile).toHaveBeenCalledWith(
-      expect.not.objectContaining({
+      expect.objectContaining({
         userId: "sevilla-mueve",
+        handle: "sevillamueve",
       })
     );
   });

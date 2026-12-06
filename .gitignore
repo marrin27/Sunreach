@@ -44,7 +44,6 @@ Thumbs.db
 *.njsproj
 *.sln
 *.swp
-package-lock.json
 *.tsbuildinfo
 .parcel-cache/
 .pnpm-store/

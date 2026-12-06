@@ -40,7 +40,11 @@ describe("postNavigationContract cross-view regression", () => {
 
       const detailOrigin = await contract.openPostDetail({
         entityType: "news",
-        entity: { id: "news-1", handle: "@tu_redaccion" },
+        entity: {
+          id: "news-1",
+          handle: "tu_redaccion",
+          container: { type: "user", routeId: "tu_redaccion" },
+        },
       });
 
       expect(detailOrigin).toEqual(
@@ -72,7 +76,11 @@ describe("postNavigationContract cross-view regression", () => {
 
     await contract.openPostDetail({
       entityType: "news",
-      entity: { id: "news-1", handle: "@tu_redaccion" },
+      entity: {
+        id: "news-1",
+        handle: "tu_redaccion",
+        container: { type: "user", routeId: "tu_redaccion" },
+      },
       options: { mediaId: "media-main" },
     });
 
@@ -96,8 +104,22 @@ describe("postNavigationContract cross-view regression", () => {
   it("resolves canonical routes for opinion and news", async () => {
     const { contract, navigateToPath } = setup("forums");
 
-    await contract.openPostDetail({ entityType: "opinion", entity: { id: "op-9", handle: "@tu_redaccion" } });
-    await contract.openPostDetail({ entityType: "news", entity: { id: "news-7", handle: "@tu_redaccion" } });
+    await contract.openPostDetail({
+      entityType: "opinion",
+      entity: {
+        id: "op-9",
+        handle: "tu_redaccion",
+        container: { type: "user", routeId: "tu_redaccion" },
+      },
+    });
+    await contract.openPostDetail({
+      entityType: "news",
+      entity: {
+        id: "news-7",
+        handle: "tu_redaccion",
+        container: { type: "user", routeId: "tu_redaccion" },
+      },
+    });
 
     expect(navigateToPath).toHaveBeenNthCalledWith(
       1,
@@ -116,7 +138,11 @@ describe("postNavigationContract cross-view regression", () => {
 
     await contract.openPostDetail({
       entityType: "news",
-      entity: { id: "news-33", handle: "@tu_redaccion" },
+      entity: {
+        id: "news-33",
+        handle: "tu_redaccion",
+        container: { type: "user", routeId: "tu_redaccion" },
+      },
     });
 
     expect(navigateToPath).toHaveBeenCalledWith(
@@ -135,6 +161,7 @@ describe("postNavigationContract cross-view regression", () => {
         forumOnly: true,
         forumName: "Forum Alertas Urbanas",
         handle: "@tu_redaccion",
+        container: { type: "forum", id: "forum-alertas-urbanas" },
       },
     });
 
@@ -154,6 +181,7 @@ describe("postNavigationContract cross-view regression", () => {
         handle: "@tu_redaccion",
         forumId: "forum-tech",
         forum: { routeId: "forum-tech" },
+        container: { type: "forum", id: "forum-tech" },
       },
     });
 
@@ -194,9 +222,7 @@ describe("postNavigationContract cross-view regression", () => {
         id: "public-route-id",
         entityId: "database-post-id",
         handle: "@tu_redaccion",
-        container: { type : "user",
-            id:"tu_redacción"
-        }
+        container: { type: "user", id: "tu_redacción", routeId: "tu_redaccion" },
       },
     });
 
@@ -225,7 +251,7 @@ describe("postNavigationContract cross-view regression", () => {
     );
   });
 
-  it("falls back to author scope when Forums has no forum metadata as a controlled fallback", async () => {
+  it("uses an explicitly supplied author scope when forum metadata is unavailable", async () => {
     const { contract, navigateToPath } = setup("forums");
 
     await contract.openPostDetail({
@@ -233,6 +259,9 @@ describe("postNavigationContract cross-view regression", () => {
       entity: {
         id: "forum-news-without-forum",
         handle: "@tu_redaccion",
+      },
+      options: {
+        routeContext: { handle: "tu_redaccion", scopeType: "handle" },
       },
     });
 
@@ -246,7 +275,7 @@ describe("postNavigationContract cross-view regression", () => {
     ["home", "/home"],
     ["forums", "/forums/tabs/home"],
     ["lists", "/lists/lista-1"],
-    ["profile:@tu_redaccion", "/u/tu_redaccion/tabs/news"],
+    ["profile:tu_redaccion", "/u/tu_redaccion/tabs/news"],
   ])("%s: closing media/detail returns to the correct origin", (originViewKey, expectedPath) => {
     const detailOrigin = normalizeDetailOrigin({
       originViewKey,

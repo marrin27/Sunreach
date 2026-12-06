@@ -33,12 +33,12 @@ describe("scopedRouteUtils", () => {
     ).toBe("/f/forum-tech/news/news-22");
   });
 
-  it("normalizes a '+'-separated forum scope into a stable routeId", () => {
+  it("normalizes a '+'-separated forum scope into a hyphenated routeId", () => {
     const scopeContext = resolveScopeContext("real-time+urban+alerts", "forum");
 
     expect(scopeContext).toMatchObject({
       scopeType: "forum",
-      scopeSegment: "real-time+urban+alerts",
+      scopeSegment: "real-time-urban-alerts",
     });
 
     expect(

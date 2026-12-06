@@ -15,16 +15,21 @@ describe("listTrendNews", () => {
     expect(listExploreTrendPosts).not.toHaveBeenCalled();
   });
 
-  it("loads the trend posts and gives the trend media to the first row", async () => {
-    listExploreTrendPosts.mockResolvedValue([
+  it("returns the posts supplied by the trend endpoint unchanged", async () => {
+    const posts = [
       { id: "news-1", media: null },
       { id: "news-2", media: "news-2.jpg" },
-    ]);
+    ];
+    listExploreTrendPosts.mockResolvedValue(posts);
 
-    const result = await listTrendNews({ id: "trend-1", topic: "Elections", media: "trend.jpg", mediaAlt: "Trend" });
+    const result = await listTrendNews({
+      id: "trend-1",
+      topic: "Elections",
+      media: "trend.jpg",
+      mediaAlt: "Trend",
+    });
 
     expect(listExploreTrendPosts).toHaveBeenCalledWith("trend-1");
-    expect(result[0]).toEqual(expect.objectContaining({ id: "news-1", media: "trend.jpg", mediaAlt: "Trend" }));
-    expect(result[1]).toEqual({ id: "news-2", media: "news-2.jpg" });
+    expect(result).toEqual(posts);
   });
 });

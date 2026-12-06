@@ -13,6 +13,10 @@ jest.mock("@/utils/mediaValidation", () => ({
   })),
 }));
 
+jest.mock("@/features/media/repositories", () => ({
+  uploadMediaFile: jest.fn(async () => null),
+}));
+
 const currentUser = {
   displayName: "Redaccion 24/7",
   handle: "@tu_redaccion",

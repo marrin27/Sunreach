@@ -1,5 +1,13 @@
 import { resolveForumRouteContext } from "../forumRouteContext";
 
+jest.mock("@/features/forums/repositories", () => ({
+  getForumById: jest.fn((id) =>
+    id === "alertas-urbanas-en-tiempo-real"
+      ? { id, routeId: "real-time-urban-alerts" }
+      : null
+  ),
+}));
+
 describe("forumRouteContext", () => {
   it("prioritizes the active forum to preserve the ForumDetail scope", () => {
     expect(
@@ -19,7 +27,7 @@ describe("forumRouteContext", () => {
         entity: { id: "news-1", forumId: "alertas-urbanas-en-tiempo-real" },
       })
     ).toEqual({
-      forum: "real-time+urban+alerts",
+      forum: "real-time-urban-alerts",
       scopeType: "forum",
     });
   });

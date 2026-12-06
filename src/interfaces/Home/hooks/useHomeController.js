@@ -80,22 +80,27 @@ export default function useHomeController({
   });
 
   const { handleToggleSubscription, handleSelectPostTab } = postTabState;
+  const {
+    openComposer,
+    openComposerWithPreset,
+    closeComposer,
+  } = composer;
 
   const handleOpenComposer = useCallback(() => {
-    composer.openComposer();
-  }, [composer.openComposer]);
+    openComposer();
+  }, [openComposer]);
 
   const handleEditPost = useCallback((newsToEdit) => {
     if (!newsToEdit) {
       return;
     }
 
-    composer.openComposerWithPreset(newsToEdit);
-  }, [composer.openComposerWithPreset]);
+    openComposerWithPreset(newsToEdit);
+  }, [openComposerWithPreset]);
 
   const handleCloseModal = useCallback((options = {}) => {
-    composer.closeComposer(options);
-  }, [composer.closeComposer]);
+    closeComposer(options);
+  }, [closeComposer]);
 
   return {
     shouldRenderFullLayout,

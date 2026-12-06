@@ -47,15 +47,21 @@ describe("normalizeRouteScope", () => {
 
 describe("getPostOwnerSlug", () => {
   it("returns user handle for user container", () => {
-    const post = { container: { type: "user", id: "1b4bac296ff0cde34888e6a6" } };
+    const post = {
+      container: { type: "user", id: "1b4bac296ff0cde34888e6a6" },
+      createdBy: { handle: "@newsroom" },
+    };
     const result = getPostOwnerSlug(post);
-    expect(result).toBeTruthy();
+    expect(result).toBe("newsroom");
   });
 
   it("returns forum slug for forum container", () => {
-    const post = { container: { type: "forum", id: "a7ce46a8cc3d6430e6ce526c" } };
+    const post = {
+      container: { type: "forum", id: "a7ce46a8cc3d6430e6ce526c" },
+      forum: { routeId: "forum-tech" },
+    };
     const result = getPostOwnerSlug(post);
-    expect(result).toBeTruthy();
+    expect(result).toBe("forum-tech");
   });
 
   it("returns null for unknown container type", () => {
@@ -86,6 +92,7 @@ describe("getPostRouteParts", () => {
   it("returns route parts for valid post", () => {
     const post = {
       container: { type: "user", id: "1b4bac296ff0cde34888e6a6" },
+      createdBy: { handle: "@newsroom" },
       type: "news",
       publicId: "news-1",
     };

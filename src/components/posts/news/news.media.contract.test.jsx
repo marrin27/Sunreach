@@ -7,6 +7,11 @@ import NewsCard from "./NewsCard";
 import { buildNewsPostItem } from "./newsPostAdapter";
 import { buildInlineMediaItems } from "../detailPanel/utils/inlineMediaViewer";
 
+jest.mock("@/features/lists/repositories/lists.repository", () => ({
+  ...jest.requireActual("@/features/lists/repositories/lists.repository"),
+  listListsOverview: jest.fn().mockResolvedValue([]),
+}));
+
 const baseNews = {
   id: "news-media-contract",
   displayName: "Ana Pérez",
@@ -42,17 +47,31 @@ describe("Media normalization contract", () => {
   test.each([
     {
       label: "media with url",
-      media: { url: "https://cdn.example.com/url-image.jpg", type: "image" },
+      media: {
+        id: "news-media-contract-media-main",
+        url: "https://cdn.example.com/url-image.jpg",
+        type: "image",
+      },
       expectedUrl: "https://cdn.example.com/url-image.jpg",
     },
     {
-      label: "media with previewUrl",
-      media: { previewUrl: "https://cdn.example.com/preview-image.jpg", type: "image" },
+      label: "media with URL and alternate metadata",
+      media: {
+        url: "https://cdn.example.com/preview-image.jpg",
+        previewUrl: "https://cdn.example.com/preview-image.jpg",
+        id: "news-media-contract-media-main",
+        type: "image",
+      },
       expectedUrl: "https://cdn.example.com/preview-image.jpg",
     },
     {
-      label: "media with src",
-      media: { src: "https://cdn.example.com/src-image.jpg", type: "image" },
+      label: "media with URL and source metadata",
+      media: {
+        url: "https://cdn.example.com/src-image.jpg",
+        src: "https://cdn.example.com/src-image.jpg",
+        id: "news-media-contract-media-main",
+        type: "image",
+      },
       expectedUrl: "https://cdn.example.com/src-image.jpg",
     },
   ])("$label maintains same output in card and detail", ({ media, expectedUrl }) => {
@@ -79,11 +98,25 @@ describe("Media normalization contract", () => {
   test("mix news.media + attachments.media maintains order and consistent output", () => {
     const news = {
       ...baseNews,
-      media: { previewUrl: "https://cdn.example.com/main-preview.jpg", type: "image" },
+      media: {
+        url: "https://cdn.example.com/main-preview.jpg",
+        previewUrl: "https://cdn.example.com/main-preview.jpg",
+        id: "news-media-contract-media-main",
+        type: "image",
+      },
       attachments: {
         media: [
-          { src: "https://cdn.example.com/attachment-src.jpg", type: "image" },
-          { url: "https://cdn.example.com/attachment-url.jpg", type: "image" },
+          {
+            url: "https://cdn.example.com/attachment-src.jpg",
+            src: "https://cdn.example.com/attachment-src.jpg",
+            id: "news-media-contract-attachment-0",
+            type: "image",
+          },
+          {
+            id: "news-media-contract-attachment-1",
+            url: "https://cdn.example.com/attachment-url.jpg",
+            type: "image",
+          },
         ],
         links: [],
       },

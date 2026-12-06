@@ -20,7 +20,7 @@ describe("loginRequest", () => {
     warnSpy.mockRestore();
   });
 
-  it("normalizes prefixed handles before sending the login request", async () => {
+  it("removes the @ prefix from handles before sending the login request", async () => {
     http.post.mockResolvedValue({
       accessToken: "token-123",
       refreshToken: "refresh-123",
@@ -40,7 +40,7 @@ describe("loginRequest", () => {
     });
 
     expect(http.post).toHaveBeenCalledWith("/auth/login", {
-      identifier: "@BilbaoVigilante",
+      identifier: "BilbaoVigilante",
       password: "stringst",
       remember: true,
     }, {
@@ -58,7 +58,7 @@ describe("loginRequest", () => {
     });
   });
 
-  it("adds the @ prefix when the user enters a bare handle", async () => {
+  it("keeps a bare handle without adding the @ prefix", async () => {
     http.post.mockResolvedValue({
       accessToken: "token-123",
       user: { _id: "user-1", handle: "@BilbaoVigilante" },
@@ -68,7 +68,7 @@ describe("loginRequest", () => {
 
     expect(http.post).toHaveBeenCalledWith(
       "/auth/login",
-      expect.objectContaining({ identifier: "@BilbaoVigilante" }),
+      expect.objectContaining({ identifier: "BilbaoVigilante" }),
       { auth: false }
     );
   });

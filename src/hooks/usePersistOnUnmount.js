@@ -19,13 +19,10 @@ export function usePersistOnUnmount({ didRememberRef, persist } = {}) {
   }, [persist]);
 
   useEffect(() => {
+    const didRemember = didRememberRef?.current;
+
     return () => {
-      // Read didRememberRef.current directly: refs are safe to read in cleanup
-      // because cleanup runs in the same tick as unmount, before the ref is
-      // released. A derived snapshot ref would miss writes that happened
-      // without an intervening render (e.g. a handler marks remembered and
-      // navigates away synchronously), causing double persistence.
-      if (didRememberRef?.current) {
+      if (didRemember) {
         return;
       }
 

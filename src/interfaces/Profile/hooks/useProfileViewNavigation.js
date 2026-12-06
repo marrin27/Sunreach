@@ -60,7 +60,7 @@ export default function useProfileViewNavigation({
       // not need a separate route or search-state owner.
       baseNavigation.handleAsideSearchSubmit(normalizedQuery);
     },
-    [baseNavigation.handleAsideSearchSubmit]
+    [baseNavigation]
   );
 
   return {

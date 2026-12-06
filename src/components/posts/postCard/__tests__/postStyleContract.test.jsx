@@ -1,4 +1,4 @@
-import { renderHook } from "@testing-library/react";
+import { render, renderHook } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
 import {
   buildNewsPostItem,
@@ -83,8 +83,9 @@ describe("post header style contract", () => {
     expect(config.styles.avatarClasses).toBe(avatarClasses);
 
     const avatar = config.renderAvatar({ postItem: buildNewsPostItem(news) });
-    expect(avatar.props.className).toBe(avatarClasses.avatarClassName);
-    expect(avatar.props.children.props.className).toBe(
+    const { container } = render(avatar);
+    expect(container.firstChild.className).toContain(avatarClasses.avatarClassName);
+    expect(container.querySelector("span span").className).toContain(
       avatarClasses.avatarInitialsClassName
     );
   });
@@ -131,8 +132,9 @@ describe("post header style contract", () => {
     const avatar = result.current.renderAvatar({
       postItem: buildOpinionPostItem(opinion),
     });
-    expect(avatar.props.className).toBe(avatarClasses.avatarClassName);
-    expect(avatar.props.children.props.className).toBe(
+    const { container } = render(avatar);
+    expect(container.firstChild.className).toContain(avatarClasses.avatarClassName);
+    expect(container.querySelector("span span").className).toContain(
       avatarClasses.avatarInitialsClassName
     );
   });

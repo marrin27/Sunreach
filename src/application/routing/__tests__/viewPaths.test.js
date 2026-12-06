@@ -75,10 +75,10 @@ describe("PostRouteService and viewPaths", () => {
 
   it("serializes search routes with centralized spacing separators", () => {
     expect(buildSearchResultsPath("urgent urban alert")).toBe(
-      "/explore/search?q=urgent+urban+alert"
+      "/explore/search?q=urgent-urban-alert"
     );
     expect(buildForumsSearchPath("open debate", { queryParams: { tab: "for you" } })).toBe(
-      "/forums/search?q=open+debate&tab=for%20you"
+      "/forums/search?q=open-debate&tab=for%20you"
     );
   });
 
