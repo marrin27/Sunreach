@@ -12,7 +12,9 @@ function readJson(p) {
 function idVal(v) { if (v && typeof v === 'object' && ('$oid' in v)) return v.$oid; return v; }
 function sid(v) { return v == null ? null : String(idVal(v)); }
 
-const dir = path.resolve(process.cwd(), 'collections');
+const dir = process.argv[2]
+  ? path.resolve(process.argv[2])
+  : path.resolve(process.cwd(), 'collections');
 const names = ['users','forums','posts','post_comments','post_interactions','user_lists','list_posts','saved_lists','follows','forum_memberships','notifications','reports','trends','user_settings','credentials'];
 const data = {};
 for (const n of names) {
@@ -75,6 +77,48 @@ add('notifications.source.commentId -> post_comments._id (when present)', data.n
 });
 add('notifications.source.replyId -> post_comments._id (when present)', data.notifications, (x)=>x.source && x.source.replyId, (v,item)=> {
   if(!(item.source && ('replyId' in item.source))) return true; return commentIds.has(sid(v));
+});
+const postsById = new Map(data.posts.map((post) => [sid(post._id), post]));
+const commentsById = new Map(data.post_comments.map((comment) => [sid(comment._id), comment]));
+const activeMembers = new Set(
+  data.forum_memberships
+    .filter((membership) => membership.status === 'active')
+    .map((membership) => `${sid(membership.forumId)}|${sid(membership.userId)}`),
+);
+add('notifications.source.postId -> published post', data.notifications, (notification) => notification, (notification) => {
+  const post = postsById.get(sid(notification.source && notification.source.postId));
+  return Boolean(post && (!post.status || post.status === 'published'));
+});
+add('notifications.actorId -> active user (required)', data.notifications, (notification) => notification.actorId, (actorId) => {
+  const user = data.users.find((candidate) => sid(candidate._id) === sid(actorId));
+  return Boolean(actorId && user && user.isActive !== false);
+});
+add('notifications.recipientId -> active user (required)', data.notifications, (notification) => notification.recipientId, (recipientId) => {
+  const user = data.users.find((candidate) => sid(candidate._id) === sid(recipientId));
+  return Boolean(recipientId && user && user.isActive !== false);
+});
+add('notifications.actorId != recipientId', data.notifications, (notification) => notification, (notification) => (
+  sid(notification.actorId) !== sid(notification.recipientId)
+));
+add('reply notifications match the parent and reply authors', data.notifications.filter((notification) => notification.type === 'replies'), (notification) => notification, (notification) => {
+  const parent = commentsById.get(sid(notification.source && notification.source.commentId));
+  const reply = commentsById.get(sid(notification.source && notification.source.replyId));
+  const post = postsById.get(sid(notification.source && notification.source.postId));
+  if (!parent || !reply || !post) return false;
+  return sid(reply.parentComment) === sid(parent._id)
+    && sid(parent.postId) === sid(post._id)
+    && sid(reply.postId) === sid(post._id)
+    && sid(notification.recipientId) === sid(parent.authorId)
+    && sid(notification.actorId) === sid(reply.authorId);
+});
+add('non-reply notification actor matches post author', data.notifications.filter((notification) => notification.type !== 'replies'), (notification) => notification, (notification) => {
+  const post = postsById.get(sid(notification.source && notification.source.postId));
+  return Boolean(post && sid(notification.actorId) === sid(post.authorId));
+});
+add('forum notification recipient is an active member', data.notifications.filter((notification) => notification.type === 'forums'), (notification) => notification, (notification) => {
+  const post = postsById.get(sid(notification.source && notification.source.postId));
+  if (!post || !post.container || post.container.type !== 'forum') return false;
+  return activeMembers.has(`${sid(post.container.id)}|${sid(notification.recipientId)}`);
 });
 // reports: handle observed schema (userId/postId/commentId) and possible targetType/targetId forms
 add('reports.userId|reporterId -> users._id (when present)', data.reports, (x)=>x.userId ?? x.reporterId, (v,item)=> ('userId' in item || 'reporterId' in item) ? userIds.has(sid(v)) : true);

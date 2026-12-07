@@ -27,6 +27,7 @@ import { fakerEN as F } from '@faker-js/faker';
 import { hashPassword } from '../hash_generator/password-hash.js';
 import crypto from 'node:crypto';
 import { createMediaRegistry } from './media-registry.js';
+import { createUniqueHandleGenerator } from './unique-handle.js';
 
 // Avatars and covers are documents of the backend `media` collection; the
 // user only stores the backend URL (see media-registry.js). They are always
@@ -117,6 +118,8 @@ function makeHandle() {
   return base.replace(/[^a-zA-Z0-9]/g, '');
 }
 
+const makeUniqueHandle = createUniqueHandleGenerator(makeHandle);
+
 function makeDisplayName(handle, rich) {
   if (!rich) return handle;
   return F.helpers.arrayElement([
@@ -130,7 +133,7 @@ function makeDisplayName(handle, rich) {
 
 function makeUser() {
   const userId = randomHexId(24);
-  const handle = makeHandle();
+  const handle = makeUniqueHandle();
   const handleNormalized = handle.toLowerCase();
 
   // 85% of accounts are "rich" profiles; 15% stay minimal, mirroring a

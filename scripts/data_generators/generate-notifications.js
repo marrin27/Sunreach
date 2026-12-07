@@ -1,23 +1,19 @@
 // generate-notifications.js
-// Generates plausible notification records for Sunreach,
-// matching the schema observed in the sample (source, type, eventText,
-// recipientId, actorId).
+// Generates notification records only from real, mutually consistent
+// relationships in the source collections.
 //
-// Design notes — each notification type is built from real relationships
-// instead of pure randomness:
-// - "replies": for every threaded reply comment in comments.json, the
-//   recipient is the *actual author* of the parent comment it replied to
-//   (both pulled straight from comments.json), so replying-to-yourself
-//   never happens and the thread math is always correct.
-// - "subscriptions" / "mentions": reference a random published post and a
-//   random recipient; actorId stays null, matching the sample (these two
-//   types never carry an actor in the source data).
-// - "forums": only fires for posts whose container.type is "forum" (from
-//   posts.json); actorId is a real member of that forum (from
-//   forum_memberships.json when available) other than the recipient.
+// Rules:
+// - Replies target the author of the parent comment on the same published post.
+// - Subscriptions target a visible published post by an author the recipient
+//   follows, or a post in a list they own or saved.
+// - Mentions require an actual @handle occurrence in visible post text.
+// - Forum notifications go to another active member of the post's forum.
+// - Only active users and published posts are used.
 //
 // Usage:
-//   node generate-notifications.js [count] [postsJsonPath] [usersJsonPath] [commentsJsonPath] [membershipsJsonPath] > notifications.json
+//   node generate-notifications.js [count] [posts] [users] [comments]
+//     [memberships] [follows] [userLists] [listPosts] [savedLists]
+//     > notifications.json
 
 import { fakerEN as F } from '@faker-js/faker';
 import { readJson } from './json-io.js';
@@ -27,6 +23,10 @@ const POSTS_PATH = process.argv[3] || 'posts.json';
 const USERS_PATH = process.argv[4] || 'users.json';
 const COMMENTS_PATH = process.argv[5] || 'post_comments.json';
 const MEMBERSHIPS_PATH = process.argv[6] || 'forum_memberships.json';
+const FOLLOWS_PATH = process.argv[7] || 'follows.json';
+const USER_LISTS_PATH = process.argv[8] || 'user_lists.json';
+const LIST_POSTS_PATH = process.argv[9] || 'list_posts.json';
+const SAVED_LISTS_PATH = process.argv[10] || 'saved_lists.json';
 
 function randomHexId(len) {
   let s = '';
@@ -35,112 +35,228 @@ function randomHexId(len) {
   return s;
 }
 
-const loadJson = (filePath) => readJson(filePath);
+function loadCollection(filePath) {
+  const data = readJson(filePath);
+  if (!Array.isArray(data)) {
+    throw new TypeError(`"${filePath}" must contain a JSON array.`);
+  }
+  return data;
+}
 
-const posts = loadJson(POSTS_PATH) || [];
-const users = loadJson(USERS_PATH) || [];
-const comments = loadJson(COMMENTS_PATH) || [];
-const memberships = loadJson(MEMBERSHIPS_PATH) || [];
+const posts = loadCollection(POSTS_PATH);
+const users = loadCollection(USERS_PATH);
+const comments = loadCollection(COMMENTS_PATH);
+const memberships = loadCollection(MEMBERSHIPS_PATH);
+const follows = loadCollection(FOLLOWS_PATH);
+const userLists = loadCollection(USER_LISTS_PATH);
+const listPosts = loadCollection(LIST_POSTS_PATH);
+const savedLists = loadCollection(SAVED_LISTS_PATH);
 
-const PUBLISHED_POST_IDS = posts.filter((f) => !f.status || f.status === 'published').map((f) => f._id);
-const USER_IDS = users.filter((u) => u.isActive !== false).map((u) => u._id).filter(Boolean);
-const FORUM_POSTS = posts.filter((f) => f.container && f.container.type === 'forum' && (!f.status || f.status === 'published'));
+const isPublished = (post) => !post.status || post.status === 'published';
+const ACTIVE_USERS = new Map(
+  users
+    .filter((user) => user.isActive !== false && user._id)
+    .map((user) => [String(user._id), user]),
+);
+const isActiveUser = (userId) => ACTIVE_USERS.has(String(userId));
+const postsById = new Map(posts.filter((post) => post._id).map((post) => [String(post._id), post]));
+const commentsById = new Map(comments.filter((comment) => comment._id).map((comment) => [String(comment._id), comment]));
 
-const commentsById = Object.fromEntries(comments.map((c) => [c._id, c]));
-const REPLY_COMMENTS = comments.filter((c) => c.parentComment && commentsById[c.parentComment]);
+// forumId -> active member ids; followerId -> followed user ids
+const membersByForum = new Map();
+for (const membership of memberships) {
+  if (membership.status !== 'active') continue;
+  const forumId = String(membership.forumId);
+  if (!membersByForum.has(forumId)) membersByForum.set(forumId, new Set());
+  membersByForum.get(forumId).add(String(membership.userId));
+}
 
-const membershipsByForum = {};
-for (const m of memberships) {
-  if (m.status !== 'active') continue; // only active members receive/trigger forum notifications
-  if (!membershipsByForum[m.forumId]) membershipsByForum[m.forumId] = [];
-  membershipsByForum[m.forumId].push(m.userId);
+const followingOf = new Map();
+for (const follow of follows) {
+  const followerId = String(follow.followerId);
+  if (!followingOf.has(followerId)) followingOf.set(followerId, new Set());
+  followingOf.get(followerId).add(String(follow.followedId));
+}
+
+function canSee(userId, post) {
+  if (!post || !isActiveUser(userId) || !isPublished(post) || !isActiveUser(post.authorId)) {
+    return false;
+  }
+
+  const container = post.container || {};
+  if (container.type === 'forum') {
+    return Boolean(membersByForum.get(String(container.id))?.has(String(userId)));
+  }
+
+  const scope = post.visibility?.scope;
+  if (scope === 'global') return true;
+  if (scope === 'followers') {
+    return Boolean(followingOf.get(String(userId))?.has(String(post.authorId)));
+  }
+  return false;
 }
 
 const EVENT_TEXT = {
-  subscriptions: ['New post', 'New post in your list'],
-  replies: ['Replied to your comment'],
-  mentions: ['Mentioned you in a post'],
+  follow: 'New post',
+  list: 'New post in your list',
+  reply: 'Replied to your comment',
+  mention: 'Mentioned you in a post',
   forums: ['New update in your forum', 'New notice in your forum', 'New thread in your forum'],
 };
 
-const postsById = Object.fromEntries(posts.map((p) => [p._id, p]));
-const postOccurredAt = (id) => (id && postsById[id] ? postsById[id].publishedAt ?? null : null);
+const base = (type, source, eventText, recipientId, actorId, occurredAt) => ({
+  _id: randomHexId(24),
+  source,
+  type,
+  eventText,
+  recipientId,
+  actorId,
+  occurredAt,
+});
 
-function makeReplyNotification() {
-  const reply = F.helpers.arrayElement(REPLY_COMMENTS);
-  const parent = commentsById[reply.parentComment];
-  if (!parent || parent.authorId === reply.authorId) return null; // skip self-replies
-  const occurredAt = postOccurredAt(reply.postId) ?? null;
-  return {
-    _id: randomHexId(24),
-    source: {
-      kind: 'reply',
-      postId: reply.postId,
-      commentId: parent._id,
-      replyId: reply._id,
-    },
-    type: 'replies',
-    eventText: F.helpers.arrayElement(EVENT_TEXT.replies),
-    recipientId: parent.authorId,
-    actorId: null,
-    occurredAt,
-  };
+const pools = { subscriptions: [], replies: [], mentions: [], forums: [] };
+
+for (const reply of comments) {
+  const parent = reply.parentComment ? commentsById.get(String(reply.parentComment)) : null;
+  const post = postsById.get(String(reply.postId));
+  if (!parent || !post || String(parent.postId) !== String(reply.postId)) continue;
+  if (parent.authorId === reply.authorId || !canSee(parent.authorId, post) || !canSee(reply.authorId, post)) continue;
+
+  pools.replies.push(() => base(
+    'replies',
+    { kind: 'reply', postId: post._id, commentId: parent._id, replyId: reply._id },
+    EVENT_TEXT.reply,
+    parent.authorId,
+    reply.authorId,
+    reply.createdAt ?? post.publishedAt ?? null,
+  ));
 }
 
-function makePostNotification(type) {
-  const postId = F.helpers.arrayElement(PUBLISHED_POST_IDS);
-  const occurredAt = postOccurredAt(postId) ?? null;
-  return {
-    _id: randomHexId(24),
-    source: { kind: 'post', postId },
-    type,
-    eventText: F.helpers.arrayElement(EVENT_TEXT[type]),
-    recipientId: F.helpers.arrayElement(USER_IDS),
-    actorId: null,
-    occurredAt,
-  };
+for (const [followerId, followed] of followingOf) {
+  if (!isActiveUser(followerId)) continue;
+  for (const post of posts) {
+    const container = post.container || {};
+    if (!followed.has(String(post.authorId)) || String(post.authorId) === followerId) continue;
+    if (container.type === 'forum' || !canSee(followerId, post)) continue;
+
+    pools.subscriptions.push(() => base(
+      'subscriptions',
+      { kind: 'post', postId: post._id },
+      EVENT_TEXT.follow,
+      followerId,
+      post.authorId,
+      post.publishedAt ?? null,
+    ));
+  }
 }
 
-function makeForumNotification() {
-  if (!FORUM_POSTS.length) return null;
-  const post = F.helpers.arrayElement(FORUM_POSTS);
-  const forumId = post.container.id;
-  const forumMembers = membershipsByForum[forumId];
-  const recipientId = forumMembers && forumMembers.length
-    ? F.helpers.arrayElement(forumMembers)
-    : F.helpers.arrayElement(USER_IDS);
-  let actorId = forumMembers && forumMembers.length > 1
-    ? F.helpers.arrayElement(forumMembers.filter((id) => id !== recipientId))
-    : F.helpers.arrayElement(USER_IDS.filter((id) => id !== recipientId));
-  if (!actorId) actorId = F.helpers.arrayElement(USER_IDS);
-  const occurredAt = postOccurredAt(post._id) ?? null;
+const listsByUser = new Map();
+const addListFor = (userId, listId) => {
+  const normalizedUserId = String(userId);
+  if (!listsByUser.has(normalizedUserId)) listsByUser.set(normalizedUserId, new Set());
+  listsByUser.get(normalizedUserId).add(String(listId));
+};
+const listsById = new Map(userLists.filter((list) => list._id).map((list) => [String(list._id), list]));
 
-  return {
-    _id: randomHexId(24),
-    source: { kind: 'post', postId: post._id },
-    type: 'forums',
-    eventText: F.helpers.arrayElement(EVENT_TEXT.forums),
-    recipientId,
-    actorId,
-    occurredAt,
-  };
+for (const list of userLists) {
+  if (list.createdByUserId && list._id) addListFor(list.createdByUserId, list._id);
+}
+for (const savedList of savedLists) {
+  const list = listsById.get(String(savedList.listId));
+  if (list?.visibility === 'public') addListFor(savedList.userId, savedList.listId);
+}
+
+const postIdsByList = new Map();
+for (const listPost of listPosts) {
+  const listId = String(listPost.listId);
+  if (!postIdsByList.has(listId)) postIdsByList.set(listId, new Set());
+  postIdsByList.get(listId).add(String(listPost.postId));
+}
+
+for (const [userId, listIds] of listsByUser) {
+  if (!isActiveUser(userId)) continue;
+  const seenPostIds = new Set();
+  for (const listId of listIds) {
+    for (const postId of postIdsByList.get(listId) || []) {
+      const post = postsById.get(postId);
+      if (!post || seenPostIds.has(postId) || String(post.authorId) === userId || !canSee(userId, post)) continue;
+      seenPostIds.add(postId);
+
+      pools.subscriptions.push(() => base(
+        'subscriptions',
+        { kind: 'post', postId: post._id },
+        EVENT_TEXT.list,
+        userId,
+        post.authorId,
+        post.publishedAt ?? null,
+      ));
+    }
+  }
+}
+
+const userByHandle = new Map();
+for (const user of ACTIVE_USERS.values()) {
+  if (user.handle) userByHandle.set(String(user.handle).replace(/^@/, '').toLowerCase(), user._id);
+}
+const handlesIn = (text) =>
+  [...String(text || '').matchAll(/@([A-Za-z0-9_]+)/g)]
+    .map((match) => userByHandle.get(match[1].toLowerCase()))
+    .filter(Boolean);
+
+for (const post of posts) {
+  if (!isPublished(post) || !isActiveUser(post.authorId)) continue;
+  for (const recipientId of new Set(handlesIn(post.text))) {
+    if (String(recipientId) === String(post.authorId) || !canSee(recipientId, post)) continue;
+    pools.mentions.push(() => base(
+      'mentions',
+      { kind: 'post', postId: post._id },
+      EVENT_TEXT.mention,
+      recipientId,
+      post.authorId,
+      post.publishedAt ?? null,
+    ));
+  }
+}
+
+for (const post of posts) {
+  const container = post.container || {};
+  if (container.type !== 'forum' || !isPublished(post) || !isActiveUser(post.authorId)) continue;
+  const members = membersByForum.get(String(container.id));
+  if (!members?.has(String(post.authorId))) continue;
+
+  for (const recipientId of members) {
+    if (recipientId === String(post.authorId) || !isActiveUser(recipientId)) continue;
+    pools.forums.push(() => base(
+      'forums',
+      { kind: 'post', postId: post._id },
+      F.helpers.arrayElement(EVENT_TEXT.forums),
+      recipientId,
+      post.authorId,
+      post.publishedAt ?? null,
+    ));
+  }
 }
 
 const TYPE_WEIGHTS = ['subscriptions', 'subscriptions', 'subscriptions', 'replies', 'replies', 'mentions', 'forums'];
-
 const results = [];
-let attempts = 0;
-const MAX_ATTEMPTS = N * 20;
 
-while (results.length < N && attempts < MAX_ATTEMPTS) {
-  attempts++;
-  const type = F.helpers.arrayElement(TYPE_WEIGHTS);
-  let record = null;
-  if (type === 'replies') record = makeReplyNotification();
-  else if (type === 'forums') record = makeForumNotification();
-  else record = makePostNotification(type);
+while (results.length < N) {
+  const available = TYPE_WEIGHTS.filter((type) => pools[type].length > 0);
+  if (!available.length) break;
 
-  if (record) results.push(record);
+  const type = F.helpers.arrayElement(available);
+  const index = Math.floor(Math.random() * pools[type].length);
+  const [build] = pools[type].splice(index, 1);
+  results.push(build());
 }
+
+if (results.length < N) {
+  console.error(`Only ${results.length} of ${N} notifications could be built from the existing relationships.`);
+}
+const counts = results.reduce((acc, notification) => {
+  acc[notification.type] = (acc[notification.type] || 0) + 1;
+  return acc;
+}, {});
+console.error(`Notification types: ${JSON.stringify(counts)}`);
 
 process.stdout.write(JSON.stringify(results, null, 2));

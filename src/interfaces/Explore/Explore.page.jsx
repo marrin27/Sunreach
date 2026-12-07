@@ -7,7 +7,7 @@ import ExploreAside from "./parts/ExploreAside/ExploreAside";
 import { TabsNav } from "@/components/menus/TabsNav";
 import { formatTrendActivityLabel, getTrendSinceLabelKey } from "./feature-data/explore.trends";
 import { EXPLORE_TABS } from "./feature-data/explore.tabs";
-import { getInitials } from "@/utils/text";
+import Avatar from "@/components/uiUtils/Avatar";
 import ExploreSearchBar from "@/components/bars/ExploreSearchBar";
 import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 import { EXPLORE_LIMITS } from "./feature-data/explore.limits";
@@ -343,18 +343,15 @@ export default function ExplorePage({
                                         {hasVoiceUsers && (
                                           <div className={styles.trendAvatars} {...voiceGroupProps}>
                                             {voiceUsers.map((profile) => (
-                                              <span
+                                              <Avatar
                                                 key={`${trend.id}-${profile.handle ?? profile.displayName}`}
                                                 className={styles.trendAvatar}
-                                                style={{
-                                                  "--trend-avatar-color": "var(--color-brand-primary)",
-                                                }}
-                                                aria-hidden="true"
+                                                avatarUrl={profile.avatarUrl}
+                                                displayName={profile.displayName}
+                                                handle={profile.handle}
                                                 title={profile.bio ? `${profile.displayName} · ${profile.bio}` : profile.displayName}
-
-                                              >
-                                                {getInitials(profile.displayName)}
-                                              </span>
+                                                decorative
+                                              />
                                             ))}
                                           </div>
                                         )}

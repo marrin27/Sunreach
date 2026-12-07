@@ -39,6 +39,9 @@ export function getAvatarInitials(displayName, handle) {
  * @param {string} [props.imageClassName] Extra class for the photo.
  * @param {string} [props.initialsClassName] Extra class for the initials text.
  * @param {Object} [props.imageStyle] Inline style for the photo (e.g. crop).
+ * @param {string} [props.title] Native tooltip for the wrapper.
+ * @param {boolean} [props.decorative] Hide the avatar from assistive technology
+ *   (use it when a parent already names the people shown).
  * @returns {import("react").ReactElement} Avatar.
  */
 export default function Avatar({
@@ -50,6 +53,8 @@ export default function Avatar({
   imageClassName = "",
   initialsClassName = "",
   imageStyle,
+  title,
+  decorative = false,
 }) {
   const [failedUrl, setFailedUrl] = useState(null);
 
@@ -68,12 +73,17 @@ export default function Avatar({
 
   if (showPhoto) {
     return (
-      <span className={wrapperClassName} style={sizeStyle}>
+      <span
+        className={wrapperClassName}
+        style={sizeStyle}
+        title={title}
+        aria-hidden={decorative ? "true" : undefined}
+      >
         <img
           className={[styles.image, imageClassName].filter(Boolean).join(" ")}
           style={imageStyle}
           src={avatarUrl}
-          alt={displayName ?? ""}
+          alt={decorative ? "" : (displayName ?? "")}
           loading="lazy"
           onError={() => setFailedUrl(avatarUrl)}
         />
@@ -85,8 +95,10 @@ export default function Avatar({
     <span
       className={wrapperClassName}
       style={{ ...sizeStyle, ...INITIALS_STYLE }}
-      role="img"
-      aria-label={displayName ?? handle ?? ""}
+      title={title}
+      role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : (displayName ?? handle ?? "")}
+      aria-hidden={decorative ? "true" : undefined}
     >
       <span className={[styles.initials, initialsClassName].filter(Boolean).join(" ")} aria-hidden="true">
         {getAvatarInitials(displayName, handle)}

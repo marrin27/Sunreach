@@ -47,14 +47,16 @@ export default function useNotificationsDetailActions({
       }
 
       const news = newsById.get(newsId);
+      // Opinion posts use their own route segment; opening one as news would 404.
+      const entityType = news?.type === "opinion" ? "opinion" : "news";
       rememberSnapshot?.();
       logNotificationsDebug("open-notification:navigate", {
         newsId,
         targetCommentId: notification.targetCommentId ?? null,
-        entityType: "news",
+        entityType,
       });
       openPostDetail?.({
-        entityType: "news",
+        entityType,
         entity: news,
         options: {
           ...(notification.targetMediaId ? { mediaId: notification.targetMediaId } : {}),
