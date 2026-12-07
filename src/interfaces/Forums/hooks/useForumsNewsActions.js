@@ -11,13 +11,11 @@ import { resolveForumRouteContext } from "../routing/forumRouteContext";
  * @param {Object} config - Forum post action dependencies.
  * @param {Object|null} config.activeForum - Active forum record.
  * @param {Function} config.openPostDetail - Post navigation open handler.
- * @param {Function} config.rememberForumsState - Persists Forums view state.
  * @returns {Object} Selection handlers and post behavior contracts.
  */
 export default function useForumsNewsActions({
   activeForum,
   openPostDetail,
-  rememberForumsState,
 }) {
   const buildForumRouteContext = useCallback(
     (entity = null) => resolveForumRouteContext({ activeForum, entity }),
@@ -39,7 +37,7 @@ export default function useForumsNewsActions({
     [forumOpinionPostBehaviorContract]
   );
 
-  const handleCloseOpinionDetail = useCallback(() => {}, [rememberForumsState]);
+  const handleCloseOpinionDetail = useCallback(() => {}, []);
 
   const forumNewsPostBehaviorContract = useMemo(
     () =>
