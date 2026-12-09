@@ -3,8 +3,9 @@ import { normalizePaginatedResponse } from "@/api/pagination";
 import { filterPublicPosts } from "@/features/posts/model/postVisibility";
 import { hydrateNews } from "@/features/posts/entities/news/hydration";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { PAGE_LIMITS } from "@/config/pagination.config";
 
-const HISTORY_PAGE_LIMIT = 50;
+const HISTORY_PAGE_LIMIT = PAGE_LIMITS.history;
 
 /**
  * Retrieves one page of history news from the backend.

@@ -4,11 +4,12 @@ import { buildPostListPath } from "@/features/posts/repositories/postPaginationA
 import { isPublicPost } from "@/features/posts/model/postVisibility";
 import { getCurrentUser } from "./home.data";
 import { HOME_LIMITS } from "./home.limits";
+import { RENDER_LIMITS } from "@/config/rendering.config";
 
 const HOME_POST_SOURCE = "users";
 const HOME_POST_TYPES = ["news"];
 
-const NEWS_TEXT_MAX_LENGTH = 280;
+const NEWS_TEXT_MAX_LENGTH = RENDER_LIMITS.newsTextMaxLength;
 
 /**
  * Normalizes composer text.
@@ -162,6 +163,18 @@ export async function fetchStatus() {
  * @returns {Promise<Array<Object>>} News entities for the Home post.
  */
 export async function listNews(options = {}) {
+  const page = await listNewsPage(options);
+  return page.items;
+}
+
+/**
+ * Loads one page of Home posts together with its pagination cursor.
+ *
+ * @param {Object} [options={}] Query overrides (`source`, `types`, `limit`, `cursor`).
+ * @returns {Promise<{items: Array<Object>, nextCursor: string|null, hasMore: boolean}>}
+ * Adapted public posts and the cursor of the next page.
+ */
+export async function listNewsPage(options = {}) {
   const data = await http.get(
     buildPostListPath({
       source: HOME_POST_SOURCE,
@@ -174,7 +187,13 @@ export async function listNews(options = {}) {
     throw new Error("Invalid posts response");
   }
 
-  return data.items.filter(isPublicPost).map(adaptPostItemToNews);
+  const nextCursor = typeof data.nextCursor === "string" && data.nextCursor ? data.nextCursor : null;
+
+  return {
+    items: data.items.filter(isPublicPost).map(adaptPostItemToNews),
+    nextCursor,
+    hasMore: Boolean(data.hasMore && nextCursor),
+  };
 }
 
 /**

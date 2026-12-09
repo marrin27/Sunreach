@@ -109,6 +109,7 @@ export default function useHomeController({
     asideRef: navigation.asideRef,
     isLoadingNews: postState.isLoadingNews,
     newsError: postState.newsError,
+    newsPagination: postState.newsPagination,
     subscriptions: postState.subscriptions,
     activeSubscription: postState.activeSubscription,
     timelineNews: postState.timelineNews,

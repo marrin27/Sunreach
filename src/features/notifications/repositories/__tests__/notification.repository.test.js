@@ -30,6 +30,49 @@ describe("notification repository", () => {
     );
   });
 
+  it("preserves reply targets from reply notifications", async () => {
+    http.get.mockResolvedValue({
+      items: [{
+        _id: "notification-1",
+        type: "replies",
+        eventText: "Replied to your comment",
+        source: {
+          kind: "reply",
+          postId: "post-1",
+          commentId: "comment-1",
+          replyId: "reply-1",
+        },
+        post: {
+          entity: {
+            id: "post-1",
+            publicId: "post-1",
+            type: "news",
+            text: "Post body",
+            container: { type: "user", id: "user-1", routeId: "reader" },
+          },
+          author: { id: "user-1", handle: "reader", displayName: "Reader" },
+        },
+        reply: {
+          id: "reply-1",
+          text: "Reply body",
+          author: { id: "user-2", handle: "responder", displayName: "Responder" },
+        },
+      }],
+      nextCursor: null,
+      hasMore: false,
+    });
+
+    const page = await listNotificationItemsPage();
+
+    expect(page.items).toEqual([
+      expect.objectContaining({
+        targetNewsId: "post-1",
+        targetCommentId: "comment-1",
+        targetReplyId: "reply-1",
+      }),
+    ]);
+  });
+
   it("maps featured sources and strips the leading @ from handles", async () => {
     http.get.mockResolvedValue([
       {

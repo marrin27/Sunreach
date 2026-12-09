@@ -93,6 +93,28 @@ describe("PostRouteService", () => {
     ).toBe("/f/test-forum/news/A7x92LpQ");
   });
 
+  it("builds and parses comment and reply deep links", () => {
+    const base = {
+      entityType: "news",
+      entityId: "A7x92LpQ",
+      entity: { type: "news", container: { type: "user", id: "user-mario", routeId: "mario" } },
+    };
+    const commentPath = PostRouteService.buildDetailPath({ ...base, commentId: "c1" });
+    const replyPath = PostRouteService.buildDetailPath({ ...base, commentId: "c1", replyId: "r9" });
+
+    expect(commentPath).toBe("/u/mario/news/A7x92LpQ?comment=c1");
+    expect(replyPath).toBe("/u/mario/news/A7x92LpQ?comment=c1&reply=r9");
+    expect(PostRouteService.buildDetailPath({ ...base, replyId: "r9" })).toBe("/u/mario/news/A7x92LpQ");
+
+    expect(PostRouteService.parseDetailPath(replyPath).params).toMatchObject({
+      commentId: "c1",
+      replyId: "r9",
+    });
+    expect(PostRouteService.parseDetailPath(commentPath).params).not.toHaveProperty("replyId");
+    expect(PostRouteService.parseDetailPath("/u/mario/news/A7x92LpQ?reply=r9").params)
+      .not.toHaveProperty("replyId");
+  });
+
   it("parses canonical post detail and media routes", () => {
     expect(PostRouteService.parseDetailPath("/u/mario/news/A7x92LpQ")).toEqual({
       type: "news",

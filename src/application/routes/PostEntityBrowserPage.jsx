@@ -15,9 +15,16 @@ import { HOME_PATH } from "@/application/routing/paths";
  * @param {Object} props.entity - Post entity data.
  * @param {string|null} [props.fallbackBackPath=null] - Fallback path when closing the detail.
  * @param {string|null} [props.initialSelectedCommentId=null] - Comment id for deep-linking.
+ * @param {string|null} [props.initialSelectedReplyId=null] - Reply id for deep-linking within a comment.
  * @returns {import("react").ReactElement} The post entity route page.
  */
-export default function PostEntityBrowserPage({ entityType, entity, fallbackBackPath = null, initialSelectedCommentId = null }) {
+export default function PostEntityBrowserPage({
+  entityType,
+  entity,
+  fallbackBackPath = null,
+  initialSelectedCommentId = null,
+  initialSelectedReplyId = null,
+}) {
   const navigate = useClientNavigate();
   const location = useClientLocation();
   const pathname = location.pathname ?? "";
@@ -43,7 +50,14 @@ export default function PostEntityBrowserPage({ entityType, entity, fallbackBack
   return (
     <BrowserRouteHost>
       {entityType === "opinion" ? (
-        <OpinionDetailPanel opinion={entity} onBack={handleBack} onOpenProfile={handleOpenProfile} disableRouteShell={false} />
+        <OpinionDetailPanel
+          opinion={entity}
+          onBack={handleBack}
+          onOpenProfile={handleOpenProfile}
+          disableRouteShell={false}
+          initialSelectedCommentId={initialSelectedCommentId}
+          initialSelectedReplyId={initialSelectedReplyId}
+        />
       ) : (
         <PostDetailPanel
           item={entity}
@@ -54,6 +68,7 @@ export default function PostEntityBrowserPage({ entityType, entity, fallbackBack
           onEditNews={() => {}}
           disableRouteShell={false}
           initialSelectedCommentId={initialSelectedCommentId}
+          initialSelectedReplyId={initialSelectedReplyId}
         />
       )}
     </BrowserRouteHost>

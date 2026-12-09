@@ -40,6 +40,8 @@ export default function OpinionDetailPanel({
   activeMediaState,
   className = "",
   disableRouteShell = true,
+  initialSelectedCommentId = null,
+  initialSelectedReplyId = null,
 }) {
   const { t } = useI18n();
   const safeOpinion = opinion ?? {};
@@ -320,6 +322,8 @@ const contextOpenProfile = usePostProfileAction();
       onMediaSelect={onMediaSelect}
       activeMediaState={activeMediaState}
       disableRouteShell={disableRouteShell}
+      initialSelectedCommentId={initialSelectedCommentId}
+      initialSelectedReplyId={initialSelectedReplyId}
       />
     </PostProfileProvider>
   );

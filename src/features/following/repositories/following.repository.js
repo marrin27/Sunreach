@@ -5,8 +5,9 @@
  */
 import http from "@/api/httpClient";
 import { normalizeUserShape } from "@/contracts/normalizers";
+import { PAGE_LIMITS } from "@/config/pagination.config";
 
-const FOLLOWING_SUGGESTIONS_LIMIT = 10;
+const FOLLOWING_SUGGESTIONS_LIMIT = PAGE_LIMITS.followingSuggestions;
 
 /**
  * Retrieves the users followed by the current user from the backend.

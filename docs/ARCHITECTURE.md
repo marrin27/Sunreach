@@ -263,6 +263,33 @@ the echoed `source`/`types`. Hooks and repositories pass the returned
 `nextCursor` as the `cursor` query parameter on subsequent requests. The UI
 renders pages in the returned order without re-sorting.
 
+Every paginated list also offers an explicit control: `LoadMoreButton`
+(`components/uiUtils/LoadMoreButton`) renders "Show more" while the backend
+reports another page, switches to a retry state after an error and is disabled
+while a page loads. `PostItemList` accepts it through its `loadMore` prop
+(`{ hasMore, isLoading, error, onLoadMore }`). Automatic loading (scroll
+sentinels) can run alongside it.
+
+Pagination status by surface:
+
+| Surface | Load more |
+| --- | --- |
+| Post comments and replies | Button plus scroll sentinels |
+| Home feed (Following and Forums tabs) | Button (`useHomePostState`, `listNewsPage`) |
+| History, Profile timeline, Notifications | Button (own "Show more") |
+| Forum home and forum detail posts | Not wired yet: the data layer returns `nextCursor`, the hooks discard it |
+| Search results (news, people) | Not wired yet: one page, and a result cap in the controller |
+| Trend detail | Not applicable: the backend returns one selection |
+| Lists, followed users, forum discovery and search | Not paginated by the backend |
+
+Home's Following tab fetches posts from every author and keeps the followed
+ones, so a loaded page can add no visible post.
+
+Comment deep links (notifications) do not depend on pagination: the detail
+requests `GET .../comments/{commentId}?replyId=` once and merges the thread into
+the loaded comments, then scrolls to the reply. Only a reply beyond the 50-reply
+window of that response falls back to paging the replies.
+
 For lists, `newsLoaded` indicates whether the list's posts are in memory; it
 does not indicate whether `preview` or `newsCount` exist. Those are
 denormalized on the list overview from `GET /lists`.
@@ -512,7 +539,8 @@ runtime. See `collections/DATA_GUIDE.md`.
   dislike) and `POST /posts/{...}/repost` (idempotent per user/post).
 - Comments: `GET /posts/{...}/comments` and
   `GET /posts/{...}/comments/{commentId}/replies`, cursor-paginated
-  (limit 1–50, default 10). Each parent comment embeds a preview of its replies
+  (limit 1–50, default 10), plus `GET /posts/{...}/comments/{commentId}?replyId=`
+  to open one thread outside the loaded pages (used by notification links). Each parent comment embeds a preview of its replies
   (`replies`, `repliesLimit`, `repliesNextCursor`, `hasMoreReplies`). There is
   no endpoint to create comments or replies yet.
 - Creation: `POST /posts` with `{ type, text, container, visibility,
@@ -615,6 +643,8 @@ Components should be:
   (`components/uiUtils/HighlightedText`): `SearchResults.page` provides the
   submitted query; post bodies and people rows render matches in bold. Outside
   a provider the text renders unchanged.
+- `LoadMoreButton` (`components/uiUtils/LoadMoreButton`): explicit "Show more"
+  control for cursor-paginated lists (see **Cursor-based pagination**).
 - `VisuallyHidden` (`components/uiUtils/VisuallyHidden`): text for assistive
   technology only; its hiding rules live in its own CSS module because no global
   `.sr-only` utility exists.

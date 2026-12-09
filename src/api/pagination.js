@@ -1,3 +1,4 @@
+import { PAGE_LIMITS } from "@/config/pagination.config";
 /**
  * Shared pagination helpers for paginated API envelopes.
  *
@@ -6,7 +7,7 @@
  * posts, notifications and history.
  */
 
-export const DEFAULT_PAGE_LIMIT = 20;
+export const DEFAULT_PAGE_LIMIT = PAGE_LIMITS.default;
 
 /**
  * Normalizes an opaque cursor value.

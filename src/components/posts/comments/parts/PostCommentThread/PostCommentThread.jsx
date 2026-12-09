@@ -1,5 +1,7 @@
 import PostCommentComposer from "../PostCommentComposer/PostCommentComposer";
+import LoadMoreButton from "@/components/uiUtils/LoadMoreButton";
 import { useI18n } from "@/i18n/I18nContext";
+import { usePostThread } from "../../context/PostThreadContext";
 import { combineClassNames, resolveUserForEntry } from "../../hooks/threadUtils";
 import threadStyles from "./PostCommentThread.module.css";
 
@@ -50,6 +52,8 @@ export default function PostCommentThread({
   mapCommentMediaItems,
 }) {
   const { t } = useI18n();
+  const threadContext = usePostThread();
+  const repliesLoadMore = isActive ? threadContext?.repliesLoadMore : null;
   
   return (
     <div ref={isActive ? activeThreadContainerRef : null} className={threadStyles.commentInlineThread}>
@@ -61,7 +65,11 @@ export default function PostCommentThread({
             const replyMediaItems = reply?.mediaItems ?? mapCommentMediaItems(reply);
 
             return (
-              <li key={reply.id} className={threadStyles.commentReplyListItem}>
+              <li
+                key={reply.id}
+                className={threadStyles.commentReplyListItem}
+                data-reply-id={reply.id}
+              >
                 <div className={threadStyles.commentReplyItem}>
                   <button
                     type="button"
@@ -105,6 +113,14 @@ export default function PostCommentThread({
         <p className={threadStyles.commentReplyEmpty}>{t('comments.noRepliesYet', {}, 'No replies yet')}</p>
       )}
       <div ref={replyPaginationSentinelRef} className={threadStyles.replyPaginationSentinel} aria-hidden="true" />
+      {repliesLoadMore && (repliesLoadMore.hasMore || repliesLoadMore.error) ? (
+        <LoadMoreButton
+          label={t('comments.loadMoreReplies', {}, 'Show more replies')}
+          isLoading={repliesLoadMore.isLoading}
+          error={repliesLoadMore.error}
+          onClick={repliesLoadMore.onLoadMore}
+        />
+      ) : null}
     </div>
   );
 }

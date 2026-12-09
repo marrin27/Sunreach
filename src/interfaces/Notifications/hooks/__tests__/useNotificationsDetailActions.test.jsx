@@ -46,4 +46,21 @@ describe("useNotificationsDetailActions", () => {
       options: {},
     });
   });
+
+  it("passes reply notification targets through to post navigation", () => {
+    const news = { id: "news-1", type: "news" };
+    const { result, openPostDetail } = renderNotificationActions(news);
+
+    act(() => result.current.handleOpenNotification({
+      targetNewsId: news.id,
+      targetCommentId: "comment-1",
+      targetReplyId: "reply-1",
+    }));
+
+    expect(openPostDetail).toHaveBeenCalledWith({
+      entityType: "news",
+      entity: news,
+      options: { commentId: "comment-1", replyId: "reply-1" },
+    });
+  });
 });

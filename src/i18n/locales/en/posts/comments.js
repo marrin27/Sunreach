@@ -9,6 +9,8 @@ const comments = {
   replyToUser: "Reply to {{name}}",
   replyToUserPlaceholder: "Reply to {{name}}...",
   noRepliesYet: "No replies yet",
+  loadMoreComments: "Show more comments",
+  loadMoreReplies: "Show more replies",
   sectionLabel: "Comments",
   empty: "No comments yet",
   sortLabel: "Sort comments",

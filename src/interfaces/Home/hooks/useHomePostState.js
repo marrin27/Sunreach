@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { HOME_LIMITS } from "../feature-data/home.limits";
 import { listFollowingUserSummaries } from "@/features/following/repositories/following.repository";
@@ -14,7 +14,8 @@ import {
   decorateNews,
   filterTimelineNews,
 } from "../feature-data";
-import { listNews } from "../feature-data/home.api";
+import { listNewsPage } from "../feature-data/home.api";
+import { mergeUniquePageItems } from "@/features/posts/pagination";
 import { getInitials } from "@/utils/text";
 
 /**
@@ -29,8 +30,8 @@ import { getInitials } from "@/utils/text";
  * @param {string} [params.initialActivePostTab="following"] Initial post tab.
  * @param {string} [params.routeIdentity="home:following"] Route identity used
  * to rehydrate tab state only when the logical route changes.
- * @returns {object} Post loading state, derived collections, and mutation
- * helpers.
+ * @returns {object} Post loading state, derived collections, the active
+ * source's pagination (`newsPagination`), and mutation helpers.
  */
 export default function useHomePostState({
   shouldRenderFullLayout,
@@ -46,6 +47,7 @@ export default function useHomePostState({
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   const [activePostTab, setActivePostTab] = useState(normalizeHomePostTab(initialActivePostTab));
   const [activeForumPostId, setActiveForumPostId] = useState(null);
+  const [pageStateBySource, setPageStateBySource] = useState({});
   const hydratedPostRouteRef = useRef(null);
 
   const activePostSource =
@@ -178,7 +180,7 @@ export default function useHomePostState({
       setNewsError(null);
 
       try {
-        const data = await listNews({
+        const page = await listNewsPage({
           source: activePostSource,
           types: ["news"],
           limit: HOME_LIMITS.newsPostMaxNews,
@@ -187,12 +189,22 @@ export default function useHomePostState({
           return;
         }
 
-        const cappedData = data.slice(0, HOME_LIMITS.newsPostMaxNews);
+        const cappedData = page.items.slice(0, HOME_LIMITS.newsPostMaxNews);
         if (activePostSource === "forums") {
           setForumNewsCollection(cappedData);
         } else {
           setUserNewsCollection(cappedData);
         }
+
+        setPageStateBySource((previous) => ({
+          ...previous,
+          [activePostSource]: {
+            nextCursor: page.nextCursor,
+            hasMore: page.hasMore,
+            isLoadingMore: false,
+            error: null,
+          },
+        }));
 
         setTimeReference(Date.now());
       } catch {
@@ -218,6 +230,52 @@ export default function useHomePostState({
       isActive = false;
     };
   }, [activePostSource, shouldRenderFullLayout]);
+
+  const activePageState = pageStateBySource[activePostSource] ?? null;
+
+  const loadMoreNews = useCallback(async () => {
+    const source = activePostSource;
+    const pageState = pageStateBySource[source];
+    if (!pageState?.hasMore || !pageState.nextCursor || pageState.isLoadingMore) {
+      return;
+    }
+
+    const patchPageState = (patch) =>
+      setPageStateBySource((previous) => ({
+        ...previous,
+        [source]: { ...previous[source], ...patch },
+      }));
+    const setCollection = source === "forums" ? setForumNewsCollection : setUserNewsCollection;
+
+    patchPageState({ isLoadingMore: true, error: null });
+
+    try {
+      const page = await listNewsPage({
+        source,
+        types: ["news"],
+        limit: HOME_LIMITS.newsPostMaxNews,
+        cursor: pageState.nextCursor,
+      });
+
+      setCollection((previous) => mergeUniquePageItems(previous, page.items, (item) => item?.id));
+      patchPageState({
+        nextCursor: page.nextCursor,
+        hasMore: page.hasMore,
+        isLoadingMore: false,
+        error: null,
+      });
+      setTimeReference(Date.now());
+    } catch (error) {
+      patchPageState({ isLoadingMore: false, error });
+    }
+  }, [activePostSource, pageStateBySource]);
+
+  const newsPagination = {
+    hasMore: Boolean(activePageState?.hasMore),
+    isLoading: Boolean(activePageState?.isLoadingMore),
+    error: activePageState?.error ?? null,
+    onLoadMore: loadMoreNews,
+  };
 
   const appendPublishedNews = (createdNews) => {
     if (!createdNews?.id) {
@@ -245,6 +303,7 @@ export default function useHomePostState({
   return {
     isLoadingNews,
     newsError,
+    newsPagination,
     news,
     subscriptions,
     activeSubscription,

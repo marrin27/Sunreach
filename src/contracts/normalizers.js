@@ -188,6 +188,7 @@ export function normalizeNotificationShape(notification = {}) {
     contentText: safeNotification.contentText ?? "",
     targetNewsId: safeNotification.targetNewsId ?? null,
     targetCommentId: safeNotification.targetCommentId ?? null,
+    targetReplyId: safeNotification.targetReplyId ?? null,
     occurredAt,
   };
 }

@@ -1,10 +1,11 @@
+import { UI_TIMING } from "@/config/timing.config";
 ﻿import { useCallback, useEffect, useReducer, useRef } from "react";
 
 /**
  * Exported shared constant used by frontend consumers.
  * @type {*}
  */
-export const TRANSIENT_FEEDBACK_DURATION_MS = 700;
+export const TRANSIENT_FEEDBACK_DURATION_MS = UI_TIMING.transientFeedbackMs;
 
 function buildFeedbackKey(entityId, key) {
   return `${entityId}:${key}`;

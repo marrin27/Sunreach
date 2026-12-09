@@ -101,6 +101,25 @@ describe("postNavigationContract cross-view regression", () => {
     );
   });
 
+  it("passes comment and reply deep links through to the canonical route", async () => {
+    const { contract, navigateToPath } = setup("Home");
+
+    await contract.openPostDetail({
+      entityType: "news",
+      entity: {
+        id: "news-1",
+        publicId: "news-public",
+        container: { type: "user", id: "user-1", routeId: "mario" },
+      },
+      options: { commentId: "comment-1", replyId: "reply-9" },
+    });
+
+    expect(navigateToPath).toHaveBeenCalledWith(
+      expect.stringMatching(/^\/u\/mario\/news\/news-public\?comment=comment-1&reply=reply-9/),
+      expect.any(Object)
+    );
+  });
+
   it("resolves canonical routes for opinion and news", async () => {
     const { contract, navigateToPath } = setup("forums");
 

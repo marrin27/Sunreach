@@ -2,7 +2,9 @@ import http from "@/api/httpClient";
 import {
   buildPostCommentRepliesPath,
   buildPostCommentsPath,
+  buildPostCommentThreadPath,
   buildPostListPath,
+  fetchPostCommentThread,
   fetchPostPage,
   fetchPostCommentRepliesPage,
   fetchPostParentCommentsPage,
@@ -170,5 +172,61 @@ describe("post pagination api", () => {
       publishedAt: null,
       updatedAt: "2026-05-31T08:05:00.000Z",
     });
+  });
+
+  it("builds the single comment thread path with an optional reply id", () => {
+    const route = { scope: "u", ownerSlug: "mario", postType: "news", publicId: "A7x92LpQ" };
+
+    expect(buildPostCommentThreadPath(route, "comment-1")).toBe(
+      "/posts/u/mario/news/A7x92LpQ/comments/comment-1"
+    );
+    expect(buildPostCommentThreadPath(route, "comment-1", { replyId: "reply 2" })).toBe(
+      "/posts/u/mario/news/A7x92LpQ/comments/comment-1?replyId=reply%202"
+    );
+    expect(buildPostCommentThreadPath(route, "")).toBeNull();
+  });
+
+  it("fetches one comment thread and adapts its replies", async () => {
+    http.get.mockResolvedValue({
+      _id: "comment-1",
+      text: "Parent",
+      createdAt: "2026-05-31T08:00:00.000Z",
+      replies: [{ _id: "reply-2", text: "Reply", createdAt: "2026-05-31T08:05:00.000Z" }],
+      repliesNextCursor: "next-replies",
+      hasMoreReplies: true,
+    });
+
+    const thread = await fetchPostCommentThread(
+      { scope: "u", ownerSlug: "mario", postType: "news", publicId: "A7x92LpQ" },
+      "comment-1",
+      { replyId: "reply-2" }
+    );
+
+    expect(http.get).toHaveBeenCalledWith(
+      "/posts/u/mario/news/A7x92LpQ/comments/comment-1?replyId=reply-2",
+      { auth: false, retryOnAuth: false }
+    );
+    expect(thread).toMatchObject({
+      id: "comment-1",
+      repliesNextCursor: "next-replies",
+      hasMoreReplies: true,
+    });
+    expect(thread.replies[0]).toMatchObject({ id: "reply-2" });
+  });
+
+  it("does not request a thread without route parameters", async () => {
+    await expect(fetchPostCommentThread({}, "comment-1")).resolves.toBeNull();
+    expect(http.get).not.toHaveBeenCalled();
+  });
+
+  it("rejects an invalid comment thread payload", async () => {
+    http.get.mockResolvedValue(null);
+
+    await expect(
+      fetchPostCommentThread(
+        { scope: "u", ownerSlug: "mario", postType: "news", publicId: "A7x92LpQ" },
+        "comment-1"
+      )
+    ).rejects.toThrow("Invalid comment thread response");
   });
 });

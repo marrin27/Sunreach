@@ -185,9 +185,17 @@ export function deriveScope({ entityType, entity = null, routeContext = null } =
  * @param {Object|null} [config.routeContext=null] - Explicit route context.
  * @param {Object|null} [config.entity=null] - Entity with container info.
  * @param {string|null} [config.commentId=null] - Optional comment id for deep-linking.
+ * @param {string|null} [config.replyId=null] - Optional reply id, scoped to `commentId`.
  * @returns {string|null} Detail route path or null.
  */
-export function buildDetailPath({ entityType, entityId, routeContext = null, entity = null, commentId = null } = {}) {
+export function buildDetailPath({
+  entityType,
+  entityId,
+  routeContext = null,
+  entity = null,
+  commentId = null,
+  replyId = null,
+} = {}) {
   if (!entityType || !entityId) {
     return null;
   }
@@ -205,7 +213,13 @@ export function buildDetailPath({ entityType, entityId, routeContext = null, ent
   }
 
   const path = ROUTE_PATHS.postDetail(scope.scopeType === "forum" ? "f" : "u", scope.ownerSlug, postType, publicId);
-  return commentId ? `${path}?comment=${commentId}` : path;
+  const query = new URLSearchParams();
+  if (commentId) {
+    query.set("comment", String(commentId));
+    if (replyId) query.set("reply", String(replyId));
+  }
+  const queryString = query.toString();
+  return queryString ? `${path}?${queryString}` : path;
 }
 
 /**
@@ -308,8 +322,11 @@ export function buildMediaPathFromDetailPath(basePath, mediaId, mediaType = "pho
  */
 export function parseDetailPath(pathname = "") {
   const [path, query = ""] = String(pathname).split("?");
-  const mediaId = new URLSearchParams(query).get("media");
-  const commentId = new URLSearchParams(query).get("comment");
+  const searchParams = new URLSearchParams(query);
+  const mediaId = searchParams.get("media");
+  const commentId = searchParams.get("comment");
+  const replyId = commentId ? searchParams.get("reply") : null;
+  const replyParam = replyId ? { replyId } : {};
 
   const unifiedMediaMatch = path.match(/^\/(u|f)\/([^/]+)\/(news|opinion)\/([^/?#]+)\/(video|photo)\/([^/?#]+)$/);
   if (unifiedMediaMatch) {
@@ -317,8 +334,8 @@ export function parseDetailPath(pathname = "") {
     if (!normalizeRouteScope(scope) || !normalizePostType(type)) return null;
     const params =
       type === "opinion"
-        ? { opinionId: publicId, publicId, ownerSlug, mediaId: scopedMediaId, mediaType, scope, commentId }
-        : { newsId: publicId, publicId, ownerSlug, mediaId: scopedMediaId, mediaType, scope, commentId };
+        ? { opinionId: publicId, publicId, ownerSlug, mediaId: scopedMediaId, mediaType, scope, commentId, ...replyParam }
+        : { newsId: publicId, publicId, ownerSlug, mediaId: scopedMediaId, mediaType, scope, commentId, ...replyParam };
     return { type, params };
   }
 
@@ -328,8 +345,8 @@ export function parseDetailPath(pathname = "") {
     if (!normalizeRouteScope(scope) || !normalizePostType(type)) return null;
     const params =
       type === "opinion"
-        ? { opinionId: publicId, publicId, ownerSlug, mediaId, scope, commentId }
-        : { newsId: publicId, publicId, ownerSlug, mediaId, scope, commentId };
+        ? { opinionId: publicId, publicId, ownerSlug, mediaId, scope, commentId, ...replyParam }
+        : { newsId: publicId, publicId, ownerSlug, mediaId, scope, commentId, ...replyParam };
     return { type, params };
   }
 

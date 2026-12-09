@@ -11,8 +11,9 @@ import { normalizePaginatedResponse, normalizeCursor } from "@/api/pagination";
 import { filterPublicPosts } from "@/features/posts/model/postVisibility";
 import { hydrateNews } from "@/features/posts/entities/news/hydration";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { PAGE_LIMITS } from "@/config/pagination.config";
 
-const NOTIFICATIONS_PAGE_LIMIT = 50;
+const NOTIFICATIONS_PAGE_LIMIT = PAGE_LIMITS.notifications;
 
 let pendingNotificationRecords = null;
 
@@ -53,7 +54,9 @@ function adaptApiNotification(item = {}) {
     eventText: item.eventText,
     contentText: isReply ? reply?.text : news?.text,
     targetNewsId: isForums ? null : (news?.id ?? null),
-    ...(isReply ? { targetCommentId: source.commentId ?? null } : {}),
+    ...(isReply
+      ? { targetCommentId: source.commentId ?? null, targetReplyId: source.replyId ?? null }
+      : {}),
   });
 
   return { notification, news };

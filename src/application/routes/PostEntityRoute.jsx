@@ -24,6 +24,7 @@ export default function PostEntityRoute({ scope, params }) {
   const postType = params?.postType;
   const publicId = params?.publicId;
   const commentId = searchParams.get("comment") ?? null;
+  const replyId = commentId ? (searchParams.get("reply") ?? null) : null;
 
   useEffect(() => {
     let isMounted = true;
@@ -87,6 +88,7 @@ export default function PostEntityRoute({ scope, params }) {
       entity={resolved.entity}
       fallbackBackPath={fallbackBackPath}
       initialSelectedCommentId={commentId}
+      initialSelectedReplyId={replyId}
     />
   );
 }

@@ -12,6 +12,11 @@ const ui = {
     placeholder: "https://",
   },
   loadingNews: "Cargando noticias...",
+  loadMore: "Mostrar más",
+  loadingMore: "Cargando...",
+  loadMoreRetry: "Reintentar",
+  loadMoreFailed: "No se pudo cargar más contenido.",
+  loadMorePosts: "Mostrar más publicaciones",
 };
 
 export default ui;

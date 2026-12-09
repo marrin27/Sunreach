@@ -2,12 +2,13 @@
 import { normalizePaginatedResponse } from "@/api/pagination";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
 import { isPublicPost } from "@/features/posts/model/postVisibility";
+import { PAGE_LIMITS } from "@/config/pagination.config";
 
 /**
  * Exported shared constant used by frontend consumers.
  * @type {*}
  */
-export const PROFILE_TIMELINE_PAGE_LIMIT = 20;
+export const PROFILE_TIMELINE_PAGE_LIMIT = PAGE_LIMITS.profileTimeline;
 
 /**
  * Loads one page of the posts published in a user's profile container.

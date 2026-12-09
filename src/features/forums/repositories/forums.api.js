@@ -4,9 +4,10 @@ import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postE
 import { hydrateNews } from "@/features/posts/entities/news/hydration";
 import { isPublicPost } from "@/features/posts/model/postVisibility";
 import { rememberForums } from "./forums.cache";
+import { PAGE_LIMITS } from "@/config/pagination.config";
 
-const FORUM_POSTS_PAGE_LIMIT = 20;
-const FORUM_LIST_LIMIT = 50;
+const FORUM_POSTS_PAGE_LIMIT = PAGE_LIMITS.forumPosts;
+const FORUM_LIST_LIMIT = PAGE_LIMITS.forumList;
 
 /**
  * Maps a backend forum summary to the Forums UI entity.

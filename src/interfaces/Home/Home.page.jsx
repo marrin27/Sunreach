@@ -71,6 +71,7 @@ export default function HomePage({
     asideRef,
     isLoadingNews,
     newsError,
+    newsPagination,
     subscriptions,
     activeSubscription,
     timelineNews,
@@ -174,6 +175,7 @@ export default function HomePage({
               items={timelineNews}
               isLoading={isLoadingNews}
               error={newsError}
+              loadMore={newsPagination}
               loadingMessage={t("ui.loadingNews", {}, "Loading news...")}
               emptyMessage={
                 activeSubscription
@@ -199,6 +201,7 @@ export default function HomePage({
             postForumItems={postForumItems}
             setActiveForumPostId={setActiveForumPostId}
             homePostNews={homePostNews}
+            loadMore={newsPagination}
             onOpenProfile={handleProfileOpen}
             postBehaviorContract={{
               ...homePostBehaviorContract,

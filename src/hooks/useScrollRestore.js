@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { UI_TIMING } from "@/config/timing.config";
 
 /**
  * Default scroll element resolver: the container itself is the scroller.
@@ -9,7 +10,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 const identityScrollElement = (node) => node;
 
 /** How long a restore keeps retrying while the content is still too short to reach the target. */
-const RESTORE_RETRY_WINDOW_MS = 1500;
+const RESTORE_RETRY_WINDOW_MS = UI_TIMING.scrollRestoreRetryMs;
 
 /** User input that takes over the scroll position and cancels a pending restore. */
 const USER_INPUT_EVENTS = ["wheel", "touchstart", "keydown", "pointerdown"];

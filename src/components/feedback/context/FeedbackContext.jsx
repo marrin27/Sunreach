@@ -7,9 +7,10 @@ import {
   useRef,
   useState,
 } from "react";
+import { UI_TIMING } from "@/config/timing.config";
 
 const FeedbackContext = createContext();
-const DEFAULT_DURATION = 4200;
+const DEFAULT_DURATION = UI_TIMING.feedbackDurationMs;
 
 /**
  * Normalizes a feedback payload before it enters provider state.

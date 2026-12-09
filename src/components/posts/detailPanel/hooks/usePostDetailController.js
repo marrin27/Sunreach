@@ -5,6 +5,7 @@ import { useThreadNoticeVisuals } from "./useThreadNoticeVisuals";
 import { usePostDetailComments } from "./usePostDetailComments";
 import { usePostDetailVisibilityRoot } from "./usePostDetailVisibilityRoot";
 import { usePostDetailAutoScrollToComment } from "./usePostDetailAutoScrollToComment";
+import { usePostDetailDeepLinkTarget } from "./usePostDetailDeepLinkTarget";
 import { usePostDetailActiveMediaAutoScroll } from "./usePostDetailActiveMediaAutoScroll";
 import { normalizeReplyDraft, buildReplyTargetKey } from "../utils/replyUtils";
 import { usePostDetailMediaViewer } from "./usePostDetailMediaViewer";
@@ -43,6 +44,7 @@ export function usePostDetailController({
     resolvedAllowContribution,
     initialConversationMode,
     initialSelectedCommentId,
+    initialSelectedReplyId,
     autoFocusComposer,
     isCompact,
     onBack,
@@ -144,6 +146,10 @@ export function usePostDetailController({
     repliesPaginationByCommentId,
     parentCommentsPaginationObserver,
     repliesPaginationObserver,
+    loadNextParentCommentsPage,
+    loadNextRepliesPage,
+    loadCommentThread,
+    selectedCommentPagination: selectedRepliesPagination,
     resetForNews: resetCommentPagination,
   } = usePostDetailCommentPagination({
     currentNews,
@@ -310,7 +316,7 @@ export function usePostDetailController({
     setCurrentNews(resolvedNews ?? null);
     const nextComposerMode = resetComposerForNews();
     handleCommentOrderChange("recientes");
-    setSelectedCommentId(null);
+    setSelectedCommentId(initialSelectedCommentId ?? null);
     setReplyDrafts({});
     setLocalReplies({});
     // Changing posts also resets pagination and local notices. Preserving them
@@ -403,6 +409,18 @@ export function usePostDetailController({
     scrollRef,
   });
 
+  usePostDetailDeepLinkTarget({
+    targetCommentId: initialSelectedCommentId,
+    targetReplyId: initialSelectedReplyId,
+    newsId: currentNews?.id ?? null,
+    comments: currentNews?.comments,
+    repliesPaginationByCommentId,
+    selectedCommentId,
+    loadCommentThread,
+    loadNextRepliesPage,
+    scrollRef,
+  });
+
   const contributionShortcutProps = shouldShowEditShortcut
     ? { showEditShortcut: true, onEditNews }
     : resolvedAllowContribution
@@ -475,7 +493,21 @@ export function usePostDetailController({
       preparedComments: commentDetails.preparedComments,
       selectedComment: commentDetails.selectedComment,
       selectedReplies: commentDetails.selectedReplies,
-      commentThreadContextValue: commentDetails.commentThreadContextValue,
+      commentThreadContextValue: {
+        ...commentDetails.commentThreadContextValue,
+        parentCommentsLoadMore: {
+          hasMore: parentCommentsPagination.hasMore,
+          isLoading: parentCommentsPagination.isLoading,
+          error: parentCommentsPagination.error,
+          onLoadMore: () => loadNextParentCommentsPage().catch(() => {}),
+        },
+        repliesLoadMore: {
+          hasMore: Boolean(selectedRepliesPagination?.hasMore),
+          isLoading: Boolean(selectedRepliesPagination?.isLoading),
+          error: selectedRepliesPagination?.error ?? null,
+          onLoadMore: () => loadNextRepliesPage().catch(() => {}),
+        },
+      },
       parentCommentsPagination,
       repliesPaginationByCommentId,
       newsPages,

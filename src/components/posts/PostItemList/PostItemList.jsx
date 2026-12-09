@@ -1,12 +1,20 @@
 ﻿import NewsCard from "../news/NewsCard";
 import OpinionCard from "../opinion/card/OpinionCard";
 import EmptyState from "@/components/feedback/EmptyState";
+import LoadMoreButton from "@/components/uiUtils/LoadMoreButton";
 import styles from "./PostItemList.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
- * Exported frontend helper for PostItemList.
- * @returns {*} Module-specific result.
+ * Renders a list of news or opinion cards with loading, error and empty states.
+ *
+ * When `loadMore` is given and the backend reports another page, a "show more"
+ * button is rendered below the cards.
+ *
+ * @param {Object} props
+ * @param {{hasMore: boolean, isLoading: boolean, error: *, onLoadMore: Function, label?: string}|null} [props.loadMore]
+ * Explicit pagination control for the next page of `items`.
+ * @returns {import("react").ReactElement} Post list.
  */
 export default function PostItemList({
   type,
@@ -26,6 +34,7 @@ export default function PostItemList({
   onOpenProfile,
   onReportToForum,
   canModerateForumContent = false,
+  loadMore = null,
 }) {
   const { t } = useI18n();
   const resolvedLoadingMessage = loadingMessage || t("messages.loadingContent", {}, "Loading content...");
@@ -63,15 +72,27 @@ export default function PostItemList({
     postBehaviorContract,
   };
 
+  const showLoadMore = Boolean(loadMore) && (loadMore.hasMore || Boolean(loadMore.error));
+
   return (
-    <div className={styles.postItemList}>
-      {items.map((item) => (
-        <CardComponent
-          key={item.id}
-          {...(type === "opinion" ? { opinion: item } : { news: item })}
-          {...resolvedCardProps}
+    <>
+      <div className={styles.postItemList}>
+        {items.map((item) => (
+          <CardComponent
+            key={item.id}
+            {...(type === "opinion" ? { opinion: item } : { news: item })}
+            {...resolvedCardProps}
+          />
+        ))}
+      </div>
+      {showLoadMore ? (
+        <LoadMoreButton
+          label={loadMore.label ?? t("ui.loadMorePosts", {}, "Show more posts")}
+          isLoading={loadMore.isLoading}
+          error={loadMore.error}
+          onClick={loadMore.onLoadMore}
         />
-      ))}
-    </div>
+      ) : null}
+    </>
   );
 }

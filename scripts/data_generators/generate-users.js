@@ -21,7 +21,7 @@
 // Usage:
 //   node generate-users.js [count] [password] > output.json
 //   node generate-users.js 60 "DevPassword123!" > users.json
-//   node generate-users.js 60 --per-user > users.json 2> credentials.json
+//   node generate-users.js 60 --per-user > users.json (credentials are printed on stderr)
 
 import { fakerEN as F } from '@faker-js/faker';
 import { hashPassword } from '../hash_generator/password-hash.js';

@@ -8,9 +8,10 @@ import http from "@/api/httpClient";
 import { filterPublicPosts } from "@/features/posts/model/postVisibility";
 import { hydrateNews } from "@/features/posts/entities/news/hydration";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { PAGE_LIMITS } from "@/config/pagination.config";
 
-const SEARCH_RESULTS_LIMIT = 20;
-const SUGGESTION_USERS_LIMIT = 4;
+const SEARCH_RESULTS_LIMIT = PAGE_LIMITS.searchResults;
+const SUGGESTION_USERS_LIMIT = PAGE_LIMITS.searchSuggestionUsers;
 
 /**
  * Maps a backend compact profile (`FeaturedSource`) to a search person result.

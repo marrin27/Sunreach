@@ -80,6 +80,16 @@ function buildPostCommentRepliesPath(routeParams = {}, commentId, options = {}) 
   });
 }
 
+function buildPostCommentThreadPath(routeParams = {}, commentId, options = {}) {
+  const detailPath = buildPostDetailPath(routeParams);
+  const safeCommentId = String(commentId ?? "").trim();
+  if (!detailPath || !safeCommentId) return null;
+
+  const path = `${detailPath}/comments/${encodeURIComponent(safeCommentId)}`;
+  const safeReplyId = String(options.replyId ?? "").trim();
+  return safeReplyId ? `${path}?replyId=${encodeURIComponent(safeReplyId)}` : path;
+}
+
 /**
  * Loads one public post feed page.
  *
@@ -130,10 +140,38 @@ export async function fetchPostCommentRepliesPage(routeParams = {}, commentId, o
   return normalizePaginatedResponse(data, adaptPostComment);
 }
 
+/**
+ * Loads one parent comment with its replies, outside the paginated lists.
+ *
+ * Used to open a comment that is not in a loaded page (for example from a
+ * notification). When `replyId` is given, the returned replies include it and
+ * `repliesNextCursor` keeps paginating the rest.
+ *
+ * @param {Object} [routeParams={}] Canonical post route parameters.
+ * @param {string|number} commentId Parent comment id (a reply id also works).
+ * @param {Object} [options={}] Thread options.
+ * @param {string|number} [options.replyId] Reply that must be included.
+ * @returns {Promise<Object|null>} Adapted comment, or null without a valid path.
+ */
+export async function fetchPostCommentThread(routeParams = {}, commentId, options = {}) {
+  const path = buildPostCommentThreadPath(routeParams, commentId, options);
+  if (!path) {
+    return null;
+  }
+
+  const data = await http.get(path, { auth: false, retryOnAuth: false });
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new Error("Invalid comment thread response");
+  }
+
+  return adaptPostComment(data);
+}
+
 export {
   adaptPostComment as adaptPaginatedComment,
   appendCursorParams,
   buildPostCommentRepliesPath,
+  buildPostCommentThreadPath,
   buildPostCommentsPath,
   buildPostListPath,
 };

@@ -1,12 +1,12 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 
 import useHomePostState from "../useHomePostState";
-import { listNews } from "../../feature-data/home.api";
+import { listNewsPage } from "../../feature-data/home.api";
 import { listFollowingUserSummaries } from "@/features/following/repositories/following.repository";
 
 jest.mock("../../feature-data/home.api", () => ({
   __esModule: true,
-  listNews: jest.fn(),
+  listNewsPage: jest.fn(),
 }));
 
 jest.mock("@/features/following/repositories/following.repository", () => ({
@@ -14,10 +14,12 @@ jest.mock("@/features/following/repositories/following.repository", () => ({
   listFollowingUserSummaries: jest.fn(),
 }));
 
+const emptyPage = { items: [], nextCursor: null, hasMore: false };
+
 describe("useHomePostState", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    listNews.mockResolvedValue([]);
+    listNewsPage.mockResolvedValue(emptyPage);
     listFollowingUserSummaries.mockResolvedValue([]);
   });
 
@@ -31,7 +33,7 @@ describe("useHomePostState", () => {
     );
 
     await waitFor(() => {
-      expect(listNews).toHaveBeenCalledWith({
+      expect(listNewsPage).toHaveBeenCalledWith({
         source: "users",
         types: ["news"],
         limit: 50,
@@ -53,7 +55,7 @@ describe("useHomePostState", () => {
     );
 
     await waitFor(() => {
-      expect(listNews).toHaveBeenCalledWith({
+      expect(listNewsPage).toHaveBeenCalledWith({
         source: "users",
         types: ["news"],
         limit: 50,
@@ -65,7 +67,7 @@ describe("useHomePostState", () => {
     });
 
     await waitFor(() => {
-      expect(listNews).toHaveBeenCalledWith({
+      expect(listNewsPage).toHaveBeenCalledWith({
         source: "forums",
         types: ["news"],
         limit: 50,
@@ -81,7 +83,7 @@ describe("useHomePostState", () => {
         handle: "@FuenteSeguida",
       },
     ]);
-    listNews.mockResolvedValue([
+    listNewsPage.mockResolvedValue({ ...emptyPage, items: [
       {
         id: "news-followed",
         authorId: "followed-user",
@@ -100,7 +102,7 @@ describe("useHomePostState", () => {
         publishedAt: "2026-05-20T10:00:00.000Z",
         comments: [],
       },
-    ]);
+    ] });
 
     const { result } = renderHook(() =>
       useHomePostState({
@@ -126,5 +128,78 @@ describe("useHomePostState", () => {
         handle: "@FuenteSeguida",
       }),
     ]);
+  });
+
+  describe("load more", () => {
+    const buildNews = (id) => ({
+      id,
+      authorId: "followed-user",
+      displayName: "Fuente Seguida",
+      handle: "@FuenteSeguida",
+      text: id,
+      publishedAt: "2026-05-20T10:00:00.000Z",
+      comments: [],
+    });
+
+    const renderHome = () =>
+      renderHook(() =>
+        useHomePostState({
+          shouldRenderFullLayout: true,
+          initialActivePostTab: "following",
+          routeIdentity: "home:following",
+        })
+      );
+
+    beforeEach(() => {
+      listFollowingUserSummaries.mockResolvedValue([
+        { id: "followed-user", displayName: "Fuente Seguida", handle: "@FuenteSeguida" },
+      ]);
+    });
+
+    it("exposes no further page when the backend reports none", async () => {
+      const { result } = renderHome();
+
+      await waitFor(() => expect(result.current.isLoadingNews).toBe(false));
+
+      expect(result.current.newsPagination.hasMore).toBe(false);
+    });
+
+    it("appends the next page with the stored cursor and drops duplicates", async () => {
+      listNewsPage
+        .mockResolvedValueOnce({ items: [buildNews("a")], nextCursor: "cursor-1", hasMore: true })
+        .mockResolvedValueOnce({ items: [buildNews("a"), buildNews("b")], nextCursor: null, hasMore: false });
+      const { result } = renderHome();
+
+      await waitFor(() => expect(result.current.newsPagination.hasMore).toBe(true));
+      await act(async () => {
+        await result.current.newsPagination.onLoadMore();
+      });
+
+      expect(listNewsPage).toHaveBeenLastCalledWith({
+        source: "users",
+        types: ["news"],
+        limit: 50,
+        cursor: "cursor-1",
+      });
+      expect(result.current.timelineNews.map((entry) => entry.id)).toEqual(["a", "b"]);
+      expect(result.current.newsPagination.hasMore).toBe(false);
+    });
+
+    it("keeps the loaded posts and allows a retry when a page fails", async () => {
+      listNewsPage
+        .mockResolvedValueOnce({ items: [buildNews("a")], nextCursor: "cursor-1", hasMore: true })
+        .mockRejectedValueOnce(new Error("failed"));
+      const { result } = renderHome();
+
+      await waitFor(() => expect(result.current.newsPagination.hasMore).toBe(true));
+      await act(async () => {
+        await result.current.newsPagination.onLoadMore();
+      });
+
+      expect(result.current.timelineNews).toHaveLength(1);
+      expect(result.current.newsPagination.error).toBeInstanceOf(Error);
+      expect(result.current.newsPagination.hasMore).toBe(true);
+      expect(result.current.newsPagination.isLoading).toBe(false);
+    });
   });
 });

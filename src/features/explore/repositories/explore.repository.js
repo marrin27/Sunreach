@@ -6,8 +6,9 @@ import http from "@/api/httpClient";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
 import { hydrateNews } from "@/features/posts/entities/news/hydration";
 import { filterPublicPosts } from "@/features/posts/model/postVisibility";
+import { PAGE_LIMITS } from "@/config/pagination.config";
 
-const EXPLORE_TIMELINES_LIMIT = 50;
+const EXPLORE_TIMELINES_LIMIT = PAGE_LIMITS.exploreTimelines;
 
 /**
  * Empty timelines with one empty entry list per tab, used as the initial

@@ -1,6 +1,7 @@
 describe("home post api", () => {
   let http;
   let listNews;
+  let listNewsPage;
   let adaptPostItemToNews;
 
   beforeEach(() => {
@@ -17,6 +18,7 @@ describe("home post api", () => {
 
     const homeApi = require("../home.api");
     listNews = homeApi.listNews;
+    listNewsPage = homeApi.listNewsPage;
     adaptPostItemToNews = homeApi.adaptPostItemToNews;
   });
 
@@ -120,6 +122,34 @@ describe("home post api", () => {
     await expect(listNews()).resolves.toEqual([
       expect.objectContaining({ publicId: "legacy-public-id" }),
     ]);
+  });
+
+  it("returns the pagination cursor with a page of posts", async () => {
+    http.get.mockResolvedValue({
+      items: [
+        {
+          entityType: "news",
+          entityId: "news-1",
+          publicId: "page-news",
+          entity: { text: "Paged news" },
+        },
+      ],
+      nextCursor: "cursor-2",
+      hasMore: true,
+    });
+
+    const page = await listNewsPage({ cursor: "cursor-1" });
+
+    const [path] = http.get.mock.calls[0];
+    expect(new URLSearchParams(path.slice(path.indexOf("?"))).get("cursor")).toBe("cursor-1");
+    expect(page).toMatchObject({ nextCursor: "cursor-2", hasMore: true });
+    expect(page.items).toHaveLength(1);
+  });
+
+  it("reports no further page without a cursor", async () => {
+    http.get.mockResolvedValue({ items: [], nextCursor: null, hasMore: true });
+
+    await expect(listNewsPage()).resolves.toMatchObject({ nextCursor: null, hasMore: false });
   });
 
   it("rejects malformed real post responses instead of falling back to mocks", async () => {

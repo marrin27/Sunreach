@@ -9,8 +9,9 @@ import { getListDisplayName } from "@/features/lists/model/listFormatting";
 import { fetchProfileTimelinePage } from "../../../feature-data/profile.timeline.api";
 import { createProfilePostBehaviorContract } from "../../../adapters/ProfilePostAdapter";
 import { buildProfileTabPath } from "@/application/routing/viewPaths";
+import { PAGE_LIMITS } from "@/config/pagination.config";
 
-const PROFILE_OPINION_PAGE_LIMIT = 20;
+const PROFILE_OPINION_PAGE_LIMIT = PAGE_LIMITS.profileOpinions;
 
 function mergeUnique(items, nextItems) {
   const seen = new Set(items.map((item) => String(item.id ?? item.publicId)));

@@ -1,3 +1,4 @@
+import { PAGE_LIMITS } from "@/config/pagination.config";
 /**
  * Maximum number of rules stored and displayed for a forum.
  *
@@ -10,7 +11,7 @@ export const MAX_FORUM_RULES = 10;
  *
  * @type {number}
  */
-export const FORUM_MEMBER_LIMIT = 20;
+export const FORUM_MEMBER_LIMIT = PAGE_LIMITS.forumMembers;
 
 /**
  * Forum membership role identifiers.

@@ -378,6 +378,7 @@ export function createPostNavigationContract({
       postEntity: canonical.postEntity,
       routeContext: canonical.routeContext,
       commentId: origin.commentId,
+      replyId: origin.replyId,
       mediaId: origin.mediaId,
       originPath: origin.originPath,
       options,
@@ -410,6 +411,7 @@ export function createPostNavigationContract({
     const originSnapshot = typeof getViewState === "function" ? asObject(getViewState(originViewKey, {})) : {};
     const mediaId = sanitizeRouteSegment(options.mediaId);
     const commentId = sanitizeRouteSegment(options.commentId);
+    const replyId = sanitizeRouteSegment(options.replyId);
     const currentPath = normalizeRoutePath(
       options.currentPath ?? options.fromPath ?? resolveBrowserCurrentPath(getCurrentPath),
       ""
@@ -461,6 +463,7 @@ export function createPostNavigationContract({
       detailOrigin,
       mediaId,
       commentId,
+      replyId,
     };
   }
 
@@ -513,18 +516,30 @@ export function createPostNavigationContract({
    * @param {Object} config.postEntity - Canonical post entity.
    * @param {Object|null} config.routeContext - Route context.
    * @param {string} config.commentId - Sanitized comment id.
+   * @param {string} config.replyId - Sanitized reply id.
    * @param {string} config.mediaId - Sanitized media id.
    * @param {string} config.originPath - Origin return path.
    * @param {Object} [config.options={}] - Navigation options.
    * @returns {string|null} Target path or null when building fails.
    */
-  function buildTarget({ normalizedEntityType, entityId, postEntity, routeContext, commentId, mediaId, originPath, options = {} }) {
+  function buildTarget({
+    normalizedEntityType,
+    entityId,
+    postEntity,
+    routeContext,
+    commentId,
+    replyId,
+    mediaId,
+    originPath,
+    options = {},
+  }) {
     const detailPath = PostRouteService.buildDetailPath({
       entityType: normalizedEntityType,
       entityId: postEntity.publicId || entityId,
       routeContext,
       entity: postEntity,
       commentId,
+      replyId,
     });
     const rawTargetPath = mediaId
       ? PostRouteService.buildMediaPath({

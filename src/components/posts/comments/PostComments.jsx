@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 import { usePostProfileAction } from "@/components/posts/context/PostProfileContext";
 import { PostThreadProvider, usePostThread } from "@/components/posts/comments/context/PostThreadContext";
+import LoadMoreButton from "@/components/uiUtils/LoadMoreButton";
 import ContextNoticeBar from "../../bars/ContextNoticeBar";
 import PostCommentComposer from "./parts/PostCommentComposer/PostCommentComposer";
 import PostCommentThread from "./parts/PostCommentThread/PostCommentThread";
@@ -89,6 +90,7 @@ function PostCommentsContent({
   const onReplyLike = onReplyLikeProp ?? threadContext?.onReplyLike;
   const onReplyDislike = onReplyDislikeProp ?? threadContext?.onReplyDislike;
   const renderReactionButtons = renderReactionButtonsProp ?? threadContext?.renderReactionButtons;
+  const parentCommentsLoadMore = threadContext?.parentCommentsLoadMore;
 
   const contextOpenProfile = usePostProfileAction();
   const resolvedOpenProfile = onOpenProfile ?? contextOpenProfile;
@@ -431,6 +433,14 @@ function PostCommentsContent({
           })}
         </ul>
         <div ref={paginationSentinelRef} className={styles.paginationSentinel} aria-hidden="true" />
+        {parentCommentsLoadMore && (parentCommentsLoadMore.hasMore || parentCommentsLoadMore.error) ? (
+          <LoadMoreButton
+            label={t('comments.loadMoreComments', {}, 'Show more comments')}
+            isLoading={parentCommentsLoadMore.isLoading}
+            error={parentCommentsLoadMore.error}
+            onClick={parentCommentsLoadMore.onLoadMore}
+          />
+        ) : null}
       </div>
     </section>
   );

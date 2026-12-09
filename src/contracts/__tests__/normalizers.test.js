@@ -216,12 +216,16 @@ describe("normalizeNotificationShape", () => {
       eventText: "liked your post",
       contentText: "Post content",
       targetNewsId: "n1",
+      targetCommentId: "c1",
+      targetReplyId: "r1",
     };
     const result = normalizeNotificationShape(notification);
     expect(result.id).toBe("notif1");
     expect(result.type).toBe("like");
     expect(result.handle).toBe("user");
     expect(result.targetNewsId).toBe("n1");
+    expect(result.targetCommentId).toBe("c1");
+    expect(result.targetReplyId).toBe("r1");
   });
 
   it("returns defaults for empty input", () => {
@@ -229,5 +233,6 @@ describe("normalizeNotificationShape", () => {
     expect(result.id).toBe("");
     expect(result.type).toBe("all");
     expect(result.handle).toBe("");
+    expect(result.targetReplyId).toBeNull();
   });
 });

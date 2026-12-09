@@ -61,6 +61,9 @@ export default function useNotificationsDetailActions({
         options: {
           ...(notification.targetMediaId ? { mediaId: notification.targetMediaId } : {}),
           ...(notification.targetCommentId ? { commentId: notification.targetCommentId } : {}),
+          ...(notification.targetCommentId && notification.targetReplyId
+            ? { replyId: notification.targetReplyId }
+            : {}),
         },
       });
     },

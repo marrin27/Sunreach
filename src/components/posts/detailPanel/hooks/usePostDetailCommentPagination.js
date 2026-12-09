@@ -2,8 +2,31 @@ import { useCallback, useState } from "react";
 import { useAutomaticPagination, mergeUniquePageItems } from "@/features/posts/pagination";
 import {
   fetchPostCommentRepliesPage,
+  fetchPostCommentThread,
   fetchPostParentCommentsPage,
 } from "@/features/posts/repositories/postPaginationApi";
+
+const resolveItemId = (item) => item?._id ?? item?.id;
+
+/**
+ * Merges a freshly loaded comment thread into the already loaded comment.
+ *
+ * Replies keep their loaded order. The reply cursor of whichever copy has more
+ * replies wins, so pagination continues after the last reply that is loaded.
+ */
+function mergeCommentThread(existing, thread) {
+  const existingReplies = existing.replies ?? [];
+  const replies = mergeUniquePageItems(existingReplies, thread.replies ?? [], resolveItemId);
+  const keepExistingCursor = existingReplies.length > (thread.replies ?? []).length;
+
+  return {
+    ...existing,
+    ...thread,
+    replies,
+    repliesNextCursor: keepExistingCursor ? existing.repliesNextCursor ?? null : thread.repliesNextCursor ?? null,
+    hasMoreReplies: keepExistingCursor ? Boolean(existing.hasMoreReplies) : Boolean(thread.hasMoreReplies),
+  };
+}
 
 /**
  * Owns cursor-based pagination for a post detail panel's parent comments and
@@ -18,7 +41,9 @@ import {
  * @param {Object|null} config.selectedComment - The selected comment object, used as a pagination fallback.
  * @param {string} config.conversationMode - Current conversation mode; parent-comment pagination pauses in "contribution" mode.
  * @param {React.RefObject<HTMLElement>} config.scrollContainerRef - Scroll container used as the intersection-observer root.
- * @returns {Object} Pagination state, sentinel refs, and a resetForNews helper.
+ * @returns {Object} Pagination state, sentinel refs, page loaders, a
+ * `loadCommentThread` loader that opens a comment outside the loaded pages, the
+ * selected comment's replies pagination, and a resetForNews helper.
  */
 export function usePostDetailCommentPagination({
   currentNews,
@@ -92,7 +117,17 @@ export function usePostDetailCommentPagination({
 
   const loadNextRepliesPage = useCallback(async ({ cursor } = {}) => {
     const commentId = selectedCommentId;
-    const pagination = commentId ? repliesPaginationByCommentId[commentId] : null;
+    const loadedComment = commentId
+      ? (currentNews?.comments ?? []).find((comment) => String(comment.id) === String(commentId))
+      : null;
+    const pagination = commentId
+      ? repliesPaginationByCommentId[commentId] ?? {
+          nextCursor: loadedComment?.repliesNextCursor ?? null,
+          hasMore: Boolean(loadedComment?.hasMoreReplies),
+          isLoading: false,
+          error: null,
+        }
+      : null;
     if (!postRouteParams || !commentId || pagination?.isLoading || !pagination?.hasMore) {
       return;
     }
@@ -147,7 +182,41 @@ export function usePostDetailCommentPagination({
       }));
       throw error;
     }
-  }, [postRouteParams, repliesPaginationByCommentId, selectedCommentId, setCurrentNews]);
+  }, [currentNews?.comments, postRouteParams, repliesPaginationByCommentId, selectedCommentId, setCurrentNews]);
+
+  const loadCommentThread = useCallback(async ({ commentId, replyId } = {}) => {
+    if (!postRouteParams || !commentId) return null;
+
+    const thread = await fetchPostCommentThread(postRouteParams, commentId, { replyId });
+    if (!thread) return null;
+
+    setCurrentNews((previous) => {
+      if (!previous) return previous;
+
+      const comments = previous.comments ?? [];
+      const exists = comments.some((comment) => String(comment.id) === String(thread.id));
+
+      return {
+        ...previous,
+        comments: exists
+          ? comments.map((comment) =>
+              String(comment.id) === String(thread.id) ? mergeCommentThread(comment, thread) : comment
+            )
+          : [thread, ...comments],
+      };
+    });
+
+    // Drop the cached cursor state: replies pagination then derives from the
+    // merged comment (`repliesNextCursor` / `hasMoreReplies`).
+    setRepliesPaginationByCommentId((previous) => {
+      if (!(thread.id in previous)) return previous;
+      const next = { ...previous };
+      delete next[thread.id];
+      return next;
+    });
+
+    return thread;
+  }, [postRouteParams, setCurrentNews]);
 
   const parentCommentsPaginationObserver = useAutomaticPagination({
     enabled: Boolean(postRouteParams && parentCommentsPagination.nextCursor) && conversationMode !== "contribution",
@@ -195,6 +264,10 @@ export function usePostDetailCommentPagination({
     repliesPaginationByCommentId,
     parentCommentsPaginationObserver,
     repliesPaginationObserver,
+    loadNextParentCommentsPage,
+    loadNextRepliesPage,
+    loadCommentThread,
+    selectedCommentPagination,
     resetForNews,
   };
 }

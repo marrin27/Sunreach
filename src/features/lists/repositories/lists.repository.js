@@ -3,8 +3,9 @@ import { isArrayPayload, isObjectPayload } from "@/api/apiRepository";
 import { normalizeListShape, normalizeNewsShape } from "@/contracts/normalizers";
 import { getCurrentUser, hydrateUserEntry } from "@/features/user/repositories";
 import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { PAGE_LIMITS } from "@/config/pagination.config";
 
-const PAGE_SIZE = 50;
+const PAGE_SIZE = PAGE_LIMITS.listPosts;
 
 async function requestListMutation(_label, path, options, _details) {
   return request(path, options);

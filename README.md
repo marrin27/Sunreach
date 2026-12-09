@@ -16,7 +16,7 @@
 - Backend-driven data: every read goes through one shared HTTP client, with explicit loading, empty and error states
 - One shared `Avatar` component (photo, or blue initials when there is no photo or it fails to load)
 - Shared UI helpers in `components/uiUtils/`: `VisuallyHidden`, `PendingFeatureNotice`, `YouBadge` (marks the logged-in user's own content) and `HighlightedText` (bold search matches)
-- Cursor-based pagination UI support
+- Cursor-based pagination UI support, with a shared `LoadMoreButton` ("Show more") on comments, replies and the Home feed
 - Internationalization via custom localized context provider (`src/i18n/`)
 - WCAG 2.2 Level AA accessibility targets (`docs/ACCESSIBILITY.md`)
 - Jest + React Testing Library test suite
@@ -182,6 +182,7 @@ The following backend endpoints are consumed by the frontend. Full request/respo
 | `/api/v1/posts/{...}/repost` | POST | Bearer | Repost |
 | `/api/v1/posts/{...}/comments` | GET | Bearer | Parent comments for a post (each embeds a preview of its replies) |
 | `/api/v1/posts/{...}/comments/{commentId}/replies` | GET | Bearer | Replies to a comment |
+| `/api/v1/posts/{...}/comments/{commentId}` | GET | Bearer | One comment thread (notification deep links) |
 | `/api/v1/posts` | POST | Bearer | Post creation |
 | `/api/v1/users` | GET | Bearer | Followed users (full profiles, Following page) |
 | `/api/v1/users/following` | GET | Bearer | Followed users, compact (`id`, `handle`, `displayName`, `avatarUrl`) for the Home filter bar |

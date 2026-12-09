@@ -22,6 +22,7 @@ export default function ForumHomePostSection({
   handleSelectForumsTab,
   homePostNews,
   isLoading = false,
+  loadMore = null,
   emptyMessage,
   emptyDescription,
   emptyIcon,
@@ -66,6 +67,7 @@ export default function ForumHomePostSection({
         items={homePostNews}
         isLoading={isLoading}
         error={null}
+        loadMore={loadMore}
         emptyMessage={emptyMessage}
         emptyDescription={emptyDescription}
         emptyIcon={emptyIcon}

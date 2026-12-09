@@ -2,11 +2,11 @@ import { render, waitFor } from "@testing-library/react";
 
 import { HOME_PATH } from "@/application/routing/paths";
 import { HomeViewRouteStandalone } from "../HomeRoute";
-import { listNews } from "@/interfaces/Home/feature-data/home.api";
+import { listNewsPage } from "@/interfaces/Home/feature-data/home.api";
 
 jest.mock("@/interfaces/Home/feature-data/home.api", () => ({
   __esModule: true,
-  listNews: jest.fn(),
+  listNewsPage: jest.fn(),
   createNews: jest.fn(),
   createNewsComment: jest.fn(),
 }));
@@ -72,14 +72,14 @@ jest.mock("@/components/menus/NavigationSidebar", () => ({
 describe("HomeViewRouteStandalone", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    listNews.mockResolvedValue([]);
+    listNewsPage.mockResolvedValue({ items: [], nextCursor: null, hasMore: false });
   });
 
   it("mounts Home and requests the users post", async () => {
     render(<HomeViewRouteStandalone pathname={HOME_PATH} />);
 
     await waitFor(() => {
-      expect(listNews).toHaveBeenCalledWith({
+      expect(listNewsPage).toHaveBeenCalledWith({
         source: "users",
         types: ["news"],
         limit: 50,
