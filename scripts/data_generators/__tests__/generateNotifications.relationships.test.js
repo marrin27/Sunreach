@@ -66,6 +66,14 @@ describe("notification generator relationships", () => {
           authorId: "user-beta",
           createdAt: "2025-01-01T11:00:00.000Z",
         },
+        {
+          _id: "comment-mentioned-reply",
+          postId: "post-global",
+          parentComment: "comment-parent",
+          authorId: "user-gamma",
+          text: "@beta Thanks for the clarification.",
+          createdAt: "2025-01-01T11:05:00.000Z",
+        },
       ],
       memberships: [
         { forumId: "forum-one", userId: "user-alpha", status: "active" },
@@ -101,7 +109,7 @@ describe("notification generator relationships", () => {
     });
     const output = execFileSync(process.execPath, [
       path.join(repoRoot, "scripts", "data_generators", "generate-notifications.js"),
-      "6",
+      "7",
       ...fixturePaths.slice(0, 4),
       ...fixturePaths.slice(4),
     ], { cwd: repoRoot, encoding: "utf8" });
@@ -122,10 +130,15 @@ describe("notification generator relationships", () => {
       fs.writeFileSync(path.join(tempDir, `${name}.json`), JSON.stringify(data), "utf8");
     }
 
-    const integrityOutput = execFileSync(process.execPath, [
-      path.join(repoRoot, "scripts", "check-collections-integrity.js"),
-      tempDir,
-    ], { cwd: repoRoot, encoding: "utf8" });
+    let integrityOutput;
+    try {
+      integrityOutput = execFileSync(process.execPath, [
+        path.join(repoRoot, "scripts", "check-collections-integrity.js"),
+        tempDir,
+      ], { cwd: repoRoot, encoding: "utf8" });
+    } catch (error) {
+      throw new Error(error.stdout?.toString() || error.message);
+    }
     const types = new Set(notifications.map((notification) => notification.type));
 
     expect(integrityOutput).not.toMatch(/^FAIL/m);
@@ -141,6 +154,15 @@ describe("notification generator relationships", () => {
       recipientId: "user-alpha",
       actorId: "user-beta",
       source: expect.objectContaining({ commentId: "comment-parent", replyId: "comment-reply" }),
+    }));
+    expect(notifications).toContainEqual(expect.objectContaining({
+      type: "replies",
+      recipientId: "user-beta",
+      actorId: "user-gamma",
+      source: expect.objectContaining({
+        commentId: "comment-parent",
+        replyId: "comment-mentioned-reply",
+      }),
     }));
     expect(notifications).toContainEqual(expect.objectContaining({
       type: "mentions",

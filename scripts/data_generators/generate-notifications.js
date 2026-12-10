@@ -116,17 +116,61 @@ const base = (type, source, eventText, recipientId, actorId, occurredAt) => ({
 
 const pools = { subscriptions: [], replies: [], mentions: [], forums: [] };
 
+// Replies target the mentioned participant when a reply starts with a valid
+// thread mention; otherwise they target the root comment's author.
+const userIdByHandle = new Map(
+  users
+    .filter((user) => user.handle && user._id)
+    .map((user) => [String(user.handle).replace(/^@/, '').toLowerCase(), String(user._id)]),
+);
+const threadAuthors = new Map();
+for (const comment of comments) {
+  const root = getThreadRoot(comment);
+  if (!root) continue;
+  const rootId = String(root._id);
+  if (!threadAuthors.has(rootId)) threadAuthors.set(rootId, new Set());
+  threadAuthors.get(rootId).add(String(comment.authorId));
+}
+
+function getThreadRoot(comment) {
+  let current = comment;
+  const visited = new Set();
+  while (current?.parentComment) {
+    const currentId = String(current._id);
+    if (visited.has(currentId)) return null;
+    visited.add(currentId);
+    const parent = commentsById.get(String(current.parentComment));
+    if (!parent || String(parent.postId) !== String(comment.postId)) return null;
+    current = parent;
+  }
+  return current ?? null;
+}
+
+function getReplyRecipient(reply, root) {
+  const leadingMention = String(reply.text || '').match(/^\s*@([A-Za-z0-9_]+)/);
+  const mentionedUserId = leadingMention
+    ? userIdByHandle.get(leadingMention[1].toLowerCase())
+    : null;
+  return mentionedUserId && threadAuthors.get(String(root._id))?.has(mentionedUserId)
+    ? mentionedUserId
+    : String(root.authorId);
+}
+
 for (const reply of comments) {
-  const parent = reply.parentComment ? commentsById.get(String(reply.parentComment)) : null;
+  if (!reply.parentComment) continue;
+  const root = getThreadRoot(reply);
   const post = postsById.get(String(reply.postId));
-  if (!parent || !post || String(parent.postId) !== String(reply.postId)) continue;
-  if (parent.authorId === reply.authorId || !canSee(parent.authorId, post) || !canSee(reply.authorId, post)) continue;
+  if (!root || !post || !isPublished(post)) continue;
+  const recipientId = getReplyRecipient(reply, root);
+  if (!isActiveUser(recipientId) || !isActiveUser(reply.authorId)) continue;
+  if (String(recipientId) === String(reply.authorId)) continue;
+  if (!canSee(recipientId, post) || !canSee(reply.authorId, post)) continue;
 
   pools.replies.push(() => base(
     'replies',
-    { kind: 'reply', postId: post._id, commentId: parent._id, replyId: reply._id },
+    { kind: 'reply', postId: post._id, commentId: root._id, replyId: reply._id },
     EVENT_TEXT.reply,
-    parent.authorId,
+    recipientId,
     reply.authorId,
     reply.createdAt ?? post.publishedAt ?? null,
   ));

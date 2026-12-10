@@ -1,0 +1,691 @@
+diff --git a/src/application/routes/PostEntityRoute.jsx b/src/application/routes/PostEntityRoute.jsx
+index 85a4ca1..b6c5078 100644
+--- a/src/application/routes/PostEntityRoute.jsx
++++ b/src/application/routes/PostEntityRoute.jsx
+@@ -7,7 +7,6 @@ import { fetchPostRouteDetail } from "@/features/posts/repositories";
+ import NotFoundPage from "@/interfaces/NotFound";
+ import EmptyState from "@/components/feedback/EmptyState";
+ import { useOptionalI18n } from "@/i18n/I18nContext";
+-import { debugLog } from "@/utils/debug";
+ 
+ /**
+  * Common resolver for canonical post detail routes.
+@@ -27,10 +26,6 @@ export default function PostEntityRoute({ scope, params }) {
+   const commentId = searchParams.get("comment") ?? null;
+   const replyId = commentId ? (searchParams.get("reply") ?? null) : null;
+ 
+-  useEffect(() => {
+-    debugLog("deepLink", "route:params", { scope, ownerSlug, postType, publicId, commentId, replyId });
+-  }, [commentId, ownerSlug, postType, publicId, replyId, scope]);
+-
+   useEffect(() => {
+     let isMounted = true;
+     setStatus("loading");
+@@ -38,12 +33,6 @@ export default function PostEntityRoute({ scope, params }) {
+     fetchPostRouteDetail({ scope, ownerSlug, postType, publicId })
+       .then((nextResolved) => {
+         if (!isMounted) return;
+-        debugLog("deepLink", "route:detail-loaded", {
+-          found: Boolean(nextResolved),
+-          postRouteParams: nextResolved?.postRouteParams ?? null,
+-          loadedCommentIds: (nextResolved?.comments ?? []).map((comment) => comment.id),
+-          hasMoreParentComments: nextResolved?.hasMoreParentComments ?? null,
+-        });
+         setResolved(nextResolved);
+         setStatus(nextResolved ? "ready" : "not-found");
+       })
+diff --git a/src/components/posts/comments/PostComments.jsx b/src/components/posts/comments/PostComments.jsx
+index 0a1557b..ead60a9 100644
+--- a/src/components/posts/comments/PostComments.jsx
++++ b/src/components/posts/comments/PostComments.jsx
+@@ -18,6 +18,7 @@ import {
+   resolveUserForEntry,
+ } from "./hooks/threadUtils";
+ 
++import MentionText from "@/components/richText/MentionText";
+ import styles from "./PostComments.module.css";
+ 
+ /**
+@@ -354,7 +355,7 @@ function PostCommentsContent({
+                   </button>
+                   <div className={styles.commentBody}>
+                     {renderCommentMeta(comment, resolvedOpenProfile, t)}
+-                    <p className={styles.commentText}>{comment.text}</p>
++                    <p className={styles.commentText}><MentionText text={comment.text} /></p>
+                     {renderCommentMedia(mediaItems)}
+                     {renderCommentLink(comment, mediaItems)}
+                     <div className={styles.commentFooter}>
+diff --git a/src/components/posts/comments/parts/PostCommentThread/PostCommentThread.jsx b/src/components/posts/comments/parts/PostCommentThread/PostCommentThread.jsx
+index e58de4f..967efa0 100644
+--- a/src/components/posts/comments/parts/PostCommentThread/PostCommentThread.jsx
++++ b/src/components/posts/comments/parts/PostCommentThread/PostCommentThread.jsx
+@@ -3,6 +3,7 @@ import LoadMoreButton from "@/components/pagination/LoadMoreButton";
+ import { useI18n } from "@/i18n/I18nContext";
+ import { usePostThread } from "../../context/PostThreadContext";
+ import { combineClassNames, resolveUserForEntry } from "../../hooks/threadUtils";
++import MentionText from "@/components/richText/MentionText";
+ import threadStyles from "./PostCommentThread.module.css";
+ 
+ /**
+@@ -88,7 +89,7 @@ export default function PostCommentThread({
+                   </button>
+                   <div className={threadStyles.commentReplyBody}>
+                     {renderMeta(reply, replyUser)}
+-                    <p className={threadStyles.commentReplyText}>{reply.text}</p>
++                    <p className={threadStyles.commentReplyText}><MentionText text={reply.text} /></p>
+                     {renderMedia(replyMediaItems)}
+                     {renderLink(reply, replyMediaItems)}
+                     <div className={threadStyles.commentReplyFooter}>
+diff --git a/src/components/posts/detailPanel/hooks/usePostDetailCommentPagination.js b/src/components/posts/detailPanel/hooks/usePostDetailCommentPagination.js
+index 63b14fa..4b8858c 100644
+--- a/src/components/posts/detailPanel/hooks/usePostDetailCommentPagination.js
++++ b/src/components/posts/detailPanel/hooks/usePostDetailCommentPagination.js
+@@ -1,5 +1,4 @@
+ import { useCallback, useState } from "react";
+-import { debugLog } from "@/utils/debug";
+ import { useAutomaticPagination, mergeUniquePageItems } from "@/features/posts/pagination";
+ import {
+   fetchPostCommentRepliesPage,
+@@ -186,18 +185,9 @@ export function usePostDetailCommentPagination({
+   }, [currentNews?.comments, postRouteParams, repliesPaginationByCommentId, selectedCommentId, setCurrentNews]);
+ 
+   const loadCommentThread = useCallback(async ({ commentId, replyId } = {}) => {
+-    if (!postRouteParams || !commentId) {
+-      debugLog("deepLink", "thread:skipped", { hasPostRouteParams: Boolean(postRouteParams), commentId });
+-      return null;
+-    }
++    if (!postRouteParams || !commentId) return null;
+ 
+-    debugLog("deepLink", "thread:request", { postRouteParams, commentId, replyId });
+     const thread = await fetchPostCommentThread(postRouteParams, commentId, { replyId });
+-    debugLog("deepLink", "thread:response", {
+-      id: thread?.id ?? null,
+-      replyIds: (thread?.replies ?? []).map((reply) => reply.id),
+-      hasMoreReplies: thread?.hasMoreReplies ?? null,
+-    });
+     if (!thread) return null;
+ 
+     setCurrentNews((previous) => {
+diff --git a/src/components/posts/detailPanel/hooks/usePostDetailDeepLinkTarget.js b/src/components/posts/detailPanel/hooks/usePostDetailDeepLinkTarget.js
+index 5317ecc..8edfa60 100644
+--- a/src/components/posts/detailPanel/hooks/usePostDetailDeepLinkTarget.js
++++ b/src/components/posts/detailPanel/hooks/usePostDetailDeepLinkTarget.js
+@@ -1,5 +1,4 @@
+ import { useEffect, useRef, useState } from "react";
+-import { debugLog } from "@/utils/debug";
+ 
+ const HIGHLIGHT_DURATION_MS = 1800;
+ 
+@@ -48,18 +47,6 @@ export function usePostDetailDeepLinkTarget({
+   const repliesIsLoading = Boolean(repliesState?.isLoading);
+   const repliesFailed = Boolean(repliesState?.error);
+ 
+-  useEffect(() => {
+-    if (!commentKey) return;
+-    debugLog("deepLink", "hook:state", {
+-      commentKey,
+-      replyKey,
+-      targetComment: Boolean(targetComment),
+-      replyIsLoaded,
+-      selectedCommentId,
+-      loadedCommentIds: (comments ?? []).map((comment) => comment.id),
+-    });
+-  }, [commentKey, comments, replyIsLoaded, replyKey, selectedCommentId, targetComment]);
+-
+   useEffect(() => {
+     if (!requestKey || targetIsReady || requestedKeyRef.current === requestKey) return;
+     if (typeof loadCommentThread !== "function") return;
+@@ -110,23 +97,13 @@ export function usePostDetailDeepLinkTarget({
+     if (last.newsId === postKey && last.replyId === replyKey) return;
+ 
+     const root = scrollRef?.current;
+-    if (!root || typeof root.querySelectorAll !== "function") {
+-      debugLog("deepLink", "scroll:no-root", { hasRef: Boolean(scrollRef) });
+-      return;
+-    }
++    if (!root || typeof root.querySelectorAll !== "function") return;
+ 
+     const frame = requestAnimationFrame(() => {
+       const target = Array.from(root.querySelectorAll("[data-reply-id]"))
+         .find((element) => element.getAttribute("data-reply-id") === replyKey);
+-      if (!target) {
+-        debugLog("deepLink", "scroll:target-not-found", {
+-          replyKey,
+-          replyElementsInRoot: root.querySelectorAll("[data-reply-id]").length,
+-        });
+-        return;
+-      }
++      if (!target) return;
+ 
+-      debugLog("deepLink", "scroll:target-found", { replyKey });
+       scrolledRef.current = { newsId: postKey, replyId: replyKey };
+       target.scrollIntoView?.({ behavior: "smooth", block: "center" });
+       if (typeof target.animate === "function") {
+diff --git a/src/components/posts/opinion/parts/buildOpinionAfterNews.jsx b/src/components/posts/opinion/parts/buildOpinionAfterNews.jsx
+index 7ca08bf..5265dbf 100644
+--- a/src/components/posts/opinion/parts/buildOpinionAfterNews.jsx
++++ b/src/components/posts/opinion/parts/buildOpinionAfterNews.jsx
+@@ -1,4 +1,5 @@
+-import { updatePollState } from "../polling/pollState";
++import MentionText from "@/components/richText/MentionText";
++import { updatePollState } from "../polling/pollState";
+ 
+ /**
+  * Builds the renderer displayed after the main opinion content.
+@@ -83,7 +84,7 @@ export function buildOpinionAfterNews({
+                   <span className={styles.amaIcon} aria-hidden="true">
+                     <i className="fa-regular fa-circle-question" />
+                   </span>
+-                  <p className={styles.amaQuestionText}>{question.comment.text}</p>
++                  <p className={styles.amaQuestionText}><MentionText text={question.comment.text} /></p>
+                   {isOpinionAuthor ? (
+                     <button type="button" className={styles.amaReplyButton} disabled aria-label={t("common.replyToQuestion", {}, "Responder pregunta")}>
+                       <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
+@@ -96,7 +97,7 @@ export function buildOpinionAfterNews({
+                   </span>
+                   {question.answer?.text ? (
+                     <div className={styles.amaAnswerContent}>
+-                      <p className={styles.amaAnswerText}>{question.answer.text}</p>
++                      <p className={styles.amaAnswerText}><MentionText text={question.answer.text} /></p>
+                     </div>
+                   ) : (
+                     <p className={styles.amaAnswerPending}>{t("post.ama.noAnswersYet", {}, "No answer yet.")}</p>
+diff --git a/src/components/posts/postPage/PostPage.jsx b/src/components/posts/postPage/PostPage.jsx
+index 73853ab..e130eda 100644
+--- a/src/components/posts/postPage/PostPage.jsx
++++ b/src/components/posts/postPage/PostPage.jsx
+@@ -1,128 +1,128 @@
+-import HighlightedText from "@/components/uiUtils/HighlightedText";
+-import PostItemHeader from "./parts/PostItemHeader/PostItemHeader";
+-import PostItemMediaGrid from "./parts/PostItemMediaGrid/PostItemMediaGrid";
+-import PostItemLinkPreviews from "./parts/PostItemLinkPreviews/PostItemLinkPreviews";
+-import PostCommunityNote from "./parts/PostCommunityNote/PostCommunityNote";
+-
+-/**
+- * Layer 1 of the post-page contract: the shared layout shell.
+- *
+- * A post is one entity rendered at different densities: a feed row, a detail
+- * primary block, or a detail page row. `PostPage` is the arrangement those
+- * three share — header, body, actions — and nothing more.
+- *
+- * This component is deliberately hook-free, store-free and entity-agnostic:
+- *
+- * - it holds no state,
+- * - it reads no context and no repository,
+- * - it knows nothing about news vs opinion, nor about `pageCount`, media, or
+- *   which actions are available.
+- *
+- * Everything else arrives through slots. A slot the parent does not pass is not
+- * rendered at all, which is deliberately different from a boolean such as
+- * `showActions={false}`: omitting the slot removes the branch instead of leaving
+- * a dead one behind, and the parent's decision stays visible at the call site.
+- *
+- * `headerExtra` exists because the options menu is placed differently per
+- * variant — absolutely positioned over the card, inline at the end of the
+- * header row in the detail panel. Deciding where it goes is a layout choice, so
+- * the parent owns it and this shell only reserves the slot.
+- *
+- * Derivation lives in `usePostPageModel`; the class contract lives in
+- * `postPageStyles`.
+- */
+-export default function PostPage({
+-  headerClasses,
+-  headerRowClassName = "",
+-  headerExtra = null,
+-  identity = {},
+-  timeLabel,
+-  showTime,
+-  onOpenProfile,
+-  renderAvatar,
+-  renderSecondary,
+-  renderPrimaryExtra,
+-  entity,
+-  bodyText = "",
+-  bodyClassName = "",
+-  bodyTextClassName = "",
+-  bodyExtra = null,
+-  mediaItems = [],
+-  mediaClasses = {},
+-  onMediaSelect,
+-  mediaPlaybackState,
+-  onMediaPlaybackStateChange,
+-  mediaControlsVariant = "full",
+-  imageAriaLabel,
+-  getMediaItemKey,
+-  links = [],
+-  hideLinkPreviewsWhenMedia = false,
+-  onLinkClick,
+-  communityNoteProps = {},
+-  absoluteTimeLabel,
+-  absoluteTimeClassName = "",
+-  actions,
+-  className = "",
+-  profileAriaLabel,
+-}) {
+-  const hasMedia = Array.isArray(mediaItems) && mediaItems.length > 0;
+-  if (!(bodyText || bodyExtra || hasMedia || links?.length || entity)) {
+-    return null;
+-  }
+-
+-  const displayName = identity?.displayName ?? "";
+-  const handle = identity?.handle ?? "";
+-  const resolvedProfileAriaLabel =
+-    profileAriaLabel ?? `Open profile of ${displayName || handle || "the account"}`;
+-
+-  return (
+-    <div className={className || undefined}>
+-      <div className={headerRowClassName || undefined}>
+-        <PostItemHeader
+-          classes={headerClasses}
+-          onOpenProfile={onOpenProfile}
+-          profile={identity}
+-          profileAriaLabel={resolvedProfileAriaLabel}
+-          displayName={displayName}
+-          handle={handle}
+-          timeLabel={timeLabel}
+-          showTime={showTime}
+-          clickableAuthor
+-          renderAvatar={renderAvatar}
+-          renderSecondary={renderSecondary}
+-          renderPrimaryExtra={renderPrimaryExtra}
+-        />
+-
+-        {headerExtra}
+-      </div>
+-
+-      <div className={bodyClassName || undefined}>
++import MentionText from "@/components/richText/MentionText";
++import PostItemHeader from "./parts/PostItemHeader/PostItemHeader";
++import PostItemMediaGrid from "./parts/PostItemMediaGrid/PostItemMediaGrid";
++import PostItemLinkPreviews from "./parts/PostItemLinkPreviews/PostItemLinkPreviews";
++import PostCommunityNote from "./parts/PostCommunityNote/PostCommunityNote";
++
++/**
++ * Layer 1 of the post-page contract: the shared layout shell.
++ *
++ * A post is one entity rendered at different densities: a feed row, a detail
++ * primary block, or a detail page row. `PostPage` is the arrangement those
++ * three share — header, body, actions — and nothing more.
++ *
++ * This component is deliberately hook-free, store-free and entity-agnostic:
++ *
++ * - it holds no state,
++ * - it reads no context and no repository,
++ * - it knows nothing about news vs opinion, nor about `pageCount`, media, or
++ *   which actions are available.
++ *
++ * Everything else arrives through slots. A slot the parent does not pass is not
++ * rendered at all, which is deliberately different from a boolean such as
++ * `showActions={false}`: omitting the slot removes the branch instead of leaving
++ * a dead one behind, and the parent's decision stays visible at the call site.
++ *
++ * `headerExtra` exists because the options menu is placed differently per
++ * variant — absolutely positioned over the card, inline at the end of the
++ * header row in the detail panel. Deciding where it goes is a layout choice, so
++ * the parent owns it and this shell only reserves the slot.
++ *
++ * Derivation lives in `usePostPageModel`; the class contract lives in
++ * `postPageStyles`.
++ */
++export default function PostPage({
++  headerClasses,
++  headerRowClassName = "",
++  headerExtra = null,
++  identity = {},
++  timeLabel,
++  showTime,
++  onOpenProfile,
++  renderAvatar,
++  renderSecondary,
++  renderPrimaryExtra,
++  entity,
++  bodyText = "",
++  bodyClassName = "",
++  bodyTextClassName = "",
++  bodyExtra = null,
++  mediaItems = [],
++  mediaClasses = {},
++  onMediaSelect,
++  mediaPlaybackState,
++  onMediaPlaybackStateChange,
++  mediaControlsVariant = "full",
++  imageAriaLabel,
++  getMediaItemKey,
++  links = [],
++  hideLinkPreviewsWhenMedia = false,
++  onLinkClick,
++  communityNoteProps = {},
++  absoluteTimeLabel,
++  absoluteTimeClassName = "",
++  actions,
++  className = "",
++  profileAriaLabel,
++}) {
++  const hasMedia = Array.isArray(mediaItems) && mediaItems.length > 0;
++  if (!(bodyText || bodyExtra || hasMedia || links?.length || entity)) {
++    return null;
++  }
++
++  const displayName = identity?.displayName ?? "";
++  const handle = identity?.handle ?? "";
++  const resolvedProfileAriaLabel =
++    profileAriaLabel ?? `Open profile of ${displayName || handle || "the account"}`;
++
++  return (
++    <div className={className || undefined}>
++      <div className={headerRowClassName || undefined}>
++        <PostItemHeader
++          classes={headerClasses}
++          onOpenProfile={onOpenProfile}
++          profile={identity}
++          profileAriaLabel={resolvedProfileAriaLabel}
++          displayName={displayName}
++          handle={handle}
++          timeLabel={timeLabel}
++          showTime={showTime}
++          clickableAuthor
++          renderAvatar={renderAvatar}
++          renderSecondary={renderSecondary}
++          renderPrimaryExtra={renderPrimaryExtra}
++        />
++
++        {headerExtra}
++      </div>
++
++      <div className={bodyClassName || undefined}>
+         {bodyText ? (
+           <p className={bodyTextClassName || undefined}>
+-            <HighlightedText text={bodyText} />
++            <MentionText text={bodyText} />
+           </p>
+         ) : null}
+-        {bodyExtra}
+-        <PostItemMediaGrid
+-          mediaItems={mediaItems}
+-          onMediaSelect={onMediaSelect}
+-          classes={mediaClasses}
+-          imageAriaLabel={imageAriaLabel}
+-          getItemKey={getMediaItemKey}
+-          mediaPlaybackState={mediaPlaybackState}
+-          onMediaPlaybackStateChange={onMediaPlaybackStateChange}
+-          controlsVariant={mediaControlsVariant}
+-        />
+-        {!hideLinkPreviewsWhenMedia || !hasMedia ? (
+-          <PostItemLinkPreviews links={links} onLinkClick={onLinkClick} maxItems={1} />
+-        ) : null}
+-        {entity ? <PostCommunityNote news={entity} {...communityNoteProps} /> : null}
+-        {absoluteTimeLabel ? (
+-          <time className={absoluteTimeClassName || undefined}>{absoluteTimeLabel}</time>
+-        ) : null}
+-      </div>
+-
+-      {actions}
+-    </div>
+-  );
+-}
++        {bodyExtra}
++        <PostItemMediaGrid
++          mediaItems={mediaItems}
++          onMediaSelect={onMediaSelect}
++          classes={mediaClasses}
++          imageAriaLabel={imageAriaLabel}
++          getItemKey={getMediaItemKey}
++          mediaPlaybackState={mediaPlaybackState}
++          onMediaPlaybackStateChange={onMediaPlaybackStateChange}
++          controlsVariant={mediaControlsVariant}
++        />
++        {!hideLinkPreviewsWhenMedia || !hasMedia ? (
++          <PostItemLinkPreviews links={links} onLinkClick={onLinkClick} maxItems={1} />
++        ) : null}
++        {entity ? <PostCommunityNote news={entity} {...communityNoteProps} /> : null}
++        {absoluteTimeLabel ? (
++          <time className={absoluteTimeClassName || undefined}>{absoluteTimeLabel}</time>
++        ) : null}
++      </div>
++
++      {actions}
++    </div>
++  );
++}
+diff --git a/src/components/posts/postPage/parts/PostCommunityNote/PostCommunityNote.jsx b/src/components/posts/postPage/parts/PostCommunityNote/PostCommunityNote.jsx
+index 1063284..58ff3a7 100644
+--- a/src/components/posts/postPage/parts/PostCommunityNote/PostCommunityNote.jsx
++++ b/src/components/posts/postPage/parts/PostCommunityNote/PostCommunityNote.jsx
+@@ -1,5 +1,6 @@
+ import { useI18n } from "@/i18n/I18nContext";
+-import styles from "./PostCommunityNote.module.css";
++import MentionText from "@/components/richText/MentionText";
++import styles from "./PostCommunityNote.module.css";
+ 
+ /**
+  * Resolves a display label for a community-note source link.
+@@ -159,7 +160,7 @@ export default function PostCommunityNote({
+         <i className="fa-solid fa-circle-info" aria-hidden="true"></i>
+         <span>{t("post.communityNoteLabel", {}, "Readers added context")}</span>
+       </header>
+-      <p className={styles.communityNoteText}>{highlightedContribution.text}</p>
++      <p className={styles.communityNoteText}><MentionText text={highlightedContribution.text} /></p>
+ 
+       {typeof onOpenContribution === "function" ? (
+         <button
+@@ -220,4 +221,4 @@ export default function PostCommunityNote({
+       ) : null}
+     </section>
+   );
+-}
++}
+diff --git a/src/components/posts/replyModal/ReplyModal.jsx b/src/components/posts/replyModal/ReplyModal.jsx
+index 9a8d634..38e1b23 100644
+--- a/src/components/posts/replyModal/ReplyModal.jsx
++++ b/src/components/posts/replyModal/ReplyModal.jsx
+@@ -8,6 +8,7 @@ import styles from "./ReplyModal.module.css";
+ import { formatRelativeTime } from "@/utils/date";
+ import { resolveUserByHandle } from "@/features/user/repositories/selectors";
+ import { usePostProfileAction } from "@/components/posts/context/PostProfileContext";
++import MentionText from "@/components/richText/MentionText";
+ import { useI18n } from "@/i18n/I18nContext";
+ import { resolvePublishedAt } from "@/contracts/dateResolution";
+ 
+@@ -184,7 +185,7 @@ const contextOpenProfile = usePostProfileAction();
+                   </>
+                 ) : null}
+               </div>
+-              <p className={styles.replyPreviewText}>{news?.text}</p>
++              <p className={styles.replyPreviewText}><MentionText text={news?.text} /></p>
+             </div>
+           </article>
+ 
+diff --git a/src/components/richText/MentionText/MentionText.jsx b/src/components/richText/MentionText/MentionText.jsx
+new file mode 100644
+index 0000000..d372ffd
+--- /dev/null
++++ b/src/components/richText/MentionText/MentionText.jsx
+@@ -0,0 +1,28 @@
++import HighlightedText from "@/components/uiUtils/HighlightedText";
++import { splitMentions } from "./mentions";
++import styles from "./MentionText.module.css";
++
++/**
++ * Renders text with every `@handle` mention (the `@` and the handle) in the
++ * shared mention color. Plain segments keep the search-term highlighting of
++ * `HighlightedText`.
++ *
++ * @param {Object} props
++ * @param {string} props.text Text to render.
++ * @returns {import("react").ReactElement} Text with mention spans.
++ */
++export default function MentionText({ text }) {
++  return (
++    <>
++      {splitMentions(text).map((segment, index) =>
++        segment.type === "mention" ? (
++          <span key={index} className={styles.mention}>
++            {segment.value}
++          </span>
++        ) : (
++          <HighlightedText key={index} text={segment.value} />
++        )
++      )}
++    </>
++  );
++}
+diff --git a/src/components/richText/MentionText/MentionText.module.css b/src/components/richText/MentionText/MentionText.module.css
+new file mode 100644
+index 0000000..07bd36a
+--- /dev/null
++++ b/src/components/richText/MentionText/MentionText.module.css
+@@ -0,0 +1,4 @@
++.mention {
++  color: var(--color-brand-primary);
++  font-weight: 500;
++}
+diff --git a/src/components/richText/MentionText/__tests__/MentionText.test.jsx b/src/components/richText/MentionText/__tests__/MentionText.test.jsx
+new file mode 100644
+index 0000000..d5d5109
+--- /dev/null
++++ b/src/components/richText/MentionText/__tests__/MentionText.test.jsx
+@@ -0,0 +1,36 @@
++import { render, screen } from "@testing-library/react";
++import MentionText, { splitMentions } from "..";
++
++describe("splitMentions", () => {
++  it("splits plain text and mentions in order", () => {
++    expect(splitMentions("@Ana thanks, and you @Luis_2!")).toEqual([
++      { type: "mention", value: "@Ana" },
++      { type: "text", value: " thanks, and you " },
++      { type: "mention", value: "@Luis_2" },
++      { type: "text", value: "!" },
++    ]);
++  });
++
++  it("ignores e-mail addresses and a lone at sign", () => {
++    expect(splitMentions("write to ana@example.com or @ later")).toEqual([
++      { type: "text", value: "write to ana@example.com or @ later" },
++    ]);
++  });
++
++  it("returns no segments for empty input", () => {
++    expect(splitMentions(null)).toEqual([]);
++  });
++});
++
++describe("MentionText", () => {
++  it("renders the @ and the handle inside one mention element", () => {
++    render(<p>
++      <MentionText text="Hello @Monitorarcade, welcome" />
++    </p>);
++
++    const mention = screen.getByText("@Monitorarcade");
++    expect(mention.tagName).toBe("SPAN");
++    expect(mention.className).toMatch(/mention/);
++    expect(screen.getByText(/Hello/)).toBeTruthy();
++  });
++});
+diff --git a/src/components/richText/MentionText/index.js b/src/components/richText/MentionText/index.js
+new file mode 100644
+index 0000000..277619a
+--- /dev/null
++++ b/src/components/richText/MentionText/index.js
+@@ -0,0 +1,2 @@
++export { default } from "./MentionText";
++export { splitMentions } from "./mentions";
+diff --git a/src/components/richText/MentionText/mentions.js b/src/components/richText/MentionText/mentions.js
+new file mode 100644
+index 0000000..ee20493
+--- /dev/null
++++ b/src/components/richText/MentionText/mentions.js
+@@ -0,0 +1,27 @@
++/**
++ * Matches `@handle` mentions: the `@` must start the text or follow a character
++ * that cannot belong to a word, so e-mail addresses are not mentions.
++ */
++const MENTION_PATTERN = /(^|[^A-Za-z0-9_@])(@[A-Za-z0-9_]+)/g;
++
++/**
++ * Splits text into plain and mention segments.
++ *
++ * @param {string} text Raw text.
++ * @returns {Array<{type: "text"|"mention", value: string}>} Segments in order.
++ */
++export function splitMentions(text) {
++  const value = String(text ?? "");
++  const segments = [];
++  let cursor = 0;
++
++  for (const match of value.matchAll(MENTION_PATTERN)) {
++    const mentionStart = match.index + match[1].length;
++    if (mentionStart > cursor) segments.push({ type: "text", value: value.slice(cursor, mentionStart) });
++    segments.push({ type: "mention", value: match[2] });
++    cursor = mentionStart + match[2].length;
++  }
++
++  if (cursor < value.length) segments.push({ type: "text", value: value.slice(cursor) });
++  return segments;
++}
+diff --git a/src/config/debug.config.js b/src/config/debug.config.js
+deleted file mode 100644
+index dfc58f1..0000000
+--- a/src/config/debug.config.js
++++ /dev/null
+@@ -1,12 +0,0 @@
+-/**
+- * Debug switches.
+- *
+- * Set a flag to `true` to print that area's trace to the browser console
+- * (prefixed with `[debug:<flag>]`). Traces are never printed in tests.
+- */
+-export const DEBUG_FLAGS = Object.freeze({
+-  /** Notification click, post route, comment-thread request and scroll to a deep-linked reply. */
+-  deepLink: true,
+-  /** Notification list actions. */
+-  notifications: true,
+-});
+diff --git a/src/interfaces/Notifications/hooks/useNotificationsDetailActions.js b/src/interfaces/Notifications/hooks/useNotificationsDetailActions.js
+index c6e84bc..86ad25a 100644
+--- a/src/interfaces/Notifications/hooks/useNotificationsDetailActions.js
++++ b/src/interfaces/Notifications/hooks/useNotificationsDetailActions.js
+@@ -1,12 +1,8 @@
+ import { useCallback } from "react";
+ 
+ import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+-import { debugLog } from "@/utils/debug";
+ 
+-function logNotificationsDebug(event, data) {
+-  debugLog("notifications", event, data);
+-  if (event === "open-notification:navigate") debugLog("deepLink", "notification:open", data);
+-}
++function logNotificationsDebug() {}
+ 
+ /**
+  * Owns notification-to-post-detail actions.
+@@ -57,7 +53,6 @@ export default function useNotificationsDetailActions({
+       logNotificationsDebug("open-notification:navigate", {
+         newsId,
+         targetCommentId: notification.targetCommentId ?? null,
+-        targetReplyId: notification.targetReplyId ?? null,
+         entityType,
+       });
+       openPostDetail?.({
+diff --git a/src/utils/debug.js b/src/utils/debug.js
+deleted file mode 100644
+index 6726b44..0000000
+--- a/src/utils/debug.js
++++ /dev/null
+@@ -1,17 +0,0 @@
+-import { DEBUG_FLAGS } from "@/config/debug.config";
+-
+-const isTestRuntime = globalThis.process?.env?.NODE_ENV === "test";
+-
+-/**
+- * Prints one trace line when the debug flag is enabled.
+- *
+- * @param {keyof typeof DEBUG_FLAGS} flag Flag from `config/debug.config.js`.
+- * @param {string} event Short event name, for example `route:detail-loaded`.
+- * @param {Object} [data] Values to inspect in the console.
+- * @returns {void}
+- */
+-export function debugLog(flag, event, data) {
+-  if (!DEBUG_FLAGS[flag] || isTestRuntime) return;
+-  // eslint-disable-next-line no-console
+-  console.info(`[debug:${flag}] ${event}`, data ?? "");
+-}

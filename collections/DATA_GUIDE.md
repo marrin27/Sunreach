@@ -101,6 +101,7 @@ Rules the generators guarantee:
 - Trend `voices` are real user handles (the most-followed active users), never invented names.
 - Generated user handles are unique case-insensitively.
 - Notifications reference published posts and active users, and are generated only when the related follow, list, reply, mention or forum-membership relationship exists.
+- Reply-to-reply comments stay under the thread root and begin with a mention of the participant being answered; reply notifications can then target that participant directly.
 - All images and videos (users, forums, posts, trends) are assets of the fixed media pool and use backend media URLs (`{PUBLIC_BASE_URL}/simulated-media/...`). Only link-preview targets are external `.example` URLs.
 - Every user shares the same example password (`DevPassword123!`), hashed with Argon2id. The password, the `@news-social.local` emails and the hashes are fictional development data. The hashes carry their own salt and parameters and do not depend on `JWT_SECRET_KEY`, so they work with any `.env`.
 

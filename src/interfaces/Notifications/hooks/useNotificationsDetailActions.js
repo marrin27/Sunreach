@@ -29,10 +29,18 @@ export default function useNotificationsDetailActions({
 
   const handleOpenNotification = useCallback(
     (notification) => {
-      logNotificationsDebug("open-notification:input", { notification });
+      logNotificationsDebug("open-notification:input", {
+        type: notification?.type ?? null,
+        targetNewsId: notification?.targetNewsId ?? null,
+        targetCommentId: notification?.targetCommentId ?? null,
+        targetReplyId: notification?.targetReplyId ?? null,
+      });
 
       if (!notification || notification.type === "forums") {
-        logNotificationsDebug("open-notification:skip", { reason: "invalid-or-forums", notification });
+        logNotificationsDebug("open-notification:skip", {
+          reason: "invalid-or-forums",
+          type: notification?.type ?? null,
+        });
         return;
       }
 

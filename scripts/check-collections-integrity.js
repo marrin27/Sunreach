@@ -80,6 +80,44 @@ add('notifications.source.replyId -> post_comments._id (when present)', data.not
 });
 const postsById = new Map(data.posts.map((post) => [sid(post._id), post]));
 const commentsById = new Map(data.post_comments.map((comment) => [sid(comment._id), comment]));
+const userIdByHandle = new Map(
+  data.users
+    .filter((user) => user._id && user.handle)
+    .map((user) => [String(user.handle).replace(/^@/, '').toLowerCase(), sid(user._id)]),
+);
+function getCommentThreadRoot(comment) {
+  let current = comment;
+  const visited = new Set();
+  while (current?.parentComment) {
+    const currentId = sid(current._id);
+    if (visited.has(currentId)) return null;
+    visited.add(currentId);
+    const parent = commentsById.get(sid(current.parentComment));
+    if (!parent || sid(parent.postId) !== sid(comment.postId)) return null;
+    current = parent;
+  }
+  return current ?? null;
+}
+function isCommentInThread(reply, threadCommentId) {
+  let current = reply;
+  const visited = new Set();
+  while (current) {
+    if (sid(current._id) === threadCommentId) return true;
+    const currentId = sid(current._id);
+    if (visited.has(currentId) || !current.parentComment) return false;
+    visited.add(currentId);
+    current = commentsById.get(sid(current.parentComment));
+  }
+  return false;
+}
+const authorsByThreadRoot = new Map();
+for (const comment of data.post_comments) {
+  const root = getCommentThreadRoot(comment);
+  if (!root) continue;
+  const rootId = sid(root._id);
+  if (!authorsByThreadRoot.has(rootId)) authorsByThreadRoot.set(rootId, new Set());
+  authorsByThreadRoot.get(rootId).add(sid(comment.authorId));
+}
 const activeMembers = new Set(
   data.forum_memberships
     .filter((membership) => membership.status === 'active')
@@ -105,10 +143,16 @@ add('reply notifications match the parent and reply authors', data.notifications
   const reply = commentsById.get(sid(notification.source && notification.source.replyId));
   const post = postsById.get(sid(notification.source && notification.source.postId));
   if (!parent || !reply || !post) return false;
-  return sid(reply.parentComment) === sid(parent._id)
-    && sid(parent.postId) === sid(post._id)
-    && sid(reply.postId) === sid(post._id)
-    && sid(notification.recipientId) === sid(parent.authorId)
+  const replyRoot = getCommentThreadRoot(reply);
+  if (!replyRoot || !isCommentInThread(reply, sid(parent._id))) return false;
+  if (sid(parent.postId) !== sid(post._id) || sid(reply.postId) !== sid(post._id)) return false;
+  const leadingMention = String(reply.text || '').match(/^\s*@([A-Za-z0-9_]+)/);
+  const mentionedUserId = leadingMention ? userIdByHandle.get(leadingMention[1].toLowerCase()) : null;
+  const threadAuthors = authorsByThreadRoot.get(sid(replyRoot._id));
+  const expectedRecipient = mentionedUserId && threadAuthors?.has(mentionedUserId)
+    ? mentionedUserId
+    : sid(parent.authorId);
+  return sid(notification.recipientId) === expectedRecipient
     && sid(notification.actorId) === sid(reply.authorId);
 });
 add('non-reply notification actor matches post author', data.notifications.filter((notification) => notification.type !== 'replies'), (notification) => notification, (notification) => {

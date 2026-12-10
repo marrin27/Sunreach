@@ -1,8 +1,9 @@
 import PostCommentComposer from "../PostCommentComposer/PostCommentComposer";
-import LoadMoreButton from "@/components/uiUtils/LoadMoreButton";
+import LoadMoreButton from "@/components/pagination/LoadMoreButton";
 import { useI18n } from "@/i18n/I18nContext";
 import { usePostThread } from "../../context/PostThreadContext";
 import { combineClassNames, resolveUserForEntry } from "../../hooks/threadUtils";
+import MentionText from "@/components/richText/MentionText";
 import threadStyles from "./PostCommentThread.module.css";
 
 /**
@@ -88,7 +89,7 @@ export default function PostCommentThread({
                   </button>
                   <div className={threadStyles.commentReplyBody}>
                     {renderMeta(reply, replyUser)}
-                    <p className={threadStyles.commentReplyText}>{reply.text}</p>
+                    <p className={threadStyles.commentReplyText}><MentionText text={reply.text} /></p>
                     {renderMedia(replyMediaItems)}
                     {renderLink(reply, replyMediaItems)}
                     <div className={threadStyles.commentReplyFooter}>

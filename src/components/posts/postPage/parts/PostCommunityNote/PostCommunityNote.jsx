@@ -1,4 +1,5 @@
 import { useI18n } from "@/i18n/I18nContext";
+import MentionText from "@/components/richText/MentionText";
 import styles from "./PostCommunityNote.module.css";
 
 /**
@@ -159,7 +160,7 @@ export default function PostCommunityNote({
         <i className="fa-solid fa-circle-info" aria-hidden="true"></i>
         <span>{t("post.communityNoteLabel", {}, "Readers added context")}</span>
       </header>
-      <p className={styles.communityNoteText}>{highlightedContribution.text}</p>
+      <p className={styles.communityNoteText}><MentionText text={highlightedContribution.text} /></p>
 
       {typeof onOpenContribution === "function" ? (
         <button

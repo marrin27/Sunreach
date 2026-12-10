@@ -1,7 +1,7 @@
 ﻿import NewsCard from "../news/NewsCard";
 import OpinionCard from "../opinion/card/OpinionCard";
 import EmptyState from "@/components/feedback/EmptyState";
-import LoadMoreButton from "@/components/uiUtils/LoadMoreButton";
+import LoadMoreButton from "@/components/pagination/LoadMoreButton";
 import styles from "./PostItemList.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 

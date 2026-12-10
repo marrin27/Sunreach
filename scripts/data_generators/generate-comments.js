@@ -6,7 +6,8 @@
 // Same principles as the other generators:
 // - All content in English.
 // - Wide variety for test coverage: root comments and threaded replies
-//   nested up to 3 levels deep, multiple reply "branches" off the same
+//   two levels (a reply to a reply is another reply of the root that opens
+//   with an "@handle" mention), multiple reply "branches" off the same
 //   root, posts with zero comments and posts with many, an occasional
 //   verified-comment flag (matching how it only ever appears as `true` and
 //   is otherwise omitted rather than `false`), like/dislike ranges that
@@ -47,6 +48,11 @@ if (!Array.isArray(posts) || !Array.isArray(users)) {
 
 const POST_IDS = posts.filter((p) => !p.status || p.status === 'published').map((p) => p._id);
 const USER_IDS = users.map((u) => u._id).filter(Boolean);
+const MENTION_BY_USER_ID = new Map(
+  users
+    .filter((user) => user._id && user.handle)
+    .map((user) => [String(user._id), `@${String(user.handle).replace(/^@/, '')}`]),
+);
 
 if (!POST_IDS.length || !USER_IDS.length) {
   console.error('Need at least one published post and one user to generate comments.');
@@ -108,19 +114,28 @@ function likesForDepth(depth) {
   return F.number.int({ min, max });
 }
 
-function makeComment(postId, parentComment, depth, timestamp) {
+function withMention(text, userId) {
+  const mention = userId ? MENTION_BY_USER_ID.get(String(userId)) : null;
+  return mention ? `${mention} ${text}` : text;
+}
+
+function makeComment(postId, parentComment, depth, timestamp, mentionUserId = null) {
   const likes = likesForDepth(depth);
   const dislikes = F.number.int({ min: 0, max: Math.max(1, Math.round(likes * 0.08)) });
+  const eligibleAuthors = mentionUserId
+    ? USER_IDS.filter((userId) => String(userId) !== String(mentionUserId))
+    : USER_IDS;
+  const authorId = F.helpers.arrayElement(eligibleAuthors.length ? eligibleAuthors : USER_IDS);
   const record = {
     _id: randomHexId(24),
     parentComment,
-    text: F.helpers.arrayElement(depth === 0 ? ROOT_TEMPLATES : REPLY_TEMPLATES),
+    text: withMention(F.helpers.arrayElement(depth === 0 ? ROOT_TEMPLATES : REPLY_TEMPLATES), mentionUserId),
     likes,
     dislikes,
     createdAt: timestamp.toISOString(),
     updatedAt: timestamp.toISOString(),
     postId,
-    authorId: F.helpers.arrayElement(USER_IDS),
+    authorId,
   };
   // isVerified only ever appears as `true` in the real data — never as
   // `false` — so we only attach the key when it applies.
@@ -145,10 +160,11 @@ function makeThread(postId, postBaseDate, maxDepth) {
     thread.push(reply);
     lastParentForNesting = reply;
 
-    // Occasionally nest one more level (a reply to this reply), up to maxDepth.
+    // Occasionally answer this reply: keep it in the root thread and mention
+    // the user being answered so notification generation can identify them.
     if (maxDepth > 1 && F.datatype.boolean(0.25)) {
       cursor = new Date(cursor.getTime() + F.number.int({ min: 1, max: 6 }) * 60000);
-      const nested = makeComment(postId, lastParentForNesting._id, 2, cursor);
+      const nested = makeComment(postId, root._id, 2, cursor, lastParentForNesting.authorId);
       thread.push(nested);
     }
   }

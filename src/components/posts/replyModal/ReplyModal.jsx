@@ -8,6 +8,7 @@ import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "@/utils/date";
 import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 import { usePostProfileAction } from "@/components/posts/context/PostProfileContext";
+import MentionText from "@/components/richText/MentionText";
 import { useI18n } from "@/i18n/I18nContext";
 import { resolvePublishedAt } from "@/contracts/dateResolution";
 
@@ -184,7 +185,7 @@ const contextOpenProfile = usePostProfileAction();
                   </>
                 ) : null}
               </div>
-              <p className={styles.replyPreviewText}>{news?.text}</p>
+              <p className={styles.replyPreviewText}><MentionText text={news?.text} /></p>
             </div>
           </article>
 

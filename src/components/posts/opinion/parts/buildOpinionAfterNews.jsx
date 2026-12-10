@@ -1,3 +1,4 @@
+import MentionText from "@/components/richText/MentionText";
 import { updatePollState } from "../polling/pollState";
 
 /**
@@ -83,7 +84,7 @@ export function buildOpinionAfterNews({
                   <span className={styles.amaIcon} aria-hidden="true">
                     <i className="fa-regular fa-circle-question" />
                   </span>
-                  <p className={styles.amaQuestionText}>{question.comment.text}</p>
+                  <p className={styles.amaQuestionText}><MentionText text={question.comment.text} /></p>
                   {isOpinionAuthor ? (
                     <button type="button" className={styles.amaReplyButton} disabled aria-label={t("common.replyToQuestion", {}, "Responder pregunta")}>
                       <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
@@ -96,7 +97,7 @@ export function buildOpinionAfterNews({
                   </span>
                   {question.answer?.text ? (
                     <div className={styles.amaAnswerContent}>
-                      <p className={styles.amaAnswerText}>{question.answer.text}</p>
+                      <p className={styles.amaAnswerText}><MentionText text={question.answer.text} /></p>
                     </div>
                   ) : (
                     <p className={styles.amaAnswerPending}>{t("post.ama.noAnswersYet", {}, "No answer yet.")}</p>

@@ -1,4 +1,4 @@
-import HighlightedText from "@/components/uiUtils/HighlightedText";
+import MentionText from "@/components/richText/MentionText";
 import PostItemHeader from "./parts/PostItemHeader/PostItemHeader";
 import PostItemMediaGrid from "./parts/PostItemMediaGrid/PostItemMediaGrid";
 import PostItemLinkPreviews from "./parts/PostItemLinkPreviews/PostItemLinkPreviews";
@@ -99,7 +99,7 @@ export default function PostPage({
       <div className={bodyClassName || undefined}>
         {bodyText ? (
           <p className={bodyTextClassName || undefined}>
-            <HighlightedText text={bodyText} />
+            <MentionText text={bodyText} />
           </p>
         ) : null}
         {bodyExtra}

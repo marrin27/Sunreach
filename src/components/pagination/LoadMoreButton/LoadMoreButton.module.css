@@ -1,27 +1,25 @@
 .loadMore {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 12px 0;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 0;
 }
 
 .button {
-  min-height: 40px;
-  padding: 0 20px;
-  border: var(--border-default);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-base);
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--color-brand-primary);
   font: inherit;
   font-size: var(--font-size-sm);
   font-weight: 600;
+  text-align: left;
   cursor: pointer;
-  transition: background-color var(--transition-fast);
 }
 
 .button:hover:not(:disabled) {
-  background: var(--color-surface-hover);
+  text-decoration: underline;
 }
 
 .button:focus-visible {

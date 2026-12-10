@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 import { usePostProfileAction } from "@/components/posts/context/PostProfileContext";
 import { PostThreadProvider, usePostThread } from "@/components/posts/comments/context/PostThreadContext";
-import LoadMoreButton from "@/components/uiUtils/LoadMoreButton";
+import LoadMoreButton from "@/components/pagination/LoadMoreButton";
 import ContextNoticeBar from "../../bars/ContextNoticeBar";
 import PostCommentComposer from "./parts/PostCommentComposer/PostCommentComposer";
 import PostCommentThread from "./parts/PostCommentThread/PostCommentThread";
@@ -18,6 +18,7 @@ import {
   resolveUserForEntry,
 } from "./hooks/threadUtils";
 
+import MentionText from "@/components/richText/MentionText";
 import styles from "./PostComments.module.css";
 
 /**
@@ -354,7 +355,7 @@ function PostCommentsContent({
                   </button>
                   <div className={styles.commentBody}>
                     {renderCommentMeta(comment, resolvedOpenProfile, t)}
-                    <p className={styles.commentText}>{comment.text}</p>
+                    <p className={styles.commentText}><MentionText text={comment.text} /></p>
                     {renderCommentMedia(mediaItems)}
                     {renderCommentLink(comment, mediaItems)}
                     <div className={styles.commentFooter}>
