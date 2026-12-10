@@ -89,7 +89,7 @@ export default function PostCommentThread({
                   </button>
                   <div className={threadStyles.commentReplyBody}>
                     {renderMeta(reply, replyUser)}
-                    <p className={threadStyles.commentReplyText}><MentionText text={reply.text} /></p>
+                    <p className={threadStyles.commentReplyText}><MentionText text={reply.text} onOpenProfile={onOpenProfile} /></p>
                     {renderMedia(replyMediaItems)}
                     {renderLink(reply, replyMediaItems)}
                     <div className={threadStyles.commentReplyFooter}>

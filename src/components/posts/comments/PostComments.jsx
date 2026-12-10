@@ -355,7 +355,7 @@ function PostCommentsContent({
                   </button>
                   <div className={styles.commentBody}>
                     {renderCommentMeta(comment, resolvedOpenProfile, t)}
-                    <p className={styles.commentText}><MentionText text={comment.text} /></p>
+                    <p className={styles.commentText}><MentionText text={comment.text} onOpenProfile={resolvedOpenProfile} /></p>
                     {renderCommentMedia(mediaItems)}
                     {renderCommentLink(comment, mediaItems)}
                     <div className={styles.commentFooter}>

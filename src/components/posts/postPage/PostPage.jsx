@@ -99,7 +99,7 @@ export default function PostPage({
       <div className={bodyClassName || undefined}>
         {bodyText ? (
           <p className={bodyTextClassName || undefined}>
-            <MentionText text={bodyText} />
+            <MentionText text={bodyText} onOpenProfile={onOpenProfile} />
           </p>
         ) : null}
         {bodyExtra}

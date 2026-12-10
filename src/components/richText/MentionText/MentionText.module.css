@@ -2,3 +2,22 @@
   color: var(--color-brand-primary);
   font-weight: 500;
 }
+
+.mentionButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.mentionButton:hover {
+  text-decoration: underline;
+}
+
+.mentionButton:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}

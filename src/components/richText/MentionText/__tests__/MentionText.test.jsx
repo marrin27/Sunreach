@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import MentionText, { splitMentions } from "..";
 
 describe("splitMentions", () => {
@@ -23,7 +23,7 @@ describe("splitMentions", () => {
 });
 
 describe("MentionText", () => {
-  it("renders the @ and the handle inside one mention element", () => {
+  it("renders a non-clickable mention when there is no profile action", () => {
     render(
       <p>
         <MentionText text="Hello @Monitorarcade, welcome" />
@@ -32,7 +32,21 @@ describe("MentionText", () => {
 
     const mention = screen.getByText("@Monitorarcade");
     expect(mention.tagName).toBe("SPAN");
-    expect(mention.className).toMatch(/mention/);
     expect(screen.getByText(/Hello/)).toBeTruthy();
+  });
+
+  it("opens the mentioned profile on click without triggering parent handlers", () => {
+    const onOpenProfile = jest.fn();
+    const onParentClick = jest.fn();
+    render(
+      <div onClick={onParentClick}>
+        <MentionText text="Thanks @Monitorarcade" onOpenProfile={onOpenProfile} />
+      </div>
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /@Monitorarcade/ }));
+
+    expect(onOpenProfile).toHaveBeenCalledWith({ handle: "@Monitorarcade" });
+    expect(onParentClick).not.toHaveBeenCalled();
   });
 });

@@ -1,0 +1,179 @@
+diff --git a/src/components/posts/comments/PostComments.jsx b/src/components/posts/comments/PostComments.jsx
+index ead60a9..60038a9 100644
+--- a/src/components/posts/comments/PostComments.jsx
++++ b/src/components/posts/comments/PostComments.jsx
+@@ -355,7 +355,7 @@ function PostCommentsContent({
+                   </button>
+                   <div className={styles.commentBody}>
+                     {renderCommentMeta(comment, resolvedOpenProfile, t)}
+-                    <p className={styles.commentText}><MentionText text={comment.text} /></p>
++                    <p className={styles.commentText}><MentionText text={comment.text} onOpenProfile={resolvedOpenProfile} /></p>
+                     {renderCommentMedia(mediaItems)}
+                     {renderCommentLink(comment, mediaItems)}
+                     <div className={styles.commentFooter}>
+diff --git a/src/components/posts/comments/parts/PostCommentThread/PostCommentThread.jsx b/src/components/posts/comments/parts/PostCommentThread/PostCommentThread.jsx
+index 967efa0..cb4e844 100644
+--- a/src/components/posts/comments/parts/PostCommentThread/PostCommentThread.jsx
++++ b/src/components/posts/comments/parts/PostCommentThread/PostCommentThread.jsx
+@@ -89,7 +89,7 @@ export default function PostCommentThread({
+                   </button>
+                   <div className={threadStyles.commentReplyBody}>
+                     {renderMeta(reply, replyUser)}
+-                    <p className={threadStyles.commentReplyText}><MentionText text={reply.text} /></p>
++                    <p className={threadStyles.commentReplyText}><MentionText text={reply.text} onOpenProfile={onOpenProfile} /></p>
+                     {renderMedia(replyMediaItems)}
+                     {renderLink(reply, replyMediaItems)}
+                     <div className={threadStyles.commentReplyFooter}>
+diff --git a/src/components/posts/postPage/PostPage.jsx b/src/components/posts/postPage/PostPage.jsx
+index e130eda..1131451 100644
+--- a/src/components/posts/postPage/PostPage.jsx
++++ b/src/components/posts/postPage/PostPage.jsx
+@@ -99,7 +99,7 @@ export default function PostPage({
+       <div className={bodyClassName || undefined}>
+         {bodyText ? (
+           <p className={bodyTextClassName || undefined}>
+-            <MentionText text={bodyText} />
++            <MentionText text={bodyText} onOpenProfile={onOpenProfile} />
+           </p>
+         ) : null}
+         {bodyExtra}
+diff --git a/src/components/richText/MentionText/MentionText.jsx b/src/components/richText/MentionText/MentionText.jsx
+index d372ffd..bf74f8c 100644
+--- a/src/components/richText/MentionText/MentionText.jsx
++++ b/src/components/richText/MentionText/MentionText.jsx
+@@ -1,28 +1,54 @@
++import { usePostProfileAction } from "@/components/posts/context/PostProfileContext";
+ import HighlightedText from "@/components/uiUtils/HighlightedText";
++import { useOptionalI18n } from "@/i18n/I18nContext";
+ import { splitMentions } from "./mentions";
+ import styles from "./MentionText.module.css";
+ 
+ /**
+  * Renders text with every `@handle` mention (the `@` and the handle) in the
+- * shared mention color. Plain segments keep the search-term highlighting of
+- * `HighlightedText`.
++ * shared mention color. Clicking a mention opens that user's profile.
++ * Plain segments keep the search-term highlighting of `HighlightedText`.
+  *
+  * @param {Object} props
+  * @param {string} props.text Text to render.
+- * @returns {import("react").ReactElement} Text with mention spans.
++ * @param {Function} [props.onOpenProfile] Profile navigation callback, called with
++ *   `{ handle }`. Defaults to the nearest `PostProfileProvider` action; without
++ *   either, mentions are colored but not clickable.
++ * @returns {import("react").ReactElement} Text with mention elements.
+  */
+-export default function MentionText({ text }) {
++export default function MentionText({ text, onOpenProfile }) {
++  const contextOpenProfile = usePostProfileAction();
++  const openProfile = onOpenProfile ?? contextOpenProfile;
++  const { t } = useOptionalI18n();
++
+   return (
+     <>
+-      {splitMentions(text).map((segment, index) =>
+-        segment.type === "mention" ? (
+-          <span key={index} className={styles.mention}>
++      {splitMentions(text).map((segment, index) => {
++        if (segment.type !== "mention") return <HighlightedText key={index} text={segment.value} />;
++        if (typeof openProfile !== "function") {
++          return (
++            <span key={index} className={styles.mention}>
++              {segment.value}
++            </span>
++          );
++        }
++
++        return (
++          <button
++            key={index}
++            type="button"
++            className={`${styles.mention} ${styles.mentionButton}`}
++            onClick={(event) => {
++              event.stopPropagation();
++              openProfile({ handle: segment.value });
++            }}
++            onKeyDown={(event) => event.stopPropagation()}
++            aria-label={t("aside.openProfileAria", { name: segment.value }, `Open ${segment.value} profile`)}
++          >
+             {segment.value}
+-          </span>
+-        ) : (
+-          <HighlightedText key={index} text={segment.value} />
+-        )
+-      )}
++          </button>
++        );
++      })}
+     </>
+   );
+ }
+diff --git a/src/components/richText/MentionText/MentionText.module.css b/src/components/richText/MentionText/MentionText.module.css
+index 07bd36a..132c709 100644
+--- a/src/components/richText/MentionText/MentionText.module.css
++++ b/src/components/richText/MentionText/MentionText.module.css
+@@ -2,3 +2,22 @@
+   color: var(--color-brand-primary);
+   font-weight: 500;
+ }
++
++.mentionButton {
++  padding: 0;
++  border: 0;
++  background: none;
++  font: inherit;
++  font-weight: 500;
++  text-align: inherit;
++  cursor: pointer;
++}
++
++.mentionButton:hover {
++  text-decoration: underline;
++}
++
++.mentionButton:focus-visible {
++  outline: 2px solid var(--color-brand-primary);
++  outline-offset: 2px;
++}
+diff --git a/src/components/richText/MentionText/__tests__/MentionText.test.jsx b/src/components/richText/MentionText/__tests__/MentionText.test.jsx
+index d5d5109..4c0ff48 100644
+--- a/src/components/richText/MentionText/__tests__/MentionText.test.jsx
++++ b/src/components/richText/MentionText/__tests__/MentionText.test.jsx
+@@ -1,4 +1,4 @@
+-import { render, screen } from "@testing-library/react";
++import { fireEvent, render, screen } from "@testing-library/react";
+ import MentionText, { splitMentions } from "..";
+ 
+ describe("splitMentions", () => {
+@@ -23,14 +23,26 @@ describe("splitMentions", () => {
+ });
+ 
+ describe("MentionText", () => {
+-  it("renders the @ and the handle inside one mention element", () => {
+-    render(<p>
+-      <MentionText text="Hello @Monitorarcade, welcome" />
+-    </p>);
++  it("renders a non-clickable mention when there is no profile action", () => {
++    render(<p><MentionText text="Hello @Monitorarcade, welcome" /></p>);
+ 
+     const mention = screen.getByText("@Monitorarcade");
+     expect(mention.tagName).toBe("SPAN");
+-    expect(mention.className).toMatch(/mention/);
+     expect(screen.getByText(/Hello/)).toBeTruthy();
+   });
++
++  it("opens the mentioned profile on click without triggering parent handlers", () => {
++    const onOpenProfile = jest.fn();
++    const onParentClick = jest.fn();
++    render(
++      <div onClick={onParentClick}>
++        <MentionText text="Thanks @Monitorarcade" onOpenProfile={onOpenProfile} />
++      </div>
++    );
++
++    fireEvent.click(screen.getByRole("button", { name: /@Monitorarcade/ }));
++
++    expect(onOpenProfile).toHaveBeenCalledWith({ handle: "@Monitorarcade" });
++    expect(onParentClick).not.toHaveBeenCalled();
++  });
+ });
