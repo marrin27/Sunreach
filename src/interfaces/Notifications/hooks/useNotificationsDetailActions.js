@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
 
 function logNotificationsDebug() {}
 

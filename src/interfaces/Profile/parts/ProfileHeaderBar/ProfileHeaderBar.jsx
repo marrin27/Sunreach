@@ -1,8 +1,8 @@
-import IconButton from "@/components/uiUtils/IconButton";
+import IconButton from "@/components/buttons/IconButton";
 import styles from "./ProfileHeaderBar.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import UserHandle from "@/components/uiUtils/UserHandle";
-import YouBadge from "@/components/uiUtils/YouBadge";
+import UserHandle from "@/components/users/UserHandle";
+import YouBadge from "@/components/users/YouBadge";
 
 /**
  * Sticky top bar shared by the loaded profile header and the "unavailable"

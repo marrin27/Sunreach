@@ -16,10 +16,10 @@ By participating, you agree to abide by the project's `CODE_OF_CONDUCT.md`.
 
 ## 🧭 Project Scope
 
-This repository contains the **frontend application** for **Sunreach**. Since the production backend is currently detached, the client simulates server synchronization.
+This repository contains the **frontend application** for **Sunreach**. All data comes from the backend API; the client never simulates server data.
 
 * **The Mission:** Build an exceptionally clean, accessible, scalable, and modular UI.
-* **The Architecture:** Keep the presentation layer (`src/interfaces/`) fully decoupled from the data layer (`src/repositories/`). This guarantees that when the real REST API goes live, we can swap data clients without breaking the interface.
+* **The Architecture:** Keep the presentation layer (`src/interfaces/`) fully decoupled from the data layer (`src/features/*/repositories/` and the `feature-data/*.api.js` files). Components never talk to the HTTP client directly.
 
 ---
 
@@ -113,7 +113,7 @@ Please keep commit messages concise and focused on a single logical change.
 
 To keep the codebase consistent:
 
-* Prefer TypeScript strict typing whenever possible.
+* Document public functions and components with JSDoc, in English.
 * Write small, focused React components.
 * Avoid inline styles unless strictly necessary.
 * Follow the ESLint configuration without disabling rules.
@@ -125,11 +125,13 @@ To keep the codebase consistent:
 
 ## 📐 Frontend Architecture Guidelines
 
-To prevent architectural drift while the application relies on mock engines, all contributions must strictly abide by these guardrails:
+To prevent architectural drift, all contributions must strictly abide by these guardrails:
 
-* **Decoupled Interfaces:** UI components inside `src/interfaces/` and `src/components/` must **never** import JSON data files natively.
-* **Repository Isolation:** All network simulations, dummy data arrays, and state selectors must live exclusively inside `src/repositories/`, `src/features/`, and `src/mockData/`.
-* **Immutable Contracts:** When creating features, wrap data access inside reusable functional hooks or repository methods. Components should only consume data contracts, never the raw mockup structure.
+* **Decoupled Interfaces:** UI components inside `src/interfaces/` and `src/components/` must **never** import JSON data files or call the HTTP client directly.
+* **Repository Isolation:** All backend requests live exclusively inside `src/features/*/repositories/` and interface-level `feature-data/*.api.js` files. There are no mocks or local fixtures.
+* **Immutable Contracts:** When creating features, wrap data access inside reusable functional hooks or repository methods. Components should only consume data contracts, never raw backend payloads.
+* **Component Layout:** Put new components in the group that describes them (`users/`, `buttons/`, `feedback/`, `texts/`...) with their own folder and `index.js`; see `docs/ARCHITECTURE.md` (Component layout). Contexts live in their domain's `contexts/` folder; a component never imports a context of another domain.
+* **Tunable Constants:** Page sizes, render limits and durations go in `src/config/` (see `docs/TUNING.md`), not inline.
 **No Debug Code:** Production code must be clean. Do not commit debugging code such as `console.log()`, `alert()`, or temporary debugging helpers.
 
 ---
@@ -146,13 +148,13 @@ To prevent architectural drift while the application relies on mock engines, all
 ### 🌍 Internationalization (i18n) Boundaries
 
 * Every raw interface text string must pass through the `t(...)` hook orchestration mapped inside `src/i18n/`.
-* **Do not translate dynamic user-generated simulation fields** (such as dummy posts, user text descriptions, comment arrays, or forum mock threads).
+* **Do not translate user-generated content** (posts, user descriptions, comments, forum content).
 
-### 📊 Mock Data Assembly
+### 📊 Seed Data
 
-* Keep mock arrays consistent with future production SQL database schemas.
+* Seed collections (`collections/`) are produced by the generators in `scripts/data_generators/` and belong to the backend seed workflow; the frontend never reads them. Change the generator, not the JSON.
 * **Security Lock:** Under no circumstances should real personal records, private credentials, or live API security hashes be committed.
-* Keep mock data deterministic whenever possible to simplify testing.
+* Keep generated data deterministic whenever possible to simplify testing.
   
 ---
 

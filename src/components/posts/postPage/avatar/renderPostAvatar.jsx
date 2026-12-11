@@ -1,4 +1,4 @@
-import Avatar, { getAvatarInitials } from "@/components/uiUtils/Avatar";
+import Avatar, { getAvatarInitials } from "@/components/users/Avatar";
 
 
 /**

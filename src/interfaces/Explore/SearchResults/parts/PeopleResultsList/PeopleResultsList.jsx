@@ -1,5 +1,5 @@
-import HighlightedText from "@/components/uiUtils/HighlightedText";
-import YouBadge from "@/components/uiUtils/YouBadge";
+import HighlightedText from "@/components/texts/HighlightedText";
+import YouBadge from "@/components/users/YouBadge";
 import { getInitials } from "@/utils/text";
 import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 import { useI18n } from "@/i18n/I18nContext";

@@ -1,6 +1,6 @@
 import styles from "./PostDetailCommentComposer.module.css";
-import Avatar from "@/components/uiUtils/Avatar";
-import PendingFeatureNotice from "@/components/uiUtils/PendingFeatureNotice";
+import Avatar from "@/components/users/Avatar";
+import PendingFeatureNotice from "@/components/feedback/PendingFeatureNotice";
 import { useOptionalI18n } from "@/i18n/I18nContext";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 

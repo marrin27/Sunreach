@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import { PostInteractionProvider } from "@/components/posts/behavior/context/PostInteractionContext";
+import { PostInteractionProvider } from "@/components/posts/behavior/contexts/PostInteractionContext";
 import useNotificationsDetailActions from "../useNotificationsDetailActions";
 
 function renderNotificationActions(post) {

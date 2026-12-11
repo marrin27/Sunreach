@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { act, render } from "@testing-library/react";
 
-import { PostInteractionProvider, usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { PostInteractionProvider, usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
 import useHomeInteractions from "../useHomeInteractions";
 
 const mockNavigate = jest.fn();

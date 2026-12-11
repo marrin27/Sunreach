@@ -7,7 +7,7 @@ import PostDetailContentComposer from "./parts/PostDetailContentComposer/PostDet
 import PostDetailFooter from "./parts/PostDetailFooter/PostDetailFooter";
 import PostDetailContributionToolbar from "./parts/PostDetailContributionToolbar/PostDetailContributionToolbar";
 import { PostMediaViewer } from "../media/PostMediaViewer";
-import { usePostProfileAction, PostProfileProvider, } from "@/components/posts/context/PostProfileContext";
+import { usePostProfileAction, PostProfileProvider, } from "@/components/posts/contexts/PostProfileContext";
 import { PostThreadProvider } from "@/components/posts/comments/context/PostThreadContext";
 import { createNewsCardConfig } from "../news/newsPostAdapter";
 import { deletePostVote, repostPost, votePost } from "@/features/posts/repositories";
@@ -15,7 +15,7 @@ import { usePostDetailController } from "./hooks/usePostDetailController";
 import { resolveDetailPanelProps } from "./resolveDetailPanelProps";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
 import PostDetailAside from "./parts/PostDetailAside/PostDetailAside";
-import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/contexts/SidebarActionsContext";
 import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { getCurrentUser } from "@/features/user/repositories";

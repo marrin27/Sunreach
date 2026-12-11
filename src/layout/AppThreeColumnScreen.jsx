@@ -11,8 +11,8 @@
 import { createPortal } from "react-dom";
 import screenLayoutStyles from "./AppThreeColumnScreen.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import { useSidebarActions } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
-import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { useSidebarActions } from "@/components/menus/NavigationSidebar/contexts/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/contexts/SidebarActionsContext";
 import { restorePostOriginScroll } from "@/application/navigation/bridges/post/postScrollMemory";
 
 const CONTENT_SLOT_STYLE = { display: "contents" };

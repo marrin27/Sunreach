@@ -1,7 +1,7 @@
 import { formatNewsRelativeTimeLabel } from "@/utils/date";
 import NewsDetailPanel from "./NewsDetailPanel";
 import NewsReputationBadge from "./NewsReputationBadge";
-import TagChip from "../../uiUtils/TagChip";
+import TagChip from "../../tags/TagChip";
 import { secondaryMetaClasses } from "../postPage/styles/postStyleContract";
 import { POST_PAGE_VARIANT, resolvePostPageStyles } from "../postPage/styles/postPageStyles";
 import { normalizeMediaCollection, applyPostEntityMediaContract } from "../postPage/media/normalizeMediaItem";

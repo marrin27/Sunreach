@@ -2,11 +2,11 @@
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import SettingsAside from "./parts/SettingsAside/SettingsAside";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
-import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/contexts/SidebarActionsContext";
 import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useSettingsController } from "./hooks";
 import { isSettingApplied } from "./hooks/useSettingsPreferences";
-import PendingFeatureNotice from "@/components/uiUtils/PendingFeatureNotice";
+import PendingFeatureNotice from "@/components/feedback/PendingFeatureNotice";
 import { useI18n } from "@/i18n/I18nContext";
 
 const PENDING_TAG_STYLE = {

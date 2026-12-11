@@ -1,15 +1,15 @@
 import exploreSharedStyles from "../shared/ExploreShared.module.css";
 import styles from "./SearchResults.module.css";
-import { SearchHighlightProvider } from "@/components/uiUtils/HighlightedText";
+import { SearchHighlightProvider } from "@/components/texts/HighlightedText";
 import { SEARCH_RESULT_TABS } from "./feature-data/searchResults.selectors";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import SearchResultsAside from "./parts/SearchResultsAside/SearchResultsAside";
 import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
 import ExploreSearchBar from "@/components/bars/ExploreSearchBar";
-import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/contexts/SidebarActionsContext";
 import { useI18n } from "@/i18n/I18nContext";
 import EmptyState from "@/components/feedback/EmptyState";
-import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
+import { PostProfileProvider } from "@/components/posts/contexts/PostProfileContext";
 import SearchResultsHeader from "./parts/SearchResultsHeader/SearchResultsHeader";
 import PeopleResultsList from "./parts/PeopleResultsList/PeopleResultsList";
 import NewsResultsList from "./parts/NewsResultsList/NewsResultsList";

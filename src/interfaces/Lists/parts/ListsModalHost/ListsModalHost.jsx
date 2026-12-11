@@ -1,4 +1,4 @@
-import ConfirmationDialog from "@/components/uiUtils/ConfirmationDialog";
+import ConfirmationDialog from "@/components/modals/ConfirmationDialog";
 import ListEditorModal from "@/components/modals/ListEditorModal/ListEditorModal";
 import { useI18n } from "@/i18n/I18nContext";
 

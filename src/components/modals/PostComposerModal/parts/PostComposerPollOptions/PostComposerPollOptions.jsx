@@ -1,6 +1,6 @@
 import { usePostComposerActions, usePostComposerState } from "../../context/PostComposerContext";
 import styles from "./PostComposerPollOptions.module.css";
-import PendingFeatureNotice from "@/components/uiUtils/PendingFeatureNotice";
+import PendingFeatureNotice from "@/components/feedback/PendingFeatureNotice";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**

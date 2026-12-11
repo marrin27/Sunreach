@@ -1,8 +1,8 @@
 import styles from "./NotificationsList.module.css";
-import Avatar from "@/components/uiUtils/Avatar";
+import Avatar from "@/components/users/Avatar";
 import { useI18n } from "@/i18n/I18nContext";
-import UserHandle from "@/components/uiUtils/UserHandle";
-import YouBadge from "@/components/uiUtils/YouBadge";
+import UserHandle from "@/components/users/UserHandle";
+import YouBadge from "@/components/users/YouBadge";
 import EmptyState from "@/components/feedback/EmptyState";
 
 /**

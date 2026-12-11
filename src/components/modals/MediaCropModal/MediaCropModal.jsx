@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import IconButton from "../../uiUtils/IconButton";
-import ConfirmationDialog from "../../uiUtils/ConfirmationDialog";
+import IconButton from "../../buttons/IconButton";
+import ConfirmationDialog from "../ConfirmationDialog";
 import styles from "./MediaCropModal.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 import {

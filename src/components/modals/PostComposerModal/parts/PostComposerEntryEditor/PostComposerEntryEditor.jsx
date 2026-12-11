@@ -1,4 +1,4 @@
-import TagChip from "@/components/uiUtils/TagChip";
+import TagChip from "@/components/tags/TagChip";
 import { POST_COMPOSER_LIMITS } from "../../config/postComposerConfig";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostComposerEntryEditor.module.css";

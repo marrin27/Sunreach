@@ -4,8 +4,8 @@ import {
   useRef,
   useState,
 } from "react";
-import UserHandle from "@/components/uiUtils/UserHandle";
-import YouBadge from "@/components/uiUtils/YouBadge";
+import UserHandle from "@/components/users/UserHandle";
+import YouBadge from "@/components/users/YouBadge";
 
 import styles from "./AsideSearch.module.css";
 import { listSearchSuggestionUsers } from "@/features/search/repositories/search.repository";

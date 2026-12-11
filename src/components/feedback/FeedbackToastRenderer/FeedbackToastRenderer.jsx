@@ -1,7 +1,7 @@
 import { useI18n } from "@/i18n/I18nContext";
 import { useFeedbackState } from "@/components/feedback/context/FeedbackContext";
-import ConfirmationToast from "../uiUtils/ConfirmationToast";
-import toastStyles from "../uiUtils/ConfirmationToast/ConfirmationToast.module.css";
+import ConfirmationToast from "../ConfirmationToast/ConfirmationToast";
+import styles from "./FeedbackToastRenderer.module.css";
 
 /**
  * Renders queued feedback toasts from the global feedback context.
@@ -21,7 +21,7 @@ export default function FeedbackToastRenderer() {
 
   return (
     <div
-      className={toastStyles.stack}
+      className={styles.stack}
       role="region"
       aria-live="polite"
       aria-label={t("aria.confirmationMessages", {}, "Confirmation messages")}

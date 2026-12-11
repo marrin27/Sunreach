@@ -1,5 +1,5 @@
 import { SecondaryOptionsMenu } from "@/components/menus/SecondaryOptionsMenu";
-import Avatar from "@/components/uiUtils/Avatar";
+import Avatar from "@/components/users/Avatar";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumDetailMembersPanel.module.css";
 

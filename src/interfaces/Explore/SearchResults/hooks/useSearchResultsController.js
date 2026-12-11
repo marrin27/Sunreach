@@ -14,7 +14,7 @@ import {
 } from "@/features/search/repositories/search.repository";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useExploreSearchContext } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
-import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";

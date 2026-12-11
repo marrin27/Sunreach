@@ -1,10 +1,10 @@
-import Avatar from "@/components/uiUtils/Avatar";
-import AvatarPresenceIndicator, { VisuallyHidden } from "@/components/uiUtils/AvatarPresenceIndicator";
+import Avatar from "@/components/users/Avatar";
+import AvatarPresenceIndicator, { VisuallyHidden } from "@/components/users/AvatarPresenceIndicator";
 import EmptyState from "@/components/feedback/EmptyState";
 import styles from "./FollowingUsersSection.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import UserHandle from "@/components/uiUtils/UserHandle";
-import YouBadge from "@/components/uiUtils/YouBadge";
+import UserHandle from "@/components/users/UserHandle";
+import YouBadge from "@/components/users/YouBadge";
 
 /**
  * Renders the empty state shown when the user isn't following anyone yet.

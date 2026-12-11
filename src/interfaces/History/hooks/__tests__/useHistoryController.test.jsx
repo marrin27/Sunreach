@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { act, renderHook } from "@testing-library/react";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { PostInteractionProvider, usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { PostInteractionProvider, usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
 import useHistoryController from "../useHistoryController";
@@ -140,4 +140,4 @@ describe("useHistoryController", () => {
       options: { mediaId: "history-media-1", mediaType: "photo" },
     });
   });
-});
+});

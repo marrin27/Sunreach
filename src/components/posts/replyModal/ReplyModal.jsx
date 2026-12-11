@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import IconButton from "../../uiUtils/IconButton/IconButton";
-import Avatar from "../../uiUtils/Avatar";
-import VisuallyHidden from "../../uiUtils/VisuallyHidden/VisuallyHidden";
+import IconButton from "../../buttons/IconButton/IconButton";
+import Avatar from "../../users/Avatar";
+import VisuallyHidden from "../../a11y/VisuallyHidden/VisuallyHidden";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "@/utils/date";
 import { resolveUserByHandle } from "@/features/user/repositories/selectors";
-import { usePostProfileAction } from "@/components/posts/context/PostProfileContext";
-import MentionText from "@/components/richText/MentionText";
+import { usePostProfileAction } from "@/components/posts/contexts/PostProfileContext";
+import MentionText from "@/components/texts/MentionText";
 import { useI18n } from "@/i18n/I18nContext";
 import { resolvePublishedAt } from "@/contracts/dateResolution";
 
@@ -185,7 +185,7 @@ const contextOpenProfile = usePostProfileAction();
                   </>
                 ) : null}
               </div>
-              <p className={styles.replyPreviewText}><MentionText text={news?.text} /></p>
+              <p className={styles.replyPreviewText}><MentionText text={news?.text} onOpenProfile={resolvedOpenProfile} /></p>
             </div>
           </article>
 

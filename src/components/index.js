@@ -17,4 +17,7 @@ export * from "./bars/index.js";
 export * from "./posts/index.js";
 export * from "./menus/index.js";
 export * from "./modals/index.js";
-export * from "./uiUtils/index.js";
+export * from "./users/index.js";
+export * from "./buttons/index.js";
+export * from "./tags/index.js";
+export * from "./feedback/index.js";

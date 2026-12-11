@@ -1,5 +1,5 @@
 import { useI18n } from "@/i18n/I18nContext";
-import MentionText from "@/components/richText/MentionText";
+import MentionText from "@/components/texts/MentionText";
 import styles from "./PostCommunityNote.module.css";
 
 /**
@@ -110,6 +110,7 @@ function normalizeCommunityMediaItems(highlightedContribution) {
  * @param {Object} props.news News entity being rendered.
  * @param {Function} [props.onClick] Link click handler.
  * @param {Function} [props.onOpenContribution] Opens the full contribution thread.
+ * @param {Function} [props.onOpenProfile] Profile navigation callback for mentions.
  * @param {Object|null} [props.reputationState=null] Reputation state
  * resolved by the caller.
  * @param {Array<string>|null} [props.negativeStatuses=null] Status ids
@@ -120,6 +121,7 @@ export default function PostCommunityNote({
   news,
   onClick,
   onOpenContribution,
+  onOpenProfile,
   reputationState: reputationStateProp = null,
   negativeStatuses = null,
 }) {
@@ -160,7 +162,7 @@ export default function PostCommunityNote({
         <i className="fa-solid fa-circle-info" aria-hidden="true"></i>
         <span>{t("post.communityNoteLabel", {}, "Readers added context")}</span>
       </header>
-      <p className={styles.communityNoteText}><MentionText text={highlightedContribution.text} /></p>
+      <p className={styles.communityNoteText}><MentionText text={highlightedContribution.text} onOpenProfile={onOpenProfile} /></p>
 
       {typeof onOpenContribution === "function" ? (
         <button

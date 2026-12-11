@@ -11,7 +11,7 @@ import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "@/application/state/context/viewStateScope.helpers";
-import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { resolveUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
 import useTopExploreTrends from "@/features/explore/hooks/useTopExploreTrends";

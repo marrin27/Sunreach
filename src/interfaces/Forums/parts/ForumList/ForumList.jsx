@@ -1,5 +1,5 @@
-import Avatar from "@/components/uiUtils/Avatar";
-import TagChip from "@/components/uiUtils/TagChip";
+import Avatar from "@/components/users/Avatar";
+import TagChip from "@/components/tags/TagChip";
 import { formatNumber } from "@/utils/numbers";
 import { useI18n } from "@/i18n/I18nContext";
 import EmptyState from "@/components/feedback/EmptyState";

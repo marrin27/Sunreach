@@ -1,6 +1,6 @@
 import { useState } from "react";
-import IconButton from "../../uiUtils/IconButton";
-import ConfirmationDialog from "../../uiUtils/ConfirmationDialog";
+import IconButton from "../../buttons/IconButton";
+import ConfirmationDialog from "../ConfirmationDialog";
 import modalStyles from "./EntityEditorModal.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 

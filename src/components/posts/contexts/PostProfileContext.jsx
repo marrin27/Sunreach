@@ -1,4 +1,4 @@
-import { createProfileOpenContext } from "./createProfileOpenContext";
+import { createProfileOpenContext } from "@/contexts/createProfileOpenContext";
 
 /**
  * PostProfileContext manages the "open author profile" action across post

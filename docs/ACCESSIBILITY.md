@@ -156,10 +156,15 @@ Developers should provide:
 Avoid redundant or misleading ARIA attributes.
 
 Icon-only controls get their accessible name through the shared
-`VisuallyHidden` component (`components/uiUtils/VisuallyHidden`), never through
+`VisuallyHidden` component (`components/a11y/VisuallyHidden`), never through
 ad-hoc classes. Features that are still waiting for a backend endpoint announce
-that through `PendingFeatureNotice`, which renders `role="note"` with a visible
+that through `PendingFeatureNotice` (`components/feedback/PendingFeatureNotice`), which renders `role="note"` with a visible
 message instead of silently disabling the control.
+
+Clickable `@handle` mentions (`components/texts/MentionText`) are real
+`<button>` elements with an accessible name ("Open profile of ..."), so they can
+be reached and activated from the keyboard; they never rely on color alone to be
+recognized as interactive.
 
 ---
 

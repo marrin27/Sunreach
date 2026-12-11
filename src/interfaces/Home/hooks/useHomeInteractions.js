@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { POST_ITEM_TYPE } from "@/components/posts";
-import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
 import { createHomePostBehaviorContract } from "../adapters/HomePostAdapter";
 
 /**

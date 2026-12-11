@@ -1,5 +1,5 @@
 import { OpinionDetailPanel } from "@/components/posts";
-import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
+import { PostProfileProvider } from "@/components/posts/contexts/PostProfileContext";
 import { useForumProfileAction } from "../../../contexts/ForumProfileContext";
 
 /**

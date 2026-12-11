@@ -1,10 +1,10 @@
 import { useMemo } from "react";
-import VisuallyHidden from "../../../uiUtils/VisuallyHidden/VisuallyHidden";
+import VisuallyHidden from "../../../a11y/VisuallyHidden/VisuallyHidden";
 
 import styles from "./OpinionDetailPanel.module.css";
 import secondaryMetaStyles from "../../postPage/styles/PostSecondaryMeta.module.css";
 import PostDetailPanel from "../../detailPanel/PostDetailPanel";
-import { PostProfileProvider, usePostProfileAction } from "@/components/posts/context/PostProfileContext";
+import { PostProfileProvider, usePostProfileAction } from "@/components/posts/contexts/PostProfileContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { buildInitials } from "./opinionDetailFormatters";
 import buildOpinionDetailConfig from "./opinionDetailConfig";
@@ -282,6 +282,7 @@ const contextOpenProfile = usePostProfileAction();
     activeCommentFilter,
     setActiveCommentFilter,
     opinion,
+    onOpenProfile: resolvedOpenProfile,
     t,
   });
 

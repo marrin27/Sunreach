@@ -21,7 +21,7 @@ import useViewSnapshot from "@/hooks/useViewSnapshot";
 import { useViewNavigationActions } from "@/hooks/useViewNavigationActions";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useProfileNavigation from "@/hooks/useProfileNavigation";
-import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { translateStatic } from "@/i18n/translation";

@@ -1,4 +1,4 @@
-import IconButton from "../../../../uiUtils/IconButton/IconButton";
+import IconButton from "../../../../buttons/IconButton/IconButton";
 import styles from "./PostDetailHeader.module.css";
 
 /**

@@ -3,7 +3,7 @@ import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import ForumsAside from "./parts/ForumsAside/ForumsAside";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { ForumProfileProvider } from "./contexts/ForumProfileContext";
-import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/contexts/SidebarActionsContext";
 import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import ForumsMainContent from "./parts/ForumsMainContent/ForumsMainContent";
 import ForumEditorModal from "./parts/ForumEditorModal/ForumEditorModal";

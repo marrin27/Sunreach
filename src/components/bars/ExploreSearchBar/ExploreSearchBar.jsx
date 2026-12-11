@@ -1,8 +1,8 @@
 import { useMemo } from "react";
-import UserHandle from "@/components/uiUtils/UserHandle";
-import YouBadge from "@/components/uiUtils/YouBadge";
+import UserHandle from "@/components/users/UserHandle";
+import YouBadge from "@/components/users/YouBadge";
 
-import IconButton from "../../uiUtils/IconButton";
+import IconButton from "../../buttons/IconButton";
 import { getInitials } from "@/utils/text";
 import localStyles from "./ExploreSearchBar.module.css";
 import { buildSearchSegments, hasCommandSegments } from "./ExploreSearchBar.helpers";

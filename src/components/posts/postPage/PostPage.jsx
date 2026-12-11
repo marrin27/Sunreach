@@ -1,4 +1,4 @@
-import MentionText from "@/components/richText/MentionText";
+import MentionText from "@/components/texts/MentionText";
 import PostItemHeader from "./parts/PostItemHeader/PostItemHeader";
 import PostItemMediaGrid from "./parts/PostItemMediaGrid/PostItemMediaGrid";
 import PostItemLinkPreviews from "./parts/PostItemLinkPreviews/PostItemLinkPreviews";
@@ -116,7 +116,7 @@ export default function PostPage({
         {!hideLinkPreviewsWhenMedia || !hasMedia ? (
           <PostItemLinkPreviews links={links} onLinkClick={onLinkClick} maxItems={1} />
         ) : null}
-        {entity ? <PostCommunityNote news={entity} {...communityNoteProps} /> : null}
+        {entity ? <PostCommunityNote news={entity} onOpenProfile={onOpenProfile} {...communityNoteProps} /> : null}
         {absoluteTimeLabel ? (
           <time className={absoluteTimeClassName || undefined}>{absoluteTimeLabel}</time>
         ) : null}

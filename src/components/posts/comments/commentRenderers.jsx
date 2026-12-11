@@ -1,8 +1,8 @@
 import { getLinkPreviewData } from "../postPage/links/linkPreviewData";
 import { formatMention, resolveUserForEntry, combineClassNames } from "./hooks/threadUtils";
 import styles from "./PostComments.module.css";
-import UserHandle from "@/components/uiUtils/UserHandle";
-import YouBadge from "@/components/uiUtils/YouBadge";
+import UserHandle from "@/components/users/UserHandle";
+import YouBadge from "@/components/users/YouBadge";
 
 /**
  * Renders comment media using the compact grid rules shared by post comments.

@@ -1,6 +1,6 @@
-import Avatar from "@/components/uiUtils/Avatar";
-import TagChip from "@/components/uiUtils/TagChip";
-import ProfileActionGroup from "@/components/uiUtils/ProfileActionGroup/ProfileActionGroup";
+import Avatar from "@/components/users/Avatar";
+import TagChip from "@/components/tags/TagChip";
+import ProfileActionGroup from "@/components/users/ProfileActionGroup/ProfileActionGroup";
 import { formatCreatedMonthYear } from "@/utils/date";
 import { formatNumber } from "@/utils/numbers";
 import { useI18n } from "@/i18n/I18nContext";

@@ -10,7 +10,7 @@ import {
 } from "react";
 import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { PostInteractionProvider } from "@/components/posts/behavior/context/PostInteractionContext";
+import { PostInteractionProvider } from "@/components/posts/behavior/contexts/PostInteractionContext";
 import resolveActiveSection from "@/application/appShell/resolveActiveSection";
 import { resolveNavigationId } from "@/application/navigation/sections";
 import { resolveSafeReturnPath } from "@/application/routing/query";

@@ -4,7 +4,7 @@ import { FORUM_DETAIL_TABS } from "./feature-data";
 import { canWriteForums, reportForumContent } from "@/features/forums/repositories";
 import { useForumProfileAction } from "../contexts/ForumProfileContext";
 import { useForumDetailContext } from "../contexts/ForumDetailContext";
-import { PostProfileProvider } from "@/components/posts/context/PostProfileContext";
+import { PostProfileProvider } from "@/components/posts/contexts/PostProfileContext";
 import {
   ForumDetailCommunicationList,
   ForumDetailHeader,

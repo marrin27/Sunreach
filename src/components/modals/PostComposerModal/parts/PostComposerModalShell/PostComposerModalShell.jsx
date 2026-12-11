@@ -1,4 +1,4 @@
-import IconButton from "../../../../uiUtils/IconButton";
+import IconButton from "../../../../buttons/IconButton";
 import shellStyles from "./PostComposerModalShell.module.css";
 import sharedStyles from "../../styles/PostComposerShared.module.css";
 import { useI18n } from "@/i18n/I18nContext";

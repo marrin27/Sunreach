@@ -1,4 +1,4 @@
-import { IconButton } from "@/components/uiUtils/IconButton";
+import { IconButton } from "@/components/buttons/IconButton";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumDetailHeader.module.css";
 

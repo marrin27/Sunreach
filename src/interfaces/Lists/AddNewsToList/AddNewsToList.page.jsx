@@ -15,7 +15,7 @@ import {
 } from "./feature-data";
 import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
 import { TabsNav } from "@/components/menus/TabsNav";
-import IconButton from "@/components/uiUtils/IconButton";
+import IconButton from "@/components/buttons/IconButton";
 import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
 import { useAddNewsToListContext } from "../contexts/AddNewsToListContext";
 import { useI18n } from "@/i18n/I18nContext";

@@ -1,12 +1,12 @@
-﻿import Avatar from "@/components/uiUtils/Avatar";
-import ProfileActionGroup from "@/components/uiUtils/ProfileActionGroup/ProfileActionGroup";
-import TagChip, { TagChipList } from "@/components/uiUtils/TagChip";
+﻿import Avatar from "@/components/users/Avatar";
+import ProfileActionGroup from "@/components/users/ProfileActionGroup/ProfileActionGroup";
+import TagChip, { TagChipList } from "@/components/tags/TagChip";
 import ProfileHeaderBar from "../ProfileHeaderBar";
 import { buildProfileHeaderData } from "./profileHeaderModel";
 import styles from "./ProfileHeader.module.css";
 import { useI18n } from "@/i18n/I18nContext";
-import UserHandle from "@/components/uiUtils/UserHandle";
-import YouBadge from "@/components/uiUtils/YouBadge";
+import UserHandle from "@/components/users/UserHandle";
+import YouBadge from "@/components/users/YouBadge";
 
 /**
  * Renders the profile cover, identity summary, stats, actions, and reputation.

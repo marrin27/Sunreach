@@ -1,9 +1,9 @@
 import PostCommentComposer from "../PostCommentComposer/PostCommentComposer";
-import LoadMoreButton from "@/components/pagination/LoadMoreButton";
+import LoadMoreButton from "@/components/buttons/LoadMoreButton";
 import { useI18n } from "@/i18n/I18nContext";
 import { usePostThread } from "../../context/PostThreadContext";
 import { combineClassNames, resolveUserForEntry } from "../../hooks/threadUtils";
-import MentionText from "@/components/richText/MentionText";
+import MentionText from "@/components/texts/MentionText";
 import threadStyles from "./PostCommentThread.module.css";
 
 /**

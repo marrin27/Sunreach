@@ -1,6 +1,6 @@
 import partStyles from "./PostItemHeader.module.css";
-import UserHandle from "@/components/uiUtils/UserHandle";
-import YouBadge from "@/components/uiUtils/YouBadge";
+import UserHandle from "@/components/users/UserHandle";
+import YouBadge from "@/components/users/YouBadge";
 
 /**
  * Renders the shared author/header block for post cards.

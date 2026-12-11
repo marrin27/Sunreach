@@ -11,7 +11,7 @@ import PostComposerEntriesList from "./parts/PostComposerEntriesList/PostCompose
 import PostComposerHeaderBar from "./parts/PostComposerHeaderBar/PostComposerHeaderBar";
 import PostComposerModalShell from "./parts/PostComposerModalShell/PostComposerModalShell";
 import { useI18n } from "@/i18n/I18nContext";
-import Avatar from "@/components/uiUtils/Avatar";
+import Avatar from "@/components/users/Avatar";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 
 /**

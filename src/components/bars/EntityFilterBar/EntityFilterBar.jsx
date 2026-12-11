@@ -1,5 +1,5 @@
-import AvatarPresenceIndicator from "../../uiUtils/AvatarPresenceIndicator";
-import Avatar from "../../uiUtils/Avatar";
+import AvatarPresenceIndicator from "../../users/AvatarPresenceIndicator";
+import Avatar from "../../users/Avatar";
 import styles from "./EntityFilterBar.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 

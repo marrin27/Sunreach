@@ -15,8 +15,9 @@
 - Hybrid CSS architecture (Global CSS, CSS Modules, and isolated interface stylesheets)
 - Backend-driven data: every read goes through one shared HTTP client, with explicit loading, empty and error states
 - One shared `Avatar` component (photo, or blue initials when there is no photo or it fails to load)
-- Shared UI helpers in `components/uiUtils/`: `VisuallyHidden`, `PendingFeatureNotice`, `YouBadge` (marks the logged-in user's own content) and `HighlightedText` (bold search matches)
+- Reusable components grouped by purpose under `components/` (`users/`, `buttons/`, `feedback/`, `texts/`, `tags/`, `a11y/`...): `VisuallyHidden`, `PendingFeatureNotice`, `YouBadge` (marks the logged-in user's own content), `HighlightedText` (bold search matches) and `MentionText` (blue `@handle` mentions that open the user's profile)
 - Cursor-based pagination UI support, with a shared `LoadMoreButton` ("Show more") on comments, replies and the Home feed
+- Tunable constants (page sizes, render limits, timings) in one place: `src/config/` (see `docs/TUNING.md`)
 - Internationalization via custom localized context provider (`src/i18n/`)
 - WCAG 2.2 Level AA accessibility targets (`docs/ACCESSIBILITY.md`)
 - Jest + React Testing Library test suite
@@ -262,7 +263,9 @@ public/                      Static asset binaries directly served by Vite.
 scripts/                     Data generators, collection migrations, contract tooling, and validation utilities.
 src/application/             Global routers, view states, boundary providers, and core application shell.
 src/contracts/               Unified entity contracts, timestamp resolution, and normalizers.
-src/components/              Highly reusable components and complex modal systems.
+src/components/              Reusable components grouped by purpose (users, buttons, feedback, texts, tags, a11y, modals, posts...).
+src/config/                  Tunable constants (pagination, rendering, timing) and public env access.
+src/contexts/                Domain-agnostic context factories; domain contexts live next to their domain.
 src/features/                 Domain-driven workflows and isolated feature repositories.
 src/hooks/                    Cross-cutting structural custom React hooks.
 src/i18n/                     Translation engines, schemas, context, and interpolation helpers.
@@ -281,8 +284,8 @@ Key files:
 | `src/api/apiRepository.js` | Payload shape guards (`isArrayPayload`, `isObjectPayload`). |
 | `src/application/AppRouter.jsx` | Routing shell and route error boundary. |
 | `src/application/auth/authSession.js` | Client access-token read/persist/clear (session state, never `localStorage`). |
-| `src/components/uiUtils/Avatar/` | The single avatar component used by every surface. |
-| `src/components/uiUtils/PendingFeatureNotice/` | Inline notice for features whose backend endpoint does not exist yet. |
+| `src/components/users/Avatar/` | The single avatar component used by every surface. |
+| `src/components/feedback/PendingFeatureNotice/` | Inline notice for features whose backend endpoint does not exist yet. |
 | `collections/` | JSON seed fixtures kept only until they move to the backend repository (see `collections/DATA_GUIDE.md`); the frontend does not read them. |
 | `vite.config.mjs` | Vite config: `/api` proxy to backend, CSP headers, `@` path alias. |
 
@@ -354,6 +357,7 @@ Additional documentation is available in the `docs/` directory.
 - LICENSE
 - docs/ARCHITECTURE.md
 - docs/ACCESSIBILITY.md
+- docs/TUNING.md
 - docs/ThreeColumnScreenPolicy.md
 - collections/DATA_GUIDE.md (seed data, pending move to the backend repository)
 

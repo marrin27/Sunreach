@@ -1,7 +1,7 @@
 import { useEffect, useId } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 
-import IconButton from "../IconButton";
+import IconButton from "@/components/buttons/IconButton";
 import styles from "./ConfirmationDialog.module.css";
 
 /**

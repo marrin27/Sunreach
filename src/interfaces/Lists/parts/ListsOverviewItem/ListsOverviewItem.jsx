@@ -1,7 +1,7 @@
 import { getLinkLabel } from "@/features/lists/model/linkLabels";
 import { getListDisplayName } from "@/features/lists/model/listFormatting";
-import UserHandle from "@/components/uiUtils/UserHandle";
-import YouBadge from "@/components/uiUtils/YouBadge";
+import UserHandle from "@/components/users/UserHandle";
+import YouBadge from "@/components/users/YouBadge";
 import { useI18n } from "@/i18n/I18nContext";
 import { getListPermissions } from "../../model/listPermissionsModel";
 import { buildListPreviewModel } from "../../model/listPreviewModel";

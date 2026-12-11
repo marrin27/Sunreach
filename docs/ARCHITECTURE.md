@@ -94,7 +94,8 @@ src/application/             Routing shell, view states, boundary providers, cor
 |   |-- PageViewStateScope.jsx
 |   |-- DynamicScopedViewRoute.jsx
 |   `-- context/ViewStateScopeContext.jsx
-src/components/              Reusable components and complex modal systems.
+src/components/              Reusable components grouped by purpose (see Component layout).
+src/contexts/                Domain-agnostic context factories (see Contexts).
 src/contracts/               Unified entity contracts, timestamp resolution, and normalizers.
 src/features/*/              Domain-driven workflows: repositories, hooks, contexts.
 src/hooks/                   Cross-cutting structural custom React hooks.
@@ -107,7 +108,7 @@ src/utils/                   Pure helper utility matrices.
 src/api/
 |-- httpClient.js            Shared HTTP client: getApiBaseUrl, 401 refresh interceptor.
 `-- apiRepository.js         Payload shape guards (isArrayPayload, isObjectPayload).
-src/config/env.js            getEnv helper for VITE_* variables.
+src/config/                  Tunable constants (pagination, rendering, timing) and env.js (getEnv for VITE_* variables). See docs/TUNING.md.
 vite.config.mjs              Vite config: /api proxy, CSP headers, path aliases, manualChunks.
 collections/                 JSON seed fixtures kept until they move to the backend repo. See collections/DATA_GUIDE.md.
 docs/                        Architecture blueprints and accessibility matrix.
@@ -136,7 +137,7 @@ src/layout/
 
 Responsibilities:
 
-- Render interface elements (avatars always go through `components/uiUtils/Avatar`)
+- Render interface elements (avatars always go through `components/users/Avatar`)
 - Receive data through props or hooks
 - Trigger user actions
 - Show loading, empty and error states
@@ -264,7 +265,7 @@ the echoed `source`/`types`. Hooks and repositories pass the returned
 renders pages in the returned order without re-sorting.
 
 Every paginated list also offers an explicit control: `LoadMoreButton`
-(`components/uiUtils/LoadMoreButton`) renders "Show more" while the backend
+(`components/buttons/LoadMoreButton`) renders "Show more" while the backend
 reports another page, switches to a retry state after an error and is disabled
 while a page loads. `PostItemList` accepts it through its `loadMore` prop
 (`{ hasMore, isLoading, error, onLoadMore }`). Automatic loading (scroll
@@ -541,7 +542,10 @@ runtime. See `collections/DATA_GUIDE.md`.
   `GET /posts/{...}/comments/{commentId}/replies`, cursor-paginated
   (limit 1–50, default 10), plus `GET /posts/{...}/comments/{commentId}?replyId=`
   to open one thread outside the loaded pages (used by notification links). Each parent comment embeds a preview of its replies
-  (`replies`, `repliesLimit`, `repliesNextCursor`, `hasMoreReplies`). There is
+  (`replies`, `repliesLimit`, `repliesNextCursor`, `hasMoreReplies`). Threads
+  have two levels only: a reply to a reply is stored as another direct reply of
+  the root comment and starts with an `@handle` mention. Notifications point to
+  the thread root (`source.commentId`) and the reply (`replyId`). There is
   no endpoint to create comments or replies yet.
 - Creation: `POST /posts` with `{ type, text, container, visibility,
   attachments, status }`.
@@ -630,22 +634,58 @@ Components should be:
 - Not tightly coupled to raw backend payloads
 - Not responsible for API details
 
+### Component layout
+
+`src/components/` is grouped by purpose, never by "utility". A new component goes
+into the group that describes what it is; a new group is created only when no
+existing one fits.
+
+| Group | Contents |
+| --- | --- |
+| `users/` | `Avatar`, `AvatarPresenceIndicator`, `ProfileActionGroup`, `UserHandle`, `YouBadge` |
+| `buttons/` | `IconButton`, `LoadMoreButton` |
+| `feedback/` | `ConfirmationToast`, `PendingFeatureNotice`, `FeedbackToastRenderer`, `EmptyState`, feedback contexts |
+| `modals/` | Modal dialogs (`ConfirmationDialog`, `ListEditorModal`, `PostComposerModal`...) |
+| `tags/` | `TagChip` |
+| `texts/` | Text rendering helpers: `HighlightedText`, `MentionText` |
+| `a11y/` | `VisuallyHidden` |
+| `aside/`, `bars/`, `menus/`, `posts/` | Feature-level component families |
+
+Every component lives in its own folder with an `index.js`; group barrels
+(`users/index.js`, `modals/index.js`...) re-export the components that are
+shared across the app.
+
+### Contexts
+
+Contexts live next to the domain that owns them, in a `contexts/` folder
+(`components/posts/contexts/`, `components/feedback/contexts/`...). Only
+domain-agnostic infrastructure lives in `src/contexts/`:
+`createCascadingActionContext` (an action that child components can override
+and fall back to the parent's) and `createProfileOpenContext` (named wrapper
+used by the post and forum profile contexts). A component must not import a
+context of another domain; shared behavior is passed as props instead (for
+example `MentionText` receives `onOpenProfile`).
+
 ### Shared UI helpers
 
-- `PendingFeatureNotice` (`components/uiUtils/PendingFeatureNotice`): inline
+- `PendingFeatureNotice` (`components/feedback/PendingFeatureNotice`): inline
   `role="note"` message for features whose backend endpoint does not exist yet.
   Used by the comment composer, the reply composer and poll options. Remove it
   when the endpoint ships.
-- `YouBadge` + `isCurrentUserHandle` (`features/user/repositories/currentUser`):
-  content that belongs to the logged-in user shows a "You" badge instead of its
+- `YouBadge` (`components/users/YouBadge`) + `isCurrentUserHandle`
+  (`features/user/repositories/currentUser`): content that belongs to the logged-in user shows a "You" badge instead of its
   handle (post header, comments, profile header).
 - `HighlightedText` + `SearchHighlightProvider`
-  (`components/uiUtils/HighlightedText`): `SearchResults.page` provides the
+  (`components/texts/HighlightedText`): `SearchResults.page` provides the
   submitted query; post bodies and people rows render matches in bold. Outside
   a provider the text renders unchanged.
-- `LoadMoreButton` (`components/uiUtils/LoadMoreButton`): explicit "Show more"
+- `MentionText` (`components/texts/MentionText`): renders `@handle` mentions in
+  blue and, when the caller passes `onOpenProfile`, makes them buttons that open
+  that user's profile. It takes the callback as a prop and imports no domain
+  context, so any surface (comments, posts, opinions, reply modal) can use it.
+- `LoadMoreButton` (`components/buttons/LoadMoreButton`): explicit "Show more"
   control for cursor-paginated lists (see **Cursor-based pagination**).
-- `VisuallyHidden` (`components/uiUtils/VisuallyHidden`): text for assistive
+- `VisuallyHidden` (`components/a11y/VisuallyHidden`): text for assistive
   technology only; its hiding rules live in its own CSS module because no global
   `.sr-only` utility exists.
 - `useOptionalI18n` (`i18n/I18nContext`): like `useI18n` but returns an inert
@@ -661,7 +701,7 @@ Example:
 ```txt
 PostCard
 PostList
-Avatar (components/uiUtils/Avatar)
+Avatar (components/users/Avatar)
 CommentItem
 FeedTabs
 SettingsPanel

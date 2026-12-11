@@ -4,7 +4,7 @@ import { I18nProvider } from "@/i18n/I18nContext";
 import AppThreeColumnScreen, {
   AppThreeColumnShellFrame,
 } from "../AppThreeColumnScreen";
-import { SidebarActionsProvider, useSidebarActions } from "@/components/menus/NavigationSidebar/context/SidebarActionsContext";
+import { SidebarActionsProvider, useSidebarActions } from "@/components/menus/NavigationSidebar/contexts/SidebarActionsContext";
 
 const sidebarMounts = jest.fn();
 const fallbackNavigate = jest.fn();

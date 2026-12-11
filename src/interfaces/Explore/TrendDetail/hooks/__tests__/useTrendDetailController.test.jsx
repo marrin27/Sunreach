@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { act, renderHook } from "@testing-library/react";
 
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { PostInteractionProvider, usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
+import { PostInteractionProvider, usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
 import { I18nProvider } from "@/i18n/I18nContext";
 import useTrendDetailController from "../useTrendDetailController";
 

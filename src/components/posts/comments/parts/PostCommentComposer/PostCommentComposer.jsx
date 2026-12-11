@@ -1,7 +1,7 @@
 import { buildTargetKey, combineClassNames } from "../../hooks/threadUtils";
-import Avatar from "@/components/uiUtils/Avatar";
+import Avatar from "@/components/users/Avatar";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
-import PendingFeatureNotice from "@/components/uiUtils/PendingFeatureNotice";
+import PendingFeatureNotice from "@/components/feedback/PendingFeatureNotice";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostCommentComposer.module.css";
 

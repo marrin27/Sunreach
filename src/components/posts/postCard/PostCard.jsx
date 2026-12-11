@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
-import { usePostInteraction } from "@/components/posts/behavior/context/PostInteractionContext";
-import { usePostProfileAction } from "@/components/posts/context/PostProfileContext";
+import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
+import { usePostProfileAction } from "@/components/posts/contexts/PostProfileContext";
 import {
   deletePostVote,
   repostPost,
