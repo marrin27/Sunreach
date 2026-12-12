@@ -7,6 +7,7 @@ const profile = {
   back: "Volver a la vista anterior",
   searchInProfile: "Buscar en el perfil",
   editProfile: "Editar perfil",
+  editPendingNotice: "Los cambios del perfil aún no se guardan: el endpoint del backend está todavía en desarrollo.",
   enableProfileNotifications: "Activar notificaciones del perfil",
   openProfileMenu: "Abrir menú del perfil",
   follow: "Seguir",

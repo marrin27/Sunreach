@@ -258,3 +258,60 @@
     padding: 6px 8px;
   }
 }
+
+/* =============================
+   Narrow containers (smallest size level)
+   =============================
+
+   The wide layout keeps the equal-width grid. Once the container gets narrow
+   the counters switch to a single flex row and shrink their spacing so the
+   save / contribution / edit shortcuts stay on the same row as the counters.
+   Container queries are used because the bar also lives in narrow panels.
+*/
+@container (max-width: 640px) {
+  .actions:not(.actionsVertical) {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1 1 0;
+    min-width: min-content;
+    max-width: none;
+  }
+
+  .actions:not(.actionsVertical) > li {
+    flex: 1 1 auto;
+  }
+
+  .actionButton {
+    gap: 3px;
+    padding: 6px 6px;
+    font-size: 0.86rem;
+  }
+
+  .saveActionWrapper:not(.saveActionWrapperVertical) {
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .saveActionWrapper .secondaryShortcutButton,
+  .saveActionWrapper .saveButton {
+    padding: 6px 8px;
+  }
+}
+
+@container (max-width: 380px) {
+  .actionButton {
+    gap: 2px;
+    padding: 6px 4px;
+    font-size: 0.8rem;
+  }
+
+  .actionIcon {
+    font-size: 0.9rem;
+  }
+
+  .saveActionWrapper .secondaryShortcutButton,
+  .saveActionWrapper .saveButton {
+    padding: 6px;
+  }
+}

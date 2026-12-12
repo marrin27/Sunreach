@@ -2,8 +2,9 @@
  * Builds secondary menu items for post content.
  *
  * Labels are represented with i18n keys and params so renderers can localize the
- * visible text. Unknown actions currently close the menu through the provided
- * close handler.
+ * visible text. Every action is flagged `pending` because none of them has a
+ * backend endpoint yet: `SecondaryOptionsMenu` shows a pending-feature notice
+ * when one is chosen. Remove the flag from an item once its endpoint exists.
  *
  * @param {Object} [config={}] - Menu config.
  * @param {string} [config.contentLabel="contenido"] - Content label for i18n params.
@@ -18,7 +19,7 @@ export function buildSecondaryMenuItems({
 } = {}) {
   const safeClose = typeof onClose === "function" ? onClose : () => {};
 
-  return [
+  const items = [
     {
       id: "mute-content",
       icon: "fa-solid fa-bell-slash",
@@ -66,4 +67,6 @@ export function buildSecondaryMenuItems({
       onClick: safeClose,
     },
   ];
+
+  return items.map((item) => (item.type === "divider" ? item : { ...item, pending: true }));
 }

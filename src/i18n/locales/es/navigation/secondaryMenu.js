@@ -4,6 +4,7 @@
  * @type {Record<string, unknown>}
  */
 const secondaryMenu = {
+  pendingNotice: "Esta opción aún no está disponible: el endpoint del backend está todavía en desarrollo.",
   reportContent: "Denunciar / reportar {{contentLabel}}",
   reportForumViolation: "Avisar infracción de normas del forum",
   applyModeration: "Aplicar medida de moderación",

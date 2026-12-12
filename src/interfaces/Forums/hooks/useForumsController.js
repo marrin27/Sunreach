@@ -8,7 +8,7 @@ import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useRememberState from "@/hooks/useRememberState";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
-import { useFeedback } from "@/components/feedback/context/FeedbackContext";
+import { useFeedback } from "@/components/feedback/contexts/FeedbackContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { resolveViewStateScopeInitials } from "@/application/state/context/viewStateScope.helpers";
 import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";

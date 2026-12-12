@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import styles from "./SecondaryOptionsMenu.module.css";
+import PendingFeatureNotice from "@/components/feedback/PendingFeatureNotice";
 import { useI18n } from "@/i18n/I18nContext";
 
 const VIEWPORT_MARGIN = 8;
@@ -16,7 +17,9 @@ const VIEWPORT_MARGIN = 8;
  * @param {Object} props
  * @param {string} [props.buttonAriaLabel] Accessible label for the trigger.
  * @param {string} [props.buttonLabel] Fallback trigger label.
- * @param {Array<Object>} [props.items=[]] Menu item descriptors.
+ * @param {Array<Object>} [props.items=[]] Menu item descriptors. An item with
+ * `pending: true` has no backend support yet: choosing it keeps the menu open
+ * and shows a pending-feature notice instead of running `onClick`.
  * @returns {JSX.Element}
  */
 export default function SecondaryOptionsMenu({
@@ -30,6 +33,7 @@ export default function SecondaryOptionsMenu({
   const { t } = useI18n();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0, maxHeight: 0 });
+  const [isPendingNoticeVisible, setIsPendingNoticeVisible] = useState(false);
   const wrapperRef = useRef(null);
   const buttonRef = useRef(null);
   const menuRef = useRef(null);
@@ -100,7 +104,8 @@ export default function SecondaryOptionsMenu({
       window.removeEventListener("resize", updateMenuPosition);
       window.removeEventListener("scroll", updateMenuPosition, true);
     };
-  }, [isMenuOpen]);
+    // The notice changes the menu height, so the position is recomputed.
+  }, [isMenuOpen, isPendingNoticeVisible]);
 
   useEffect(() => {
     if (!isMenuOpen) {
@@ -111,11 +116,13 @@ export default function SecondaryOptionsMenu({
       if (wrapperRef.current?.contains(event.target) || menuRef.current?.contains(event.target)) {
         return;
       }
+      setIsPendingNoticeVisible(false);
       setIsMenuOpen(false);
     };
 
     const handleEscape = (event) => {
       if (event.key === "Escape") {
+        setIsPendingNoticeVisible(false);
         setIsMenuOpen(false);
       }
     };
@@ -140,7 +147,10 @@ export default function SecondaryOptionsMenu({
         ref={buttonRef}
         type="button"
         className={[styles.button, buttonClassName].filter(Boolean).join(" ")}
-        onClick={() => setIsMenuOpen((current) => !current)}
+        onClick={() => {
+          setIsPendingNoticeVisible(false);
+          setIsMenuOpen((current) => !current);
+        }}
         aria-haspopup="menu"
         aria-expanded={isMenuOpen}
         aria-label={buttonAriaLabel ?? buttonLabel ?? t("common.moreOptions", {}, "More options")}
@@ -172,6 +182,11 @@ export default function SecondaryOptionsMenu({
                     className={styles.menuItem}
                     role="menuitem"
                     onClick={() => {
+                      if (item.pending) {
+                        setIsPendingNoticeVisible(true);
+                        return;
+                      }
+
                       item.onClick?.();
                       setIsMenuOpen(false);
                     }}
@@ -181,6 +196,16 @@ export default function SecondaryOptionsMenu({
                   </button>
                 );
               })}
+              {isPendingNoticeVisible ? (
+                <PendingFeatureNotice
+                  style={{ margin: "6px 8px" }}
+                  message={t(
+                    "secondaryMenu.pendingNotice",
+                    {},
+                    "This option is not available yet: the backend endpoint is still under development."
+                  )}
+                />
+              ) : null}
             </div>,
             document.body
           )

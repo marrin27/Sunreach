@@ -20,14 +20,12 @@ function isMongoObjectId(value) {
  * @param {string|null} options.profileHandle Public profile handle.
  * @param {string|null} options.profileUserId Backend user id, when available.
  * @param {Object|null} options.fallbackProfile Route-provided fallback projection.
- * @param {Function} options.showFeedback Feedback dispatcher.
  * @returns {Object} Resolved identity and profile-derived page state.
  */
 export default function useProfileDerivedData({
   profileHandle,
   profileUserId,
   fallbackProfile,
-  showFeedback,
 }) {
   const authenticatedUser = useAuthenticatedUser();
 
@@ -137,12 +135,8 @@ export default function useProfileDerivedData({
       buildSecondaryMenuItems({
         contentLabel: "profile",
         authorLabel: profileDisplayName,
-        onClose: () => {},
-      }).map((item) => ({
-        ...item,
-        onClick: () => showFeedback({ message: `${item.label}.` }),
-      })),
-    [profileDisplayName, showFeedback]
+      }),
+    [profileDisplayName]
   );
 
   const reputationValue = Math.min(120, Math.max(0, Number(profile?.reputation ?? 0)));

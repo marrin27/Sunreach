@@ -1,4 +1,7 @@
 import { buildSecondaryMenuItems } from "../secondaryMenuOptions";
+import { fireEvent, render, screen } from "@testing-library/react";
+import SecondaryOptionsMenu from "../SecondaryOptionsMenu";
+import { I18nProvider } from "@/i18n/I18nContext";
 
 describe("buildSecondaryMenuItems", () => {
   it("returns an array of menu items", () => {
@@ -112,5 +115,27 @@ describe("buildSecondaryMenuItems", () => {
     const result = buildSecondaryMenuItems({});
     const muteContent = result.find((item) => item.id === "mute-content");
     expect(() => muteContent.onClick()).not.toThrow();
+  });
+});
+
+describe("SecondaryOptionsMenu", () => {
+  it("keeps pending actions open and shows a notice without invoking the action", () => {
+    const onClick = jest.fn();
+    const items = [{ id: "pending-action", label: "Pending action", pending: true, onClick }];
+
+    render(
+      <I18nProvider>
+        <SecondaryOptionsMenu items={items} />
+      </I18nProvider>
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "More options" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Pending action" }));
+
+    expect(onClick).not.toHaveBeenCalled();
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    expect(screen.getByRole("note")).toHaveTextContent(
+      "This option is not available yet: the backend endpoint is still under development."
+    );
   });
 });

@@ -25,6 +25,7 @@ const forums = {
   updateError: "No se pudo editar el foro.",
   updated: "Foro actualizado.",
   writesUnavailable: "Los cambios en foros aún no están disponibles.",
+  editorPendingNotice: "Aún no se pueden crear ni editar foros: el endpoint del backend está todavía en desarrollo.",
   openFilters: "Abrir filtros de foros",
   searchForums: "Buscar foros",
   sections: "Secciones de foros",

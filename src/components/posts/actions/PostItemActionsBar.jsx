@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./PostItemActions.module.css";
 import ListEditorModal from "../../modals/ListEditorModal/ListEditorModal";
-import { useFeedback } from "@/components/feedback/context/FeedbackContext";
+import { useFeedback } from "@/components/feedback/contexts/FeedbackContext";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { getListDisplayName } from "@/features/lists/model/listFormatting";

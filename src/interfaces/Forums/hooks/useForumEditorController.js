@@ -72,11 +72,8 @@ export default function useForumEditorController({
   );
 
   const handleOpenCreateForumModal = useCallback(() => {
-    if (!canWriteForums()) {
-      notifyWritesUnavailable();
-      return;
-    }
-
+    // The editor opens even without a backend endpoint: the modal shows a
+    // pending-feature notice and `handleSaveForum` reports the limitation.
     setForumEditorMode("create");
     setEditingForumId(null);
     if (!canCreateOrJoinMoreForums(currentUserHandle)) {
@@ -87,7 +84,7 @@ export default function useForumEditorController({
     setCreateForumDraft(EMPTY_FORUM_DRAFT);
     setCreateForumCropState(null);
     setIsForumEditorModalOpen(true);
-  }, [currentUserHandle, notifyWritesUnavailable, t]);
+  }, [currentUserHandle, t]);
 
   const handleCloseForumEditorModal = useCallback(() => {
     setIsForumEditorModalOpen(false);

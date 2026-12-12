@@ -185,7 +185,6 @@ export default function ProfilePage({
             isOpen={detailActions.isEditModalOpen}
             onRequestClose={detailActions.handlers.handleCloseEditModal}
             profile={profile}
-            onSave={detailActions.handlers.handleSaveProfileChanges}
           />
             {detailActions.profileMediaViewer && detailActions.profileViewerNews ? (
               <PostMediaViewer

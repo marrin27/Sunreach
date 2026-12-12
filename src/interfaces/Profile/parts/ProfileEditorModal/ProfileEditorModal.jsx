@@ -2,6 +2,7 @@ import EntityEditorModal, {
   EntityEditorForm,
 } from "@/components/modals/EntityEditorModal";
 import { MediaCropModal } from "@/components/modals/MediaCropModal";
+import PendingFeatureNotice from "@/components/feedback/PendingFeatureNotice";
 import { useI18n } from "@/i18n/I18nContext";
 import ProfileEditorCollections from "./parts/ProfileEditorCollections/ProfileEditorCollections";
 import ProfileEditorMediaSection from "./parts/ProfileEditorMediaSection/ProfileEditorMediaSection";
@@ -17,7 +18,8 @@ import useProfileEditorForm from "./hooks/useProfileEditorForm";
  * @param {boolean} props.isOpen - Whether the editor is open.
  * @param {Function} props.onRequestClose - Close callback.
  * @param {Object} props.profile - Profile being edited.
- * @param {Function} props.onSave - Save callback.
+ * @param {Function} [props.onSave] - Save callback. Profile edits are not persisted
+ * until the backend has an endpoint, so the modal shows a pending-feature notice.
  * @returns {import("react").ReactElement} Profile editor modal tree.
  */
 export default function ProfileEditorModal({ isOpen, onRequestClose, profile, onSave }) {
@@ -57,6 +59,13 @@ export default function ProfileEditorModal({ isOpen, onRequestClose, profile, on
             "If you close now, profile changes will be lost. Do you want to continue?"
           )}
         >
+          <PendingFeatureNotice
+            message={t(
+              "profile.editPendingNotice",
+              {},
+              "Profile changes are not saved yet: the backend endpoint is still under development."
+            )}
+          />
           <ProfileEditorMediaSection
             editableProfile={editableProfile}
             media={media}

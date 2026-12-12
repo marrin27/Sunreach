@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 
 import EntityEditorModal, { EntityEditorForm } from "@/components/modals/EntityEditorModal";
+import PendingFeatureNotice from "@/components/feedback/PendingFeatureNotice";
+import { canWriteForums } from "@/features/forums/repositories";
 import { MediaCropModal } from "@/components/modals/MediaCropModal";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumEditorModal.module.css";
@@ -82,6 +84,15 @@ export default function ForumEditorModal({ editorState, refs }) {
           closeConfirmDescription={t("forums.closeEditorConfirm", {}, "If you close now, forum changes will be lost. Do you want to continue?")}
         >
           <div className={styles.modalBody}>
+            {canWriteForums() ? null : (
+              <PendingFeatureNotice
+                message={t(
+                  "forums.editorPendingNotice",
+                  {},
+                  "Forums cannot be created or edited yet: the backend endpoint is still under development."
+                )}
+              />
+            )}
             <ForumEditorBannerField />
 
             <EntityEditorForm fields={formState.fields} />

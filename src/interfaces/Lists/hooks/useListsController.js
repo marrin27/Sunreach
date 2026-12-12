@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
-import { useFeedback } from "@/components/feedback/context/FeedbackContext";
+import { useFeedback } from "@/components/feedback/contexts/FeedbackContext";
 import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";

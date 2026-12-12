@@ -75,19 +75,6 @@ export default function useProfileDetailActions({
     setIsReputationDialogOpen(true);
   }, []);
 
-  const handleSaveProfileChanges = useCallback(
-    (updatedProfile) => {
-      if (!profile || !updatedProfile) return;
-      // In-memory mock data: mutate the shared object to keep existing
-      // references in timeline/header consumers coherent, but guard against
-      // null and avoid Object.assign on a possibly-frozen object.
-      Object.keys(updatedProfile).forEach((key) => {
-        profile[key] = updatedProfile[key];
-      });
-    },
-    [profile]
-  );
-
   const buildCropImageStyle = useCallback((crop) => {
     if (!crop?.rect) {
       return undefined;
@@ -156,7 +143,6 @@ export default function useProfileDetailActions({
       handleCloseReputationDialog: () => setIsReputationDialogOpen(false),
       handleOpenEditModal: openEditModal,
       handleCloseEditModal: closeEditModal,
-      handleSaveProfileChanges,
       buildCropImageStyle,
     }),
     [
@@ -167,7 +153,6 @@ export default function useProfileDetailActions({
       handleConfirmUnfollow,
       handleOpenProfileMediaViewer,
       handleOpenReputationDialog,
-      handleSaveProfileChanges,
       handleToggleFollow,
       handleToggleNotifications,
       openEditModal,

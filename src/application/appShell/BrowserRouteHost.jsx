@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
+import { useAppComposer } from "@/application/appShell/AppComposerProvider";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { PostInteractionProvider } from "@/components/posts/behavior/contexts/PostInteractionContext";
 import resolveActiveSection from "@/application/appShell/resolveActiveSection";
@@ -85,6 +86,7 @@ function BrowserRouteHostRoot({ children }) {
   });
   const navigate = useCallback((...args) => latestRouteRef.current.navigate(...args), []);
   const authenticatedUser = useAuthenticatedUser();
+  const { openComposer } = useAppComposer();
   const [pendingSearchQuery, setPendingSearchQuery] = useState(null);
   const [pendingSearchInput, setPendingSearchInput] = useState(null);
   const [postContractFactory, setPostContractFactory] = useState(null);
@@ -121,10 +123,10 @@ function BrowserRouteHostRoot({ children }) {
     });
   }, [navigate]);
 
-  const onRequestAddPost = useCallback((payload = {}) => {
-    const composeQuery = payload?.presetPost ? `?compose=1&preset=${encodeURIComponent(JSON.stringify(payload.presetPost))}` : "?compose=1";
-    navigate(`${HOME_PATH}${composeQuery}`);
-  }, [navigate]);
+  const onRequestAddPost = useCallback(
+    (payload = {}) => openComposer(payload?.presetPost ?? null),
+    [openComposer]
+  );
 
   const onOpenTrend = useCallback((trendId) => navigate(buildTrendPath(trendId)), [navigate]);
 

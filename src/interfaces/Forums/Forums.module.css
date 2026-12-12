@@ -33,9 +33,10 @@
   min-height: 0;
 }
 
+/* Display and direction come from `.threeColumnAside` in AppThreeColumnScreen:
+   redeclaring `display` here overrode its `display: none` at the intermediate
+   size level, so the aside stayed visible in Forums only. */
 .rightRail {
-  display: flex;
-  flex-direction: column;
   gap: 24px;
 }
 

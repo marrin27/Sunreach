@@ -25,7 +25,6 @@ import { normalizeUserHandle } from "@/features/user/repositories";
  * @param {string|null} [options.selectedNewsId] Route-selected news id.
  * @param {Function} [options.onCloseOpinionDetail] Called when the selected opinion no longer exists.
  * @param {Function} [options.onCloseNewsDetail] Called when the selected news no longer exists.
- * @param {Function} [options.onShowFeedback] Feedback dispatcher for menu actions.
  * @param {Function} [options.onRequestForumCommunication] Opens the communication composer.
  * @param {Function} [options.onRequestEditForum] Opens the forum editor.
  * @param {Function} [options.onUpdateMemberRole] Promotes or demotes a member.
@@ -45,7 +44,6 @@ export function useForumDetailController({
   selectedNewsId,
   onCloseOpinionDetail,
   onCloseNewsDetail,
-  onShowFeedback,
   onRequestForumCommunication,
   onRequestEditForum,
   onUpdateMemberRole,
@@ -152,12 +150,12 @@ export function useForumDetailController({
       {
         id: "share-forum",
         label: t("forums.menu.shareForum", {}, "Share forum"),
-        onClick: () => onShowFeedback?.({ message: t("forums.feedback.linkCopied", {}, "Forum link copiado.") }),
+        pending: true,
       },
       {
         id: "mute-forum",
         label: t("forums.menu.muteForum", {}, "Silenciar forum"),
-        onClick: () => onShowFeedback?.({ message: t("forums.feedback.notificationsMuted", {}, "Forum notifications muted.") }),
+        pending: true,
       },
       ...(canPublishCommunication
         ? [
@@ -184,7 +182,6 @@ export function useForumDetailController({
       forum?.id,
       onRequestEditForum,
       onRequestForumCommunication,
-      onShowFeedback,
       t,
     ]
   );

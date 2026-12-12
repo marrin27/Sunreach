@@ -25,6 +25,7 @@ const forums = {
   updateError: "Impossible de modifier le forum.",
   updated: "Forum mis à jour.",
   writesUnavailable: "Les modifications des forums ne sont pas encore disponibles.",
+  editorPendingNotice: "Les forums ne peuvent pas encore être créés ni modifiés : le endpoint du backend est encore en développement.",
   openFilters: "Ouvrir les filtres du forum",
   searchForums: "Rechercher dans les forums",
   sections: "Sections du forum",

@@ -268,23 +268,37 @@
     align-items: stretch;
   }
 
+  /* The controls stay inside the user's own row: no separator line (it read
+     as the end of the item), aligned with the text next to the avatar. */
   .profileControls {
     width: 100%;
     justify-content: flex-start;
-    padding-top: 12px;
-    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+    padding-left: 70px;
     min-width: 0;
     align-self: stretch;
-    margin-top: 16px;
+    margin-top: 0;
   }
 }
 
 @media (max-width: 768px) {
   .profileItem {
     padding: 16px 24px;
+    gap: 14px;
   }
 
   .emptyState {
     padding: 48px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profileControls {
+    padding-left: 0;
+  }
+
+  .profileFollowButton {
+    min-width: 0;
+    flex: 1 1 auto;
   }
 }

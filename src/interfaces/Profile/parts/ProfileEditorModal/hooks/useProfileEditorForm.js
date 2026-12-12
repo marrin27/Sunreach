@@ -86,7 +86,7 @@ export function buildCropImageStyle(crop) {
  * @param {Object} options - Editor form options.
  * @param {boolean} options.isOpen - Whether the editor is open.
  * @param {Function} options.onRequestClose - Modal close callback.
- * @param {Function} options.onSave - Save callback.
+ * @param {Function} [options.onSave] - Save callback; absent while profile updates have no backend endpoint.
  * @param {Object} options.profile - Profile being edited.
  * @param {Function} options.t - Translation function.
  * @returns {Object} Editor state grouped by media, collections, crop, fields, and actions.
@@ -210,7 +210,7 @@ export default function useProfileEditorForm({ isOpen, onRequestClose, onSave, p
     setIsSaving(true);
     try {
       const nextProfile = buildSavedUser(profile, editableProfile);
-      onSave(typeof nextProfile?.then === "function" ? await nextProfile : nextProfile);
+      onSave?.(typeof nextProfile?.then === "function" ? await nextProfile : nextProfile);
       onRequestClose();
     }  finally {
       setIsSaving(false);

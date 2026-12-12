@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useClientNavigate } from "@/application/routing/clientNavigation";
 
-import { useFeedback } from "@/components/feedback/context/FeedbackContext";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useRememberState from "@/hooks/useRememberState";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
@@ -43,13 +42,11 @@ export default function useProfileController({
   };
   const [activeTab, setActiveTab] = useState(initialActiveTab);
   const routeIdentity = `profile:${profileHandle ?? ""}`;
-  const { showFeedback } = useFeedback();
 
   const derivedData = useProfileDerivedData({
     profileHandle,
     profileUserId,
     fallbackProfile,
-    showFeedback,
   });
 
   const detailActions = useProfileDetailActions({

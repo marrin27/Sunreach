@@ -273,7 +273,9 @@ const handlePrimarySelect = useMemo(
   };
 
   const handleKeyDown = (event) => {
-    if (!isInteractive) {
+    // Keys pressed inside the reply modal (rendered in a portal) or on inner
+    // controls bubble up here; only the card itself opens the detail.
+    if (!isInteractive || event.target !== event.currentTarget) {
       return;
     }
 
@@ -432,7 +434,7 @@ const handlePrimarySelect = useMemo(
         stats={mappedItem.stats}
         onReply={isInteractive ? () => handleOpenReplyModal("comments") : undefined}
         showContributionShortcut={isInteractive}
-        onOpenContribution={isInteractive ? handleOpenCommunityContribution : undefined}
+        onOpenContribution={isInteractive ? () => handleOpenReplyModal("contribution") : undefined}
         showEditShortcut={isInteractive && isCurrentUserItem}
         onEditNews={isInteractive ? onEditNews : undefined}
         onVotePostItem={handleVotePostItem}

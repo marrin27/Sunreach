@@ -25,6 +25,7 @@ const forums = {
   updateError: "Failed to edit forum.",
   updated: "Forum updated.",
   writesUnavailable: "Forum changes are not available yet.",
+  editorPendingNotice: "Forums cannot be created or edited yet: the backend endpoint is still under development.",
   openFilters: "Open forum filters",
   searchForums: "Search forums",
   sections: "Forum sections",
