@@ -153,6 +153,23 @@ The project uses a hybrid CSS architecture:
 - **CSS Modules** — component-scoped styles (`*.module.css`).
 - **Isolated interface stylesheets** — per-view styles under `src/interfaces/`.
 
+### Responsive size levels
+
+Layout adapts at three size levels, owned by `AppThreeColumnScreen`:
+
+| Level | Viewport | Behavior |
+| --- | --- | --- |
+| Main | above 1280px | Sidebar, main column and aside are all visible. |
+| Intermediate | up to 1280px | The aside is hidden and the main column takes the full width. |
+| Smallest | up to 600px | The sidebar rail stops being sticky and the page scrolls as a whole. |
+
+Every interface must behave the same at each level. An interface passes its own
+`asideClassName`, but that class must not redeclare `display` (Forums did, which
+kept its aside visible at the intermediate level); only add spacing there.
+Component-level responsive tweaks (for example the post action bar) use container
+queries so they follow the width of the surrounding column, not the viewport, and
+leave the main-level layout untouched.
+
 3-column views must use `AppThreeColumnScreen` as the single source of truth for
 `layoutStyles.page`, `layoutStyles.layout`, `layoutStyles.contentRegion`, and
 `AppThreeColumnScreen.module.css` classes (`threeColumnLayout`,
@@ -666,6 +683,33 @@ used by the post and forum profile contexts). A component must not import a
 context of another domain; shared behavior is passed as props instead (for
 example `MentionText` receives `onOpenProfile`).
 
+### Features without a backend endpoint
+
+A feature whose endpoint does not exist yet is never simulated. It stays visible
+and says so:
+
+- Composers and editors (comments, replies, polls, create forum, edit profile)
+  render a `PendingFeatureNotice` and nothing typed is persisted.
+- Entries of `SecondaryOptionsMenu` (the context menu of posts, profiles and
+  forums) carry `pending: true`. Choosing one keeps the menu open and shows the
+  notice instead of running an action. `buildSecondaryMenuItems` flags all of its
+  entries; remove the flag from an item when its endpoint ships.
+
+### Search filters and commands
+
+Search boxes accept two kinds of filters, both still to be defined:
+
+- **Commands:** tokens that start with a backslash (`\token`). While typing,
+  `ExploreSearchBar` splits the input with `buildSearchSegments` and paints each
+  command in the unified blue (`searchCommandToken`). This is presentation only:
+  no command is parsed or executed yet and the full text, commands included, is
+  what gets submitted. The set of commands and their meaning (type, author,
+  forum, date...) is undefined; when it is defined, a command registry should
+  live in `features/search/` and the tokenizer will validate against it.
+- **Filter buttons:** the filter button next to the search boxes (Explore search,
+  Forums, Lists) has no behavior yet. Filters chosen there and commands should
+  produce the same filter model so they stay interchangeable.
+
 ### Shared UI helpers
 
 - `PendingFeatureNotice` (`components/feedback/PendingFeatureNotice`): inline
@@ -855,6 +899,10 @@ endpoint yet, so the UI keeps them unavailable:
 3. AI-generated trends and their post association.
 4. Comment and reply creation (`POST .../comments`) and poll publishing. These
    composers stay visible with a `PendingFeatureNotice`; nothing typed is saved.
+5. Profile editing, and the actions of the secondary menus (mute, hide,
+   subscribe, report, translate, share or mute a forum). They show a pending
+   notice instead of acting.
+6. Search filters and commands (see **Search filters and commands**).
 
 ## Recommended Data Flow
 

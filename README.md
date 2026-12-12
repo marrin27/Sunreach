@@ -1,8 +1,8 @@
 # 📰 Sunreach (Frontend)
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](docs/LICENSE)
 [![Status](https://img.shields.io/badge/status-early%20alpha-orange)](https://github.com/marrin27/Sunreach)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](docs/CONTRIBUTING.md)
 
 **Sunreach** is a modern social news web application built with **Vite, React 19, and React Router**. The project curates an interactive community experience, organizing modules for user posts, profiles, forums, customized lists, real-time notifications, activity history, and deep search/exploration.
 
@@ -300,6 +300,8 @@ Known gaps, handled as unavailable rather than simulated:
 - Forum writes (create, edit, join, leave, roles, moderation, reports) — `canWriteForums()` is `false`.
 - Follow / unfollow and notification preferences — no endpoint yet.
 - Comment and reply creation, and poll publishing — no endpoint yet; the composers stay visible with a `PendingFeatureNotice` and nothing typed there is saved.
+- Create forum, edit profile and the secondary (context) menu actions — the editors and menus stay visible and show a pending notice; nothing is saved.
+- Search filters (filter buttons and `\` commands) — commands are only highlighted for now; see `docs/ARCHITECTURE.md` (Search filters and commands).
 - Trends: `GET /explore/trends/{trendId}/posts` uses a temporary selection (posts attached to the trend, then topic matches, then recent public news) until trends are AI-generated.
 
 **Do not wire ad-hoc remote APIs inside individual views**: every request goes through a domain repository in `src/features/*/repositories/` (or an interface-level `feature-data/*.api.js`) and the shared HTTP client.
