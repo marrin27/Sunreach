@@ -1,4 +1,4 @@
-import ForumHomePostSection from "@/components/posts/forumHome/ForumHomePostSection";
+import ForumHomePostSection from "@/components/posts/forumHome";
 
 /**
  * Renders the Forums home post tab.

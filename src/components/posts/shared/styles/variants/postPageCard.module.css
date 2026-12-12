@@ -105,7 +105,7 @@
 }
 
 .card {
-  composes: surface from "../../PostPage.module.css";
+  composes: surface from "../PostPage.module.css";
   position: relative;
   display: flex;
   flex-direction: column;
@@ -140,7 +140,7 @@
 }
 
 .bodyText {
-  composes: text from "../../PostPage.module.css";
+  composes: text from "../PostPage.module.css";
   composes: bodyText from "@/styles/NewsOpinionHeaderBody.module.css";
 }
 

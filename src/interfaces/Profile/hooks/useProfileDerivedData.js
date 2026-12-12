@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useAuthenticatedUser } from "@/application/auth/useAuthenticatedUser";
 import { resolveUserByHandle, normalizeUserHandle } from "@/features/user/repositories";
-import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
+import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu";
 import { fetchProfilePage } from "../feature-data";
 
 function isMongoObjectId(value) {

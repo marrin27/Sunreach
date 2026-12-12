@@ -1,13 +1,13 @@
 import { useCallback, useMemo, useRef } from "react";
 import styles from "./PostDetailPanel.module.css";
-import PostCommentActionButton from "../postPage/parts/PostCommentActionButton/PostCommentActionButton";
+import PostCommentActionButton from "../shared/PostCommentActionButton/PostCommentActionButton";
 import PostDetailHeader from "./parts/PostDetailHeader/PostDetailHeader";
 import PostDetailMeta from "./parts/PostDetailMeta/PostDetailMeta";
 import PostDetailContentComposer from "./parts/PostDetailContentComposer/PostDetailContentComposer";
 import PostDetailFooter from "./parts/PostDetailFooter/PostDetailFooter";
 import PostDetailContributionToolbar from "./parts/PostDetailContributionToolbar/PostDetailContributionToolbar";
 import { PostMediaViewer } from "../media/PostMediaViewer";
-import { usePostProfileAction, PostProfileProvider, } from "@/components/posts/contexts/PostProfileContext";
+import { usePostProfileAction, PostProfileProvider, } from "@/components/posts/contexts";
 import { PostThreadProvider } from "@/components/posts/comments/context/PostThreadContext";
 import { createNewsCardConfig } from "../news/newsPostAdapter";
 import { deletePostVote, repostPost, votePost } from "@/features/posts/repositories";
@@ -15,13 +15,13 @@ import { usePostDetailController } from "./hooks/usePostDetailController";
 import { resolveDetailPanelProps } from "./resolveDetailPanelProps";
 import { NavigationSidebar } from "../../menus/NavigationSidebar";
 import PostDetailAside from "./parts/PostDetailAside/PostDetailAside";
-import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/contexts/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/contexts/SidebarActionsContext";
 import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { getCurrentUser } from "@/features/user/repositories";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
 import { useI18n } from "@/i18n/I18nContext";
-import { applyPostEntityMediaContract } from "../postPage/media/normalizeMediaItem";
+import { applyPostEntityMediaContract } from "../shared/media/normalizeMediaItem";
 
 /**
  * Renders the shared post detail experience for news-like entities.

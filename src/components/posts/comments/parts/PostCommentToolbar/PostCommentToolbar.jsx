@@ -1,4 +1,4 @@
-import PostCommentActionButton from "../../../postPage/parts/PostCommentActionButton/PostCommentActionButton";
+import PostCommentActionButton from "@/components/posts/shared/PostCommentActionButton/PostCommentActionButton";
 import { useI18n } from "@/i18n/I18nContext";
 
 import styles from "./PostCommentToolbar.module.css";

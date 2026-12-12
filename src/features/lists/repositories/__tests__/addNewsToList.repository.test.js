@@ -1,6 +1,6 @@
 import http from "@/api/httpClient";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
-import { listSearchNewsResults } from "@/features/search/repositories/search.repository";
+import { listSearchNewsResults } from "@/features/search";
 import {
   EMPTY_ADD_NEWS_DATASET,
   listAddNewsDefaultDataset,

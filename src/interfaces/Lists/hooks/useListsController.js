@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
-import { useFeedback } from "@/components/feedback/contexts/FeedbackContext";
-import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
+import { useFeedback } from "@/components/feedback/contexts";
+import { usePostInteraction } from "@/components/posts/contexts";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";

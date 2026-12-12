@@ -1,11 +1,11 @@
 import { render } from "@testing-library/react";
 
-import { FeedbackProvider } from "@/components/feedback/contexts/FeedbackContext";
+import { FeedbackProvider } from "@/components/feedback/contexts";
 import { I18nProvider } from "@/i18n/I18nContext";
 import { UserListsProvider } from "@/features/lists/contexts/ListsUserContext";
 import PostPage from "../PostPage";
 import usePostPageModel from "../hooks/usePostPageModel";
-import { POST_PAGE_VARIANT, resolvePostPageStyles } from "../styles/postPageStyles";
+import { POST_PAGE_VARIANT, resolvePostPageStyles } from "../../shared/styles/postPageStyles";
 import { resolvePageMeta } from "../pageMeta";
 
 const t = (key, params, fallback) => fallback;

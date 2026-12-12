@@ -1,14 +1,14 @@
 import { useMemo } from "react";
-import VisuallyHidden from "../../../a11y/VisuallyHidden/VisuallyHidden";
+import VisuallyHidden from "@/components/a11y/VisuallyHidden";
 
 import styles from "./OpinionDetailPanel.module.css";
-import secondaryMetaStyles from "../../postPage/styles/PostSecondaryMeta.module.css";
+import secondaryMetaStyles from "../../shared/styles/PostSecondaryMeta.module.css";
 import PostDetailPanel from "../../detailPanel/PostDetailPanel";
-import { PostProfileProvider, usePostProfileAction } from "@/components/posts/contexts/PostProfileContext";
+import { PostProfileProvider, usePostProfileAction } from "@/components/posts/contexts";
 import { useI18n } from "@/i18n/I18nContext";
 import { buildInitials } from "./opinionDetailFormatters";
 import buildOpinionDetailConfig from "./opinionDetailConfig";
-import ReputationBadge from "../../postPage/parts/ReputationBadge/ReputationBadge";
+import ReputationBadge from "../../shared/ReputationBadge/ReputationBadge";
 import { getOpinionIntegrityState } from "../opinionIntegrityState";
 import { getOpinionIntegritySeverity } from "@/features/posts/entities/opinion/opinionIntegrityStatus";import { useOpinionDetailState } from "../hooks/useOpinionDetailState";
 import { buildOpinionAfterNews, buildPollOptionToggler } from "../parts/buildOpinionAfterNews";

@@ -6,7 +6,7 @@ import { resolvePublishedAt } from "@/contracts/dateResolution";
 import {
   applyPostEntityMediaContract,
   normalizeMediaCollection,
-} from "../media/normalizeMediaItem";
+} from "../../shared/media/normalizeMediaItem";
 
 function firstNonEmptyValue(...values) {
   return values.find(

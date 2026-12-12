@@ -10,7 +10,7 @@ import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
 import useViewSnapshot from "@/hooks/useViewSnapshot";
 import { useViewNavigationActions } from "@/hooks/useViewNavigationActions";
 import useHistoryTabState from "./useHistoryTabState";
-import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/contexts";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import {

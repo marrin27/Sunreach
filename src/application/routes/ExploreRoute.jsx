@@ -3,7 +3,7 @@
  */
 import { useMemo } from "react";
 import ExplorePage from "@/interfaces/Explore";
-import { ExploreDataProvider } from "@/interfaces/Explore/ExploreDataProvider";
+import { ExploreDataProvider } from "@/interfaces/Explore/providers";
 import ScopedViewRoute from "@/application/state/ScopedViewRoute";
 import usePageMemory from "@/application/state/usePageMemory";
 import { appendReturnToQuery } from "@/application/routing/query";

@@ -1,8 +1,7 @@
 import http from "@/api/httpClient";
-import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { adaptPostEnvelopeItemToNews, isPublicPost } from "@/features/posts";
 import { normalizeUserShape } from "@/contracts";
 import { isObjectPayload } from "@/api/apiRepository";
-import { isPublicPost } from "@/features/posts/model/postVisibility";
 
 function mapUserDetailPayload(payload) {
   if (!isObjectPayload(payload) || !isObjectPayload(payload.user)) {

@@ -1,7 +1,7 @@
 import { useUiStore, UiStoreProvider } from "@/application/state/uiStore";
 import { useBootstrapSession } from "@/application/auth/useBootstrapSession";
 import AppBootSplash from "@/application/AppBootSplash";
-import { FeedbackProvider } from "@/components/feedback/contexts/FeedbackContext";
+import { FeedbackProvider } from "@/components/feedback/contexts";
 import { UserListsProvider } from "@/features/lists/contexts";
 import { FeaturedSourcesProvider } from "@/features/user";
 import { MediaPlaybackProvider } from "@/components/posts/media/context/MediaPlaybackContext";

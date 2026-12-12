@@ -1,5 +1,5 @@
 import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
-import { PostProfileProvider } from "@/components/posts/contexts/PostProfileContext";
+import { PostProfileProvider } from "@/components/posts/contexts";
 import { ForumDetailItemPanel } from "../ForumDetailItemPanel/ForumDetailItemPanel";
 import { canWriteForums, reportForumContent } from "@/features/forums/repositories";
 import { formatNumber } from "@/utils/numbers";

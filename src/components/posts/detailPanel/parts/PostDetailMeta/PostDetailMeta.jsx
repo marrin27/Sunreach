@@ -1,4 +1,4 @@
-import ContextNoticeBar from "../../../../bars/ContextNoticeBar/ContextNoticeBar";
+import ContextNoticeBar from "@/components/bars/ContextNoticeBar";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PostDetailMeta.module.css";
 

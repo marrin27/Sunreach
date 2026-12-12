@@ -1,4 +1,4 @@
-import IconButton from "../../../../buttons/IconButton/IconButton";
+import IconButton from "@/components/buttons/IconButton";
 import styles from "./PostDetailHeader.module.css";
 
 /**

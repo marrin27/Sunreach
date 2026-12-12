@@ -11,7 +11,7 @@ import {
 import { useClientLocation, useClientNavigate } from "@/application/routing/clientNavigation";
 import { useAppComposer } from "@/application/appShell/AppComposerProvider";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { PostInteractionProvider } from "@/components/posts/behavior/contexts/PostInteractionContext";
+import { PostInteractionProvider } from "@/components/posts/contexts";
 import resolveActiveSection from "@/application/appShell/resolveActiveSection";
 import { resolveNavigationId } from "@/application/navigation/sections";
 import { resolveSafeReturnPath } from "@/application/routing/query";

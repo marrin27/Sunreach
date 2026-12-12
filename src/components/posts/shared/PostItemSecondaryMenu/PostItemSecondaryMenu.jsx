@@ -1,6 +1,5 @@
 import { useMemo } from "react";
-import { SecondaryOptionsMenu } from "../../../../menus/SecondaryOptionsMenu";
-import { buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu/secondaryMenuOptions";
+import { SecondaryOptionsMenu, buildSecondaryMenuItems } from "@/components/menus/SecondaryOptionsMenu";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**

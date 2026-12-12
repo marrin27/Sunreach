@@ -1,7 +1,6 @@
 ﻿import http from "@/api/httpClient";
 import { normalizePaginatedResponse } from "@/api/pagination";
-import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
-import { isPublicPost } from "@/features/posts/model/postVisibility";
+import { adaptPostEnvelopeItemToNews, isPublicPost } from "@/features/posts";
 import { PAGE_LIMITS } from "@/config/pagination.config";
 
 /**

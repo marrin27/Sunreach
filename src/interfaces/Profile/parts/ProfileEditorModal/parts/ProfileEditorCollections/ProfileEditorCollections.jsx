@@ -10,7 +10,7 @@ import {
   EditorRemoveButton,
 } from "@/components/modals/EntityEditorModal";
 import TagChip, { TagChipList } from "@/components/tags/TagChip";
-import { TAG_CHIP_LIMITS } from "@/components/tags/TagChip/tagChipConfig";
+import { TAG_CHIP_LIMITS } from "@/components/tags/TagChip";
 import styles from "./ProfileEditorCollections.module.css";
 
 /**

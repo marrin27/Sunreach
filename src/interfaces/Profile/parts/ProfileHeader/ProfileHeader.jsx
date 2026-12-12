@@ -1,5 +1,5 @@
 ﻿import Avatar from "@/components/users/Avatar";
-import ProfileActionGroup from "@/components/users/ProfileActionGroup/ProfileActionGroup";
+import ProfileActionGroup from "@/components/users/ProfileActionGroup";
 import TagChip, { TagChipList } from "@/components/tags/TagChip";
 import ProfileHeaderBar from "../ProfileHeaderBar";
 import { buildProfileHeaderData } from "./profileHeaderModel";

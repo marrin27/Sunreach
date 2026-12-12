@@ -1,4 +1,4 @@
-import { getLinkPreviewData } from "../postPage/links/linkPreviewData";
+import { getLinkPreviewData } from "../shared/links/linkPreviewData";
 import { formatMention, resolveUserForEntry, combineClassNames } from "./hooks/threadUtils";
 import styles from "./PostComments.module.css";
 import UserHandle from "@/components/users/UserHandle";

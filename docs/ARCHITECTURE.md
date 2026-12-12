@@ -675,13 +675,33 @@ shared across the app.
 ### Contexts
 
 Contexts live next to the domain that owns them, in a `contexts/` folder
-(`components/posts/contexts/`, `components/feedback/contexts/`...). Only
-domain-agnostic infrastructure lives in `src/contexts/`:
+(`components/posts/contexts/`, `components/feedback/contexts/`...). Each of
+those folders has an `index.js` that is its public entry: other scopes import
+`@/components/posts/contexts`, never `.../contexts/PostProfileContext`.
+Only domain-agnostic infrastructure lives in `src/contexts/`:
 `createCascadingActionContext` (an action that child components can override
-and fall back to the parent's) and `createProfileOpenContext` (named wrapper
-used by the post and forum profile contexts). A component must not import a
+and fall back to the parent's), `createProfileOpenContext` (named wrapper
+used by the post and forum profile contexts) and `SidebarActionsContext`
+(sidebar action overrides consumed by `layout/`, `NavigationSidebar` and the
+page shells, so it is owned by none of them). A component must not import a
 context of another domain; shared behavior is passed as props instead (for
 example `MentionText` receives `onOpenProfile`).
+
+### Shared kernels and public entries
+
+A folder named `shared/` (for example `components/posts/shared/`) holds code that
+several sibling components use. It is shared infrastructure, like `src/styles/`
+and `src/utils/`: importing from it is legitimate reuse, and nothing inside it
+may import from a sibling component. `components/posts/shared/` contains the
+post style contract (`styles/`), avatar rendering (`avatar/`), media
+normalization (`media/`), link previews (`links/`), `ReputationBadge`,
+`PostCommentActionButton` and `PostItemSecondaryMenu`.
+
+A component outside a folder imports that folder through its `index.js`
+(`@/components/posts/postPage`, `@/components/bars/EntityFilterBar`,
+`@/interfaces/Explore/providers`, `@/features/posts`), never through an internal
+file, a `parts/` folder, a `styles/` folder or a `*.module.css` of another
+component. Add the export to the owner's `index.js` instead of deep-importing.
 
 ### Features without a backend endpoint
 

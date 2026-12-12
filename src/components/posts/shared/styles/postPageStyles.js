@@ -16,7 +16,7 @@
  * the detail row drifted into hardcoding the media grid classes and the action
  * list type. Assembling them once here keeps the variants symmetric.
  *
- * @module posts/postPage/styles/postPageStyles
+ * @module posts/shared/styles/postPageStyles
  */
 
 import cardStyles from "./variants/postPageCard.module.css";

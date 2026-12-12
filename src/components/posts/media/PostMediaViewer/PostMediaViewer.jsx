@@ -4,7 +4,7 @@ import styles from "./PostMediaViewer.module.css";
 import {
   PostProfileProvider,
   usePostProfileAction,
-} from "@/components/posts/contexts/PostProfileContext";
+} from "@/components/posts/contexts";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**

@@ -143,7 +143,7 @@ jest.mock("@/features/user/repositories", () => ({
   getUserByIdOrHandle: () => null,
 }));
 
-jest.mock("../../postPage/parts/PostCommentActionButton/PostCommentActionButton", () => ({
+jest.mock("../../shared/PostCommentActionButton/PostCommentActionButton", () => ({
   __esModule: true,
   default: () => null,
 }));

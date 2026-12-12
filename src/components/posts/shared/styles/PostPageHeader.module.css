@@ -63,7 +63,7 @@
 }
 
 .headerContainer {
-  composes: header from "../PostPage.module.css";
+  composes: header from "./PostPage.module.css";
   composes: compactHeader from "@/styles/NewsOpinionHeaderBody.module.css";
   display: flex;
   align-items: flex-start;
@@ -71,7 +71,7 @@
 }
 
 .headerMetaWrapper {
-  composes: meta from "../PostPage.module.css";
+  composes: meta from "./PostPage.module.css";
   composes: compactContent from "@/styles/NewsOpinionHeaderBody.module.css";
   min-width: 0;
   flex: 1;

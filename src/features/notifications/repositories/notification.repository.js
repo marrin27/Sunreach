@@ -8,9 +8,7 @@ import { isObjectPayload, isArrayPayload } from "@/api/apiRepository";
 import { normalizeNotificationShape } from "@/contracts/normalizers";
 import http from "@/api/httpClient";
 import { normalizePaginatedResponse, normalizeCursor } from "@/api/pagination";
-import { filterPublicPosts } from "@/features/posts/model/postVisibility";
-import { hydrateNews } from "@/features/posts/entities/news/hydration";
-import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { filterPublicPosts, hydrateNews, adaptPostEnvelopeItemToNews } from "@/features/posts";
 import { PAGE_LIMITS } from "@/config/pagination.config";
 
 const NOTIFICATIONS_PAGE_LIMIT = PAGE_LIMITS.notifications;

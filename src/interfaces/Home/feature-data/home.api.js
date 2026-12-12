@@ -1,7 +1,6 @@
 import http from "@/api/httpClient";
-import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { adaptPostEnvelopeItemToNews, isPublicPost } from "@/features/posts";
 import { buildPostListPath } from "@/features/posts/repositories/postPaginationApi";
-import { isPublicPost } from "@/features/posts/model/postVisibility";
 import { HOME_LIMITS } from "./home.limits";
 import { buildPostCreateRequest, createNews, createOpinion } from "@/features/posts/repositories/postCreateApi";
 

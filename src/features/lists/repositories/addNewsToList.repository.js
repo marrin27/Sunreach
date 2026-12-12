@@ -1,9 +1,8 @@
 import http from "@/api/httpClient";
 import { normalizePaginatedResponse } from "@/api/pagination";
 import { toPublishedTimestamp } from "@/contracts/dateResolution";
-import { isPublicPost } from "@/features/posts/model/postVisibility";
-import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
-import { listSearchNewsResults } from "@/features/search/repositories/search.repository";
+import { isPublicPost, adaptPostEnvelopeItemToNews } from "@/features/posts";
+import { listSearchNewsResults } from "@/features/search";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
 

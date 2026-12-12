@@ -17,7 +17,7 @@ import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import useResolvedProfileNavigation from "@/hooks/useResolvedProfileNavigation";
 import useViewNavigationActions from "@/hooks/useViewNavigationActions";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
-import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/contexts/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/contexts/SidebarActionsContext";
 import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { useI18n } from "@/i18n/I18nContext";

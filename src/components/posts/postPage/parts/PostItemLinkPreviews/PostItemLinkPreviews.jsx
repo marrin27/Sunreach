@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { getLinkPreviewData } from "../../links/linkPreviewData";
-import styles from "../../links/LinkPreviewCard.module.css";
+import { getLinkPreviewData } from "@/components/posts/shared/links/linkPreviewData";
+import styles from "../../../shared/links/LinkPreviewCard.module.css";
 
 /**
  * Renders normalized link preview cards for a post item.

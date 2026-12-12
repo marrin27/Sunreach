@@ -1,7 +1,7 @@
 import http from "@/api/httpClient";
 import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 import { adaptPostComment } from "./postCommentAdapter";
-import { recordHistoryView } from "@/features/history/repositories/history.repository";
+import { recordHistoryView } from "@/features/history/repositories/historyView.api";
 
 // Deduplicate detail resolution for the same canonical route. Cards and
 // panels can request the same entity concurrently before the first response

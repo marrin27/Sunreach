@@ -12,7 +12,7 @@ import useRememberState from "@/hooks/useRememberState";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
 import useQueryHydration from "@/hooks/useQueryHydration";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
-import { listSearchSuggestionUsers } from "@/features/search/repositories/search.repository";
+import { listSearchSuggestionUsers } from "@/features/search";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "@/features/search/config/searchSuggestionQuickActions";
 import { buildExploreTabPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
 import { buildSearchSuggestionEntries } from "@/features/search/model/searchSuggestions";

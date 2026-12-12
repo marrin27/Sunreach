@@ -1,5 +1,5 @@
 import openPostDetailIfAvailable from "@/application/navigation/bridges/post/openPostDetailIfAvailable";
-import { resolvePostMediaOptions } from "@/components/posts/behavior/postBehaviorAdapterUtils";
+import { resolvePostMediaOptions } from "@/components/posts/behavior";
 
 /**
  * Creates the Forum post behavior contract.

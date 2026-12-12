@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/I18nContext";
-import PostPage from "../../postPage/PostPage";
+import PostPage from "../../postPage";
 import PostDetailRow from "../../detailPanel/parts/PostDetailRow/PostDetailRow";
 
 const mockPostItemMediaGrid = jest.fn(() => null);
@@ -72,7 +72,7 @@ jest.mock("@/components/posts/postPage/parts/PostItemHeader/PostItemHeader", () 
   },
 }));
 
-jest.mock("@/components/posts/postPage/parts/PostItemSecondaryMenu/PostItemSecondaryMenu", () => ({
+jest.mock("@/components/posts/shared/PostItemSecondaryMenu/PostItemSecondaryMenu", () => ({
   __esModule: true,
   default: (props) => {
     mockPostItemSecondaryMenu(props);
@@ -80,7 +80,7 @@ jest.mock("@/components/posts/postPage/parts/PostItemSecondaryMenu/PostItemSecon
   },
 }));
 
-jest.mock("@/components/posts/postPage/avatar/renderPostAvatar", () => ({
+jest.mock("@/components/posts/shared/avatar/renderPostAvatar", () => ({
   renderPostAvatar: (...args) => mockRenderPostAvatar(...args),
 }));
 

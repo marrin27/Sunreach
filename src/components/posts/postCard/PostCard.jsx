@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 
-import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
-import { usePostProfileAction } from "@/components/posts/contexts/PostProfileContext";
+import { usePostInteraction, usePostProfileAction } from "@/components/posts/contexts";
 import {
   deletePostVote,
   repostPost,
@@ -10,18 +9,17 @@ import {
 import { getUserByIdOrHandle } from "@/features/user/repositories/selectors";
 import { getCurrentUser } from "@/features/user/repositories";
 import { PostMediaViewer } from "../media/PostMediaViewer";
-import PostPage from "../postPage/PostPage";
+import PostPage, { resolvePageMeta } from "../postPage";
 import PostItemActions from "../actions/PostItemActionsBar";
 import { buildPostItemActions } from "../actions/actionsFactory";
-import PostItemSecondaryMenu from "../postPage/parts/PostItemSecondaryMenu/PostItemSecondaryMenu";
-import ReplyModal from "../replyModal/ReplyModal";
+import PostItemSecondaryMenu from "../shared/PostItemSecondaryMenu/PostItemSecondaryMenu";
+import ReplyModal from "../replyModal";
 import { usePostItemMediaViewer } from "./hooks/usePostItemMediaViewer";
 import {
   normalizeMediaCollection,
   normalizeMediaItem,
   applyPostEntityMediaContract,
-} from "../postPage/media/normalizeMediaItem";
-import { resolvePageMeta } from "../postPage/pageMeta";
+} from "../shared/media/normalizeMediaItem";
 import {
   POST_INTERACTION_ACTION,
   POST_INTERACTION_RESULT,

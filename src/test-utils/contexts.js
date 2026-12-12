@@ -1,6 +1,6 @@
 ﻿import { createMockAppShell } from "./mocks";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { PostInteractionProvider } from "@/components/posts/behavior/contexts/PostInteractionContext";
+import { PostInteractionProvider } from "@/components/posts/contexts";
 import { I18nProvider } from "@/i18n/I18nContext";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 

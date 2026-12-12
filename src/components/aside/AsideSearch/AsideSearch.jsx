@@ -8,7 +8,7 @@ import UserHandle from "@/components/users/UserHandle";
 import YouBadge from "@/components/users/YouBadge";
 
 import styles from "./AsideSearch.module.css";
-import { listSearchSuggestionUsers } from "@/features/search/repositories/search.repository";
+import { listSearchSuggestionUsers } from "@/features/search";
 import { SEARCH_SUGGESTION_QUICK_ACTIONS } from "@/features/search/config/searchSuggestionQuickActions";
 import { getInitials } from "@/utils/text";
 import { buildSearchSuggestionEntries } from "@/features/search/model/searchSuggestions";

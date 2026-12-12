@@ -11,10 +11,10 @@ import { useFeaturedSources } from "@/features/user";
 import {
   listSearchNewsResults,
   listSearchPeopleResults,
-} from "@/features/search/repositories/search.repository";
+} from "@/features/search";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useExploreSearchContext } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
-import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
+import { usePostInteraction } from "@/components/posts/contexts";
 import { useViewStateScope } from "@/application/state/context/ViewStateScopeContext";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";

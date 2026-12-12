@@ -2,7 +2,7 @@
  * @file Application route for TrendPage.
  */
 import TrendDetailPage from "@/interfaces/Explore/TrendDetail";
-import { ExploreDataProvider } from "@/interfaces/Explore/ExploreDataProvider";
+import { ExploreDataProvider } from "@/interfaces/Explore/providers";
 import ScopedViewRoute from "@/application/state/ScopedViewRoute";
 import { readNavigationContext, resolveSafeReturnPath } from "@/application/routing/query";
 import { EXPLORE_PATH } from "@/application/routing/paths";

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { useFeedback } from "@/components/feedback/contexts/FeedbackContext";
-import { usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
+import { useFeedback } from "@/components/feedback/contexts";
+import { usePostInteraction } from "@/components/posts/contexts";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";

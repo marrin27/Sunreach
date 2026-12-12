@@ -1,4 +1,4 @@
-import { PostProfileProvider, usePostProfileAction } from "@/components/posts/contexts/PostProfileContext";
+import { PostProfileProvider, usePostProfileAction } from "@/components/posts/contexts";
 import { buildOpinionPostItem, useOpinionCardConfig } from "../opinionPostAdapter";
 import PostCard from "../../postCard/PostCard";
 

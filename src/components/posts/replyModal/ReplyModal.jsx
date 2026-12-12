@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import IconButton from "../../buttons/IconButton/IconButton";
+import IconButton from "../../buttons/IconButton";
 import Avatar from "../../users/Avatar";
-import VisuallyHidden from "../../a11y/VisuallyHidden/VisuallyHidden";
+import VisuallyHidden from "../../a11y/VisuallyHidden";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import styles from "./ReplyModal.module.css";
 import { formatRelativeTime } from "@/utils/date";
 import { resolveUserByHandle } from "@/features/user/repositories/selectors";
-import { usePostProfileAction } from "@/components/posts/contexts/PostProfileContext";
+import { usePostProfileAction } from "@/components/posts/contexts";
 import MentionText from "@/components/texts/MentionText";
 import { useI18n } from "@/i18n/I18nContext";
 import { resolvePublishedAt } from "@/contracts/dateResolution";

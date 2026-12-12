@@ -1,8 +1,8 @@
 import styles from "./Lists.module.css";
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
-import { PostProfileProvider } from "@/components/posts/contexts/PostProfileContext";
-import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/contexts/SidebarActionsContext";
+import { PostProfileProvider } from "@/components/posts/contexts";
+import { SidebarActionsProvider } from "@/contexts/SidebarActionsContext";
 import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import ListsAside from "./parts/ListsAside/ListsAside";
 import ListsModalHost from "./parts/ListsModalHost/ListsModalHost";

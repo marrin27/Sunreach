@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import useModalState from "@/hooks/useModalState";
-import { useFeedback } from "@/components/feedback/contexts/FeedbackContext";
+import { useFeedback } from "@/components/feedback/contexts";
 import { useThreadNoticeVisuals } from "./useThreadNoticeVisuals";
 import { usePostDetailComments } from "./usePostDetailComments";
 import { usePostDetailVisibilityRoot } from "./usePostDetailVisibilityRoot";

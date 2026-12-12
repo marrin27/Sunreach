@@ -1,5 +1,5 @@
 import { POST_ITEM_TYPE, PostItemList } from "../index";
-import EntityFilterBar from "../../bars/EntityFilterBar/EntityFilterBar";
+import EntityFilterBar from "../../bars/EntityFilterBar";
 import ContextNoticeBar from "../../bars/ContextNoticeBar";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumHomePostSection.module.css";

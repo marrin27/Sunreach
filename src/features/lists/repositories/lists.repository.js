@@ -2,7 +2,7 @@ import http, { request } from "@/api/httpClient";
 import { isArrayPayload, isObjectPayload } from "@/api/apiRepository";
 import { normalizeListShape, normalizeNewsShape } from "@/contracts/normalizers";
 import { getCurrentUser, hydrateUserEntry } from "@/features/user/repositories";
-import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { adaptPostEnvelopeItemToNews } from "@/features/posts";
 import { PAGE_LIMITS } from "@/config/pagination.config";
 
 const PAGE_SIZE = PAGE_LIMITS.listPosts;

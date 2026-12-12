@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
 import { ExploreSearchProvider } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
-import { PostInteractionProvider } from "@/components/posts/behavior/contexts/PostInteractionContext";
+import { PostInteractionProvider } from "@/components/posts/contexts";
 import { I18nProvider } from "@/i18n/I18nContext";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 import SearchResultsView from "../SearchResults.page";

@@ -1,4 +1,4 @@
-import ReplyModal from "../../../replyModal/ReplyModal";
+import ReplyModal from "@/components/posts/replyModal";
 
 /**
  * Hosts the reply modal for post detail conversations.

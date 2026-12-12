@@ -8,3 +8,5 @@
 export * from "./repositories/index.js";
 export * from "./pagination/index.js";
 export * from "./model/index.js";
+export { hydrateNews } from "./entities/news/hydration";
+export * from "./model/postVisibility";

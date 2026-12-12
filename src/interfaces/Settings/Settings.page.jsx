@@ -2,7 +2,7 @@
 import { NavigationSidebar } from "@/components/menus/NavigationSidebar";
 import SettingsAside from "./parts/SettingsAside/SettingsAside";
 import AppThreeColumnScreen from "@/layout/AppThreeColumnScreen";
-import { SidebarActionsProvider } from "@/components/menus/NavigationSidebar/contexts/SidebarActionsContext";
+import { SidebarActionsProvider } from "@/contexts/SidebarActionsContext";
 import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import { useSettingsController } from "./hooks";
 import { isSettingApplied } from "./hooks/useSettingsPreferences";

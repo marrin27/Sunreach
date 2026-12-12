@@ -1,9 +1,9 @@
 import http from "@/api/httpClient";
 import { normalizePaginatedResponse } from "@/api/pagination";
-import { filterPublicPosts } from "@/features/posts/model/postVisibility";
-import { hydrateNews } from "@/features/posts/entities/news/hydration";
-import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
+import { filterPublicPosts, hydrateNews, adaptPostEnvelopeItemToNews } from "@/features/posts";
 import { PAGE_LIMITS } from "@/config/pagination.config";
+
+export { recordHistoryView } from "./historyView.api";
 
 const HISTORY_PAGE_LIMIT = PAGE_LIMITS.history;
 
@@ -58,23 +58,6 @@ export async function listHistoryNewsPage({
 export async function listHistoryNews(options = {}) {
   const page = await listHistoryNewsPage(options);
   return page.items;
-}
-
-/**
- * Records that the authenticated user viewed a post.
- *
- * Callers should not wait for it or fail when it fails, because history is a
- * side effect of opening a post.
- *
- * @param {string|number} postId - Post `_id` (the envelope `entityId`).
- * @returns {Promise<void>}
- */
-export async function recordHistoryView(postId) {
-  if (!postId) {
-    return;
-  }
-
-  await http.post("/history", { postId: String(postId) });
 }
 
 /**

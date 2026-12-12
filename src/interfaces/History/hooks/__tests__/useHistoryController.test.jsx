@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { act, renderHook } from "@testing-library/react";
 import { AppShellProvider } from "@/application/appShell/context/AppShellContext";
-import { PostInteractionProvider, usePostInteraction } from "@/components/posts/behavior/contexts/PostInteractionContext";
+import { PostInteractionProvider, usePostInteraction } from "@/components/posts/contexts";
 import { ViewStateScopeProvider } from "@/application/state/context/ViewStateScopeContext";
 import { buildHistoryTabPath } from "@/application/routing/viewPaths";
 import useHistoryController from "../useHistoryController";

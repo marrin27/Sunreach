@@ -3,7 +3,7 @@
 }
 
 .secondaryRow {
-  composes: row from "../../styles/PostSecondaryMeta.module.css";
+  composes: row from "../../../shared/styles/PostSecondaryMeta.module.css";
 }
 
 .authorButton:hover .displayName,

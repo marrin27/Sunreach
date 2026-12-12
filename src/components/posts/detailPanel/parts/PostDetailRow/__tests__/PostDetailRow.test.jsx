@@ -7,7 +7,7 @@ const mockSecondaryMenu = jest.fn(() => null);
 const mockPostItemActions = jest.fn(() => null);
 const mockBuildPostItemActions = jest.fn(() => []);
 
-jest.mock("@/components/posts/postPage/parts/PostItemSecondaryMenu/PostItemSecondaryMenu", () => ({
+jest.mock("@/components/posts/shared/PostItemSecondaryMenu/PostItemSecondaryMenu", () => ({
   __esModule: true,
   default: (props) => {
     mockSecondaryMenu(props);

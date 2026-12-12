@@ -1,8 +1,6 @@
 import http from "@/api/httpClient";
 import { normalizePaginatedResponse } from "@/api/pagination";
-import { adaptPostEnvelopeItemToNews } from "@/features/posts/repositories/postEnvelopeAdapter";
-import { hydrateNews } from "@/features/posts/entities/news/hydration";
-import { isPublicPost } from "@/features/posts/model/postVisibility";
+import { adaptPostEnvelopeItemToNews, hydrateNews, isPublicPost } from "@/features/posts";
 import { rememberForums } from "./forums.cache";
 import { PAGE_LIMITS } from "@/config/pagination.config";
 

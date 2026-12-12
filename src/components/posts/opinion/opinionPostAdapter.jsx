@@ -10,11 +10,11 @@ import {
 } from "./polling/pollState";
 import OpinionDetailPanel from "./detailPanel/OpinionDetailPanel";
 import styles from "./card/OpinionCard.module.css";
-import { secondaryMetaClasses } from "../postPage/styles/postStyleContract";
-import { POST_PAGE_VARIANT, resolvePostPageStyles } from "../postPage/styles/postPageStyles";
-import { renderPostAvatar } from "../postPage/avatar/renderPostAvatar";
-import { normalizeMediaCollection } from "../postPage/media/normalizeMediaItem";
-import ReputationBadge from "../postPage/parts/ReputationBadge/ReputationBadge";
+import { secondaryMetaClasses } from "../shared/styles/postStyleContract";
+import { POST_PAGE_VARIANT, resolvePostPageStyles } from "../shared/styles/postPageStyles";
+import { renderPostAvatar } from "../shared/avatar/renderPostAvatar";
+import { normalizeMediaCollection } from "../shared/media/normalizeMediaItem";
+import ReputationBadge from "../shared/ReputationBadge/ReputationBadge";
 import { getOpinionIntegrityState } from "./opinionIntegrityState";
 import { getOpinionIntegritySeverity } from "@/features/posts/entities/opinion/opinionIntegrityStatus";
 import { useOpinionPollState } from "./polling/useOpinionPollState";

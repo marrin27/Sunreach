@@ -1,4 +1,4 @@
-import { getPostAuthorInitials } from "@/components/posts/postPage/avatar/renderPostAvatar";
+import { getPostAuthorInitials } from "@/components/posts/shared/avatar/renderPostAvatar";
 
 
 /**

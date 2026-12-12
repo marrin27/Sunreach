@@ -1,18 +1,16 @@
 ﻿import { useMemo } from "react";
 
 import { useI18n } from "@/i18n/I18nContext";
-import PostPage from "../../../postPage/PostPage";
-import usePostPageModel from "../../../postPage/hooks/usePostPageModel";
-import { POST_PAGE_VARIANT, resolvePostPageStyles } from "../../../postPage/styles/postPageStyles";
-import { resolvePageMeta } from "../../../postPage/pageMeta";
+import PostPage, { resolvePageMeta, usePostPageModel } from "@/components/posts/postPage";
+import { POST_PAGE_VARIANT, resolvePostPageStyles } from "@/components/posts/shared/styles/postPageStyles";
 import PostItemActions from "../../../actions/PostItemActionsBar";
 import { buildPostItemActions } from "../../../actions/actionsFactory";
-import PostItemSecondaryMenu from "../../../postPage/parts/PostItemSecondaryMenu/PostItemSecondaryMenu";
-import { renderPostAvatar } from "../../../postPage/avatar/renderPostAvatar";
+import PostItemSecondaryMenu from "@/components/posts/shared/PostItemSecondaryMenu/PostItemSecondaryMenu";
+import { renderPostAvatar } from "@/components/posts/shared/avatar/renderPostAvatar";
 import { getReputationState } from "../../../news/reputationState";
 import { NEGATIVE_NEWS_REPUTATION_STATUSES } from "@/features/posts/entities/news/reputationStatus";
 import NewsReputationBadge from "../../../news/NewsReputationBadge";
-import { secondaryMetaClasses } from "../../../postPage/styles/postStyleContract";
+import { secondaryMetaClasses } from "@/components/posts/shared/styles/postStyleContract";
 
 /**
  * Renders one post row inside the post detail panel.
