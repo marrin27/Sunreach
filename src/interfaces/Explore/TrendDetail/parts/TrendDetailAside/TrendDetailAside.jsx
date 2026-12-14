@@ -18,7 +18,7 @@ export default function TrendDetailAside({ featuredSources, featuredSourcesError
   return (
     <StandardAside
       sources={{
-        title: t("explore.featuredSourcesTitle", {}, "Fuentes destacadas"),
+        title: t("explore.featuredSourcesTitle", {}, "Featured sources"),
         titleId: "trend-detail-featured-sources-title",
         items: featuredSources,
         error: featuredSourcesError,

@@ -3,13 +3,12 @@ import {
   POST_ITEM_TYPE,
   PostItemList,
 } from "@/components/posts";
-import { getLinkLabel } from "@/features/lists/model/linkLabels";
+import ListItem from "@/components/lists/ListItem/ListItem";
+import { useClientNavigate } from "@/application/routing/clientNavigation";
+import { buildListPath } from "@/application/routing/viewPaths";
 import timelineStyles from "./ProfileTimeline.module.css";
 import useProfileTimelineController from "./hooks/useProfileTimelineController";
 import { useI18n } from "@/i18n/I18nContext";
-import { getListDisplayName } from "@/features/lists/model/listFormatting";
-import UserHandle from "@/components/users/UserHandle";
-import YouBadge from "@/components/users/YouBadge";
 
 /**
  * Renders Profile timeline tabs and embedded post/list content.
@@ -54,6 +53,8 @@ export default function ProfileTimeline({
     timelineError,
     isLoadingOpinions,
     opinionsError,
+    isLoadingLists,
+    listsError,
     loadMoreTimeline,
   } = useProfileTimelineController({
     profile,
@@ -64,101 +65,22 @@ export default function ProfileTimeline({
     onRememberState,
   });
 
+  const navigate = useClientNavigate();
+
+  // Lists share a reusable row; opening one goes to its detail route,
+  // and other users' public lists get a save toggle in the row's corner.
   const renderListPreview = (list) => {
-    const listDisplayName = getListDisplayName(list, t);
-    const previewNews = list.news?.[0] ?? null;
-    const previewText = previewNews?.text ?? "";
-    const previewLineClamp = Math.min(14, Math.max(3, Math.ceil(previewText.length / 70)));
-    const canShowMediaPreview = Boolean(
-      (previewNews?.media || previewNews?.video || previewNews?.links?.length) &&
-        previewText.length < 650
-    );
-    const newsCountLabel = t("common.newsCount", { count: list.news?.length ?? 0 }, `${list.news?.length ?? 0} news`);
-    const isSaved = savedListIds.has(list.id);
+    const canSaveList =
+      !isOwnProfile && list.visibility === "public" && !list.createdBy?.isCurrentUser;
 
     return (
-      <article key={list.id} className={timelineStyles.listEntry}>
-        <button
-          type="button"
-          className={timelineStyles.listEntryButton}
-          aria-label={t("lists.openList", { name: listDisplayName }, `Open the list ${listDisplayName}`)}
-        >
-          <div className={timelineStyles.listEntryContent}>
-            <div className={timelineStyles.listHeader}>
-              <div className={timelineStyles.listInfo}>
-                <h3 className={timelineStyles.listTitle}>{listDisplayName}</h3>
-                <p className={timelineStyles.listMeta}>{newsCountLabel}</p>
-              </div>
-              {!isOwnProfile && !isSaved ? (
-                <div className={timelineStyles.listHeaderActions}>
-                  <button
-                    type="button"
-                    className={timelineStyles.listEntryMenuButton}
-                    aria-label={t("lists.saveList", {}, "Save list")}
-                    onClick={(event) => handleToggleSaveList(event, list)}
-                  >
-                    <i className="fa-regular fa-bookmark"></i>
-                  </button>
-                </div>
-              ) : null}
-              {!isOwnProfile && isSaved ? (
-                <span className={timelineStyles.listEntryMenuButton} aria-hidden="true">
-                  <i className="fa-solid fa-bookmark"></i>
-                </span>
-              ) : null}
-            </div>
-            <div className={timelineStyles.previewFrame}>
-              {previewNews ? (
-                <>
-                  <div className={timelineStyles.previewHeadline}>
-                    <span className={timelineStyles.previewSource}>{previewNews.displayName}<YouBadge handle={previewNews.handle} /></span>
-                    <UserHandle handle={previewNews.handle} className={timelineStyles.previewHandle} />
-                  </div>
-                  <p
-                    className={timelineStyles.previewExcerpt}
-                    style={{
-                      WebkitLineClamp: previewLineClamp,
-                    }}
-                  >
-                    {previewNews.text}
-                  </p>
-                  {canShowMediaPreview && (
-                    <div className={timelineStyles.previewMedia} aria-hidden>
-                      {previewNews.media && (
-                        <div
-                          className={timelineStyles.previewImage}
-                          style={{ backgroundImage: `url(${previewNews.media})` }}
-                        />
-                      )}
-                      {previewNews.video && (
-                        <div className={timelineStyles.previewVideoPlaceholder}>
-                          <i className="fa-solid fa-video"></i>
-                          <span>{t("common.video", {}, "Video")}</span>
-                        </div>
-                      )}
-                      {Array.isArray(previewNews.links) && previewNews.links.length > 0 && (
-                        <div className={timelineStyles.previewLinks}>
-                          {previewNews.links.slice(0, 2).map((link) => {
-                            const label = getLinkLabel(link);
-                            return label ? (
-                              <span key={label} className={timelineStyles.previewLinkItem}>
-                                {label}
-                              </span>
-                            ) : null;
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                  <span className={timelineStyles.previewHint}>{t("lists.openFullList", {}, "Open full list")}</span>
-                </>
-              ) : (
-                <span className={timelineStyles.previewEmpty}>{t("lists.noSavedPosts", {}, "There are no saved posts yet.")}</span>
-              )}
-            </div>
-          </div>
-        </button>
-      </article>
+      <ListItem
+        key={list.id}
+        list={list}
+        onOpenList={(listId) => navigate(buildListPath(listId))}
+        onSaveList={canSaveList ? (target) => handleToggleSaveList(null, target) : undefined}
+        isSaved={savedListIds.has(list.id)}
+      />
     );
   };
 
@@ -275,7 +197,13 @@ export default function ProfileTimeline({
                 </div>
               </div>
             ) : (
-              <div className={timelineStyles.emptyMessage}>{t("profile.emptyLists")}</div>
+              <div className={timelineStyles.emptyMessage}>
+                {isLoadingLists
+                  ? t("profile.loadingMore", {}, "Loading…")
+                  : listsError
+                    ? t("profile.timelineError", {}, "This timeline could not be loaded.")
+                    : t("profile.emptyLists")}
+              </div>
             )}
           </section>
         )}

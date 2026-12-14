@@ -48,7 +48,7 @@ export default function PostCommentComposer({
   return (
     <div
       className={combineClassNames(styles.inlineReplyComposer, className)}
-      aria-label={t("comments.replyComposerLabel", {}, "Responder comment")}
+      aria-label={t("comments.replyComposerLabel", {}, "Reply comment")}
     >
       <div className={styles.inlineReplyComposerBody} data-target-key={composerKey}>
         <div className={styles.inlineReplyComposerAvatar} aria-hidden="true">
@@ -72,7 +72,7 @@ export default function PostCommentComposer({
               rows={2}
             ></textarea>
           </div>
-          <PendingFeatureNotice message={t("comments.pendingEndpoint", {}, "Replies are not saved yet: the backend endpoint is still under development.")} />
+          <PendingFeatureNotice message={t("comments.pendingEndpoint", {}, "Comments and replies are not saved yet: the backend endpoint is still under development.")} />
           <div className={styles.inlineReplyComposerFooter}>
             <div className={styles.inlineReplyComposerActions}>
               <button
@@ -84,7 +84,7 @@ export default function PostCommentComposer({
                 disabled={!value.trim()}
                 onClick={() => onSubmit?.(target)}
               >
-                {t("post.actions.reply", {}, "Responder")}
+                {t("post.actions.reply", {}, "Reply")}
               </button>
             </div>
           </div>

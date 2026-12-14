@@ -63,7 +63,7 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
         <ContextNoticeBar
           text={filters.forumLimitNotice}
           actionLabel={t("buttons.close", {}, "Close")}
-          actionAriaLabel={t("forums.closeNotice", {}, "Close warning")}
+          actionAriaLabel={t("forums.closeNotice", {}, "Close notice")}
           onAction={filters.clearForumLimitNotice}
         />
       ) : null}
@@ -72,7 +72,7 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
         <ForumList
           forums={detailSelection.searchedForums}
           isLoading={detailSelection.isSearchingForums}
-          showRoleChip={filters.activeTab !== "suggested"}
+          showRoleChip
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
           handleOpenProfile={navigation.handleOpenProfile}
@@ -115,6 +115,7 @@ export default function ForumsMainContent({ detailSelection, filters, forumsMain
         <ForumList
           forums={detailSelection.suggestedForums}
           isLoading={detailSelection.isLoadingForums}
+          showRoleChip
           getCurrentRoleLabel={filters.getCurrentRoleLabel}
           handleOpenForumDetail={detailSelection.handleOpenForumDetail}
           handleOpenProfile={navigation.handleOpenProfile}

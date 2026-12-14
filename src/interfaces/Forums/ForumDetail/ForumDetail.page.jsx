@@ -53,6 +53,7 @@ export default function ForumDetailView({
     onTransferAdmin,
     onModerateMember,
     onTabRouteChange,
+    onActiveTabChange,
     initialActiveTab = "opinions",
   } = useForumDetailContext();
 
@@ -91,6 +92,7 @@ export default function ForumDetailView({
     onTransferAdmin,
     onModerateMember,
     onTabRouteChange,
+    onActiveTabChange,
   });
 
   const handleToggleNotifications = useCallback(

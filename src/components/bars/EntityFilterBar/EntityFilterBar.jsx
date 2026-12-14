@@ -16,6 +16,7 @@ import { useI18n } from "@/i18n/I18nContext";
  * @param {string} [props.actionIcon="fa-solid fa-plus"] - Icon for action button.
  * @param {Function} props.onAction - Callback for action.
  * @param {string} [props.emptyLabel=""] - Label when empty.
+ * @param {boolean} [props.isLoading=false] - Hides the empty label while items are still loading.
  * @param {string} [props.mediaVariant="avatar"] - Media variant.
  * @returns {import("react").ReactElement} The filter bar.
  */
@@ -27,6 +28,7 @@ export default function EntityFilterBar({
   actionIcon = "fa-solid fa-plus",
   onAction,
   emptyLabel = "",
+  isLoading = false,
   mediaVariant = "avatar",
 }) {
   const { t } = useI18n();
@@ -36,7 +38,9 @@ export default function EntityFilterBar({
     return (
       <div className={`${styles.bar} ${isBannerVariant ? styles.barBanner : ""}`.trim()}>
         <div className={styles.scroll}>
-          <span className={styles.empty}>{emptyLabel}</span>
+          <span className={styles.empty} aria-busy={isLoading || undefined}>
+            {isLoading ? "" : emptyLabel}
+          </span>
         </div>
         {actionLabel ? (
           <button type="button" className={styles.actionButton} onClick={onAction}>

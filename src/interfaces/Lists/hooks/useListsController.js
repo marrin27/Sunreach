@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useFeedback } from "@/components/feedback/contexts";
@@ -67,6 +67,7 @@ export default function useListsController({ onNavigatePath } = {}) {
     createList,
     updateList,
     removeList,
+    ensureList,
     listsError,
     isLoadingLists,
   } = useUserLists();
@@ -97,6 +98,15 @@ export default function useListsController({ onNavigatePath } = {}) {
     featuredSources,
     featuredSourcesError,
   });
+
+  // A route can point at a public list that is not the user's (opened from a
+  // profile): load it so the detail view has something to show.
+  useEffect(() => {
+    if (!activeListId || isLoadingLists || derivedData.activeList) {
+      return;
+    }
+    ensureList(activeListId);
+  }, [activeListId, derivedData.activeList, ensureList, isLoadingLists]);
 
   const listsByRouteOrId = useMemo(
     () =>

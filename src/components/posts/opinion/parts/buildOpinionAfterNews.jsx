@@ -87,7 +87,7 @@ export function buildOpinionAfterNews({
                   </span>
                   <p className={styles.amaQuestionText}><MentionText text={question.comment.text} onOpenProfile={onOpenProfile} /></p>
                   {isOpinionAuthor ? (
-                    <button type="button" className={styles.amaReplyButton} disabled aria-label={t("common.replyToQuestion", {}, "Responder pregunta")}>
+                    <button type="button" className={styles.amaReplyButton} disabled aria-label={t("common.replyToQuestion", {}, "Reply to question")}>
                       <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
                     </button>
                   ) : null}
@@ -117,7 +117,7 @@ export function buildOpinionAfterNews({
       <div className={styles.opinionExtras}>
         <section className={styles.opinionSection}>
           <div className={styles.opinionSectionHeader}>
-            <h2 className={styles.opinionSectionTitle}>{t("post.opinions.positionsTitle", {}, "Posturas")}</h2>
+            <h2 className={styles.opinionSectionTitle}>{t("post.opinions.positionsTitle", {}, "Stances")}</h2>
           </div>
           <div className={styles.opinionPositions}>
             <button
@@ -127,7 +127,7 @@ export function buildOpinionAfterNews({
               }`.trim()}
               onClick={() => setActiveCommentFilter("todos")}
             >
-              <span className={styles.opinionPositionLabel}>{t("common.all", {}, "Todos")}</span>
+              <span className={styles.opinionPositionLabel}>{t("common.all", {}, "All")}</span>
             </button>
             {displayedPositions.map((position) => {
               const isActive = position.id === activeCommentFilter;

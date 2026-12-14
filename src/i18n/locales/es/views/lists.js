@@ -8,6 +8,7 @@ const lists = {
   openList: "Abrir la lista {{name}}",
   removeSavedList: "Quitar lista de guardadas",
   saveList: "Guardar lista",
+  unsaveList: "Quitar lista de guardadas",
   openFullList: "Abrir lista completa",
   noSavedPosts: "Aún no hay publicaciones guardadas",
   emptyGeneric: "No hay listas que mostrar.",

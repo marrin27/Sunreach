@@ -29,7 +29,7 @@
  * @type {Array<{key: string, prop: string, fallback: unknown}>}
  */
 const SCALAR_PANEL_OPTIONS = [
-  { key: "title", prop: "title", fallback: (t) => t("explore.newsTitle", {}, "Noticia") },
+  { key: "title", prop: "title", fallback: (t) => t("explore.newsTitle", {}, "News") },
   {
     key: "backButtonAriaLabel",
     prop: "backButtonAriaLabel",

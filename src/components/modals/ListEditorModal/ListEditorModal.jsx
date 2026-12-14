@@ -44,7 +44,7 @@ export default function ListEditorModal({
       maxLength: LIST_LIMITS.titleMaxLength,
       onChange: (event) =>
         onChange?.({ ...safeValues, name: event.target.value }),
-      errorText: isNameEmpty ? t("lists.errors.titleRequired", {}, "The title cannot be empty.") : "",
+      errorText: isNameEmpty ? t("lists.errors.titleRequired", {}, "Title cannot be empty.") : "",
     },
     {
       id: "list-description",

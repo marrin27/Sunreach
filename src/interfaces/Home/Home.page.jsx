@@ -79,6 +79,8 @@ export default function HomePage({
     activeForumPost,
     activeForumPostId,
     postForumItems,
+    isLoadingForumItems,
+    isLoadingSubscriptions,
     homePostNews,
     featuredSources,
     featuredSourcesError,
@@ -122,13 +124,13 @@ export default function HomePage({
   const currentUser = getCurrentUser();
 
   const homeMain = (
-    <section className={styles.post} aria-label={t("home.postSectionLabel", {}, "Most recent news")}>
+    <section className={styles.post} aria-label={t("home.postSectionLabel", {}, "Latest news")}>
       <div className={styles.postTimeline}>
         <button
           type="button"
           className={styles.composerLauncher}
           onClick={handleOpenComposer}
-          aria-label={t("composer.openLabel", {}, "Open post Composer")}
+          aria-label={t("composer.openLabel", {}, "Open post composer")}
         >
           <Avatar
             avatarUrl={currentUser?.avatarUrl}
@@ -145,12 +147,13 @@ export default function HomePage({
           variant="menu-panel"
           activeTab={activePostTab}
           onTabChange={handleSelectPostTab}
-          ariaLabel={t("home.postTabsAria", {}, "Post type in home")}
+          ariaLabel={t("home.postTabsAria", {}, "Post type at home")}
         />
         {activePostTab === "following" ? (
           <>
             <EntityFilterBar
-              items={subscriptions}
+              items={isLoadingSubscriptions ? [] : subscriptions}
+              isLoading={isLoadingSubscriptions}
               activeId={activeSubscription?.id ?? null}
               onToggle={handleToggleSubscription}
               actionLabel={t("home.subscriptionFilterLabel", {}, "Following")}
@@ -166,7 +169,7 @@ export default function HomePage({
                   </>
                 }
                 actionLabel={t("home.removeFilterLabel", {}, "Remove filter")}
-                actionAriaLabel={t("home.removeFilterAria", {}, "Remove post filter ")}
+                actionAriaLabel={t("home.removeFilterAria", {}, "Remove post filter")}
                 onAction={() => handleToggleSubscription(activeSubscription.id)}
               />
             ) : null}
@@ -199,6 +202,8 @@ export default function HomePage({
             activeForumPost={activeForumPost}
             activeForumPostId={activeForumPostId}
             postForumItems={postForumItems}
+            isLoadingForumItems={isLoadingForumItems}
+            isLoading={isLoadingNews}
             setActiveForumPostId={setActiveForumPostId}
             homePostNews={homePostNews}
             loadMore={newsPagination}
@@ -207,7 +212,7 @@ export default function HomePage({
               ...homePostBehaviorContract,
               onOpenProfile: handleProfileOpen,
             }}
-            emptyMessage={t("home.emptyForumNews", {}, "No news in your forums yet.")}
+            emptyMessage={t("home.emptyForumNews", {}, "There is no news in your forums yet.")}
             emptyDescription={t("home.emptyDescription", {}, "Follow sources or explore trending topics to start seeing news here.")}
             emptyIcon="fa-regular fa-newspaper"
             emptyIconLabel={t("home.emptyIconAria", {}, "News")}

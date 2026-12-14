@@ -37,7 +37,7 @@ export default function HomeAside({
         onAction: onOpenExplore,
       }}
       sources={{
-        title: t("home.featuredSourcesTitle", {}, "Fuentes destacadas"),
+        title: t("home.featuredSourcesTitle", {}, "Featured sources"),
         titleId: "home-featured-sources-title",
         items: featuredSources,
         error: featuredSourcesError,

@@ -515,7 +515,7 @@ export default function PostVideoPlayer({
   const labelContent = (
     <span className={styles.videoLabel}>
       <i className="fa-solid fa-video" aria-hidden="true"></i>
-      <span>{t("common.video", {}, "video")}</span>
+      <span>{t("common.video", {}, "Video")}</span>
     </span>
   );
 

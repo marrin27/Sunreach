@@ -69,7 +69,7 @@ export default function PostComposerMediaGrid({
               type="button"
               className={styles.composerRemoveAttachment}
               onClick={() => onRemove?.(item.id)}
-              aria-label={t("composer.removeFileLabel", {}, "Quitar archivo")}
+              aria-label={t("composer.removeFileLabel", {}, "Remove file")}
             >
               <i className="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>

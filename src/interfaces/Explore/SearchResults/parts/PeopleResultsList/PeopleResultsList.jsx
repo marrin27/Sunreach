@@ -1,5 +1,6 @@
 import HighlightedText from "@/components/texts/HighlightedText";
 import YouBadge from "@/components/users/YouBadge";
+import Avatar from "@/components/users/Avatar/Avatar";
 import { getInitials } from "@/utils/text";
 import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 import { useI18n } from "@/i18n/I18nContext";
@@ -20,8 +21,8 @@ import styles from "./PeopleResultsList.module.css";
 export default function PeopleResultsList({ people, onOpenProfile }) {
   const { t } = useI18n();
   return (
-    <section aria-label={t("search.relatedPeople", {}, "Personas relacionadas")}>
-      <h2 className={styles.sectionTitle}>{t("search.people", {}, "Personas")}</h2>
+    <section aria-label={t("search.relatedPeople", {}, "Related people")}>
+      <h2 className={styles.sectionTitle}>{t("search.people", {}, "People")}</h2>
       <ul className={styles.peopleList}>
         {people.map((person) => (
           <li key={person.id}>
@@ -42,9 +43,13 @@ export default function PeopleResultsList({ people, onOpenProfile }) {
                 }}
                 aria-label={t("aside.openProfileAria", { name: person.name }, `Open profile of ${person.name}`)}
               >
-                <span className={styles.personAvatar} aria-hidden="true">
-                  {getInitials(person.name)}
-                </span>
+                <Avatar
+                  avatarUrl={person.avatarUrl}
+                  displayName={person.name}
+                  handle={person.handle}
+                  className={styles.personAvatar}
+                  decorative
+                />
                 <div className={styles.personInfo}>
                   <span className={styles.personName}><HighlightedText text={person.name} /><YouBadge handle={person.handle} /></span>
                   <span className={styles.personHandle}><HighlightedText text={person.handle} /></span>

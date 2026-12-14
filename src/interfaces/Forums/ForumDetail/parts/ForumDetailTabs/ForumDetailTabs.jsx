@@ -20,7 +20,7 @@ export function ForumDetailTabs({ tabs, activeTab, onTabChange }) {
   return (
     <div className={styles.tabs}>
       <TabsNav
-        ariaLabel={t("forums.sections", {}, "Secciones de forums")}
+        ariaLabel={t("forums.sections", {}, "Forum sections")}
         variant="menu-panel"
         flushOnNarrow
         tabs={hydratedTabs}

@@ -45,7 +45,7 @@ export default function ForumEditorRulesField() {
                 type="text"
                 value={rule}
                 onChange={(event) => onRuleChange(index, event.target.value)}
-                placeholder={t("forum.forumRules", {}, "Forum rule")}
+                placeholder={t("forum.forumRules", {}, "Forum rules")}
               />
               <EditorEditableActions>
                 <EditorRemoveButton

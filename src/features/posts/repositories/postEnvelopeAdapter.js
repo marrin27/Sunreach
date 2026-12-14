@@ -49,6 +49,10 @@ function normalizePostStats(stats = {}) {
   };
 }
 
+function firstNonEmptyText(...values) {
+  return values.find((value) => typeof value === "string" && value.trim()) ?? "";
+}
+
 /**
  * Adapts a backend post envelope item to the current news UI contract.
  *
@@ -57,6 +61,8 @@ function normalizePostStats(stats = {}) {
  */
 export function adaptPostEnvelopeItemToNews(item = {}) {
   const { initials: _legacyInitials, ...entity } = toObject(item?.entity);
+  const entityType = item?.entityType ?? entity.type ?? "news";
+  const opinionData = toObject(entity.opinionData);
   const authorCandidates = [
     normalizePostAuthor(item?.author),
     normalizePostAuthor(entity.author),
@@ -113,14 +119,29 @@ export function adaptPostEnvelopeItemToNews(item = {}) {
   };
   const reputation =
     entity.reputation ?? entity.newsData?.reputation ?? item.reputation;
+  const opinionFields =
+    entityType === "opinion"
+      ? {
+          context: firstNonEmptyText(opinionData.context, entity.context, entity.text),
+          format: opinionData.format ?? entity.format ?? "default",
+          poll: opinionData.poll ?? entity.poll ?? null,
+          amaQuestions: Array.isArray(opinionData.amaQuestions)
+            ? opinionData.amaQuestions
+            : Array.isArray(entity.amaQuestions)
+              ? entity.amaQuestions
+              : [],
+          participantCount: Number(opinionData.participantCount ?? entity.participantCount ?? 0),
+        }
+      : {};
 
   return normalizeNewsShape({
     ...entity,
+    ...opinionFields,
     id: publicId || entityId,
     _id: entity._id ?? item.entityId,
     entityId,
     publicId,
-    type: entity.type ?? item.entityType ?? "news",
+    type: entityType,
     publishedAt,
     ...(reputation !== undefined ? { reputation } : {}),
     ...((entity.reputationStatus ?? entity.newsData?.reputationStatus ?? item.reputationStatus) !== undefined

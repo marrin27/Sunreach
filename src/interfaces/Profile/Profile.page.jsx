@@ -200,7 +200,7 @@ export default function ProfilePage({
             <ConfirmationDialog
               isOpen={detailActions.isUnfollowConfirmOpen}
               title={t("profile.unfollowTitle", { name: derivedData.profileDisplayName }, `Unfollow ${derivedData.profileDisplayName}`)}
-              description={t("profile.unfollowDescription", {}, "This will stop notifications and highlighted activity from this profile on your Home post. You can follow them again anytime from here.")}
+              description={t("profile.unfollowDescription", {}, "This will stop alerts and featured activity from this profile on your home. You can follow again anytime from here.")}
               confirmLabel={t("profile.unfollow", {}, "Unfollow")}
               cancelLabel={t("buttons.cancel", {}, "Cancel")}
               onCancel={detailActions.handlers.handleCancelUnfollow}
@@ -208,7 +208,7 @@ export default function ProfilePage({
             />
             <ConfirmationDialog
               isOpen={detailActions.isReputationDialogOpen}
-              title={t("profile.userReputation", {}, "User Reputation")}
+              title={t("profile.userReputation", {}, "User reputation")}
               description={t("profile.reputationDescription", {}, "The reputation score ranges from 0 to 120. A low value indicates an unreliable user, while a high value indicates a highly reliable user.")}
               closeLabel={t("buttons.close", {}, "Close")}
               onClose={detailActions.handlers.handleCloseReputationDialog}

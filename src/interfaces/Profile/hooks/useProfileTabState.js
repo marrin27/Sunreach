@@ -1,4 +1,9 @@
 import { useCallback } from "react";
+import { useLocation } from "react-router-dom";
+import {
+  appendReturnToQuery,
+  buildPathWithQuery,
+} from "@/application/routing/query";
 
 /**
  * Owns Profile timeline tab orchestration: tab selection, view-memory
@@ -27,6 +32,8 @@ export default function useProfileTabState({
   profileHandle,
   activeTab,
 }) {
+  const location = useLocation();
+
   const handleTimelineTabChange = useCallback(
     (tabId) => {
       if (tabId === activeTab) {
@@ -35,9 +42,17 @@ export default function useProfileTabState({
 
       rememberProfileState({ activeTab: tabId });
       setActiveTab(tabId);
-      navigate(buildProfileTabPath(profileHandle, tabId));
+      const currentQuery = new URLSearchParams(location.search);
+      const returnTo = currentQuery.get("returnTo");
+      currentQuery.delete("returnTo");
+      const preservedQuery = Object.fromEntries(currentQuery.entries());
+      const tabPath = buildPathWithQuery(
+        buildProfileTabPath(profileHandle, tabId),
+        preservedQuery
+      );
+      navigate(appendReturnToQuery(tabPath, returnTo));
     },
-    [activeTab, buildProfileTabPath, navigate, profileHandle, rememberProfileState, setActiveTab]
+    [activeTab, buildProfileTabPath, location.search, navigate, profileHandle, rememberProfileState, setActiveTab]
   );
 
   return {

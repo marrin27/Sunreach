@@ -31,6 +31,7 @@ import { normalizeUserHandle } from "@/features/user/repositories";
  * @param {Function} [options.onTransferAdmin] Transfers forum ownership to a moderator.
  * @param {Function} [options.onModerateMember] Expels or bans a member.
  * @param {Function} [options.onTabRouteChange] Syncs tab changes back into the route.
+ * @param {Function} [options.onActiveTabChange] Reports the tab being shown so only its timeline is loaded.
  * @returns {object} Derived selections, permissions, menu models, and tab handlers.
  */
 export function useForumDetailController({
@@ -50,6 +51,7 @@ export function useForumDetailController({
   onTransferAdmin,
   onModerateMember,
   onTabRouteChange,
+  onActiveTabChange,
 }) {
   const { t } = useI18n();
   const [activeTab, setActiveTab] = useState(initialActiveTab);
@@ -68,6 +70,12 @@ export function useForumDetailController({
     setSelectedCommunicationItemId(null);
     prevForumRef.current = forumId;
   }, [forum?.id, initialActiveTab]);
+
+  // The parent loads the timeline of the tab that is actually shown, whatever
+  // route or remembered state seeded it.
+  useEffect(() => {
+    onActiveTabChange?.(activeTab);
+  }, [activeTab, onActiveTabChange]);
 
   useEffect(() => {
     if (selectedNewsId && activeTab !== "news") {
@@ -96,14 +104,18 @@ export function useForumDetailController({
   const newsNews = newsItems;
 
   const isCurrentUserMember = useMemo(() => {
+    if (typeof forum?.isMember === "boolean") {
+      return forum.isMember;
+    }
     const currentHandle = normalizeUserHandle(getCurrentUser()?.handle);
     return forum?.members?.some(
       (member) => normalizeUserHandle(member.handle) === currentHandle
     );
-  }, [forum?.members]);
+  }, [forum?.isMember, forum?.members]);
 
   const currentMemberRole =
     currentUserForumRole ??
+    forum?.myRole ??
     forum?.members?.find(
       (member) =>
         normalizeUserHandle(member.handle) ===
@@ -154,7 +166,7 @@ export function useForumDetailController({
       },
       {
         id: "mute-forum",
-        label: t("forums.menu.muteForum", {}, "Silenciar forum"),
+        label: t("forums.menu.muteForum", {}, "Mute forum"),
         pending: true,
       },
       ...(canPublishCommunication
@@ -234,8 +246,8 @@ export function useForumDetailController({
         id: `${member.handle}-toggle-mod`,
         icon: member.role === FORUM_ROLE.MODERATOR ? "fa-solid fa-user-minus" : "fa-solid fa-user-plus",
         label: member.role === FORUM_ROLE.MODERATOR
-          ? t("forums.menu.removeModerator", {}, "Remove moderador")
-          : t("forums.menu.assignModerator", {}, "Assign moderador"),
+          ? t("forums.menu.removeModerator", {}, "Remove moderator")
+          : t("forums.menu.assignModerator", {}, "Assign moderator"),
         onClick: () =>
           onUpdateMemberRole?.({
             forumId: forum.id,

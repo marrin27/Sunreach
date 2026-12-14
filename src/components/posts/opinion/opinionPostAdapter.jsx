@@ -38,7 +38,8 @@ export function buildOpinionPostItem(opinion = {}) {
       avatarUrl: createdByUser.avatarUrl ?? opinion.avatarUrl,
     },
     publishedAt: resolvePublishedAt(opinion),
-    text: opinion.context,
+    // The backend sends the opinion body as `text`; `context` is the legacy field.
+    text: opinion.context ?? opinion.text,
     media: normalizeMediaCollection(opinion.media ?? [], {
       idFactory: (_, index) =>
         index === 0
@@ -93,7 +94,7 @@ export function useOpinionCardConfig(opinion) {
     const opinionFormatLabel = formatOpinionFormat(opinion?.format, t);
     const specialFormatMetaLabel =
       opinion?.format && opinion.format !== "default" && opinionFormatLabel
-        ? t("post.formatLabel", { format: opinionFormatLabel }, "Formato: {{format}}")
+        ? t("post.formatLabel", { format: opinionFormatLabel }, "Format: {{format}}")
         : "";
     const { isClosed } = getPollTimeStatus(localizedPoll?.endsAt, { t });
     const shouldShowPollResults = Boolean(pollOptions.length && (isClosed || selectedPollOptions.length));

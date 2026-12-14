@@ -62,7 +62,7 @@ export default function PostDetailCommentComposer({
           </div>
         </div>
       </div>
-      <PendingFeatureNotice message={t("comments.pendingEndpoint", {}, "Comments are not saved yet: the backend endpoint is still under development.")} />
+      <PendingFeatureNotice message={t("comments.pendingEndpoint", {}, "Comments and replies are not saved yet: the backend endpoint is still under development.")} />
       <div className={styles.commentComposerFooter}>
         <div className={styles.commentComposerActions}>
           {resolvedAllowContribution && isContributionMode ? renderContributionToolbar() : null}

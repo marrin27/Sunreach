@@ -18,7 +18,7 @@ export default function SearchResultsAside({ featuredSources, featuredSourcesErr
   return (
     <StandardAside
       sources={{
-        title: t("explore.featuredSourcesTitle", {}, "Fuentes destacadas"),
+        title: t("explore.featuredSourcesTitle", {}, "Featured sources"),
         titleId: "explore-search-featured-sources-title",
         items: featuredSources,
         error: featuredSourcesError,

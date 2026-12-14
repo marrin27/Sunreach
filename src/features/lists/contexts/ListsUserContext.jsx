@@ -1,6 +1,6 @@
 ﻿import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
-import { getCurrentUser } from "@/features/user/repositories";
+import { useAuthenticatedUser } from "@/application/auth/useAuthenticatedUser";
 import {
   addPostToList as addPostToListRequest,
   createList as createListRequest,
@@ -9,6 +9,7 @@ import {
   removeList as removeListRequest,
   removePostFromList as removePostFromListRequest,
   savePublicList,
+  getListById,
   updateListPostPosition,
 } from "../repositories/lists.repository";
 import { LIST_LIMITS } from "../model/listLimits";
@@ -51,7 +52,10 @@ function findList(lists, id) {
  * @returns {import("react").ReactElement} Lists context provider.
  */
 export function UserListsProvider({ children }) {
-  const currentUser = useMemo(() => getCurrentUser(), []);
+  // Reactive on purpose: the provider lives above the router, so it must reload
+  // (and drop the previous account's lists) whenever the signed-in user changes.
+  const currentUser = useAuthenticatedUser();
+  const currentUserId = String(currentUser?.id ?? currentUser?._id ?? "");
   // `lists` is the provider's optimistic source of truth: it combines summaries,
   // details loaded on demand, and immediate results from local mutations.
   const [lists, setLists] = useState([]);
@@ -63,6 +67,20 @@ export function UserListsProvider({ children }) {
 
   useEffect(() => {
     let isActive = true;
+
+    // Invalidate in-flight list-post loads and clear the previous user's data.
+    loadSequence.current += 1;
+    setLists([]);
+    setListsError(false);
+    setListPostsLoadingId(null);
+    setListPostsErrorId(null);
+
+    if (!currentUserId) {
+      setIsLoadingLists(false);
+      return undefined;
+    }
+
+    setIsLoadingLists(true);
 
     async function loadLists() {
       try {
@@ -89,7 +107,7 @@ export function UserListsProvider({ children }) {
     return () => {
       isActive = false;
     };
-  }, [currentUser]);
+  }, [currentUserId]);
 
   const ownedLists = useMemo(
     () =>
@@ -298,16 +316,57 @@ export function UserListsProvider({ children }) {
     );
   }, []);
 
+  // Lists opened without being the user's own or saved (for example from another
+  // profile) live in `lists` flagged `isExternal`, so the detail view can load
+  // and sort their posts like any other list, while the overview hides them.
+  const listsRef = useRef(lists);
+  listsRef.current = lists;
+  const externalRequestsRef = useRef(new Map());
+
+  const ensureList = useCallback(async (listId) => {
+    const id = String(listId ?? "").trim();
+    if (!id) return null;
+
+    const known = findList(listsRef.current, id);
+    if (known) return known;
+    if (externalRequestsRef.current.has(id)) return externalRequestsRef.current.get(id);
+
+    const request = getListById(id)
+      .then((list) => {
+        if (!list) return null;
+        const external = { ...normalizeList(list), isExternal: true };
+        setLists((previousLists) =>
+          previousLists.some((entry) => String(entry.id) === String(external.id))
+            ? previousLists
+            : [external, ...previousLists]
+        );
+        return external;
+      })
+      .catch(() => null)
+      .finally(() => {
+        externalRequestsRef.current.delete(id);
+      });
+
+    externalRequestsRef.current.set(id, request);
+    return request;
+  }, []);
+
   const saveList = useCallback(
     async (list) => {
       if (!list?.id) return false;
       await savePublicList(list.id);
       setLists((previousLists) => {
         if (previousLists.some((entry) => String(entry.id) === String(list.id))) {
-          return previousLists;
+          return previousLists.map((entry) =>
+            String(entry.id) === String(list.id) ? { ...entry, isExternal: false } : entry
+          );
         }
         return [
-          normalizeList({ ...list, createdBy: { ...list.createdBy, isCurrentUser: false } }),
+          normalizeList({
+            ...list,
+            isExternal: false,
+            createdBy: { ...list.createdBy, isCurrentUser: false },
+          }),
           ...previousLists,
         ].slice(0, LIST_LIMITS.maxCount);
       });
@@ -315,6 +374,21 @@ export function UserListsProvider({ children }) {
     },
     []
   );
+
+  // Unsaving keeps the list loaded (as external) so a detail view opened from a
+  // profile stays on screen instead of vanishing.
+  const unsaveList = useCallback(async (listId) => {
+    const target = findList(listsRef.current, listId);
+    if (!target) return false;
+
+    await removeListRequest(target.id);
+    setLists((previousLists) =>
+      previousLists.map((entry) =>
+        String(entry.id) === String(target.id) ? { ...entry, isExternal: true } : entry
+      )
+    );
+    return true;
+  }, []);
 
   const removeList = useCallback(async (listId) => {
     if (!listId || listId === READ_LATER_LIST_ID) {
@@ -394,6 +468,8 @@ export function UserListsProvider({ children }) {
       movePostInList,
       createList,
       saveList,
+      unsaveList,
+      ensureList,
       updateList,
       removeList,
     }),
@@ -413,6 +489,8 @@ export function UserListsProvider({ children }) {
       removeNewsFromList,
       movePostInList,
       saveList,
+      unsaveList,
+      ensureList,
       updateList,
     ]
   );

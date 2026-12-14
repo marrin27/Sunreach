@@ -239,13 +239,13 @@ export function usePostDetailComposer({
     ? t("post.contributionPlaceholder", {}, "Write a public contribution")
     : t("post.publicCommentPlaceholder", {}, "Write a public comment…");
   const composerAriaLabel = isContributionMode
-    ? t("post.contributionComposerAria", {}, "Add a contribution with evidence")
-    : t("post.publicCommentPlaceholder", {}, "Write a public comment");
+    ? t("post.contributionComposerAria", {}, "Add an evidence-based contribution")
+    : t("post.publicCommentPlaceholder", {}, "Write a public comment…");
   const composerSubmitLabel = isContributionMode
-    ? t("post.contributeAction", {}, "contribute")
+    ? t("post.contributeAction", {}, "Contribute")
     : isSubmittingInlineComment
-    ? t("post.commenting", {}, "commenting...")
-    : t("post.commentAction", {}, "comment");
+    ? t("post.commenting", {}, "Commenting...")
+    : t("post.commentAction", {}, "Comment");
 
   const isComposerSubmitDisabled =
     isSubmittingInlineComment || !inlineCommentValue.trim() || (isContributionMode && !hasContributionEvidence);

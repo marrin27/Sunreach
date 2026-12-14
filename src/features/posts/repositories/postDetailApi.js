@@ -1,4 +1,5 @@
 import http from "@/api/httpClient";
+import { registerSessionReset } from "@/application/auth/sessionScope";
 import { adaptPostEnvelopeItemToNews } from "./postEnvelopeAdapter";
 import { adaptPostComment } from "./postCommentAdapter";
 import { recordHistoryView } from "@/features/history/repositories/historyView.api";
@@ -7,6 +8,8 @@ import { recordHistoryView } from "@/features/history/repositories/historyView.a
 // panels can request the same entity concurrently before the first response
 // has reached a loading UI state.
 const pendingPostDetailRequests = new Map();
+
+registerSessionReset(() => pendingPostDetailRequests.clear());
 
 /**
  * Trims route segment values before URL construction.
@@ -62,7 +65,9 @@ function adaptPostDetailResponse(data = {}, routeParams = {}) {
       ? {
           ...baseEntity,
           status: entity.status === "published" ? "active" : (entity.status ?? "active"),
-          context: entity.opinionData?.context ?? entity.context ?? entity.text ?? baseEntity.text ?? "",
+          context:
+            [entity.opinionData?.context, entity.context, entity.text, baseEntity.text]
+              .find((value) => typeof value === "string" && value.trim()) ?? "",
           format: entity.opinionData?.format ?? entity.format ?? "default",
           poll: entity.opinionData?.poll ?? entity.poll ?? null,
           amaQuestions: Array.isArray(entity.opinionData?.amaQuestions)

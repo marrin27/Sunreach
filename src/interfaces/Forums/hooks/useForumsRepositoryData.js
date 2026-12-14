@@ -36,10 +36,15 @@ function findForum(forums, forumIdOrSlug) {
  *
  * @param {Object} config
  * @param {string|null} config.activeForumId - Forum id or route slug currently opened, if any.
+ * @param {string} [config.activeForumTab="opinions"] - Forum detail tab being shown; only its timeline is loaded.
  * @param {string} [config.searchQuery] - Submitted forum search text (`GET /search/forums`).
  * @returns {Object} Forums, forum posts, opinions and loading/error state.
  */
-export default function useForumsRepositoryData({ activeForumId, searchQuery = "" } = {}) {
+export default function useForumsRepositoryData({
+  activeForumId,
+  activeForumTab = "opinions",
+  searchQuery = "",
+} = {}) {
   const [forums, setForums] = useState([]);
   const [forumsError, setForumsError] = useState(null);
   const [isLoadingForums, setIsLoadingForums] = useState(true);
@@ -55,10 +60,13 @@ export default function useForumsRepositoryData({ activeForumId, searchQuery = "
   const [fetchedForum, setFetchedForum] = useState(null);
   const [isFetchingForum, setIsFetchingForum] = useState(false);
 
+  // Each forum tab loads its own timeline the first time it is shown, like the
+  // Profile tabs, instead of fetching news and opinions together on open.
   const [forumPosts, setForumPosts] = useState([]);
   const [forumOpinions, setForumOpinions] = useState([]);
   const [forumPostsError, setForumPostsError] = useState(null);
-  const [loadedPostsForumId, setLoadedPostsForumId] = useState(null);
+  const [newsLoadedForumId, setNewsLoadedForumId] = useState(null);
+  const [opinionsLoadedForumId, setOpinionsLoadedForumId] = useState(null);
 
   const [homePosts, setHomePosts] = useState([]);
   const [homePostsError, setHomePostsError] = useState(null);
@@ -80,13 +88,18 @@ export default function useForumsRepositoryData({ activeForumId, searchQuery = "
   const resolvedForumId = activeForum?.id ?? null;
   // Derived (not a state flag) so the very first render after the forum id is
   // known already reports loading, instead of flashing an empty list.
-  const isLoadingForumPosts = Boolean(resolvedForumId) && loadedPostsForumId !== resolvedForumId;
-  // One loading phase for the whole forum detail (forum + its first posts), so
-  // the page appears once, complete, instead of loading in two steps.
+  const shownForumTab = activeForumTab || "opinions";
+  const wantsNews = Boolean(resolvedForumId) && shownForumTab === "news";
+  const wantsOpinions = Boolean(resolvedForumId) && shownForumTab === "opinions";
+  const isLoadingForumPosts =
+    (wantsNews && newsLoadedForumId !== resolvedForumId) ||
+    (wantsOpinions && opinionsLoadedForumId !== resolvedForumId);
+  // Only the forum itself gates the page; each tab shows its own loading state,
+  // so switching tabs never replaces the whole detail.
   const isResolvingActiveForum =
     Boolean(activeForumId) &&
-    ((!activeForum && (isLoadingForums || isFetchingForum || needsForumFetch)) ||
-      (Boolean(activeForum) && isLoadingForumPosts));
+    !activeForum &&
+    (isLoadingForums || isFetchingForum || needsForumFetch);
 
   useEffect(() => {
     let isActive = true;
@@ -205,27 +218,26 @@ export default function useForumsRepositoryData({ activeForumId, searchQuery = "
   }, []);
 
   useEffect(() => {
-    if (!resolvedForumId) {
-      setForumPosts([]);
-      setForumOpinions([]);
-      setForumPostsError(null);
-      setLoadedPostsForumId(null);
+    // A different forum starts from scratch.
+    setForumPosts([]);
+    setForumOpinions([]);
+    setForumPostsError(null);
+    setNewsLoadedForumId(null);
+    setOpinionsLoadedForumId(null);
+  }, [resolvedForumId]);
+
+  useEffect(() => {
+    if (!wantsNews || newsLoadedForumId === resolvedForumId) {
       return undefined;
     }
 
     let isActive = true;
 
-    Promise.all([
-      listForumPosts(resolvedForumId, { types: ["news"] }),
-      listForumPosts(resolvedForumId, { types: ["opinion"] }),
-    ])
-      .then(([newsPage, opinionPage]) => {
-        if (!isActive) {
-          return;
+    listForumPosts(resolvedForumId, { types: ["news"] })
+      .then((page) => {
+        if (isActive) {
+          setForumPosts(page.items);
         }
-
-        setForumPosts(newsPage.items);
-        setForumOpinions(opinionPage.items);
       })
       .catch((error) => {
         if (isActive) {
@@ -234,14 +246,43 @@ export default function useForumsRepositoryData({ activeForumId, searchQuery = "
       })
       .finally(() => {
         if (isActive) {
-          setLoadedPostsForumId(resolvedForumId);
+          setNewsLoadedForumId(resolvedForumId);
         }
       });
 
     return () => {
       isActive = false;
     };
-  }, [resolvedForumId]);
+  }, [newsLoadedForumId, resolvedForumId, wantsNews]);
+
+  useEffect(() => {
+    if (!wantsOpinions || opinionsLoadedForumId === resolvedForumId) {
+      return undefined;
+    }
+
+    let isActive = true;
+
+    listForumPosts(resolvedForumId, { types: ["opinion"] })
+      .then((page) => {
+        if (isActive) {
+          setForumOpinions(page.items);
+        }
+      })
+      .catch((error) => {
+        if (isActive) {
+          setForumPostsError(error ?? new Error("Unable to load forum posts"));
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setOpinionsLoadedForumId(resolvedForumId);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [opinionsLoadedForumId, resolvedForumId, wantsOpinions]);
 
   return {
     forums,

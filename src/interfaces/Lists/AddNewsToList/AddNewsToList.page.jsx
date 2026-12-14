@@ -107,7 +107,7 @@ export default function AddNewsToListView({
 
   const queryLabel = isSearchMode
     ? t("search.showingResults", { query: submittedQuery }, `Showing results for "${submittedQuery}"`)
-    : t("lists.showingProfilePosts", {}, "Showing posts from your profile");
+    : t("lists.showingProfilePosts", {}, "Showing your profile posts");
 
   return (
     <section className={styles.searchResults} aria-label={t("lists.addNewsAria", {}, "Add news to a list")}>
@@ -155,7 +155,7 @@ export default function AddNewsToListView({
             </div>
 
             <TabsNav
-              ariaLabel={t("search.filterResults", {}, "Filtrar resultados")}
+              ariaLabel={t("search.filterResults", {}, "Filter results")}
               className={styles.resultsNav}
               tabs={localizedTabs}
               activeTab={activeTab}
@@ -175,7 +175,7 @@ export default function AddNewsToListView({
               />
             </section>
           ) : (
-            <p className={styles.emptyState}>{t("search.noResults", {}, "No posts to show yet.")}</p>
+            <p className={styles.emptyState}>{t("search.noResults", {}, "No results available in this tab yet.")}</p>
           )}
         </div>
       </div>

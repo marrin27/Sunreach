@@ -44,7 +44,7 @@ export default function PostItemSecondaryMenu({
               id: `forum-report-${type}`,
               icon: "fa-solid fa-triangle-exclamation",
               labelKey: "secondaryMenu.reportForumViolation",
-              label: t("secondaryMenu.reportForumViolation", {}, "Report forum rules violation"),
+              label: t("secondaryMenu.reportForumViolation", {}, "Report forum rule violation"),
               onClick: () => onReportToForum(item),
             },
           ]
@@ -55,7 +55,7 @@ export default function PostItemSecondaryMenu({
               id: `moderate-${type}`,
               icon: "fa-solid fa-gavel",
               labelKey: "secondaryMenu.applyModeration",
-              label: t("secondaryMenu.applyModeration", {}, "Apply moderation action"),
+              label: t("secondaryMenu.applyModeration", {}, "Apply moderation measure"),
               pending: true,
             },
           ]

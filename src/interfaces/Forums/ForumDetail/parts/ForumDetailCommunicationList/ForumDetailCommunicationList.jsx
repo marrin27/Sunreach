@@ -24,7 +24,7 @@ export function ForumDetailCommunicationList({ items, onSelectItem }) {
             <div className={styles.newsItem}>
               <span className={styles.newsTitle}>{item.title}</span>
               <span className={styles.newsCount}>
-                {t("forums.communicationCount", { count: formatNumber(item.opinionCount) }, "{{count}} comunicaciones")} · {item.relativeDateLabel}
+                {t("forums.communicationCount", { count: formatNumber(item.opinionCount), pluralCount: Number(item.opinionCount) }, "{{count}} communications")} · {item.relativeDateLabel}
               </span>
             </div>
           </button>

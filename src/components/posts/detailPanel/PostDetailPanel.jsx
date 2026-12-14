@@ -234,8 +234,8 @@ export function PostDetailPanel({
   const renderReactionButtons = ({ reaction, onLike, onDislike }) => (
     <>
       <PostCommentActionButton
-        label={t("post.actions.like", {}, "Me gusta")}
-        title={t("post.actions.like", {}, "Me gusta")}
+        label={t("post.actions.like", {}, "Like")}
+        title={t("post.actions.like", {}, "Like")}
         icon="fa-regular fa-thumbs-up"
         activeIcon="fa-solid fa-thumbs-up"
         count={reaction?.likes ?? 0}
@@ -243,8 +243,8 @@ export function PostDetailPanel({
         onClick={onLike}
       />
       <PostCommentActionButton
-        label={t("post.actions.dislike", {}, "No me gusta")}
-        title={t("post.actions.dislike", {}, "No me gusta")}
+        label={t("post.actions.dislike", {}, "Dislike")}
+        title={t("post.actions.dislike", {}, "Dislike")}
         icon="fa-regular fa-thumbs-down"
         activeIcon="fa-solid fa-thumbs-down"
         count={reaction?.dislikes ?? 0}

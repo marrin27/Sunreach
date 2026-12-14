@@ -1,6 +1,8 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { createContext, useContext } from "react";
 import PostComposerModal from "@/components/modals/PostComposerModal";
+import { useAuthenticatedUser } from "@/application/auth/useAuthenticatedUser";
+import { useJoinedForums } from "@/features/forums";
 
 const AppComposerContext = createContext(null);
 
@@ -20,8 +22,18 @@ const AppComposerContext = createContext(null);
 export function AppComposerProvider({ children, currentUser, onPublish }) {
   const [isComposerOpen, setIsComposerOpen] = useState(false);
   const [composerPreset, setComposerPreset] = useState(null);
-  const [availableForums, setAvailableForums] = useState([]);
   const [forumContext, setForumContext] = useState(null);
+  const authenticatedUser = useAuthenticatedUser();
+  const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "");
+  // Audience options are the forums the user belongs to; fetched when the composer opens.
+  const { forums: availableForums } = useJoinedForums({ enabled: isComposerOpen });
+
+  // A different account must not inherit the previous draft context or audiences.
+  useEffect(() => {
+    setIsComposerOpen(false);
+    setComposerPreset(null);
+    setForumContext(null);
+  }, [authenticatedUserId]);
 
   const openComposer = useCallback((preset = null) => {
     setComposerPreset(preset ?? null);
@@ -48,7 +60,6 @@ export function AppComposerProvider({ children, currentUser, onPublish }) {
       openComposer,
       closeComposer,
       publishComposer,
-      setAvailableForums,
       setForumContext,
     }),
     [

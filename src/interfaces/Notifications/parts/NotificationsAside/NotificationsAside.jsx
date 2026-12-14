@@ -37,7 +37,7 @@ export default function NotificationsAside({
         onAction: () => onNavigate(NAV_DESTINATIONS.EXPLORE),
       }}
       sources={{
-        title: t("notifications.sourcesTitle", {}, "Sources that keep you up to date"),
+        title: t("notifications.sourcesTitle", {}, "Sources keeping you updated"),
         titleId: "notifications-featured-sources",
         items: notificationSources,
         headerActionLabel: t("notifications.manageLists", {}, "Manage lists"),

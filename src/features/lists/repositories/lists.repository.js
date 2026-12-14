@@ -122,6 +122,54 @@ export async function listListsOverview() {
 }
 
 /**
+ * Loads one list's metadata (`GET /lists/{listId}`).
+ *
+ * Lets the interface open a public list that is neither the user's own nor
+ * saved, for example one reached from another user's profile.
+ *
+ * @param {string} listId - Backend list id.
+ * @returns {Promise<Object|null>} Normalized list, or null without an id.
+ * @throws {Error} When the payload violates the list contract.
+ */
+export async function getListById(listId) {
+  const safeListId = String(listId ?? "").trim();
+  if (!safeListId) {
+    return null;
+  }
+
+  const payload = await http.get(`/lists/${encodeURIComponent(safeListId)}`);
+  if (!isObjectPayload(payload) || !isListPayload(payload)) {
+    throw new Error("Invalid API response");
+  }
+
+  return mapApiList(payload);
+}
+
+/**
+ * Loads the public lists created by a user (`GET /users/{userId}/lists`).
+ *
+ * Feeds the Lists tab of a profile. Private lists never come back, whoever
+ * asks.
+ *
+ * @param {string} userIdOrHandle - Backend user id or public handle.
+ * @returns {Promise<Array<Object>>} Lists normalized for the interface.
+ * @throws {Error} When the payload violates the list contract.
+ */
+export async function listPublicListsByUser(userIdOrHandle) {
+  const safeUserId = String(userIdOrHandle ?? "").trim();
+  if (!safeUserId) {
+    return [];
+  }
+
+  const payload = await http.get(`/users/${encodeURIComponent(safeUserId)}/lists`);
+  if (!isObjectPayload(payload) || !isArrayPayload(payload.items) || !payload.items.every(isListPayload)) {
+    throw new Error("Invalid API response");
+  }
+
+  return payload.items.map(mapApiList);
+}
+
+/**
  * Retrieves one page of posts belonging to a list.
  *
  * @param {string} listId - Backend identifier or route id.

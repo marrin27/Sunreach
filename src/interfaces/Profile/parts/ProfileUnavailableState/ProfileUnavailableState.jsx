@@ -70,8 +70,8 @@ export default function ProfileUnavailableState({
           </span>
           <h2 className={styles.stateTitle}>
             {isPermanentlyNotFound
-              ? t("profile.notFoundTitle", {}, "This user doesn't exist")
-              : t("profile.loadErrorTitle", {}, "The profile couldn't be loaded")}
+              ? t("profile.notFoundTitle", {}, "This profile doesn't exist")
+              : t("profile.loadErrorTitle", {}, "Couldn't load this profile")}
           </h2>
           <p className={styles.stateDescription}>
             {isPermanentlyNotFound

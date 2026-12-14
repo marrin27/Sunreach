@@ -22,8 +22,8 @@ export default function NewsResultsList({
 }) {
   const { t } = useI18n();
   return (
-    <section aria-label={t("search.relatedPostsLabel", {}, "Publicaciones relacionadas")}>
-      <h2 className={styles.sectionTitle}>{t("search.posts", {}, "Publicaciones")}</h2>
+    <section aria-label={t("search.relatedPostsLabel", {}, "Related posts")}>
+      <h2 className={styles.sectionTitle}>{t("search.posts", {}, "Posts")}</h2>
       <PostItemList
         type={POST_ITEM_TYPE.news}
         items={news}

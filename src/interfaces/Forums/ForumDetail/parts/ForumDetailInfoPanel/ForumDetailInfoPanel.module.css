@@ -42,7 +42,7 @@
 }
 
 .detailMetaInfoItem i {
-  color: var(--color-static-white);
+  color: var(--muted-text);
 }
 
 .entityProfile {

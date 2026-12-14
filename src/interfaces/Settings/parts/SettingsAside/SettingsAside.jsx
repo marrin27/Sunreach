@@ -26,13 +26,13 @@ export default function SettingsAside({
     <StandardAside
       search={{ onSubmit: onAsideSearchSubmit }}
       trend={{
-        title: t("settings.trendsTitle", {}, "Trends you follow"),
+        title: t("settings.trendsTitle", {}, "Neighborhood trends"),
         titleId: "settings-trends-title",
         items: topExploreTrends,
         onAction: () => onNavigate(NAV_DESTINATIONS.EXPLORE),
       }}
       sources={{
-        title: t("settings.featuredSourcesTitle", {}, "Featured Sources"),
+        title: t("settings.featuredSourcesTitle", {}, "Featured sources"),
         titleId: "settings-featured-sources-title",
         items: featuredSources,
         error: featuredSourcesError,

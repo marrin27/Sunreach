@@ -5,6 +5,7 @@ import { usePostInteraction } from "@/components/posts/contexts";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
+import { listPublicListsByUser } from "@/features/lists/repositories/lists.repository";
 import { getListDisplayName } from "@/features/lists/model/listFormatting";
 import { fetchProfileTimelinePage } from "../../../feature-data/profile.timeline.api";
 import { createProfilePostBehaviorContract } from "../../../adapters/ProfilePostAdapter";
@@ -30,8 +31,8 @@ function mergeUnique(items, nextItems) {
  *
  * The news timeline starts from the profile's `recentNews` preview and is
  * completed with `GET /users/{userId}/posts`; the opinions tab loads its own
- * opinion page on demand. Lists of other users have no backend endpoint yet, so
- * they render empty in real mode instead of leaking mock lists.
+ * opinion page on demand. The lists tab of someone else's profile loads that
+ * user's public lists on demand; the own profile keeps using the user's lists.
  *
  * @param {Object} options - Timeline controller inputs.
  * @param {Object} options.profile - Current profile entity.
@@ -50,13 +51,14 @@ export default function useProfileTimelineController({
   onRememberState,
 }) {
   const { openPostDetail } = usePostInteraction();
-  const { lists: savedLists, saveList } = useUserLists();
+  const { lists: savedLists, saveList, unsaveList } = useUserLists();
   const { t } = useI18n();
   const { showFeedback } = useFeedback();
 
   const normalizedUserHandle = profile?.handle?.toLowerCase() ?? "";
   const normalizedProfileUserId = String(profileUserId ?? "").trim();
-  const profileKey = `${normalizedProfileUserId || normalizedUserHandle}`;
+  const publicListsLookupKey = normalizedProfileUserId || normalizedUserHandle;
+  const profileKey = publicListsLookupKey;
   const isOwnProfile =
     typeof explicitIsOwnProfile === "boolean"
       ? explicitIsOwnProfile
@@ -76,6 +78,12 @@ export default function useProfileTimelineController({
   const opinionsLoadedRef = useRef(false);
   const [opinionsLoaded, setOpinionsLoaded] = useState(false);
 
+  const [publicLists, setPublicLists] = useState([]);
+  const [listsError, setListsError] = useState(null);
+  const [isLoadingLists, setIsLoadingLists] = useState(false);
+  const listsLoadedRef = useRef(false);
+  const [listsLoaded, setListsLoaded] = useState(false);
+
   useEffect(() => {
     setTimelineEntries(Array.isArray(profile?.timeline) ? profile.timeline : []);
     setTimelineCursor(null);
@@ -85,6 +93,10 @@ export default function useProfileTimelineController({
     setOpinionsError(null);
     opinionsLoadedRef.current = false;
     setOpinionsLoaded(false);
+    setPublicLists([]);
+    setListsError(null);
+    listsLoadedRef.current = false;
+    setListsLoaded(false);
   }, [profile?.hasMoreNews, profile.timeline, profileKey]);
 
   const loadMoreTimeline = useCallback(async () => {
@@ -145,6 +157,42 @@ export default function useProfileTimelineController({
     };
   }, [activeTab, normalizedProfileUserId, profileKey]);
 
+  const shouldLoadPublicLists = activeTab === "lists" && !isOwnProfile;
+
+  useEffect(() => {
+    if (!shouldLoadPublicLists || !publicListsLookupKey || listsLoadedRef.current) {
+      return undefined;
+    }
+
+    let isActive = true;
+    listsLoadedRef.current = true;
+    setIsLoadingLists(true);
+
+    listPublicListsByUser(publicListsLookupKey)
+      .then((lists) => {
+        if (isActive) {
+          setPublicLists(lists);
+        }
+      })
+      .catch((error) => {
+        if (isActive) {
+          setListsError(error ?? new Error("Unable to load lists"));
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setIsLoadingLists(false);
+          setListsLoaded(true);
+        }
+      });
+
+    return () => {
+      isActive = false;
+      // A cancelled request must be allowed to run again on the next visit.
+      listsLoadedRef.current = false;
+    };
+  }, [profileKey, publicListsLookupKey, shouldLoadPublicLists]);
+
   const profileOpinions = useMemo(() => {
     return normalizedProfileUserId ? opinionEntries : [];
   }, [normalizedProfileUserId, opinionEntries]);
@@ -154,8 +202,8 @@ export default function useProfileTimelineController({
       return savedLists.filter((list) => list.createdBy?.isCurrentUser);
     }
 
-    return [];
-  }, [isOwnProfile, savedLists]);
+    return publicLists;
+  }, [isOwnProfile, publicLists, savedLists]);
 
   const buildProfileRouteContext = useCallback(
     (entry) => {
@@ -211,7 +259,8 @@ export default function useProfileTimelineController({
   );
 
   const savedListIds = useMemo(
-    () => new Set(savedLists.map((list) => list.id)),
+    // Lists only loaded to be viewed (`isExternal`) are not saved.
+    () => new Set(savedLists.filter((list) => !list.isExternal).map((list) => list.id)),
     [savedLists]
   );
 
@@ -223,6 +272,18 @@ export default function useProfileTimelineController({
       }
 
       if (savedListIds.has(list.id)) {
+        try {
+          await unsaveList(list.id);
+          showFeedback({
+            message: t(
+              "lists.feedback.removedSaved",
+              { name: getListDisplayName(list, t) },
+              `List "${getListDisplayName(list, t)}" removed from saved`
+            ),
+          });
+        } catch {
+          showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
+        }
         return;
       }
 
@@ -241,7 +302,7 @@ export default function useProfileTimelineController({
         console.error("Public list could not be saved", error);
       }
     },
-    [saveList, savedListIds, showFeedback, t]
+    [saveList, savedListIds, showFeedback, t, unsaveList]
   );
 
   return {
@@ -258,6 +319,11 @@ export default function useProfileTimelineController({
       isLoadingOpinions ||
       (activeTab === "opinions" && Boolean(normalizedProfileUserId) && !opinionsLoaded),
     opinionsError,
+    // Derived so the first render of the lists tab already reports loading.
+    isLoadingLists:
+      isLoadingLists ||
+      (shouldLoadPublicLists && Boolean(publicListsLookupKey) && !listsLoaded && !listsError),
+    listsError,
     loadMoreTimeline,
     profileNewsPostBehaviorContract,
     profileOpinionPostBehaviorContract,

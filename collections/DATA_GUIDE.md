@@ -1,6 +1,6 @@
 # Collections Data Guide
 
-The `collections/` directory contains the canonical Mongo-style JSON datasets of Sunreach. When both backend and frontend repositories carry a copy, keep the collections and guides in sync when data is regenerated.
+The `collections/` directory contains the checked-in Mongo-style JSON seed datasets of Sunreach. They describe the seed snapshot, not necessarily the currently running backend database. When both backend and frontend repositories carry a copy, keep the collections and guides in sync when data is regenerated.
 
 - **Backend:** `scripts/seed_database.py` loads supported files into MongoDB.
 - **Frontend:** the application never reads these files. UI code must not import collection JSON; it only sees the data through the backend API. The directory is kept here so the example data and its generators travel with both repositories.
@@ -13,7 +13,7 @@ This directory is data, not application documentation. General project documenta
 generators  ->  collections/*.json  ->  seed_database.py  ->  MongoDB  ->  backend API  ->  frontend
 ```
 
-- `collections/` stores canonical documents and relationships.
+- `collections/` stores seed documents and relationships.
 - The filename is the collection name (`users.json` becomes the `users` collection).
 - The backend seed script loads only its supported collection names, in dependency order.
 
@@ -113,6 +113,7 @@ The asset files must also exist in the backend media directory, `MEDIA_FILES_DIR
 
 ## Known Limitations
 
+- The checked-in follow relationships are not a live-state guarantee. In the authenticated local API check on 2026-12-14, Forumeggplant had five follow records here (four targeting active users and one targeting inactive Forumheartbeat), but both `GET /api/v1/users` and `GET /api/v1/users/following` returned `count: 1` with only Communitymidwife. The frontend consumes the API `items`; it does not read `follows.json`. Recheck the live database and backend follow query when this mismatch persists, and revisit this note after the backend data is reconciled or reseeded.
 - `users.stats` (`following`, `followers`, `posts`, `forumMemberships`) is a synthetic figure, not derived from follows, posts or memberships; likewise `posts.stats`. `stats.posts` is the total number of published posts (news and opinions).
 - Regenerating any collection gives new random `_id`s: regenerate and re-import the dependent collections together.
 - Argon2 salts are random, so `passwordHash` values change on every run, even with `SEED`.

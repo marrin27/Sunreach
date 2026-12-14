@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from "react";
 
 import useComposerState from "./useComposerState";
+import { useJoinedForums } from "@/features/forums";
 import { createNews, createOpinion, getCurrentUser, publishHomeComposerDraft } from "../feature-data";
 /**
  * Owns Home composer visibility, presets, forum targets, and publish behavior.
@@ -27,9 +28,18 @@ export default function useHomeComposer({
   composerPresetPost,
   appendPublishedNews,
 }) {
-  // Forum publishing targets need the joined-forums list; they are wired to
-  // `GET /forums` in a later step, so the composer offers none for now.
-  const availableForumTargets = useMemo(() => [], []);
+  // Audience options are the forums the user belongs to (banner and title only).
+  const { forums: joinedForums } = useJoinedForums({ enabled: true });
+  const availableForumTargets = useMemo(
+    () =>
+      joinedForums.map((forum) => ({
+        id: forum.id,
+        title: forum.title,
+        bannerUrl: forum.bannerUrl ?? null,
+        bannerAlt: forum.bannerAlt ?? forum.title,
+      })),
+    [joinedForums]
+  );
 
   const handlePublishNews = useCallback(
     async (payload) => {

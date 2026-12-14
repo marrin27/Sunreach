@@ -1,5 +1,6 @@
 ﻿import { buildPathWithQuery, resolveSafeReturnPath } from "@/application/routing/query";
 import { ROUTE_PATHS } from "@/application/routing/paths";
+import { runSessionResets } from "@/application/auth/sessionScope";
 
 /**
  * Exported shared constant used by frontend consumers.
@@ -105,6 +106,29 @@ function normalizeAuthUser(user) {
   return user;
 }
 
+function resolveAuthUserId(user) {
+  return normalizeSessionValue(user?.id ?? user?._id);
+}
+
+/**
+ * Drops per-user state when a different account takes over the session.
+ *
+ * Going from no user to a user is a plain login: logout already reset
+ * everything. Only a direct switch between two known accounts needs it here.
+ *
+ * @param {object|null} previousUser User stored before the change.
+ * @param {object|null} nextUser User about to be stored.
+ * @returns {void}
+ */
+function resetSessionStateOnUserChange(previousUser, nextUser) {
+  const previousId = resolveAuthUserId(previousUser);
+  const nextId = resolveAuthUserId(nextUser);
+
+  if (previousId && nextId && previousId !== nextId) {
+    runSessionResets();
+  }
+}
+
 /**
  * Persists the authenticated access token and user snapshot in memory.
  *
@@ -124,7 +148,9 @@ export function persistClientAuthSession(session = {}) {
   AUTH_STATE.accessToken = accessToken;
 
   if (session.user !== undefined) {
-    AUTH_STATE.user = normalizeAuthUser(session.user);
+    const nextUser = normalizeAuthUser(session.user);
+    resetSessionStateOnUserChange(AUTH_STATE.user, nextUser);
+    AUTH_STATE.user = nextUser;
   }
   notifyAuthSubscribers();
 }
@@ -149,7 +175,9 @@ export function persistClientAuthToken(token, {user = null } = {}) {
  * @returns {void}
  */
 export function persistClientAuthUser(user) {
-  AUTH_STATE.user = normalizeAuthUser(user);
+  const nextUser = normalizeAuthUser(user);
+  resetSessionStateOnUserChange(AUTH_STATE.user, nextUser);
+  AUTH_STATE.user = nextUser;
   notifyAuthSubscribers();
 }
 
@@ -159,8 +187,12 @@ export function persistClientAuthUser(user) {
  * @returns {void}
  */
 export function clearClientAuthSession() {
+  const hadUser = Boolean(resolveAuthUserId(AUTH_STATE.user));
   AUTH_STATE.accessToken = "";
   AUTH_STATE.user = null;
+  if (hadUser) {
+    runSessionResets();
+  }
   notifyAuthSubscribers();
 }
 

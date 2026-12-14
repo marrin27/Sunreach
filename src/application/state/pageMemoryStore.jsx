@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useMemo, useRef } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from "react";
+import { registerSessionReset } from "@/application/auth/sessionScope";
 
 const PageMemoryContext = createContext(null);
 
@@ -14,6 +15,15 @@ const PageMemoryContext = createContext(null);
  */
 export function PageMemoryProvider({ children }) {
   const memoryRef = useRef({});
+
+  // Remembered scroll positions and tabs belong to the previous account.
+  useEffect(
+    () =>
+      registerSessionReset(() => {
+        memoryRef.current = {};
+      }),
+    []
+  );
 
   const getPageMemory = useCallback((pageKey, fallback = {}) => memoryRef.current[pageKey] ?? fallback, []);
 

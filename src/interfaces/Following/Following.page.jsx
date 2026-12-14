@@ -94,7 +94,7 @@ export default function FollowingPage() {
         <ConfirmationDialog
           isOpen={detailActions.isUnfollowConfirmOpen}
           title={t("profile.unfollowTitle", { name: detailActions.pendingUnfollowUser?.displayName ?? "" }, "Unfollow {{name}}")}
-          description={t("profile.unfollowDescription", {}, "This action will stop notifications and featured activity from this profile from appearing in your post. You can follow it again at any time from its profile page.")}
+          description={t("profile.unfollowDescription", {}, "This will stop alerts and featured activity from this profile on your home. You can follow again anytime from here.")}
           confirmLabel={t("profile.unfollow", {}, "Unfollow")}
           cancelLabel={t("buttons.cancel", {}, "Cancel")}
           onCancel={detailActions.cancelUnfollowConfirm}

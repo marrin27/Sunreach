@@ -34,9 +34,9 @@ export default function ForumsAside({
       search={{ onSubmit: onAsideSearchSubmit }}
       betweenSearchAndTrend={
         activeForumRules.length ? (
-          <section className={styles.forumRulesCard} aria-label={t("forums.rulesCardLabel", {}, "Normas del forum")}>
+          <section className={styles.forumRulesCard} aria-label={t("forums.rulesCardLabel", {}, "Forum rules")}>
             <div className={styles.forumRulesCardHeader}>
-              <h2 className={styles.forumRulesCardTitle}>{t("forum.rules", {}, "Normas")}</h2>
+              <h2 className={styles.forumRulesCardTitle}>{t("forum.rules", {}, "Rules")}</h2>
             </div>
             <ol className={styles.forumRulesList}>
               {activeForumRules.map((rule, index) => (
@@ -48,7 +48,7 @@ export default function ForumsAside({
       }
       trend={{ title: t("forums.trendsTitle", {}, "Trends"), items: topExploreTrends }}
       sources={{
-        title: t("forums.featuredSourcesTitle", {}, "Fuentes destacadas"),
+        title: t("forums.featuredSourcesTitle", {}, "Featured sources"),
         titleId: "forums-featured-sources-title",
         items: featuredSources,
         error: featuredSourcesError,

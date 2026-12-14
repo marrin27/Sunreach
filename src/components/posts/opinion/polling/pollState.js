@@ -1,3 +1,4 @@
+import { registerSessionReset } from "@/application/auth/sessionScope";
 import { formatNumber } from "@/utils/numbers";
 
 /**
@@ -191,7 +192,7 @@ export const getPollTimeStatus = (
   }
 
   if (now >= endsAtTime) {
-    return { isClosed: true, label: t("post.pollStatusClosed", {}, "Encuesta finalizada") };
+    return { isClosed: true, label: t("post.pollStatusClosed", {}, "Poll closed") };
   }
 
   return {
@@ -199,7 +200,7 @@ export const getPollTimeStatus = (
     label: t(
       "post.pollStatusRemaining",
       { time: formatRemainingTime(endsAtTime - now) },
-      "{{time}} restantes"
+      "{{time}} remaining"
     ),
   };
 };
@@ -220,7 +221,7 @@ export const buildPollInfoLabel = ({
   allowMultiple,
   t = (_key, _params, fallback = "") => fallback,
 } = {}) => {
-  const votesLabel = t("post.pollVotes", { count: formatNumber(totalVotes) }, "{{count}} votos");
+  const votesLabel = t("post.pollVotes", { count: formatNumber(totalVotes), pluralCount: Number(totalVotes) }, "{{count}} votes");
   const responseLabel =
     allowMultiple === undefined
       ? ""
@@ -248,6 +249,12 @@ const pollStateStore = new Map();
  * @type {Map<string, Set<Function>>}
  */
 const pollListeners = new Map();
+
+// Selected options belong to the signed-in user and must not leak to the next one.
+registerSessionReset(() => {
+  pollStateStore.clear();
+  pollListeners.forEach((listeners) => listeners.forEach((listener) => listener()));
+});
 
 /**
  * Builds default poll state from options.

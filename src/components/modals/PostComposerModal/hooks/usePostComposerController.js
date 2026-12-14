@@ -115,10 +115,10 @@ export function usePostComposerController({
 
   const opinionTypeOptions = useMemo(() => {
     const options = [
-      { value: "default", label: t("composer.opinionTypes.default", {}, "Sin formato"), icon: "fa-regular fa-message" },
+      { value: "default", label: t("composer.opinionTypes.default", {}, "No format"), icon: "fa-regular fa-message" },
       { value: "ama", label: t("composer.opinionTypes.ama", {}, "AMA"), icon: "fa-solid fa-microphone-lines" },
       { value: "debate", label: t("composer.opinionTypes.debate", {}, "Debate"), icon: "fa-solid fa-scale-balanced" },
-      { value: "poll", label: t("composer.opinionTypes.poll", {}, "Encuesta"), icon: "fa-solid fa-square-poll-vertical" },
+      { value: "poll", label: t("composer.opinionTypes.poll", {}, "Poll"), icon: "fa-solid fa-square-poll-vertical" },
     ];
 
     return options;
@@ -501,12 +501,12 @@ export function usePostComposerController({
   const hasAvailableForums = Array.isArray(availableForums) && availableForums.length > 0;
   const forumSelectionLabel = useMemo(() => {
     if (!selectedForumIds.length) {
-      return t("composer.allAudiences", {}, "Todas");
+      return t("composer.allAudiences", {}, "All");
     }
 
     const selectedForum = availableForums.find((forum) => forum.id === selectedForumIds[0]);
 
-    return selectedForum?.title ?? t("composer.allAudiences", {}, "Todas");
+    return selectedForum?.title ?? t("composer.allAudiences", {}, "All");
   }, [availableForums, selectedForumIds, t]);
 
   const handleSelectForumTarget = useCallback(

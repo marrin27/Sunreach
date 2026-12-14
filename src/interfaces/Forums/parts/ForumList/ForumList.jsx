@@ -82,7 +82,7 @@ export default function ForumList({
                   </div>
                   <div className={styles.forumMembersRow}>
                     <p className={styles.forumMeta}>
-                      {t("forums.memberCount", { count: formatNumber(forum.memberCount) }, "{{count}} miembros")}
+                      {t("forums.memberCount", { count: formatNumber(forum.memberCount), pluralCount: Number(forum.memberCount) }, "{{count}} members")}
                     </p>
                     <div className={styles.memberAvatars} role="group">
                       {avatarMembers.map((member) => (

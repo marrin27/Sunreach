@@ -8,6 +8,38 @@ const FORUM_POSTS_PAGE_LIMIT = PAGE_LIMITS.forumPosts;
 const FORUM_LIST_LIMIT = PAGE_LIMITS.forumList;
 
 /**
+ * Maps a backend user summary to the profile shape the forum UI renders.
+ *
+ * @param {Object} user - Forum creator or member summary.
+ * @returns {Object} Profile with id, handle, display name and avatar.
+ */
+function mapForumUser(user = {}) {
+  return {
+    id: String(user.id ?? ""),
+    handle: user.handle ?? "",
+    displayName: user.displayName ?? user.handle ?? "",
+    avatarUrl: user.avatarUrl ?? null,
+  };
+}
+
+/**
+ * Maps a backend forum member to the member entity used by the forum UI.
+ *
+ * @param {Object} member - Member returned inside a forum response.
+ * @returns {Object} Member with role, join date and nested profile.
+ */
+function mapForumMember(member = {}) {
+  const profile = mapForumUser(member);
+
+  return {
+    handle: profile.handle,
+    role: member.role ?? "member",
+    memberSince: member.memberSince ?? null,
+    profile,
+  };
+}
+
+/**
  * Maps a backend forum summary to the Forums UI entity.
  *
  * The backend exposes identity, description, member count and the caller's
@@ -19,6 +51,7 @@ const FORUM_LIST_LIMIT = PAGE_LIMITS.forumList;
  */
 export function mapForumSummary(forum = {}) {
   const id = String(forum._id ?? forum.id ?? "");
+  const members = (Array.isArray(forum.members) ? forum.members : []).map(mapForumMember);
 
   return {
     id,
@@ -30,8 +63,14 @@ export function mapForumSummary(forum = {}) {
     bannerAlt: forum.bannerAlt ?? "",
     memberCount: Number(forum.memberCount ?? 0),
     isMember: Boolean(forum.isMember),
-    members: [],
-    rules: [],
+    myRole: forum.myRole ?? null,
+    createdAt: forum.createdAt ?? null,
+    createdBy: forum.createdBy ? mapForumUser(forum.createdBy) : null,
+    discussionCount: Number(forum.discussionCount ?? 0),
+    tabs: Array.isArray(forum.tabs) ? forum.tabs : [],
+    rules: Array.isArray(forum.rules) ? forum.rules : [],
+    bannedHandles: Array.isArray(forum.bannedHandles) ? forum.bannedHandles : [],
+    members,
   };
 }
 

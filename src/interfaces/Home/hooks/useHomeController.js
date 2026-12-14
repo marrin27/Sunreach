@@ -117,6 +117,8 @@ export default function useHomeController({
     activeForumPost: postState.activeForumPost,
     activeForumPostId: postState.activeForumPostId,
     postForumItems: postState.postForumItems,
+    isLoadingForumItems: postState.isLoadingForumItems,
+    isLoadingSubscriptions: postState.isLoadingSubscriptions,
     homePostNews: postState.homePostNews,
     featuredSources,
     featuredSourcesError,

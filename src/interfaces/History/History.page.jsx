@@ -72,7 +72,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
                 type={POST_ITEM_TYPE.news}
                 items={activeNews}
                 isLoading={isLoadingHistory}
-                emptyMessage={t("history.emptyNews", {}, "You haven't saved any posts here yet.")}
+                emptyMessage={t("history.emptyNews", {}, "You have not saved posts here yet.")}
                 emptyDescription={t("history.emptyDescriptionNews", {}, "Save posts while reading to build your personal news history.")}
                 emptyIcon="fa-regular fa-newspaper"
                 emptyIconLabel={t("history.emptyIconAria", {}, "History")}
@@ -111,7 +111,7 @@ export default function HistoryPage({ onNavigatePath } = {}) {
               <EmptyState
                 icon="fa-solid fa-tower-broadcast"
                 iconLabel={t("history.emptyIconAria", {}, "History")}
-                title={t("history.emptyDirect", {}, "Live streams will be available soon in this section.")}
+                title={t("history.emptyDirect", {}, "Live streams will be available in this section soon.")}
                 description={t("history.emptyDescriptionDirect", {}, "Follow live creators to catch their streams here.")}
                 actionLabel={t("history.exploreLive", {}, "Explore live")}
                 onAction={() => handleNavigate?.("Explore")}

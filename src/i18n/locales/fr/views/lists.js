@@ -8,6 +8,7 @@ const lists = {
   openList: "Ouvrir la liste {{name}}",
   removeSavedList: "Retirer la liste enregistrée",
   saveList: "Enregistrer la liste",
+  unsaveList: "Retirer la liste des enregistrées",
   openFullList: "Ouvrir la liste complète",
   noSavedPosts: "Aucun message enregistré pour l'instant",
   emptyGeneric: "Aucune liste à afficher.",

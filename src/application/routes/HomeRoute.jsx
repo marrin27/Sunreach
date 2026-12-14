@@ -20,7 +20,8 @@ export function HomeViewRouteView({ pathname, tab }) {
     <ScopedViewRoute
       component={HomePage}
       pageKey="home"
-      providerKey={() => pathname}
+      // The tab is not part of the key: switching Home tabs must not remount Home.
+      providerKey={() => "home"}
 scope={{
         routeKey: `home:${resolvedPostTab}`,
         initialActivePostTab: resolvedPostTab,

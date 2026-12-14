@@ -1,9 +1,16 @@
 ﻿import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
+import { useAuthenticatedUser } from "@/application/auth/useAuthenticatedUser";
+import { registerSessionReset } from "@/application/auth/sessionScope";
 import { listFeaturedSources } from "../repositories";
 
 const FeaturedSourcesContext = createContext(null);
 let featuredSourcesRequest;
+
+// Suggestions can depend on the signed-in user, so a new session refetches them.
+registerSessionReset(() => {
+  featuredSourcesRequest = undefined;
+});
 
 function loadFeaturedSourcesOnce() {
   if (!featuredSourcesRequest) {
@@ -17,10 +24,17 @@ function loadFeaturedSourcesOnce() {
  * @returns {*} Module-specific result.
  */
 export function FeaturedSourcesProvider({ children }) {
+  const currentUser = useAuthenticatedUser();
+  const currentUserId = String(currentUser?.id ?? currentUser?._id ?? "");
   const [state, setState] = useState({ featuredSources: [], error: false });
 
   useEffect(() => {
     let isActive = true;
+
+    setState({ featuredSources: [], error: false });
+    if (!currentUserId) {
+      return undefined;
+    }
 
     loadFeaturedSourcesOnce()
       .then((featuredSources) => {
@@ -38,7 +52,7 @@ export function FeaturedSourcesProvider({ children }) {
     return () => {
       isActive = false;
     };
-  }, []);
+  }, [currentUserId]);
 
   const value = useMemo(() => state, [state]);
 

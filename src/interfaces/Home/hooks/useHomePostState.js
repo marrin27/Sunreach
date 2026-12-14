@@ -17,6 +17,8 @@ import {
 import { listNewsPage } from "../feature-data/home.api";
 import { mergeUniquePageItems } from "@/features/posts/pagination";
 import { getInitials } from "@/utils/text";
+import { filterNewsByForum, useJoinedForums } from "@/features/forums";
+import { useAuthenticatedUser } from "@/application/auth/useAuthenticatedUser";
 
 /**
  * Owns Home post loading and derived post collections.
@@ -40,9 +42,17 @@ export default function useHomePostState({
 }) {
   const [userNewsCollection, setUserNewsCollection] = useState([]);
   const [forumNewsCollection, setForumNewsCollection] = useState([]);
-  const [isLoadingNews, setIsLoadingNews] = useState(true);
-  const [newsError, setNewsError] = useState(null);
+  // Each source (users, forums) loads once; switching tabs reuses what was loaded
+  // instead of reloading and flashing the loading state again.
+  const [loadedSources, setLoadedSources] = useState({});
+  const [newsErrors, setNewsErrors] = useState({});
+  const [reloadToken, setReloadToken] = useState(0);
+  const [isLoadingSubscriptions, setIsLoadingSubscriptions] = useState(true);
   const [followingUsers, setFollowingUsers] = useState([]);
+  const authenticatedUser = useAuthenticatedUser();
+  const { forums: joinedForums, isLoading: isLoadingForumItems } = useJoinedForums({
+    enabled: shouldRenderFullLayout,
+  });
   const [timeReference, setTimeReference] = useState(() => Date.now());
   const [activeSubscriptionId, setActiveSubscriptionId] = useState(null);
   const [activePostTab, setActivePostTab] = useState(normalizeHomePostTab(initialActivePostTab));
@@ -54,6 +64,9 @@ export default function useHomePostState({
     activePostTab === HOME_POST_TAB_IDS.forums ? "forums" : "users";
   const activeNewsCollection =
     activePostSource === "forums" ? forumNewsCollection : userNewsCollection;
+  const isLoadingNews = !loadedSources[activePostSource] && !newsErrors[activePostSource];
+  const newsError = newsErrors[activePostSource] ?? null;
+  const authenticatedUserId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "");
 
   const news = useMemo(
     () => activeNewsCollection.map((news) => decorateNews(news, timeReference)),
@@ -65,9 +78,32 @@ export default function useHomePostState({
     [forumNewsCollection, timeReference]
   );
 
+  // The Home "following" timeline also shows the user's own posts, and the
+  // filter bar can narrow it to them, so the user joins the followed profiles.
+  const feedUsers = useMemo(() => {
+    const ownId = String(authenticatedUser?.id ?? authenticatedUser?._id ?? "");
+    if (!ownId) {
+      return followingUsers;
+    }
+
+    const ownProfile = {
+      id: ownId,
+      handle: authenticatedUser.handle ?? null,
+      displayName: authenticatedUser.displayName ?? authenticatedUser.handle ?? "",
+      avatarUrl: authenticatedUser.avatarUrl ?? null,
+      hasUnseenContent: false,
+      isCurrentUser: true,
+    };
+
+    return [
+      ownProfile,
+      ...followingUsers.filter((profile) => String(profile?.id ?? "") !== ownId),
+    ];
+  }, [authenticatedUser, followingUsers]);
+
   const followingUserIndex = useMemo(
-    () => buildFollowingUserIndex(followingUsers),
-    [followingUsers]
+    () => buildFollowingUserIndex(feedUsers),
+    [feedUsers]
   );
 
   const userNewsFromFollowedUsers = useMemo(
@@ -79,8 +115,8 @@ export default function useHomePostState({
   );
 
   const subscriptions = useMemo(
-    () => buildSubscriptions(followingUsers),
-    [followingUsers]
+    () => buildSubscriptions(feedUsers),
+    [feedUsers]
   );
 
   const activeSubscription = useMemo(
@@ -99,28 +135,19 @@ export default function useHomePostState({
     [activeSubscriptionId, timeReference, userNewsFromFollowedUsers, followingUserIndex]
   );
 
-  const postForumItems = useMemo(() => {
-    const map = new Map();
-
-    forumNewsCollection.forEach((entry) => {
-      const forum = entry?.forum;
-      const id = String(forum?.id ?? forum?._id ?? forum?.routeSlug ?? "");
-      if (!id || map.has(id)) {
-        return;
-      }
-
-      const title = forum.title ?? forum.routeSlug ?? id;
-      map.set(id, {
-        id,
-        title,
-        displayName: title,
-        initials: getInitials(title),
+  // Built from the forums the user belongs to, not from the loaded posts: a
+  // forum without recent news must still be selectable.
+  const postForumItems = useMemo(
+    () =>
+      joinedForums.map((forum) => ({
+        id: String(forum.id),
+        title: forum.title,
+        displayName: forum.title,
+        initials: getInitials(forum.title),
         avatarUrl: forum.bannerUrl ?? null,
-      });
-    });
-
-    return Array.from(map.values());
-  }, [forumNewsCollection]);
+      })),
+    [joinedForums]
+  );
 
   const activeForumPost = useMemo(
     () => postForumItems.find((forum) => forum.id === activeForumPostId) ?? null,
@@ -128,14 +155,7 @@ export default function useHomePostState({
   );
 
   const homePostNews = useMemo(
-    () =>
-      activeForumPostId
-        ? forumNews.filter((entry) => {
-            const forum = entry?.forum;
-            const id = String(forum?.id ?? forum?._id ?? forum?.routeSlug ?? "");
-            return id === activeForumPostId;
-          })
-        : forumNews,
+    () => filterNewsByForum(forumNews, activeForumPostId),
     [activeForumPostId, forumNews]
   );
 
@@ -151,46 +171,68 @@ export default function useHomePostState({
     setActivePostTab(normalizeHomePostTab(initialActivePostTab));
   }, [initialActivePostTab, routeIdentity]);
 
+  // Followed profiles load once per session (not per tab), and the filter bar
+  // waits for them so it never shows a partial list that then grows.
   useEffect(() => {
     if (!shouldRenderFullLayout) {
       return undefined;
     }
 
     let isActive = true;
+    setIsLoadingSubscriptions(true);
 
-    const loadFollowingUsers = async () => {
-      try {
-        const profiles = await listFollowingUserSummaries();
-        if (!isActive) {
-          return;
+    listFollowingUserSummaries()
+      .then((profiles) => {
+        if (isActive) {
+          setFollowingUsers(Array.isArray(profiles) ? profiles : []);
         }
-
-        setFollowingUsers(Array.isArray(profiles) ? profiles : []);
-      } catch {
-        if (!isActive) {
-          return;
+      })
+      .catch(() => {
+        if (isActive) {
+          setFollowingUsers([]);
         }
+      })
+      .finally(() => {
+        if (isActive) {
+          setIsLoadingSubscriptions(false);
+        }
+      });
 
-        setFollowingUsers([]);
-      }
+    return () => {
+      isActive = false;
     };
+  }, [authenticatedUserId, reloadToken, shouldRenderFullLayout]);
 
-    const loadNews = async () => {
-      setIsLoadingNews(true);
-      setNewsError(null);
+  // Switching tab always loads that source again and hides what it showed before,
+  // so the user never sees the previous content replaced a moment later.
+  useEffect(() => {
+    if (!shouldRenderFullLayout) {
+      return undefined;
+    }
 
-      try {
-        const page = await listNewsPage({
-          source: activePostSource,
-          types: ["news"],
-          limit: HOME_LIMITS.newsPostMaxNews,
-        });
+    let isActive = true;
+    const source = activePostSource;
+
+    setLoadedSources((previous) => ({ ...previous, [source]: false }));
+    setNewsErrors((previous) => ({ ...previous, [source]: null }));
+    if (source === "forums") {
+      setForumNewsCollection([]);
+    } else {
+      setUserNewsCollection([]);
+    }
+
+    listNewsPage({
+      source,
+      types: ["news"],
+      limit: HOME_LIMITS.newsPostMaxNews,
+    })
+      .then((page) => {
         if (!isActive) {
           return;
         }
 
         const cappedData = page.items.slice(0, HOME_LIMITS.newsPostMaxNews);
-        if (activePostSource === "forums") {
+        if (source === "forums") {
           setForumNewsCollection(cappedData);
         } else {
           setUserNewsCollection(cappedData);
@@ -198,7 +240,7 @@ export default function useHomePostState({
 
         setPageStateBySource((previous) => ({
           ...previous,
-          [activePostSource]: {
+          [source]: {
             nextCursor: page.nextCursor,
             hasMore: page.hasMore,
             isLoadingMore: false,
@@ -206,30 +248,26 @@ export default function useHomePostState({
           },
         }));
 
+        setLoadedSources((previous) => ({ ...previous, [source]: true }));
         setTimeReference(Date.now());
-      } catch {
-        if (!isActive) {
-          return;
-        }
-
-        setNewsError("Could not load news. Please try again later.");
-      } finally {
-        // Ensure loading state is cleared only if still active
+      })
+      .catch(() => {
         if (isActive) {
-          setIsLoadingNews(false);
+          setNewsErrors((previous) => ({
+            ...previous,
+            [source]: "Could not load news. Please try again later.",
+          }));
         }
-      }
-    };
+      });
 
-    loadFollowingUsers();
-    loadNews();
-
-    // The repository is synchronous today, but the effect keeps the async guard
-    // because the Home contract already treats post loading as replaceable I/O.
     return () => {
       isActive = false;
     };
-  }, [activePostSource, shouldRenderFullLayout]);
+  }, [activePostSource, reloadToken, shouldRenderFullLayout]);
+
+  const reloadNews = useCallback(() => {
+    setReloadToken((token) => token + 1);
+  }, []);
 
   const activePageState = pageStateBySource[activePostSource] ?? null;
 
@@ -314,6 +352,9 @@ export default function useHomePostState({
     activeForumPost,
     activeForumPostId,
     postForumItems,
+    isLoadingForumItems,
+    isLoadingSubscriptions,
+    reloadNews,
     homePostNews,
     setActiveForumPostId,
     setActiveSubscriptionId,

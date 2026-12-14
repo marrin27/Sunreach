@@ -77,7 +77,7 @@ export default function ListDetailNews({
         ) : hasLoadError ? (
           <p role="alert">{t("lists.errors.postsLoadFailed", {}, "Could not load this list's posts.")}</p>
         ) : !hasNews ? (
-          <p className={styles.emptyListMessage}>{t("lists.emptyListDetail", {}, "You haven't saved any posts in this list yet.")}</p>
+          <p className={styles.emptyListMessage}>{t("lists.emptyListDetail", {}, "You haven't saved posts in this list yet.")}</p>
         ) : (
           <>
             {orderError ? (
@@ -91,7 +91,7 @@ export default function ListDetailNews({
                       <button
                         type="button"
                         disabled={index === 0}
-                        aria-label={t("lists.movePostUp", { name: item.text ?? "" }, "Move post up")}
+                        aria-label={t("lists.movePostUp", { name: item.text ?? "" }, "Move post up: {{name}}")}
                         onClick={() => handleMovePost(item, "up")}
                       >
                         <i className="fa-solid fa-arrow-up" aria-hidden="true"></i>
@@ -99,7 +99,7 @@ export default function ListDetailNews({
                       <button
                         type="button"
                         disabled={index === news.length - 1}
-                        aria-label={t("lists.movePostDown", { name: item.text ?? "" }, "Move post down")}
+                        aria-label={t("lists.movePostDown", { name: item.text ?? "" }, "Move post down: {{name}}")}
                         onClick={() => handleMovePost(item, "down")}
                       >
                         <i className="fa-solid fa-arrow-down" aria-hidden="true"></i>

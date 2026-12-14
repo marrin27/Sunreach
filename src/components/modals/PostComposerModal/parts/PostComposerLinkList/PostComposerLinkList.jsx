@@ -31,7 +31,7 @@ export default function PostComposerLinkList({ links, onRemove, canEdit = false 
               type="button"
               className={styles.composerRemoveLink}
               onClick={() => onRemove?.(item.id)}
-              aria-label={t("composer.removeLinkLabel", {}, "Quitar enlace")}
+              aria-label={t("composer.removeLinkLabel", {}, "Remove link")}
             >
               <i className="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>

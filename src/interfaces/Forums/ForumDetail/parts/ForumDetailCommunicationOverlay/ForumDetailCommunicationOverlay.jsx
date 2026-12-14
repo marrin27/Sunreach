@@ -25,15 +25,15 @@ export default function ForumDetailCommunicationOverlay({
       title={communicationItem.title}
       countLabel={t(
         "forums.communicationCount",
-        { count: formatNumber(communicationItem.opinionCount) },
-        "{{count}} comunicaciones"
+        { count: formatNumber(communicationItem.opinionCount), pluralCount: Number(communicationItem.opinionCount) },
+        "{{count}} communications"
       )}
       ariaLabel={t(
         "forums.groupedCommunications",
         { title: communicationItem.title },
-        "Comunicaciones agrupadas: {{title}}"
+        "Grouped communications: {{title}}"
       )}
-      backLabel={t("forums.backToCommunications", {}, "Volver a comunicaciones")}
+      backLabel={t("forums.backToCommunications", {}, "Back to communications")}
       onBack={onBack ?? (() => setSelectedCommunicationItemId?.(null))}
     >
       <PostProfileProvider onOpenProfile={resolvedOpenProfile}>

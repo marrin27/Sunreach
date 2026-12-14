@@ -98,6 +98,12 @@ export default function useForumsController({
   const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
   const [activeTopicFilter, setActiveTopicFilter] = useState(resolvedInitialActiveTopicFilter);
   const [activeForumPostId, setActiveForumPostId] = useState(null);
+  // Tab of the open forum; ForumDetail reports changes, the route re-seeds it.
+  const [activeForumDetailTab, setActiveForumDetailTab] = useState(resolvedInitialActiveForumTab);
+
+  useEffect(() => {
+    setActiveForumDetailTab(resolvedInitialActiveForumTab);
+  }, [activeForumId, resolvedInitialActiveForumTab]);
   const [, setForumContentVersion] = useState(0);
 
   const currentUserHandle = useMemo(() => normalizeUserHandle(getCurrentUser()?.handle), []);
@@ -149,6 +155,7 @@ export default function useForumsController({
     activeForumPostId,
     submittedSearchQuery,
     activeForumId,
+    activeForumTab: activeForumDetailTab,
   });
 
   useEffect(() => {
@@ -258,6 +265,8 @@ export default function useForumsController({
         return;
       }
 
+      setActiveForumDetailTab(forumTab);
+
       const targetPath = activeForum ? buildForumPath(activeForum.routeId ?? activeForum.id, forumTab) : null;
       if (targetPath) {
         onNavigatePath?.(targetPath);
@@ -350,14 +359,18 @@ const {
         onModerateMember: handleModerateMember,
         initialActiveTab: resolvedInitialActiveForumTab,
         onTabRouteChange: handleForumDetailTabRouteChange,
+        onActiveTabChange: setActiveForumDetailTab,
       }
     : null;
 
   const getCurrentRoleLabel = useCallback(
     (forum) => {
-      const role = forum?.members?.find(
-        (member) => normalizeUserHandle(member.handle) === currentUserHandle
-      )?.role;
+      // `myRole` comes from the backend: the members list is only a preview.
+      const role =
+        forum?.myRole ??
+        forum?.members?.find(
+          (member) => normalizeUserHandle(member.handle) === currentUserHandle
+        )?.role;
       return getForumRoleLabel(role, t);
     },
     [currentUserHandle, t]

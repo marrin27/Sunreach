@@ -22,3 +22,4 @@
 
 export * from "./repositories/index.js";
 export * from "./model/index.js";
+export { default as useJoinedForums } from "./hooks/useJoinedForums.js";

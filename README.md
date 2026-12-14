@@ -286,7 +286,7 @@ Key files:
 | `src/application/auth/authSession.js` | Client access-token read/persist/clear (session state, never `localStorage`). |
 | `src/components/users/Avatar/` | The single avatar component used by every surface. |
 | `src/components/feedback/PendingFeatureNotice/` | Inline notice for features whose backend endpoint does not exist yet. |
-| `collections/` | JSON seed fixtures kept only until they move to the backend repository (see `collections/DATA_GUIDE.md`); the frontend does not read them. |
+| `collections/` | JSON seed fixtures kept only until they move to the backend repository (see `collections/DATA_GUIDE.md`); they are not a live database mirror, and the frontend does not read them. |
 | `vite.config.mjs` | Vite config: `/api` proxy to backend, CSP headers, `@` path alias. |
 
 ---

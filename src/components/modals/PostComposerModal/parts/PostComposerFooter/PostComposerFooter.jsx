@@ -125,11 +125,11 @@ export default function PostComposerFooter(props) {
       {shouldRequireAttachments ? (
         <div className={styles.composerAttachmentFeedback}>
           <span className={styles.composerHelper}>
-            {t("composer.attachmentsRequired", {}, "Add at least one media resource or link.")}
+            {t("composer.attachmentsRequired", {}, "Add at least one media or link.")}
           </span>
           {activeEntry.attachmentError ? (
             <span className={styles.composerError} role="alert">
-              {t("composer.attachmentsRequiredError", {}, "Add at least one media resource or link. This field cannot be empty.")}
+              {t("composer.attachmentsRequiredError", {}, "Add at least one media or link. This field cannot be empty.")}
             </span>
           ) : null}
         </div>
@@ -186,7 +186,7 @@ export default function PostComposerFooter(props) {
           type="button"
           className={styles.composerAddPage}
           onClick={onAddPage}
-          title={t("composer.addPageTitle", {}, "Add a new page to this post")}
+          title={t("composer.addPageTitle", {}, "Add a new page to this news")}
           aria-label={t("composer.addPage", {}, "Add page")}
           aria-disabled={!canAddPage}
           disabled={!canAddPage}

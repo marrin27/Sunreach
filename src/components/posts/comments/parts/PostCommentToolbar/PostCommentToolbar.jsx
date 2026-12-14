@@ -47,10 +47,10 @@ export default function PostCommentToolbar({
         count={reply ? undefined : replyCount}
         label={
           reply
-            ? t("comments.replyToUser", { name: reply.displayName }, "Responder a {{name}}")
-            : t("comments.replyPlaceholder", {}, "Responder a este comment...")
+            ? t("comments.replyToUser", { name: reply.displayName }, "Reply to {{name}}")
+            : t("comments.replyPlaceholder", {}, "Reply to this comment...")
         }
-        title={reply ? t("comments.replyToUser", { name: reply.displayName }, "Responder a {{name}}") : undefined}
+        title={reply ? t("comments.replyToUser", { name: reply.displayName }, "Reply to {{name}}") : undefined}
         showCount={!reply}
         onClick={(event) => {
           event.stopPropagation();

@@ -56,7 +56,7 @@ export default function ListsModalHost({
       <ConfirmationDialog
         isOpen={isRemoveSavedConfirmOpen}
         title={t("lists.removeListTitle", { name: removeSavedConfirmList?.name ?? "" }, `Remove list "${removeSavedConfirmList?.name ?? ""}"`)}
-        description={t("lists.removeListDescription", {}, "This list will no longer appear in your saved collection. Are you sure you want to continue?")}
+        description={t("lists.removeListDescription", {}, "This list will stop appearing in your saved collection. Are you sure you want to continue?")}
         confirmLabel={t("buttons.remove", {}, "Remove")}
         cancelLabel={t("buttons.cancel", {}, "Cancel")}
         onCancel={cancelRemoveSavedConfirm}

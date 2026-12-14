@@ -101,7 +101,7 @@ const contextOpenProfile = usePostProfileAction();
     return null;
   }
 
-  const otherStanceOption = { id: "__stance-other__", label: t("post.pollOptions.other", {}, "Otra") };
+  const otherStanceOption = { id: "__stance-other__", label: t("post.pollOptions.other", {}, "Other") };
   const stanceSelectOptions = displayedPositions.length
     ? [...displayedPositions, otherStanceOption]
     : [];
@@ -163,7 +163,7 @@ const contextOpenProfile = usePostProfileAction();
                     const sanitized = sanitizeStanceDraft(event.target.value);
                     setStanceDraft(sanitized);
                   }}
-                  placeholder={t("post.pollOptions.other", {}, "Otra")}
+                  placeholder={t("post.pollOptions.other", {}, "Other")}
                   maxLength={30}
                 />
                 {stanceDraft ? (
@@ -217,14 +217,14 @@ const contextOpenProfile = usePostProfileAction();
     .join(" ");
 
   const panelTitle = isPoll
-    ? t("post.opinionTypes.poll", {}, "Encuesta")
+    ? t("post.opinionTypes.poll", {}, "Poll")
     : shouldUseStanceMode
     ? t("post.opinionTypes.debate", {}, "Debate")
     : isAma
     ? t("post.opinionTypes.ama", {}, "AMA")
     : t("post.opinionTypes.opinion", {}, "Opinion");
   const amaStatusDetail = isAma
-    ? t("post.amaQuestionsCount", { count: amaQuestions.length }, "{{count}} preguntas")
+    ? t("post.amaQuestionsCount", { count: amaQuestions.length }, "{{count}} questions")
     : "";
   const statusDetailLabel = isPoll
     ? pollInfoLabel

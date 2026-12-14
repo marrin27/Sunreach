@@ -3,11 +3,12 @@ import { useEffect, useMemo, useState } from "react";
 import styles from "./ListDetail.module.css";
 import { LIST_LIMITS } from "@/features/lists/model/listLimits";
 import { useI18n } from "@/i18n/I18nContext";
-import { useListDetailContext } from "../contexts/ListDetailContext";
-import { buildListMetaLabel, getListPermissions } from "../model/listPermissionsModel";
+import { useListDetailContext } from "./contexts/ListDetailContext";
+import { buildListMetaLabel, getListPermissions } from "@/features/lists/model/listPermissionsModel";
 import ListDetailHeader from "./parts/ListDetailHeader/ListDetailHeader";
 import ListDetailNews from "./parts/ListDetailNews/ListDetailNews";
 import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
+import { useFeedback } from "@/components/feedback/contexts";
 
 const API_SORT_BY_UI_SORT = {
   recent: "recent",
@@ -39,6 +40,7 @@ const UI_SORT_BY_API_SORT = {
  */
 export default function ListDetail({ list }) {
   const { t } = useI18n();
+  const { showFeedback } = useFeedback();
   const {
     onBack,
     postBehaviorContract,
@@ -55,6 +57,9 @@ export default function ListDetail({ list }) {
     listPostsLoadingId,
     listPostsErrorId,
     movePostInList,
+    lists,
+    saveList,
+    unsaveList,
   } = useUserLists();
 
   const listId = String(list?.id ?? "");
@@ -90,6 +95,21 @@ export default function ListDetail({ list }) {
   const metaLabel = buildListMetaLabel(list, t);
   const permissions = getListPermissions(list);
   const isMenuOpen = openMenuListId === list.id;
+  // Other users' public lists can be saved (or unsaved) from the detail header.
+  const canSaveList = list.visibility === "public" && !list.createdBy?.isCurrentUser;
+  const isListSaved =
+    canSaveList &&
+    lists.some((entry) => String(entry.id) === String(list.id) && !entry.isExternal);
+  const handleToggleSaveList = () => {
+    const request = isListSaved ? unsaveList(list.id) : saveList(list);
+    request.catch((error) => {
+      showFeedback({
+        message: t("lists.errors.actionFailed", {}, "The list action could not be completed."),
+      });
+      // eslint-disable-next-line no-console
+      console.error("Public list could not be saved", error);
+    });
+  };
 
   const descriptionParagraphs = (list.description || "")
     .split(/\n+/)
@@ -97,7 +117,7 @@ export default function ListDetail({ list }) {
     .filter(Boolean);
 
   return (
-    <section className={styles.detailMain} aria-label={t("lists.detailOf", { name: list.name }, `Detalle de ${list.name}`)}>
+    <section className={styles.detailMain} aria-label={t("lists.detailOf", { name: list.name }, `Details of ${list.name}`)}>
       <ListDetailHeader
         list={list}
         metaLabel={metaLabel}
@@ -109,6 +129,9 @@ export default function ListDetail({ list }) {
         onDeleteList={onDeleteList}
         onRemoveSavedList={onRemoveSavedList}
         onAddNewsToList={onAddNewsToList}
+        canSaveList={canSaveList}
+        isListSaved={isListSaved}
+        onToggleSaveList={handleToggleSaveList}
       />
 
       <div className={styles.detailBody}>

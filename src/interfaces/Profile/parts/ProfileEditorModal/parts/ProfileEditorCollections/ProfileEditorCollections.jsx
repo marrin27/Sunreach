@@ -70,7 +70,7 @@ export default function ProfileEditorCollections({
       </EditorField>
 
       <EditorField>
-        <EditorFieldHeader label={t("profile.highlights", {}, "Featured coverages")}>
+        <EditorFieldHeader label={t("profile.highlights", {}, "Featured coverage")}>
           <EditorAddButton
             onClick={collections.handleAddCoverTag}
             disabled={!collections.canAddMoreCoverTags}
@@ -83,7 +83,7 @@ export default function ProfileEditorCollections({
       <div className={styles.coverTagEditor}>
         {collections.currentCoverTags.length === 0 ? (
           <EditorEmptyMessage as="p">
-            {t("profile.emptyCoverTags", {}, "Add your most relevant coverages.")}
+            {t("profile.emptyCoverTags", {}, "Add your most relevant coverage.")}
           </EditorEmptyMessage>
         ) : (
           <TagChipList>

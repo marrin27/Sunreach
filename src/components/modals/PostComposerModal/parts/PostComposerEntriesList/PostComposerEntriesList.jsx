@@ -28,7 +28,7 @@ export default function PostComposerEntriesList({ state, derived, actions, refs 
   return composerEntries.map(({ entry, pageIndex }) => {
     const isActive = composerDraft.activePageIndex === pageIndex;
     const limitedMediaItems = entry.mediaItems.slice(0, POST_COMPOSER_LIMITS.mediaMaxItems);
-    const entryLabel = pageIndex == null ? t("composer.pageLabel", { number: 1 }, "Page 1") : t("composer.pageLabel", { number: pageIndex + 2 }, `Page ${pageIndex + 2}`);
+    const entryLabel = pageIndex == null ? t("composer.pageLabel", { number: 1 }, "Page {{number}}") : t("composer.pageLabel", { number: pageIndex + 2 }, `Page ${pageIndex + 2}`);
     const entryBadgeClassName =
       pageIndex == null ? styles.composerEntryBadgeMaster : styles.composerEntryBadgePage;
     const entryClassName = `${styles.composerEntry} ${

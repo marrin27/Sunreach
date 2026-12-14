@@ -279,7 +279,7 @@ function PostCommentsContent({
 
   if (!normalizedComments.length) {
     return (
-      <section className={listSectionClassName} aria-label={t("comments.sectionLabel", {}, "comments")}>
+      <section className={listSectionClassName} aria-label={t("comments.sectionLabel", {}, "Comments")}>
         <p className={styles.commentEmpty}>{t("comments.empty", {}, "No comments yet")}</p>
       </section>
     );
@@ -307,7 +307,7 @@ function PostCommentsContent({
   );
 
   return (
-    <section className={listSectionClassName} aria-label={t("comments.sectionLabel", {}, "comments")}>
+    <section className={listSectionClassName} aria-label={t("comments.sectionLabel", {}, "Comments")}>
       <div className={styles.commentListWrapper}>
         <ul className={styles.commentList}>
           {normalizedComments.map((comment) => {
@@ -377,7 +377,7 @@ function PostCommentsContent({
                     {activeReplyTarget?.commentId === comment.id && !activeReplyTarget?.replyId ? (
                       <PostCommentComposer
                         target={{ commentId: comment.id }}
-                        placeholder={t("comments.replyPlaceholder", {}, "Responder a este comment...")}
+                        placeholder={t("comments.replyPlaceholder", {}, "Reply to this comment...")}
                         value={replyDrafts[comment.id] ?? ""}
                         onChange={handleReplyDraftChange}
                         onSubmit={handleReplyDraftSubmit}

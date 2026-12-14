@@ -52,7 +52,7 @@ export default function PostComposerHeaderBar({ state, derived, actions, refs, d
           aria-pressed={composerMode === "opinion"}
         >
           <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
-          <span>{t("tabs.opinions", {}, "Opinion")}</span>
+          <span>{t("tabs.opinions", {}, "Opinions")}</span>
         </button>
       </div>
       {hasAvailableForums ? (
@@ -75,7 +75,7 @@ export default function PostComposerHeaderBar({ state, derived, actions, refs, d
               role="listbox"
               ref={forumListRef}
               className={`${sharedStyles.composerOpinionTypeList} ${styles.composerForumList}`.trim()}
-              aria-label={t("composer.audience", {}, "Audience")}
+              aria-label={t("composer.audience", {}, "Target audience")}
               style={forumListStyle ?? undefined}
             >
               {!isForumAudienceLocked ? (

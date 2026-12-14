@@ -30,8 +30,11 @@ export function interpolate(message, params = {}) {
  * the import.
  */
 export function resolveTranslationValue(resources, key, params) {
-  if (typeof params?.count === "number") {
-    const pluralKey = `${key}${params.count === 1 ? "_one" : "_other"}`;
+  // `pluralCount` lets callers interpolate a formatted `count` ("1.2K") while
+  // still selecting the plural form from the real number.
+  const pluralCount = typeof params?.pluralCount === "number" ? params.pluralCount : params?.count;
+  if (typeof pluralCount === "number") {
+    const pluralKey = `${key}${pluralCount === 1 ? "_one" : "_other"}`;
     const pluralValue = getNestedValue(resources, pluralKey);
     if (pluralValue !== undefined) {
       return pluralValue;

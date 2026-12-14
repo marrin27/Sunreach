@@ -29,3 +29,24 @@ export function buildForumHomePostData({ forums = [], activeForumPostId = null }
     postForumItems,
   };
 }
+
+/**
+ * Keeps only the news published in one forum.
+ *
+ * Shared by every surface that shows the joined-forums feed (Home > Forums and
+ * Forums > Home) so the forum filter behaves the same in both.
+ *
+ * @param {Array<Object>} news - News entries carrying a `forum` reference.
+ * @param {string|null} [forumId=null] - Forum id to filter by; null keeps all.
+ * @returns {Array<Object>} Filtered news, or the input when no forum is active.
+ */
+export function filterNewsByForum(news = [], forumId = null) {
+  if (!forumId) {
+    return news;
+  }
+
+  return news.filter((entry) => {
+    const forum = entry?.forum;
+    return String(forum?.id ?? forum?._id ?? forum?.routeSlug ?? "") === String(forumId);
+  });
+}

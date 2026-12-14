@@ -7,7 +7,7 @@ import { useSidebarActionsValue } from "@/hooks/useSidebarActionsValue";
 import ListsAside from "./parts/ListsAside/ListsAside";
 import ListsModalHost from "./parts/ListsModalHost/ListsModalHost";
 import ListsAddNewsSurface from "./parts/ListsAddNewsSurface/ListsAddNewsSurface";
-import ListsDetailSurface from "./parts/ListsDetailSurface/ListsDetailSurface";
+import ListsDetailSurface from "@/components/lists/ListDetail/ListDetailSurface";
 import ListsOverviewSurface from "./parts/ListsOverviewSurface/ListsOverviewSurface";
 import { useListsController } from "./hooks";
 import { useI18n } from "@/i18n/I18nContext";

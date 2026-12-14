@@ -201,6 +201,32 @@ describe("adaptPostEnvelopeItemToNews", () => {
     expect(adaptPostEnvelopeItemToNews(item2).pages).toHaveLength(1);
   });
 
+  it("flattens opinion data and falls back to top-level text when context is blank", () => {
+    const result = adaptPostEnvelopeItemToNews({
+      entityType: "opinion",
+      entity: {
+        _id: "opinion-1",
+        type: "opinion",
+        text: "Opinion body",
+        context: "",
+        opinionData: {
+          context: " ",
+          format: "debate",
+          poll: { options: [] },
+          participantCount: 3,
+        },
+      },
+    });
+
+    expect(result).toMatchObject({
+      type: "opinion",
+      context: "Opinion body",
+      format: "debate",
+      poll: { options: [] },
+      participantCount: 3,
+    });
+  });
+
   it("inherits the post author for pages without their own identity", () => {
     const result = adaptPostEnvelopeItemToNews({
       entity: {

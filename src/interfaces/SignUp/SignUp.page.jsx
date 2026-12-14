@@ -59,13 +59,13 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
               />
               <div className={styles.highlightCopy}>
                 <h2 className={styles.highlightTitle}>
-                  {t("signup.highlights.personalization.title", {}, "Full customization")}
+                  {t("signup.highlights.personalization.title", {}, "Complete personalization")}
                 </h2>
                 <p className={styles.highlightDescription}>
                   {t(
                     "signup.highlights.personalization.description",
                     {},
-                    "Set up your profile, choose your favorite topics, and follow what matters most to you."
+                    "Configure your profile, choose your favorite topics and follow what matters to you."
                   )}
                 </p>
               </div>
@@ -84,7 +84,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                   {t(
                     "signup.highlights.community.description",
                     {},
-                    "Connect with journalists, analysts, and citizens from around the world."
+                    "Connect with journalists, analysts and citizens from around the world."
                   )}
                 </p>
               </div>
@@ -119,7 +119,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                   form.fieldErrors.handle ? styles.error : ""
                 }`.trim()}
                 type="text"
-                placeholder={t("signup.handlePlaceholder", {}, "@my_username")}
+                placeholder={t("signup.handlePlaceholder", {}, "@my_user")}
                 autoComplete="username"
                 value={form.handle}
                 onChange={(event) => actions.setHandle(event.target.value)}
@@ -142,7 +142,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
             {/* Email Field */}
             <div className={styles.fieldGroup}>
               <label htmlFor="email" className={styles.fieldLabel}>
-                {t("signup.emailLabel", {}, "Email")}
+                {t("signup.emailLabel", {}, "Email address")}
               </label>
               <input
                 id="email"
@@ -150,7 +150,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                   form.fieldErrors.email ? styles.error : ""
                 }`.trim()}
                 type="email"
-                placeholder={t("signup.emailPlaceholder", {}, "you@example.com")}
+                placeholder={t("signup.emailPlaceholder", {}, "your@email.com")}
                 autoComplete="email"
                 value={form.email}
                 onChange={(event) => actions.setEmail(event.target.value)}
@@ -210,7 +210,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                   {t(
                     "signup.validation.passwordHint",
                     {},
-                    "Minimum 8 characters, with uppercase, number and special symbol"
+                    "At least 8 characters with uppercase, number and special character"
                   )}
                 </span>
               )}
@@ -283,10 +283,10 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                 required
               />
               <span>
-                {t("signup.agreeTerms", {}, "I accept the")}{" "}
-                <strong>{t("login.terms", {}, "Terms of service")}</strong>
+                {t("signup.agreeTerms", {}, "I agree to the")}{" "}
+                <strong>{t("login.terms", {}, "Terms")}</strong>
                 {" "}
-                {t("login.legalConnector", {}, "and the")}{" "}
+                {t("login.legalConnector", {}, "and")}{" "}
                 <strong>{t("login.privacyPolicy", {}, "Privacy policy")}</strong>
               </span>
             </label>
@@ -318,7 +318,7 @@ export default function SignUpPage({ onSignUp, onNavigateToLogin } = {}) {
                 onClick={actions.navigateToLogin}
                 disabled={form.loading}
               >
-                {t("signup.signIn", {}, "Log in")}
+                {t("signup.signIn", {}, "Sign in")}
               </button>
             </p>
           </form>

@@ -206,7 +206,7 @@ export default function useForumEditorController({
         persistedBannerUrl = media?.url ?? persistedBannerUrl;
       }
     } catch {
-      showFeedback?.({ message: t("forums.updateError", {}, "Forum could not be updated.") });
+      showFeedback?.({ message: t("forums.updateError", {}, "Failed to edit forum.") });
       setIsSavingForum(false);
       return;
     }
@@ -224,7 +224,7 @@ export default function useForumEditorController({
       });
 
       if (!result?.success) {
-        showFeedback?.({ message: t("forums.updateError", {}, "Forum could not be updated.") });
+        showFeedback?.({ message: t("forums.updateError", {}, "Failed to edit forum.") });
         setIsSavingForum(false);
         return;
       }

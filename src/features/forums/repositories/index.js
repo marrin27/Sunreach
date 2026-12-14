@@ -27,7 +27,7 @@ export {
   updateForum,
   reportForumContent,
 } from "./forums.mutations";
-export { buildForumHomePostData } from "./forums.homePost";
+export { buildForumHomePostData, filterNewsByForum } from "./forums.homePost";
 export {
   canWriteForums,
   fetchForumById,

@@ -154,7 +154,7 @@ export default function useExploreController({
       query: searchInputValue,
       actions: searchSuggestionQuickActions,
       profiles: suggestionUsers,
-      fallbackQueryLabel: t("aside.searchFallbackQuery", {}, "tu busqueda"),
+      fallbackQueryLabel: t("aside.searchFallbackQuery", {}, "your search"),
     });
   }, [searchInputValue, suggestionUsers, t]);
 

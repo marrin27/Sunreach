@@ -36,16 +36,19 @@ export default function useListsDerivedData({
   const activeList = activeListId ? listsById.get(activeListId) : null;
   const selectedNews = activeList?.news?.find((news) => news.id === selectedNewsId) ?? null;
 
+  // Lists opened from elsewhere (not own, not saved) never appear in the overview.
+  const visibleLists = useMemo(() => lists.filter((list) => !list.isExternal), [lists]);
+
   const filteredLists = useMemo(() => {
     const normalizedQuery = listSearchValue.trim().toLowerCase();
-    if (!normalizedQuery) return lists;
+    if (!normalizedQuery) return visibleLists;
 
-    return lists.filter(
+    return visibleLists.filter(
       (list) =>
         (list.name?.toLowerCase() ?? "").includes(normalizedQuery) ||
         (list.createdBy?.displayName?.toLowerCase() ?? "").includes(normalizedQuery)
     );
-  }, [listSearchValue, lists]);
+  }, [listSearchValue, visibleLists]);
 
   return {
     topExploreTrends,

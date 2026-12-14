@@ -20,13 +20,13 @@ function EmptyFollowingState({ onDiscoverPeople }) {
     <EmptyState
       icon="fa-solid fa-user-group"
       iconLabel={t("following.emptyIconAria", {}, "Following")}
-      title={t("following.emptyTitle", {}, "You are not following anyone")}
+      title={t("following.emptyTitle", {}, "You're not following anyone yet")}
       description={t(
         "following.emptyDescription",
         {},
-        "Follow users to see their updates here and enable alerts when they post."
+        "Follow users to see their updates here and turn on alerts for their posts."
       )}
-      actionLabel={t("following.discoverPeople", {}, "Discover users. ")}
+      actionLabel={t("following.discoverPeople", {}, "Discover users")}
       onAction={onDiscoverPeople}
     />
   );
@@ -97,7 +97,7 @@ export default function FollowingUsersSection({
 
   return (
     <div className={styles.followingTimeline}>
-      <section className={styles.mainPanel} aria-label={t("following.followedUsers", {}, "Users are you following")}>
+      <section className={styles.mainPanel} aria-label={t("following.followedUsers", {}, "Profiles you follow")}>
         {showFollowLimitNotice ? (
           <p className={styles.followLimitNotice} role="status">
             {t("following.limitReached", { limit: followingLimit }, `You reached the maximum of ${followingLimit} followed profiles.`)}
@@ -168,8 +168,8 @@ export default function FollowingUsersSection({
                     ></i>
                     <VisuallyHidden>
                       {profile.notificationsEnabled
-                        ? t("following.disableAlerts", { name: profile.displayName }, `Desactivar avisos de ${profile.displayName}`)
-                        : t("following.enableAlerts", { name: profile.displayName }, `Activar avisos de ${profile.displayName}`)}
+                        ? t("following.disableAlerts", { name: profile.displayName }, `Turn off alerts for ${profile.displayName}`)
+                        : t("following.enableAlerts", { name: profile.displayName }, `Turn on alerts for ${profile.displayName}`)}
                     </VisuallyHidden>
                   </button>
 

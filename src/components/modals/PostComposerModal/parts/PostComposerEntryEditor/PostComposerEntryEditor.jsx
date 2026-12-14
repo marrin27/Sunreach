@@ -93,7 +93,7 @@ export default function PostComposerEntryEditor({ state, derived, actions, refs,
       </label>
       {entry.contentError ? (
         <span className={`${styles.composerError} ${styles.composerFieldMessage}`.trim()} role="alert">
-          {t("composer.describeNewsRequired", {}, "Describe the post. This field cannot be empty.")}
+          {t("composer.describeNewsRequired", {}, "Describe the news. This field cannot be empty.")}
         </span>
       ) : null}
       <span
@@ -122,7 +122,7 @@ export default function PostComposerEntryEditor({ state, derived, actions, refs,
         confirmLabel={t("buttons.save", {}, "Save")}
         cancelLabel={t("buttons.cancel", {}, "Cancel")}
         removeAriaLabel={t("composer.removeTopic", {}, "Remove topic")}
-        chipAriaLabel={t("composer.editTopicAria", {}, "Click to edit the topic")}
+        chipAriaLabel={t("composer.editTopicAria", {}, "Click to edit topic")}
         inputRef={topicInputRef}
       />
 
@@ -138,7 +138,7 @@ export default function PostComposerEntryEditor({ state, derived, actions, refs,
                 linkValue: event.target.value,
               }))
             }
-            placeholder={t("composer.linkPlaceholder", {}, "Paste the link here...")}
+            placeholder={t("composer.linkPlaceholder", {}, "Paste link here...")}
             onKeyDown={(event) => {
               if (event.key === "Enter") {
                 event.preventDefault();

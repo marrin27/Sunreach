@@ -524,7 +524,9 @@ server-only (used by Vite config, not exposed to client code).
 The frontend owns no application data. Users, posts, forums, lists, trends,
 notifications and history live in the backend database; seed fixtures
 (`collections/`) belong to the backend seed workflow and are not read at
-runtime. See `collections/DATA_GUIDE.md`.
+runtime. They are a seed snapshot, not a live database mirror; compare
+authenticated API results when investigating data mismatches. See
+`collections/DATA_GUIDE.md` for the observed following-count discrepancy.
 
 ## Domain contract notes
 

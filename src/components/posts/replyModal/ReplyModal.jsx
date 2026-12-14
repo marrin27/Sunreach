@@ -61,12 +61,12 @@ const contextOpenProfile = usePostProfileAction();
   const textareaRef = useRef(null);
   const contributionIntentOptions = useMemo(
     () => [
-      { id: "aclarar", label: t("post.contributionIntentClarify", {}, "Aclarar"), icon: "fa-regular fa-lightbulb" },
-      { id: "refutar", label: t("post.contributionIntentRefute", {}, "Refutar"), icon: "fa-solid fa-shield-halved" },
+      { id: "aclarar", label: t("post.contributionIntentClarify", {}, "Clarify"), icon: "fa-regular fa-lightbulb" },
+      { id: "refutar", label: t("post.contributionIntentRefute", {}, "Refute"), icon: "fa-solid fa-shield-halved" },
     ],
     [t]
   );
-  const otherStanceOption = useMemo(() => ({ id: "__stance-other__", label: t("common.other", {}, "Otra") }), [t]);
+  const otherStanceOption = useMemo(() => ({ id: "__stance-other__", label: t("common.other", {}, "Other") }), [t]);
   const stanceSelectOptions = useMemo(
     () => (stanceOptions.length ? [...stanceOptions, otherStanceOption] : []),
     [stanceOptions, otherStanceOption]
@@ -209,7 +209,7 @@ const contextOpenProfile = usePostProfileAction();
                       aria-pressed={mode === "comments"}
                     >
                       <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
-                      <span>{t("post.replyTypeComment", {}, "comment")}</span>
+                      <span>{t("post.replyTypeComment", {}, "Comment")}</span>
                     </button>
                     <button
                       type="button"
@@ -330,7 +330,7 @@ placeholder={
                                   const sanitized = sanitizeStanceDraft(event.target.value);
                                   setStanceDraft(sanitized);
                                 }}
-                                placeholder={t("post.pollOptions.other", {}, "Otra")}
+                                placeholder={t("post.pollOptions.other", {}, "Other")}
                                 maxLength={30}
                               />
                               {stanceDraft ? (
@@ -361,7 +361,7 @@ placeholder={
                   }}
                 >
                   {isContributionMode
-                    ? t("post.contributeAction", {}, "contribute")
+                    ? t("post.contributeAction", {}, "Contribute")
                     : t("composer.publish", {}, "Publish")}
                 </button>
               </div>

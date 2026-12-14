@@ -33,9 +33,9 @@ export function buildProfileHeaderData(profile, t) {
   const joinedText = formatJoinedLabel(safeProfile.joined, t);
 
   return {
-    profileDisplayName: safeProfile.displayName ?? t("profile.thisProfile", {}, "This profile"),
+    profileDisplayName: safeProfile.displayName ?? t("profile.thisProfile", {}, "this profile"),
     coverAlt: safeProfile.coverAlt ?? t("profile.coverAlt", {}, "Profile cover image"),
-    avatarAlt: t("profile.avatarAlt", { name: safeProfile.displayName ?? t("nav.items.profile", {}, "profile") }, "Avatar from {{name}}"),
+    avatarAlt: t("profile.avatarAlt", { name: safeProfile.displayName ?? t("nav.items.profile", {}, "Profile") }, "Avatar from {{name}}"),
     bio: hasBio ? safeProfile.bio : notSpecifiedLabel,
     location: hasLocation ? safeProfile.location : notSpecifiedLabel,
     hasWebsite,

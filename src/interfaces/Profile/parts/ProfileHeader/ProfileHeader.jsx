@@ -87,7 +87,7 @@ export default function ProfileHeader({
           type="button"
           className={styles.coverPreviewButton}
           onClick={onOpenCover}
-          aria-label={t("aria.openBannerFullscreen", {}, "View banner in large")}
+          aria-label={t("aria.openBannerFullscreen", {}, "View banner in fullscreen")}
         >
           <img
             className={styles.coverImage}
@@ -139,7 +139,7 @@ export default function ProfileHeader({
               <ProfileActionGroup
                 notificationsEnabled={notificationsEnabled}
                 onToggleNotifications={onToggleNotifications}
-                notificationsAriaLabel={t("profile.enableProfileNotifications", {}, "Enable profile Notifications")}
+                notificationsAriaLabel={t("profile.enableProfileNotifications", {}, "Enable profile notifications")}
                 menuItems={profileMenuItems}
                 menuAriaLabel={t("profile.openProfileMenu", {}, "Open profile menu")}
                 primaryLabel={isFollowing ? t("profile.following", {}, "Following") : t("profile.follow", {}, "Follow")}
@@ -162,7 +162,7 @@ export default function ProfileHeader({
               {profile.isVerified ? (
                 <i
                   className={`fa-solid fa-circle-check ${styles.verifiedIcon}`.trim()}
-                  aria-label={t("aria.verifiedAccount", {}, " Verified Account")}
+                  aria-label={t("aria.verifiedAccount", {}, "Verified account")}
                 ></i>
               ) : null}
             </div>
@@ -254,7 +254,7 @@ export default function ProfileHeader({
 
           {hasProfileTags ? (
             <div className={styles.tagsBlock}>
-              <span className={styles.tagsLabel}>{t("profile.highlights", {}, "Highlights")}</span>
+              <span className={styles.tagsLabel}>{t("profile.highlights", {}, "Featured coverage")}</span>
               <TagChipList>
                 {profileTags.map((tag) => (
                   <TagChipList.Item key={`${profile.id}-${tag}`}>

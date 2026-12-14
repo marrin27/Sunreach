@@ -53,7 +53,7 @@ export default function EntityEditorModal({
   const shouldRenderFooter = showFooter ?? Boolean(resolvedPrimaryAction || secondaryAction);
 
   const primaryLabel = isSaving
-    ? t("buttons.saving", {}, "Guardando...")
+    ? t("buttons.saving", {}, "Saving...")
     : resolvedPrimaryAction?.label;
   const isPrimaryDisabled = Boolean(isSaving || resolvedPrimaryAction?.disabled);
   const isSecondaryDisabled = Boolean(isSaving || secondaryAction?.disabled);

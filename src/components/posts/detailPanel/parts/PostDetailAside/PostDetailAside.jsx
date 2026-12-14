@@ -30,11 +30,11 @@ export default function PostDetailAside({ searchClassName, onAsideSearchSubmit, 
         onAction: () => onNavigate(NAV_DESTINATIONS.EXPLORE),
       }}
       sources={{
-        title: t("post.featuredSourcesTitle", {}, "Fuentes destacadas"),
+        title: t("post.featuredSourcesTitle", {}, "Featured sources"),
         titleId: "post-detail-featured-sources-title",
         items: featuredSources,
         error: featuredSourcesError,
-        headerActionLabel: t("search.people", {}, "View profiles"),
+        headerActionLabel: t("search.people", {}, "People"),
         headerActionIcon: "fa-solid fa-user-group",
         onHeaderAction: () => onNavigate(NAV_DESTINATIONS.FOLLOWING),
         onItemClick: onOpenProfile,

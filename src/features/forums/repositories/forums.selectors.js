@@ -66,6 +66,9 @@ export const getForumRoleForHandle = (forumId, handle = getCurrentUser()?.handle
   const forum = getForumById(forumId);
   const normalizedHandle = normalizeUserHandle(handle);
   if (!forum || !normalizedHandle) return null;
+  if (forum.myRole && normalizedHandle === normalizeUserHandle(getCurrentUser()?.handle)) {
+    return forum.myRole;
+  }
 
   return (
     (forum.members ?? []).find((member) => normalizeUserHandle(member.handle) === normalizedHandle)

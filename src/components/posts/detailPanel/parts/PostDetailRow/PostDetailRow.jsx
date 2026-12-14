@@ -182,7 +182,7 @@ export default function PostDetailRow({
   return (
     <section
       className={styles.root}
-      aria-label={t("post.newsContentAria", {}, "Contenido de la noticia")}
+      aria-label={t("post.newsContentAria", {}, "News content")}
     >
       <PostPage
         headerClasses={styles.headerClasses}

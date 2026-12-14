@@ -7,6 +7,7 @@
 import { isObjectPayload, isArrayPayload } from "@/api/apiRepository";
 import { normalizeNotificationShape } from "@/contracts/normalizers";
 import http from "@/api/httpClient";
+import { registerSessionReset } from "@/application/auth/sessionScope";
 import { normalizePaginatedResponse, normalizeCursor } from "@/api/pagination";
 import { filterPublicPosts, hydrateNews, adaptPostEnvelopeItemToNews } from "@/features/posts";
 import { PAGE_LIMITS } from "@/config/pagination.config";
@@ -14,6 +15,10 @@ import { PAGE_LIMITS } from "@/config/pagination.config";
 const NOTIFICATIONS_PAGE_LIMIT = PAGE_LIMITS.notifications;
 
 let pendingNotificationRecords = null;
+
+registerSessionReset(() => {
+  pendingNotificationRecords = null;
+});
 
 /**
  * Maps a backend notification to a notification record plus its news target.

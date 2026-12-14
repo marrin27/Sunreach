@@ -63,7 +63,9 @@ export function ForumsViewRouteView({ pathname, search = "", tab, forumId, forum
   return (
     <DynamicScopedViewRoute
       pageKey={resolvedRouteForum ? routeKey : "forums"}
-      providerKey={pathname}
+      // The tab is not part of the key: switching tabs inside a forum must not
+      // remount the whole Forums interface, only change the shown timeline.
+      providerKey={resolvedForumId ? `forums:detail:${resolvedForumId}` : pathname}
       scope={{
         routeKey,
         initialActiveTab: resolvedTab,

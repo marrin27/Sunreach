@@ -26,12 +26,13 @@ jest.mock("@/application/state/context/ViewStateScopeContext", () => ({
   useViewStateScope: () => ({}),
 }));
 
-jest.mock("@/components/feedback/context/FeedbackContext", () => ({
+jest.mock("@/components/feedback/contexts", () => ({
   useFeedback: () => ({ showFeedback: jest.fn() }),
 }));
 
-jest.mock("@/components/posts/behavior/context/PostInteractionContext", () => ({
+jest.mock("@/components/posts/contexts", () => ({
   usePostInteraction: () => ({ openPostDetail: jest.fn() }),
+  PostProfileProvider: ({ children }) => children,
 }));
 
 jest.mock("@/features/lists/contexts/ListsUserContext", () => ({

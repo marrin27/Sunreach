@@ -7,6 +7,9 @@ import { getEnv } from "@/config/env";
 
 const DEFAULT_BASE_URL = "http://localhost:8000/api/v1";
 const DEFAULT_TIMEOUT = 15000;
+// Renewing the session must fail fast: while it is pending nothing else can
+// proceed, and a dead refresh token should send the user to login quickly.
+const REFRESH_TIMEOUT = 5000;
 
 /**
  * HTTP and API error carrying status and response context.
@@ -200,13 +203,22 @@ let refreshPromise = null;
  * @throws {HttpRequestError} When refresh fails or the response is invalid.
  */
 async function refreshClientAuthSession(timeout) {
-  const response = await withTimeout(
-    fetch(`${getApiBaseUrl()}/auth/refresh`, {
-      method: "POST",
-      credentials: "include",
-    }),
-    timeout
-  );
+  let response;
+
+  try {
+    response = await withTimeout(
+      fetch(`${getApiBaseUrl()}/auth/refresh`, {
+        method: "POST",
+        credentials: "include",
+      }),
+      Math.min(timeout ?? REFRESH_TIMEOUT, REFRESH_TIMEOUT)
+    );
+  } catch (error) {
+    // A refresh that cannot even complete leaves a session that cannot be
+    // renewed, so it ends here instead of leaving screens waiting.
+    clearClientAuthSession();
+    throw error;
+  }
 
   const payload = await parseJson(response);
   if (!response.ok) {
@@ -290,6 +302,11 @@ export async function request(path, { method = "GET", headers = {}, body, timeou
     }
   }
 
+  if (auth && response.status === 401 && _retry) {
+    // The renewed token was rejected too: the session is not recoverable.
+    clearClientAuthSession();
+  }
+
   const payload = await parseJson(response);
   throw new HttpRequestError(resolveErrorMessage(response.status, payload), {
     status: response.status,
@@ -301,10 +318,10 @@ export async function request(path, { method = "GET", headers = {}, body, timeou
 /**
  * Bootstraps an authenticated browser session through the refresh cookie.
  *
- * @param {number} [timeout=DEFAULT_TIMEOUT] Refresh timeout in milliseconds.
+ * @param {number} [timeout=REFRESH_TIMEOUT] Refresh timeout in milliseconds.
  * @returns {Promise<boolean>} `true` after a valid session is persisted.
  */
-export async function bootstrapClientAuthSession(timeout = DEFAULT_TIMEOUT) {
+export async function bootstrapClientAuthSession(timeout = REFRESH_TIMEOUT) {
   await refreshClientAuthSessionOnce(timeout);
   return true;
 }

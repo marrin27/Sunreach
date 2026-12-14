@@ -103,7 +103,7 @@ export default function TrendDetailPage({
         {trendNews.length > 0 ? (
           <section
             className={styles.detailNews}
-            aria-label={t("explore.trendRelatedPostsLabel", {}, "Posts linked to the trend")}
+            aria-label={t("explore.trendRelatedPostsLabel", {}, "Posts related to trend")}
           >
             <header className={styles.newsHeader}>
               <h2 className={styles.newsTitle}>{t("explore.conversationTitle", {}, "Conversation")}</h2>

@@ -1,3 +1,5 @@
+import { registerSessionReset } from "@/application/auth/sessionScope";
+
 /**
  * In-memory index of the forums the backend has returned so far.
  *
@@ -31,14 +33,26 @@ export function normalizeForumRouteToken(value) {
 /**
  * Stores forums in the index, replacing any previous copy with the same id.
  *
+ * List, discovery and search responses carry only a member preview, while the
+ * single-forum response carries the roster. A preview must not replace a fuller
+ * roster already cached, so the larger member list is kept.
+ *
  * @param {Array<Object>} forums - Forum UI entities (see `mapForumSummary`).
  * @returns {Array<Object>} The same forums, for chaining.
  */
 export function rememberForums(forums) {
-  forums.forEach((forum) => {
-    if (forum?.id) {
-      forumsById.set(forum.id, forum);
+  forums.forEach((forum, index) => {
+    if (!forum?.id) {
+      return;
     }
+
+    const cached = forumsById.get(forum.id);
+    const keepsCachedRoster =
+      cached && (cached.members?.length ?? 0) > (forum.members?.length ?? 0);
+    const stored = keepsCachedRoster ? { ...forum, members: cached.members } : forum;
+
+    forumsById.set(forum.id, stored);
+    forums[index] = stored;
   });
 
   return forums;
@@ -92,3 +106,6 @@ export function findCachedForumByRoute(routeIdOrId) {
 export function clearForumsCache() {
   forumsById.clear();
 }
+
+// Membership flags are per user, so the index must not outlive the session.
+registerSessionReset(clearForumsCache);

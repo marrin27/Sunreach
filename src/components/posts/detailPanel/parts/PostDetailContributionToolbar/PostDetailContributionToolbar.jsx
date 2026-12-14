@@ -88,7 +88,7 @@ export default function PostDetailContributionToolbar({
             </div>
           </div>
         ) : null}
-        {contributionError ? <p className={styles.contributionError}>{t("composer.attachmentsRequired", {}, "Add at least one evidence media or link.")}</p> : null}
+        {contributionError ? <p className={styles.contributionError}>{t("composer.attachmentsRequired", {}, "Add at least one media or link.")}</p> : null}
       </div>
     </div>
   );

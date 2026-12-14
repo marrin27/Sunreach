@@ -64,7 +64,7 @@ export default function PostEntityRoute({ scope, params }) {
       >
         <EmptyState
           icon="fa-solid fa-triangle-exclamation"
-          iconLabel={t("messages.error", {}, "Error")}
+          iconLabel={t("messages.error", {}, "An error occurred")}
           title={t("post.loadErrorTitle", {}, "Unable to load this post")}
           description={t("post.loadErrorDescription", {}, "Please try again.")}
           actionLabel={t("post.loadErrorRetry", {}, "Try again")}

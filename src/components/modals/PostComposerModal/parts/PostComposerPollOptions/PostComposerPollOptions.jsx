@@ -78,7 +78,7 @@ export default function PostComposerPollOptions(props) {
                 type="button"
                 className={styles.composerPollRemove}
                 onClick={() => onRemovePollOption?.(index)}
-                aria-label={t("aria.deleteOption", {}, "Remove option")}
+                aria-label={t("aria.deleteOption", {}, "Delete option")}
               >
                 <i className="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>

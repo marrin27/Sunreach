@@ -43,12 +43,12 @@ export default function PostDetailConversationHeader({
             ></i>
             <span className={styles.commentModeLabel}>
               {isContributionMode
-                ? t("post.contributions", {}, "Aportaciones")
-                : t("comments.sectionLabel", {}, "comments")}
+                ? t("post.contributions", {}, "Contributions")
+                : t("comments.sectionLabel", {}, "Comments")}
             </span>
           </button>
         ) : (
-          <span className={styles.commentModeLabel}>{t("comments.sectionLabel", {}, "comments")}</span>
+          <span className={styles.commentModeLabel}>{t("comments.sectionLabel", {}, "Comments")}</span>
         )}
       </div>
       <div className={styles.commentsHeaderActions}>
@@ -56,7 +56,7 @@ export default function PostDetailConversationHeader({
           tabs={localizedCommentOrderTabs}
           activeTab={commentOrder}
           onTabChange={onCommentOrderChange}
-          ariaLabel={t("comments.sortLabel", {}, "Ordenar comments")}
+          ariaLabel={t("comments.sortLabel", {}, "Sort comments")}
           className={`${styles.commentsTabs} ${styles.commentModeTabs}`.trim()}
         />
       </div>

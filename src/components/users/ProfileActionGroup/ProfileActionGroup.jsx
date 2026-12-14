@@ -44,7 +44,7 @@ export default function ProfileActionGroup({
         type="button"
         className={styles.iconButton}
         aria-label={notificationsAriaLabel}
-        title={t("profile.notifyNewPosts", {}, "Notificar nuevas publicaciones")}
+        title={t("profile.notifyNewPosts", {}, "Notify new posts")}
         onClick={onToggleNotifications}
         data-active={notificationsEnabled ? "true" : "false"}
       >

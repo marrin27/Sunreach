@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { useUiStore, UiStoreProvider } from "@/application/state/uiStore";
 import { useBootstrapSession } from "@/application/auth/useBootstrapSession";
 import AppBootSplash from "@/application/AppBootSplash";
+import AppConnectionError from "@/application/AppConnectionError";
 import { FeedbackProvider } from "@/components/feedback/contexts";
 import { UserListsProvider } from "@/features/lists/contexts";
 import { FeaturedSourcesProvider } from "@/features/user";
@@ -17,12 +19,18 @@ import("@/application/routes/HomeRoute");
  */
 function AuthBootstrapGate({ children }) {
   const { setIsAuthenticated } = useUiStore();
+  const [isBackendUnreachable, setIsBackendUnreachable] = useState(false);
   const ready = useBootstrapSession({
     onSuccess: () => setIsAuthenticated(true),
+    onUnreachable: () => setIsBackendUnreachable(true),
   });
 
   if (!ready) {
     return <AppBootSplash />;
+  }
+
+  if (isBackendUnreachable) {
+    return <AppConnectionError onRetry={() => window.location.reload()} />;
   }
 
   return children;

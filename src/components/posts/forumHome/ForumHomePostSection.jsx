@@ -18,6 +18,7 @@ export default function ForumHomePostSection({
   activeForumPost,
   activeForumPostId,
   postForumItems,
+  isLoadingForumItems = false,
   setActiveForumPostId,
   handleSelectForumsTab,
   homePostNews,
@@ -45,7 +46,8 @@ export default function ForumHomePostSection({
           setActiveForumPostId(null);
           handleSelectForumsTab?.("mis-forums");
         }}
-        emptyLabel={t("forums.noForumsLabel", {}, "You don't belong to any forum yet.")}
+        emptyLabel={t("forums.noForumsLabel", {}, "You don't belong to any forums yet.")}
+        isLoading={isLoadingForumItems}
         mediaVariant="banner"
       />
 
@@ -53,11 +55,11 @@ export default function ForumHomePostSection({
         <ContextNoticeBar
           text={
             <>
-              {t("common.of", { name: activeForumPost.title }, "Mostrando publicaciones de")} <strong>{activeForumPost.title}</strong>.
+              {t("home.showingNewsFrom", {}, "Showing news from")} <strong>{activeForumPost.title}</strong>.
             </>
           }
           actionLabel={t("home.removeFilterLabel", {}, "Remove filter")}
-          actionAriaLabel={t("forums.removePublicationFilter", {}, "Remove filter de publicaciones")}
+          actionAriaLabel={t("forums.removePublicationFilter", {}, "Remove publication filter")}
           onAction={() => setActiveForumPostId(null)}
         />
       ) : null}

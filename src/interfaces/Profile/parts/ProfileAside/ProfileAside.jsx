@@ -37,7 +37,7 @@ export default function ProfileAside({ profile, onAsideSearchSubmit, onOpenProfi
         title: t("aside.relatedUsersTitle", {}, "Related Users"),
         titleId: "profile-featured-sources-title",
         items: relatedUsers,
-        headerActionLabel: t("common.viewAll", {}, "view all"),
+        headerActionLabel: t("common.viewAll", {}, "View all"),
         headerActionIcon: "fa-solid fa-user-group",
         onHeaderAction: () => onNavigate?.("Following"),
         onItemClick: (recommended) => onOpenProfile?.(recommended),

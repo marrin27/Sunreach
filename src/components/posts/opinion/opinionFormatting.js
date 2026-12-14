@@ -13,17 +13,17 @@ export const formatOpinionStatus = ({ status, participantCount }, t) => {
   if (status === "active") {
     const safeCount = Number.isFinite(participantCount) ? participantCount : 0;
     return {
-      label: t ? t("post.status.active", {}, "Activo") : "Activo",
+      label: t ? t("post.status.active", {}, "Active") : "Activo",
       detail: safeCount
         ? t
-          ? t("post.status.membersCount", { count: formatNumber(safeCount) }, "{{count}} miembros")
+          ? t("post.status.membersCount", { count: formatNumber(safeCount), pluralCount: Number(safeCount) }, "{{count}} members")
           : `${formatNumber(safeCount)} miembros`
         : "",
     };
   }
 
   return {
-    label: t ? t("post.status.inactive", {}, "Inactivo") : "Inactivo",
+    label: t ? t("post.status.inactive", {}, "Inactive") : "Inactivo",
     detail: "",
   };
 };
@@ -39,7 +39,7 @@ export const formatOpinionStatus = ({ status, participantCount }, t) => {
 export const formatOpinionFormat = (format, t) => {
   switch (format) {
     case "poll":
-      return t ? t("post.opinionTypes.poll", {}, "Encuesta") : "Encuesta";
+      return t ? t("post.opinionTypes.poll", {}, "Poll") : "Encuesta";
     case "ama":
       return t ? t("post.opinionTypes.ama", {}, "AMA") : "AMA";
     case "debate":

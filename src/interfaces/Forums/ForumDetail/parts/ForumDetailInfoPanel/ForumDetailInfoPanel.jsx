@@ -59,7 +59,7 @@ export function ForumDetailInfoPanel({
         <div
           className={styles.memberAvatars}
           role="group"
-          aria-label={`${t("forums.featuredMembers", {}, "Miembros destacados")}: ${membersPreview
+          aria-label={`${t("forums.featuredMembers", {}, "Featured members")}: ${membersPreview
             .map((member) => member.profile?.displayName)
             .filter(Boolean)
             .join(", ")}`}
@@ -82,7 +82,7 @@ export function ForumDetailInfoPanel({
           ))}
           <span className={styles.memberCountButton}>
             <strong>{formatNumber(forum?.memberCount ?? 0)}</strong>
-            <span>{t("forums.members", {}, "miembros")}</span>
+            <span>{t("forums.members", {}, "members")}</span>
           </span>
         </div>
         <div className={styles.entityProfile}>
@@ -93,10 +93,10 @@ export function ForumDetailInfoPanel({
               notificationsAriaLabel={t("forums.enableNotifications", {}, "Enable forum notifications")}
               menuItems={forumMenuItems}
               menuAriaLabel={t("forums.optionsMenu", {}, "Forum options")}
-              primaryLabel={isCurrentUserMember ? t("forums.leave", {}, "Abandonar") : t("forums.join", {}, "Unirme")}
+              primaryLabel={isCurrentUserMember ? t("forums.leave", {}, "Leave") : t("forums.join", {}, "Join")}
               onPrimaryAction={() => onToggleMembership?.(forum?.id)}
               primaryActive={isCurrentUserMember}
-              primaryAriaLabel={isCurrentUserMember ? t("forums.leaveAria", {}, "Abandonar forum") : t("forums.joinAria", {}, "Unirme al forum")}
+              primaryAriaLabel={isCurrentUserMember ? t("forums.leaveAria", {}, "Leave forum") : t("forums.joinAria", {}, "Join forum")}
             />
           </div>
         </div>
