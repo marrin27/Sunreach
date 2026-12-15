@@ -10,6 +10,8 @@ import {
   removePostFromList as removePostFromListRequest,
   savePublicList,
   getListById,
+  updateListDefaultSort,
+  updateListDetails,
   updateListPostPosition,
 } from "../repositories/lists.repository";
 import { LIST_LIMITS } from "../model/listLimits";
@@ -307,13 +309,118 @@ export function UserListsProvider({ children }) {
     [lists]
   );
 
-  const updateList = useCallback((listId, values) => {
-    if (!listId || !values) return;
+  // Drag and drop: moves one post to a target index of a private list the user
+  // owns. Only the moved post gets a new position (between its new neighbors), so
+  // the rest of the list is not rewritten.
+  const movePostToIndex = useCallback(
+    async (listId, newsId, targetIndex) => {
+      const target = findList(lists, listId);
+      if (!target?.createdBy?.isCurrentUser || target.visibility === "public") {
+        throw new Error("Only private lists you own can be reordered");
+      }
+
+      const news = [...(target.news ?? [])];
+      const from = news.findIndex((item) => item.id === newsId);
+      const to = Math.max(0, Math.min(Number(targetIndex), news.length - 1));
+      if (from < 0 || Number.isNaN(to) || from === to) return false;
+
+      const moved = news[from];
+      const rest = news.filter((_, index) => index !== from);
+      const previous = rest[to - 1];
+      const next = rest[to];
+      const positionOf = (item, index) => Number(item?.position ?? index * 1000);
+      let position = 0;
+      if (previous && next) {
+        position = (positionOf(previous, to - 1) + positionOf(next, to)) / 2;
+      } else if (previous) {
+        position = positionOf(previous, to - 1) + 1;
+      } else if (next) {
+        position = positionOf(next, to) - 1;
+      }
+
+      const postId = getPostId(moved);
+      if (!postId) throw new Error("Post id is required to reorder it");
+
+      const reordered = [...rest.slice(0, to), { ...moved, position }, ...rest.slice(to)];
+      const applyNews = (nextNews) =>
+        setLists((previousLists) =>
+          previousLists.map((list) =>
+            String(list.id) === String(target.id) ? { ...list, news: nextNews } : list
+          )
+        );
+
+      applyNews(reordered);
+      try {
+        await updateListPostPosition(target.id, postId, position);
+      } catch (error) {
+        applyNews(news);
+        throw error;
+      }
+      return true;
+    },
+    [lists]
+  );
+
+  // Leaving a list detail drops its loaded posts so coming back never flashes
+  // the order of the previous visit before the list is loaded again.
+  const clearListPosts = useCallback((listId) => {
     setLists((previousLists) =>
       previousLists.map((list) =>
-        String(list.id) === String(listId) ? { ...list, ...values } : list
+        String(list.id) === String(listId) ? { ...list, news: [], newsLoaded: false } : list
       )
     );
+  }, []);
+
+  // Stores the sort chosen in an owned private list. The list detail calls it
+  // lazily, when the user leaves the list, so browsing never costs a request.
+  const persistListSort = useCallback(async (listId, nextSort, previousSort) => {
+    const applySort = (defaultSort) =>
+      setLists((previousLists) =>
+        previousLists.map((list) =>
+          String(list.id) === String(listId) ? { ...list, defaultSort } : list
+        )
+      );
+
+    applySort(nextSort);
+    try {
+      await updateListDefaultSort(listId, nextSort);
+    } catch (error) {
+      applySort(previousSort ?? "manual");
+      throw error;
+    }
+  }, []);
+
+  // Optimistic edit of name, description and visibility: the list changes at
+  // once and is restored if the API rejects the update.
+  const updateList = useCallback(async (listId, values) => {
+    if (!listId || !values) return;
+    const changes = {};
+    for (const key of ["name", "description", "visibility"]) {
+      if (values[key] !== undefined) changes[key] = values[key];
+    }
+    if (Object.keys(changes).length === 0) return;
+
+    let previousValues = null;
+    setLists((previousLists) =>
+      previousLists.map((list) => {
+        if (String(list.id) !== String(listId)) return list;
+        previousValues = Object.fromEntries(Object.keys(changes).map((key) => [key, list[key]]));
+        return { ...list, ...changes };
+      })
+    );
+
+    try {
+      await updateListDetails(listId, changes);
+    } catch (error) {
+      if (previousValues) {
+        setLists((previousLists) =>
+          previousLists.map((list) =>
+            String(list.id) === String(listId) ? { ...list, ...previousValues } : list
+          )
+        );
+      }
+      throw error;
+    }
   }, []);
 
   // Lists opened without being the user's own or saved (for example from another
@@ -470,6 +577,9 @@ export function UserListsProvider({ children }) {
       saveList,
       unsaveList,
       ensureList,
+      movePostToIndex,
+      clearListPosts,
+      persistListSort,
       updateList,
       removeList,
     }),
@@ -491,6 +601,9 @@ export function UserListsProvider({ children }) {
       saveList,
       unsaveList,
       ensureList,
+      movePostToIndex,
+      clearListPosts,
+      persistListSort,
       updateList,
     ]
   );

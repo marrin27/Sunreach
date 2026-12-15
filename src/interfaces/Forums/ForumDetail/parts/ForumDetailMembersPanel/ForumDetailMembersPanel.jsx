@@ -1,4 +1,5 @@
 import { SecondaryOptionsMenu } from "@/components/menus/SecondaryOptionsMenu";
+import UserHandle from "@/components/users/UserHandle/UserHandle";
 import Avatar from "@/components/users/Avatar";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./ForumDetailMembersPanel.module.css";
@@ -40,7 +41,7 @@ export function ForumDetailMembersPanel({ forumId, sections, onOpenProfile, getM
                     />
                     <span className={styles.memberText}>
                       <span className={styles.memberName}>{member.profile?.displayName}</span>
-                      <span className={styles.memberHandle}>{member.profile?.handle}</span>
+                      <UserHandle handle={member.profile?.handle ?? member.handle} className={styles.memberHandle} />
                     </span>
                   </button>
                   <div className={styles.memberRowActions}>

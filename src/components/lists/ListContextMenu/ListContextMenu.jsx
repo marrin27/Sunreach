@@ -34,7 +34,7 @@ export default function ListContextMenu({
 
   return (
     <div className={className} role="menu">
-      {canAddNews && (
+      {canAddNews && onAddPost && (
         <button
           type="button"
           className={itemClassName}
@@ -47,7 +47,7 @@ export default function ListContextMenu({
         </button>
       )}
 
-      {canEdit && (
+      {canEdit && onEdit && (
         <button
           type="button"
           className={itemClassName}
@@ -60,7 +60,7 @@ export default function ListContextMenu({
         </button>
       )}
 
-      {canDelete && (
+      {canDelete && onDelete && (
         <button
           type="button"
           className={dangerItemClassName}
@@ -73,7 +73,7 @@ export default function ListContextMenu({
         </button>
       )}
 
-      {canRemoveSaved && (
+      {canRemoveSaved && onRemoveSaved && (
         <button
           type="button"
           className={dangerItemClassName}

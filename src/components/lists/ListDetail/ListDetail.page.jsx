@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./ListDetail.module.css";
 import { LIST_LIMITS } from "@/features/lists/model/listLimits";
@@ -56,7 +56,9 @@ export default function ListDetail({ list }) {
     loadListPosts,
     listPostsLoadingId,
     listPostsErrorId,
-    movePostInList,
+    movePostToIndex,
+    clearListPosts,
+    persistListSort,
     lists,
     saveList,
     unsaveList,
@@ -65,12 +67,12 @@ export default function ListDetail({ list }) {
   const listId = String(list?.id ?? "");
   const [sortState, setSortState] = useState(() => ({
     listId,
-    sortMode: UI_SORT_BY_API_SORT[list?.defaultSort] ?? "added-desc",
+    sortMode: UI_SORT_BY_API_SORT[list?.defaultSort] ?? "manual",
   }));
   const sortMode =
     sortState.listId === listId
       ? sortState.sortMode
-      : UI_SORT_BY_API_SORT[list?.defaultSort] ?? "added-desc";
+      : UI_SORT_BY_API_SORT[list?.defaultSort] ?? "manual";
   const setSortMode = (nextSortMode) =>
     setSortState({ listId, sortMode: nextSortMode });
 
@@ -79,6 +81,45 @@ export default function ListDetail({ list }) {
       loadListPosts(listId, API_SORT_BY_UI_SORT[sortMode] ?? "manual");
     }
   }, [listId, loadListPosts, sortMode]);
+
+  // Latest values read by the leave handler below. They live in refs so that
+  // handler keeps stable dependencies, and are refreshed in an effect: React
+  // runs every cleanup before the next effect bodies, so when the handler fires
+  // the refs still describe the list being left, not the one being opened.
+  const leaveStateRef = useRef(null);
+  useEffect(() => {
+    leaveStateRef.current = {
+      sortMode,
+      persistedSort: list?.defaultSort ?? "manual",
+      // Only the creator's private lists keep the chosen sort; public and saved
+      // lists treat sorting as a view choice.
+      canPersist: Boolean(list?.createdBy?.isCurrentUser) && list?.visibility !== "public",
+      notifyFailure: () =>
+        showFeedback({
+          message: t("lists.errors.actionFailed", {}, "The list action could not be completed."),
+        }),
+    };
+  });
+
+  // On leaving the list: save the sort chosen in an owned private list (lazy
+  // persistence), then drop the loaded posts so the next visit never flashes
+  // the order of this one before the list is loaded again.
+  useEffect(
+    () => () => {
+      if (!listId) return;
+      const leaving = leaveStateRef.current;
+      const nextSort = API_SORT_BY_UI_SORT[leaving?.sortMode] ?? "manual";
+      if (leaving?.canPersist && nextSort !== leaving.persistedSort) {
+        persistListSort(listId, nextSort, leaving.persistedSort).catch((error) => {
+          leaving.notifyFailure();
+          // eslint-disable-next-line no-console
+          console.error("List sort could not be saved", error);
+        });
+      }
+      clearListPosts(listId);
+    },
+    [clearListPosts, persistListSort, listId]
+  );
 
   const limitedNews = useMemo(
     () =>
@@ -147,13 +188,16 @@ export default function ListDetail({ list }) {
       <ListDetailNews
         listName={list.name}
         hasNews={limitedNews.length > 0}
-        isLoading={listPostsLoadingId === listId}
+        isLoading={
+          listPostsLoadingId === listId || (!list.newsLoaded && listPostsErrorId !== listId)
+        }
         hasLoadError={listPostsErrorId === listId}
         listId={listId}
         news={limitedNews}
         sortMode={sortMode}
-        canReorder={permissions.canEdit}
-        onMovePost={movePostInList}
+        isPublicList={list.visibility === "public"}
+        canReorder={permissions.canEdit && list.visibility !== "public"}
+        onMovePost={movePostToIndex}
         onSortChange={setSortMode}
         postBehaviorContract={postBehaviorContract}
         onEditNews={onEditNews}

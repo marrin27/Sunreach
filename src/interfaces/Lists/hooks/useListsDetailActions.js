@@ -195,10 +195,16 @@ export default function useListsDetailActions({
     }
 
     if (editingList) {
-      updateList(editingList.id, editValues);
-      const listName = editValues?.name ?? "";
-      showFeedback({ message: t("lists.feedback.updated", { name: listName }, `List "${listName}" updated`) });
-      closeListEditorModal();
+      try {
+        await updateList(editingList.id, editValues);
+        const listName = editValues?.name ?? "";
+        showFeedback({ message: t("lists.feedback.updated", { name: listName }, `List "${listName}" updated`) });
+        closeListEditorModal();
+      } catch (error) {
+        showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
+        // eslint-disable-next-line no-console
+        console.error("List update failed", error);
+      }
     }
   }, [closeListEditorModal, createList, editValues, editingList, isCreatingList, setEditValues, showFeedback, t, updateList]);
 

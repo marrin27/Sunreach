@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { formatDisplayHandle } from "@/utils/text";
 import { createPortal } from "react-dom";
 import IconButton from "../../buttons/IconButton";
 import Avatar from "../../users/Avatar";
@@ -177,7 +178,7 @@ const contextOpenProfile = usePostProfileAction();
             <div className={styles.replyPreviewContent}>
               <div className={styles.replyPreviewMeta}>
                 <span className={styles.replyPreviewAuthor}>{newsAuthor}</span>
-                {newsHandle ? <span className={styles.replyPreviewHandle}>{newsHandle}</span> : null}
+                {newsHandle ? <span className={styles.replyPreviewHandle}>{formatDisplayHandle(newsHandle)}</span> : null}
                 {newsTime ? (
                   <>
                     <span aria-hidden="true">·</span>

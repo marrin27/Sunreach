@@ -43,6 +43,12 @@ describe("buildListMetaLabel", () => {
     expect(buildListMetaLabel(baseList)).toBe("@ana_ruiz · Public · 2 posts");
   });
 
+  it("says the list is the user's own instead of showing their handle", () => {
+    const list = { ...baseList, createdBy: { ...baseList.createdBy, isCurrentUser: true } };
+
+    expect(buildListMetaLabel(list)).toBe("Yours · Public · 2 posts");
+  });
+
   it("normalizes prefixed creator handles", () => {
     const list = { ...baseList, createdBy: { ...baseList.createdBy, handle: "@@ana_ruiz" } };
 

@@ -1,7 +1,7 @@
 import HighlightedText from "@/components/texts/HighlightedText";
 import YouBadge from "@/components/users/YouBadge";
 import Avatar from "@/components/users/Avatar/Avatar";
-import { getInitials } from "@/utils/text";
+import { formatDisplayHandle, getInitials } from "@/utils/text";
 import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./PeopleResultsList.module.css";
@@ -52,7 +52,7 @@ export default function PeopleResultsList({ people, onOpenProfile }) {
                 />
                 <div className={styles.personInfo}>
                   <span className={styles.personName}><HighlightedText text={person.name} /><YouBadge handle={person.handle} /></span>
-                  <span className={styles.personHandle}><HighlightedText text={person.handle} /></span>
+                  <span className={styles.personHandle}><HighlightedText text={formatDisplayHandle(person.handle)} /></span>
                   <p className={styles.personBio}><HighlightedText text={person.bio} /></p>
                 </div>
               </button>

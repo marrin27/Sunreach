@@ -307,6 +307,44 @@ export async function updateListPostPosition(listId, postId, position) {
 }
 
 /**
+ * Updates the editable details of a list the current user created.
+ *
+ * Only the fields present in `values` are sent.
+ *
+ * @param {string} listId - List identifier.
+ * @param {{name?: string, description?: string, visibility?: string}} values - Fields to change.
+ * @returns {Promise<void>}
+ */
+export async function updateListDetails(listId, values = {}) {
+  if (!listId) throw new Error("listId is required");
+  const body = {};
+  if (values.name !== undefined) body.name = String(values.name).trim();
+  if (values.description !== undefined) body.description = String(values.description).trim();
+  if (values.visibility !== undefined) body.visibility = values.visibility;
+  if (Object.keys(body).length === 0) return;
+  const path = `/lists/${encodeURIComponent(listId)}`;
+  await requestListMutation("list:update", path, { method: "PATCH", body }, { listId, ...body });
+}
+
+/**
+ * Persists the default sort of a list the current user created.
+ *
+ * @param {string} listId - List identifier.
+ * @param {string} defaultSort - API sort criteria (recent, oldest, addedRecent, addedFirst, popular, manual).
+ * @returns {Promise<void>}
+ */
+export async function updateListDefaultSort(listId, defaultSort) {
+  if (!listId || !defaultSort) throw new Error("listId and defaultSort are required");
+  const path = `/lists/${encodeURIComponent(listId)}`;
+  await requestListMutation(
+    "list:sort",
+    path,
+    { method: "PATCH", body: { defaultSort } },
+    { listId, defaultSort }
+  );
+}
+
+/**
  * Removes a post from a list.
  *
  * @param {string} listId - List identifier.

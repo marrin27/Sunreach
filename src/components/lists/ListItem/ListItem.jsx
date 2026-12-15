@@ -50,8 +50,14 @@ export default function ListItem({
   const { t } = useI18n();
   const displayName = getListDisplayName(list, t);
   const { previewNews, previewLineClamp, canShowMediaPreview, metaLabel } = buildListPreviewModel(list, t);
-  const { isWatchLater, canDelete, ...menuPermissions } = getListPermissions(list);
-  const canRemoveSaved = menuPermissions.canRemoveSaved;
+  const permissions = getListPermissions(list);
+  const { isWatchLater, canDelete, canRemoveSaved } = permissions;
+  // Another user's public list is saved or unsaved with a bookmark in the corner,
+  // wherever it is listed; the actions menu is only for the user's own lists.
+  const isForeignPublicList =
+    list?.visibility === "public" && !list?.createdBy?.isCurrentUser && !isWatchLater;
+  const toggleSaved = onSaveList ?? (isForeignPublicList ? onRemoveSaved : null);
+  const showSavedState = onSaveList ? isSaved : true;
   const handleOpenList = () => onOpenList(list.routeId ?? list.id);
 
   return (
@@ -89,22 +95,22 @@ export default function ListItem({
                   />
                   <span className={styles.listEntryCheckboxIndicator}></span>
                 </label>
-              ) : onSaveList ? (
+              ) : toggleSaved ? (
                 <button
                   type="button"
                   className={styles.listEntryMenuButton}
-                  aria-pressed={isSaved}
+                  aria-pressed={showSavedState}
                   aria-label={
-                    isSaved
+                    showSavedState
                       ? t("lists.unsaveList", { name: displayName }, `Remove ${displayName} from saved`)
                       : t("lists.saveList", { name: displayName }, `Save ${displayName}`)
                   }
                   onClick={(event) => {
                     event.stopPropagation();
-                    onSaveList(list);
+                    toggleSaved(list);
                   }}
                 >
-                  <i className={isSaved ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark"} aria-hidden="true"></i>
+                  <i className={showSavedState ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark"} aria-hidden="true"></i>
                 </button>
               ) : (
                 <>
@@ -116,7 +122,7 @@ export default function ListItem({
                     aria-label={t("lists.actionsFor", { name: displayName }, `Actions for ${displayName}`)}
                     onClick={(event) => {
                       event.stopPropagation();
-                      onToggleMenu(list);
+                      onToggleMenu?.(list);
                     }}
                   >
                     <i className="fa-solid fa-ellipsis" aria-hidden="true"></i>
@@ -124,7 +130,7 @@ export default function ListItem({
                   {isMenuOpen && (
                     <ListContextMenu
                       list={list}
-                      permissions={menuPermissions}
+                      permissions={permissions}
                       onAddPost={onAddPost}
                       onEdit={onEdit}
                       onDelete={onDelete}

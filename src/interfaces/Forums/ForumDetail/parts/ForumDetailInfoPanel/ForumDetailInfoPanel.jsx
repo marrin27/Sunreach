@@ -1,4 +1,5 @@
 import Avatar from "@/components/users/Avatar";
+import { formatDisplayHandle } from "@/utils/text";
 import TagChip from "@/components/tags/TagChip";
 import ProfileActionGroup from "@/components/users/ProfileActionGroup";
 import { formatCreatedMonthYear } from "@/utils/date";
@@ -52,7 +53,7 @@ export function ForumDetailInfoPanel({
         </span>
         <span className={styles.detailMetaInfoItem}>
           <i className="fa-solid fa-user" aria-hidden="true"></i>
-          {forum?.createdBy?.handle}
+          {formatDisplayHandle(forum?.createdBy?.handle)}
         </span>
       </p>
       <div className={styles.headerActionsRow}>

@@ -1,4 +1,8 @@
+import { useState } from "react";
 import { TabsNav } from "@/components/menus/TabsNav";
+import ConfirmationDialog from "@/components/modals/ConfirmationDialog";
+import useConfirmAction from "@/hooks/useConfirmAction";
+import { useUserLists } from "@/features/lists/contexts/ListsUserContext";
 import {
   POST_ITEM_TYPE,
   PostItemList,
@@ -66,12 +70,30 @@ export default function ProfileTimeline({
   });
 
   const navigate = useClientNavigate();
+  const { removeList } = useUserLists();
+  const [openMenuListId, setOpenMenuListId] = useState(null);
+  const {
+    pendingValue: listToDelete,
+    isOpen: isDeleteListOpen,
+    requestConfirm: requestDeleteList,
+    cancelConfirm: cancelDeleteList,
+    confirmAction: confirmDeleteList,
+  } = useConfirmAction({
+    onConfirm: async (list) => {
+      try {
+        await removeList(list.id);
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.error("List could not be deleted", error);
+      }
+    },
+  });
 
   // Lists share a reusable row; opening one goes to its detail route,
   // and other users' public lists get a save toggle in the row's corner.
   const renderListPreview = (list) => {
-    const canSaveList =
-      !isOwnProfile && list.visibility === "public" && !list.createdBy?.isCurrentUser;
+    const isOwnList = Boolean(list.createdBy?.isCurrentUser);
+    const canSaveList = !isOwnProfile && list.visibility === "public" && !isOwnList;
 
     return (
       <ListItem
@@ -80,6 +102,20 @@ export default function ProfileTimeline({
         onOpenList={(listId) => navigate(buildListPath(listId))}
         onSaveList={canSaveList ? (target) => handleToggleSaveList(null, target) : undefined}
         isSaved={savedListIds.has(list.id)}
+        isMenuOpen={isOwnList && openMenuListId === list.id}
+        onToggleMenu={
+          isOwnList
+            ? (target) => setOpenMenuListId((current) => (current === target.id ? null : target.id))
+            : undefined
+        }
+        onDelete={
+          isOwnList
+            ? (target) => {
+                setOpenMenuListId(null);
+                requestDeleteList(target);
+              }
+            : undefined
+        }
       />
     );
   };
@@ -208,6 +244,15 @@ export default function ProfileTimeline({
           </section>
         )}
       </div>
+      <ConfirmationDialog
+        isOpen={isDeleteListOpen}
+        title={t("lists.deleteListTitle", { name: listToDelete?.name ?? "" }, `Delete list "${listToDelete?.name ?? ""}"`)}
+        description={t("lists.deleteListDescription", {}, "This action cannot be undone. Do you want to delete the list?")}
+        confirmLabel={t("buttons.delete", {}, "Delete")}
+        cancelLabel={t("buttons.cancel", {}, "Cancel")}
+        onCancel={cancelDeleteList}
+        onConfirm={confirmDeleteList}
+      />
     </>
   );
 }

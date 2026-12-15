@@ -36,11 +36,13 @@ export function getListPermissions(list) {
  */
 export function buildListMetaLabel(list, t = (_key, _params, fallback) => fallback) {
   const isOwnList = Boolean(list?.createdBy?.isCurrentUser);
-  const creatorLabel = isOwnList
-    ? list?.createdBy?.displayName || t("lists.meta.you", {}, "You")
-    : list?.createdBy?.displayName || t("lists.meta.unknownAuthor", {}, "Unknown author");
+  const creatorLabel =
+    list?.createdBy?.displayName || t("lists.meta.unknownAuthor", {}, "Unknown author");
   const creatorHandle = formatDisplayHandle(list?.createdBy?.handle);
-  const creatorDisplay = creatorHandle || creatorLabel;
+  // The user's own lists say so instead of repeating their handle.
+  const creatorDisplay = isOwnList
+    ? t("lists.meta.yours", {}, "Yours")
+    : creatorHandle || creatorLabel;
   const visibilityLabel =
     list?.visibility === "public"
       ? t("lists.meta.visibilityPublic", {}, "Public")

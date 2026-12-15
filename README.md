@@ -143,12 +143,12 @@ The full set of variables with defaults is also available in `.env.example`. Cop
 | `/explore` | Discovery, query search, and trending topics. |
 | `/following` | Activity feeds from followed profiles. |
 | `/forums` | Forums hub, queries, and specific forum viewboards. |
-| `/lists` | User-curated bookmarks and list management (overview and per-list detail routes with separate view/scroll state). |
+| `/lists` | User-curated bookmarks and list management. The shared per-list detail route can also be opened from a profile's public Lists tab. |
 | `/notifications` | Chronological interactive user notifications. |
 | `/history` | Local user activity and read log history. |
 | `/settings` | User configurations, UI parameters, and accessibility switches. |
 | `/login` | Isolated authentication sandbox interface. |
-| `/u/...`, `/f/...` | Scoped deep dynamic routing for profile detail and context navigation. |
+| `/u/...`, `/f/...` | Scoped deep routes for profile detail/tabs and context navigation. Profile tab changes preserve the return path, including a search query, so Back returns to the originating results. |
 
 ---
 
@@ -158,7 +158,8 @@ All authenticated requests go through the shared HTTP client at `src/api/httpCli
 
 - Attaches `Authorization: Bearer <accessToken>` to every request marked as authenticated.
 - Sends `credentials: "include"` so the backend's HttpOnly refresh-token cookie round-trips on login, refresh, and logout.
-- Automatically retries a `401` once by calling `POST /api/v1/auth/refresh` (cookie-based rotation). If refresh fails, the client session is cleared.
+- Automatically retries a `401` once by calling `POST /api/v1/auth/refresh` (cookie-based rotation). If refresh fails (or times out after 5 s), or the retried request is rejected again, the client session is cleared and the user is sent to login. When the backend cannot be reached at startup, `AppConnectionError` shows a message with a retry button instead of a blank page or the login screen.
+- Per-user state that lives outside React or above the router (list context, page memory, forum/poll/notification caches, composer) registers a reset in `src/application/auth/sessionScope.js`; it runs on logout and when another account takes over, so nothing of the previous user survives.
 - Never stores tokens in `localStorage`; tokens live in client session state via `src/application/auth/authSession`.
 
 Protected routes (feed, posts, lists, forums, followed users, media) require a valid access token. Public routes (login, public post detail, health/readiness) do not.
@@ -189,16 +190,20 @@ The following backend endpoints are consumed by the frontend. Full request/respo
 | `/api/v1/users/following` | GET | Bearer | Followed users, compact (`id`, `handle`, `displayName`, `avatarUrl`) for the Home filter bar |
 | `/api/v1/users/{user_id}` | GET | Bearer | User detail (profile, own-container `recentNews`, `stats.forumMemberships`) |
 | `/api/v1/users/{userId}/posts` | GET | Bearer | User posts |
+| `/api/v1/users/{userId}/lists` | GET | Bearer | Public lists created by a user (Lists tab of a profile) |
+| `/api/v1/users/{userIdOrHandle}/lists` | GET | Bearer | Public lists for a profile's Lists tab (lookup by id or handle) |
 | `/api/v1/users/discover` | GET | Bearer | People discovery |
 | `/api/v1/lists` | GET | Bearer | Lists overview (with `preview` and `newsCount`) |
 | `/api/v1/lists` | POST | Bearer | Create list |
+| `/api/v1/lists/{listId}` | GET | Bearer | One readable list (opening a public list that is not the user's own or saved) |
+| `/api/v1/lists/{listId}` | GET | Bearer | List detail, including public lists opened from a profile |
 | `/api/v1/lists/{listId}/posts` | GET | Bearer | List posts (cursor-paginated) |
 | `/api/v1/forums` | GET | Bearer | Forums joined by the user |
 | `/api/v1/forums/discover` | GET | Bearer | Forums the user can discover |
 | `/api/v1/forums/{idOrSlug}` | GET | Bearer | One forum (direct links) |
 | `/api/v1/forums/{forumId}/posts` | GET | Bearer | Forum posts |
 | `/api/v1/search/news` | GET | Bearer | News search |
-| `/api/v1/search/people` | GET | Bearer | People search |
+| `/api/v1/search/people` | GET | Bearer | People search (profile photos use the returned `avatarUrl`) |
 | `/api/v1/search/forums` | GET | Bearer | Forum search (all forums, used by the Forums search box) |
 | `/api/v1/explore/timelines` | GET | Bearer | Trends per tab |
 | `/api/v1/explore/top-trends` | GET | Bearer | Top trends |
@@ -212,7 +217,7 @@ The following backend endpoints are consumed by the frontend. Full request/respo
 | `/api/v1/healthz` | GET | No | Backend process alive |
 | `/api/v1/readyz` | GET | No | Backend can reach MongoDB |
 
-List ordering is owned by the backend (`sort` values `manual`, `recent`, `oldest`, `addedRecent`, `addedFirst`, `popular`); the frontend renders the returned order without re-sorting. List responses include `preview` and `newsCount`. See the backend README **Lists** section and `docs/ARCHITECTURE.md` "Domain contract notes → Lists".
+List ordering is owned by the backend (`sort` values `manual`, `recent`, `oldest`, `addedRecent`, `addedFirst`, `popular`); the frontend renders the returned order without re-sorting. Only private lists the user owns can be reordered (drag and drop with a handle next to each post's menu, sending the moved post's new `position`); public lists, the user's own included, only offer view-only sorting that is never saved, so each visit starts from the list's own order. List responses include `preview` and `newsCount`. See the backend README **Lists** section and `docs/ARCHITECTURE.md` "Domain contract notes → Lists".
 
 Media URLs are consumed as the `url` field returned by the backend; the frontend never builds local file paths. `VITE_MEDIA_ORIGIN` must match the backend's `PUBLIC_BASE_URL`. See the backend README **🖼️ Media Storage** section.
 
@@ -284,6 +289,8 @@ Key files:
 | `src/api/apiRepository.js` | Payload shape guards (`isArrayPayload`, `isObjectPayload`). |
 | `src/application/AppRouter.jsx` | Routing shell and route error boundary. |
 | `src/application/auth/authSession.js` | Client access-token read/persist/clear (session state, never `localStorage`). |
+| `src/application/auth/sessionScope.js` | Registry of per-user resets run on logout or account change. |
+| `src/application/AppConnectionError.jsx` | Full-screen error when the backend cannot be reached at startup. |
 | `src/components/users/Avatar/` | The single avatar component used by every surface. |
 | `src/components/feedback/PendingFeatureNotice/` | Inline notice for features whose backend endpoint does not exist yet. |
 | `collections/` | JSON seed fixtures kept only until they move to the backend repository (see `collections/DATA_GUIDE.md`); they are not a live database mirror, and the frontend does not read them. |

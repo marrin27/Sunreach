@@ -60,8 +60,10 @@ src/application/             Routing shell, view states, boundary providers, cor
 |-- AppRouter.jsx            Route registry, lazy routes, Suspense, AppRouteErrorBoundary.
 |-- AppProviders.jsx         Provider shell.
 |-- AppBootSplash.jsx        Suspense fallback while routes lazy-load.
+|-- AppConnectionError.jsx   Full-screen error (with retry) when the backend is unreachable at startup.
 |-- auth/
 |   |-- authSession.js       In-memory AUTH_STATE (access token + user, subscribers).
+|   |-- sessionScope.js      Registry of per-user resets (logout / account change).
 |   |-- authApi.js           fetchAuthenticatedUser (/auth/me), logoutAuthenticatedSession (/auth/logout).
 |   |-- AuthSessionRouter.jsx Session bootstrap guard (refresh before shell renders).
 |   |-- useBootstrapSession.js
@@ -439,6 +441,11 @@ Scoped deep dynamic routing supports:
 - `/u/{ownerSlug}/{postType}/{publicId}` — user-owned post detail.
 - `/f/{ownerSlug}/{postType}/{publicId}` — forum-owned post detail.
 - Media variants of the above post-detail paths.
+- Profile routes may carry a `returnTo` path. Changing profile tabs preserves
+  that path and other query parameters, including a search `q`, so returning
+  from a profile restores the originating search results.
+- `/lists/{listId}` is a shared list-detail route. Profile Lists rows navigate
+  to it; it is not owned exclusively by the Lists overview interface.
 
 ### View/scroll memory
 
@@ -538,9 +545,25 @@ authenticated API results when investigating data mismatches. See
 - `GET /lists` returns each list with a denormalized `preview` (the same shape
   as a list post) and `newsCount`, so the overview does not load every list's
   posts.
+- Another user's public lists come from `GET /users/{userId}/lists` (profile Lists
+  tab). A list that is neither the user's own nor saved is loaded with
+  `GET /lists/{listId}` into the list context flagged `isExternal`, so its detail
+  view works like any other list while the overview never shows it. Saving it
+  clears the flag; unsaving sets it again.
+- Another user's public list shows a bookmark (save / unsave) instead of the
+  actions menu, in list rows and in the list detail; the user's own lists keep the
+  menu (edit, add posts, delete) and show `Yours` instead of their handle.
+- Ordering: only private lists the user owns support manual order, by drag and
+  drop (`movePostToIndex` sends only the moved post's new `position`). Sorting a
+  public list is view-only, and leaving a list detail drops its loaded posts
+  (`clearListPosts`), so the next visit starts from the list's own order.
 - A list's posts load on demand from `GET /lists/{listId}/posts`. `newsLoaded`
   says whether those posts are in memory; it does not say whether counts or
   previews exist.
+- Profile Lists displays the authenticated user's saved lists on their own
+  profile and public lists on another user's profile. The public-list lookup
+  accepts either the profile's user id or handle. Opening a public list uses
+  the shared `GET /lists/{listId}` detail route.
 
 ### Posts
 
@@ -568,6 +591,10 @@ authenticated API results when investigating data mismatches. See
   no endpoint to create comments or replies yet.
 - Creation: `POST /posts` with `{ type, text, container, visibility,
   attachments, status }`.
+- Opinion text is normalized consistently for list/envelope and detail
+  responses: use the first non-empty value from `opinionData.context`,
+  `context`, and the entity's top-level `text`. The API body remains top-level
+  `text`; opinion metadata may be nested under `opinionData`.
 - The frontend renders the returned order without re-sorting; backend owns
   ordering and visibility filtering.
 
@@ -575,9 +602,13 @@ authenticated API results when investigating data mismatches. See
 
 - `GET /users` returns the public profiles followed by the authenticated user
   (`items`, `count`).
-- `GET /users/following` returns the same users in compact form (`id`,
-  `handle`, `displayName`, `avatarUrl`). The Home filter bar uses it so the
-  bar always lists every followed user, independently of loaded posts.
+- `GET /users/following` is expected to return the same followed users in
+  compact form (`id`, `handle`, `displayName`, `avatarUrl`). Home renders the
+  returned items independently of loaded posts; completeness depends on the
+  live API data. See `collections/DATA_GUIDE.md` for the observed discrepancy.
+- People search results pass their `avatarUrl` to the shared `Avatar`
+  component; initials are the fallback when the URL is absent or the image
+  cannot load.
 - `GET /users/{user_id}` returns the public profile plus a preview of up to 10 recent public news
   documents published in the user's own container (`recentNews`,
   `hasMoreNews`, `recentNewsLimit`). News written inside a forum belongs to that
@@ -605,6 +636,9 @@ authenticated API results when investigating data mismatches. See
   cursor-paginated. News are visible to everyone entering the forum detail;
   forum-only opinions are included only if the authenticated user belongs to
   the forum.
+- Forum lists in search, My Forums, and Suggested display the current user's
+  role chip when `myRole` is present. The Forums Home tab is a post feed with
+  a joined-forum banner filter, not a forum-list surface.
 - Forum posts never appear in the global feed or in news search. They appear in
   the forum detail and, for forums the user belongs to, in Home › Forums and
   Forums › Home.
@@ -665,6 +699,7 @@ existing one fits.
 | `buttons/` | `IconButton`, `LoadMoreButton` |
 | `feedback/` | `ConfirmationToast`, `PendingFeatureNotice`, `FeedbackToastRenderer`, `EmptyState`, feedback contexts |
 | `modals/` | Modal dialogs (`ConfirmationDialog`, `ListEditorModal`, `PostComposerModal`...) |
+| `lists/` | `ListItem`, `ListContextMenu` and `ListDetail`: used by the Lists interface and by any surface that lists or opens lists (profile Lists tab) |
 | `tags/` | `TagChip` |
 | `texts/` | Text rendering helpers: `HighlightedText`, `MentionText` |
 | `a11y/` | `VisuallyHidden` |
