@@ -112,7 +112,7 @@ export default function AddNewsToListView({
   return (
     <section className={styles.searchResults} aria-label={t("lists.addNewsAria", {}, "Add news to a list")}>
       <div className={scrollClasses} ref={resultsScrollRef}>
-        
+
         {/* Sticky header */}
         <div className={styles.resultsSticky}>
           <form

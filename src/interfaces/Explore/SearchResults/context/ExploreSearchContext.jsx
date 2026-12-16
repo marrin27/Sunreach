@@ -2,13 +2,13 @@ import { createContext, useContext } from "react";
 
 /**
  * ExploreSearchContext manages search state within the Explore interface.
- * 
+ *
  * Provides:
  * - Current search query
  * - Search results
  * - Search filters and parameters
  * - Search submission handlers
- * 
+ *
  * @example
  * const { query, results, onSearch } = useExploreSearchContext();
  */
@@ -16,7 +16,7 @@ const ExploreSearchContext = createContext(null);
 
 /**
  * Provides explore search context to child components.
- * 
+ *
  * @param {Object} props - Provider props
  * @param {*} props.value - Context value (search state and handlers)
  * @param {React.ReactNode} props.children - Child components
@@ -32,9 +32,9 @@ export function ExploreSearchProvider({ value, children }) {
 
 /**
  * Hook to access explore search context.
- * 
+ *
  * Must be used within an ExploreSearchProvider.
- * 
+ *
  * @returns {Object} Search context value containing query, results, and handlers
  * @throws {Error} If used outside ExploreSearchProvider
  */

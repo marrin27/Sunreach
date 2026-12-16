@@ -26,7 +26,7 @@ import {
   readClientAuthUser,
 } from "@/application/auth/authSession";
 import { useAuthenticatedUser } from "@/application/auth/useAuthenticatedUser";
-import { createDisabledPostNavigationResult } from "@/application/navigation/bridges/post/postNavigationContract";
+import { createDisabledPostNavigationResult } from "@/application/navigation/bridges/post/disabledPostNavigation";
 
 function normalizeSectionPath(section) {
   const normalized = String(section ?? "").trim();

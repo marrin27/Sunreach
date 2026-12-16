@@ -7,7 +7,7 @@
  * (entities/news/normalizers.js) and the presentation layer
  * (components/posts/news/reputationState.js) read from here so a new status
  * can't be added in one place and forgotten in the other.
- * 
+ *
  * This is a permanent, discrete presentation layer for a 0-120 numeric
  * reliability score (algorithm and thresholds not yet designed) - not a
  * temporary placeholder. Users see this label/color at a glance; the raw

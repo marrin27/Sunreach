@@ -2,25 +2,25 @@ import { USER_LIMITS } from "../model/userLimits";
 
 /**
  * User data transformation and normalization utilities.
- * 
+ *
  * Ensures user properties (handles, IDs, etc.) conform to application requirements:
  * - Standardized format (lowercase, @ prefix)
  * - Length constraints applied
  * - Fallback resolution when primary value is invalid
- * 
+ *
  * Used throughout the application to ensure consistent user references.
  */
 
 /**
  * Normalizes a user user handle to standard format.
- * 
+ *
  * Applies transformations:
  * 1. Accepts handle with or without @ prefix
  * 2. Converts to lowercase
  * 3. Applies length constraints
  * 4. Returns with @ prefix
  * 5. Falls back to fallbackId if handle is invalid
- * 
+ *
  * @param {string} [handle] - User handle to normalize
  * @param {string} [fallbackId] - Fallback ID if handle is invalid
  * @returns {string|null} Normalized handle with @ prefix, or null if both invalid

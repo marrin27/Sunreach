@@ -1,21 +1,21 @@
 /**
  * Route builders for constructing navigation paths across the application.
- * 
+ *
  * This module provides functions to build complete route paths with query parameters
  * for all major views and navigation scenarios. Each builder function returns a
  * properly formatted pathname that can be used by the client router.
- * 
+ *
  * Base routes are defined in paths.js. Post entity routes are managed by
  * PostRouteService. This module combines these pieces into complete navigation paths.
- * 
+ *
  * All functions handle null/undefined values gracefully and return sensible defaults.
  * Query parameters are encoded using buildRouteQueryString.
- * 
+ *
  * @example
  * // Navigate to home post with specific tab
  * const path = buildHomePostPath('trending');
  * router.push(path);
- * 
+ *
  * // Navigate to history with news detail
  * const historyPath = buildHistoryNewsDetailPath(newsId, {
  *   tabId: 'news',

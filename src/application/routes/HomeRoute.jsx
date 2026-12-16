@@ -9,7 +9,7 @@ import { HOME_PATH } from "@/application/routing/paths";
 
 import { useClientLocation } from "@/application/routing/clientNavigation";
 
-export function HomeViewRouteView({ pathname, tab }) {
+export function HomeViewRouteView({ tab }) {
   const location = useClientLocation();
   const searchParams = new URLSearchParams(location.search || "");
   const shouldOpenComposer = searchParams.get("compose") === "1";

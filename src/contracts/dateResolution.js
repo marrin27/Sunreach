@@ -29,7 +29,7 @@ function isObject(value) {
  * Extracts the `publishedAt` timestamp from a content entry object.
  * Used by all entities (news, opinions, comments) to track
  * when content was published. Returns `null` when the attribute is absent —
- * 
+ *
  * @param {Object} [entry] - Entry object to extract timestamp from
  * @returns {string|null} The publishedAt value or null if not found
  * @example

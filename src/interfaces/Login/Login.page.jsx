@@ -17,9 +17,9 @@ export default function LoginPage({ onLogin } = {}) {
         <aside className={styles.brandPanel} aria-label={t("app.brand")}>
           <div className={styles.brandHeader}>
             <span className={styles.brandMark} aria-hidden="true">
-              <img 
-                src="/images/logo192.png" 
-                alt="Sunreach logo" 
+              <img
+                src="/images/logo192.png"
+                alt="Sunreach logo"
               />
             </span>
             <div className={styles.brandCopy}>

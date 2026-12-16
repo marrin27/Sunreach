@@ -63,7 +63,7 @@ export default function ListsPage({ onNavigatePath } = {}) {
       onRemoveSaved={controller.handleRequestRemoveSavedList}
     />
   );
-  
+
   const listsAside = (
     <ListsAside
       activeSection={controller.activeSection}

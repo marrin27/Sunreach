@@ -3,6 +3,10 @@ import { StrictMode } from "react";
 import { FeaturedSourcesProvider, useFeaturedSources } from "@/features/user";
 import { listFeaturedSources } from "@/features/user/repositories";
 
+jest.mock("@/application/auth/useAuthenticatedUser", () => ({
+  useAuthenticatedUser: () => ({ id: "owner-1" }),
+}));
+
 jest.mock("@/features/user/repositories", () => ({
   listFeaturedSources: jest.fn(),
 }));

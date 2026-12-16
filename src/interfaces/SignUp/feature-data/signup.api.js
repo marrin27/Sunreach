@@ -248,7 +248,7 @@ export async function signUpRequest({ handle, email, password, passwordConfirm }
     );
     return normalizeSignUpResponse(data);
   } catch (error) {
-    
+
     // Handle specific errors
     const status = Number(error?.status ?? error?.response?.status ?? 0);
     if (status === 409) {

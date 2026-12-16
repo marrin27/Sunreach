@@ -5,9 +5,15 @@ import {
   listListsOverview,
   removePostFromList,
   removeList,
+  updateListDefaultSort,
+  updateListDetails,
   updateListPostPosition,
 } from "../../repositories/lists.repository";
 import { UserListsProvider, useUserLists } from "../ListsUserContext";
+
+jest.mock("@/application/auth/useAuthenticatedUser", () => ({
+  useAuthenticatedUser: () => ({ id: "owner-1" }),
+}));
 
 jest.mock("@/api/httpClient", () => ({
 }));
@@ -24,6 +30,8 @@ jest.mock("../../repositories/lists.repository", () => ({
   removePostFromList: jest.fn(),
   removeList: jest.fn(),
   savePublicList: jest.fn(),
+  updateListDefaultSort: jest.fn(),
+  updateListDetails: jest.fn(),
   updateListPostPosition: jest.fn(),
 }));
 
@@ -50,6 +58,8 @@ describe("ListsUserProvider API-backed state", () => {
       },
     ]);
     removeList.mockResolvedValue(undefined);
+    updateListDefaultSort.mockResolvedValue(undefined);
+    updateListDetails.mockResolvedValue(undefined);
   });
 
   it("persists manual post reordering through the position endpoint", async () => {
@@ -133,5 +143,78 @@ describe("ListsUserProvider API-backed state", () => {
 
     expect(removeList).toHaveBeenLastCalledWith("list-1");
     expect(result.current.lists.map((list) => list.id)).toEqual(["saved-list"]);
+  });
+
+  it("saves the chosen sort through the list endpoint and keeps it in local state", async () => {
+    const { result } = renderHook(() => useUserLists(), {
+      wrapper: UserListsProvider,
+    });
+    await waitFor(() => expect(result.current.lists).toHaveLength(2));
+
+    await act(async () => {
+      await result.current.persistListSort("list-1", "popular", "manual");
+    });
+
+    expect(updateListDefaultSort).toHaveBeenCalledWith("list-1", "popular");
+    expect(result.current.lists[0].defaultSort).toBe("popular");
+  });
+
+  it("restores the previous sort when saving it fails", async () => {
+    updateListDefaultSort.mockRejectedValueOnce(new Error("Request failed"));
+    const { result } = renderHook(() => useUserLists(), {
+      wrapper: UserListsProvider,
+    });
+    await waitFor(() => expect(result.current.lists).toHaveLength(2));
+
+    await act(async () => {
+      await expect(
+        result.current.persistListSort("list-1", "popular", "oldest")
+      ).rejects.toThrow("Request failed");
+    });
+
+    expect(result.current.lists[0].defaultSort).toBe("oldest");
+  });
+
+  it("sends only the editable details when updating a list", async () => {
+    const { result } = renderHook(() => useUserLists(), {
+      wrapper: UserListsProvider,
+    });
+    await waitFor(() => expect(result.current.lists).toHaveLength(2));
+
+    await act(async () => {
+      await result.current.updateList("list-1", {
+        name: "Renamed",
+        visibility: "public",
+        createdBy: { id: "someone-else" },
+      });
+    });
+
+    expect(updateListDetails).toHaveBeenCalledWith("list-1", {
+      name: "Renamed",
+      visibility: "public",
+    });
+    expect(result.current.lists[0]).toEqual(
+      expect.objectContaining({
+        name: "Renamed",
+        visibility: "public",
+        createdBy: { id: "owner-1", isCurrentUser: true },
+      })
+    );
+  });
+
+  it("reverts a list update when the endpoint rejects it", async () => {
+    updateListDetails.mockRejectedValueOnce(new Error("Request failed"));
+    const { result } = renderHook(() => useUserLists(), {
+      wrapper: UserListsProvider,
+    });
+    await waitFor(() => expect(result.current.lists).toHaveLength(2));
+
+    await act(async () => {
+      await expect(
+        result.current.updateList("list-1", { name: "Renamed" })
+      ).rejects.toThrow("Request failed");
+    });
+
+    expect(result.current.lists[0].name).toBe("Reading list");
   });
 });

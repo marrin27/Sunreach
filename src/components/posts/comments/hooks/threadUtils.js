@@ -1,6 +1,6 @@
 /**
  * Thread utilities for comment/reply rendering and DOM manipulation.
- * 
+ *
  * Provides helper functions for:
  * - Avatar and profile resolution
  * - Comment/reply rendering helpers
@@ -21,10 +21,10 @@ export const EMPTY_REPLIES = [];
 
 /**
  * Combines multiple class names, filtering out falsy values.
- * 
+ *
  * @param {...any} classes - Class names (strings, booleans, etc.)
  * @returns {string} Space-separated class names (falsy values removed)
- * 
+ *
  * @example
  * combineClassNames("text-lg", isActive && "active", undefined) // "text-lg active"
  */
@@ -34,9 +34,9 @@ export function combineClassNames(...classes) {
 
 /**
  * Resolves profile data for a comment/reply entry.
- * 
+ *
  * Fetches full profile data from handle, falls back to entry if not found.
- * 
+ *
  * @param {Object} [entry] - Entry with at least { handle }
  * @returns {Object|null} Full profile object or null
  */
@@ -48,9 +48,9 @@ export function resolveUserForEntry(entry) {
 
 /**
  * Builds avatar placeholder SVG URL with handle and initials.
- * 
+ *
  * Uses avatar.vercel.sh service to generate placeholder avatars.
- * 
+ *
  * @param {string} [handle] - User handle (@ prefix removed if present)
  * @param {string} [initials] - Avatar initials to display
  * @returns {string|null} Avatar SVG URL or null if no handle/initials provided
@@ -72,12 +72,12 @@ export function buildAvatarPlaceholder(handle, initials) {
 
 /**
  * Parses CSS margin-like offset string into { top, bottom } values.
- * 
+ *
  * Supports CSS shorthand: "10" → {10,10}, "10 20" → {10,20}, "10 20 30" → {10,30}
- * 
+ *
  * @param {string} [marginString] - Margin string (space-separated numeric values)
  * @returns {Object} { top: number, bottom: number }
- * 
+ *
  * @example
  * parseMarginOffsets("10 20") // { top: 10, bottom: 10 }
  * parseMarginOffsets("10 20 30") // { top: 10, bottom: 30 }
@@ -109,9 +109,9 @@ export function parseMarginOffsets(marginString) {
 
 /**
  * Formats a user mention string from handle and displayName.
- * 
+ *
  * Priority: handle (with @ prefix) > displayName (with @ prefix)
- * 
+ *
  * @param {string} [handle] - User handle
  * @param {string} [displayName] - User display name
  * @returns {string} Formatted mention (@username or @displayname or "")
@@ -151,10 +151,10 @@ export function resolveRelativeTimestamp(entry) {
 
 /**
  * Finds the nearest scrollable parent element starting from a given element.
- * 
+ *
  * Traverses DOM tree upward looking for element with overflow: auto/scroll.
  * Falls back to window if no scrollable parent found.
- * 
+ *
  * @param {HTMLElement} [start] - Starting element to traverse from
  * @returns {HTMLElement|Window} Scrollable parent or window
  */
@@ -175,9 +175,9 @@ export function getScrollParent(start) {
 
 /**
  * Builds a unique key for a comment or reply target.
- * 
+ *
  * Format: "commentId-replyId" for replies, "commentId" for comments
- * 
+ *
  * @param {Object} [target] - Target with commentId and optional replyId
  * @returns {string} Target key
  */
@@ -187,14 +187,14 @@ export function buildTargetKey(target) {
 
 /**
  * Extracts media items from a comment (primary + attachments).
- * 
+ *
  * Handles multiple media sources:
  * - comment.media (primary media)
  * - comment.attachments.media (additional media)
- * 
+ *
  * Returns up to 4 media items with normalized structure.
  * Supports string URLs or media objects with type, alt, poster, etc.
- * 
+ *
  * @param {Object} [comment] - Comment object with media/attachments
  * @returns {Array} Array of normalized media items (max 4)
  */

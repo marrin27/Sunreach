@@ -32,7 +32,7 @@ describe("resolveDetailPanelProps", () => {
     expect(resolved.hideConversation).toBe(false);
     expect(resolved.showPageLabel).toBe(true);
     expect(resolved.entityType).toBe("news");
-    expect(resolved.title).toBe("Noticia");
+    expect(resolved.title).toBe("News");
     expect(resolved.backButtonAriaLabel).toBe("Back to previous view");
   });
 

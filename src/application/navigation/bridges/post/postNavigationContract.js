@@ -21,6 +21,10 @@ import {
 import PostRouteService from "./postRouteService";
 import { capturePostOriginScroll } from "./postScrollMemory";
 import { HOME_PATH } from "@/application/routing/paths";
+import { createDisabledPostNavigationResult } from "./disabledPostNavigation";
+
+// Re-exported so existing imports of the fallback keep working.
+export { createDisabledPostNavigationResult };
 
 /**
  * Builds the state payload used to persist selected post entity data.
@@ -296,23 +300,6 @@ export function resolvePostReturnPath(detailOrigin, fallbackPath = HOME_PATH) {
   const ownerFallbackPath = buildPathFromOrigin(ownerViewKey, {});
 
   return normalizeRoutePath(fallbackPath, ownerFallbackPath || HOME_PATH);
-}
-
-/**
- * Creates a no-op post navigation contract for missing navigation dependencies.
- *
- * @returns {Object} Disabled navigation handlers.
- */
-export function createDisabledPostNavigationResult() {
-  const closePostSelection = ({ fallbackPath = HOME_PATH } = {}) => fallbackPath;
-
-  return {
-    openPostDetail: () => null,
-    openPostMedia: () => null,
-    closePostSelection,
-    closePostDetail: closePostSelection,
-    closePostMedia: closePostSelection,
-  };
 }
 
 /**

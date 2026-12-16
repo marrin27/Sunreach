@@ -390,6 +390,10 @@ export function UserListsProvider({ children }) {
     }
   }, []);
 
+  // Latest lists, read by async actions that must restore what was there before.
+  const listsRef = useRef(lists);
+  listsRef.current = lists;
+
   // Optimistic edit of name, description and visibility: the list changes at
   // once and is restored if the API rejects the update.
   const updateList = useCallback(async (listId, values) => {
@@ -400,13 +404,14 @@ export function UserListsProvider({ children }) {
     }
     if (Object.keys(changes).length === 0) return;
 
-    let previousValues = null;
+    const current = listsRef.current.find((list) => String(list.id) === String(listId));
+    const previousValues = current
+      ? Object.fromEntries(Object.keys(changes).map((key) => [key, current[key]]))
+      : null;
     setLists((previousLists) =>
-      previousLists.map((list) => {
-        if (String(list.id) !== String(listId)) return list;
-        previousValues = Object.fromEntries(Object.keys(changes).map((key) => [key, list[key]]));
-        return { ...list, ...changes };
-      })
+      previousLists.map((list) =>
+        String(list.id) === String(listId) ? { ...list, ...changes } : list
+      )
     );
 
     try {
@@ -426,8 +431,6 @@ export function UserListsProvider({ children }) {
   // Lists opened without being the user's own or saved (for example from another
   // profile) live in `lists` flagged `isExternal`, so the detail view can load
   // and sort their posts like any other list, while the overview hides them.
-  const listsRef = useRef(lists);
-  listsRef.current = lists;
   const externalRequestsRef = useRef(new Map());
 
   const ensureList = useCallback(async (listId) => {

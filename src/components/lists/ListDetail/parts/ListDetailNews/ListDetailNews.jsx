@@ -253,7 +253,12 @@ export default function ListDetailNews({
                   return (
                     // The outer row never moves: it keeps the original slot geometry
                     // used to resolve the drop target while the inner content slides.
-                    <div className={styles.sortableItem} key={item.id} data-sortable-item>
+                    <div
+                      className={styles.sortableItem}
+                      key={item.id}
+                      data-sortable-item
+                      data-dragging={isDragged ? "true" : "false"}
+                    >
                       <div
                         className={`${styles.sortableInner} ${isDragged ? styles.dragging : ""}`}
                         style={offset ? { transform: `translateY(${offset}px)` } : undefined}

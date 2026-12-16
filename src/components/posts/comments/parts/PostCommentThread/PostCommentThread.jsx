@@ -55,7 +55,7 @@ export default function PostCommentThread({
   const { t } = useI18n();
   const threadContext = usePostThread();
   const repliesLoadMore = isActive ? threadContext?.repliesLoadMore : null;
-  
+
   return (
     <div ref={isActive ? activeThreadContainerRef : null} className={threadStyles.commentInlineThread}>
       <div ref={isActive ? threadSentinelRef : null} className={threadStyles.threadSentinel} aria-hidden="true" />

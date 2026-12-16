@@ -2,10 +2,10 @@ import { useCallback } from "react";
 
 /**
  * Standardizes navigation actions across views with state persistence.
- * 
+ *
  * Orchestrates navigation, news creation, logout, search, profile opens, and
  * view closes with optional state snapshot persistence and completion marking.
- * 
+ *
  * @param {Object} config - Configuration object
  * @param {Function} [config.rememberState] - Function to build state snapshot
  * @param {React.MutableRefObject<boolean>} [config.didRememberRef] - Ref tracking state save status

@@ -12,7 +12,7 @@ import styles from "./ForumDetailHeader.module.css";
  */
 export function ForumDetailHeader({ title, onBack }) {
   const { t } = useI18n();
-  
+
   return (
     <header className={styles.detailHeaderBar}>
       <div className={styles.headerRow}>

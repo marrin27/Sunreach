@@ -9,13 +9,13 @@ import { interpolate, resolveTranslationValue } from "./translation";
 
 /**
  * I18nContext provides internationalization and localization utilities.
- * 
+ *
  * Manages:
  * - Current locale/language setting
  * - Translation key resolution with nested object support
  * - Parameter interpolation in translated strings
  * - Locale persistence via localStorage
- * 
+ *
  * @example
  * const { t, locale, setLocale } = useI18n();
  * const greeting = t('messages.greeting', { name: 'John' });

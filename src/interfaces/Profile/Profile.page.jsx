@@ -119,7 +119,7 @@ export default function ProfilePage({
           // the full-column detail pattern used by other interfaces.
           <ProfileHeader
             profile={profile}
-            showProfileBackButton={showBackButton}            
+            showProfileBackButton={showBackButton}
             isOwnProfile={derivedData.isOwnProfile}
             isFollowing={detailActions.isFollowing}
             notificationsEnabled={detailActions.notificationsEnabled}

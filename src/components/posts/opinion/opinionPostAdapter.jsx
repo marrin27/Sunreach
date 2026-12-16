@@ -127,7 +127,7 @@ export function useOpinionCardConfig(opinion) {
           </span>
         ),
       }),
-      
+
       renderAvatar: ({ postItem }) =>
         renderPostAvatar({
           avatarUrl: postItem.author?.avatarUrl,

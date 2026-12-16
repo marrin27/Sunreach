@@ -18,7 +18,7 @@ export default function PostDetailMeta({
   onDismiss,
 }) {
   const { t } = useI18n();
-  
+
   if (!threadNotice || !isThreadNoticeDocked) {
     return null;
   }

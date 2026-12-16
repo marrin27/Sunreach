@@ -12,6 +12,7 @@ import { HOME_PATH, ROUTE_PATHS, SIGNUP_PATH } from "@/application/routing/paths
 import { buildHomePostPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
 import AppBootSplash from "@/application/AppBootSplash";
 import PostEntityRouteHost from "@/application/routes/connectors/PostEntityRouteHostConnector";
+import NotFoundPage from "@/interfaces/NotFound";
 
 // Views are lazy-loaded to separate complete screens and load the base shell
 // early. `_Standalone` routes receive their own parameters so they can work
@@ -52,7 +53,6 @@ const SignUpViewRouteStandalone = lazy(() =>
 );
 const ForumsRoute = lazy(() => import("@/application/routes/connectors/ForumsRouteConnector"));
 const ScopedProfileRoute = lazy(() => import("@/application/routes/connectors/ScopedProfileRouteConnector"));
-const NotFoundPage = lazy(() => import("@/interfaces/NotFound"));
 
 function useCurrentRoute() {
   const location = useClientLocation();

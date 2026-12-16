@@ -24,6 +24,10 @@ jest.mock("@/application/routing/viewPaths", () => ({
   buildListPath: (listId) => `/lists/${listId}`,
 }));
 
+jest.mock("@/features/lists/contexts/ListsUserContext", () => ({
+  useUserLists: () => ({ removeList: jest.fn() }),
+}));
+
 jest.mock("@/components/posts", () => ({
   POST_ITEM_TYPE: { news: "news", opinion: "opinion" },
   PostItemList: () => null,

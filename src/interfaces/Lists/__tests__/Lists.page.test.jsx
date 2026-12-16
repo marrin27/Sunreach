@@ -35,17 +35,26 @@ jest.mock("@/components/posts/contexts", () => ({
   PostProfileProvider: ({ children }) => children,
 }));
 
+// One stable object: list detail keeps effects keyed on these actions, so a mock
+// that returned new functions on every render would re-run them continuously.
+const mockUserLists = {
+  lists: [mockList],
+  listsError: false,
+  listPostsLoadingId: null,
+  listPostsErrorId: null,
+  loadListPosts: jest.fn(),
+  clearListPosts: jest.fn(),
+  persistListSort: jest.fn(() => Promise.resolve()),
+  movePostToIndex: jest.fn(),
+  saveList: jest.fn(),
+  unsaveList: jest.fn(),
+  createList: jest.fn(),
+  updateList: jest.fn(),
+  removeList: jest.fn(),
+};
+
 jest.mock("@/features/lists/contexts/ListsUserContext", () => ({
-  useUserLists: () => ({
-    lists: [mockList],
-    listsError: false,
-    listPostsLoadingId: null,
-    listPostsErrorId: null,
-    loadListPosts: jest.fn(),
-    createList: jest.fn(),
-    updateList: jest.fn(),
-    removeList: jest.fn(),
-  }),
+  useUserLists: () => mockUserLists,
 }));
 
 jest.mock("@/features/user", () => ({

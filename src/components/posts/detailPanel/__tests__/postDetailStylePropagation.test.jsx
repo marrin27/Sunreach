@@ -127,7 +127,7 @@ jest.mock("@/application/appShell/context/AppShellContext", () => ({
   }),
 }));
 
-jest.mock("@/components/posts/context/PostProfileContext", () => ({
+jest.mock("@/components/posts/contexts/PostProfileContext", () => ({
   __esModule: true,
   PostProfileProvider: ({ children }) => children,
   usePostProfileAction: () => jest.fn(),
@@ -158,7 +158,7 @@ jest.mock("../../../menus/NavigationSidebar", () => ({
 
 jest.mock("@/layout/AppThreeColumnScreen", () => () => null);
 
-jest.mock("@/components/menus/NavigationSidebar/context/SidebarActionsContext", () => ({
+jest.mock("@/contexts/SidebarActionsContext", () => ({
   SidebarActionsProvider: ({ children }) => children,
 }));
 

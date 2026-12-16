@@ -2,10 +2,10 @@ import { useCallback, useRef } from "react";
 
 /**
  * Manages safe hydration of local state from restored/initial query values.
- * 
+ *
  * Prevents flickering by tracking entity changes and applying hydration only once per entity.
  * Essential for tabs, filter inputs, and other local state that receives initial values from global state.
- * 
+ *
  * @param {Object} config - Configuration object
  * @param {*} config.entityId - Unique identifier for the current entity (used to detect entity changes)
  * @param {*} [config.restoredQuery=null] - Restored/initial value to hydrate from

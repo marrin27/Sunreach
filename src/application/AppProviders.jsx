@@ -14,7 +14,7 @@ import FeedbackToastRenderer from "@/components/feedback/FeedbackToastRenderer";
 import("@/application/routes/HomeRoute");
 
 /**
- * Blocks the mounting of authenticated providers until the silent startup 
+ * Blocks the mounting of authenticated providers until the silent startup
  * has completed, to avoid firing requests without a token.
  */
 function AuthBootstrapGate({ children }) {

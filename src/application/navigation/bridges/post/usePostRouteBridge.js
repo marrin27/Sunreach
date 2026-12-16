@@ -255,7 +255,7 @@ export default function usePostRouteBridge({
     // recomputing from the current media URL, especially after media-to-media nav.
     if (returnPath) {
       navigate(returnPath, { replace: true });
-      
+
       restoreCapturedScroll(returnPath, {
         expectedOriginPath: returnPath,
         expectedOriginEntityId: returnEntityId,

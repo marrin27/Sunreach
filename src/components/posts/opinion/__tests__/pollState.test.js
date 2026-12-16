@@ -189,7 +189,7 @@ describe("buildPollInfoLabel", () => {
     const t = jest.fn((_key, _params, fallback) => fallback.replace("{{count}}", "100"));
     const result = buildPollInfoLabel({ totalVotes: 100, allowMultiple: undefined, t });
     expect(result).toContain("100");
-    expect(result).toContain("votos");
+    expect(result).toContain("votes");
   });
 
   it("includes multiple choice label", () => {

@@ -2,10 +2,10 @@ import { useCallback, useMemo, useRef, useState } from "react";
 
 /**
  * Manages confirmation dialogs with pending value tracking.
- * 
+ *
  * Orchestrates request, confirm, and cancel actions for destructive or
  * important operations requiring user confirmation.
- * 
+ *
  * @param {Object} config - Configuration object
  * @param {*} [config.initialPending=null] - Initial pending value
  * @param {Function} [config.onConfirm] - Async handler called on confirmation

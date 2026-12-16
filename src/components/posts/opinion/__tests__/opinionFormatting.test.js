@@ -41,8 +41,8 @@ describe("formatOpinionStatus", () => {
       return fallback;
     });
     const result = formatOpinionStatus({ status: "active", participantCount: 10 }, t);
-    expect(result.label).toBe("Activo");
-    expect(result.detail).toBe("10 miembros");
+    expect(result.label).toBe("Active");
+    expect(result.detail).toBe("10 members");
     expect(t).toHaveBeenCalled();
   });
 
@@ -83,7 +83,7 @@ describe("formatOpinionFormat", () => {
 
   it("uses translation function when provided", () => {
     const t = jest.fn((key, _params, fallback) => `translated:${fallback}`);
-    expect(formatOpinionFormat("poll", t)).toBe("translated:Encuesta");
+    expect(formatOpinionFormat("poll", t)).toBe("translated:Poll");
     expect(formatOpinionFormat("ama", t)).toBe("translated:AMA");
     expect(formatOpinionFormat("debate", t)).toBe("translated:Debate");
     expect(t).toHaveBeenCalled();
