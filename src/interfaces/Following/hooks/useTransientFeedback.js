@@ -1,5 +1,5 @@
 import { UI_TIMING } from "@/config/timing.config";
-﻿import { useCallback, useEffect, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
 
 /**
  * Exported shared constant used by frontend consumers.
