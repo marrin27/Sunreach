@@ -61,7 +61,6 @@ export default function PostMediaRoute({ scope, params, searchParams }) {
       })
       .catch((error) => {
         if (!isMounted) return;
-        // eslint-disable-next-line no-console
         console.warn("Post media route load failed; rendering not-found", error);
         setRouteState({ routeKey, status: "not-found", resolved: null });
       });

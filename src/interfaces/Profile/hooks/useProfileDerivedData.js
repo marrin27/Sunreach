@@ -109,7 +109,6 @@ export default function useProfileDerivedData({
           setProfileLoadError(error);
           setBackendProfile(null);
           setIsProfileLoading(false);
-          // eslint-disable-next-line no-console
           console.warn("Profile backend load failed", error);
         }
       });

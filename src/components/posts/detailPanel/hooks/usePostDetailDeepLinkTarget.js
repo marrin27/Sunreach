@@ -4,7 +4,6 @@ import { UI_TIMING } from "@/config/timing.config";
 const HIGHLIGHT_DURATION_MS = UI_TIMING.deepLinkHighlightMs;
 
 function logDeepLinkError(target, error) {
-  // eslint-disable-next-line no-console
   console.warn(`Unable to load ${target} for a post deep link`, error);
 }
 

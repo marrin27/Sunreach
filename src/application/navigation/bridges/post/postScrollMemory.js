@@ -6,7 +6,6 @@ function getStorage() {
   try {
     return window.sessionStorage;
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.warn("Post scroll position could not access session storage", error);
     return null;
   }
@@ -29,7 +28,6 @@ export function capturePostOriginScroll(originPath) {
     storage.setItem(`${STORAGE_PREFIX}${path}`, String(node.scrollTop ?? 0));
     return true;
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.warn("Post scroll position could not be saved", error);
     return false;
   }
@@ -55,7 +53,6 @@ export function restorePostOriginScroll(originPath, node) {
     node.scrollTop = scrollTop;
     return true;
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.warn("Post scroll position could not be restored", error);
     return false;
   }

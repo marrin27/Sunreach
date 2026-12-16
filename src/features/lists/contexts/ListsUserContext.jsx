@@ -95,7 +95,6 @@ export function UserListsProvider({ children }) {
         setListsError(false);
       } catch (error) {
         if (!isActive) return;
-        // eslint-disable-next-line no-console
         console.error("Lists failed to load", error);
         setListsError(true);
       } finally {
@@ -165,7 +164,6 @@ export function UserListsProvider({ children }) {
     } catch (error) {
       if (sequence !== loadSequence.current) return;
       setListPostsErrorId(String(listId));
-      // eslint-disable-next-line no-console
       console.error("List posts failed to load", error);
     } finally {
       if (sequence === loadSequence.current) setListPostsLoadingId(null);
@@ -217,7 +215,6 @@ export function UserListsProvider({ children }) {
       try {
         await refreshListOverview();
       } catch (error) {
-        // eslint-disable-next-line no-console
         console.error("List overview failed to refresh after adding a post", error);
       }
       return true;
@@ -251,7 +248,6 @@ export function UserListsProvider({ children }) {
       try {
         await refreshListOverview();
       } catch (error) {
-        // eslint-disable-next-line no-console
         console.error("List overview failed to refresh after removing a post", error);
       }
       return true;

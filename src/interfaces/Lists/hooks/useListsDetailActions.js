@@ -109,7 +109,6 @@ export default function useListsDetailActions({
         if (!removed) return;
       } catch (error) {
         showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
-        // eslint-disable-next-line no-console
         console.error("List deletion failed", error);
         return;
       }
@@ -132,7 +131,6 @@ export default function useListsDetailActions({
         if (!removed) return;
       } catch (error) {
         showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
-        // eslint-disable-next-line no-console
         console.error("Saved list removal failed", error);
         return;
       }
@@ -160,7 +158,6 @@ export default function useListsDetailActions({
         if (removed && activeListId === listId) removesActiveList = true;
       } catch (error) {
         hasFailures = true;
-        // eslint-disable-next-line no-console
         console.error(`List removal failed for ${listId}`, error);
       }
     }
@@ -188,7 +185,6 @@ export default function useListsDetailActions({
         closeListEditorModal();
       } catch (error) {
         showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
-        // eslint-disable-next-line no-console
         console.error("List creation failed", error);
       }
       return;
@@ -202,7 +198,6 @@ export default function useListsDetailActions({
         closeListEditorModal();
       } catch (error) {
         showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
-        // eslint-disable-next-line no-console
         console.error("List update failed", error);
       }
     }

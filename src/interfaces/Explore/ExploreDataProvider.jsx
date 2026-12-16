@@ -44,7 +44,6 @@ export function ExploreDataProvider({ children }) {
           setExploreTimelines(nextTimelines);
         }
       } catch (error) {
-        // eslint-disable-next-line no-console
         console.error("Explore timelines failed to load", error);
       } finally {
         if (isActive) {

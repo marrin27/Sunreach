@@ -23,7 +23,6 @@ export default function useFeaturedSources() {
       })
       .catch((error) => {
         if (!isActive) return;
-        // eslint-disable-next-line no-console
         console.error("Featured sources failed to load", error);
         setLocalState({ featuredSources: [], error: true });
       });

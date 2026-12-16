@@ -71,7 +71,6 @@ export default function useAutomaticPagination({
 
     Promise.resolve(loadNextPageRef.current({ cursor: normalizeCursor(cursor) }))
       .catch((error) => {
-        // eslint-disable-next-line no-console
         console.warn("Automatic pagination load failed", error);
         requestedCursorsRef.current.delete(normalizedCursor);
       })

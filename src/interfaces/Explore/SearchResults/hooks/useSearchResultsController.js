@@ -109,7 +109,6 @@ export default function useSearchResultsController() {
           setSearchNewsResults([]);
           setSettledQuery(submittedQuery);
         }
-        // eslint-disable-next-line no-console
         console.error("Search results failed to load", error);
       }
     }

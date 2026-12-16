@@ -83,7 +83,6 @@ export default function ProfileTimeline({
       try {
         await removeList(list.id);
       } catch (error) {
-        // eslint-disable-next-line no-console
         console.error("List could not be deleted", error);
       }
     },

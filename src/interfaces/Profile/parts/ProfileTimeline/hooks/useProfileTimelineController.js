@@ -298,7 +298,6 @@ export default function useProfileTimelineController({
         });
       } catch (error) {
         showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
-        // eslint-disable-next-line no-console
         console.error("Public list could not be saved", error);
       }
     },

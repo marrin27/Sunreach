@@ -44,7 +44,6 @@ export function FeaturedSourcesProvider({ children }) {
       })
       .catch((error) => {
         if (!isActive) return;
-        // eslint-disable-next-line no-console
         console.error("Featured sources failed to load", error);
         setState({ featuredSources: [], error: true });
       });

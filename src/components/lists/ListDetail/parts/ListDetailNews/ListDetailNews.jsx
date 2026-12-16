@@ -168,7 +168,6 @@ export default function ListDetailNews({
       await onMovePost(listId, postId, targetIndex);
     } catch (error) {
       setOrderError(true);
-      // eslint-disable-next-line no-console
       console.error("List post could not be reordered", error);
     }
   };

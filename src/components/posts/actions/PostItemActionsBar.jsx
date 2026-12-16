@@ -321,7 +321,6 @@ export default function PostItemActionsBar({
       showFeedback({
         message: t("post.actions.error", {}, "The action could not be completed."),
       });
-      // eslint-disable-next-line no-console
       console.warn("Post interaction failed", error);
     } finally {
       setPendingInteractionKey(null);
@@ -361,14 +360,12 @@ export default function PostItemActionsBar({
             }
           } catch (error) {
             showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
-            // eslint-disable-next-line no-console
             console.error("List post undo failed", error);
           }
         },
       });
     } catch (error) {
       showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
-      // eslint-disable-next-line no-console
       console.error("List post action failed", error);
     }
   };
@@ -392,7 +389,6 @@ export default function PostItemActionsBar({
       setIsCreateModalOpen(false);
     } catch (error) {
       showFeedback({ message: t("lists.errors.actionFailed", {}, "The list action could not be completed.") });
-      // eslint-disable-next-line no-console
       console.error("List creation failed", error);
     }
   };

@@ -225,7 +225,6 @@ class AppRouteErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, info) {
-    // eslint-disable-next-line no-console
     console.error("Route render error:", error, info?.componentStack);
   }
 
