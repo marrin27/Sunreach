@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
 import { I18nProvider } from "@/i18n/I18nContext";
-import PostItemList from "../postItemList";
+import PostItemList from "../PostItemList";
 
 jest.mock("../../news/NewsCard", () => ({ news }) => <article>{news.id}</article>);
 jest.mock("../../opinion/card/OpinionCard", () => ({ opinion }) => <article>{opinion.id}</article>);

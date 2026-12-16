@@ -1,4 +1,4 @@
-export { default as PostItemList } from "./postItemList";
+export { default as PostItemList } from "./PostItemList";
 export { default as PostCard, POST_ITEM_TYPE } from "./postCard/PostCard";
 export { default as PostDetailPanel } from "./detailPanel/PostDetailPanel";
 export { default as NewsCard } from "./news/NewsCard";

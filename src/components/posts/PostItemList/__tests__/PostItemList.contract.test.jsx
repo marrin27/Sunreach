@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 
 import { I18nProvider } from "@/i18n/I18nContext";
-import PostItemList from "../postItemList";
+import PostItemList from "../PostItemList";
 
 const mockNewsCard = jest.fn(() => null);
 

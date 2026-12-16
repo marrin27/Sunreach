@@ -1,2 +1,2 @@
-export { default } from "./postItemList";
-export { default as PostItemList } from "./postItemList";
+export { default } from "./PostItemList";
+export { default as PostItemList } from "./PostItemList";
