@@ -164,6 +164,17 @@ add('forum notification recipient is an active member', data.notifications.filte
   if (!post || !post.container || post.container.type !== 'forum') return false;
   return activeMembers.has(`${sid(post.container.id)}|${sid(notification.recipientId)}`);
 });
+// data rules documented in collections/DATA_GUIDE.md
+const activeUserIds = new Set(data.users.filter((u) => u.isActive !== false).map((u) => sid(u._id)));
+const handleCounts = new Map();
+for (const u of data.users) {
+  const h = String(u.handle || '').replace(/^@+/, '').toLowerCase();
+  if (h) handleCounts.set(h, (handleCounts.get(h) || 0) + 1);
+}
+add('users.handle is unique (case-insensitive)', data.users, (x)=>x.handle, (v)=> !v || handleCounts.get(String(v).replace(/^@+/, '').toLowerCase()) === 1);
+add('post_comments.parentComment -> a comment of the SAME post', data.post_comments, (x)=>x.parentComment, (v,item)=> v==null || sid(commentsById.get(sid(v))?.postId) === sid(item.postId));
+add('forum posts -> author is an active member and an active user', data.posts.filter((p)=>p.container && p.container.type==='forum'), (x)=>x.authorId, (v,item)=> activeMembers.has(`${sid(item.container.id)}|${sid(v)}`) && activeUserIds.has(sid(v)));
+add('trends.voices -> real user handles', data.trends, (x)=>x.voices, (v)=> !Array.isArray(v) || v.every((h)=>userIdByHandle.has(String(h).replace(/^@+/, '').toLowerCase())));
 // reports: handle observed schema (userId/postId/commentId) and possible targetType/targetId forms
 add('reports.userId|reporterId -> users._id (when present)', data.reports, (x)=>x.userId ?? x.reporterId, (v,item)=> ('userId' in item || 'reporterId' in item) ? userIds.has(sid(v)) : true);
 add('reports.postId -> posts._id (when present)', data.reports, (x)=>x.postId, (v,item)=> ('postId' in item ? postIds.has(sid(v)) : true));
