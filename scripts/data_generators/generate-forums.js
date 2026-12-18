@@ -20,6 +20,7 @@
 
 import { fakerEN as F } from '@faker-js/faker';
 import { readCollection } from './json-io.js';
+import { createMediaRegistry } from './media-registry.js';
 
 const N = parseInt(process.argv[2] || '15', 10);
 const USERS_PATH = process.argv[3] || 'users.json';
@@ -38,10 +39,13 @@ function loadUserIds() {
 
 const USER_IDS = loadUserIds();
 
+// Banners come from the registry's small FIXED image pool (same as users and
+// posts, see media-registry.js), so every bannerUrl resolves to a file that
+// really exists under simulated-media/images/seed/.
+const media = createMediaRegistry();
+
 function randomImageUrl() {
-  const year = 2026;
-  const month = String(F.number.int({ min: 1, max: 12 })).padStart(2, '0');
-  return `http://localhost:8000/simulated-media/images/${year}/${month}/${randomHexId(32)}.jpg`;
+  return media.image().url;
 }
 
 const TAB_POOL = ['for-you', 'national', 'international', 'society', 'culture', 'sports'];

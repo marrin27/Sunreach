@@ -1,4 +1,4 @@
-import { formatOpinionStatus, formatOpinionFormat } from "../opinionFormatting";
+import { formatOpinionStatus, formatOpinionFormat, resolveOpinionStatusId } from "../opinionFormatting";
 
 describe("formatOpinionStatus", () => {
   it("returns active label for active status", () => {
@@ -87,5 +87,22 @@ describe("formatOpinionFormat", () => {
     expect(formatOpinionFormat("ama", t)).toBe("translated:AMA");
     expect(formatOpinionFormat("debate", t)).toBe("translated:Debate");
     expect(t).toHaveBeenCalled();
+  });
+});
+
+describe("resolveOpinionStatusId", () => {
+  it("returns null for non-poll opinions, whatever the stored status", () => {
+    expect(resolveOpinionStatusId({ isPoll: false, isPollClosed: false })).toBeNull();
+    expect(resolveOpinionStatusId({ isPoll: false, isPollClosed: true, status: "inactive" })).toBeNull();
+  });
+
+  it("derives active/inactive from the poll end for polls", () => {
+    expect(resolveOpinionStatusId({ isPoll: true, isPollClosed: false })).toBe("active");
+    expect(resolveOpinionStatusId({ isPoll: true, isPollClosed: true })).toBe("inactive");
+  });
+
+  it("honors an explicit status on polls", () => {
+    expect(resolveOpinionStatusId({ isPoll: true, isPollClosed: false, status: "inactive" })).toBe("inactive");
+    expect(resolveOpinionStatusId({ isPoll: true, isPollClosed: true, status: "active" })).toBe("active");
   });
 });

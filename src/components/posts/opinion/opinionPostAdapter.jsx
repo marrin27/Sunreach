@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { formatNewsRelativeTimeLabel } from "@/utils/date";
-import { formatOpinionFormat, formatOpinionStatus } from "./opinionFormatting";
+import { formatOpinionFormat, formatOpinionStatus, resolveOpinionStatusId } from "./opinionFormatting";
 import {
   buildPollInfoLabel,
   getPollPercentages,
@@ -86,8 +86,14 @@ export function useOpinionCardConfig(opinion) {
   const pollVoteState = useMemo(() => state.voteState ?? {}, [state.voteState]);
 
   return useMemo(() => {
-    const status = formatOpinionStatus({
+    const { isClosed } = getPollTimeStatus(localizedPoll?.endsAt, { t });
+    const statusId = resolveOpinionStatusId({
+      isPoll: pollOptions.length > 0,
+      isPollClosed: isClosed,
       status: opinion?.status,
+    });
+    const status = formatOpinionStatus({
+      status: statusId,
       participantCount: opinion?.participantCount,
     }, t);
     const integrityState = getOpinionIntegrityState(opinion, { t });
@@ -96,7 +102,6 @@ export function useOpinionCardConfig(opinion) {
       opinion?.format && opinion.format !== "default" && opinionFormatLabel
         ? t("post.formatLabel", { format: opinionFormatLabel }, "Format: {{format}}")
         : "";
-    const { isClosed } = getPollTimeStatus(localizedPoll?.endsAt, { t });
     const shouldShowPollResults = Boolean(pollOptions.length && (isClosed || selectedPollOptions.length));
     const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
     const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
@@ -114,9 +119,11 @@ export function useOpinionCardConfig(opinion) {
         timeLabel: formatNewsRelativeTimeLabel(postItem.publishedAt),
         renderSecondary: () => (
           <span className={secondaryMetaClasses.statusGroup}>
-            <span className={`${styles.metaBadge} ${opinion?.status === "active" ? styles.statusActive : styles.statusInactive}`.trim()}>
-              {status.label}
-            </span>
+            {statusId ? (
+              <span className={`${styles.metaBadge} ${statusId === "active" ? styles.statusActive : styles.statusInactive}`.trim()}>
+                {status.label}
+              </span>
+            ) : null}
             {specialFormatMetaLabel ? <span className={styles.metaDetail}>{specialFormatMetaLabel}</span> : null}
             {pollInfoLabel ? <span className={styles.metaDetail}>{pollInfoLabel}</span> : status.detail ? <span className={styles.metaDetail}>{status.detail}</span> : null}
             <ReputationBadge

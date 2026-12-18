@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { normalizeUserHandle } from "@/features/user/repositories/normalizers";
-import { formatOpinionFormat, formatOpinionStatus } from "../opinionFormatting";
+import { formatOpinionFormat, formatOpinionStatus, resolveOpinionStatusId } from "../opinionFormatting";
 import {
   buildPollInfoLabel,
   getPollPercentages,
@@ -102,8 +102,10 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
   const isPoll = pollOptions.length > 0;
   const shouldUseStanceMode = basePositions.length > 0;
   const isAma = safeOpinion.format === "ama";
+  const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt, { t });
+  const opinionStatusId = resolveOpinionStatusId({ isPoll, isPollClosed, status: safeOpinion.status });
   const opinionStatus = formatOpinionStatus({
-    status: safeOpinion.status,
+    status: opinionStatusId,
     participantCount: safeOpinion.participantCount,
   }, t);
   const opinionFormatLabel = formatOpinionFormat(safeOpinion.format, t);
@@ -119,7 +121,6 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
 
   const pollVoteState = pollState.voteState ?? {};
   const selectedPollOptions = pollState.selectedOptions ?? [];
-  const { isClosed: isPollClosed } = getPollTimeStatus(poll?.endsAt, { t });
   const shouldShowPollResults = Boolean(pollOptions.length && (isPollClosed || selectedPollOptions.length));
   const pollPercentages = getPollPercentages(pollOptions, pollVoteState);
   const pollTotalVotes = getPollTotalVotes(pollOptions, pollVoteState);
@@ -150,6 +151,7 @@ export function useOpinionDetailState({ safeOpinion, basePositions, buildInitial
     isPoll,
     isAma,
     opinionStatus,
+    opinionStatusId,
     specialFormatMetaLabel,
     isOpinionAuthor,
     isPollClosed,

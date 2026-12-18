@@ -76,6 +76,7 @@ const contextOpenProfile = usePostProfileAction();
     isPoll,
     isAma,
     opinionStatus,
+    opinionStatusId,
     specialFormatMetaLabel,
     isOpinionAuthor,
     isPollClosed,
@@ -235,15 +236,17 @@ const contextOpenProfile = usePostProfileAction();
   const statusRow = (
     <div className={styles.metaRowSecondary}>
       <span className={secondaryMetaStyles.statusGroup}>
-        <span
-          className={`${styles.metaBadge} ${
-            safeOpinion.status === "active"
-              ? styles.pollStatusActive
-              : styles.pollStatusInactive
-          }`.trim()}
-        >
-          {opinionStatus.label}
-        </span>
+        {opinionStatusId ? (
+          <span
+            className={`${styles.metaBadge} ${
+              opinionStatusId === "active"
+                ? styles.pollStatusActive
+                : styles.pollStatusInactive
+            }`.trim()}
+          >
+            {opinionStatus.label}
+          </span>
+        ) : null}
         {specialFormatMetaLabel ? (
           <span className={styles.metaDetail}>{specialFormatMetaLabel}</span>
         ) : null}

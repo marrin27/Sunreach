@@ -1,6 +1,23 @@
 import { formatNumber } from "@/utils/numbers";
 
 /**
+ * Resolves the status id shown on an opinion. Only polls have a lifecycle
+ * (open until `endsAt`), so every other opinion (default, AMA, debate) has no
+ * status at all.
+ *
+ * @param {object} params
+ * @param {boolean} params.isPoll Whether the opinion renders a poll.
+ * @param {boolean} params.isPollClosed Whether the poll already ended.
+ * @param {string} [params.status] Explicit status id, honored for polls only.
+ * @returns {"active"|"inactive"|null} Status id, or null when not applicable.
+ */
+export const resolveOpinionStatusId = ({ isPoll, isPollClosed, status }) => {
+  if (!isPoll) return null;
+  if (status === "active" || status === "inactive") return status;
+  return isPollClosed ? "inactive" : "active";
+};
+
+/**
  * Formats the status metadata shown on opinion cards and detail panels.
  *
  * @param {object} params
