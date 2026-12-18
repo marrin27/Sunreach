@@ -293,7 +293,7 @@ Key files:
 | `src/application/AppConnectionError.jsx` | Full-screen error when the backend cannot be reached at startup. |
 | `src/components/users/Avatar/` | The single avatar component used by every surface. |
 | `src/components/feedback/PendingFeatureNotice/` | Inline notice for features whose backend endpoint does not exist yet. |
-| `collections/` | JSON seed fixtures kept only until they move to the backend repository (see `collections/DATA_GUIDE.md`); they are not a live database mirror, and the frontend does not read them. |
+| `collections/` | Example JSON datasets, identical to the backend's `collections/` (see `collections/DATA_GUIDE.md`). They are an optional starting point so the data does not have to be generated from scratch: use your own backend data if you prefer. The frontend does not read them and they are not a live database mirror. |
 | `vite.config.mjs` | Vite config: `/api` proxy to backend, CSP headers, `@` path alias. |
 
 ---
@@ -368,7 +368,7 @@ Additional documentation is available in the `docs/` directory.
 - docs/ACCESSIBILITY.md
 - docs/TUNING.md
 - docs/ThreeColumnScreenPolicy.md
-- collections/DATA_GUIDE.md (seed data, pending move to the backend repository)
+- collections/DATA_GUIDE.md (example data, identical in the frontend and backend repositories)
 
 ---
 

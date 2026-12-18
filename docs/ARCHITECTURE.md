@@ -112,7 +112,7 @@ src/api/
 `-- apiRepository.js         Payload shape guards (isArrayPayload, isObjectPayload).
 src/config/                  Tunable constants (pagination, rendering, timing) and env.js (getEnv for VITE_* variables). See docs/TUNING.md.
 vite.config.mjs              Vite config: /api proxy, CSP headers, path aliases, manualChunks.
-collections/                 JSON seed fixtures kept until they move to the backend repo. See collections/DATA_GUIDE.md.
+collections/                 Example JSON datasets, identical to the backend's; optional, any backend data works. See collections/DATA_GUIDE.md.
 docs/                        Architecture blueprints and accessibility matrix.
 public/                      Static asset binaries directly served by Vite.
 scripts/                     Data generators, collection migrations, contract tooling, validation utilities.
@@ -121,7 +121,7 @@ scripts/                     Data generators, collection migrations, contract to
 **Cross-references:**
 
 - README.md **📂 Repository Structure** (high-level directory table + key files).
-- `collections/DATA_GUIDE.md` (seed collection schemas and relationships; backend-owned data).
+- `collections/DATA_GUIDE.md` (example collection schemas and relationships; the same directory exists in the backend repository).
 
 ---
 
@@ -529,9 +529,9 @@ server-only (used by Vite config, not exposed to client code).
 ## Data ownership
 
 The frontend owns no application data. Users, posts, forums, lists, trends,
-notifications and history live in the backend database; seed fixtures
-(`collections/`) belong to the backend seed workflow and are not read at
-runtime. They are a seed snapshot, not a live database mirror; compare
+notifications and history live in the backend database; the example
+collections (`collections/`, identical in both repositories) feed the backend
+seed workflow and are not read at runtime. They are a seed snapshot, not a live database mirror; compare
 authenticated API results when investigating data mismatches. See
 `collections/DATA_GUIDE.md` for the observed following-count discrepancy.
 
