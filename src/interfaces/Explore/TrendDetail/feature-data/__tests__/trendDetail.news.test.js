@@ -1,8 +1,8 @@
-import { listExploreTrendPosts } from "@/features/explore/repositories/explore.repository";
+import { listExploreTrendPostsPage } from "@/features/explore/repositories/explore.repository";
 import { listTrendNews } from "../trendDetail.news";
 
 jest.mock("@/features/explore/repositories/explore.repository", () => ({
-  listExploreTrendPosts: jest.fn(),
+  listExploreTrendPostsPage: jest.fn(),
 }));
 
 describe("listTrendNews", () => {
@@ -12,7 +12,7 @@ describe("listTrendNews", () => {
 
   it("returns no news without a trend id", async () => {
     await expect(listTrendNews({ topic: "Elections" })).resolves.toEqual([]);
-    expect(listExploreTrendPosts).not.toHaveBeenCalled();
+    expect(listExploreTrendPostsPage).not.toHaveBeenCalled();
   });
 
   it("returns the posts supplied by the trend endpoint unchanged", async () => {
@@ -20,7 +20,7 @@ describe("listTrendNews", () => {
       { id: "news-1", media: null },
       { id: "news-2", media: "news-2.jpg" },
     ];
-    listExploreTrendPosts.mockResolvedValue(posts);
+    listExploreTrendPostsPage.mockResolvedValue({ items: posts, nextCursor: null, hasMore: false });
 
     const result = await listTrendNews({
       id: "trend-1",
@@ -29,7 +29,7 @@ describe("listTrendNews", () => {
       mediaAlt: "Trend",
     });
 
-    expect(listExploreTrendPosts).toHaveBeenCalledWith("trend-1");
+    expect(listExploreTrendPostsPage).toHaveBeenCalledWith("trend-1", { cursor: null });
     expect(result).toEqual(posts);
   });
 });
