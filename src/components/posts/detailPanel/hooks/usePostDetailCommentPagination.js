@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { AUTOMATIC_COMMENT_PAGINATION } from "@/config/pagination.config";
 import { useAutomaticPagination, mergeUniquePageItems } from "@/features/posts/pagination";
 import {
   fetchPostCommentRepliesPage,
@@ -219,7 +220,10 @@ export function usePostDetailCommentPagination({
   }, [postRouteParams, setCurrentNews]);
 
   const parentCommentsPaginationObserver = useAutomaticPagination({
-    enabled: Boolean(postRouteParams && parentCommentsPagination.nextCursor) && conversationMode !== "contribution",
+    enabled:
+      AUTOMATIC_COMMENT_PAGINATION &&
+      Boolean(postRouteParams && parentCommentsPagination.nextCursor) &&
+      conversationMode !== "contribution",
     hasMore: parentCommentsPagination.hasMore,
     isLoading: parentCommentsPagination.isLoading,
     cursor: parentCommentsPagination.nextCursor,
@@ -228,7 +232,9 @@ export function usePostDetailCommentPagination({
   });
 
   const repliesPaginationObserver = useAutomaticPagination({
-    enabled: Boolean(postRouteParams && selectedCommentId && selectedCommentPagination?.nextCursor),
+    enabled:
+      AUTOMATIC_COMMENT_PAGINATION &&
+      Boolean(postRouteParams && selectedCommentId && selectedCommentPagination?.nextCursor),
     hasMore: Boolean(selectedCommentPagination?.hasMore),
     isLoading: Boolean(selectedCommentPagination?.isLoading),
     cursor: selectedCommentPagination?.nextCursor ?? null,

@@ -178,18 +178,23 @@ export function usePostDetailComments({
     () =>
       orderedComments.map((comment) => {
         const mergedReplies = replyCollections[comment.id] ?? comment.replies ?? [];
+        // The backend total covers replies that are not loaded yet; replies
+        // created in this session are not part of it, so they are added on top.
+        const persistedRepliesCount = Math.max(comment.repliesCount ?? 0, comment.replies?.length ?? 0);
+        const repliesCount = persistedRepliesCount + (localReplies[comment.id]?.length ?? 0);
         const attachmentCount = (comment.attachments?.media?.length ?? 0) + (comment.attachments?.links?.length ?? 0);
         const { relativeTime, time } = resolveRelativeTimestamp(comment);
         return {
           ...comment,
           replies: mergedReplies,
+          repliesCount,
           attachmentCount,
           mediaItems: mapCommentMediaItems(comment),
           relativeTime,
           time,
         };
       }),
-    [orderedComments, replyCollections]
+    [localReplies, orderedComments, replyCollections]
   );
 
   const selectedComment = useMemo(

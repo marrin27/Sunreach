@@ -96,6 +96,7 @@ export function adaptPostComment(comment = {}) {
       ? safeComment.replies.map(adaptPostComment)
       : [],
     repliesLimit: Number(safeComment.repliesLimit ?? 0),
+    repliesCount: Number(safeComment.repliesCount ?? 0),
     repliesNextCursor: safeComment.repliesNextCursor ?? safeComment.nextRepliesCursor ?? null,
     hasMoreReplies: Boolean(safeComment.hasMoreReplies),
     attachments: {

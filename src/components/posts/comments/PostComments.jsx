@@ -362,12 +362,12 @@ function PostCommentsContent({
                       <PostCommentToolbar
                         comment={comment}
                         reaction={commentReaction}
-                        replyCount={
+                        replyCount={Math.max(
+                          comment?.repliesCount ?? 0,
                           activeCommentId === comment.id && normalizedSelectedReplies.length > 0
                             ? normalizedSelectedReplies.length
                             : comment?.replies?.length ?? 0
-                        }
-                        hasMoreReplies={Boolean(comment?.hasMoreReplies)}
+                        )}
                         isTargetReplied={isTargetReplied}
                         onReply={handleOpenReplyComposer}
                         renderReactionButtons={renderReactionButtons}

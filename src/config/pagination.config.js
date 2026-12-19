@@ -12,9 +12,9 @@ export const PAGE_LIMITS = Object.freeze({
   /** Home, forum and profile feeds (posts per page). */
   posts: 20,
   /** Parent comments per page in a post detail. */
-  comments: 10,
+  comments: 3,
   /** Replies per page inside one comment thread. */
-  replies: 10,
+  replies: 3,
   /** Reading history entries per page. */
   history: 50,
   /** Posts per page in a forum detail. */
@@ -40,6 +40,13 @@ export const PAGE_LIMITS = Object.freeze({
   /** Opinions per page in a profile timeline. */
   profileOpinions: 20,
 });
+
+/**
+ * Whether comments and replies load their next page on their own while the
+ * user scrolls. When false, only the "Show more" button loads more, so a thread
+ * opens with its first replies and the user decides when to load the rest.
+ */
+export const AUTOMATIC_COMMENT_PAGINATION = false;
 
 /**
  * Distance before the end of a list at which the next page is prefetched.
