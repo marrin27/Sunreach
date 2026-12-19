@@ -32,10 +32,10 @@ jest.mock("../../../ExploreDataProvider", () => {
 });
 
 jest.mock("../../feature-data/trendDetail.news", () => ({
-  listTrendNews: jest.fn(
+  listTrendNewsPage: jest.fn(
     () =>
       new Promise((resolve) => {
-        mockTrendNewsResolvers.push(resolve);
+        mockTrendNewsResolvers.push((items) => resolve({ items, nextCursor: null, hasMore: false }));
       })
   ),
 }));

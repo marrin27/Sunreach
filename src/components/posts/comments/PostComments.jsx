@@ -367,6 +367,7 @@ function PostCommentsContent({
                             ? normalizedSelectedReplies.length
                             : comment?.replies?.length ?? 0
                         }
+                        hasMoreReplies={Boolean(comment?.hasMoreReplies)}
                         isTargetReplied={isTargetReplied}
                         onReply={handleOpenReplyComposer}
                         renderReactionButtons={renderReactionButtons}

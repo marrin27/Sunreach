@@ -48,6 +48,8 @@ export default function SearchResultsView() {
     activeResultSet,
     activeSections,
     isLoadingSearch,
+    peopleLoadMore,
+    newsLoadMore,
   } = results;
   const {
     postBehaviorContract,
@@ -96,6 +98,7 @@ export default function SearchResultsView() {
           {activeSections.showPeopleSection ? (
             <PeopleResultsList
               people={activeResultSet.people}
+              loadMore={peopleLoadMore}
               onOpenProfile={people.handleProfileOpen}
             />
           ) : null}
@@ -103,6 +106,7 @@ export default function SearchResultsView() {
           {activeSections.showNewsSection ? (
             <NewsResultsList
               news={activeResultSet.news}
+              loadMore={newsLoadMore}
               postBehaviorContract={postBehaviorContract}
               onEditNews={handleEditPost}
             />

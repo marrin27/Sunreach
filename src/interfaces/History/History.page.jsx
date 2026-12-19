@@ -80,19 +80,13 @@ export default function HistoryPage({ onNavigatePath } = {}) {
                 onEmptyAction={() => handleNavigate?.("Explore")}
                 postBehaviorContract={{ ...historyPostBehaviorContract, onOpenProfile: handleOpenProfile }}
                 onEditNews={handleEditPost}
+                loadMore={{
+                  hasMore: hasMoreHistory,
+                  isLoading: isLoadingMoreHistory,
+                  error: null,
+                  onLoadMore: loadMoreHistory,
+                }}
               />
-              {hasMoreHistory ? (
-                <button
-                  type="button"
-                  className={styles.showMore}
-                  onClick={loadMoreHistory}
-                  disabled={isLoadingMoreHistory}
-                >
-                  {isLoadingMoreHistory
-                    ? t("history.loadingMore", {}, "Loading…")
-                    : t("history.loadMore", {}, "Show more")}
-                </button>
-              ) : null}
             </section>
           ) : null}
           {activeTab === "people" ? (

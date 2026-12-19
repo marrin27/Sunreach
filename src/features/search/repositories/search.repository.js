@@ -5,6 +5,7 @@
  * the response payload.
  */
 import http from "@/api/httpClient";
+import { normalizeCursor } from "@/api/pagination";
 import { filterPublicPosts, hydrateNews, adaptPostEnvelopeItemToNews } from "@/features/posts";
 import { PAGE_LIMITS } from "@/config/pagination.config";
 
@@ -42,28 +43,50 @@ function normalizeSearchText(query) {
 }
 
 /**
- * Retrieves people search results from the backend.
+ * Retrieves one page of people search results from the backend.
  *
- * It calls `GET /search/people?q=`; an empty query returns no results without
- * calling the backend, which requires a non-empty `q`.
+ * It calls `GET /search/people?q=&cursor=`; an empty query returns an empty page
+ * without calling the backend, which requires a non-empty `q`.
+ *
+ * @param {Object} [options]
+ * @param {string} [options.query] - Submitted search text.
+ * @param {string|null} [options.cursor] - Cursor returned by the previous page.
+ * @returns {Promise<{items: Array<Object>, nextCursor: string|null, hasMore: boolean}>} People page.
+ */
+export async function listSearchPeoplePage({ query, cursor } = {}) {
+  const text = normalizeSearchText(query);
+  if (!text) {
+    return { items: [], nextCursor: null, hasMore: false };
+  }
+
+  const params = new URLSearchParams({ q: text, limit: String(SEARCH_RESULTS_LIMIT) });
+  const safeCursor = normalizeCursor(cursor);
+  if (safeCursor) {
+    params.set("cursor", safeCursor);
+  }
+
+  const payload = await http.get(`/search/people?${params}`);
+  if (!Array.isArray(payload?.items)) {
+    throw new Error("Invalid people search response");
+  }
+
+  const nextCursor = normalizeCursor(payload.nextCursor);
+  return {
+    items: payload.items.map(adaptFeaturedSourceToSearchPerson),
+    nextCursor,
+    hasMore: Boolean(payload.hasMore ?? nextCursor),
+  };
+}
+
+/**
+ * Retrieves the first page of people search results.
  *
  * @param {Object} [options]
  * @param {string} [options.query] - Submitted search text.
  * @returns {Promise<Array<Object>>} People search results.
  */
 export async function listSearchPeopleResults({ query } = {}) {
-  const text = normalizeSearchText(query);
-  if (!text) {
-    return [];
-  }
-
-  const params = new URLSearchParams({ q: text, limit: String(SEARCH_RESULTS_LIMIT) });
-  const payload = await http.get(`/search/people?${params}`);
-  if (!Array.isArray(payload?.items)) {
-    throw new Error("Invalid people search response");
-  }
-
-  return payload.items.map(adaptFeaturedSourceToSearchPerson);
+  return (await listSearchPeoplePage({ query })).items;
 }
 
 /**
@@ -84,29 +107,51 @@ export async function listSearchSuggestionUsers() {
 }
 
 /**
- * Retrieves news search results from the backend.
+ * Retrieves one page of news search results from the backend.
  *
- * It calls `GET /search/news?q=` and adapts each post envelope item like the
- * Home feed does; author identity comes from the payload. An empty query
- * returns no results without calling the backend.
+ * It calls `GET /search/news?q=&cursor=` and adapts each post envelope item like
+ * the Home feed does; author identity comes from the payload. An empty query
+ * returns an empty page without calling the backend.
+ *
+ * @param {Object} [options]
+ * @param {string} [options.query] - Submitted search text.
+ * @param {string|null} [options.cursor] - Cursor returned by the previous page.
+ * @returns {Promise<{items: Array<Object>, nextCursor: string|null, hasMore: boolean}>} News page.
+ */
+export async function listSearchNewsPage({ query, cursor } = {}) {
+  const text = normalizeSearchText(query);
+  if (!text) {
+    return { items: [], nextCursor: null, hasMore: false };
+  }
+
+  const params = new URLSearchParams({ q: text, limit: String(SEARCH_RESULTS_LIMIT) });
+  const safeCursor = normalizeCursor(cursor);
+  if (safeCursor) {
+    params.set("cursor", safeCursor);
+  }
+
+  const payload = await http.get(`/search/news?${params}`);
+  if (!Array.isArray(payload?.items)) {
+    throw new Error("Invalid news search response");
+  }
+
+  const nextCursor = normalizeCursor(payload.nextCursor);
+  return {
+    items: filterPublicPosts(
+      payload.items.map((item) => hydrateNews(adaptPostEnvelopeItemToNews(item)))
+    ),
+    nextCursor,
+    hasMore: Boolean(payload.hasMore ?? nextCursor),
+  };
+}
+
+/**
+ * Retrieves the first page of news search results.
  *
  * @param {Object} [options]
  * @param {string} [options.query] - Submitted search text.
  * @returns {Promise<Array<Object>>} News search results.
  */
 export async function listSearchNewsResults({ query } = {}) {
-  const text = normalizeSearchText(query);
-  if (!text) {
-    return [];
-  }
-
-  const params = new URLSearchParams({ q: text, limit: String(SEARCH_RESULTS_LIMIT) });
-  const payload = await http.get(`/search/news?${params}`);
-  if (!Array.isArray(payload?.items)) {
-    throw new Error("Invalid news search response");
-  }
-
-  return filterPublicPosts(
-    payload.items.map((item) => hydrateNews(adaptPostEnvelopeItemToNews(item)))
-  );
+  return (await listSearchNewsPage({ query })).items;
 }

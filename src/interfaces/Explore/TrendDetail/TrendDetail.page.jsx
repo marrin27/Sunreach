@@ -46,6 +46,7 @@ export default function TrendDetailPage({
     scrollAreaRef,
     trendPostBehaviorContract,
     trendNews,
+    trendNewsLoadMore,
   } = useTrendDetailController({
     trendId,
     onCloseTrend,
@@ -120,6 +121,7 @@ export default function TrendDetailPage({
               <PostItemList
                 type={POST_ITEM_TYPE.news}
                 items={orderedNews}
+                loadMore={trendNewsLoadMore}
                 showEmptyState={false}
                 postBehaviorContract={{
                   ...trendPostBehaviorContract,

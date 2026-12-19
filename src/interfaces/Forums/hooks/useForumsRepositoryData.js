@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
   fetchForumById,
@@ -8,6 +8,8 @@ import {
   listJoinedForums,
   searchForums,
 } from "@/features/forums/repositories";
+
+const EMPTY_PAGE_STATE = { nextCursor: null, hasMore: false, isLoading: false, error: null };
 
 /**
  * Finds a forum by backend id or route slug.
@@ -67,6 +69,8 @@ export default function useForumsRepositoryData({
   const [forumPostsError, setForumPostsError] = useState(null);
   const [newsLoadedForumId, setNewsLoadedForumId] = useState(null);
   const [opinionsLoadedForumId, setOpinionsLoadedForumId] = useState(null);
+  const [newsPage, setNewsPage] = useState(EMPTY_PAGE_STATE);
+  const [opinionsPage, setOpinionsPage] = useState(EMPTY_PAGE_STATE);
 
   const [homePosts, setHomePosts] = useState([]);
   const [homePostsError, setHomePostsError] = useState(null);
@@ -224,6 +228,8 @@ export default function useForumsRepositoryData({
     setForumPostsError(null);
     setNewsLoadedForumId(null);
     setOpinionsLoadedForumId(null);
+    setNewsPage(EMPTY_PAGE_STATE);
+    setOpinionsPage(EMPTY_PAGE_STATE);
   }, [resolvedForumId]);
 
   useEffect(() => {
@@ -237,6 +243,7 @@ export default function useForumsRepositoryData({
       .then((page) => {
         if (isActive) {
           setForumPosts(page.items);
+          setNewsPage({ ...EMPTY_PAGE_STATE, nextCursor: page.nextCursor, hasMore: page.hasMore });
         }
       })
       .catch((error) => {
@@ -266,6 +273,7 @@ export default function useForumsRepositoryData({
       .then((page) => {
         if (isActive) {
           setForumOpinions(page.items);
+          setOpinionsPage({ ...EMPTY_PAGE_STATE, nextCursor: page.nextCursor, hasMore: page.hasMore });
         }
       })
       .catch((error) => {
@@ -284,6 +292,47 @@ export default function useForumsRepositoryData({
     };
   }, [opinionsLoadedForumId, resolvedForumId, wantsOpinions]);
 
+  const loadMoreForumPosts = useCallback(
+    async ({ types, page, setPage, setItems }) => {
+      if (!resolvedForumId || !page.hasMore || !page.nextCursor || page.isLoading) {
+        return;
+      }
+
+      setPage((previous) => ({ ...previous, isLoading: true, error: null }));
+      try {
+        const next = await listForumPosts(resolvedForumId, { types, cursor: page.nextCursor });
+        setItems((previous) => {
+          const seen = new Set(previous.map((item) => item.id));
+          return [...previous, ...next.items.filter((item) => !seen.has(item.id))];
+        });
+        setPage({ nextCursor: next.nextCursor, hasMore: next.hasMore, isLoading: false, error: null });
+      } catch (error) {
+        setPage((previous) => ({ ...previous, isLoading: false, error }));
+      }
+    },
+    [resolvedForumId]
+  );
+
+  const forumPostsPagination = {
+    hasMore: newsPage.hasMore,
+    isLoading: newsPage.isLoading,
+    error: newsPage.error,
+    onLoadMore: () =>
+      loadMoreForumPosts({ types: ["news"], page: newsPage, setPage: setNewsPage, setItems: setForumPosts }),
+  };
+  const forumOpinionsPagination = {
+    hasMore: opinionsPage.hasMore,
+    isLoading: opinionsPage.isLoading,
+    error: opinionsPage.error,
+    onLoadMore: () =>
+      loadMoreForumPosts({
+        types: ["opinion"],
+        page: opinionsPage,
+        setPage: setOpinionsPage,
+        setItems: setForumOpinions,
+      }),
+  };
+
   return {
     forums,
     discoverForums,
@@ -296,6 +345,8 @@ export default function useForumsRepositoryData({
     forumPosts,
     forumOpinions,
     forumPostsError,
+    forumPostsPagination,
+    forumOpinionsPagination,
     isLoadingForumPosts,
     homePosts,
     homePostsError,

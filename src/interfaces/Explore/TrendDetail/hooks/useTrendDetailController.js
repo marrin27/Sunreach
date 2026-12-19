@@ -1,4 +1,5 @@
 ﻿import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -14,7 +15,7 @@ import {
   formatTrendActivityLabel,
   resolveTrendUpdatedAt,
 } from "../../feature-data/explore.trends";
-import { listTrendNews } from "../feature-data/trendDetail.news";
+import { listTrendNewsPage } from "../feature-data/trendDetail.news";
 import { EXPLORE_LIMITS } from "../../feature-data/explore.limits";
 import useParallelAsideScroll from "@/hooks/useParallelAsideScroll";
 import useViewSnapshot from "@/hooks/useViewSnapshot";
@@ -37,6 +38,8 @@ export const TREND_DETAIL_CONVERSATION_TABS = [
   { id: "top", label: translateStatic("tabs.top", {}, "Top") },
   { id: "recent", label: translateStatic("tabs.recent", {}, "Recent") },
 ];
+
+const EMPTY_TREND_PAGE = { nextCursor: null, hasMore: false, isLoading: false, error: null };
 
 /**
  * Coordinates the routed Explore trend detail view.
@@ -97,24 +100,28 @@ export default function useTrendDetailController({
     };
   }, [trendContext]);
   const [trendNews, setTrendNews] = useState([]);
+  const [trendNewsPage, setTrendNewsPage] = useState(EMPTY_TREND_PAGE);
 
   useEffect(() => {
     let isActive = true;
 
     if (!resolvedTrend) {
       setTrendNews([]);
+      setTrendNewsPage(EMPTY_TREND_PAGE);
       return undefined;
     }
 
-    listTrendNews(resolvedTrend)
-      .then((news) => {
+    listTrendNewsPage(resolvedTrend)
+      .then((page) => {
         if (isActive) {
-          setTrendNews(news.slice(0, EXPLORE_LIMITS.trendDetailMaxNews));
+          setTrendNews(page.items.slice(0, EXPLORE_LIMITS.trendDetailMaxNews));
+          setTrendNewsPage({ ...EMPTY_TREND_PAGE, nextCursor: page.nextCursor, hasMore: page.hasMore });
         }
       })
       .catch(() => {
         if (isActive) {
           setTrendNews([]);
+          setTrendNewsPage(EMPTY_TREND_PAGE);
         }
       });
 
@@ -122,6 +129,31 @@ export default function useTrendDetailController({
       isActive = false;
     };
   }, [resolvedTrend]);
+
+  const loadMoreTrendNews = useCallback(async () => {
+    if (!resolvedTrend || !trendNewsPage.hasMore || !trendNewsPage.nextCursor || trendNewsPage.isLoading) {
+      return;
+    }
+
+    setTrendNewsPage((previous) => ({ ...previous, isLoading: true, error: null }));
+    try {
+      const page = await listTrendNewsPage(resolvedTrend, { cursor: trendNewsPage.nextCursor });
+      setTrendNews((previous) => {
+        const seen = new Set(previous.map((item) => item.id));
+        return [...previous, ...page.items.filter((item) => !seen.has(item.id))];
+      });
+      setTrendNewsPage({ nextCursor: page.nextCursor, hasMore: page.hasMore, isLoading: false, error: null });
+    } catch (error) {
+      setTrendNewsPage((previous) => ({ ...previous, isLoading: false, error }));
+    }
+  }, [resolvedTrend, trendNewsPage]);
+
+  const trendNewsLoadMore = {
+    hasMore: trendNewsPage.hasMore,
+    isLoading: trendNewsPage.isLoading,
+    error: trendNewsPage.error,
+    onLoadMore: loadMoreTrendNews,
+  };
 
   const { buildSnapshot, didRememberRef } = useViewSnapshot({
     scrollContainerRef: scrollAreaRef,
@@ -239,5 +271,6 @@ export default function useTrendDetailController({
     scrollAreaRef,
     trendPostBehaviorContract,
     trendNews,
+    trendNewsLoadMore,
   };
 }

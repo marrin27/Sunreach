@@ -15,6 +15,7 @@ import styles from "./PostCommentToolbar.module.css";
  * @param {Object} [props.reply] - Reply entity when rendering a nested reply toolbar.
  * @param {Object} props.reaction - Current reaction state for the target.
  * @param {number} [props.replyCount] - Number shown on top-level comment reply buttons.
+ * @param {boolean} [props.hasMoreReplies=false] - Whether the backend has replies not loaded yet; the count then shows a "+".
  * @param {Function} props.isTargetReplied - Returns whether the current target was replied to locally.
  * @param {Function} props.onReply - Opens the reply composer for the target.
  * @param {Function} [props.renderReactionButtons] - Optional custom reaction button renderer.
@@ -27,6 +28,7 @@ export default function PostCommentToolbar({
   reply,
   reaction,
   replyCount,
+  hasMoreReplies = false,
   isTargetReplied,
   onReply,
   renderReactionButtons,
@@ -45,6 +47,7 @@ export default function PostCommentToolbar({
         icon="fa-regular fa-comment-dots"
         activeIcon="fa-solid fa-comment-dots"
         count={reply ? undefined : replyCount}
+        countSuffix={!reply && hasMoreReplies ? "+" : ""}
         label={
           reply
             ? t("comments.replyToUser", { name: reply.displayName }, "Reply to {{name}}")

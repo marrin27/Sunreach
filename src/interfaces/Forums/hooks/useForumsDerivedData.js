@@ -77,6 +77,8 @@ export default function useForumsDerivedData({
     activeForumOpinionItems,
     activeForumNews,
     activeForumCommunications,
+    forumNewsPagination: repositoryData.forumPostsPagination,
+    forumOpinionsPagination: repositoryData.forumOpinionsPagination,
     currentForumRole,
     activeForumRules,
     isResolvingActiveForum: repositoryData.isResolvingActiveForum,

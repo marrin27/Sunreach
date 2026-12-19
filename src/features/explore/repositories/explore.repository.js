@@ -84,7 +84,8 @@ export async function listExploreParaTiTopTrends(limit = 3) {
 }
 
 /**
- * Retrieves the news shown under a trend (`GET /explore/trends/{id}/posts`).
+ * Retrieves one page of the news shown under a trend
+ * (`GET /explore/trends/{id}/posts`).
  *
  * The backend decides the selection (attached posts, then topic matches, then
  * recent public news), so the detail is not empty while trends have no real
@@ -93,22 +94,46 @@ export async function listExploreParaTiTopTrends(limit = 3) {
  * @param {string} trendId Trend id.
  * @param {Object} [options] Query options.
  * @param {number} [options.limit=20] Maximum number of posts.
- * @returns {Promise<Array<Object>>} News entities.
+ * @param {string|null} [options.cursor] Cursor returned by the previous page.
+ * @returns {Promise<{items: Array<Object>, nextCursor: string|null, hasMore: boolean}>} News page.
  */
-export async function listExploreTrendPosts(trendId, { limit = 20 } = {}) {
+export async function listExploreTrendPostsPage(trendId, { limit = 20, cursor = null } = {}) {
   const safeTrendId = String(trendId ?? "").trim();
   if (!safeTrendId) {
-    return [];
+    return { items: [], nextCursor: null, hasMore: false };
+  }
+
+  const params = new URLSearchParams({ limit: String(limit) });
+  const safeCursor = String(cursor ?? "").trim();
+  if (safeCursor) {
+    params.set("cursor", safeCursor);
   }
 
   const payload = await http.get(
-    `/explore/trends/${encodeURIComponent(safeTrendId)}/posts?limit=${encodeURIComponent(limit)}`
+    `/explore/trends/${encodeURIComponent(safeTrendId)}/posts?${params.toString()}`
   );
   if (!Array.isArray(payload?.items)) {
     throw new Error("Invalid trend posts response");
   }
 
-  return filterPublicPosts(
-    payload.items.map((item) => hydrateNews(adaptPostEnvelopeItemToNews(item)))
-  );
+  const nextCursor = String(payload.nextCursor ?? "").trim() || null;
+  return {
+    items: filterPublicPosts(
+      payload.items.map((item) => hydrateNews(adaptPostEnvelopeItemToNews(item)))
+    ),
+    nextCursor,
+    hasMore: Boolean(payload.hasMore ?? nextCursor),
+  };
+}
+
+/**
+ * Retrieves the first page of news shown under a trend.
+ *
+ * @param {string} trendId Trend id.
+ * @param {Object} [options] Query options.
+ * @param {number} [options.limit=20] Maximum number of posts.
+ * @returns {Promise<Array<Object>>} News entities.
+ */
+export async function listExploreTrendPosts(trendId, { limit = 20 } = {}) {
+  return (await listExploreTrendPostsPage(trendId, { limit })).items;
 }

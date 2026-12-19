@@ -11,6 +11,8 @@ jest.mock("@/features/search/repositories/search.repository", () => ({
   ...jest.requireActual("@/features/search/repositories/search.repository"),
   listSearchPeopleResults: jest.fn(() => Promise.resolve([])),
   listSearchNewsResults: jest.fn(() => Promise.resolve([])),
+  listSearchPeoplePage: jest.fn(() => Promise.resolve({ items: [], nextCursor: null, hasMore: false })),
+  listSearchNewsPage: jest.fn(() => Promise.resolve({ items: [], nextCursor: null, hasMore: false })),
 }));
 
 jest.mock("@/features/user", () => ({

@@ -35,6 +35,8 @@ export default function ForumDetailView({
     opinionItems = [],
     newsItems = [],
     isLoadingPosts = false,
+    newsLoadMore = null,
+    opinionLoadMore = null,
     communicationItems = [],
     currentUserForumRole = null,
     onBack,
@@ -187,6 +189,7 @@ export default function ForumDetailView({
               type={POST_ITEM_TYPE.opinion}
               items={opinionItems}
               isLoading={isLoadingPosts}
+              loadMore={opinionLoadMore}
               postBehaviorContract={{
                 ...opinionPostBehaviorContract,
                 onOpenProfile: resolvedOpenProfile,
@@ -202,6 +205,7 @@ export default function ForumDetailView({
             type={POST_ITEM_TYPE.news}
             items={newsNews}
             isLoading={isLoadingPosts}
+            loadMore={newsLoadMore}
             postBehaviorContract={{
               ...newsPostBehaviorContract,
               onOpenProfile: resolvedOpenProfile,

@@ -75,6 +75,10 @@ export default function useProfileTimelineController({
   const [opinionEntries, setOpinionEntries] = useState([]);
   const [opinionsError, setOpinionsError] = useState(null);
   const [isLoadingOpinions, setIsLoadingOpinions] = useState(false);
+  const [opinionsCursor, setOpinionsCursor] = useState(null);
+  const [hasMoreOpinions, setHasMoreOpinions] = useState(false);
+  const [isLoadingMoreOpinions, setIsLoadingMoreOpinions] = useState(false);
+  const [moreOpinionsError, setMoreOpinionsError] = useState(null);
   const opinionsLoadedRef = useRef(false);
   const [opinionsLoaded, setOpinionsLoaded] = useState(false);
 
@@ -91,6 +95,9 @@ export default function useProfileTimelineController({
     setTimelineError(null);
     setOpinionEntries([]);
     setOpinionsError(null);
+    setOpinionsCursor(null);
+    setHasMoreOpinions(false);
+    setMoreOpinionsError(null);
     opinionsLoadedRef.current = false;
     setOpinionsLoaded(false);
     setPublicLists([]);
@@ -138,6 +145,8 @@ export default function useProfileTimelineController({
       .then((page) => {
         if (isActive) {
           setOpinionEntries(page.items);
+          setOpinionsCursor(page.nextCursor);
+          setHasMoreOpinions(page.hasMore);
         }
       })
       .catch((error) => {
@@ -156,6 +165,31 @@ export default function useProfileTimelineController({
       isActive = false;
     };
   }, [activeTab, normalizedProfileUserId, profileKey]);
+
+  const loadMoreOpinions = useCallback(async () => {
+    if (!normalizedProfileUserId || !hasMoreOpinions || !opinionsCursor || isLoadingMoreOpinions) {
+      return;
+    }
+
+    setIsLoadingMoreOpinions(true);
+    setMoreOpinionsError(null);
+
+    try {
+      const page = await fetchProfileTimelinePage(normalizedProfileUserId, {
+        cursor: opinionsCursor,
+        types: ["opinion"],
+        limit: PROFILE_OPINION_PAGE_LIMIT,
+      });
+
+      setOpinionEntries((previous) => mergeUnique(previous, page.items));
+      setOpinionsCursor(page.nextCursor);
+      setHasMoreOpinions(page.hasMore);
+    } catch (error) {
+      setMoreOpinionsError(error ?? new Error("Unable to load more opinions"));
+    } finally {
+      setIsLoadingMoreOpinions(false);
+    }
+  }, [hasMoreOpinions, isLoadingMoreOpinions, normalizedProfileUserId, opinionsCursor]);
 
   const shouldLoadPublicLists = activeTab === "lists" && !isOwnProfile;
 
@@ -318,6 +352,10 @@ export default function useProfileTimelineController({
       isLoadingOpinions ||
       (activeTab === "opinions" && Boolean(normalizedProfileUserId) && !opinionsLoaded),
     opinionsError,
+    hasMoreOpinions,
+    isLoadingMoreOpinions,
+    moreOpinionsError,
+    loadMoreOpinions,
     // Derived so the first render of the lists tab already reports loading.
     isLoadingLists:
       isLoadingLists ||

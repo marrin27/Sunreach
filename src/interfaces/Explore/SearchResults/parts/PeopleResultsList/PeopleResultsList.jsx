@@ -1,6 +1,7 @@
 import HighlightedText from "@/components/texts/HighlightedText";
 import YouBadge from "@/components/users/YouBadge";
 import Avatar from "@/components/users/Avatar/Avatar";
+import LoadMoreButton from "@/components/buttons/LoadMoreButton";
 import { formatDisplayHandle, getInitials } from "@/utils/text";
 import { resolveUserByHandle } from "@/features/user/repositories/selectors";
 import { useI18n } from "@/i18n/I18nContext";
@@ -16,9 +17,10 @@ import styles from "./PeopleResultsList.module.css";
  * @param {Object} props
  * @param {Array<Object>} props.people Search-backed person summaries.
  * @param {Function} [props.onOpenProfile] Callback that opens a resolved profile.
+ * @param {{hasMore: boolean, isLoading: boolean, error: *, onLoadMore: Function}|null} [props.loadMore] Pagination control.
  * @returns {JSX.Element}
  */
-export default function PeopleResultsList({ people, onOpenProfile }) {
+export default function PeopleResultsList({ people, onOpenProfile, loadMore = null }) {
   const { t } = useI18n();
   return (
     <section aria-label={t("search.relatedPeople", {}, "Related people")}>
@@ -63,6 +65,14 @@ export default function PeopleResultsList({ people, onOpenProfile }) {
           </li>
         ))}
       </ul>
+      {loadMore && (loadMore.hasMore || loadMore.error) ? (
+        <LoadMoreButton
+          label={t("search.loadMorePeople", {}, "Show more people")}
+          isLoading={loadMore.isLoading}
+          error={loadMore.error}
+          onClick={loadMore.onLoadMore}
+        />
+      ) : null}
     </section>
   );
 }

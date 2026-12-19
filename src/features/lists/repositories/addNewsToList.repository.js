@@ -2,7 +2,7 @@ import http from "@/api/httpClient";
 import { normalizePaginatedResponse } from "@/api/pagination";
 import { toPublishedTimestamp } from "@/contracts/dateResolution";
 import { isPublicPost, adaptPostEnvelopeItemToNews } from "@/features/posts";
-import { listSearchNewsResults } from "@/features/search";
+import { listSearchNewsPage, listSearchNewsResults } from "@/features/search";
 import { getCurrentUser } from "@/features/user/repositories/currentUser";
 import { ADD_NEWS_TO_LIST_LIMITS } from "./addNewsToList.limits";
 
@@ -37,13 +37,23 @@ function sortByRecency(news) {
  * @param {Array<Object>} news - News entries.
  * @returns {{top: {news: Array<Object>}, recientes: {news: Array<Object>}}} Tabbed news dataset.
  */
-function buildDataset(news) {
-  const limit = ADD_NEWS_TO_LIST_LIMITS.searchResultsMaxNews;
+function buildDataset(news, limit = ADD_NEWS_TO_LIST_LIMITS.searchResultsMaxNews) {
 
   return {
     top: { news: sortByEngagement(news).slice(0, limit) },
     recientes: { news: sortByRecency(news).slice(0, limit) },
   };
+}
+
+/**
+ * Builds the tabbed dataset from every news item loaded so far, without the
+ * first-page cap, so items loaded with "show more" stay visible.
+ *
+ * @param {Array<Object>} news - News entries.
+ * @returns {{top: {news: Array<Object>}, recientes: {news: Array<Object>}}} Tabbed news dataset.
+ */
+export function buildAddNewsDataset(news) {
+  return buildDataset(news, Number.POSITIVE_INFINITY);
 }
 
 /**
@@ -87,4 +97,52 @@ export async function listAddNewsSearchDataset(query) {
   const news = await listSearchNewsResults({ query });
 
   return buildDataset(news);
+}
+
+/**
+ * Loads one page of the current user's own news for the add-news flow.
+ *
+ * It calls `GET /users/{userId}/posts` for the authenticated user.
+ *
+ * @param {Object} [options]
+ * @param {string|null} [options.cursor] - Cursor returned by the previous page.
+ * @returns {Promise<{news: Array<Object>, nextCursor: string|null, hasMore: boolean}>} News page.
+ */
+export async function listAddNewsDefaultPage({ cursor = null } = {}) {
+  const userId = String(getCurrentUser()?.id ?? "").trim();
+  if (!userId) {
+    return { news: [], nextCursor: null, hasMore: false };
+  }
+
+  const params = new URLSearchParams({
+    limit: String(ADD_NEWS_TO_LIST_LIMITS.searchResultsMaxNews),
+  });
+  params.append("types", "news");
+  const safeCursor = String(cursor ?? "").trim();
+  if (safeCursor) {
+    params.set("cursor", safeCursor);
+  }
+
+  const payload = await http.get(`/users/${encodeURIComponent(userId)}/posts?${params.toString()}`);
+  const page = normalizePaginatedResponse(payload, adaptPostEnvelopeItemToNews);
+
+  return {
+    news: page.items.filter(isPublicPost),
+    nextCursor: page.nextCursor,
+    hasMore: page.hasMore,
+  };
+}
+
+/**
+ * Loads one page of news search results for the add-news flow.
+ *
+ * @param {string} query - Submitted search text.
+ * @param {Object} [options]
+ * @param {string|null} [options.cursor] - Cursor returned by the previous page.
+ * @returns {Promise<{news: Array<Object>, nextCursor: string|null, hasMore: boolean}>} News page.
+ */
+export async function listAddNewsSearchPage(query, { cursor = null } = {}) {
+  const page = await listSearchNewsPage({ query, cursor });
+
+  return { news: page.items, nextCursor: page.nextCursor, hasMore: page.hasMore };
 }

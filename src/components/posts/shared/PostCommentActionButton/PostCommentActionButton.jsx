@@ -13,6 +13,7 @@ import { formatNumber } from "@/utils/numbers";
  * @param {string} props.label - Accessible action label.
  * @param {string} [props.title] - Optional browser tooltip title.
  * @param {number} [props.count] - Optional count to display.
+ * @param {string} [props.countSuffix=""] - Text appended to the count, such as "+" when more exist.
  * @param {boolean} [props.showCount=true] - Whether to render the count.
  * @param {string} [props.className=""] - Optional extra class name.
  * @returns {import("react").ReactElement} Accessible comment action button.
@@ -26,6 +27,7 @@ export function PostCommentActionButton({
   label,
   title,
   count,
+  countSuffix = "",
   showCount = true,
   className = "",
 }) {
@@ -49,7 +51,7 @@ export function PostCommentActionButton({
         className={`${isActive ? activeIcon : icon} ${styles.commentActionIcon}`}
         aria-hidden="true"
       ></i>
-      {showCount && typeof count === "number" ? <span>{formatNumber(count)}</span> : null}
+      {showCount && typeof count === "number" ? <span>{formatNumber(count)}{countSuffix}</span> : null}
     </button>
   );
 }

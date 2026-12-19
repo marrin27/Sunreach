@@ -91,8 +91,7 @@ export function useBootstrapSession({ onSuccess, onUnreachable } = {}) {
     return () => {
       mountedRef.current = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [onSuccess, onUnreachable]);
 
   return ready;
 }

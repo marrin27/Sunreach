@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -7,11 +8,11 @@ import {
 
 import styles from "./AddNewsToList.module.css";
 import {
-  ADD_NEWS_TO_LIST_LIMITS,
   ADD_NEWS_TO_LIST_TABS,
   EMPTY_ADD_NEWS_DATASET,
-  listAddNewsDefaultDataset,
-  listAddNewsSearchDataset,
+  buildAddNewsDataset,
+  listAddNewsDefaultPage,
+  listAddNewsSearchPage,
 } from "./feature-data";
 import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
 import { TabsNav } from "@/components/menus/TabsNav";
@@ -20,6 +21,8 @@ import { POST_ITEM_TYPE, PostItemList } from "@/components/posts";
 import { useAddNewsToListContext } from "../contexts/AddNewsToListContext";
 import { useI18n } from "@/i18n/I18nContext";
 import { getListDisplayName } from "@/features/lists/model/listFormatting";
+
+const EMPTY_PAGE_STATE = { nextCursor: null, hasMore: false, isLoading: false, error: null };
 
 /**
  * Renders the add-news flow inside the Lists interface.
@@ -42,7 +45,12 @@ export default function AddNewsToListView({
 
   const resultsScrollRef = useRef(null);
 
-  const [datasetByMode, setDatasetByMode] = useState(EMPTY_ADD_NEWS_DATASET);
+  const [loadedNews, setLoadedNews] = useState([]);
+  const [pageState, setPageState] = useState(EMPTY_PAGE_STATE);
+  const datasetByMode = useMemo(
+    () => (loadedNews.length ? buildAddNewsDataset(loadedNews) : EMPTY_ADD_NEWS_DATASET),
+    [loadedNews]
+  );
   const localizedTabs = useMemo(
     () =>
       ADD_NEWS_TO_LIST_TABS.map((tab) => ({
@@ -55,28 +63,50 @@ export default function AddNewsToListView({
 
   const activeResultSet = useMemo(() => {
     const dataset = datasetByMode[activeTab] ?? datasetByMode.top;
-    const limitedNews = (dataset.news ?? []).slice(0, ADD_NEWS_TO_LIST_LIMITS.searchResultsMaxNews);
-    return { ...dataset, news: limitedNews };
+    return { ...dataset, news: dataset.news ?? [] };
   }, [activeTab, datasetByMode]);
 
   // Loads the user's own news, or the search results once a query is submitted.
   useEffect(() => {
     let isActive = true;
     const query = submittedQuery.trim();
-    const request = query ? listAddNewsSearchDataset(query) : listAddNewsDefaultDataset();
+    const request = query ? listAddNewsSearchPage(query) : listAddNewsDefaultPage();
 
     request
-      .then((dataset) => {
-        if (isActive) setDatasetByMode(dataset);
+      .then((page) => {
+        if (!isActive) return;
+        setLoadedNews(page.news);
+        setPageState({ ...EMPTY_PAGE_STATE, nextCursor: page.nextCursor, hasMore: page.hasMore });
       })
       .catch(() => {
-        if (isActive) setDatasetByMode(EMPTY_ADD_NEWS_DATASET);
+        if (!isActive) return;
+        setLoadedNews([]);
+        setPageState(EMPTY_PAGE_STATE);
       });
 
     return () => {
       isActive = false;
     };
   }, [submittedQuery]);
+
+  const loadMoreNews = useCallback(async () => {
+    if (!pageState.hasMore || !pageState.nextCursor || pageState.isLoading) return;
+
+    const query = submittedQuery.trim();
+    setPageState((previous) => ({ ...previous, isLoading: true, error: null }));
+    try {
+      const page = query
+        ? await listAddNewsSearchPage(query, { cursor: pageState.nextCursor })
+        : await listAddNewsDefaultPage({ cursor: pageState.nextCursor });
+      setLoadedNews((previous) => {
+        const seen = new Set(previous.map((item) => item.id));
+        return [...previous, ...page.news.filter((item) => !seen.has(item.id))];
+      });
+      setPageState({ nextCursor: page.nextCursor, hasMore: page.hasMore, isLoading: false, error: null });
+    } catch (error) {
+      setPageState((previous) => ({ ...previous, isLoading: false, error }));
+    }
+  }, [pageState, submittedQuery]);
 
   // New searches always start from the top tab and top scroll position.
   useEffect(() => {
@@ -169,6 +199,12 @@ export default function AddNewsToListView({
               <PostItemList
                 type={POST_ITEM_TYPE.news}
                 items={activeResultSet.news}
+                loadMore={{
+                  hasMore: pageState.hasMore,
+                  isLoading: pageState.isLoading,
+                  error: pageState.error,
+                  onLoadMore: loadMoreNews,
+                }}
                 showEmptyState={false}
                 postBehaviorContract={postBehaviorContract}
                 onEditNews={onEditNews}

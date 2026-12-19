@@ -9,8 +9,8 @@ import {
 import { buildSearchResultsPath } from "@/application/routing/viewPaths";
 import { useFeaturedSources } from "@/features/user";
 import {
-  listSearchNewsResults,
-  listSearchPeopleResults,
+  listSearchNewsPage,
+  listSearchPeoplePage,
 } from "@/features/search";
 import { useAppShell } from "@/application/appShell/context/AppShellContext";
 import { useExploreSearchContext } from "@/interfaces/Explore/SearchResults/context/ExploreSearchContext";
@@ -31,6 +31,8 @@ import {
   selectSearchTabResultSet,
 } from "../feature-data/searchResults.selectors";
 import { createSearchResultsPostBehaviorContract } from "../adapters/searchResultsPostAdapter";
+
+const EMPTY_PAGE_STATE = { nextCursor: null, hasMore: false, isLoading: false, error: null };
 
 /**
  * Coordinates the Explore search-results page.
@@ -69,6 +71,8 @@ export default function useSearchResultsController() {
   const { featuredSources, error: featuredSourcesError } = useFeaturedSources();
   const [searchPeopleResults, setSearchPeopleResults] = useState([]);
   const [searchNewsResults, setSearchNewsResults] = useState([]);
+  const [peoplePage, setPeoplePage] = useState(EMPTY_PAGE_STATE);
+  const [newsPage, setNewsPage] = useState(EMPTY_PAGE_STATE);
   // Query whose results were last settled; derived loading avoids flashing the
   // empty state on the first render of a new query.
   const [settledQuery, setSettledQuery] = useState(null);
@@ -92,21 +96,25 @@ export default function useSearchResultsController() {
     async function loadSearchData() {
       try {
         const [people, news] = await Promise.all([
-          listSearchPeopleResults({ query: submittedQuery }),
-          listSearchNewsResults({ query: submittedQuery }),
+          listSearchPeoplePage({ query: submittedQuery }),
+          listSearchNewsPage({ query: submittedQuery }),
         ]);
 
         if (!isActive) {
           return;
         }
 
-        setSearchPeopleResults(people);
-        setSearchNewsResults(news);
+        setSearchPeopleResults(people.items);
+        setSearchNewsResults(news.items);
+        setPeoplePage({ ...EMPTY_PAGE_STATE, nextCursor: people.nextCursor, hasMore: people.hasMore });
+        setNewsPage({ ...EMPTY_PAGE_STATE, nextCursor: news.nextCursor, hasMore: news.hasMore });
         setSettledQuery(submittedQuery);
       } catch (error) {
         if (isActive) {
           setSearchPeopleResults([]);
           setSearchNewsResults([]);
+          setPeoplePage(EMPTY_PAGE_STATE);
+          setNewsPage(EMPTY_PAGE_STATE);
           setSettledQuery(submittedQuery);
         }
         console.error("Search results failed to load", error);
@@ -119,6 +127,52 @@ export default function useSearchResultsController() {
       isActive = false;
     };
   }, [submittedQuery]);
+
+  const loadMoreResults = useCallback(
+    async ({ page, setPage, setItems, fetchPage }) => {
+      if (!page.hasMore || !page.nextCursor || page.isLoading) {
+        return;
+      }
+
+      setPage((previous) => ({ ...previous, isLoading: true, error: null }));
+      try {
+        const next = await fetchPage({ query: submittedQuery, cursor: page.nextCursor });
+        setItems((previous) => {
+          const seen = new Set(previous.map((item) => item.id));
+          return [...previous, ...next.items.filter((item) => !seen.has(item.id))];
+        });
+        setPage({ nextCursor: next.nextCursor, hasMore: next.hasMore, isLoading: false, error: null });
+      } catch (error) {
+        setPage((previous) => ({ ...previous, isLoading: false, error }));
+      }
+    },
+    [submittedQuery]
+  );
+
+  const peopleLoadMore = {
+    hasMore: peoplePage.hasMore,
+    isLoading: peoplePage.isLoading,
+    error: peoplePage.error,
+    onLoadMore: () =>
+      loadMoreResults({
+        page: peoplePage,
+        setPage: setPeoplePage,
+        setItems: setSearchPeopleResults,
+        fetchPage: listSearchPeoplePage,
+      }),
+  };
+  const newsLoadMore = {
+    hasMore: newsPage.hasMore,
+    isLoading: newsPage.isLoading,
+    error: newsPage.error,
+    onLoadMore: () =>
+      loadMoreResults({
+        page: newsPage,
+        setPage: setNewsPage,
+        setItems: setSearchNewsResults,
+        fetchPage: listSearchNewsPage,
+      }),
+  };
 
   const searchDataset = useMemo(
     () =>
@@ -133,9 +187,10 @@ export default function useSearchResultsController() {
       selectSearchTabResultSet({
         activeTab,
         dataset: searchDataset,
-        maxNews: EXPLORE_LIMITS.searchResultsMaxNews,
+        // Pages loaded with "show more" must not be cut off by the first-page cap.
+        maxNews: Math.max(EXPLORE_LIMITS.searchResultsMaxNews, searchNewsResults.length),
       }),
-    [activeTab, searchDataset]
+    [activeTab, searchDataset, searchNewsResults.length]
   );
   const activeSections = useMemo(
     () => getSearchActiveSections({ activeTab, resultSet: activeResultSet }),
@@ -251,6 +306,8 @@ export default function useSearchResultsController() {
       activeResultSet,
       activeSections,
       isLoadingSearch,
+      peopleLoadMore,
+      newsLoadMore,
     },
     post: {
       postBehaviorContract,

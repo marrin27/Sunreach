@@ -57,6 +57,10 @@ export default function ProfileTimeline({
     timelineError,
     isLoadingOpinions,
     opinionsError,
+    hasMoreOpinions,
+    isLoadingMoreOpinions,
+    moreOpinionsError,
+    loadMoreOpinions,
     isLoadingLists,
     listsError,
     loadMoreTimeline,
@@ -169,22 +173,16 @@ export default function ProfileTimeline({
                   onOpenProfile,
                 }}
                 onEditNews={onEditNews}
+                loadMore={{
+                  hasMore: hasMoreTimeline,
+                  isLoading: isLoadingTimeline,
+                  error: timelineError,
+                  onLoadMore: loadMoreTimeline,
+                }}
               />
             ) : (
               <div className={timelineStyles.emptyMessage}>{t("profile.emptyActivity")}</div>
             )}
-            {hasMoreTimeline ? (
-              <button
-                type="button"
-                className={timelineStyles.showMore}
-                onClick={loadMoreTimeline}
-                disabled={isLoadingTimeline}
-              >
-                {isLoadingTimeline
-                  ? t("profile.loadingMore", {}, "Loading…")
-                  : t("profile.loadMore", {}, "Show more")}
-              </button>
-            ) : null}
             {timelineError ? (
               <div className={timelineStyles.emptyMessage}>
                 {t("profile.timelineError", {}, "This timeline could not be loaded.")}
@@ -207,6 +205,12 @@ export default function ProfileTimeline({
                   onOpenProfile,
                 }}
                 onEditNews={onEditNews}
+                loadMore={{
+                  hasMore: hasMoreOpinions,
+                  isLoading: isLoadingMoreOpinions,
+                  error: moreOpinionsError,
+                  onLoadMore: loadMoreOpinions,
+                }}
               />
             ) : (
               <div className={timelineStyles.emptyMessage}>

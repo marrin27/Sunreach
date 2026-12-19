@@ -12,11 +12,13 @@ import styles from "./NewsResultsList.module.css";
  * @param {Object} props
  * @param {Array<Object>} props.news Search-backed news rows to render.
  * @param {Object} props.postBehaviorContract Post interaction adapter for search results.
+ * @param {Object|null} [props.loadMore] Pagination control forwarded to the post list.
  * @param {Function} [props.onEditNews] Optional edit handler forwarded to post cards.
  * @returns {JSX.Element}
  */
 export default function NewsResultsList({
   news,
+  loadMore = null,
   postBehaviorContract,
   onEditNews,
 }) {
@@ -27,6 +29,7 @@ export default function NewsResultsList({
       <PostItemList
         type={POST_ITEM_TYPE.news}
         items={news}
+        loadMore={loadMore}
         showEmptyState={false}
         postBehaviorContract={postBehaviorContract}
         onEditNews={onEditNews}
