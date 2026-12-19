@@ -23,13 +23,13 @@ export const CONTRIBUTION_INTENT_OPTIONS = [
   {
     id: "aclarar",
     labelKey: "post.contributionIntentClarify",
-    fallbackLabel: "Aclarar",
+    fallbackLabel: "Clarify",
     icon: "fa-regular fa-lightbulb",
   },
   {
     id: "refutar",
     labelKey: "post.contributionIntentRefute",
-    fallbackLabel: "Refutar",
+    fallbackLabel: "Refute",
     icon: "fa-solid fa-shield-halved",
   },
 ];
