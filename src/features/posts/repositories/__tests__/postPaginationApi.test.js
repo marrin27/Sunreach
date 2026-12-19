@@ -162,7 +162,7 @@ describe("post pagination api", () => {
       "comment-1"
     );
 
-    expect(http.get).toHaveBeenCalledWith("/posts/u/mario/news/A7x92LpQ/comments/comment-1/replies?limit=10", {
+    expect(http.get).toHaveBeenCalledWith("/posts/u/mario/news/A7x92LpQ/comments/comment-1/replies?limit=3", {
       auth: false,
       retryOnAuth: false,
     });
