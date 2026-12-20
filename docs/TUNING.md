@@ -18,4 +18,4 @@ Other limits are validation rules tied to one feature and stay next to it:
 | `src/features/search/config/searchLimits.js` | Search input length. |
 | `src/components/modals/PostComposerModal/config/postComposerConfig.js` | Composer text, media and poll limits. |
 
-The backend has its own equivalents in `app/core/tuning.py` and `.env` (see the backend `docs/TUNING.md`).
+The backend has its own equivalents in [`app/core/tuning.py`](https://github.com/marrin27/SunreachBackend/blob/main/app/core/tuning.py) and `.env` (see the backend [`docs/TUNING.md`](https://github.com/marrin27/SunreachBackend/blob/main/docs/TUNING.md)).
