@@ -1,0 +1,264 @@
+/*
+ * Reuses the same --sticky-header-offset variable ProfileHeaderBar reads for
+ * its own `top`, but scoped to this offset instead: pushes TabsNav's sticky
+ * position down by the header bar's height so it docks right underneath it
+ * on scroll, instead of both sticking to the same top and TabsNav covering
+ * the header bar.
+ */
+.tabsNavSticky {
+  --sticky-header-offset: var(--profile-header-height, 76px);
+  position: relative;
+  z-index: 4;
+}
+
+.timelineSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-color);
+  background-color: transparent;
+}
+
+.listEntry {
+  border-bottom: 1px solid var(--border-color);
+  padding: 8px 0 7px;
+  overflow: visible;
+  break-inside: avoid;
+  width: 100%;
+}
+
+.listEntryButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.listEntryContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 4px 4px 8px;
+  border-radius: var(--radius-md);
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+  position: relative;
+}
+
+.listEntryButton:hover .listEntryContent,
+.listEntryButton:focus-visible .listEntryContent {
+  background-color: rgba(var(--color-brand-primary-rgb), 0.05);
+  box-shadow: inset 0 0 0 1px rgba(var(--color-brand-primary-rgb), 0.12);
+  outline: none;
+}
+
+.listHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.listInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.listTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.listMeta {
+  margin: 0;
+  font-size: var(--font-size-caption);
+  color: var(--muted-text);
+}
+
+.listHeaderActions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  z-index: 1;
+}
+
+.listEntryMenuButton {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(15, 23, 42, 0.06);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-primary);
+}
+
+.listEntryMenuButton:hover,
+.listEntryMenuButton:focus-visible {
+  background-color: var(--color-surface-base);
+  border-color: var(--color-brand-primary);
+  outline: none;
+}
+
+.previewFrame {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px;
+  max-height: 420px;
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-base);
+  overflow: hidden;
+}
+
+.previewHeadline {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-sm);
+  color: var(--muted-text);
+}
+
+.previewSource {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.previewHandle {
+  font-size: var(--font-size-caption);
+}
+
+.previewExcerpt {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  line-clamp: var(--preview-lines, 7);
+  -webkit-line-clamp: var(--preview-lines, 7);
+  overflow: hidden;
+}
+
+.previewMedia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  align-items: center;
+  padding: 4px 2px 0;
+}
+
+.previewImage {
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  height: 120px;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.previewVideoPlaceholder {
+  border-radius: 10px;
+  border: 1px dashed var(--border-color);
+  color: var(--muted-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 12px;
+  min-height: 80px;
+  font-weight: 600;
+}
+
+.previewLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.previewLinkItem {
+  display: block;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(var(--color-brand-primary-rgb), 0.06);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.previewHint {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: var(--color-brand-primary);
+}
+
+.previewEmpty {
+  font-style: italic;
+  color: var(--muted-text);
+}
+
+.timelineDetail {
+  margin-top: 8px;
+}
+
+.profileListsOverview {
+  display: flex;
+  flex-direction: column;
+  max-width: 840px;
+  width: 100%;
+  padding-top: 4px;
+}
+
+.profileListsGrid {
+  column-count: 2;
+  column-gap: 12px;
+  border-top: 1px solid var(--border-color);
+  overflow: visible;
+}
+
+.emptyMessage {
+  composes: emptyMessage from "../../shared/ProfileShared.module.css";
+}
+
+.showMore {
+  align-self: center;
+  min-width: 120px;
+  margin-top: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+}
+
+.showMore:hover:not(:disabled) {
+  background-color: rgba(var(--color-brand-primary-rgb), 0.08);
+}
+
+.showMore:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+@media (max-width: 960px) {
+  .profileListsGrid {
+    column-count: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .timelineSection {
+    padding-inline: 0;
+  }
+}

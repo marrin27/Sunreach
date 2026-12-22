@@ -1,0 +1,43 @@
+.modalOverlay {
+  --news-composer-space-2: 8px;
+  --news-composer-space-3: 12px;
+  --news-composer-space-4: 16px;
+  --news-composer-space-5: 20px;
+  --news-composer-space-6: 24px;
+  --news-composer-radius-md: 12px;
+  --news-composer-radius-lg: 16px;
+  --news-composer-radius-xl: 20px;
+  --news-composer-color-primary: var(--color-brand-primary);
+  --news-composer-color-primary-strong: var(--color-brand-primary-strong);
+  --news-composer-color-muted: var(--color-text-muted);
+  --news-composer-color-text: var(--color-text-primary);
+  --news-composer-color-danger: #ef4444;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+  background-color: rgba(15, 23, 42, 0.55);
+  overflow-y: auto;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 100%);
+  border-radius: var(--news-composer-radius-xl);
+  overflow: hidden;
+  background-color: var(--color-surface-base);
+  box-shadow: var(--shadow-modal);
+}
+
+.modalSurface {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: var(--news-composer-radius-xl);
+  overflow: hidden;
+  background-color: var(--color-surface-base);
+}

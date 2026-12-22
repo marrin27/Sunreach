@@ -1,0 +1,62 @@
+.newsDetailHeader {
+  position: fixed;
+  top: var(--layout-offset, 0px);
+  left: var(--news-detail-header-left, 0px);
+  width: var(--news-detail-header-width, 100%);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--color-surface-base);
+  box-shadow: var(--shadow-control);
+}
+
+.newsDetailBack { 
+  --icon-button-size: 40px; 
+  --icon-button-icon-size: 1.1rem; 
+}
+
+.newsDetailTitle { 
+  color: var(--color-text-primary); 
+  font-size: 1.1rem; 
+  font-weight: 700; 
+}
+
+.newsDetailReplyButton { 
+  display: inline-flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: var(--space-2); 
+  margin-left: auto; 
+  padding: 8px 18px; 
+  border: none; 
+  border-radius: var(--radius-pill); 
+  font-weight: 600; 
+  background: var(--button-primary-gradient, var(--color-brand-primary)); 
+  color: var(--button-primary-text-color, var(--color-white)); 
+}
+
+.newsDetailReplyButton:hover,.newsDetailReplyButton:focus-visible { 
+  background-color: var(--color-brand-primary-strong); 
+  outline: none; 
+}
+
+:global(.newsDetailCompact) .newsDetailHeader { 
+  position: sticky; 
+  top: 0; 
+  left: auto; 
+  width: 100%; 
+  padding: 12px 16px; 
+  box-shadow: none; 
+}
+
+:global(.newsDetailCompact) .newsDetailBack { 
+  --icon-button-size: 36px; 
+  --icon-button-icon-size: 1rem; 
+}
+
+:global(.newsDetailCompact) .newsDetailTitle { 
+  font-size: 1rem; 
+}

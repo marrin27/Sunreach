@@ -1,0 +1,162 @@
+.searchResults {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--color-surface-base);
+}
+
+.resultsScrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+}
+
+.resultsScrollLocked {
+  overflow: visible;
+}
+
+.resultsSticky {
+  position: sticky;
+  top: var(--layout-offset, 0px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background-color: var(--color-surface-translucent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.searchHeader {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.backButton {
+  --icon-button-size: 42px;
+  --icon-button-icon-size: 1.1rem;
+}
+
+ .searchRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+  }
+
+.filterButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-round);
+  border: 1px solid transparent;
+  background-color: var(--color-surface-selected);
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+}
+
+.filterButton:hover,
+.filterButton:focus-visible {
+  background-color: var(--color-surface-base);
+  border-color: var(--color-brand-primary);
+  outline: none;
+}
+
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-soft);
+  color: var(--muted-text);
+  min-width: 0;
+  flex: 1;
+  transition: border-color var(--transition-base), background-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.searchField i {
+  color: var(--muted-text);
+}
+
+.searchField input {
+  border: none;
+  background: none;
+  padding: 0;
+  outline: none;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+}
+
+.searchField:focus-within {
+  background-color: var(--color-surface-base);
+  border-color: rgba(var(--color-brand-primary-rgb), 0.35);
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.12);
+}
+
+
+.resultsBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 0 32px; /* como Home: aire al final */
+}
+
+.resultsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 32px 16px; /* igual que SearchResults */
+  border-bottom: 1px solid var(--color-border-soft);
+  background-color: var(--color-surface-base);
+}
+
+.resultsHeadline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.resultsNav {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+  align-self: flex-start;
+}
+
+/* In AddNewsToList this H1 is the header "title", so we match it to ResultsTitle */
+.sectionTitle {
+  font-size: 1.1rem;
+  font-weight:700;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.queryLabel {
+  font-size: 0.95rem;
+  color: var(--muted-text);
+  margin: 0;
+}
+
+.emptyState {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted-text);
+  border: 1px dashed var(--color-border-soft);
+  border-radius: 18px;
+}

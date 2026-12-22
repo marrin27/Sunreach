@@ -1,0 +1,131 @@
+import PostRouteService from "@/application/navigation/bridges/post/postRouteService";
+import {
+  EXPLORE_PATH,
+  FORUMS_PATH,
+  HISTORY_PATH,
+  HOME_PATH,
+  LISTS_PATH,
+  LOGIN_PATH,
+  NOTIFICATIONS_PATH,
+  SETTINGS_PATH,
+  ROUTE_PATHS,
+} from "../paths";
+import {
+  buildForumPath,
+  buildForumsSearchPath,
+  buildHistoryNewsDetailPath,
+  buildListPath,
+  buildSearchResultsPath,
+  buildSettingsPath,
+  buildTrendPath,
+} from "../viewPaths";
+
+describe("PostRouteService and viewPaths", () => {
+  it("PostRouteService uses the unified u/f scope for news/opinion", () => {
+    expect(
+      PostRouteService.buildDetailPath({
+        entityType: "news",
+        entityId: "news-1",
+        routeContext: {
+          handle: "@tu_redaccion",
+          scopeType: "handle",
+        },
+      })
+    ).toBe("/u/tu_redaccion/news/news-1");
+
+    expect(
+      PostRouteService.buildDetailPath({
+        entityType: "opinion",
+        entityId: "op-1",
+        routeContext: {
+          forum: "real-time+urban+alerts",
+          scopeType: "forum",
+        },
+      })
+    ).toBe("/f/real-time+urban+alerts/opinion/op-1");
+  });
+
+  it("prioritizes forum name when routeContext sets scopeType forum", () => {
+    expect(
+      PostRouteService.buildDetailPath({
+        entityType: "news",
+        entityId: "news-99",
+        routeContext: {
+          handle: "@tu_redaccion",
+          forum: "real-time+urban+alerts",
+          scopeType: "forum",
+        },
+      })
+    ).toBe("/f/real-time+urban+alerts/news/news-99");
+  });
+
+  it("generates /video|/photo segments from unified routes only", () => {
+    expect(
+      PostRouteService.buildMediaPathFromDetailPath(
+        "/u/tu_redaccion/news/news-1",
+        "media-1",
+        "video"
+      )
+    ).toBe("/u/tu_redaccion/news/news-1/video/media-1");
+
+    expect(
+      PostRouteService.buildMediaPathFromDetailPath("/invalid/post-path", "media-2", "photo")
+    ).toBeNull();
+  });
+
+  it("serializes search routes with centralized spacing separators", () => {
+    expect(buildSearchResultsPath("urgent urban alert")).toBe(
+      "/explore/search?q=urgent-urban-alert"
+    );
+    expect(buildForumsSearchPath("open debate", { queryParams: { tab: "for you" } })).toBe(
+      "/forums/search?q=open-debate&tab=for%20you"
+    );
+  });
+
+  it("exposes canonical main view paths", () => {
+    expect(HOME_PATH).toBe(ROUTE_PATHS.home);
+    expect(EXPLORE_PATH).toBe(ROUTE_PATHS.explore);
+    expect(FORUMS_PATH).toBe(ROUTE_PATHS.forums);
+    expect(HISTORY_PATH).toBe(ROUTE_PATHS.history);
+    expect(LISTS_PATH).toBe(ROUTE_PATHS.lists);
+    expect(NOTIFICATIONS_PATH).toBe(ROUTE_PATHS.notifications);
+    expect(SETTINGS_PATH).toBe(ROUTE_PATHS.settings);
+    expect(LOGIN_PATH).toBe(ROUTE_PATHS.login);
+    expect(HOME_PATH).toBe("/home");
+    expect(EXPLORE_PATH).toBe("/explore");
+    expect(FORUMS_PATH).toBe("/forums");
+    expect(HISTORY_PATH).toBe("/history");
+    expect(LISTS_PATH).toBe("/lists");
+    expect(NOTIFICATIONS_PATH).toBe("/notifications");
+    expect(SETTINGS_PATH).toBe("/settings");
+    expect(LOGIN_PATH).toBe("/login");
+  });
+
+  it("buildTrendPath centralizes trend route creation", () => {
+    expect(buildTrendPath("trend-1")).toBe("/explore/trend/trend-1");
+    expect(buildTrendPath()).toBe("/explore");
+  });
+
+  it("builds parameterized view routes with canonical fallbacks", () => {
+    expect(buildForumPath("forum-tech")).toBe("/f/forum-tech");
+    expect(buildForumPath("forum-tech", "news")).toBe("/f/forum-tech/tabs/news");
+    expect(buildForumPath()).toBe("/forums");
+    expect(buildListPath("lista-1")).toBe("/lists/lista-1");
+    expect(buildListPath()).toBe("/lists");
+    expect(buildSettingsPath("privacy")).toBe("/settings/privacy");
+    expect(buildSettingsPath()).toBe("/settings");
+  });
+
+  it("buildHistoryNewsDetailPath syncs local history detail through query params", () => {
+    expect(buildHistoryNewsDetailPath("history-news-1")).toBe(
+      "/history/tabs/news?newsId=history-news-1"
+    );
+    expect(
+      buildHistoryNewsDetailPath("history-news-2", {
+        tabId: "news",
+        conversation: "contribution",
+      })
+    ).toBe("/history/tabs/news?newsId=history-news-2&conversation=contribution");
+  });
+
+});

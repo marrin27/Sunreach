@@ -1,0 +1,43 @@
+.newsDetailContent { 
+    display: flex; 
+    flex-direction: 
+    column; 
+    flex: 1; 
+    min-height: 0; 
+}
+
+.newsDetailScroll { 
+    flex: 1; 
+    padding-bottom: 40px; 
+    overflow-y: visible; 
+    min-height: 0; 
+}
+
+.newsDetailCompact .newsDetailScroll { 
+    overflow-y: auto; 
+    padding-bottom: 20px; 
+    overflow-anchor: none; 
+    overscroll-behavior: contain; 
+    -webkit-overflow-scrolling: touch; 
+}
+
+.newsDetailComments { 
+    padding: 12px 24px 20px; 
+    margin-top: 8px; 
+}
+
+.commentsEmpty { 
+    padding: 12px 0 4px; 
+}
+
+.commentsEmptyText { 
+    margin: 0; 
+    font-size: 0.95rem; 
+    color: var(--muted-text); 
+    font-weight: 600; 
+}
+
+.newsDetailCompact .newsDetailComments { 
+    padding: 10px 16px 16px; 
+    margin-top: 4px; 
+}

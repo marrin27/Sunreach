@@ -1,0 +1,35 @@
+.avatarEditorWrapper {
+  position: absolute;
+  left: 2rem;
+  bottom: -2.25rem;
+}
+
+.avatarPreviewFrame {
+  position: relative;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: var(--radius-pill);
+  border: 4px solid var(--color-white);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+  background: var(--profile-editor-avatar-color, linear-gradient(135deg, rgba(var(--color-brand-primary-rgb), 0.85), rgba(var(--color-brand-primary-rgb), 0.72)));
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-white);
+}
+
+.avatarFallbackIcon {
+  font-size: 1.4rem;
+}

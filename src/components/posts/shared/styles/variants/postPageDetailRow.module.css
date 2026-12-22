@@ -1,0 +1,95 @@
+.miniBlock { 
+    composes: surface from "../PostPage.module.css";
+    --post-item-text-margin: var(--post-item-header-body-gap) 0 0;
+    padding: 12px 16px 10px; 
+    border-bottom:1px solid var(--color-border-soft); 
+}
+
+.miniHeaderRow { 
+    composes: header from "../PostPage.module.css";
+    display:flex; 
+    align-items:center; 
+}
+
+.miniMenuWrapper {
+    margin-left: auto;
+    align-self: flex-start;
+}
+
+.miniText { 
+    composes: text from "../PostPage.module.css";
+}
+
+.miniActionsRow{
+    margin-top:8px
+}
+
+.miniMedia{
+    position:relative;
+    width:100%;
+    aspect-ratio:var(--media-aspect-ratio,16/9);
+    overflow:hidden;
+    border-radius:16px;
+    background:var(--color-surface-base);
+    margin-top:6px
+}
+
+.miniMediaButton{
+    display:block;
+    padding:0;
+    width:100%;
+    height:100%;
+    border:none;
+    background:none;
+    cursor:zoom-in
+}
+
+.miniMedia img,.miniMediaButton img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover
+}
+
+.miniMediaGrid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:4px;
+    height:100%
+}
+
+.miniMediaGridCount2{
+    grid-template-rows:1fr
+
+}
+
+.miniMediaGridCount3{
+    grid-template-rows:repeat(2,minmax(0,1fr))
+}
+
+.miniMediaGridCount3 .miniMediaItem:last-child{
+    grid-column:span 2
+}
+.miniMediaGridCount4{
+    grid-template-rows:repeat(2,minmax(0,1fr))
+}
+
+.miniMediaItem{
+    position:relative;
+    overflow:hidden;
+    border-radius:12px;
+    background:var(--color-surface-base)
+}
+    
+.miniMediaSingle{
+    width:100%;
+    height:100%
+}
+
+.miniAbsoluteTime {
+    margin-top: 8px;
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted-text);
+    font-weight: 700;
+}

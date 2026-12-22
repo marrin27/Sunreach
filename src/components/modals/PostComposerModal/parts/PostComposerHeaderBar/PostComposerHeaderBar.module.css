@@ -1,0 +1,150 @@
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--news-composer-space-4) var(--news-composer-space-6);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.composerModalTitle {
+  font-weight: 600;
+}
+
+.modalClose {
+  --icon-button-size: 36px;
+  --icon-button-icon-size: 1.2rem;
+}
+
+.composerModesRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.composerModes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.composerModeButton,
+.composerOpinionTypeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--news-composer-space-2);
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--news-composer-color-muted);
+  font-weight: 600;
+  padding: 6px var(--news-composer-space-3);
+  cursor: pointer;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+}
+
+.composerModeButton i,
+.composerOpinionTypeButton i {
+  font-size: 0.95rem;
+}
+
+.composerModeButton:hover,
+.composerModeButton:focus-visible,
+.composerOpinionTypeButton:hover,
+.composerOpinionTypeButton:focus-visible {
+  outline: none;
+  border-color: rgba(var(--color-brand-primary-rgb), 0.4);
+  background: rgba(var(--color-brand-primary-rgb), 0.08);
+  color: var(--news-composer-color-primary-strong);
+}
+
+.composerModeButtonActive,
+.composerOpinionTypeButtonActive {
+  border-color: rgba(var(--color-brand-primary-rgb), 0.45);
+  background: rgba(var(--color-brand-primary-rgb), 0.12);
+  color: var(--news-composer-color-primary-strong);
+}
+
+.composerModeButton:disabled,
+.composerOpinionTypeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.composerForumSelect {
+  margin-left: 2px;
+}
+
+.composerForumSelect .composerOpinionTypeButton {
+  min-width: 0;
+  width: fit-content;
+  max-width: 100%;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.composerForumButtonValue {
+  color: var(--news-composer-color-text);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.composerOpinionTypeList {
+  position: fixed;
+  z-index: 10;
+  min-width: 220px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: var(--color-surface-base);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.composerOpinionTypeList .composerOpinionTypeButton {
+  width: 100%;
+  justify-content: flex-start;
+  border-radius: var(--news-composer-radius-md);
+}
+
+.composerForumList {
+  min-width: 340px;
+  max-width: 420px;
+}
+
+.composerForumOption {
+  border-radius: var(--news-composer-radius-md);
+  padding: 6px var(--news-composer-space-2);
+  gap: 10px;
+}
+
+.composerForumOptionMedia {
+  width: 44px;
+  height: 28px;
+  border-radius: var(--news-composer-space-2);
+  flex-shrink: 0;
+  object-fit: cover;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(148, 163, 184, 0.2);
+  color: #334155;
+}
+
+.composerForumOptionText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.composerForumSelect .composerForumButtonValue {
+  overflow: visible;
+  text-overflow: clip;
+}

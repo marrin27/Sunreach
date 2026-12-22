@@ -1,0 +1,464 @@
+.replyModalSurface {
+  width: min(880px, 100%);
+  max-height: calc(100vh - 120px);
+  background: var(--color-surface-muted);
+  border: var(--border-default);
+  border-radius: 10px;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.replyModalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--color-surface-base);
+}
+
+.replyModalTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.replyModalClose {
+  --icon-button-size: 36px;
+  --icon-button-icon-size: 1.1rem;
+}
+
+.replyPreviewAvatarButton {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.replyPreviewAvatarButton:focus-visible {
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.24);
+  outline-offset: 4px;
+  border-radius: var(--radius-pill);
+}
+
+.replyModalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px 18px;
+  overflow-y: auto;
+}
+
+.replyPreview {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.replyPreviewMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+.replyPreviewAuthor {
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.replyPreviewHandle {
+  color: var(--color-text-muted);
+}
+
+.replyPreviewTime {
+  color: var(--color-text-muted);
+}
+
+.replyPreviewText {
+  margin: 0;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+.replyPreviewAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-round);
+  font-weight: 700;
+  color: var(--color-white);
+  background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary));
+  box-shadow: 0 12px 24px rgba(var(--color-brand-primary-rgb), 0.2);
+  overflow: hidden;
+}
+
+.replyPreviewAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.replyPreviewContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.replyComposer {
+  --reply-composer-horizontal-padding: 14px;
+  --reply-composer-avatar-size: 42px;
+  --reply-composer-body-gap: 10px;
+  --reply-composer-footer-offset: calc(
+    var(--reply-composer-horizontal-padding) + var(--reply-composer-avatar-size) + var(--reply-composer-body-gap)
+  );
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  background-color: transparent;
+  padding: 6px 0 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.replyComposerBody {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--reply-composer-body-gap);
+  padding: 0 var(--reply-composer-horizontal-padding);
+}
+
+.replyComposerAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--reply-composer-avatar-size);
+  height: var(--reply-composer-avatar-size);
+  border-radius: var(--radius-round);
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--color-white);
+  background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary));
+  box-shadow: 0 12px 24px rgba(var(--color-brand-primary-rgb), 0.2);
+  overflow: hidden;
+}
+
+.replyComposerAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.replyComposerFields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.replyComposerStance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.replyComposerStanceRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.replyComposerStanceSelect {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  background: var(--color-surface-base);
+  font: inherit;
+  color: var(--secondary-color, var(--color-text-primary));
+}
+
+.replyComposerStanceOther {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  padding: 4px 8px 4px 12px;
+  background: var(--color-surface-base);
+}
+
+.replyComposerStanceOtherInput {
+  border: none;
+  outline: none;
+  font: inherit;
+  color: var(--secondary-color, var(--color-text-primary));
+  width: 160px;
+  background: transparent;
+}
+
+.replyComposerStanceOtherInput::placeholder {
+  color: var(--color-input-border);
+}
+
+.replyComposerStanceOtherClear {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.replyComposerStanceOtherClear:hover,
+.replyComposerStanceOtherClear:focus-visible {
+  background: var(--color-surface-selected);
+  color: var(--color-brand-primary);
+  outline: none;
+}
+
+.replyComposerModes {
+  display: inline-flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.replyModeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-control-track);
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}
+
+.replyModeButtonActive {
+  background-color: rgba(var(--color-brand-primary-rgb), 0.16);
+  border-color: rgba(var(--color-brand-primary-rgb), 0.4);
+  color: var(--color-brand-primary-strong);
+}
+
+.replyComposerField {
+  padding-bottom: 2px;
+  width: 100%;
+}
+
+.replyComposerFooter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  padding-right: var(--reply-composer-horizontal-padding);
+  padding-left: var(--reply-composer-footer-offset);
+  transition: padding-top var(--transition-base);
+}
+
+.replyComposerFooter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--reply-composer-footer-offset);
+  right: var(--reply-composer-horizontal-padding);
+  height: 1px;
+  background-color: var(--border-color);
+  border-radius: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.replyComposer:hover .replyComposerFooter::before,
+.replyComposerFocused .replyComposerFooter::before {
+  opacity: 1;
+}
+
+.replyComposerFocused .replyComposerFooter {
+  padding-top: 12px;
+}
+
+.replyComposerTextarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--secondary-color);
+  font-family: inherit;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  resize: none;
+  min-height: 44px;
+  padding: 4px 0 8px;
+}
+
+.replyComposerTextarea:focus-visible {
+  outline: none;
+}
+
+.replyComposerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.replySubmit {
+  margin-left: auto;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--button-primary-gradient, var(--color-brand-primary));
+  color: var(--button-primary-text-color, var(--color-white));
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-base), opacity var(--transition-base);
+}
+
+.replySubmit:hover,
+.replySubmit:focus-visible {
+  background-color: var(--color-brand-primary-strong);
+  outline: none;
+}
+
+.replySubmitDisabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contributionToolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.contributionToolbarActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.contributionToggleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.contributionSwitchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--color-control-track);
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+  gap: var(--space-2);
+  font-weight: 600;
+  transition: all var(--transition-base);
+}
+
+.contributionSwitchLabel {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border: 0;
+}
+
+.contributionSwitchButtonActive {
+  background: var(--color-brand-primary);
+  color: white;
+  border-color: var(--color-brand-primary-strong);
+  box-shadow: 0 4px 10px rgba(var(--color-brand-primary-rgb), 0.2);
+}
+
+.contributionSwitchButtonActive:hover,
+.contributionSwitchButtonActive:focus-visible {
+  background: var(--color-brand-primary-strong);
+}
+
+.composerActionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-soft);
+  background-color: var(--color-primary-soft);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}
+
+.composerActionButton i {
+  font-size: 1.05rem;
+}
+
+.composerActionButton:hover,
+.composerActionButton:focus-visible {
+  color: var(--color-brand-primary);
+  background-color: var(--color-surface-selected);
+  border-color: var(--color-border-soft);
+  outline: none;
+}
+
+.composerActionButtonRequired {
+  border: 1px solid var(--color-brand-primary);
+  background-color: var(--color-surface-base);
+  color: var(--color-brand-primary);
+}
+
+.composerActionButtonRequired:hover,
+.composerActionButtonRequired:focus-visible {
+  color: var(--color-brand-primary);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.08);
+  border-color: var(--color-brand-primary);
+}
+
+.composerActionButtonBlue {
+  color: var(--color-brand-primary);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay-backdrop);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+  overflow-y: auto;
+  z-index: 1400;
+}

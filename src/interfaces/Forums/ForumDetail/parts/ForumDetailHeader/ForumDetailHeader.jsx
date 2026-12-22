@@ -1,0 +1,26 @@
+import { IconButton } from "@/components/buttons/IconButton";
+import { useI18n } from "@/i18n/I18nContext";
+import styles from "./ForumDetailHeader.module.css";
+
+/**
+ * Fixed top bar for forum detail.
+ *
+ * @param {Object} props - Header props.
+ * @param {string} props.title - Forum title.
+ * @param {Function} props.onBack - Back callback.
+ * @returns {import("react").ReactElement} Forum detail header.
+ */
+export function ForumDetailHeader({ title, onBack }) {
+  const { t } = useI18n();
+
+  return (
+    <header className={styles.detailHeaderBar}>
+      <div className={styles.headerRow}>
+        <IconButton icon="fa-solid fa-arrow-left" label={t("forums.backToForums", {}, "Back to forums")} onClick={onBack} />
+        <div className={styles.headerMeta}>
+          <span className={styles.headerTitle}>{title}</span>
+        </div>
+      </div>
+    </header>
+  );
+}

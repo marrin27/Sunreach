@@ -1,0 +1,121 @@
+.composerPollContainer {
+  padding: 10px 0;
+}
+
+.composerPollList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--news-composer-space-2);
+}
+
+.composerPollToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--font-size-caption);
+  color: var(--news-composer-color-muted);
+  font-weight: 600;
+}
+
+.composerPollToggle input {
+  accent-color: var(--news-composer-color-primary);
+}
+
+.composerPollList .composerPollToggle {
+  align-self: flex-start;
+  margin-bottom: 2px;
+}
+
+.composerPollRow {
+  display: flex;
+  align-items: center;
+  gap: var(--news-composer-space-2);
+}
+
+.composerPollInput {
+  flex: 1;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--news-composer-color-text);
+  background: var(--color-surface-base);
+}
+
+.composerPollRemove {
+  border: none;
+  color: #94a3b8;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.composerPollRemove:hover,
+.composerPollRemove:focus-visible {
+  color: var(--color-text-muted);
+  background-color: rgba(148, 163, 184, 0.2);
+  outline: none;
+}
+
+.composerPollRemoveSpacer {
+  width: 26px;
+  height: 26px;
+  display: inline-block;
+}
+
+.composerError {
+  color: var(--news-composer-color-danger);
+}
+
+.composerPollFooterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--news-composer-space-3);
+  margin-top: 0;
+  padding: 10px 0;
+}
+
+.composerPollDuration {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--font-size-caption);
+  color: var(--news-composer-color-muted);
+  font-weight: 600;
+}
+
+.composerPollDuration input {
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font: inherit;
+  color: var(--news-composer-color-text);
+  background: var(--color-surface-base);
+  width: 64px;
+  text-align: center;
+}
+
+.composerPollAdd {
+  border: none;
+  background: transparent;
+  color: var(--news-composer-color-primary);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 32px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.composerPollAdd:disabled,
+.composerPollAdd[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}

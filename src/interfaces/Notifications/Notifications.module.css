@@ -1,0 +1,43 @@
+.notificationsLayout {
+  --layout-gap: 16px;
+}
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.notificationsMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-radius: 28px;
+  background-color: var(--color-surface-base);
+  box-shadow: var(--shadow-elevation-lg);
+  overflow: visible;
+}
+
+.notificationsScrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: visible;
+}
+
+.notificationsDetailPanel {
+  flex: 1;
+  min-height: 0;
+}
+
+.asideRail {
+  --three-column-aside-gap: 4px;
+}

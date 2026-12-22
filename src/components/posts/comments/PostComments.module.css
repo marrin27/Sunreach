@@ -1,0 +1,412 @@
+/*
+ * Responsibilities of this central CSS:
+ * - main comments list layout;
+ * - shared tokens for comments/replies;
+ * - truly common global states (hover/focus/active/compact).
+ *
+ * Styles specific to parts/ should live in their local module.
+ */
+
+/* ========================================
+   Shared tokens + comments section layout
+   ======================================== */
+.commentsSection {
+  --comment-avatar-size: 40px;
+  --comment-avatar-size-compact: 34px;
+  --comment-item-radius: 16px;
+  --comment-item-radius-compact: 12px;
+  --comment-item-x-padding: 14px;
+  --comment-item-x-padding-compact: 10px;
+  --comment-item-y-padding: 10px;
+  --comment-item-y-padding-compact: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 4px;
+  container-type: inline-size;
+}
+
+.commentsSectionCompact {
+  gap: 14px;
+  padding-top: 2px;
+}
+
+.commentListSection {
+  animation: commentViewFade 0.24s ease;
+}
+
+/* ========================================
+   Comment list
+   ======================================== */
+.commentListWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.commentsSectionCompact .commentListWrapper {
+  gap: 12px;
+}
+
+.commentList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paginationSentinel {
+  width: 100%;
+  height: 1px;
+  pointer-events: none;
+}
+
+
+.commentListItem {
+  list-style: none;
+}
+
+.commentsSectionCompact .commentList {
+  gap: 18px;
+}
+
+.commentItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: var(--comment-item-y-padding) var(--comment-item-x-padding);
+  border-radius: var(--comment-item-radius);
+  transition: background-color 0.18s ease;
+  cursor: pointer;
+  width: 100%;
+}
+
+.commentsSectionCompact .commentItem {
+  gap: 10px;
+  padding: var(--comment-item-y-padding-compact) var(--comment-item-x-padding-compact);
+  border-radius: var(--comment-item-radius-compact);
+}
+
+.commentItemActive {
+  background-color: rgba(var(--color-brand-primary-rgb), 0.08);
+  border: 1px solid rgba(var(--color-brand-primary-rgb), 0.18);
+}
+
+.commentItem:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.commentItem:focus-visible {
+  background-color: rgba(var(--color-brand-primary-rgb), 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.25);
+  outline: none;
+}
+
+.commentAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--comment-avatar-size);
+  height: var(--comment-avatar-size);
+  border-radius: var(--radius-round);
+  overflow: hidden;
+  background-color: var(--avatar-color, var(--color-brand-primary));
+}
+
+.commentsSectionCompact .commentAvatar {
+  width: var(--comment-avatar-size-compact);
+  height: var(--comment-avatar-size-compact);
+}
+
+.commentAvatarButton {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.commentAvatarButton:focus-visible {
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.32);
+  outline-offset: 4px;
+}
+
+.commentBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.commentMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: 0.86rem;
+}
+
+.commentsSectionCompact .commentMeta {
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.commentDisplayName {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.commentRoleBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.1);
+  color: var(--color-brand-primary-strong);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.commentsSectionCompact .commentDisplayName {
+  font-weight: 700;
+}
+
+.commentDisplayNameButton,
+.commentHandleButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.commentDisplayNameButton:focus-visible,
+.commentHandleButton:focus-visible {
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.28);
+  border-radius: var(--radius-pill);
+  outline-offset: 3px;
+}
+
+.commentDisplayNameButton:hover .commentDisplayName,
+.commentDisplayNameButton:focus-visible .commentDisplayName,
+.commentHandleButton:hover .commentHandle,
+.commentHandleButton:focus-visible .commentHandle {
+  text-decoration: underline;
+}
+
+.commentVerifiedIcon {
+  color: var(--color-brand-primary);
+  font-size: 0.72rem;
+}
+
+.commentHandle,
+.commentTime {
+  color: var(--muted-text);
+}
+
+.commentText {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.commentsSectionCompact .commentText {
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+}
+
+.commentFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.commentsSectionCompact .commentFooter {
+  gap: var(--space-2);
+  margin-top: 4px;
+}
+
+.commentEmpty {
+  margin: 0;
+  padding: 24px 0;
+  text-align: center;
+  color: var(--muted-text);
+  font-size: 0.95rem;
+}
+
+/* ========================================
+   Media + link previews
+   ======================================== */
+.commentMedia {
+  margin-top: 10px;
+}
+
+.commentMediaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 6px;
+}
+
+.commentMediaGridThree {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.commentMediaGridThree .commentMediaItem:last-child {
+  grid-column: span 2;
+}
+
+.commentMediaItem {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-surface-base);
+  aspect-ratio: var(--media-aspect-ratio, 16 / 9);
+}
+
+.commentMediaSingle {
+  width: 100%;
+  height: 100%;
+  background: var(--color-black);
+}
+
+.commentMediaVisual {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.commentLinkPreview {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  background-color: var(--color-surface-base);
+  transition: background-color var(--transition-base);
+}
+
+.commentLinkPreview:hover,
+.commentLinkPreview:focus-visible {
+  background-color: var(--color-primary-soft);
+  outline: none;
+}
+
+.commentLinkMedia {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.commentLinkMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.commentLinkContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+}
+
+.commentLinkDomain {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--muted-text);
+  font-weight: 600;
+}
+
+.commentLinkTitle {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.commentLinkDescription {
+  font-size: var(--font-size-caption);
+  color: var(--muted-text);
+}
+
+.threadNoticeBarInFlow {
+  --p: var(--thread-notice-progress, 0);
+  --gap-p: var(--thread-notice-gap-progress, var(--p));
+  position: relative;
+  height: calc(var(--news-detail-notice-height, 48px) * var(--p));
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 24px;
+  margin: calc(2px * var(--p)) -24px calc(2px * var(--gap-p));
+  background: var(--button-primary-gradient, var(--color-brand-primary));
+  color: var(--color-white);
+  font-size: 1rem;
+  font-weight: 600;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.threadNoticeBarInFlow[data-visible="true"] {
+  opacity: var(--p);
+  transform: translateY(calc((1 - var(--p)) * 12px));
+  pointer-events: auto;
+}
+
+/* ========================================
+   Animations + compact container
+   ======================================== */
+@keyframes commentViewFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@container (max-width: 440px) {
+  .commentItem {
+    padding: var(--comment-item-y-padding-compact) var(--comment-item-x-padding-compact);
+    border-radius: 14px;
+  }
+
+  .commentAvatar {
+    width: var(--comment-avatar-size-compact);
+    height: var(--comment-avatar-size-compact);
+  }
+
+  .commentMeta {
+    gap: 6px;
+    font-size: 0.84rem;
+  }
+
+  .commentText {
+    font-size: 0.92rem;
+  }
+
+  .threadNoticeBarInFlow {
+    padding: 0 16px;
+    margin: calc(2px * var(--p)) -16px calc(2px * var(--gap-p));
+  }
+}

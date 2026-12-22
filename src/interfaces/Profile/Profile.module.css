@@ -1,0 +1,107 @@
+.profileLayout {
+  --layout-gap: 16px;
+}
+
+.layoutContentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 4px;
+  min-height: 0;
+}
+
+.layoutProfilePost {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-width: 840px;
+  width: 100%;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  background-color: transparent;
+  box-shadow: none;
+  /*
+   * Mantiene sincronizado el offset vertical de todos los elementos pegajosos
+   * del perfil con el layout principal para evitar saltos al hacer scroll.
+   */
+  --sticky-header-offset: 0px;
+  /* Altura base de la barra superior para reutilizarla al fijar herramientas. */
+  --profile-header-height: 76px;
+}
+
+.scrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.viewEmptyMessage {
+  composes: emptyMessage from "./shared/ProfileShared.module.css";
+}
+
+.stateBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 72px 32px;
+}
+
+.stateIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-round);
+  background-color: var(--color-primary-soft);
+  color: var(--color-brand-primary);
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.stateTitle {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.stateDescription {
+  margin: 0;
+  max-width: 380px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--muted-text);
+}
+
+.stateRetryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--button-primary-gradient, var(--color-brand-primary));
+  color: var(--button-primary-text-color, var(--color-white));
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.stateRetryButton:hover,
+.stateRetryButton:focus-visible {
+  background-color: var(--color-brand-primary-strong);
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .layoutProfilePost {
+    border-left: none;
+    border-right: none;
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,1 @@
+export { useSignUpController } from "./useSignUpController";

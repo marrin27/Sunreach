@@ -1,0 +1,291 @@
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { useClientNavigate } from "@/application/routing/clientNavigation";
+
+import { SEARCH_INPUT_LIMITS } from "@/features/search/config/searchLimits";
+import useRememberState from "@/hooks/useRememberState";
+import { useScrollRestore } from "@/hooks/useScrollRestore";
+import useQueryHydration from "@/hooks/useQueryHydration";
+import usePersistOnUnmount from "@/hooks/usePersistOnUnmount";
+import { listSearchSuggestionUsers } from "@/features/search";
+import { SEARCH_SUGGESTION_QUICK_ACTIONS as searchSuggestionQuickActions } from "@/features/search/config/searchSuggestionQuickActions";
+import { buildExploreTabPath, buildSearchResultsPath } from "@/application/routing/viewPaths";
+import { buildSearchSuggestionEntries } from "@/features/search/model/searchSuggestions";
+import { useI18n } from "@/i18n/I18nContext";
+import useExploreTabState from "./useExploreTabState";
+
+const COMMAND_TOKEN_REGEX = /(\\[^\s]+)/g;
+
+function logExploreDebug() {}
+
+/**
+ * Splits search input into command and free-text segments.
+ *
+ * @param {string} [value=""] Raw search input.
+ * @returns {Array<object>} Ordered search segments.
+ */
+const buildSearchSegments = (value = "") =>
+  value
+    .split(COMMAND_TOKEN_REGEX)
+    .filter(Boolean)
+    .map((segment) => ({
+      text: segment,
+      isCommand: segment.startsWith("\\"),
+    }));
+
+/**
+ * Coordinates Explore tabs, search input, suggestions, and view-state memory.
+ *
+ * Explore owns both tab navigation and the search entry point, so this
+ * controller keeps tab hydration scoped to the active section while preserving
+ * scroll/search state before navigating to result routes.
+ *
+ * @param {object} params
+ * @returns {object} Explore state, suggestion data, handlers, and persistence
+ * helpers.
+ */
+export default function useExploreController({
+  activeSection,
+  initialActiveTab,
+  initialScrollTop,
+  initialSearchState,
+  onRememberState,
+  onRememberSearchState,
+  pendingSearchQuery,
+  pendingSearchInput,
+  onPendingSearchHandled,
+  onPendingSearchInputHandled,
+  onExitExploreSearch,
+  onOpenTrend,
+  scrollContainerRef,
+}) {
+  const { t } = useI18n();
+  const navigate = useClientNavigate();
+  const [activeTab, setActiveTab] = useState(initialActiveTab);
+  const [isSearchActive, setSearchActive] = useState(false);
+  const [searchInputValue, setSearchInputValue] = useState("");
+  const [submittedQuery, setSubmittedQuery] = useState("");
+  const [isSearchFocused, setSearchFocused] = useState(false);
+  const [highlightedSuggestionIndex, setHighlightedSuggestionIndex] = useState(0);
+  const [suggestionUsers, setSuggestionUsers] = useState([]);
+  const blurTimeoutRef = useRef(null);
+  const latestStateRef = useRef({
+    activeTab: initialActiveTab,
+    scrollTop: initialScrollTop,
+  });
+
+  const { rememberState: rememberExploreHook, didRememberRef } = useScrollRestore({
+    scrollContainerRef,
+    initialScrollTop,
+    isDetailOpen: isSearchActive,
+  });
+
+  const { hydrateOncePerEntity } = useQueryHydration({
+    entityId: activeSection || "explore",
+    restoredQuery: initialActiveTab,
+  });
+
+  useEffect(() => {
+    logExploreDebug("hydrateTab:effect", { initialActiveTab, entityId: activeSection || "explore" });
+    hydrateOncePerEntity(() => {
+      setActiveTab(initialActiveTab);
+      latestStateRef.current.activeTab = initialActiveTab;
+      logExploreDebug("hydrateTab:applied", { appliedTab: initialActiveTab });
+    });
+  }, [activeSection, hydrateOncePerEntity, initialActiveTab]);
+
+  useEffect(() => {
+    latestStateRef.current.activeTab = activeTab;
+  }, [activeTab]);
+
+  useEffect(() => {
+    return () => {
+      if (blurTimeoutRef.current) {
+        clearTimeout(blurTimeoutRef.current);
+        blurTimeoutRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadSuggestionUsers() {
+      const users = await listSearchSuggestionUsers();
+      if (isActive) {
+        setSuggestionUsers(users);
+      }
+    }
+
+    loadSuggestionUsers();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
+  const getExploreBasePayload = useCallback(() => ({ activeTab }), [activeTab]);
+
+  const { remember: rememberExploreState } = useRememberState({
+    rememberState: rememberExploreHook,
+    didRememberRef,
+    onRememberState,
+    getBasePayload: getExploreBasePayload,
+  });
+
+  usePersistOnUnmount({
+    didRememberRef,
+    persist: rememberExploreState,
+  });
+
+  const searchSegments = useMemo(
+    () => buildSearchSegments(searchInputValue),
+    [searchInputValue]
+  );
+  const hasCommandTokens = searchSegments.some((segment) => segment.isCommand);
+
+  const suggestionEntries = useMemo(() => {
+    return buildSearchSuggestionEntries({
+      query: searchInputValue,
+      actions: searchSuggestionQuickActions,
+      profiles: suggestionUsers,
+      fallbackQueryLabel: t("aside.searchFallbackQuery", {}, "your search"),
+    });
+  }, [searchInputValue, suggestionUsers, t]);
+
+  useEffect(() => {
+    setHighlightedSuggestionIndex(0);
+  }, [searchInputValue]);
+
+  const {
+    handleSelectTab,
+    openSearchWithQuery,
+    handleSearchSubmit,
+    handlePendingSearchQuery,
+  } = useExploreTabState({
+    setActiveTab,
+    setSearchInputValue,
+    setSubmittedQuery,
+    rememberExploreState,
+    navigate,
+    buildExploreTabPath,
+    buildSearchResultsPath,
+    activeTab,
+    searchInputValue,
+  });
+
+  useEffect(() => {
+    handlePendingSearchQuery(pendingSearchQuery);
+    onPendingSearchHandled?.();
+  }, [handlePendingSearchQuery, onPendingSearchHandled, pendingSearchQuery]);
+
+  useEffect(() => {
+    if (pendingSearchInput == null) {
+      return;
+    }
+
+    setSearchActive(false);
+    setSearchInputValue(pendingSearchInput);
+    setSubmittedQuery("");
+    onPendingSearchInputHandled?.();
+  }, [pendingSearchInput, onPendingSearchInputHandled]);
+
+  const handleSearchFocus = useCallback(() => {
+    if (blurTimeoutRef.current) {
+      clearTimeout(blurTimeoutRef.current);
+      blurTimeoutRef.current = null;
+    }
+    setSearchFocused(true);
+  }, []);
+
+  const handleSearchBlur = useCallback(() => {
+    blurTimeoutRef.current = setTimeout(() => {
+      setSearchFocused(false);
+    }, 120);
+  }, []);
+
+  const handleSearchKeyDown = useCallback(
+    (event) => {
+      if (suggestionEntries.length === 0) {
+        return;
+      }
+
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        setHighlightedSuggestionIndex((current) =>
+          current + 1 < suggestionEntries.length ? current + 1 : 0
+        );
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        setHighlightedSuggestionIndex((current) =>
+          current - 1 >= 0 ? current - 1 : suggestionEntries.length - 1
+        );
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        const highlighted = suggestionEntries[highlightedSuggestionIndex];
+        openSearchWithQuery(highlighted?.queryValue ?? searchInputValue);
+      }
+    },
+    [highlightedSuggestionIndex, openSearchWithQuery, searchInputValue, suggestionEntries]
+  );
+
+  const handleSuggestionClick = useCallback(
+    (suggestion) => {
+      openSearchWithQuery(suggestion.queryValue ?? searchInputValue);
+    },
+    [openSearchWithQuery, searchInputValue]
+  );
+
+  const handleCloseSearch = useCallback(() => {
+    setSearchActive(false);
+    setSearchInputValue("");
+    setSubmittedQuery("");
+    setSearchFocused(false);
+    onExitExploreSearch?.();
+  }, [onExitExploreSearch]);
+
+  const handleOpenTrend = useCallback(
+    (trend) => {
+      const targetTrendId = trend?.detailTrendId ?? trend?.id;
+      if (!targetTrendId) {
+        return;
+      }
+
+      const stateSnapshot = rememberExploreState();
+      onOpenTrend?.(targetTrendId, stateSnapshot);
+    },
+    [onOpenTrend, rememberExploreState]
+  );
+
+  return {
+    activeTab,
+    isSearchActive,
+    searchInputValue,
+    submittedQuery,
+    isSearchFocused,
+    highlightedSuggestionIndex,
+    suggestionEntries,
+    searchSegments,
+    hasCommandTokens,
+    limitSearchMaxLength: SEARCH_INPUT_LIMITS.maxLength,
+    initialSearchState,
+    onRememberSearchState,
+    setSearchInputValue,
+    handleSearchSubmit,
+    openSearchWithQuery,
+    handleSearchFocus,
+    handleSearchBlur,
+    handleSearchKeyDown,
+    handleSuggestionClick,
+    handleSelectTab,
+    handleCloseSearch,
+    handleOpenTrend,
+    rememberExploreState,
+    didRememberRef,
+  };
+}

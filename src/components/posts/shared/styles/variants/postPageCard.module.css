@@ -1,0 +1,178 @@
+.mediaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 4px;
+  height: 100%;
+}
+
+.mediaGridCount2 {
+  grid-template-rows: 1fr;
+}
+
+.mediaGridCount3 {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.mediaGridCount3 .mediaGridItem:last-child {
+  grid-column: span 2;
+}
+
+.mediaGridCount4 {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.mediaGridItem {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: transparent;
+}
+
+.mediaGridButton {
+  height: 100%;
+  width: 100%;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.singleMedia {
+  border: none;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: transparent;
+  cursor: zoom-in;
+}
+
+.linkPreviewList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.linkPreviewCard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  background-color: var(--color-surface-base);
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.linkPreviewCard:hover {
+  background-color: var(--color-primary-soft);
+}
+
+.linkPreviewCard:focus-visible {
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.28);
+  outline-offset: 2px;
+}
+
+.linkPreviewMedia {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.linkPreviewContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.linkPreviewDomain {
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  font-weight: 600;
+}
+
+.linkPreviewTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.card {
+  composes: surface from "../PostPage.module.css";
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--post-item-header-body-gap);
+  padding: 26px 18px 10px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--color-surface-base);
+}
+
+.cardInteractive {
+  cursor: pointer;
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.cardInteractive:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.menuWrapper {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.body {
+  composes: compactContent from "@/styles/NewsOpinionHeaderBody.module.css";
+}
+
+.bodyText {
+  composes: text from "../PostPage.module.css";
+  composes: bodyText from "@/styles/NewsOpinionHeaderBody.module.css";
+}
+
+.actionsRow {
+  padding-top: 4px;
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--media-aspect-ratio, 16 / 9);
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: transparent;
+}
+
+.mediaGridContainer {
+  height: 100%;
+}
+
+.mediaButton {
+  display: block;
+  padding: 0;
+  width: 100%;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.media img,
+.mediaButton img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

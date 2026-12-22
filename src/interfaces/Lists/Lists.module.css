@@ -1,0 +1,47 @@
+.listsLayout {
+  --layout-gap: 16px;
+}
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 12px;
+  --three-column-aside-gap: 20px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.listsMain,
+.listsColumn,
+.listsScrollArea {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.listsColumn,
+.listsScrollArea {
+  flex: 1;
+  width: 100%;
+}
+
+.listsScrollArea {
+  scrollbar-gutter: stable both-edges;
+  position: relative;
+}
+
+.detailScrollArea {
+  padding-bottom: 20px;
+}
+
+.addNewsMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.asideRail {
+  --three-column-aside-gap: 4px;
+}

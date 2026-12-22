@@ -1,0 +1,29 @@
+import { createProfileOpenContext } from "@/contexts/createProfileOpenContext";
+
+/**
+ * PostProfileContext manages the "open author profile" action across post
+ * surfaces — news, opinion, and anything else that renders a post item.
+ *
+ * Previously split into NewsProfileContext/OpinionProfileContext, but no real
+ * caller ever gave News and Opinion different handlers: every actual usage
+ * (Profile.page.jsx, ForumDetail.page.jsx, PostDetailPanel.jsx,
+ * PostMediaViewer.jsx) wraps both with the identical callback. Meanwhile
+ * PostCard.jsx — the single generic renderer for both types — only ever
+ * read the News context, regardless of the item's actual type. Splitting the
+ * context bought nothing and created a real footgun: wrapping only one of
+ * the two silently broke profile opening depending on which internal
+ * component happened to read which context. One context, one source of truth.
+ *
+ * @example
+ * const openProfile = usePostProfileAction();
+ * openProfile({ handle: '@username' });
+ */
+const {
+  ProfileOpenContext: PostProfileContext,
+  ProfileOpenProvider: PostProfileProvider,
+  useProfileOpenAction: usePostProfileAction,
+} = createProfileOpenContext();
+
+export { PostProfileProvider, usePostProfileAction };
+
+export default PostProfileContext;

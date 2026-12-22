@@ -1,0 +1,75 @@
+.forumsLayout {
+  --layout-gap: 16px;
+}
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+}
+
+.forumsPost {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  max-width: 840px;
+  width: 100%;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-top: none;
+  border-bottom: none;
+  border-radius: 0;
+  background-color: var(--color-surface-base);
+  box-shadow: var(--shadow-elevation-xl);
+  --sticky-header-offset: 0px;
+}
+
+.scrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Display and direction come from `.threeColumnAside` in AppThreeColumnScreen:
+   redeclaring `display` here overrode its `display: none` at the intermediate
+   size level, so the aside stayed visible in Forums only. */
+.rightRail {
+  gap: 24px;
+}
+
+.forumRulesCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: var(--border-default);
+  border-radius: 16px;
+  background-color: var(--color-surface-base);
+}
+
+.forumRulesCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.forumRulesCardTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.forumRulesList {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--secondary-color);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}

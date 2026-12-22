@@ -1,0 +1,50 @@
+.composer {
+  --composer-horizontal-padding: 20px;
+  --composer-avatar-size: 42px;
+  --composer-stack-gap: 0px;
+  --composer-body-gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--composer-stack-gap);
+  background-color: var(--color-surface-base);
+}
+
+.composerModal {
+  --composer-horizontal-padding: 20px;
+  padding: 10px 0 18px;
+}
+
+.composerBody {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--composer-body-gap);
+  padding: 0 var(--composer-horizontal-padding);
+}
+
+.composerModal .composerBody {
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+.composerAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--composer-avatar-size);
+  height: var(--composer-avatar-size);
+  flex-shrink: 0;
+  border-radius: var(--radius-round);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-white);
+  background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary));
+  box-shadow: 0 12px 24px rgba(var(--color-brand-primary-rgb), 0.2);
+}
+
+.composerFields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}

@@ -1,0 +1,100 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-round);
+  overflow: hidden;
+  background-color: var(--avatar-color, var(--color-brand-primary));
+  color: var(--color-text-inverse);
+  composes: compactAvatar from "@/styles/NewsOpinionHeaderBody.module.css";
+}
+
+.avatarButton {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.avatarButton:focus-visible {
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.32);
+  outline-offset: 4px;
+  border-radius: var(--radius-pill);
+}
+
+.avatarImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarInitials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-weight: 700;
+  color: var(--color-text-inverse);
+  text-transform: uppercase;
+  composes: compactAvatarInitials from "@/styles/NewsOpinionHeaderBody.module.css";
+}
+
+.headerPrimaryRow {
+  composes: compactMetaPrimary from "@/styles/NewsOpinionHeaderBody.module.css";
+}
+
+.headerSecondaryRow {
+  composes: compactMetaSecondary from "@/styles/NewsOpinionHeaderBody.module.css";
+  gap: 10px;
+}
+
+.displayName {
+  composes: compactDisplayName from "@/styles/NewsOpinionHeaderBody.module.css";
+}
+
+.handle {
+  composes: compactHandle from "@/styles/NewsOpinionHeaderBody.module.css";
+}
+
+.time {
+  composes: compactTime from "@/styles/NewsOpinionHeaderBody.module.css";
+}
+
+.headerContainer {
+  composes: header from "./PostPage.module.css";
+  composes: compactHeader from "@/styles/NewsOpinionHeaderBody.module.css";
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.headerMetaWrapper {
+  composes: meta from "./PostPage.module.css";
+  composes: compactContent from "@/styles/NewsOpinionHeaderBody.module.css";
+  min-width: 0;
+  flex: 1;
+}
+
+.authorButton {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.authorButton:focus-visible {
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.28);
+  border-radius: var(--radius-pill);
+  outline-offset: 4px;
+}
+
+.forumRoleBadge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted-text);
+}

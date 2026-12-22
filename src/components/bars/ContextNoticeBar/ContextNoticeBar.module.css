@@ -1,0 +1,56 @@
+.noticeBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 24px;
+  background: var(--button-primary-gradient, var(--color-brand-primary));
+  color: var(--color-white);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0;
+}
+
+.noticeBarAnimated {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+.noticeAccent {
+  width: 6px;
+  height: 24px;
+  border-radius: 10px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-ring-light);
+  flex-shrink: 0;
+}
+
+.noticeText {
+  flex: 1;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.noticeAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: var(--color-surface-base);
+  color: var(--color-brand-primary);
+  border: 1.5px solid var(--color-white);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+  flex-shrink: 0;
+}
+
+.noticeAction:hover,
+.noticeAction:focus-visible {
+  transform: translateY(-0.5px);
+  outline: none;
+}

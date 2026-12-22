@@ -1,0 +1,102 @@
+.confirmOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  background-color: var(--color-overlay-backdrop);
+}
+
+.confirmModal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(540px, 100%);
+  border-radius: 20px;
+  padding: 28px 32px;
+  background-color: var(--color-surface-base);
+  box-shadow: var(--shadow-modal);
+}
+
+.confirmHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.confirmTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.confirmCloseButton {
+  border: none;
+  background: transparent;
+  color: var(--secondary-color);
+  font-size: 1.1rem;
+}
+
+.confirmMessage {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--secondary-color);
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.confirmSecondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-soft);
+  background-color: transparent;
+  color: var(--secondary-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-base), border-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.confirmSecondaryButton:hover,
+.confirmSecondaryButton:focus-visible {
+  background-color: rgba(var(--color-brand-primary-rgb), 0.08);
+  border-color: rgba(var(--color-brand-primary-rgb), 0.45);
+  color: var(--color-brand-primary);
+  outline: none;
+}
+
+.confirmPrimaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--color-brand-primary);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.confirmPrimaryButton:hover,
+.confirmPrimaryButton:focus-visible {
+  background-color: var(--color-brand-primary-strong);
+  outline: none;
+}

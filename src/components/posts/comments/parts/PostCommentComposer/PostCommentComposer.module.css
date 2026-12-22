@@ -1,0 +1,83 @@
+.inlineReplyComposer { 
+    --inline-reply-avatar-size:36px; 
+    display:flex; 
+    flex-direction:column; 
+    gap:6px; 
+    padding:8px 0 2px; 
+    width:100%; 
+}
+
+.inlineReplyComposerBody { 
+    display:flex; 
+    align-items:flex-start; 
+    gap:10px; 
+}
+
+.inlineReplyComposerAvatar { 
+    display:inline-flex; 
+    align-items:center; 
+    justify-content:center; 
+    width:var(--inline-reply-avatar-size); 
+    height:var(--inline-reply-avatar-size); 
+    border-radius: var(--radius-round); 
+    overflow:hidden; 
+    background:linear-gradient(135deg,var(--color-brand-primary),var(--color-brand-primary)); 
+}
+
+.inlineReplyComposerAvatarImage { 
+    width:100%; 
+    height:100%; 
+    object-fit:cover; 
+}
+
+.inlineReplyComposerFields { 
+    display:flex; 
+    flex:1; 
+    flex-direction:column; 
+    gap:6px; 
+    min-width:0; 
+}
+
+.inlineReplyComposerField { 
+    width:100%; 
+}
+
+.inlineReplyComposerTextarea { 
+    width:100%; 
+    border:none; 
+    background:transparent; 
+    font-size:1rem; 
+    line-height:1.4; 
+    resize:none; 
+    min-height:48px; 
+    padding:4px 0; 
+}
+
+.inlineReplyComposerFooter { 
+    display:flex; 
+    justify-content:flex-end; 
+    align-items:center; 
+    padding-top:6px; 
+    margin-top:2px; 
+    border-top:1px solid var(--border-color); 
+}
+
+.inlineReplyComposerActions { 
+    display:inline-flex; 
+    justify-content:flex-end; 
+    gap:10px; 
+}
+
+.inlineReplySubmit { 
+    padding:8px 16px; 
+    border-radius: var(--radius-pill); 
+    border:none; 
+    background:var(--button-primary-gradient,var(--color-brand-primary)); 
+    color:var(--color-text-inverse); 
+    font-weight:700; 
+}
+
+.inlineReplySubmitDisabled { 
+    opacity:.6; 
+    cursor:not-allowed; 
+}

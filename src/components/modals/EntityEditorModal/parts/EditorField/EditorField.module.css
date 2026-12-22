@@ -1,0 +1,63 @@
+.modalField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.modalField:first-child {
+  margin-top: 0;
+}
+
+.modalField span,
+.modalField label {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted-text);
+}
+
+.modalField input,
+.modalField textarea {
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  background: var(--color-input-bg);
+  resize: vertical;
+  min-height: 40px;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.modalField input:focus-visible,
+.modalField textarea:focus-visible {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-ring);
+  outline: none;
+}
+
+.modalField textarea {
+  min-height: 96px;
+}
+
+.modalHelperText {
+  margin: -6px 0 4px;
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
+.helperText {
+  margin: -2px 0 0;
+  color: #536471;
+  font-size: var(--font-size-caption);
+  line-height: 1.35;
+}
+
+.errorText {
+  margin: -2px 0 0;
+}

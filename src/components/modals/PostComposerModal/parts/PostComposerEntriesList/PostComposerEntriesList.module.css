@@ -1,0 +1,101 @@
+.composerEntry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  border-radius: 12px;
+}
+
+.composerEntry + .composerEntry {
+  margin-top: 10px;
+}
+
+.composerEntryInactive {
+  opacity: 0.65;
+  filter: grayscale(0.35);
+  cursor: pointer;
+}
+
+.composerEntryInactive:hover {
+  background-color: #eff6ff;
+  opacity: 1;
+  filter: none;
+}
+
+.composerEntryInactive:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(var(--color-brand-primary-rgb), 0.25);
+  border-radius: 12px;
+  background-color: #eff6ff;
+  opacity: 1;
+  filter: none;
+}
+
+.composerEntryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.composerEntryBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.composerEntryBadgeMaster {
+  background-color: rgba(var(--color-brand-primary-rgb), 0.12);
+  color: var(--color-brand-primary-strong);
+}
+
+.composerEntryBadgePage {
+  background-color: rgba(148, 163, 184, 0.16);
+  color: var(--color-text-muted);
+}
+
+.composerEntryRemovePage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.composerEntryRemovePage:hover,
+.composerEntryRemovePage:focus-visible {
+  color: #64748b;
+  background-color: rgba(148, 163, 184, 0.2);
+  outline: none;
+}
+
+.composerEntryText {
+  margin: 0;
+  color: var(--secondary-color);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.composerTopicStatic {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.12);
+  color: var(--color-brand-primary);
+  font-weight: 600;
+  font-size: var(--font-size-caption);
+}

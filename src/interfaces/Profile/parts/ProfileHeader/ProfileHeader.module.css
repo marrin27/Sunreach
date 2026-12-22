@@ -1,0 +1,451 @@
+.profileHeader {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface-base);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.coverWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  min-height: 220px;
+  background: linear-gradient(135deg, rgba(var(--color-brand-primary-rgb), 0.65), rgba(15, 23, 42, 0.85));
+}
+
+.coverPreviewButton {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: block;
+}
+
+.coverPreviewButton:focus-visible {
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.5);
+  outline-offset: -2px;
+}
+
+.coverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profileSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 32px 32px;
+}
+
+.summaryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: -72px;
+}
+
+.avatarContainer {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  border-radius: var(--radius-round);
+  border: 6px solid var(--color-white);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(var(--color-brand-primary-rgb), 0.85), rgba(var(--color-brand-primary-rgb), 0.72));
+}
+
+.avatarPreviewButton {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarPreviewButton:focus-visible {
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.5);
+  outline-offset: -2px;
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarInitials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--profile-avatar-color, linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary)));
+}
+
+.summaryActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.summaryInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profileLocationRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profilePronouns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.displayRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profileName {
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
+
+.verifiedIcon {
+  color: var(--color-brand-primary);
+}
+
+.profileHandle {
+  composes: compactHandle from "@/styles/NewsOpinionHeaderBody.module.css";
+  color: var(--muted-text);
+  font-size: 0.96rem;
+}
+
+.profileBio {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.42;
+  color: var(--color-text-primary);
+}
+
+.metaList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: var(--muted-text);
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  padding-top: 2px;
+  gap: var(--space-2);
+  font-size: 0.92rem;
+}
+
+.metaIcon {
+  color: rgba(15, 23, 42, 0.55);
+}
+
+:global([data-theme="dark"]) .metaIcon {
+  color: var(--color-static-white);
+}
+
+.metaLink {
+  color: var(--color-brand-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.actionLink:hover,
+.actionLink:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.statRow {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.statButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  font-size: 0.96rem;
+}
+
+.statButton strong {
+  font-size: 1.02rem;
+}
+
+.statButton span {
+  color: var(--muted-text);
+}
+
+.statButton span strong {
+  color: var(--color-text-primary);
+}
+
+.statButton[aria-pressed="true"] strong {
+  color: var(--color-brand-primary);
+}
+
+.tagsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tagsLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.reputationBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reputationButton {
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.reputationButton:hover .reputationLabel,
+.reputationButton:focus-visible .reputationLabel {
+  color: var(--muted-text);
+}
+
+.reputationButton:hover .reputationValue,
+.reputationButton:focus-visible .reputationValue {
+  color: var(--color-brand-primary);
+}
+
+.reputationButton:hover .reputationBar,
+.reputationButton:focus-visible .reputationBar {
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.2);
+}
+
+.reputationButton:focus-visible {
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.35);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.reputationLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.reputationRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reputationBarShell {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 400px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.reputationBarShell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  transform: translateY(-50%);
+  background-color: var(--color-border-soft);
+  z-index: 0;
+}
+
+.reputationBarShell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  transform: translateY(-50%);
+  background-image: linear-gradient(to right, var(--color-danger) 0%, var(--color-warning) 50%, var(--color-success) 100%);
+  clip-path: inset(0 calc(100% - var(--reputation-progress, 0%)) 0 0);
+  z-index: 1;
+}
+
+.reputationBar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.reputationBar::-moz-range-track {
+  background: transparent;
+  height: 6px;
+}
+
+.reputationBar::-moz-range-progress {
+  background: transparent;
+  height: 6px;
+}
+
+.reputationBar {
+  flex: 1;
+  width: 100%;
+  max-width: 400px;
+  appearance: none;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.reputationBar::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 6px;
+  border-radius: var(--radius-pill);
+}
+
+.reputationBar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-round);
+  background-color: var(--color-text-primary);
+  border: none;
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
+  margin-top: -2px;
+}
+
+.reputationBar::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-round);
+  background-color: var(--color-text-primary);
+  border: none;
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
+}
+
+.reputationBar::-moz-range-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border-soft);
+}
+
+.reputationBar::-moz-range-progress {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-image: linear-gradient(to right, var(--color-danger) 0%, var(--color-warning) 50%, var(--color-success) 100%);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: calc(100% / var(--reputation-frac, 1)) 100%;
+}
+
+.reputationValue {
+  min-width: 32px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.editProfileButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 24px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.98rem;
+  border: none;
+  cursor: pointer;
+  background-color: var(--color-brand-primary);
+  color: var(--color-white);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.editProfileButton:hover,
+.editProfileButton:focus-visible {
+  outline: none;
+  background-color: var(--color-brand-primary-strong);
+}
+
+@media (max-width: 900px) {
+  .profileSummary {
+    padding: 0 24px 24px;
+  }
+
+  .summaryHeader {
+    margin-top: -64px;
+  }
+
+  .avatarContainer {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profileSummary {
+    padding: 0 20px 24px;
+  }
+}

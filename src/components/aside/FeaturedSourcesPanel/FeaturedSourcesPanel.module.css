@@ -1,0 +1,133 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border: var(--border-default);
+  border-radius: 28px;
+  background-color: var(--color-surface-raised, var(--color-white));
+  box-shadow: var(--shadow-sm);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-brand-primary);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.actionButton:hover,
+.actionButton:focus-visible {
+  text-decoration: underline;
+}
+
+.actionButton i {
+  font-size: var(--font-size-caption);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:focus-visible {
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.32);
+  border-radius: var(--radius-pill);
+  outline-offset: 4px;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-round);
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--avatar-color, var(--color-brand-primary));
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  composes: compactDisplayName from "@/styles/NewsOpinionHeaderBody.module.css";
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.handle {
+  composes: compactHandle from "@/styles/NewsOpinionHeaderBody.module.css";
+  font-size: var(--font-size-caption);
+  color: var(--muted-text);
+}
+
+.bio {
+  margin: 0;
+  font-size: var(--font-size-caption);
+  color: var(--muted-text);
+}
+
+.itemAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 1.5px solid var(--color-brand-primary);
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-brand-primary);
+  background-color: var(--color-surface-base, var(--color-white));
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+}
+
+.item:hover .itemAction,
+.item:focus-visible .itemAction {
+  border-color: var(--color-brand-primary);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.16);
+}

@@ -1,0 +1,150 @@
+.forumList {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 48px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.forumCard {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--color-surface-base);
+}
+
+.forumCardButton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+  width: 100%;
+  min-width: 0;
+  border-radius: 12px;
+}
+
+.forumCardButton:hover,
+.forumCardButton:focus-visible {
+  background-color: rgba(15, 23, 42, 0.02);
+  outline: none;
+}
+
+.forumCardButton:focus-visible {
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.35);
+  outline-offset: 4px;
+}
+
+.forumBanner {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: rgba(15, 23, 42, 0.08);
+  aspect-ratio: 3 / 1;
+}
+
+.forumBanner img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.forumHeader {
+  display: flex;
+  align-items: flex-start;
+}
+
+.forumTitleBlock {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.forumTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.forumTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  overflow-wrap: anywhere;
+}
+
+.forumMeta {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--muted-text);
+  overflow-wrap: anywhere;
+}
+
+.forumDescription {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forumMembersRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.memberAvatars {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding-left: 4px;
+}
+
+.memberAvatarButton {
+  border: none;
+  background: none;
+  padding: 0;
+  margin-left: -6px;
+  cursor: pointer;
+}
+
+.memberAvatarButton:first-child {
+  margin-left: 0;
+}
+
+.memberAvatarButton:focus-visible {
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.35);
+  outline-offset: 2px;
+  border-radius: var(--radius-pill);
+}
+
+.memberAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-round);
+  object-fit: cover;
+  background-color: rgba(15, 23, 42, 0.08);
+  border: 2px solid var(--color-white);
+  display: block;
+}
+
+.forumCardButton:focus-visible {
+  .forumCard {
+    padding: 16px 16px;
+  }
+}

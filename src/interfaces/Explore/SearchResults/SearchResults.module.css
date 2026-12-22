@@ -1,0 +1,55 @@
+.searchResults {
+  min-height: 0;
+}
+
+.resultsScrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+}
+
+.resultsScrollLocked {
+  overflow: visible;
+}
+
+.resultsSticky {
+  position: sticky;
+  top: var(--layout-offset, 0px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background-color: var(--color-surface-translucent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.searchHeader {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.backButton {
+  --icon-button-size: 42px;
+  --icon-button-icon-size: 1.1rem;
+}
+
+.resultsBody {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 0 0 32px;
+}
+
+.resultsDetail {
+  margin-top: 16px;
+}
+
+.resultsDetailPanel {
+  flex: 1;
+  min-height: 0;
+}

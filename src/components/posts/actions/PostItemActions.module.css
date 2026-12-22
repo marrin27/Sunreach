@@ -1,0 +1,317 @@
+/* ========================================
+   News actions
+   ======================================== */
+.actionsRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  /* Permite adaptar la barra de acciones al ancho real del contenedor (mini panel). */
+  container-type: inline-size;
+}
+
+.actionsRowVertical {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.actionsRowCompact {
+  gap: 10px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+  gap: 10px;
+  max-width: 560px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1 1 auto;
+}
+
+/* =============================
+   Compact mode (mini news-detail panels)
+   =============================
+
+   In a narrow column (~400px) the "pills" grid looks bad (breaks into 2-3 rows).
+   Here we convert it to a compact Twitter-style bar: a single row, icon + counter.
+*/
+
+.actionsVertical {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: none;
+  width: auto;
+}
+
+.actionsCompact {
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: var(--space-2);
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted-text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base);
+}
+
+.actionButtonCompact {
+  padding: 6px 10px;
+  font-size: var(--font-size-caption);
+}
+
+.actionButton:hover,
+.actionButton:focus-visible {
+  color: var(--color-brand-primary);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.12);
+}
+
+.actionButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.18);
+}
+
+.actionButtonActive {
+  color: var(--color-brand-primary);
+}
+
+.actionIcon {
+  font-size: 1rem;
+}
+
+.actionButtonActive .actionCount {
+  color: currentColor;
+}
+
+.actionCount {
+  font-variant-numeric: tabular-nums;
+}
+
+.saveActionWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  position: relative;
+  margin-left: auto;
+}
+
+.saveActionWrapperVertical {
+  margin-left: 0;
+}
+
+.saveButton {
+  gap: var(--space-2);
+  padding: 8px 12px;
+  border-color: transparent;
+  margin-left: auto;
+}
+
+.secondaryShortcutButton {
+  padding: 8px 12px;
+  border-color: transparent;
+}
+
+.saveButtonIcon {
+  font-size: 1.1rem;
+}
+
+.saveMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 260px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--color-surface-base);
+  box-shadow: var(--shadow-popover);
+  border: 1px solid var(--color-border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+}
+
+.saveMenuHeader {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.saveMenuList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.saveMenuItem,
+.saveMenuCreate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+  text-align: left;
+}
+
+.saveMenuItem:hover,
+.saveMenuItem:focus-visible,
+.saveMenuCreate:hover,
+.saveMenuCreate:focus-visible {
+  background: rgba(var(--color-brand-primary-rgb), 0.08);
+  border-color: rgba(var(--color-brand-primary-rgb), 0.2);
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+.saveMenuItemIcon {
+  color: inherit;
+}
+
+.saveMenuItemActive {
+  border-color: rgba(var(--color-brand-primary-rgb), 0.3);
+  color: var(--color-brand-primary);
+  font-weight: 700;
+}
+
+.saveMenuCreate {
+  justify-content: center;
+  font-weight: 700;
+  background: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-brand-primary);
+}
+
+.saveMenuCreate:hover,
+.saveMenuCreate:focus-visible {
+  background: var(--color-brand-primary-strong);
+  border-color: var(--color-brand-primary-strong);
+  color: var(--color-text-inverse);
+}
+
+/* ========================================
+   Mini panel (columna estrecha)
+   ======================================== */
+
+@container (max-width: 440px) {
+  .actionsRow {
+    gap: 10px;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  /* In a narrow column we want a real bar (one row), not a grid of "pills". */
+  .actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    max-width: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .actionButton {
+    padding: 6px 8px;
+    gap: 6px;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .actionIcon {
+    font-size: 0.95rem;
+  }
+
+  .saveActionWrapper {
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+
+  .saveButton {
+    padding: 6px 8px;
+  }
+}
+
+/* =============================
+   Narrow containers (smallest size level)
+   =============================
+
+   The wide layout keeps the equal-width grid. Once the container gets narrow
+   the counters switch to a single flex row and shrink their spacing so the
+   save / contribution / edit shortcuts stay on the same row as the counters.
+   Container queries are used because the bar also lives in narrow panels.
+*/
+@container (max-width: 640px) {
+  .actions:not(.actionsVertical) {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1 1 0;
+    min-width: min-content;
+    max-width: none;
+  }
+
+  .actions:not(.actionsVertical) > li {
+    flex: 1 1 auto;
+  }
+
+  .actionButton {
+    gap: 3px;
+    padding: 6px 6px;
+    font-size: 0.86rem;
+  }
+
+  .saveActionWrapper:not(.saveActionWrapperVertical) {
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .saveActionWrapper .secondaryShortcutButton,
+  .saveActionWrapper .saveButton {
+    padding: 6px 8px;
+  }
+}
+
+@container (max-width: 380px) {
+  .actionButton {
+    gap: 2px;
+    padding: 6px 4px;
+    font-size: 0.8rem;
+  }
+
+  .actionIcon {
+    font-size: 0.9rem;
+  }
+
+  .saveActionWrapper .secondaryShortcutButton,
+  .saveActionWrapper .saveButton {
+    padding: 6px;
+  }
+}

@@ -1,0 +1,42 @@
+.statusLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+/* Interactive variant: a button that opens the reputation detail dialog.
+   Reset native button chrome so it matches the static span exactly. Severity
+   color rules below (attribute selectors) outrank this element+class rule. */
+button.statusLabel {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.statusLabel:focus-visible {
+  outline: 2px solid var(--color-focus, currentColor);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.statusIcon {
+  font-size: 0.8rem;
+}
+
+.statusLabel[data-severity="positive"] { color: var(--color-success); }
+.statusLabel[data-severity="neutral"] { color: var(--color-text-muted); }
+.statusLabel[data-severity="warning"] { color: var(--color-warning); }
+.statusLabel[data-severity="danger"] { color: var(--color-danger); }
+.statusLabel[data-severity="info"] { color: var(--color-info); }
+
+/* "developing" resolves to severity=info but uses its own semantic token
+   so the brand purple is owned by the reputation domain and independent
+   of the generic --color-info token. */
+.statusLabel[data-severity="info"][data-status="developing"] {
+  color: var(--color-reputation-developing);
+}

@@ -1,0 +1,183 @@
+.detailLayout {
+  --layout-gap: 16px;
+}
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 24px;
+  --three-column-aside-gap: 24px;
+  min-height: 0;
+}
+
+.detailMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  max-width: 840px;
+  width: 100%;
+   /*
+    * We expose the same top offset reference and set the minimum height
+    * of the main header to reuse both values when aligning nested
+    * headers during scroll.
+    */
+  --sticky-header-offset: 0px;
+  --detail-header-height: 80px;
+  --detail-header-safe-area: var(--detail-header-height, 112px);
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-radius: 0;
+  background-color: var(--color-surface-base);
+  box-shadow: var(--shadow-elevation-xl);
+  overflow: visible;
+}
+
+.scrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  /* ❌ eliminamos overflow para liberar el sticky */
+  overflow: visible;
+}
+
+/* Fixed header replicating the Home detail style with back button. */
+.detailHeader {
+  position: sticky;
+  /* Keeps the trend title visible while scrolling through the detail. */
+  top: var(--sticky-header-offset, 0px);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px 14px;
+  /*
+   * We reserve a known minimum height so the scroll offset calculation
+   * for the conversation header is stable even if the title takes two
+   * lines.
+   */
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--color-surface-translucent);
+  backdrop-filter: blur(10px);
+}
+
+.backButton {
+  --icon-button-size: 40px;
+  --icon-button-icon-size: 1.05rem;
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.detailTitle {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.detailMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted-text);
+}
+
+.detailMetaSeparator {
+  color: var(--border-color);
+}
+
+.detailBody {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 32px 0px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+}
+
+.detailBody p {
+  margin: 0;
+}
+
+.detailBodyFallback {
+  padding: 24px 32px 0px;
+  color: var(--muted-text);
+  font-style: italic;
+}
+
+.detailNews {
+  display: flex;
+  flex-direction: column;
+  padding: 0px 0 32px;
+}
+
+/* Conversation section header with tabs aligned to the right. */
+.newsHeader {
+  /*
+   * The conversation header sits just below the main header
+   * when both remain fixed during scroll.
+   */
+  top: calc(
+    var(--sticky-header-offset, 0px) + var(--detail-header-safe-area, 112px)
+  );
+  z-index: 7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 32px;
+  border-bottom: 1px solid var(--color-border-soft);
+  background-color: var(--color-surface-translucent);
+  backdrop-filter: blur(10px);
+}
+
+.newsTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.newsTabs {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.newsBody {
+  display: flex;
+}
+
+.rightRail {
+  --three-column-aside-gap: 24px;
+}
+
+@media (max-width: 1280px) {
+  .detailMain {
+    max-width: 640px;
+  }
+
+  .detailHeader {
+    padding: 24px;
+  }
+
+  .detailBody {
+    padding: 20px 24px;
+  }
+
+  .detailNews h2 {
+    padding: 0 24px;
+  }
+
+}

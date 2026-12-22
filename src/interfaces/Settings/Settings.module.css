@@ -1,0 +1,244 @@
+.settingsLayout {
+  --layout-gap: 16px;
+}
+
+.contentArea {
+  --three-column-gap: 16px;
+  --three-column-main-gap: 18px;
+  --three-column-aside-gap: 20px;
+  min-height: 0;
+}
+
+.settingsMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  background: var(--color-surface-raised, var(--color-white));
+  color: var(--color-text-primary);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--color-surface-raised, var(--color-white));
+  color: var(--color-text-primary);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: var(--font-size-5);
+  line-height: 1.2;
+}
+
+.headerBackButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.settingsScrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.menuScreen ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menuItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  border: none;
+  border-bottom: 1px solid var(--color-border-soft, var(--border-color));
+  background: none;
+  padding: 0 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menuItemMain {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menuItemMain i {
+  width: 20px;
+  text-align: center;
+}
+
+.menuItem > i {
+  color: var(--color-text-muted);
+}
+
+.detailScreen {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.detailList {
+  display: flex;
+  flex-direction: column;
+}
+
+.settingItem {
+  border-bottom: 1px solid var(--color-border-soft, var(--border-color));
+  padding: 0 14px;
+}
+
+.settingLabel {
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.toggleControl,
+.drilldownButton,
+.staticField,
+.selectField {
+  min-height: 56px;
+}
+
+.toggleControl,
+.drilldownButton,
+.staticField {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggleControl,
+.drilldownButton {
+  width: 100%;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.staticValue {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-meta);
+}
+
+.toggleTrack {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-border-soft, rgba(15, 23, 42, 0.2));
+  transition: background-color var(--transition-base);
+}
+
+.toggleTrackActive {
+  background: var(--color-brand-primary);
+}
+
+.toggleThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--color-white);
+  transition: transform var(--transition-base);
+}
+
+.toggleTrackActive .toggleThumb {
+  transform: translateX(18px);
+}
+
+.selectField {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.selectField select {
+  min-width: 176px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  padding: 0 12px;
+  font-size: var(--font-size-body);
+  background: var(--color-surface-base, var(--color-white));
+  color: var(--color-text-primary);
+}
+
+.buttonGroupField {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 96px;
+  padding: 12px 0;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.buttonGroupItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--color-surface-base, var(--color-white));
+  color: var(--color-text-primary);
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms ease;
+  white-space: nowrap;
+}
+
+.buttonGroupItem:hover:not(:disabled) {
+  border-color: var(--color-brand-primary);
+  background: var(--color-primary-soft);
+}
+
+.buttonGroupItemActive {
+  border-color: var(--color-brand-primary) !important;
+  background: var(--color-brand-primary) !important;
+  color: var(--color-white) !important;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+}
+
+.buttonGroupItem i {
+  font-size: 1rem;
+}
+

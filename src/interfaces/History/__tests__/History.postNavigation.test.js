@@ -1,0 +1,22 @@
+import fs from "fs";
+import path from "path";
+
+describe("History post navigation ownership", () => {
+  const logicPath = path.resolve(__dirname, "../hooks/useHistoryController.js");
+
+  it("does not navigate directly to post detail routes from local logic", () => {
+    const source = fs.readFileSync(logicPath, "utf8");
+
+    expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
+    expect(source).not.toMatch(/navigate\(buildOpinionPath\(/);
+    expect(source).not.toMatch(/navigate\(buildNewsPath\(/);
+    expect(source).not.toMatch(/PostRouteService\.buildDetailPath/);
+    expect(source).not.toMatch(/PostRouteService\.buildMediaPath/);
+  });
+
+  it("uses post adapter navigation", () => {
+    const source = fs.readFileSync(logicPath, "utf8");
+
+    expect(source).toContain("createHistoryPostBehaviorContract");
+  });
+});

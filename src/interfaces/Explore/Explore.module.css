@@ -1,0 +1,390 @@
+.scrollArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.stickyRegion {
+  position: sticky;
+  top: var(--sticky-header-offset, var(--layout-offset, 0px));
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background-color: var(--color-surface-translucent);
+  backdrop-filter: blur(12px);
+}
+
+/* --------------------------------------------------
+   Contextual suggestions menu inspired by X/Twitter
+   -------------------------------------------------- */
+.searchSuggestions {
+  position: absolute;
+  top: calc(100% - 8px);
+  left: 24px;
+  right: 24px;
+  z-index: 10;
+  border-radius: 16px;
+  border: 1px solid var(--color-border-soft);
+  background-color: var(--color-surface-base);
+  box-shadow: var(--shadow-popover-strong);
+  overflow: hidden;
+  animation: suggestionFadeIn var(--transition-base);
+}
+
+.searchSuggestions ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.suggestionItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.suggestionItem i {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-round);
+  background-color: var(--color-primary-soft);
+  color: var(--secondary-color);
+  font-size: 0.95rem;
+}
+
+.suggestionAvatar {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-round);
+  background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary));
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+.suggestionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.suggestionTitle {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--primary-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestionSubtitle {
+  font-size: 0.86rem;
+  color: var(--muted-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestionMeta {
+  font-size: 0.8rem;
+  color: var(--muted-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestionItem:hover,
+.suggestionItem:focus-visible,
+.suggestionItemActive {
+  background-color: var(--color-surface-base);
+  border: 1px solid var(--color-brand-primary);
+  outline: none;
+}
+
+.suggestionItem:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(var(--color-brand-primary-rgb), 0.35);
+  border-radius: 12px;
+}
+
+@keyframes suggestionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0px 0 48px;
+  min-width: 0;
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.trendSection {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: none;
+  border: none;
+}
+
+.trendList {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-color);
+}
+
+.trendList > li {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.trendItemButton {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.trendItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 24px 20px;
+  align-items: start;
+  min-width: 0;
+  transition: background-color 0.18s ease;
+}
+
+.trendItemWithMedia {
+  grid-template-columns: minmax(0, 1fr) 120px;
+}
+
+.trendItem:hover,
+.trendItem:focus-visible {
+  background-color: var(--color-surface-hover);
+}
+
+.trendItem:focus-visible {
+  outline: 2px solid rgba(var(--color-brand-primary-rgb), 0.35);
+  outline-offset: -2px;
+}
+
+.trendAvatars {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  min-width: 0;
+  flex: 0 1 auto;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.trendAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-round);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  background: var(--trend-avatar-color);
+  box-shadow: var(--shadow-soft);
+}
+
+.trendText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.trendFooter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 8px;
+  gap: 0;
+  column-gap: 0;
+  row-gap: 6px;
+}
+
+.trendTopic {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  overflow-wrap: anywhere;
+}
+
+.trendDescription {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.trendActivity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: var(--muted-text);
+  min-width: 0;
+  flex: 0 1 auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.trendActivityWithSpacing {
+  margin-left: 10px;
+}
+
+.trendBullet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 4px;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+
+.trendActivityText {
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.emptyState {
+  padding-inline: 20px;
+}
+
+.trendMedia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  margin-left: auto;
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--color-primary-soft);
+  box-shadow: inset 0 0 0 1px var(--color-border-soft);
+}
+
+.trendMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .trendItemWithMedia {
+    grid-template-columns: minmax(0, 1fr) 96px;
+  }
+}
+
+@media (max-width: 768px) {
+  .trendItem,
+  .trendItemWithMedia {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trendItem {
+    padding: 20px 18px;
+  }
+
+  .trendMedia {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 140px;
+  }
+}
+
+.showMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px 28px;
+  border: none;
+  border-top: 1px solid var(--border-color);
+  background: var(--color-surface-base);
+  color: var(--color-brand-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.showMore:hover,
+.showMore:focus-visible {
+  background: rgba(var(--color-brand-primary-rgb), 0.12);
+  color: var(--color-brand-primary);
+  outline: none;
+}
+
+@media (max-width: 900px) {
+  .timeline {
+    padding: 24px 24px 48px;
+  }
+
+  .trendItem {
+    padding: 18px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .trendAvatar {
+    font-size: 0.65rem;
+  }
+}

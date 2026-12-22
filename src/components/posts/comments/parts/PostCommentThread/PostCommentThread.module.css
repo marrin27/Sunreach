@@ -1,0 +1,125 @@
+.commentInlineThread {
+  margin-left: 36px;
+  margin-top: var(--thread-notice-gap, 0px);
+  padding-left: 8px;
+  border-left: 2px solid var(--color-border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.threadSentinel {
+  height: 4px;
+  margin-top: 4px;
+}
+
+.replyPaginationSentinel {
+  width: 100%;
+  height: 1px;
+  pointer-events: none;
+}
+
+.commentReplyList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commentReplyListItem {
+  display: flex;
+}
+
+.commentReplyItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--comment-item-radius);
+  transition: background-color 0.18s ease;
+  cursor: pointer;
+}
+
+.commentReplyItem:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.commentReplyItem:focus-visible {
+  background-color: rgba(var(--color-brand-primary-rgb), 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-primary-rgb), 0.25);
+  outline: none;
+}
+
+.commentReplyAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--comment-avatar-size);
+  height: var(--comment-avatar-size);
+  border-radius: var(--radius-round);
+  overflow: hidden;
+  background-color: var(--avatar-color, var(--color-brand-primary));
+}
+
+.commentReplyAvatarButton {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.commentReplyAvatarButton:focus-visible {
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.32);
+  outline-offset: 4px;
+}
+
+.commentReplyBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.commentReplyText {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.commentReplyFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.commentReplyEmpty {
+  margin: 0;
+  padding: 24px 0;
+  text-align: center;
+  color: var(--muted-text);
+  font-size: 0.95rem;
+}
+
+@container (max-width: 440px) {
+  .commentReplyItem {
+    gap: 10px;
+    padding: var(--comment-item-y-padding-compact) var(--comment-item-x-padding-compact);
+    border-radius: var(--comment-item-radius-compact);
+  }
+
+  .commentReplyAvatar {
+    width: var(--comment-avatar-size-compact);
+    height: var(--comment-avatar-size-compact);
+  }
+
+  .commentReplyText {
+    font-size: 0.92rem;
+  }
+}

@@ -1,0 +1,80 @@
+.communityNote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 10px 12px;
+  border: 1px solid rgba(var(--color-brand-primary-rgb), 0.22);
+  border-radius: 12px;
+  background: rgba(var(--color-brand-primary-rgb), 0.06);
+}
+
+.communityNoteHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-brand-primary-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.communityNoteText {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.communityNoteMediaList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.communityNoteImage,
+.communityNoteVideo {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+  max-height: 280px;
+  object-fit: cover;
+}
+
+.communityNoteLinks {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.communityNoteLinks a {
+  color: var(--color-brand-primary-strong);
+  text-decoration: none;
+  font-size: 0.84rem;
+}
+
+.communityNoteLinks a:hover {
+  text-decoration: underline;
+}
+
+
+.communityNoteContributionButton {
+  align-self: flex-start;
+  border: none;
+  padding: 0;
+  background: none;
+  color: var(--color-brand-primary-strong);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.communityNoteContributionButton:hover {
+  text-decoration: underline;
+}
+
+.communityNoteContributionButton:focus-visible {
+  outline: 3px solid rgba(var(--color-brand-primary-rgb), 0.28);
+  outline-offset: 2px;
+  border-radius: 6px;
+}

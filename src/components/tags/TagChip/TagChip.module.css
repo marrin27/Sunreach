@@ -1,0 +1,153 @@
+/*
+ * Apariencia base compartida por cada TagChip. El componente expone los dos
+ * estados posibles (editor + pastilla) y centraliza el tratamiento de marca
+ * para que Home y Profile mantengan el mismo aspecto.
+ */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: none;
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  background-color: var(--color-brand-primary);
+  color: var(--color-white);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.chipInteractive {
+  cursor: pointer;
+}
+
+.chipInteractive:hover,
+.chipInteractive:focus-visible {
+  background-color: var(--color-brand-primary-strong);
+  outline: none;
+}
+
+.chipStatic {
+  cursor: default;
+}
+
+.label {
+  pointer-events: none;
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--color-surface-overlay-soft);
+  color: var(--color-white);
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.remove:hover,
+.remove:focus-visible {
+  outline: none;
+  background-color: var(--color-surface-overlay-strong);
+}
+
+.editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  background-color: var(--color-surface-muted);
+}
+
+.editor input {
+  flex: 1;
+  min-width: 180px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+}
+
+.editor input:focus {
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.cancelButton {
+  padding: 6px 16px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}
+
+.cancelButton:hover,
+.cancelButton:focus-visible {
+  color: var(--color-brand-primary);
+  border-color: rgba(var(--color-brand-primary-rgb), 0.45);
+  background-color: rgba(var(--color-brand-primary-rgb), 0.08);
+  outline: none;
+}
+
+.cancelButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  border-color: var(--color-border-soft);
+}
+
+.confirmButton {
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--color-brand-primary);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.confirmButton:hover,
+.confirmButton:focus-visible {
+  background: var(--color-brand-primary-strong);
+  outline: none;
+}
+
+.confirmButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/*
+ * Reusable container to display visual chip lists in profile cards.
+ * Replicates the flex structure of the old ProfileTags module.
+ */
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chipListItem {
+  display: inline-flex;
+}

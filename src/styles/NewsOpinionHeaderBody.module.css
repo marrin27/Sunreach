@@ -1,0 +1,70 @@
+/* Shared primitives for compact headers and body in news/opinion/profiles. */
+.compactHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--font-size-sm);
+}
+
+.compactAvatar {
+  width: 44px;
+  height: 44px;
+}
+
+.compactAvatarInitials {
+  font-size: 0.92rem;
+}
+
+.compactContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.compactMetaPrimary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.compactMetaSecondary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-weight: 500;
+  font-size: var(--font-size-meta);
+  line-height: 1.25;
+  color: var(--muted-text);
+}
+
+.compactBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bodyText {
+  color: var(--color-text-primary);
+  line-height: var(--line-height-relaxed);
+}
+
+.compactText {
+  margin: 0;
+  color: var(--color-text-primary);
+  line-height: var(--line-height-body);
+  font-size: 0.95rem;
+}
+
+.compactDisplayName {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.compactHandle,
+.compactTime {
+  color: var(--muted-text);
+  font-weight: 500;
+}

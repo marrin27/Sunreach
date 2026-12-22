@@ -1,0 +1,44 @@
+.detailScroll {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.detailBanner {
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  background-color: rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.detailBanner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detailBody {
+  padding: 16px 20px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detailPanel {
+  padding: 0 0 48px;
+}
+
+.accessNotice {
+  margin: 0;
+  padding: 18px 20px;
+  color: var(--muted-text);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 960px) {
+  .detailBody {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
