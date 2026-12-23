@@ -35,6 +35,16 @@ describe("PostItemList load more", () => {
     expect(onLoadMore).toHaveBeenCalledTimes(1);
   });
 
+  it("renders the button inside the list root so a row layout cannot put it beside the list", () => {
+    const { container } = renderList({
+      loadMore: { hasMore: true, isLoading: false, error: null, onLoadMore: jest.fn() },
+    });
+
+    expect(container.children).toHaveLength(1);
+    expect(container.firstChild).toContainElement(screen.getByRole("button"));
+    expect(container.firstChild.lastChild).toContainElement(screen.getByRole("button"));
+  });
+
   it("keeps the button available as a retry after a failed page", () => {
     renderList({
       loadMore: { hasMore: false, isLoading: false, error: new Error("failed"), onLoadMore: jest.fn() },

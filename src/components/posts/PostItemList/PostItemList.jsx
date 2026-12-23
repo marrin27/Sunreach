@@ -2,14 +2,15 @@
 import OpinionCard from "../opinion/card/OpinionCard";
 import EmptyState from "@/components/feedback/EmptyState";
 import LoadMoreButton from "@/components/buttons/LoadMoreButton";
-import styles from "./PostItemList.module.css";
+import styles from "./postItemList.module.css";
 import { useI18n } from "@/i18n/I18nContext";
 
 /**
  * Renders a list of news or opinion cards with loading, error and empty states.
  *
  * When `loadMore` is given and the backend reports another page, a "show more"
- * button is rendered below the cards.
+ * button is rendered below the cards, inside the same root element, so a parent
+ * that lays out its children in a row cannot place the button beside the list.
  *
  * @param {Object} props
  * @param {{hasMore: boolean, isLoading: boolean, error: *, onLoadMore: Function, label?: string}|null} [props.loadMore]
@@ -75,16 +76,14 @@ export default function PostItemList({
   const showLoadMore = Boolean(loadMore) && (loadMore.hasMore || Boolean(loadMore.error));
 
   return (
-    <>
-      <div className={styles.postItemList}>
-        {items.map((item) => (
-          <CardComponent
-            key={item.id}
-            {...(type === "opinion" ? { opinion: item } : { news: item })}
-            {...resolvedCardProps}
-          />
-        ))}
-      </div>
+    <div className={styles.postItemList}>
+      {items.map((item) => (
+        <CardComponent
+          key={item.id}
+          {...(type === "opinion" ? { opinion: item } : { news: item })}
+          {...resolvedCardProps}
+        />
+      ))}
       {showLoadMore ? (
         <LoadMoreButton
           label={loadMore.label ?? t("ui.loadMorePosts", {}, "Show more posts")}
@@ -93,6 +92,6 @@ export default function PostItemList({
           onClick={loadMore.onLoadMore}
         />
       ) : null}
-    </>
+    </div>
   );
 }
