@@ -66,7 +66,13 @@ When suggesting a feature, please:
 * Describe the expected behavior.
 * Include mockups or diagrams whenever possible.
 * Keep proposals focused on a single feature.
-  
+
+## 💬 Questions & Conversation
+
+Use [GitHub Discussions](https://github.com/marrin27/Sunreach/discussions) for questions, ideas, and open-ended conversation about the project. Use issues for reproducible bugs and concrete feature requests.
+
+Discussions are public: do not post private or sensitive information, and follow the `CODE_OF_CONDUCT.md` in every space.
+
 ## 🔀 Branch Naming
 
 To keep the network graph clean, always branch off from `main` using the following strict format: `type/short-descriptive-slug`.
