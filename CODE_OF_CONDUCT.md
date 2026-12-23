@@ -37,9 +37,9 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Use this repository's [issue forms](https://github.com/marrin27/Sunreach/issues/new/choose)
+Use this repository's [issue forms](https://github.com/marrin27/SunreachFrontend/issues/new/choose)
 for bug reports, feature requests, and documentation feedback, and
-[Discussions](https://github.com/marrin27/Sunreach/discussions) for non-sensitive project
+[Discussions](https://github.com/marrin27/SunreachFrontend/discussions) for non-sensitive project
 questions and conversation. Use the relevant issue, discussion, or pull request
 thread for follow-up and code review. These conversations are public; do not
 post private or sensitive information there.

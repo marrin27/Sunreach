@@ -34,8 +34,8 @@ This repository contains the **frontend application** for **Sunreach**. All data
 
 ```bash
 # 1. Fork this repository on GitHub and clone your fork:
-git clone https://github.com/<your-username>/Sunreach.git
-cd Sunreach
+git clone https://github.com/<your-username>/SunreachFrontend.git
+cd SunreachFrontend
 
 # 2. Install project dependencies:
 npm install
@@ -69,7 +69,7 @@ When suggesting a feature, please:
 
 ## 💬 Questions & Conversation
 
-Use [GitHub Discussions](https://github.com/marrin27/Sunreach/discussions) for questions, ideas, and open-ended conversation about the project. Use issues for reproducible bugs and concrete feature requests.
+Use [GitHub Discussions](https://github.com/marrin27/SunreachFrontend/discussions) for questions, ideas, and open-ended conversation about the project. Use issues for reproducible bugs and concrete feature requests.
 
 Discussions are public: do not post private or sensitive information, and follow the `CODE_OF_CONDUCT.md` in every space.
 

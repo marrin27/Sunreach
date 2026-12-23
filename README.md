@@ -1,8 +1,9 @@
 # 📰 Sunreach (Frontend)
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/status-early%20alpha-orange)](https://github.com/marrin27/Sunreach)
+[![Status](https://img.shields.io/badge/status-early%20alpha-orange)](https://github.com/marrin27/SunreachFrontend)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Backend](https://img.shields.io/badge/backend-SunreachBackend-009688)](https://github.com/marrin27/SunreachBackend)
 
 **Sunreach** is a modern social news web application built with **Vite, React 19, and React Router**. The project curates an interactive community experience, organizing modules for user posts, profiles, forums, customized lists, real-time notifications, activity history, and deep search/exploration.
 
@@ -27,12 +28,24 @@ See the backend README **✨ Features** section for the sibling backend feature 
 
 ---
 
+## 🔗 Ecosystem
+
+Sunreach is split in two repositories that are developed together:
+
+| Repository | Role | Stack |
+| :--- | :--- | :--- |
+| [SunreachFrontend](https://github.com/marrin27/SunreachFrontend) (this repository) | User interface: routing, views and client-side state. | React 19, Vite |
+| [SunreachBackend](https://github.com/marrin27/SunreachBackend) | REST API: authentication, business logic, persistence and media. | FastAPI, MongoDB |
+
+To run the full application, start the backend first (see its Quick Start) and then the frontend. Both repositories are in early alpha: use the `main` branch of each one, and matching release tags once they are published.
+
+Two settings must match across them: the backend's `PUBLIC_BASE_URL` and the frontend's `VITE_MEDIA_ORIGIN`. The `collections/` directory is identical in both (see `collections/DATA_GUIDE.md`).
+
+---
+
 ## 🗺️ System Architecture
 
-To accelerate development and separate concerns cleanly, the ecosystem is decoupled into two dedicated repositories:
-
-1. **Frontend (This Repo):** User interface layers, routing mechanics, view styling, and client-side state.
-2. **Backend (Sister Repo):** [SunreachBackend](https://github.com/marrin27/SunreachBackend) Manages database orchestration, persistent authentication, media handling, and core business logic.
+To separate concerns cleanly, the frontend only presents data and the sibling backend owns the data and the business logic (see [Ecosystem](#-ecosystem)).
 
 ```mermaid
 flowchart TD
